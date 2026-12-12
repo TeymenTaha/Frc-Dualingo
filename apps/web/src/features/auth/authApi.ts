@@ -1,5 +1,5 @@
-import type { LoginInput, MeDto, RegisterInput } from '@frc/shared';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import type { ChangePasswordInput, DeleteAccountInput, LoginInput, MeDto, RegisterInput } from '@frc/shared';
+import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { ApiError, apiRequest } from '../../lib/apiClient.ts';
 
 export const meQueryKey = ['me'] as const;
@@ -36,15 +36,33 @@ export function useRegister() {
   return useMeMutation((input: RegisterInput) => apiRequest<MeDto>('POST', '/auth/register', input));
 }
 
+/** Forgets the signed-in user and every cached query after the server ended the session. */
+function forgetSession(queryClient: QueryClient): void {
+  // Update `me` in place so mounted observers (route guards) see the sign-out;
+  // `queryClient.clear()` would detach them from the cache instead.
+  queryClient.setQueryData(meQueryKey, null);
+  queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== meQueryKey[0] });
+}
+
 export function useLogout() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: () => apiRequest<undefined>('POST', '/auth/logout'),
-    onSuccess: () => {
-      // Update `me` in place so mounted observers (route guards) see the sign-out;
-      // `queryClient.clear()` would detach them from the cache instead.
-      queryClient.setQueryData(meQueryKey, null);
-      queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== meQueryKey[0] });
-    },
+    onSuccess: () => forgetSession(queryClient),
+  });
+}
+
+/** Changes the password; other devices are signed out, this one stays signed in. */
+export function useChangePassword() {
+  return useMutation({
+    mutationFn: (input: ChangePasswordInput) => apiRequest<undefined>('POST', '/me/password', input),
+  });
+}
+
+export function useDeleteAccount() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: DeleteAccountInput) => apiRequest<undefined>('DELETE', '/me', input),
+    onSuccess: () => forgetSession(queryClient),
   });
 }

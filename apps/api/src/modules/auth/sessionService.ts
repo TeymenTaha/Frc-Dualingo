@@ -52,6 +52,11 @@ export async function validateSession(db: Db, token: string, config: SessionConf
   return { userId: session.userId, expiresAt: session.expiresAt, renewed: false };
 }
 
+/** Signs the user out everywhere except the session holding `keepToken`. */
+export async function deleteOtherSessions(db: Db, userId: string, keepToken: string): Promise<void> {
+  await db.session.deleteMany({ where: { userId, id: { not: hashToken(keepToken) } } });
+}
+
 export async function deleteSession(db: Db, token: string): Promise<void> {
   await db.session.deleteMany({ where: { id: hashToken(token) } });
 }

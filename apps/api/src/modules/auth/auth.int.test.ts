@@ -171,7 +171,7 @@ describe('session lifecycle', () => {
 describe('registration rate limit', () => {
   it('blocks an IP after the configured number of registrations', async () => {
     const env = loadEnv({ NODE_ENV: 'test', LOG_LEVEL: 'silent', DATABASE_URL: process.env['TEST_DATABASE_URL'] });
-    const app = buildApp({ env, prisma: ctx.prisma, authRateLimits: { loginPer15Min: 10, registerPerHour: 2 } });
+    const app = buildApp({ env, prisma: ctx.prisma, authRateLimits: { loginPer15Min: 10, registerPerHour: 2, passwordCheckPer15Min: 10 } });
     try {
       const attempt = (n: number) =>
         app.inject({

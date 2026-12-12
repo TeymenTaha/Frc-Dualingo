@@ -8,10 +8,17 @@ import type { FieldErrors } from '../../lib/formValidation.ts';
  */
 export function useFormErrors() {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  // A request error that is not shown next to a field. Kept apart from the mutation's own error,
+  // so editing a field (which clears its error) never turns a field error into a form message.
+  const [formError, setFormError] = useState<unknown>(null);
   return {
     fieldErrors,
     setFieldErrors,
-    clearFieldErrors: () => setFieldErrors({}),
+    formError,
+    clearFieldErrors: () => {
+      setFieldErrors({});
+      setFormError(null);
+    },
     /** Removes one field's error, typically when the user edits that field. */
     clearFieldError: (field: string) =>
       setFieldErrors((current) => {
@@ -20,15 +27,17 @@ export function useFormErrors() {
       }),
     /**
      * Copies API field errors into state. Returns true only when every reported field is
-     * rendered by the form (`visibleFields`); otherwise the caller shows a form-level message.
+     * rendered by the form (`visibleFields`); otherwise the error becomes `formError`.
      */
     applyApiError: (error: unknown, visibleFields: readonly string[]): boolean => {
-      if (!(error instanceof ApiError)) return false;
-      const fields = Object.keys(error.fields);
-      if (fields.length > 0 && fields.every((field) => visibleFields.includes(field))) {
-        setFieldErrors(error.fields);
-        return true;
+      if (error instanceof ApiError) {
+        const fields = Object.keys(error.fields);
+        if (fields.length > 0 && fields.every((field) => visibleFields.includes(field))) {
+          setFieldErrors(error.fields);
+          return true;
+        }
       }
+      setFormError(error);
       return false;
     },
   };

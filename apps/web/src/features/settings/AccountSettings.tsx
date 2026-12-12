@@ -14,7 +14,7 @@ export function AccountSettings() {
   const { t } = useTranslation();
   const { fieldMessage } = useErrorMessage();
   const update = useUpdateSettings();
-  const { fieldErrors, setFieldErrors, clearFieldErrors, clearFieldError, applyApiError } = useFormErrors();
+  const { fieldErrors, setFieldErrors, formError, clearFieldErrors, clearFieldError, applyApiError } = useFormErrors();
   const [displayName, setDisplayName] = useState(me.displayName ?? '');
 
   function save() {
@@ -30,7 +30,7 @@ export function AccountSettings() {
       onSubmit={save}
       isPending={update.isPending}
       isSuccess={update.isSuccess}
-      error={Object.keys(fieldErrors).length > 0 ? null : update.error}
+      error={formError}
     >
       <TextField
         label={t('settings.account.displayName')}

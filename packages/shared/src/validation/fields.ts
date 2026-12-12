@@ -35,6 +35,8 @@ export const VALIDATION_CODES = [
   'SCOPE_INVALID',
   'WEEK_INVALID',
   'NOTIFICATION_TYPE_INVALID',
+  'PASSWORD_UNCHANGED',
+  'PASSWORD_INCORRECT',
 ] as const;
 
 export type ValidationCode = (typeof VALIDATION_CODES)[number];

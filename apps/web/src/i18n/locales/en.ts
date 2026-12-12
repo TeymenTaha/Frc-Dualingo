@@ -376,6 +376,27 @@ export const en = {
     },
   },
   settings: {
+    password: {
+      title: 'Password',
+      description: 'Changing your password signs you out on other devices; you stay signed in here.',
+      current: 'Current password',
+      new: 'New password',
+    },
+    timezone: {
+      title: 'Time zone',
+      label: 'Your time zone',
+      hint: 'Your streak and daily goal reset at midnight in this time zone. It is {time} there now.',
+      device: 'Your device uses {zone}',
+      useDevice: 'Use this',
+    },
+    deleteAccount: {
+      title: 'Delete account',
+      description: 'Permanently deletes your account, progress, XP history, friendships and notifications.',
+      start: 'Delete my account',
+      warning: 'This cannot be undone. Enter your password to continue.',
+      password: 'Your password',
+      confirm: 'Permanently delete my account',
+    },
     language: {
       label: 'Interface language',
       hint: 'Lesson content will also be shown in this language.',
@@ -442,6 +463,8 @@ export const en = {
       SCOPE_INVALID: 'Choose a valid leaderboard.',
       WEEK_INVALID: 'Choose a valid week.',
       NOTIFICATION_TYPE_INVALID: 'Choose a valid notification type.',
+      PASSWORD_UNCHANGED: 'The new password must differ from the current one.',
+      PASSWORD_INCORRECT: 'The password is incorrect.',
     },
   },
 } as const;

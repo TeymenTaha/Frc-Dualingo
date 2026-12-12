@@ -16,21 +16,18 @@ export function LoginPage() {
   const { errorMessage, fieldMessage } = useErrorMessage();
   const [searchParams] = useSearchParams();
   const login = useLogin();
-  const { fieldErrors, setFieldErrors, clearFieldErrors, clearFieldError, applyApiError } = useFormErrors();
-  const [formError, setFormError] = useState<unknown>(null);
+  const { fieldErrors, setFieldErrors, formError, clearFieldErrors, clearFieldError, applyApiError } = useFormErrors();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    setFormError(null);
+    clearFieldErrors();
     const { data, errors } = validateForm(loginInputSchema, { email, password });
     if (errors) return setFieldErrors(errors);
     clearFieldErrors();
     login.mutate(data, {
-      onError: (error) => {
-        if (!applyApiError(error, ['email', 'password'])) setFormError(error);
-      },
+      onError: (error) => applyApiError(error, ['email', 'password']),
     });
   }
 

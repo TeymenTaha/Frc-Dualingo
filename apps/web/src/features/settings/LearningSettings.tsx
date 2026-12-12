@@ -21,7 +21,7 @@ export function LearningSettings() {
   const { fieldMessage } = useErrorMessage();
   const tracks = useTracks();
   const updateTracks = useUpdateTracks();
-  const { fieldErrors, setFieldErrors, clearFieldErrors, clearFieldError, applyApiError } = useFormErrors();
+  const { fieldErrors, setFieldErrors, formError, clearFieldErrors, clearFieldError, applyApiError } = useFormErrors();
   const [selected, setSelected] = useState(me.tracks.map((track) => track.slug));
   const [active, setActive] = useState(me.activeTrackSlug ?? '');
   const activeTrack = reconcileActiveTrack(selected, active);
@@ -39,7 +39,7 @@ export function LearningSettings() {
       onSubmit={save}
       isPending={updateTracks.isPending}
       isSuccess={updateTracks.isSuccess}
-      error={Object.keys(fieldErrors).length > 0 ? null : updateTracks.error}
+      error={formError}
     >
       {tracks.isPending && <Spinner label={t('common.loading')} />}
       {tracks.isError && <LoadError error={tracks.error} onRetry={() => void tracks.refetch()} />}

@@ -374,6 +374,27 @@ export const tr: Messages = {
     },
   },
   settings: {
+    password: {
+      title: 'Şifre',
+      description: 'Şifreni değiştirdiğinde diğer cihazlardaki oturumların kapanır; bu cihazda oturumun açık kalır.',
+      current: 'Mevcut şifre',
+      new: 'Yeni şifre',
+    },
+    timezone: {
+      title: 'Saat dilimi',
+      label: 'Saat dilimin',
+      hint: 'Serin ve günlük hedefin bu saat dilimine göre gece yarısı yenilenir. Şu an orada saat {time}.',
+      device: 'Cihazının saat dilimi: {zone}',
+      useDevice: 'Bunu kullan',
+    },
+    deleteAccount: {
+      title: 'Hesabı sil',
+      description: 'Hesabını, ilerlemeni, XP geçmişini, arkadaşlıklarını ve bildirimlerini kalıcı olarak siler.',
+      start: 'Hesabımı sil',
+      warning: 'Bu işlem geri alınamaz. Devam etmek için şifreni gir.',
+      password: 'Şifren',
+      confirm: 'Hesabımı kalıcı olarak sil',
+    },
     language: {
       label: 'Arayüz dili',
       hint: 'Ders içerikleri de bu dilde gösterilecek.',
@@ -440,6 +461,8 @@ export const tr: Messages = {
       SCOPE_INVALID: 'Geçerli bir sıralama seç.',
       WEEK_INVALID: 'Geçerli bir hafta seç.',
       NOTIFICATION_TYPE_INVALID: 'Geçerli bir bildirim türü seç.',
+      PASSWORD_UNCHANGED: 'Yeni şifre mevcut şifreden farklı olmalı.',
+      PASSWORD_INCORRECT: 'Şifre hatalı.',
     },
   },
 };

@@ -16,7 +16,7 @@ export function TeamSettings() {
   const { t } = useTranslation();
   const { fieldMessage } = useErrorMessage();
   const update = useUpdateTeam();
-  const { fieldErrors, setFieldErrors, clearFieldErrors, clearFieldError, applyApiError } = useFormErrors();
+  const { fieldErrors, setFieldErrors, formError, clearFieldErrors, clearFieldError, applyApiError } = useFormErrors();
   const [teamText, setTeamText] = useState(me.team ? String(me.team.frcNumber) : '');
 
   function save() {
@@ -32,7 +32,7 @@ export function TeamSettings() {
       onSubmit={save}
       isPending={update.isPending}
       isSuccess={update.isSuccess}
-      error={Object.keys(fieldErrors).length > 0 ? null : update.error}
+      error={formError}
     >
       <div className={styles.narrow}>
         <TeamNumberField

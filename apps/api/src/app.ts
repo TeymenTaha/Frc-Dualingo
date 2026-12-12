@@ -44,7 +44,7 @@ export function buildApp({ env, prisma, authRateLimits = DEFAULT_AUTH_RATE_LIMIT
   app.register(
     async (api) => {
       api.register(healthRoutes);
-      api.register(authRoutes({ prisma, session, secureCookies, rateLimits: authRateLimits }));
+      api.register(authRoutes({ prisma, session, secureCookies, rateLimits: authRateLimits, requireAuth }));
       api.register(trackRoutes(prisma));
       api.register(userRoutes(prisma, requireAuth));
       api.register(learnRoutes(prisma, requireAuth));

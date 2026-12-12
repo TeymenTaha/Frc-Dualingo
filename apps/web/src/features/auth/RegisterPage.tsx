@@ -21,15 +21,14 @@ export function RegisterPage() {
   const { errorMessage, fieldMessage } = useErrorMessage();
   const [searchParams] = useSearchParams();
   const register = useRegister();
-  const { fieldErrors, setFieldErrors, clearFieldErrors, clearFieldError, applyApiError } = useFormErrors();
-  const [formError, setFormError] = useState<unknown>(null);
+  const { fieldErrors, setFieldErrors, formError, clearFieldErrors, clearFieldError, applyApiError } = useFormErrors();
   const [email, setEmail] = useState('');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    setFormError(null);
+    clearFieldErrors();
     const { data, errors } = validateForm(registerInputSchema, {
       email,
       username,
@@ -40,9 +39,7 @@ export function RegisterPage() {
     if (errors) return setFieldErrors(errors);
     clearFieldErrors();
     register.mutate(data, {
-      onError: (error) => {
-        if (!applyApiError(error, ['email', 'username', 'password'])) setFormError(error);
-      },
+      onError: (error) => applyApiError(error, ['email', 'username', 'password']),
     });
   }
 
