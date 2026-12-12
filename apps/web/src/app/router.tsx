@@ -5,7 +5,6 @@ import { LoginPage } from '../features/auth/LoginPage.tsx';
 import { RegisterPage } from '../features/auth/RegisterPage.tsx';
 import { RequireAuth, RequireGuest } from '../features/auth/RouteGuards.tsx';
 import { LearnPage } from '../features/learn/LearnPage.tsx';
-import { LessonPlayerPage } from '../features/lesson/LessonPlayerPage.tsx';
 import { OnboardingPage } from '../features/onboarding/OnboardingPage.tsx';
 import { ProfilePage } from '../features/profile/ProfilePage.tsx';
 import { PublicProfilePage } from '../features/profile/PublicProfilePage.tsx';
@@ -30,8 +29,12 @@ export const router = createBrowserRouter([
     element: <RequireAuth />,
     children: [
       { path: 'onboarding', element: <OnboardingPage /> },
-      // Lessons are full screen, outside the app shell.
-      { path: 'lesson/:lessonSlug', element: <LessonPlayerPage /> },
+      // Lessons are full screen, outside the app shell. Loaded on demand: the lesson player and
+      // exercise renderers (with dnd-kit) are a separate chunk the rest of the app does not need.
+      {
+        path: 'lesson/:lessonSlug',
+        lazy: () => import('../features/lesson/LessonPlayerPage.tsx').then((module) => ({ Component: module.LessonPlayerPage })),
+      },
       {
         element: <AppShell />,
         children: [

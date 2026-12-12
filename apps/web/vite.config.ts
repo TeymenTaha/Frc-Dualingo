@@ -10,6 +10,20 @@ export default defineConfig({
       '/api': 'http://127.0.0.1:3000',
     },
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        // Long-lived library chunks: they change far less often than app code, so browsers keep
+        // them cached across releases. Lesson-only libraries (dnd-kit) stay in the lazy lesson chunk.
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler|react-router)[\\/]/ },
+            { name: 'data', test: /node_modules[\\/](zod|@tanstack)[\\/]/ },
+          ],
+        },
+      },
+    },
+  },
   css: {
     modules: { localsConvention: 'camelCaseOnly' },
   },
