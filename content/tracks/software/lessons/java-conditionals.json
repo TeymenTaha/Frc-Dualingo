@@ -30,8 +30,8 @@
     {
       "kind": "text",
       "body": {
-        "en": "An `if` statement runs a block only when its condition is `true`. Add `else` for the other case, and `else if` to check more conditions in order.\n\nIn an `if` / `else if` chain, Java checks the conditions from top to bottom. **Only the first true branch runs**; the rest are skipped.\n\nBraces `{ }` are optional for a single statement, but always using them keeps code safe when you add lines later.",
-        "tr": "`if` ifadesi, bir bloğu yalnızca koşulu `true` olduğunda çalıştırır. Diğer durum için `else`, sırayla başka koşulları denemek için `else if` eklenir.\n\n`if` / `else if` zincirinde Java koşulları yukarıdan aşağıya kontrol eder. **Yalnızca doğru olan ilk dal çalışır**; geri kalanlar atlanır.\n\nTek bir komut için süslü parantez `{ }` zorunlu değildir; ama her zaman kullanmak, sonradan satır eklerken kodu güvende tutar."
+        "en": "[[concept:if-statement|An `if` statement]] runs a block only when its condition is `true`. Add `else` for the other case, and `else if` to check more conditions in order.\n\nIn an `if` / `else if` chain, Java checks the conditions from top to bottom. **Only the first true branch runs**; the rest are skipped.\n\nBraces `{ }` are optional for a single statement, but always using them keeps code safe when you add lines later.",
+        "tr": "[[concept:if-statement|`if`]] ifadesi, bir bloğu yalnızca koşulu `true` olduğunda çalıştırır. Diğer durum için `else`, sırayla başka koşulları denemek için `else if` eklenir.\n\n`if` / `else if` zincirinde Java koşulları yukarıdan aşağıya kontrol eder. **Yalnızca doğru olan ilk dal çalışır**; geri kalanlar atlanır.\n\nTek bir komut için süslü parantez `{ }` zorunlu değildir; ama her zaman kullanmak, sonradan satır eklerken kodu güvende tutar."
       },
       "code": "if (distanceMeters < 1.0) {\n    speed = 0.2;\n} else if (distanceMeters < 3.0) {\n    speed = 0.5;\n} else {\n    speed = 0.8;\n}"
     },
@@ -119,8 +119,8 @@
     {
       "kind": "text",
       "body": {
-        "en": "`switch` picks a branch by value. It works with `int` (and other integer types), `char`, `String` and enums.\n\nIn the classic form with `case 1:`, execution **falls through** into the next case unless you write `break`.\n\nThe arrow form `case 1 ->` (shown in the Java 17 documentation) never falls through. A `switch` can also be an **expression** that produces a value; then it must cover every possible value, usually with `default`.",
-        "tr": "`switch`, bir değere göre dal seçer. `int` (ve diğer tam sayı tipleri), `char`, `String` ve enum tipleriyle çalışır.\n\n`case 1:` biçimindeki klasik kullanımda `break` yazmazsan çalışma bir sonraki case'e **düşer (fall-through)**.\n\nOk biçimi `case 1 ->` (Java 17 belgelerinde anlatılır) hiçbir zaman düşmez. `switch` bir değer üreten **ifade (expression)** olarak da kullanılabilir; bu durumda tüm olası değerleri, genellikle `default` ile, karşılaması gerekir."
+        "en": "[[concept:switch-statement|`switch`]] picks a branch by value. It works with `int`, `short`, `byte`, `char`, `String` and enums, but not with `long`.\n\nIn the classic form with `case 1:`, execution **falls through** into the next case unless you write `break`.\n\nThe arrow form `case 1 ->` (shown in the Java 17 documentation) never falls through. A `switch` can also be an **expression** that produces a value; then it must cover every possible value, usually with `default`.",
+        "tr": "[[concept:switch-statement|`switch`]], bir değere göre dal seçer. `int`, `short`, `byte`, `char`, `String` ve enum tipleriyle çalışır; `long` ile çalışmaz.\n\n`case 1:` biçimindeki klasik kullanımda `break` yazmazsan çalışma bir sonraki case'e **düşer (fall-through)**.\n\nOk biçimi `case 1 ->` (Java 17 belgelerinde anlatılır) hiçbir zaman düşmez. `switch` bir değer üreten **ifade (expression)** olarak da kullanılabilir; bu durumda tüm olası değerleri, genellikle `default` ile, karşılaması gerekir."
       },
       "code": "String action = switch (buttonId) {\n    case 1 -> \"intake\";\n    case 2 -> \"shoot\";\n    default -> \"idle\";\n};"
     },

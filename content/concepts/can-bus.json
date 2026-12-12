@@ -1,0 +1,226 @@
+{
+  "slug": "can-bus",
+  "track": "electronics",
+  "title": {
+    "en": "CAN bus",
+    "tr": "CAN hattı"
+  },
+  "summary": {
+    "en": "The two-wire data network that connects the roboRIO, motor controllers and the power distribution device.",
+    "tr": "roboRIO'yu, motor sürücüleri ve güç dağıtım cihazını birbirine bağlayan iki kablolu veri ağı."
+  },
+  "detail": {
+    "en": "CAN uses two wires: **yellow = CAN High** and **green = CAN Low**. Every device on the bus shares the same pair.\n\nWPILib recommends a **daisy chain**: start at the roboRIO, go into and out of each device, and end at the power distribution device. Both ends of the bus need a 120 Ω termination resistor.",
+    "tr": "CAN iki kablo kullanır: **sarı = CAN High**, **yeşil = CAN Low**. Hattaki her cihaz aynı kablo çiftini paylaşır.\n\nWPILib **zincir (daisy chain)** yapısını önerir: roboRIO'dan başla, her cihaza girip çık ve güç dağıtım cihazında bitir. Hattın iki ucunda da 120 Ω'luk bir sonlandırma direnci gerekir."
+  },
+  "usage": {
+    "en": "Keep yellow to yellow and green to green at every joint. Swapping H and L, a loose joint or missing termination can make devices drop off the bus.",
+    "tr": "Her bağlantıda sarıyı sarıya, yeşili yeşile bağla. H ile L'yi karıştırmak, gevşek bir bağlantı ya da eksik sonlandırma cihazların hattan düşmesine yol açabilir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "roboRIO → motor controller → motor controller → PDH, with the PDH TERM switch ON.",
+        "tr": "roboRIO → motor sürücü → motor sürücü → PDH; PDH'nin TERM anahtarı ON konumunda."
+      }
+    }
+  ],
+  "diagram": {
+    "width": 360,
+    "height": 300,
+    "description": {
+      "en": "CAN daisy chain from the roboRIO through two motor controllers to the PDH. Yellow is CAN H, green is CAN L. 120 ohm termination at both ends: built into the roboRIO, TERM switch ON on the PDH.",
+      "tr": "roboRIO'dan iki motor sürücüden geçerek PDH'ye giden CAN zinciri. Sarı CAN H, yeşil CAN L. İki uçta 120 ohm sonlandırma: roboRIO'da dahili, PDH'de TERM anahtarı ON."
+    },
+    "elements": [
+      {
+        "kind": "text",
+        "x": 180,
+        "y": 16,
+        "text": {
+          "en": "yellow = CAN H, green = CAN L",
+          "tr": "sarı = CAN H, yeşil = CAN L"
+        },
+        "size": "sm",
+        "anchor": "middle"
+      },
+      {
+        "kind": "rect",
+        "x": 80,
+        "y": 28,
+        "width": 200,
+        "height": 54,
+        "tone": "muted",
+        "fill": "soft"
+      },
+      {
+        "kind": "text",
+        "x": 180,
+        "y": 53,
+        "text": {
+          "en": "roboRIO",
+          "tr": "roboRIO"
+        },
+        "anchor": "middle",
+        "bold": true
+      },
+      {
+        "kind": "text",
+        "x": 180,
+        "y": 72,
+        "text": {
+          "en": "120 Ω built in",
+          "tr": "120 Ω dahili"
+        },
+        "size": "sm",
+        "anchor": "middle",
+        "tone": "muted"
+      },
+      {
+        "kind": "line",
+        "x1": 170,
+        "y1": 82,
+        "x2": 170,
+        "y2": 106,
+        "tone": "yellow",
+        "width": 4
+      },
+      {
+        "kind": "line",
+        "x1": 190,
+        "y1": 82,
+        "x2": 190,
+        "y2": 106,
+        "tone": "green",
+        "width": 4
+      },
+      {
+        "kind": "rect",
+        "x": 80,
+        "y": 106,
+        "width": 200,
+        "height": 40,
+        "tone": "default",
+        "fill": "soft"
+      },
+      {
+        "kind": "text",
+        "x": 180,
+        "y": 131,
+        "text": {
+          "en": "Motor controller",
+          "tr": "Motor sürücü"
+        },
+        "anchor": "middle",
+        "bold": true
+      },
+      {
+        "kind": "line",
+        "x1": 170,
+        "y1": 146,
+        "x2": 170,
+        "y2": 170,
+        "tone": "yellow",
+        "width": 4
+      },
+      {
+        "kind": "line",
+        "x1": 190,
+        "y1": 146,
+        "x2": 190,
+        "y2": 170,
+        "tone": "green",
+        "width": 4
+      },
+      {
+        "kind": "rect",
+        "x": 80,
+        "y": 170,
+        "width": 200,
+        "height": 40,
+        "tone": "default",
+        "fill": "soft"
+      },
+      {
+        "kind": "text",
+        "x": 180,
+        "y": 195,
+        "text": {
+          "en": "Motor controller",
+          "tr": "Motor sürücü"
+        },
+        "anchor": "middle",
+        "bold": true
+      },
+      {
+        "kind": "line",
+        "x1": 170,
+        "y1": 210,
+        "x2": 170,
+        "y2": 234,
+        "tone": "yellow",
+        "width": 4
+      },
+      {
+        "kind": "line",
+        "x1": 190,
+        "y1": 210,
+        "x2": 190,
+        "y2": 234,
+        "tone": "green",
+        "width": 4
+      },
+      {
+        "kind": "rect",
+        "x": 80,
+        "y": 234,
+        "width": 200,
+        "height": 54,
+        "tone": "accent",
+        "fill": "soft"
+      },
+      {
+        "kind": "text",
+        "x": 180,
+        "y": 259,
+        "text": {
+          "en": "PDH",
+          "tr": "PDH"
+        },
+        "anchor": "middle",
+        "bold": true
+      },
+      {
+        "kind": "text",
+        "x": 180,
+        "y": 278,
+        "text": {
+          "en": "TERM switch ON",
+          "tr": "TERM anahtarı ON"
+        },
+        "size": "sm",
+        "anchor": "middle",
+        "tone": "muted"
+      }
+    ]
+  },
+  "related": [
+    "can-termination",
+    "roborio",
+    "power-distribution-hub"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/can-wiring-basics.html",
+      "title": "CAN Wiring Basics – WPILib documentation",
+      "accessed": "2026-12-12",
+      "version": "WPILib docs, stable"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-1/intro-to-frc-robot-wiring.html",
+      "title": "Introduction to FRC Robot Wiring – WPILib documentation",
+      "accessed": "2026-12-12",
+      "version": "WPILib docs, stable (2026 KitBot)"
+    }
+  ]
+}

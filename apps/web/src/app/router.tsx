@@ -45,7 +45,7 @@ export const router = createBrowserRouter([
           { path: 'learn/:trackSlug?/:pathSlug?', element: <LearnPage /> },
           {
             path: 'concepts',
-            element: <PlannedPage titleKey="nav.concepts" descriptionKey="pages.concepts.description" phase={5} />,
+            lazy: () => import('../features/concepts/ConceptsPage.tsx').then((module) => ({ Component: module.ConceptsPage })),
           },
           {
             path: 'leaderboard',

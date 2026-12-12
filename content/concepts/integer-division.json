@@ -1,0 +1,48 @@
+{
+  "slug": "integer-division",
+  "track": "software",
+  "title": {
+    "en": "Integer division",
+    "tr": "Tam sayı bölmesi"
+  },
+  "summary": {
+    "en": "When both operands of `/` are `int`, the result is an `int` and the fraction is dropped: `7 / 2` is `3`.",
+    "tr": "`/` işleminin iki işleneni de `int` ise sonuç da `int` olur ve ondalık kısım atılır: `7 / 2` sonucu `3`tür."
+  },
+  "detail": {
+    "en": "Java rounds the result of integer division **toward zero**: `7 / 2` is `3` and `-7 / 2` is `-3`. If at least one operand is a `double`, Java does floating-point division instead: `7 / 2.0` is `3.5`.\n\nThe remainder that integer division drops is what the `%` operator returns: `7 % 2` is `1`.",
+    "tr": "Java tam sayı bölmesinin sonucunu **sıfıra doğru** yuvarlar: `7 / 2` sonucu `3`, `-7 / 2` sonucu `-3`tür. İşlenenlerden en az biri `double` ise Java ondalıklı bölme yapar: `7 / 2.0` sonucu `3.5`tir.\n\nTam sayı bölmesinin attığı kalanı `%` operatörü verir: `7 % 2` sonucu `1`dir."
+  },
+  "usage": {
+    "en": "This is a classic source of silent bugs in calculations such as ratios or averages: the code compiles but gives a wrong, rounded result. Make one operand a `double` when you need the fraction.",
+    "tr": "Bu, oran ya da ortalama gibi hesaplarda klasik bir sessiz hata kaynağıdır: kod derlenir ama yanlış, yuvarlanmış bir sonuç verir. Ondalık kısım gerekiyorsa işlenenlerden birini `double` yap."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Same numbers, different results.",
+        "tr": "Aynı sayılar, farklı sonuçlar."
+      },
+      "code": "int a = 7 / 2;        // 3\ndouble b = 7 / 2;     // 3.0: the int result is converted after dividing\ndouble c = 7 / 2.0;   // 3.5"
+    }
+  ],
+  "related": [
+    "int-type",
+    "double-type",
+    "remainder-operator"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op1.html",
+      "title": "Assignment, Arithmetic, and Unary Operators – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html",
+      "title": "The Java Language Specification, Chapter 15: Expressions",
+      "accessed": "2026-12-12",
+      "version": "Java SE 17"
+    }
+  ]
+}

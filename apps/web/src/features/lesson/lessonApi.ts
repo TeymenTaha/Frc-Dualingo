@@ -1,6 +1,7 @@
 import type { AnswerResultDto, LessonPlayDto, SubmitAnswerInput } from '@frc/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '../../lib/apiClient.ts';
+import { conceptsQueryKey } from '../concepts/conceptsApi.ts';
 import { learnQueryKey } from '../learn/learnApi.ts';
 
 /**
@@ -25,8 +26,14 @@ export function useSubmitAnswer(attemptId: string) {
     mutationFn: (input: SubmitAnswerInput) =>
       apiRequest<AnswerResultDto>('POST', `/attempts/${encodeURIComponent(attemptId)}/answers`, input),
     onSuccess: async (answer) => {
-      // Completion changes unlock state everywhere on the Learn page.
-      if (answer.result) await queryClient.invalidateQueries({ queryKey: learnQueryKey });
+      // Completion changes unlock state everywhere on the Learn page, and marks the lesson's
+      // concepts as seen.
+      if (answer.result) {
+        await Promise.all([
+          queryClient.invalidateQueries({ queryKey: learnQueryKey }),
+          queryClient.invalidateQueries({ queryKey: conceptsQueryKey }),
+        ]);
+      }
     },
   });
 }

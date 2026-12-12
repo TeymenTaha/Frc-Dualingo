@@ -1,0 +1,173 @@
+{
+  "slug": "main-breaker",
+  "track": "electronics",
+  "title": {
+    "en": "Main breaker (120 A)",
+    "tr": "Ana devre kesici (120 A)"
+  },
+  "summary": {
+    "en": "The single 120 A circuit breaker in the main power path; it is how the robot is turned on and off.",
+    "tr": "Ana güç hattındaki tek 120 A devre kesici; robot bununla açılıp kapatılır."
+  },
+  "detail": {
+    "en": "The main power path (R609) has exactly one 120 A main breaker between the SB connector and the power distribution device. It protects the whole robot and is its power switch.\n\nR612 requires it to be **quickly and safely accessible from outside the robot**: not under an access panel, and not on, under or right next to moving parts. Clearly labelling its location is strongly recommended.",
+    "tr": "Ana güç hattında (R609) SB konnektörü ile güç dağıtım cihazı arasında tam olarak bir tane 120 A ana kesici bulunur. Bütün robotu korur ve robotun güç anahtarıdır.\n\nR612, kesicinin **robotun dışından hızlıca ve güvenle erişilebilir** olmasını ister: bir erişim kapağının altında olmamalı; hareketli parçaların üstünde, altında ya da hemen yanında bulunmamalıdır. Yerinin açıkça etiketlenmesi şiddetle önerilir."
+  },
+  "usage": {
+    "en": "Field staff and team members must be able to turn the robot off fast. Plan the breaker's location early in the design, not after the robot is built.",
+    "tr": "Saha görevlileri ve takım üyeleri robotu hızla kapatabilmelidir. Kesicinin yerini robot yapıldıktan sonra değil, tasarımın başında planla."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A breaker mounted under the bellypan next to a drive wheel breaks R612: it is neither easy to reach nor away from moving parts.",
+        "tr": "Alt plakanın altına, bir sürüş tekerleğinin yanına monte edilmiş kesici R612'ye aykırıdır: ne kolay erişilir ne de hareketli parçalardan uzaktır."
+      }
+    }
+  ],
+  "diagram": {
+    "width": 360,
+    "height": 280,
+    "description": {
+      "en": "Main power path from top to bottom: battery, Anderson SB connector, 120 A main breaker, power distribution device, connected with 6 AWG or larger copper wire.",
+      "tr": "Yukarıdan aşağıya ana güç hattı: akü, Anderson SB konnektör, 120 A ana kesici, güç dağıtım cihazı; 6 AWG veya daha kalın bakır kabloyla bağlı."
+    },
+    "elements": [
+      {
+        "kind": "rect",
+        "x": 80,
+        "y": 10,
+        "width": 200,
+        "height": 40,
+        "tone": "muted",
+        "fill": "soft"
+      },
+      {
+        "kind": "text",
+        "x": 180,
+        "y": 35,
+        "text": {
+          "en": "Battery",
+          "tr": "Akü"
+        },
+        "anchor": "middle",
+        "bold": true
+      },
+      {
+        "kind": "line",
+        "x1": 180,
+        "y1": 50,
+        "x2": 180,
+        "y2": 76,
+        "tone": "red",
+        "width": 4,
+        "arrow": true
+      },
+      {
+        "kind": "rect",
+        "x": 80,
+        "y": 78,
+        "width": 200,
+        "height": 40,
+        "tone": "default",
+        "fill": "soft"
+      },
+      {
+        "kind": "text",
+        "x": 180,
+        "y": 103,
+        "text": {
+          "en": "Anderson SB",
+          "tr": "Anderson SB"
+        },
+        "anchor": "middle",
+        "bold": true
+      },
+      {
+        "kind": "line",
+        "x1": 180,
+        "y1": 118,
+        "x2": 180,
+        "y2": 144,
+        "tone": "red",
+        "width": 4,
+        "arrow": true
+      },
+      {
+        "kind": "rect",
+        "x": 80,
+        "y": 146,
+        "width": 200,
+        "height": 40,
+        "tone": "danger",
+        "fill": "soft"
+      },
+      {
+        "kind": "text",
+        "x": 180,
+        "y": 171,
+        "text": {
+          "en": "120 A main breaker",
+          "tr": "120 A ana kesici"
+        },
+        "anchor": "middle",
+        "bold": true
+      },
+      {
+        "kind": "line",
+        "x1": 180,
+        "y1": 186,
+        "x2": 180,
+        "y2": 212,
+        "tone": "red",
+        "width": 4,
+        "arrow": true
+      },
+      {
+        "kind": "rect",
+        "x": 80,
+        "y": 214,
+        "width": 200,
+        "height": 40,
+        "tone": "accent",
+        "fill": "soft"
+      },
+      {
+        "kind": "text",
+        "x": 180,
+        "y": 239,
+        "text": {
+          "en": "PDH / PDP",
+          "tr": "PDH / PDP"
+        },
+        "anchor": "middle",
+        "bold": true
+      },
+      {
+        "kind": "text",
+        "x": 180,
+        "y": 272,
+        "text": {
+          "en": "6 AWG or larger copper",
+          "tr": "6 AWG veya daha kalın bakır"
+        },
+        "size": "sm",
+        "anchor": "middle",
+        "tone": "muted"
+      }
+    ]
+  },
+  "related": [
+    "anderson-sb-connector",
+    "power-distribution-hub",
+    "sla-battery"
+  ],
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.6 Power Distribution",
+      "accessed": "2026-12-12",
+      "version": "2026 season (REBUILT), manual version TU22"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "slug": "anderson-sb-connector",
+  "track": "electronics",
+  "title": {
+    "en": "Anderson SB connector",
+    "tr": "Anderson SB konnektör"
+  },
+  "summary": {
+    "en": "The connector between the battery and the rest of the main power path; the 2026 rules allow a single pair.",
+    "tr": "Akü ile ana güç hattının geri kalanı arasındaki konnektör; 2026 kuralları tek bir çifte izin verir."
+  },
+  "detail": {
+    "en": "In the main power path (R609) the battery connects through **a single pair of Anderson SB connectors**. Batteries supplied by FIRST come with a red or pink SB50.\n\nThe connector is what lets the team swap batteries quickly between matches without touching any other wiring.",
+    "tr": "Ana güç hattında (R609) akü, **tek bir çift Anderson SB konnektörü** üzerinden bağlanır. FIRST'ün verdiği akülerde kırmızı veya pembe bir SB50 takılı gelir.\n\nBu konnektör, takımın maçlar arasında başka hiçbir kabloya dokunmadan aküyü hızla değiştirebilmesini sağlar."
+  },
+  "usage": {
+    "en": "Battery swaps happen at the SB connector. Pull on the connector housing, not the wires, and inspect it for damage: it carries the whole robot's current.",
+    "tr": "Akü değişimi SB konnektöründen yapılır. Kabloları değil, konnektör gövdesini tutarak çek ve hasar olup olmadığını kontrol et: robotun tüm akımı buradan geçer."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Order in the main power path: battery → SB connector → 120 A main breaker → power distribution device.",
+        "tr": "Ana güç hattındaki sıra: akü → SB konnektör → 120 A ana kesici → güç dağıtım cihazı."
+      }
+    }
+  ],
+  "diagram": {
+    "width": 360,
+    "height": 280,
+    "description": {
+      "en": "Main power path from top to bottom: battery, Anderson SB connector, 120 A main breaker, power distribution device, connected with 6 AWG or larger copper wire.",
+      "tr": "Yukarıdan aşağıya ana güç hattı: akü, Anderson SB konnektör, 120 A ana kesici, güç dağıtım cihazı; 6 AWG veya daha kalın bakır kabloyla bağlı."
+    },
+    "elements": [
+      {
+        "kind": "rect",
+        "x": 80,
+        "y": 10,
+        "width": 200,
+        "height": 40,
+        "tone": "muted",
+        "fill": "soft"
+      },
+      {
+        "kind": "text",
+        "x": 180,
+        "y": 35,
+        "text": {
+          "en": "Battery",
+          "tr": "Akü"
+        },
+        "anchor": "middle",
+        "bold": true
+      },
+      {
+        "kind": "line",
+        "x1": 180,
+        "y1": 50,
+        "x2": 180,
+        "y2": 76,
+        "tone": "red",
+        "width": 4,
+        "arrow": true
+      },
+      {
+        "kind": "rect",
+        "x": 80,
+        "y": 78,
+        "width": 200,
+        "height": 40,
+        "tone": "default",
+        "fill": "soft"
+      },
+      {
+        "kind": "text",
+        "x": 180,
+        "y": 103,
+        "text": {
+          "en": "Anderson SB",
+          "tr": "Anderson SB"
+        },
+        "anchor": "middle",
+        "bold": true
+      },
+      {
+        "kind": "line",
+        "x1": 180,
+        "y1": 118,
+        "x2": 180,
+        "y2": 144,
+        "tone": "red",
+        "width": 4,
+        "arrow": true
+      },
+      {
+        "kind": "rect",
+        "x": 80,
+        "y": 146,
+        "width": 200,
+        "height": 40,
+        "tone": "danger",
+        "fill": "soft"
+      },
+      {
+        "kind": "text",
+        "x": 180,
+        "y": 171,
+        "text": {
+          "en": "120 A main breaker",
+          "tr": "120 A ana kesici"
+        },
+        "anchor": "middle",
+        "bold": true
+      },
+      {
+        "kind": "line",
+        "x1": 180,
+        "y1": 186,
+        "x2": 180,
+        "y2": 212,
+        "tone": "red",
+        "width": 4,
+        "arrow": true
+      },
+      {
+        "kind": "rect",
+        "x": 80,
+        "y": 214,
+        "width": 200,
+        "height": 40,
+        "tone": "accent",
+        "fill": "soft"
+      },
+      {
+        "kind": "text",
+        "x": 180,
+        "y": 239,
+        "text": {
+          "en": "PDH / PDP",
+          "tr": "PDH / PDP"
+        },
+        "anchor": "middle",
+        "bold": true
+      },
+      {
+        "kind": "text",
+        "x": 180,
+        "y": 272,
+        "text": {
+          "en": "6 AWG or larger copper",
+          "tr": "6 AWG veya daha kalın bakır"
+        },
+        "size": "sm",
+        "anchor": "middle",
+        "tone": "muted"
+      }
+    ]
+  },
+  "related": [
+    "sla-battery",
+    "main-breaker",
+    "wire-gauge"
+  ],
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.6 Power Distribution",
+      "accessed": "2026-12-12",
+      "version": "2026 season (REBUILT), manual version TU22"
+    }
+  ]
+}

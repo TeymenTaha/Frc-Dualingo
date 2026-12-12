@@ -1,0 +1,45 @@
+{
+  "slug": "box-tube",
+  "track": "mechanical",
+  "title": {
+    "en": "Box tube",
+    "tr": "Kutu profil"
+  },
+  "summary": {
+    "en": "Hollow rectangular aluminum tube, such as 2×1\" or 1×1\", with 1/16\" or 1/8\" walls; the backbone of most FRC frames.",
+    "tr": "2×1\" ya da 1×1\" gibi, 1/16\" veya 1/8\" et kalınlıklı içi boş dikdörtgen alüminyum profil; FRC şasilerinin çoğunun omurgası."
+  },
+  "detail": {
+    "en": "FRC vendors sell aluminum box tube in sizes such as 2×1\" and 1×1\", with **1/16\"** or **1/8\"** walls. Thicker walls are stronger and heavier.\n\nFor the outer frame tubes of a drivetrain, the FRCDesign handbook calls **1/8\" walls** best practice. Thin sheet, by contrast, is used mostly for supports such as gussets and bellypans.",
+    "tr": "FRC tedarikçileri 2×1\" ve 1×1\" gibi ölçülerde, **1/16\"** veya **1/8\"** et kalınlıklı alüminyum kutu profil satar. Kalın et daha sağlam ama daha ağırdır.\n\nFRCDesign el kitabı, sürüş sisteminin dış şasi profilleri için **1/8\" et kalınlığını** en iyi uygulama sayar. İnce sac ise daha çok köşebent (gusset) ve alt plaka (bellypan) gibi destekler için kullanılır."
+  },
+  "usage": {
+    "en": "Choose the wall by where the tube sits: the outer drivetrain frame takes hits from other robots, so it gets 1/8\" walls; lighter structure inside the robot can often use 1/16\".",
+    "tr": "Et kalınlığını profilin konumuna göre seç: dış sürüş şasisi diğer robotlardan darbe alır, bu yüzden 1/8\" et kullanılır; robotun içindeki daha hafif yapılar çoğu zaman 1/16\" ile yetinebilir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Outer drivetrain rail: 2×1\" tube with a 1/8\" wall.",
+        "tr": "Dış sürüş şasisi: 1/8\" et kalınlıklı 2×1\" kutu profil."
+      }
+    }
+  ],
+  "related": [
+    "aluminum-6061",
+    "blind-rivet"
+  ],
+  "sources": [
+    {
+      "url": "https://www.frcdesign.org/design-handbook/structure/materials/",
+      "title": "Materials – FRCDesign.org Design Handbook (community reference)",
+      "accessed": "2026-12-12",
+      "version": "Accessed 2026"
+    },
+    {
+      "url": "https://andymark.com/am-3214-6",
+      "title": "Aluminium Box Tube Extrusion – AndyMark",
+      "accessed": "2026-12-12"
+    }
+  ]
+}

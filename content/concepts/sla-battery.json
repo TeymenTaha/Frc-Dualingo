@@ -1,0 +1,47 @@
+{
+  "slug": "sla-battery",
+  "track": "electronics",
+  "title": {
+    "en": "Robot battery (SLA)",
+    "tr": "Robot aküsü (SLA)"
+  },
+  "summary": {
+    "en": "The only legal robot power source in the 2026 rules: one non-spillable 12 V sealed lead acid battery of 17–18.2 Ah.",
+    "tr": "2026 kurallarında robot için tek yasal güç kaynağı: 17–18,2 Ah kapasiteli, sızdırmaz, 12 V'luk tek bir kapalı kurşun asit akü."
+  },
+  "detail": {
+    "en": "R601 of the 2026 game manual allows a single non-spillable **sealed lead acid (SLA)** battery with a nominal voltage of 12 V. A battery is always energized: WPILib notes it can briefly deliver over 180 A, and a short across its terminals causes a dangerous arc.\n\nThe rules require fully insulated terminals (R607) and a battery secured so it cannot come loose, even if the robot tips over (R606).",
+    "tr": "2026 oyun kılavuzunun R601 kuralı, nominal gerilimi 12 V olan, sızdırmaz tek bir **kapalı kurşun asit (SLA)** aküye izin verir. Akü her zaman enerjilidir: WPILib, kısa süreliğine 180 A'in üzerinde akım verebildiğini belirtir; kutupları arasındaki kısa devre tehlikeli bir ark oluşturur.\n\nKurallar kutupların tamamen yalıtılmasını (R607) ve akünün, robot devrilse bile yerinden çıkmayacak şekilde sabitlenmesini (R606) ister."
+  },
+  "usage": {
+    "en": "Treat every battery as live. Carry it by its body or handle, never by its cables. Check its voltage before a match: WPILib says a fully charged battery reads about 12.7–13.5 V with no load, and an idle robot showing 12.5 V needs a fresh battery.",
+    "tr": "Her aküyü enerjili kabul et. Gövdesinden ya da tutamağından taşı, asla kablolarından tutma. Maçtan önce gerilimini kontrol et: WPILib'e göre tam dolu akü yüksüzken yaklaşık 12,7–13,5 V gösterir; boşta 12,5 V gösteren bir robota yeni akü takılmalıdır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Before a match the idle robot shows 12.4 V: swap the battery and put this one on the charger.",
+        "tr": "Maçtan önce boşta duran robot 12,4 V gösteriyor: aküyü değiştir ve bunu şarja tak."
+      }
+    }
+  ],
+  "related": [
+    "anderson-sb-connector",
+    "main-breaker",
+    "brownout"
+  ],
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.6 Power Distribution",
+      "accessed": "2026-12-12",
+      "version": "2026 season (REBUILT), manual version TU22"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/robot-battery.html",
+      "title": "Robot Battery Basics – WPILib documentation",
+      "accessed": "2026-12-12",
+      "version": "WPILib docs, stable (2026)"
+    }
+  ]
+}

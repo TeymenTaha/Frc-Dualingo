@@ -5,6 +5,7 @@ import { Spinner } from '../../components/ui/Spinner.tsx';
 import { useErrorMessage } from '../../i18n/useErrorMessage.ts';
 import { useTranslation } from '../../i18n/useTranslation.ts';
 import { ApiError } from '../../lib/apiClient.ts';
+import { ConceptCardProvider } from '../concepts/ConceptCardProvider.tsx';
 import { LessonPlayer } from './LessonPlayer.tsx';
 import { useLessonAttempt } from './lessonApi.ts';
 import styles from './LessonPlayerPage.module.css';
@@ -46,5 +47,10 @@ export function LessonPlayerPage() {
     );
   }
 
-  return <LessonPlayer key={attempt.data.attemptId} lesson={attempt.data} onPracticeAgain={() => setRun((value) => value + 1)} />;
+  // Leaving for another lesson from a card would abandon this attempt, so cards show no lesson links.
+  return (
+    <ConceptCardProvider lessonLinks={false}>
+      <LessonPlayer key={attempt.data.attemptId} lesson={attempt.data} onPracticeAgain={() => setRun((value) => value + 1)} />
+    </ConceptCardProvider>
+  );
 }

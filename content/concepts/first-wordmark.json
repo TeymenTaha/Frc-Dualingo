@@ -1,0 +1,46 @@
+{
+  "slug": "first-wordmark",
+  "track": "pr",
+  "title": {
+    "en": "Writing the FIRST name",
+    "tr": "FIRST adını yazmak"
+  },
+  "summary": {
+    "en": "FIRST is always written in capital letters and italics, with ® after its first use, never plural or possessive and never joined to other words.",
+    "tr": "FIRST her zaman büyük harflerle ve italik yazılır; ilk kullanımda ® eklenir, çoğul ya da iyelik ekiyle kullanılmaz ve başka kelimelere bitiştirilmez."
+  },
+  "detail": {
+    "en": "Registered FIRST teams may use FIRST word marks and logos to identify their own team and activities, for example \"FIRST® Robotics Competition Wonderbots\", without asking FIRST in advance. When writing the name:\n\n- Always **capital letters and italics**, with no other characters such as periods.\n- Add **®** after FIRST the first time it appears in a document.\n- Not plural or possessive (not \"FIRST's\"), and not joined to other words (not \"UtahFIRST\").",
+    "tr": "Kayıtlı FIRST takımları, kendi takımlarını ve etkinliklerini tanıtmak için FIRST adını ve logolarını önceden FIRST'ten izin almadan kullanabilir; örneğin \"FIRST® Robotics Competition Wonderbots\". Adı yazarken:\n\n- Her zaman **büyük harflerle ve italik**; nokta gibi başka karakterler eklenmez.\n- Bir belgede ilk geçtiği yerde FIRST'ten sonra **®** eklenir.\n- Çoğul veya iyelik ekiyle kullanılmaz (İngilizcede \"FIRST's\" yazılmaz) ve başka kelimelere bitiştirilmez (\"UtahFIRST\" yazılmaz)."
+  },
+  "usage": {
+    "en": "Check every press release, sponsor letter and social media post. Logo files are used as they are: no recoloring, rotating, stretching or cropping, and no added team name or graphics.",
+    "tr": "Her basın bülteninde, sponsor mektubunda ve sosyal medya paylaşımında kontrol et. Logo dosyaları olduğu gibi kullanılır: yeniden renklendirme, döndürme, esnetme ya da kırpma yapılmaz; takım adı veya başka bir grafik eklenmez."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Correct: \"Our team competes in FIRST® Robotics Competition.\" Not: \"First Robotics\", \"F.I.R.S.T.\" or \"FIRST's robots\".",
+        "tr": "Doğru: \"Takımımız FIRST® Robotics Competition'da yarışıyor.\" Yanlış: \"First Robotics\", \"F.I.R.S.T.\" ya da \"FIRST's robots\"."
+      }
+    }
+  ],
+  "related": [
+    "logo-clear-space",
+    "team-brand"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/about/policy/first-brand-guidelines.pdf",
+      "title": "FIRST Branding & Design Guidelines",
+      "accessed": "2026-12-12",
+      "version": "Accessed 2026"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/about/policy/ip-policy-trademarks-copyrighted-materials-first-lego.pdf",
+      "title": "Policy on the Use of FIRST Trademarks and Copyrighted Materials",
+      "accessed": "2026-12-12",
+      "version": "rev. 04/19/25"
+    }
+  ]
+}

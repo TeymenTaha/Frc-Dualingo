@@ -1,0 +1,45 @@
+{
+  "slug": "aluminum-6061",
+  "track": "mechanical",
+  "title": {
+    "en": "6061-T6 aluminum",
+    "tr": "6061-T6 alüminyum"
+  },
+  "summary": {
+    "en": "The most common aluminum alloy in FRC: strong and easy to machine. 7075 is used where more strength is needed.",
+    "tr": "FRC'de en yaygın alüminyum alaşımı: sağlam ve işlemesi kolay. Daha fazla dayanım gereken yerlerde 7075 kullanılır."
+  },
+  "detail": {
+    "en": "Most FRC robots are built mainly from aluminum. The FRCDesign handbook names **6061-T6** as the most common alloy because it is both strong and easy to machine; **7075** is chosen where higher loads need more strength.\n\nIts density is about **2.70 g/cm³** (Alliance 6061-T6 data sheet). Knowing it lets you estimate a part's weight before you make it.",
+    "tr": "FRC robotlarının çoğu ağırlıklı olarak alüminyumdan yapılır. FRCDesign el kitabı, hem sağlam hem işlemesi kolay olduğu için **6061-T6**'yı en yaygın alaşım olarak gösterir; daha yüksek yüklerin daha fazla dayanım gerektirdiği yerlerde **7075** seçilir.\n\nYoğunluğu yaklaşık **2,70 g/cm³**'tür (Alliance 6061-T6 veri sayfası). Bunu bilmek, bir parçanın ağırlığını yapmadan önce tahmin etmeni sağlar."
+  },
+  "usage": {
+    "en": "Aluminum is bought as box tube and sheet. A part's mass is its volume times the density, which is how you estimate weight before cutting anything.",
+    "tr": "Alüminyum kutu profil ve sac olarak alınır. Bir parçanın kütlesi hacmi ile yoğunluğunun çarpımıdır; bir şey kesmeden önce ağırlığı bu şekilde tahmin edersin."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A 200 × 100 × 3.2 mm plate: 64 cm³ × 2.70 g/cm³ ≈ 172.8 g.",
+        "tr": "200 × 100 × 3,2 mm'lik bir plaka: 64 cm³ × 2,70 g/cm³ ≈ 172,8 g."
+      }
+    }
+  ],
+  "related": [
+    "box-tube",
+    "polycarbonate"
+  ],
+  "sources": [
+    {
+      "url": "https://www.frcdesign.org/design-handbook/structure/materials/",
+      "title": "Materials – FRCDesign.org Design Handbook (community reference)",
+      "accessed": "2026-12-12",
+      "version": "Accessed 2026"
+    },
+    {
+      "url": "https://www.allianceorg.com/pdfs/alumext/6061t6.pdf",
+      "title": "Aluminum 6061-T6 data sheet – Alliance LLC",
+      "accessed": "2026-12-12"
+    }
+  ]
+}

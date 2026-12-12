@@ -1,4 +1,6 @@
 import type { Locale, LocalizedText } from '../i18n/locales.ts';
+import type { ConceptExample } from '../content/conceptSchema.ts';
+import type { Diagram } from '../content/diagramSchema.ts';
 import type { ExerciseView } from '../exercises/registry.ts';
 import type { XpReason } from '../gamification/xpRules.ts';
 import type { DailyGoalXp, ValidationCode } from '../validation/fields.ts';
@@ -159,4 +161,44 @@ export interface AnswerResultDto {
   explanation: LocalizedText;
   /** Set when this answer completed the lesson. */
   result: LessonResultDto | null;
+}
+
+/** The user's relation to a concept: marked as learned, met in a completed lesson, or neither. */
+export type ConceptStatus = 'learned' | 'seen' | 'new';
+
+export interface ConceptLessonDto {
+  slug: string;
+  title: LocalizedText;
+  trackSlug: string;
+  pathSlug: string;
+  /** Whether the user can open the lesson now (track selected and lesson not locked). */
+  status: ProgressStatus | 'unavailable';
+}
+
+/** List entry for the Learned Concepts page. */
+export interface ConceptSummaryDto {
+  slug: string;
+  trackSlug: string;
+  title: LocalizedText;
+  summary: LocalizedText;
+  status: ConceptStatus;
+  /** When the user marked it as learned. */
+  learnedAt: string | null;
+  /** The first lesson (in curriculum order) that introduces the concept. */
+  introducedIn: Omit<ConceptLessonDto, 'status'> | null;
+}
+
+/** A knowledge card. */
+export interface ConceptDto extends Omit<ConceptSummaryDto, 'introducedIn'> {
+  track: TrackDto;
+  detail: LocalizedText;
+  usage: LocalizedText;
+  examples: ConceptExample[];
+  diagram: Diagram | null;
+  related: { slug: string; title: LocalizedText }[];
+  introducedIn: ConceptLessonDto | null;
+}
+
+export interface ConceptListDto {
+  concepts: ConceptSummaryDto[];
 }

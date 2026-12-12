@@ -1,0 +1,46 @@
+{
+  "slug": "remainder-operator",
+  "track": "software",
+  "title": {
+    "en": "Remainder operator (`%`)",
+    "tr": "Kalan operatörü (`%`)"
+  },
+  "summary": {
+    "en": "`%` gives the remainder of a division: `17 % 5` is `2`.",
+    "tr": "`%` bir bölmenin kalanını verir: `17 % 5` sonucu `2`dir."
+  },
+  "detail": {
+    "en": "`a % b` is what is left over after dividing `a` by `b` as whole numbers. Like `*` and `/`, it is applied before `+` and `-`.",
+    "tr": "`a % b`, `a` sayısı `b`ye tam sayı olarak bölündükten sonra artan değerdir. `*` ve `/` gibi, `+` ve `-`den önce uygulanır."
+  },
+  "usage": {
+    "en": "A common use is checking whether a number divides evenly, for example `count % 2 == 0` is `true` for even numbers.",
+    "tr": "Yaygın bir kullanım, bir sayının tam bölünüp bölünmediğini kontrol etmektir: örneğin `count % 2 == 0`, çift sayılar için `true` olur."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Remainders and an even-number check.",
+        "tr": "Kalanlar ve çift sayı kontrolü."
+      },
+      "code": "int r = 17 % 5;              // 2\nboolean even = 8 % 2 == 0;   // true"
+    }
+  ],
+  "related": [
+    "integer-division"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op1.html",
+      "title": "Assignment, Arithmetic, and Unary Operators – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/operators.html",
+      "title": "Operators – The Java Tutorials (precedence table)",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    }
+  ]
+}

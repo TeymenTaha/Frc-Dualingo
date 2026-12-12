@@ -1,0 +1,48 @@
+{
+  "slug": "boolean-type",
+  "track": "software",
+  "title": {
+    "en": "`boolean`",
+    "tr": "`boolean`"
+  },
+  "summary": {
+    "en": "A type with only two values, `true` and `false`; used for flags and conditions.",
+    "tr": "Yalnızca iki değeri olan tip: `true` ve `false`. Bayraklar ve koşullar için kullanılır."
+  },
+  "detail": {
+    "en": "Comparison operators such as `==` and `<` produce a `boolean`, and logical operators (`&&`, `||`, `!`) combine booleans. An `if` statement runs its block only when its condition is `true`.",
+    "tr": "`==` ve `<` gibi karşılaştırma operatörleri bir `boolean` üretir; mantıksal operatörler (`&&`, `||`, `!`) boolean değerleri birleştirir. `if` ifadesi bloğunu yalnızca koşulu `true` olduğunda çalıştırır."
+  },
+  "usage": {
+    "en": "Robot state is full of yes/no questions: is a game piece loaded, is the robot enabled, has a limit switch been pressed. Names that read like questions (`hasGamePiece`, `isEnabled`) make conditions easy to read.",
+    "tr": "Robotun durumu evet/hayır sorularıyla doludur: oyun parçası yüklü mü, robot etkin mi, limit anahtarına basıldı mı? Soru gibi okunan isimler (`hasGamePiece`, `isEnabled`) koşulları kolay okunur yapar."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A flag used in a condition.",
+        "tr": "Bir koşulda kullanılan bayrak."
+      },
+      "code": "boolean hasGamePiece = true;\nif (hasGamePiece) {\n  shooter.shoot();\n}"
+    }
+  ],
+  "related": [
+    "primitive-type",
+    "logical-operators",
+    "if-statement"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html",
+      "title": "Primitive Data Types – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html",
+      "title": "Equality, Relational, and Conditional Operators – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    }
+  ]
+}

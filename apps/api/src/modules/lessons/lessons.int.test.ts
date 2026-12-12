@@ -62,7 +62,7 @@ describe('POST /api/lessons/:lessonSlug/attempts', () => {
       'true-false',
       'code-ordering',
     ]);
-    expect(lesson.blocks[0]).toEqual({ kind: 'text', body: { en: 'Intro', tr: 'Intro (tr)' }, code: 'int x = 1;' });
+    expect(lesson.blocks[0]).toEqual({ kind: 'text', body: { en: 'Intro to [[concept:variable|variables]]', tr: 'Intro to [[concept:variable|variables]] (tr)' }, code: 'int x = 1;' });
     const payload = JSON.stringify(lesson.blocks);
     expect(payload).not.toContain('"correct"');
     expect(payload).not.toContain('"explanation"');

@@ -1,0 +1,46 @@
+{
+  "slug": "string-type",
+  "track": "software",
+  "title": {
+    "en": "`String`",
+    "tr": "`String`"
+  },
+  "summary": {
+    "en": "Text in double quotes. `String` is a class, not a primitive type.",
+    "tr": "Çift tırnak içindeki metin. `String` bir sınıftır, ilkel tip değildir."
+  },
+  "detail": {
+    "en": "A `String` holds a sequence of characters written between double quotes: `\"auto\"`. A single character is a different type, `char`, and uses single quotes: `'A'`.\n\nBecause `String` is a class, its name starts with an uppercase letter, unlike the primitive types.",
+    "tr": "`String`, çift tırnak arasında yazılan karakter dizisini tutar: `\"auto\"`. Tek bir karakter ise farklı bir tiptir (`char`) ve tek tırnakla yazılır: `'A'`.\n\n`String` bir sınıf olduğu için adı, ilkel tiplerin aksine büyük harfle başlar."
+  },
+  "usage": {
+    "en": "Robot code uses strings for names and labels: autonomous routine names, messages and values shown on the dashboard.",
+    "tr": "Robot kodu adlar ve etiketler için string kullanır: otonom rutin adları, mesajlar ve gösterge panelinde görünen değerler."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Double quotes for text, single quotes for one character.",
+        "tr": "Metin için çift tırnak, tek karakter için tek tırnak."
+      },
+      "code": "String routine = \"two-piece\";\nchar grade = 'A';"
+    }
+  ],
+  "related": [
+    "primitive-type"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html",
+      "title": "Primitive Data Types – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/variablesummary.html",
+      "title": "Summary of Variables – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    }
+  ]
+}

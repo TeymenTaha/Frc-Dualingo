@@ -1,4 +1,4 @@
-import type { LessonFile } from '@frc/shared';
+import type { ConceptFile, LessonFile } from '@frc/shared';
 import type { ContentBundle } from '../../modules/content/contentBundle.ts';
 
 const text = (en: string, tr = `${en} (tr)`) => ({ en, tr });
@@ -15,7 +15,7 @@ export function lessonB1(): LessonFile {
     slug: 'b-1',
     sources: [{ url: 'https://docs.wpilib.org/', title: 'WPILib docs', accessed: '2026-12-12' }],
     blocks: [
-      { kind: 'text', body: text('Intro'), code: 'int x = 1;' },
+      { kind: 'text', body: text('Intro to [[concept:variable|variables]]'), code: 'int x = 1;' },
       {
         kind: 'exercise',
         exercise: {
@@ -92,5 +92,21 @@ export function contentFixture(): ContentBundle {
       },
       { file: { slug: 'pr', sortOrder: 4, name: text('PR', 'PR'), description: text('Talk'), paths: [] }, paths: [], lessons: [] },
     ],
+    concepts: [conceptFixture('variable', ['integer']), conceptFixture('integer', ['variable'])],
+  };
+}
+
+/** A minimal knowledge card in the software track. */
+export function conceptFixture(slug: string, related: string[] = []): ConceptFile {
+  return {
+    slug,
+    track: 'software',
+    title: text(slug),
+    summary: text(`${slug} summary`),
+    detail: text(`${slug} detail`),
+    usage: text(`${slug} usage`),
+    examples: [{ text: text(`${slug} example`), code: 'int x = 1;' }],
+    related,
+    sources: [{ url: 'https://docs.oracle.com/javase/tutorial/', title: 'The Java Tutorials', accessed: '2026-12-12' }],
   };
 }

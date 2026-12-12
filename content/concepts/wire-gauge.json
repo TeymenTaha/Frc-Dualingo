@@ -1,0 +1,40 @@
+{
+  "slug": "wire-gauge",
+  "track": "electronics",
+  "title": {
+    "en": "Wire gauge (AWG)",
+    "tr": "Kablo kesiti (AWG)"
+  },
+  "summary": {
+    "en": "AWG numbers give wire size: a smaller number is a thicker wire. The 2026 main power path needs 6 AWG (16 mm²) copper or larger.",
+    "tr": "AWG numaraları kablo kalınlığını verir: küçük numara daha kalın kablo demektir. 2026 ana güç hattı 6 AWG (16 mm²) veya daha kalın bakır kablo ister."
+  },
+  "detail": {
+    "en": "AWG (American Wire Gauge) is a numbering system where **smaller numbers mean thicker wire**. Thicker wire carries more current with less voltage drop and heating.\n\nR609 requires the battery, SB connector, main breaker and power distribution device to be connected with **6 AWG (16 mm²) copper wire or larger**.",
+    "tr": "AWG (American Wire Gauge), **numara küçüldükçe kablonun kalınlaştığı** bir numaralandırma sistemidir. Kalın kablo daha fazla akımı daha az gerilim düşümü ve ısınmayla taşır.\n\nR609, akü, SB konnektör, ana kesici ve güç dağıtım cihazının **6 AWG (16 mm²) veya daha kalın bakır kabloyla** bağlanmasını ister."
+  },
+  "usage": {
+    "en": "Use the thick 6 AWG wire for the whole main power path. Branch circuits from the power distribution device use thinner wire sized for their own breaker or fuse; check the game manual for the exact minimums.",
+    "tr": "Ana güç hattının tamamında kalın 6 AWG kablo kullan. Güç dağıtım cihazından çıkan devreler, kendi sigortalarına uygun daha ince kablolar kullanır; tam alt sınırlar için oyun kılavuzuna bak."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "8 AWG is thinner than 6 AWG, so it is not allowed for the main power path.",
+        "tr": "8 AWG, 6 AWG'den incedir; bu yüzden ana güç hattında kullanılamaz."
+      }
+    }
+  ],
+  "related": [
+    "main-breaker",
+    "anderson-sb-connector"
+  ],
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.6 Power Distribution",
+      "accessed": "2026-12-12",
+      "version": "2026 season (REBUILT), manual version TU22"
+    }
+  ]
+}

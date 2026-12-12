@@ -1,7 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { parseInline, parseMarkdown } from './markdown.ts';
+import { inlineText, parseInline, parseMarkdown } from './markdown.ts';
 
 describe('parseInline', () => {
+  it('extracts plain text from inline markdown', () => {
+    expect(inlineText('Sabit (`final`) and **bold [[concept:x|`int`]]**')).toBe('Sabit (final) and bold int');
+  });
+
+  it('allows inline code inside concept references', () => {
+    expect(parseInline('A [[concept:int-type|`int`]] value')).toEqual([
+      { type: 'text', value: 'A ' },
+      { type: 'concept', slug: 'int-type', children: [{ type: 'code', value: 'int' }] },
+      { type: 'text', value: ' value' },
+    ]);
+  });
+
   it('parses code, strong and concept references', () => {
     expect(parseInline('Use `int` for **whole [[concept:integer|numbers]]**.')).toEqual([
       { type: 'text', value: 'Use ' },
@@ -11,7 +23,7 @@ describe('parseInline', () => {
         type: 'strong',
         children: [
           { type: 'text', value: 'whole ' },
-          { type: 'concept', slug: 'integer', text: 'numbers' },
+          { type: 'concept', slug: 'integer', children: [{ type: 'text', value: 'numbers' }] },
         ],
       },
       { type: 'text', value: '.' },

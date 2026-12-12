@@ -35,7 +35,7 @@ describe('importContent', () => {
       include: { exercises: { orderBy: { sortOrder: 'asc' } } },
     });
     expect(lesson.body).toEqual([
-      { kind: 'text', body: { en: 'Intro', tr: 'Intro (tr)' }, code: 'int x = 1;' },
+      { kind: 'text', body: { en: 'Intro to [[concept:variable|variables]]', tr: 'Intro to [[concept:variable|variables]] (tr)' }, code: 'int x = 1;' },
       { kind: 'exercise', key: 'pick' },
       { kind: 'exercise', key: 'judge' },
       { kind: 'exercise', key: 'order' },
@@ -61,7 +61,7 @@ describe('importContent', () => {
     const summary = await importContent(ctx.prisma, resolveContent(contentFixture()));
     const after = await ctx.prisma.lesson.findMany({ orderBy: { slug: 'asc' } });
     expect(after.map((lesson) => lesson.id)).toEqual(before.map((lesson) => lesson.id));
-    expect(summary.archived).toEqual({ paths: 0, stages: 0, lessons: 0, exercises: 0 });
+    expect(summary.archived).toEqual({ paths: 0, stages: 0, lessons: 0, exercises: 0, concepts: 0 });
     expect(summary).toMatchObject({ lessonBodies: 1, exercises: 3 });
   });
 

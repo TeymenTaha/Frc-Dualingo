@@ -1,0 +1,48 @@
+{
+  "slug": "double-type",
+  "track": "software",
+  "title": {
+    "en": "`double`",
+    "tr": "`double`"
+  },
+  "summary": {
+    "en": "A 64-bit floating-point type for decimal numbers; the usual choice for distances and speeds.",
+    "tr": "Ondalıklı sayılar için 64 bitlik kayan nokta tipi; mesafe ve hız için olağan seçim."
+  },
+  "detail": {
+    "en": "`double` stores numbers with a fraction part, like `0.5` or `3.75`. If at least one operand of a division is a `double`, Java does floating-point division and keeps the fraction: `7 / 2.0` is `3.5`.",
+    "tr": "`double`, `0.5` ya da `3.75` gibi ondalık kısmı olan sayıları tutar. Bir bölmenin işlenenlerinden en az biri `double` ise Java ondalıklı bölme yapar ve ondalık kısmı korur: `7 / 2.0` sonucu `3.5`tir."
+  },
+  "usage": {
+    "en": "Measurements in robot code are usually `double`: distances, angles, speeds and motor outputs such as `0.5` for half power.",
+    "tr": "Robot kodundaki ölçümler genellikle `double` olur: mesafeler, açılar, hızlar ve yarım güç için `0.5` gibi motor çıkışları."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Decimal values and floating-point division.",
+        "tr": "Ondalıklı değerler ve ondalıklı bölme."
+      },
+      "code": "double speed = 0.5;\ndouble angle = 37.5;\ndouble ratio = 7 / 2.0;  // 3.5"
+    }
+  ],
+  "related": [
+    "primitive-type",
+    "int-type",
+    "integer-division"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html",
+      "title": "Primitive Data Types – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op1.html",
+      "title": "Assignment, Arithmetic, and Unary Operators – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    }
+  ]
+}

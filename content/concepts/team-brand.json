@@ -1,0 +1,46 @@
+{
+  "slug": "team-brand",
+  "track": "pr",
+  "title": {
+    "en": "Team brand",
+    "tr": "Takım markası"
+  },
+  "summary": {
+    "en": "How people recognize a team: number and name, logo, colors, fonts and the overall look of the robot, shirts, pit and social media.",
+    "tr": "İnsanların bir takımı nasıl tanıdığı: numara ve ad, logo, renkler, yazı tipleri ve robotun, tişörtlerin, pit alanının ve sosyal medyanın genel görünümü."
+  },
+  "detail": {
+    "en": "A brand is more than a logo: it is everything that makes the team recognizable and consistent. FIRST treats this as part of the competition experience and links an **Imagery Worksheet** (from the Compass Alliance) in its team management resources to help teams define their identity.",
+    "tr": "Marka bir logodan fazlasıdır: takımı tanınır ve tutarlı yapan her şeydir. FIRST bunu yarışma deneyiminin bir parçası olarak görür ve takım yönetimi kaynaklarında, takımların kimliklerini belirlemesine yardım eden bir **Imagery Worksheet** (Compass Alliance hazırlamıştır) paylaşır."
+  },
+  "usage": {
+    "en": "General communication practice (not a FIRST rule): write the brand basics down in one shared place, such as the logo files, exact color codes and fonts, so every member produces materials that match.",
+    "tr": "Genel iletişim pratiği (FIRST kuralı değildir): markanın temel öğelerini, yani logo dosyalarını, tam renk kodlarını ve yazı tiplerini ortak bir yerde yazılı tut; böylece her üye birbiriyle uyumlu materyaller hazırlar."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A shared folder with logo files, the team's two hex color codes and its font: the poster, shirt and slides all match.",
+        "tr": "Logo dosyaları, takımın iki renk kodu ve yazı tipini içeren ortak bir klasör: afiş, tişört ve sunum birbiriyle uyumlu olur."
+      }
+    }
+  ],
+  "related": [
+    "imagery-award",
+    "first-wordmark"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/awards",
+      "title": "Awards – FIRST Robotics Competition",
+      "accessed": "2026-12-12",
+      "version": "Accessed 2026"
+    },
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/team-management-resources",
+      "title": "Team Management Resources – FIRST Robotics Competition (Imagery Worksheet)",
+      "accessed": "2026-12-12",
+      "version": "Accessed 2026"
+    }
+  ]
+}

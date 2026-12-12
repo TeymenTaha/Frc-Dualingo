@@ -1,0 +1,49 @@
+{
+  "slug": "primitive-type",
+  "track": "software",
+  "title": {
+    "en": "Primitive type",
+    "tr": "İlkel (primitive) tip"
+  },
+  "summary": {
+    "en": "One of Java's eight built-in value types, such as `int`, `double` and `boolean`. `String` is a class, not a primitive.",
+    "tr": "Java'nın yerleşik sekiz değer tipinden biri; `int`, `double` ve `boolean` gibi. `String` bir sınıftır, ilkel tip değildir."
+  },
+  "detail": {
+    "en": "Every variable has a **type** that decides which values it can hold. Java has eight primitive types: `byte`, `short`, `int`, `long`, `float`, `double`, `boolean` and `char`.\n\nPrimitive type names are written in lowercase. Class types such as `String` start with an uppercase letter.",
+    "tr": "Her değişkenin hangi değerleri tutabileceğini belirleyen bir **tipi** vardır. Java'da sekiz ilkel tip bulunur: `byte`, `short`, `int`, `long`, `float`, `double`, `boolean` ve `char`.\n\nİlkel tiplerin adları küçük harfle yazılır. `String` gibi sınıf tipleri büyük harfle başlar."
+  },
+  "usage": {
+    "en": "Almost all robot code uses four types: `int` for counts and IDs, `double` for measurements, `boolean` for yes/no states and `String` for text such as names shown on the dashboard.",
+    "tr": "Robot kodlarının neredeyse hepsi dört tip kullanır: sayılar ve kimlikler için `int`, ölçümler için `double`, evet/hayır durumları için `boolean` ve gösterge panelinde görünen adlar gibi metinler için `String`."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "The four types you meet most often.",
+        "tr": "En sık karşılaşacağın dört tip."
+      },
+      "code": "int canId = 5;\ndouble distanceMeters = 1.25;\nboolean hasGamePiece = false;\nString mode = \"auto\";  // a class, not a primitive"
+    }
+  ],
+  "related": [
+    "int-type",
+    "double-type",
+    "boolean-type",
+    "string-type"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html",
+      "title": "Primitive Data Types – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/variablesummary.html",
+      "title": "Summary of Variables – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    }
+  ]
+}

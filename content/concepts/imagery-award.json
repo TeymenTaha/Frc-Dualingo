@@ -1,0 +1,39 @@
+{
+  "slug": "imagery-award",
+  "track": "pr",
+  "title": {
+    "en": "Imagery Award",
+    "tr": "Imagery Award"
+  },
+  "summary": {
+    "en": "A FIRST Robotics Competition award that celebrates outstanding visual integration of the machine and the team's appearance.",
+    "tr": "Robot ile takım görünümünün görsel olarak üstün biçimde bütünleşmesini ödüllendiren FIRST Robotics Competition ödülü."
+  },
+  "detail": {
+    "en": "The Imagery Award looks at the team and its robot together: does the machine's look match the team's shirts, pit and materials? It rewards a consistent, recognizable identity rather than a single nice logo.",
+    "tr": "Imagery Award takımı ve robotunu birlikte değerlendirir: robotun görünümü takımın tişörtleri, pit alanı ve materyalleriyle uyumlu mu? Tek bir güzel logoyu değil, tutarlı ve tanınır bir kimliği ödüllendirir."
+  },
+  "usage": {
+    "en": "A team brand written down early in the season makes this possible: the robot's colors and markings can be planned together with the shirts and pit.",
+    "tr": "Sezonun başında yazıya geçirilmiş bir takım markası bunu mümkün kılar: robotun renkleri ve işaretleri, tişörtler ve pit alanıyla birlikte planlanabilir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Robot panels, team shirts and pit banner all use the same two colors and logo.",
+        "tr": "Robot panelleri, takım tişörtleri ve pit pankartı aynı iki rengi ve logoyu kullanıyor."
+      }
+    }
+  ],
+  "related": [
+    "team-brand"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/awards",
+      "title": "Awards – FIRST Robotics Competition",
+      "accessed": "2026-12-12",
+      "version": "Accessed 2026"
+    }
+  ]
+}

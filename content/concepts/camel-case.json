@@ -1,0 +1,41 @@
+{
+  "slug": "camel-case",
+  "track": "software",
+  "title": {
+    "en": "camelCase",
+    "tr": "camelCase"
+  },
+  "summary": {
+    "en": "The Java naming convention for variables: start lowercase and capitalize each following word, as in `armAngle`.",
+    "tr": "Java'da değişken adları için kullanılan yazım alışkanlığı: küçük harfle başla, sonraki her kelimenin ilk harfini büyük yaz; `armAngle` gibi."
+  },
+  "detail": {
+    "en": "Variable names are case-sensitive: `speed` and `Speed` are two different variables. A name starts with a letter and cannot be a keyword such as `int` or `class`.\n\nBy convention, ordinary variables use camelCase and full words instead of cryptic abbreviations. Underscores are reserved for constants, which are written in UPPER_CASE.",
+    "tr": "Değişken adları büyük/küçük harfe duyarlıdır: `speed` ve `Speed` iki farklı değişkendir. İsim bir harfle başlar ve `int` ya da `class` gibi bir anahtar kelime olamaz.\n\nAlışkanlık olarak sıradan değişkenler camelCase ile ve anlaşılmaz kısaltmalar yerine tam kelimelerle yazılır. Alt çizgi, BÜYÜK_HARFLE yazılan sabitlere bırakılır."
+  },
+  "usage": {
+    "en": "Following the convention makes code from different team members look the same, and it is what WPILib examples and most Java code use, so names are easy to read at a glance.",
+    "tr": "Bu alışkanlığa uymak, farklı takım üyelerinin yazdığı kodun aynı görünmesini sağlar. WPILib örnekleri ve Java kodlarının çoğu da böyle yazılır; isimler bir bakışta okunur."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Conventional names, and names to avoid.",
+        "tr": "Alışkanlığa uyan isimler ve kaçınılması gerekenler."
+      },
+      "code": "double armAngle;      // good\nint currentGear;      // good\ndouble arm_angle;     // underscore: not for ordinary variables\ndouble aa;            // cryptic abbreviation"
+    }
+  ],
+  "related": [
+    "variable",
+    "final-constant"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/variables.html",
+      "title": "Variables – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    }
+  ]
+}

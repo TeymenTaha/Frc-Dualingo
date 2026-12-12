@@ -1,0 +1,40 @@
+{
+  "slug": "blind-rivet",
+  "track": "mechanical",
+  "title": {
+    "en": "Blind (pop) rivet",
+    "tr": "Kör (pop) perçin"
+  },
+  "summary": {
+    "en": "A permanent fastener installed from one side, ideal for joining plates to tube; 3/16\" is the most common size in FRC.",
+    "tr": "Tek taraftan takılan kalıcı bağlantı elemanı; plakaları profile bağlamak için ideal. FRC'de en yaygın boyut 3/16\"tir."
+  },
+  "detail": {
+    "en": "Because a blind rivet is set from one side, it can join a plate to a tube whose inside you cannot reach. A rivet must match the total thickness it clamps, its **grip range**.\n\nRivets are permanent, light and fast, but they weaken under vibration and are poor in shear. The FRCDesign handbook recommends including **at least one bolt** in any riveted structural joint.",
+    "tr": "Kör perçin tek taraftan takıldığı için içine ulaşamadığın bir profile plaka bağlayabilir. Perçin, sıktığı toplam kalınlığa, yani **sıkma aralığına (grip range)** uygun olmalıdır.\n\nPerçinler kalıcı, hafif ve hızlıdır; ama titreşimde zayıflar ve kesme kuvvetine karşı iyi değildir. FRCDesign el kitabı, perçinli her yapısal bağlantıda **en az bir cıvata** kullanmayı önerir."
+  },
+  "usage": {
+    "en": "Rivets are popular for gussets and plates on box tube. Pick the grip range from the combined thickness of the parts, and keep a bolt in structural joints.",
+    "tr": "Perçinler kutu profil üzerindeki köşebent ve plakalar için yaygındır. Sıkma aralığını parçaların toplam kalınlığına göre seç ve yapısal bağlantılarda bir cıvata bulundur."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A gusset joining two frame tubes: several 3/16\" rivets plus one #10-32 bolt.",
+        "tr": "İki şasi profilini birleştiren bir köşebent: birkaç 3/16\"lik perçin ve bir #10-32 cıvata."
+      }
+    }
+  ],
+  "related": [
+    "box-tube",
+    "thread-size"
+  ],
+  "sources": [
+    {
+      "url": "https://www.frcdesign.org/design-handbook/structure/fasteners/",
+      "title": "Fasteners – FRCDesign.org Design Handbook (community reference)",
+      "accessed": "2026-12-12",
+      "version": "Accessed 2026"
+    }
+  ]
+}

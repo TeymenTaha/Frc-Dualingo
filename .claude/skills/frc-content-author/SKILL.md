@@ -12,7 +12,7 @@ You write learning content for FIRST Robotics Competition students. Accuracy mat
 - Source files: `content/tracks/<track>/...` (tracks: `software`, `mechanical`, `electronics`, `pr`). Lesson bodies live in `content/tracks/<track>/lessons/<lesson-slug>.json`; see `content/README.md`.
 - Schemas are the source of truth for file shape: `packages/shared/src/content/` (lesson file: `lessonSchema.ts`) and `packages/shared/src/exercises/types/<type>.ts`. Read them before writing; never guess a field.
 - Validate with the content importer (`npm run content:check`, available from Phase 2). Content that fails validation is not done.
-- Concepts are shared records (`content/concepts/<slug>.json`). Before creating a concept, search for an existing slug and reuse it. Never duplicate a concept for a different lesson.
+- Concepts are shared records (`content/concepts/<slug>.json`). Before creating a concept, search for an existing slug and reuse it. Never duplicate a concept for a different lesson. The shape is `conceptSchema.ts` (title, summary, detail, usage, examples, optional diagram, related, sources). Reference concepts only in lesson text blocks: `[[concept:slug|text]]` (inline code allowed in the text, bold goes outside the brackets).
 
 Lesson markdown supports paragraphs, `-`/`1.` lists, fenced code, `inline code`, **bold** and concept links only (no italics or headings). Answer options and feedback render inline markdown, so wrap code in backticks. Typed answers (`fill-blanks` without a bank, `output-prediction` with `accepted`) are compared case-insensitively after trimming, so accepted values must be language-neutral (numbers, code, identifiers).
 

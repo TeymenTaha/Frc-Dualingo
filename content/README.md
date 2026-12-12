@@ -8,6 +8,7 @@ Source of truth for tracks, paths, stages and lessons. Imported into the databas
 tracks/<track>/track.json         track metadata and ordered path slugs
 tracks/<track>/paths/<path>.json  path with stages and lesson outlines
 tracks/<track>/lessons/<lesson>.json  lesson body: sources, text blocks and exercises
+concepts/<concept>.json           knowledge card shared by every lesson that mentions it
 ```
 
 Rules (enforced by the importer):
@@ -25,5 +26,9 @@ Rules (enforced by the importer):
 - Diagrams (in `hotspot`, `numeric`, `sequence`, `scenario` and the `board` of `wiring`) use the
   declarative shapes in `packages/shared/src/content/diagramSchema.ts`; coordinates are in the
   diagram's own units and regions/components must lie inside it.
+- Concepts (`packages/shared/src/content/conceptSchema.ts`) belong to one track and list `related`
+  concept slugs. Lessons reference them as `[[concept:slug|text]]` **only in text blocks** (exercise
+  options are buttons); the text may contain `code` but not bold. Unknown slugs are rejected. The
+  first lesson in curriculum order that references a concept is shown as where it was introduced.
 - Lessons without a content file are shown as "in preparation" and block progress past them.
 - Removing an item archives it instead of deleting it, so user progress is preserved.

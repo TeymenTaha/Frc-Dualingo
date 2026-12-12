@@ -1,0 +1,46 @@
+{
+  "slug": "brownout",
+  "track": "electronics",
+  "title": {
+    "en": "Brownout",
+    "tr": "Brownout"
+  },
+  "summary": {
+    "en": "When battery voltage drops too low, the roboRIO disables motor outputs to keep itself running.",
+    "tr": "Akü gerilimi çok düştüğünde roboRIO, kendisi çalışmaya devam edebilsin diye motor çıkışlarını kapatır."
+  },
+  "detail": {
+    "en": "Voltage drops while motors pull current. Below a threshold the roboRIO enters **brownout**: it disables outputs and the Driver Station shows \"Voltage Brownout\".\n\nWPILib gives the threshold as **6.3 V on the roboRIO 1.0**. On the **roboRIO 2.0 the default is 6.75 V** and it can be changed in code.",
+    "tr": "Motorlar akım çektikçe gerilim düşer. Bir eşiğin altında roboRIO **brownout** durumuna geçer: çıkışları kapatır ve Driver Station'da \"Voltage Brownout\" yazar.\n\nWPILib eşiği **roboRIO 1.0'da 6,3 V** olarak verir. **roboRIO 2.0'da varsayılan değer 6,75 V'tur** ve kodla değiştirilebilir."
+  },
+  "usage": {
+    "en": "A robot that suddenly stops driving during a hard push may be browning out. Start matches with a charged battery and keep an eye on current draw: many motors accelerating at once pull the voltage down.",
+    "tr": "Sert bir itişme sırasında aniden duran bir robot brownout yaşıyor olabilir. Maçlara dolu bir aküyle başla ve akım çekişini takip et: aynı anda hızlanan çok sayıda motor gerilimi aşağı çeker."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "During a pushing match the voltage dips to 6.5 V: a roboRIO 2.0 with the default threshold disables its outputs, a roboRIO 1.0 does not yet.",
+        "tr": "İtişme sırasında gerilim 6,5 V'a düşüyor: varsayılan eşikteki bir roboRIO 2.0 çıkışlarını kapatır, roboRIO 1.0 henüz kapatmaz."
+      }
+    }
+  ],
+  "related": [
+    "sla-battery",
+    "roborio"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/roborio-info/roborio-brownouts.html",
+      "title": "roboRIO Brownout and Understanding Current Draw – WPILib documentation",
+      "accessed": "2026-12-12",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/robot-battery.html",
+      "title": "Robot Battery Basics – WPILib documentation",
+      "accessed": "2026-12-12",
+      "version": "WPILib docs, stable (2026)"
+    }
+  ]
+}

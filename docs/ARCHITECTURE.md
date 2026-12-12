@@ -29,6 +29,7 @@ Status: approved baseline (Phase 0). Update this document whenever an architectu
 | D21 | Lesson readiness | A lesson is playable only once it has at least one active exercise. Outlined lessons without content show "in preparation" and block progression past them. |
 | D22 | Diagrams | Exercise diagrams are authored declaratively in content JSON (`packages/shared/src/content/diagramSchema.ts`: rect, circle, line, path, text with semantic tones) and rendered by React as SVG. No raw SVG/HTML is ever injected, labels stay bilingual, colors follow the light/dark theme, and interactive parts (hotspot regions, wiring ports) are real HTML buttons laid over the picture for keyboard and screen-reader access. |
 | D23 | Drag and drop | dnd-kit (`@dnd-kit/core`, `sortable`) is used for reordering lists, dragging bank tokens into blanks and drawing wires. Every drag interaction also has a tap/keyboard path (arrow buttons, tap-to-place, tap-to-connect), and dnd-kit announcements are localized. |
+| D24 | Knowledge concepts | Concepts are shared, content-managed records (`content/concepts/<slug>.json`, `conceptSchema.ts`). Lessons link to them only from text blocks with `[[concept:slug|text]]`; the importer derives `LessonConcept` rows from those references, so the "introduced in" lesson is the first one in curriculum order. A concept is *learned* only when the user marks it (self-reported, no XP, reversible) and *seen* when the user completed a lesson that references it (derived, not stored). Cards open in a native modal `<dialog>` (side panel on wide screens, bottom sheet on phones); inside the lesson player they show no lesson links, so a card never abandons an attempt. The Learned Concepts list is filtered and searched on the client, since it is bounded by the user's own progress. |
 
 ## 2. Repository layout
 
@@ -111,6 +112,7 @@ Achievement(criteria JSONB), UserAchievement, Notification
 - All routes are under `/api`. Errors always use `ApiErrorBody` (`packages/shared/src/api/types.ts`): a stable `code` plus optional per-field `ValidationCode`s, which the web app translates.
 - Input is validated in the route with the shared zod schemas (`parseInput`); services receive validated data.
 - Lessons: `POST /api/lessons/:lessonSlug/attempts` starts an attempt and returns the lesson blocks with exercise views (`LESSON_LOCKED`, `LESSON_NOT_READY`); `POST /api/attempts/:attemptId/answers` grades one answer (`ATTEMPT_CLOSED`, `ALREADY_ANSWERED`, `INVALID_ANSWER`) and returns the explanation, plus the lesson result with granted XP when the attempt completes.
+- Concepts: `GET /api/concepts/:conceptSlug` (knowledge card with the user's status, related concepts and the introducing lesson with its unlock status), `GET /api/me/concepts` (concepts the user learned or met in completed lessons), `PUT` / `DELETE /api/me/concepts/:conceptSlug` (mark or unmark as learned; idempotent).
 - Learning: `GET /api/learn/tracks/:trackSlug` (paths + status/progress + current path), `GET /api/learn/paths/:pathSlug` (stages and lesson nodes with `locked | available | completed`), `PUT /api/me/active-track`.
 - Integration tests (`*.int.test.ts`) run against a real PostgreSQL database named by `TEST_DATABASE_URL`; unit tests (`*.test.ts`) need no database.
 
@@ -121,9 +123,9 @@ Achievement(criteria JSONB), UserAchievement, Notification
 | 0 ✅ | Monorepo, TypeScript, ESLint, Vitest, Vite web shell (tokens, i18n, AppShell, routing), Fastify API with health check |
 | 1 ✅ | Prisma + PostgreSQL, auth (register/login/logout/session), onboarding (tracks, team number, daily goal), basic profile, TanStack Query |
 | 2 ✅ | Content schemas, importer, sample path per track, Track Selector, vertical path map, server-side unlock logic |
-| 3 | Exercise engine core + lesson player + server-side grading, completion and XP (text and code exercise types) |
-| 4 | Visual exercise types (dnd-kit, declarative diagrams): numeric, hotspot, sequence (assembly/process order), branching scenario, wiring; drag and drop for ordering and token blanks |
-| 5 | Knowledge cards, learned concepts page |
+| 3 ✅ | Exercise engine core + lesson player + server-side grading, completion and XP (text and code exercise types) |
+| 4 ✅ | Visual exercise types (dnd-kit, declarative diagrams): numeric, hotspot, sequence (assembly/process order), branching scenario, wiring; drag and drop for ordering and token blanks |
+| 5 ✅ | Knowledge cards (side panel / bottom sheet), learned and seen concepts page with search and track filter, concepts for all lessons with content |
 | 6 | Streaks, daily goal, achievements, dashboard |
 | 7 | Friends, weekly leaderboards (friends, team, global) |
 | 8 | Notifications, settings polish, accessibility and responsive audit, E2E tests |

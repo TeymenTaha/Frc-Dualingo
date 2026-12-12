@@ -1,0 +1,46 @@
+{
+  "slug": "nylock-nut",
+  "track": "mechanical",
+  "title": {
+    "en": "Nylon-insert lock nut (nylock)",
+    "tr": "Naylon halkalı kilitli somun (nylock)"
+  },
+  "summary": {
+    "en": "A nut with a nylon ring that grips the threads, so it resists loosening from vibration; the preferred nut for most FRC joints.",
+    "tr": "Dişleri kavrayan naylon halkalı somun; titreşimle gevşemeye direnir. Çoğu FRC bağlantısı için tercih edilen somundur."
+  },
+  "detail": {
+    "en": "The nylon insert deforms around the bolt's threads and adds friction, so the nut does not back off under vibration the way a plain nut can.\n\nRobots vibrate constantly while driving and colliding, which is why the nylock is the default nut for most FRC joints.",
+    "tr": "Naylon halka cıvatanın dişlerinin çevresinde şekil alır ve sürtünme ekler; böylece somun, düz bir somunun gevşeyebileceği gibi titreşimle gevşemez.\n\nRobotlar sürüş ve çarpışmalar sırasında sürekli titreşir; nylock'ın çoğu FRC bağlantısında varsayılan somun olmasının nedeni budur."
+  },
+  "usage": {
+    "en": "Use nylocks on bolted joints, including where threadlocker is not allowed, such as polycarbonate parts.",
+    "tr": "Cıvatalı bağlantılarda nylock kullan; polikarbonat parçalar gibi diş sabitleyicinin kullanılamadığı yerler de buna dahildir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A #10-32 bolt through two plates, finished with a #10-32 nylock.",
+        "tr": "İki plakadan geçen #10-32 cıvata, #10-32 nylock somunla sıkılmış."
+      }
+    }
+  ],
+  "related": [
+    "thread-size",
+    "threadlocker",
+    "polycarbonate"
+  ],
+  "sources": [
+    {
+      "url": "https://www.frcdesign.org/design-handbook/structure/fasteners/",
+      "title": "Fasteners – FRCDesign.org Design Handbook (community reference)",
+      "accessed": "2026-12-12",
+      "version": "Accessed 2026"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/structure/hardware",
+      "title": "REV ION Build System Hardware and Tools – REV Robotics documentation",
+      "accessed": "2026-12-12"
+    }
+  ]
+}

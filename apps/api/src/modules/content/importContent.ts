@@ -23,7 +23,8 @@ export interface ImportSummary {
   /** Lessons with a playable body. */
   lessonBodies: number;
   exercises: number;
-  archived: { paths: number; stages: number; lessons: number; exercises: number };
+  concepts: number;
+  archived: { paths: number; stages: number; lessons: number; exercises: number; concepts: number };
 }
 
 /**
@@ -52,6 +53,7 @@ export async function importContent(prisma: PrismaClient, content: ResolvedConte
       const pathIds = new Map<string, string>();
       const stageSlugs: string[] = [];
       const lessonSlugs: string[] = [];
+      const lessonIds = new Map<string, string>();
       for (const path of content.paths) {
         const trackId = trackIds.get(path.trackSlug);
         if (!trackId) throw new Error(`Track ${path.trackSlug} was not imported`);
@@ -105,6 +107,7 @@ export async function importContent(prisma: PrismaClient, content: ResolvedConte
               select: { id: true },
             });
             lessonSlugs.push(lesson.slug);
+            lessonIds.set(lesson.slug, lessonRow.id);
 
             const exercises = file ? exercisesOf(file) : [];
             for (const [exerciseIndex, exercise] of exercises.entries()) {
@@ -137,6 +140,54 @@ export async function importContent(prisma: PrismaClient, content: ResolvedConte
         ),
       });
 
+      // Concepts after lessons: lesson links need both ids.
+      const conceptIds = new Map<string, string>();
+      for (const concept of content.concepts) {
+        const trackId = trackIds.get(concept.track);
+        if (!trackId) throw new Error(`Track ${concept.track} was not imported`);
+        const conceptData = {
+          trackId,
+          title: concept.title,
+          summary: concept.summary,
+          detail: concept.detail,
+          usage: concept.usage,
+          examples: concept.examples,
+          diagram: concept.diagram ?? Prisma.DbNull,
+          sources: concept.sources,
+          archivedAt: null,
+        };
+        const row = await tx.concept.upsert({
+          where: { slug: concept.slug },
+          create: { slug: concept.slug, ...conceptData },
+          update: conceptData,
+          select: { id: true },
+        });
+        conceptIds.set(concept.slug, row.id);
+      }
+      const conceptId = (slug: string) => {
+        const id = conceptIds.get(slug);
+        if (!id) throw new Error(`Concept ${slug} was not imported`);
+        return id;
+      };
+      // Relations and lesson links are derived data: fully replaced from content.
+      await tx.conceptRelation.deleteMany({});
+      await tx.conceptRelation.createMany({
+        data: content.concepts.flatMap((concept) =>
+          concept.related.map((related, index) => ({
+            conceptId: conceptId(concept.slug),
+            relatedId: conceptId(related),
+            sortOrder: index + 1,
+          })),
+        ),
+      });
+      await tx.lessonConcept.deleteMany({});
+      await tx.lessonConcept.createMany({
+        data: [...content.lessonConcepts].flatMap(([lessonSlug, slugs]) => {
+          const lessonId = lessonIds.get(lessonSlug);
+          return lessonId ? slugs.map((slug, index) => ({ lessonId, conceptId: conceptId(slug), sortOrder: index + 1 })) : [];
+        }),
+      });
+
       const now = new Date();
       const archived = {
         paths: (
@@ -154,6 +205,12 @@ export async function importContent(prisma: PrismaClient, content: ResolvedConte
             data: { archivedAt: now },
           })
         ).count,
+        concepts: (
+          await tx.concept.updateMany({
+            where: { slug: { notIn: [...conceptIds.keys()] }, archivedAt: null },
+            data: { archivedAt: now },
+          })
+        ).count,
       };
 
       return {
@@ -163,6 +220,7 @@ export async function importContent(prisma: PrismaClient, content: ResolvedConte
         lessons: lessonSlugs.length,
         lessonBodies: bodies.size,
         exercises: exerciseCount,
+        concepts: conceptIds.size,
         archived: { ...archived, exercises: archivedExercises },
       };
     },

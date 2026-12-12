@@ -24,7 +24,7 @@ async function main(command: string | undefined): Promise<void> {
   const exercises = content.lessonFiles.flatMap((file) => file.blocks.filter((block) => block.kind === 'exercise')).length;
   console.log(
     `Content OK: ${content.tracks.length} tracks, ${content.paths.length} paths, ${lessons} lessons ` +
-      `(${content.lessonFiles.length} with content, ${exercises} exercises).`,
+      `(${content.lessonFiles.length} with content, ${exercises} exercises), ${content.concepts.length} concepts.`,
   );
   if (command === 'check') return;
 
@@ -32,7 +32,7 @@ async function main(command: string | undefined): Promise<void> {
   try {
     const summary = await importContent(prisma, content);
     console.log(
-      `Imported. Archived: ${summary.archived.paths} paths, ${summary.archived.stages} stages, ${summary.archived.lessons} lessons, ${summary.archived.exercises} exercises.`,
+      `Imported. Archived: ${summary.archived.paths} paths, ${summary.archived.stages} stages, ${summary.archived.lessons} lessons, ${summary.archived.exercises} exercises, ${summary.archived.concepts} concepts.`,
     );
   } finally {
     await prisma.$disconnect();

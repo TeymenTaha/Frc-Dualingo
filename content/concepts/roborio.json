@@ -1,0 +1,53 @@
+{
+  "slug": "roborio",
+  "track": "electronics",
+  "title": {
+    "en": "roboRIO",
+    "tr": "roboRIO"
+  },
+  "summary": {
+    "en": "The robot controller that runs the team's code and talks to devices on the CAN bus.",
+    "tr": "Takımın kodunu çalıştıran ve CAN hattındaki cihazlarla haberleşen robot denetleyicisi."
+  },
+  "detail": {
+    "en": "The roboRIO runs the robot program and sends commands to motor controllers. It is where the CAN bus starts in WPILib's recommended daisy chain, and it has a 120 Ω termination resistor built in.\n\nIn WPILib's 2026 wiring guide it is powered from one of the PDH's low-current channels (20–22) with a 10 A fuse. When the voltage drops too far it browns out to protect itself.",
+    "tr": "roboRIO robot programını çalıştırır ve motor sürücülere komut gönderir. WPILib'in önerdiği zincir yapısında CAN hattı roboRIO'dan başlar; roboRIO'da 120 Ω'luk sonlandırma direnci dahili olarak bulunur.\n\nWPILib'in 2026 kablolama rehberinde PDH'nin düşük akım kanallarından (20–22) birinden, 10 A sigortayla beslenir. Gerilim çok düşerse kendini korumak için brownout durumuna geçer."
+  },
+  "usage": {
+    "en": "Because it is the robot's brain, its power must be reliable: give it its own protected low-current channel rather than sharing a motor circuit.",
+    "tr": "Robotun beyni olduğu için gücü güvenilir olmalıdır: bir motor devresini paylaşmak yerine ona kendi korumalı düşük akım kanalını ver."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "roboRIO 1.0 browns out at 6.3 V; roboRIO 2.0 at 6.75 V by default.",
+        "tr": "roboRIO 1.0, 6,3 V'ta; roboRIO 2.0 varsayılan olarak 6,75 V'ta brownout durumuna geçer."
+      }
+    }
+  ],
+  "related": [
+    "can-bus",
+    "brownout",
+    "power-distribution-hub"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-1/intro-to-frc-robot-wiring.html",
+      "title": "Introduction to FRC Robot Wiring – WPILib documentation",
+      "accessed": "2026-12-12",
+      "version": "WPILib docs, stable (2026 KitBot)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/can-wiring-basics.html",
+      "title": "CAN Wiring Basics – WPILib documentation",
+      "accessed": "2026-12-12",
+      "version": "WPILib docs, stable"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/roborio-info/roborio-brownouts.html",
+      "title": "roboRIO Brownout and Understanding Current Draw – WPILib documentation",
+      "accessed": "2026-12-12",
+      "version": "WPILib docs, stable (2026)"
+    }
+  ]
+}

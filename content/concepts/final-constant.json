@@ -1,0 +1,41 @@
+{
+  "slug": "final-constant",
+  "track": "software",
+  "title": {
+    "en": "Constant (`final`)",
+    "tr": "Sabit (`final`)"
+  },
+  "summary": {
+    "en": "A value that never changes is marked `final`; constants are named in UPPER_CASE with underscores, like `MAX_SPEED`.",
+    "tr": "Hiç değişmeyecek bir değer `final` ile işaretlenir; sabitler alt çizgili BÜYÜK_HARFLE adlandırılır, `MAX_SPEED` gibi."
+  },
+  "detail": {
+    "en": "A `final` variable gets its value once. Trying to assign it again is a compile error, so the compiler protects the value for you.\n\nThe naming convention makes constants stand out in code: `MAX_SPEED`, `WHEEL_DIAMETER`.",
+    "tr": "`final` bir değişken değerini bir kez alır. Ona yeniden değer atamaya çalışmak derleme hatasıdır; yani değeri derleyici korur.\n\nİsimlendirme alışkanlığı sabitlerin kodda hemen fark edilmesini sağlar: `MAX_SPEED`, `WHEEL_DIAMETER`."
+  },
+  "usage": {
+    "en": "Robot code is full of fixed numbers: speed limits, CAN IDs, wheel sizes. Giving each one a named constant means it is defined in one place and is easy to find and change.",
+    "tr": "Robot kodu sabit sayılarla doludur: hız sınırları, CAN kimlikleri, tekerlek ölçüleri. Her birine isimli bir sabit vermek, değerin tek bir yerde tanımlanmasını, kolayca bulunmasını ve değiştirilmesini sağlar."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A constant and a compile error.",
+        "tr": "Bir sabit ve bir derleme hatası."
+      },
+      "code": "final double MAX_SPEED = 0.8;\n\nMAX_SPEED = 1.0;  // compile error: cannot assign a value to final variable"
+    }
+  ],
+  "related": [
+    "variable",
+    "camel-case"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/variables.html",
+      "title": "Variables – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    }
+  ]
+}

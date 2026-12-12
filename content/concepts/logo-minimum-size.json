@@ -1,0 +1,40 @@
+{
+  "slug": "logo-minimum-size",
+  "track": "pr",
+  "title": {
+    "en": "Logo minimum size",
+    "tr": "Logo minimum boyutu"
+  },
+  "summary": {
+    "en": "The smallest the FIRST logo may be shown: 30/60 px digital and 0.25/0.5 in print, for the horizontal/vertical logo.",
+    "tr": "FIRST logosunun gösterilebileceği en küçük boyut: dijitalde 30/60 piksel, baskıda 0,25/0,5 inç (yatay/dikey logo)."
+  },
+  "detail": {
+    "en": "So the logo stays readable, the guidelines set minimum heights:\n\n- Digital: horizontal logo at least **30 px**, vertical logo at least **60 px** tall.\n- Print: horizontal logo at least **0.25 in**, vertical logo at least **0.5 in** tall.\n\nFor very small uses, they recommend typing FIRST® as text in Roboto Bold Italic or Arial Bold Italic instead of using the logo.",
+    "tr": "Logonun okunaklı kalması için rehber minimum yükseklikler belirler:\n\n- Dijital: yatay logo en az **30 piksel**, dikey logo en az **60 piksel** yüksekliğinde.\n- Baskı: yatay logo en az **0,25 inç**, dikey logo en az **0,5 inç** yüksekliğinde.\n\nÇok küçük kullanımlar için rehber, logo yerine FIRST® kelimesini Roboto Bold Italic ya da Arial Bold Italic yazı tipiyle metin olarak yazmayı önerir."
+  },
+  "usage": {
+    "en": "Check sizes in your design tool before exporting. 0.25 in is 6.35 mm, a handy number when a print shop works in millimeters.",
+    "tr": "Dışa aktarmadan önce boyutları tasarım programında kontrol et. 0,25 inç 6,35 mm'dir; matbaa milimetreyle çalışıyorsa bu sayı işine yarar."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A business card with a 4 mm tall horizontal logo is too small (minimum 6.35 mm): use a larger logo or type FIRST® as text.",
+        "tr": "Yatay logonun 4 mm yüksekliğinde olduğu bir kartvizit fazla küçüktür (en az 6,35 mm): logoyu büyüt ya da FIRST® kelimesini metin olarak yaz."
+      }
+    }
+  ],
+  "related": [
+    "logo-clear-space",
+    "first-wordmark"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/about/policy/first-brand-guidelines.pdf",
+      "title": "FIRST Branding & Design Guidelines",
+      "accessed": "2026-12-12",
+      "version": "Accessed 2026"
+    }
+  ]
+}

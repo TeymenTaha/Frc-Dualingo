@@ -2,14 +2,14 @@
  * Tiny markdown subset for lesson text, parsed into a tree that React renders as elements
  * (never as HTML, so content cannot inject markup).
  * Blocks: paragraphs, "- " / "1. " lists, ``` fenced code. Inline: `code`, **strong**,
- * [[concept:slug|text]] concept references.
+ * [[concept:slug|text]] concept references (the text may contain `code`).
  */
 
 export type Inline =
   | { type: 'text'; value: string }
   | { type: 'code'; value: string }
   | { type: 'strong'; children: Inline[] }
-  | { type: 'concept'; slug: string; text: string };
+  | { type: 'concept'; slug: string; children: Inline[] };
 
 export type Block =
   | { type: 'paragraph'; children: Inline[] }
@@ -26,11 +26,18 @@ export function parseInline(text: string): Inline[] {
     if (index > last) result.push({ type: 'text', value: text.slice(last, index) });
     if (match[1] !== undefined) result.push({ type: 'code', value: match[1] });
     else if (match[2] !== undefined) result.push({ type: 'strong', children: parseInline(match[2]) });
-    else result.push({ type: 'concept', slug: match[3] ?? '', text: match[4] ?? '' });
+    else result.push({ type: 'concept', slug: match[3] ?? '', children: parseInline(match[4] ?? '') });
     last = index + match[0].length;
   }
   if (last < text.length) result.push({ type: 'text', value: text.slice(last) });
   return result;
+}
+
+/** Plain text of inline markdown (markers removed), e.g. for accessible labels. */
+export function inlineText(source: string): string {
+  const flatten = (nodes: Inline[]): string =>
+    nodes.map((node) => (node.type === 'text' || node.type === 'code' ? node.value : flatten(node.children))).join('');
+  return flatten(parseInline(source));
 }
 
 const UNORDERED = /^\s*[-*]\s+(.*)$/;

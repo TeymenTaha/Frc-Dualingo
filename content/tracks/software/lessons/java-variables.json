@@ -24,8 +24,8 @@
     {
       "kind": "text",
       "body": {
-        "en": "A **variable** is a named place where your program stores a value, like a robot's current gear or its target speed.\n\nJava is statically typed: when you declare a variable you write its **type** first, then its **name**. You can give it a first value (initialize it) in the same line. Later you update it with `=`, without repeating the type.",
-        "tr": "**Değişken**, programının bir değeri sakladığı isimli bir yerdir; robotun o anki vitesi ya da hedef hızı gibi.\n\nJava statik tipli bir dildir: bir değişkeni tanımlarken önce **tipini**, sonra **adını** yazarsın. Aynı satırda ona ilk değerini verebilirsin (initialize). Sonradan değerini `=` ile güncellersin; tipi tekrar yazmazsın."
+        "en": "A **[[concept:variable|variable]]** is a named place where your program stores a value, like a robot's current gear or its target speed.\n\nJava is statically typed: when you declare a variable you write its **type** first, then its **name**. You can give it a first value (initialize it) in the same line. Later you update it with `=`, without repeating the type.",
+        "tr": "**[[concept:variable|Değişken]]**, programının bir değeri sakladığı isimli bir yerdir; robotun o anki vitesi ya da hedef hızı gibi.\n\nJava statik tipli bir dildir: bir değişkeni tanımlarken önce **tipini**, sonra **adını** yazarsın. Aynı satırda ona ilk değerini verebilirsin (initialize). Sonradan değerini `=` ile güncellersin; tipi tekrar yazmazsın."
       },
       "code": "int gear = 1;        // declare and initialize\ndouble speed = 0.5;\n\ngear = 2;            // update: no type this time\nspeed = speed + 0.1;"
     },
@@ -124,8 +124,8 @@
     {
       "kind": "text",
       "body": {
-        "en": "**Naming rules and conventions**\n\n- Names are case-sensitive: `speed` and `Speed` are different variables.\n- A name starts with a letter and cannot be a Java keyword such as `int` or `class`.\n- By convention, variable names use **camelCase**: `armAngle`, `currentGear`. Use full words, not cryptic abbreviations.\n- A value that never changes is marked `final`. Constants are written in UPPER_CASE with underscores, like `MAX_SPEED`; the underscore is not used in other names by convention.",
-        "tr": "**İsimlendirme kuralları ve alışkanlıklar**\n\n- İsimler büyük/küçük harfe duyarlıdır: `speed` ve `Speed` farklı değişkenlerdir.\n- İsim bir harfle başlar ve `int`, `class` gibi bir Java anahtar kelimesi olamaz.\n- Alışkanlık olarak değişken adları **camelCase** yazılır: `armAngle`, `currentGear`. Anlaşılmaz kısaltmalar yerine tam kelimeler kullan.\n- Hiç değişmeyecek bir değer `final` ile işaretlenir. Sabitler alt çizgili BÜYÜK_HARFLE yazılır, örneğin `MAX_SPEED`; alışkanlık olarak alt çizgi başka isimlerde kullanılmaz."
+        "en": "**Naming rules and conventions**\n\n- Names are case-sensitive: `speed` and `Speed` are different variables.\n- A name starts with a letter and cannot be a Java keyword such as `int` or `class`.\n- By convention, variable names use **[[concept:camel-case|camelCase]]**: `armAngle`, `currentGear`. Use full words, not cryptic abbreviations.\n- A value that never changes is marked [[concept:final-constant|`final`]]. Constants are written in UPPER_CASE with underscores, like `MAX_SPEED`; the underscore is not used in other names by convention.",
+        "tr": "**İsimlendirme kuralları ve alışkanlıklar**\n\n- İsimler büyük/küçük harfe duyarlıdır: `speed` ve `Speed` farklı değişkenlerdir.\n- İsim bir harfle başlar ve `int`, `class` gibi bir Java anahtar kelimesi olamaz.\n- Alışkanlık olarak değişken adları **[[concept:camel-case|camelCase]]** yazılır: `armAngle`, `currentGear`. Anlaşılmaz kısaltmalar yerine tam kelimeler kullan.\n- Hiç değişmeyecek bir değer [[concept:final-constant|`final`]] ile işaretlenir. Sabitler alt çizgili BÜYÜK_HARFLE yazılır, örneğin `MAX_SPEED`; alışkanlık olarak alt çizgi başka isimlerde kullanılmaz."
       },
       "code": "static final double MAX_SPEED = 0.8;   // constant\ndouble driveSpeed = 0.0;               // variable"
     },

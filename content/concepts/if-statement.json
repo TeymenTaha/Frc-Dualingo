@@ -1,0 +1,42 @@
+{
+  "slug": "if-statement",
+  "track": "software",
+  "title": {
+    "en": "`if` / `else`",
+    "tr": "`if` / `else`"
+  },
+  "summary": {
+    "en": "Runs a block only when its condition is `true`; `else if` and `else` handle the other cases.",
+    "tr": "Bir bloğu yalnızca koşulu `true` olduğunda çalıştırır; diğer durumları `else if` ve `else` karşılar."
+  },
+  "detail": {
+    "en": "In an `if` / `else if` / `else` chain, Java checks the conditions from top to bottom and runs **only the first branch whose condition is true**. The rest are skipped, even if their conditions are also true.\n\nBraces are optional around a single statement, but always using them keeps the code safe when lines are added later.",
+    "tr": "`if` / `else if` / `else` zincirinde Java koşulları yukarıdan aşağıya kontrol eder ve **yalnızca koşulu doğru olan ilk dalı** çalıştırır. Diğerleri, koşulları doğru olsa bile atlanır.\n\nTek bir komutun çevresinde süslü parantez zorunlu değildir; ama her zaman kullanmak, sonradan satır eklendiğinde kodu güvende tutar."
+  },
+  "usage": {
+    "en": "Robots make decisions every loop: shoot if a game piece is loaded, otherwise run the intake. Order matters in a chain: put the most specific condition first.",
+    "tr": "Robotlar her döngüde karar verir: oyun parçası yüklüyse atış yap, değilse intake'i çalıştır. Zincirde sıra önemlidir: en özel koşulu en üste koy."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Only the first true branch runs.",
+        "tr": "Yalnızca doğru olan ilk dal çalışır."
+      },
+      "code": "if (distance < 1.0) {\n  speed = 0.2;\n} else if (distance < 3.0) {\n  speed = 0.5;\n} else {\n  speed = 0.8;\n}"
+    }
+  ],
+  "related": [
+    "boolean-type",
+    "logical-operators",
+    "switch-statement"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/if.html",
+      "title": "The if-then and if-then-else Statements – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    }
+  ]
+}

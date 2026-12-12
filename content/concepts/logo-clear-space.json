@@ -1,0 +1,40 @@
+{
+  "slug": "logo-clear-space",
+  "track": "pr",
+  "title": {
+    "en": "Logo clear space",
+    "tr": "Logo boş alanı"
+  },
+  "summary": {
+    "en": "An empty zone around the FIRST logo, at least as large as the \"F\" in the FIRST wordmark.",
+    "tr": "FIRST logosunun çevresinde, en az FIRST yazısındaki \"F\" harfi kadar büyük boş bir alan."
+  },
+  "detail": {
+    "en": "The FIRST brand guidelines ask for a clear space around the logo at least the size of the \"F\" in the wordmark, without adjusting the spacing.\n\nRelated rules: no busy or distracting backgrounds, no containing shapes or borders, nothing added to the logo, and the right version for the background (full-color reverse on black or dark backgrounds).",
+    "tr": "FIRST marka rehberi, logonun çevresinde en az yazıdaki \"F\" harfi kadar boş bir alan bırakılmasını ve bu boşluğun değiştirilmemesini ister.\n\nİlgili kurallar: kalabalık ya da dikkat dağıtan arka plan yok, çerçeve ya da çevreleyen şekil yok, logoya ekleme yok ve arka plana uygun sürüm (siyah veya koyu arka planda tam renkli ters/reverse sürüm)."
+  },
+  "usage": {
+    "en": "When laying out a poster, banner or robot panel, reserve the clear space first, then place other text and graphics outside it.",
+    "tr": "Bir afiş, pankart ya da robot paneli tasarlarken önce boş alanı ayır, diğer metin ve grafikleri bu alanın dışına yerleştir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A sponsor logo touching the FIRST logo breaks the clear space; moving it at least one \"F\" away fixes it.",
+        "tr": "FIRST logosuna değen bir sponsor logosu boş alan kuralını bozar; onu en az bir \"F\" kadar uzaklaştırmak sorunu çözer."
+      }
+    }
+  ],
+  "related": [
+    "logo-minimum-size",
+    "first-wordmark"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/about/policy/first-brand-guidelines.pdf",
+      "title": "FIRST Branding & Design Guidelines",
+      "accessed": "2026-12-12",
+      "version": "Accessed 2026"
+    }
+  ]
+}

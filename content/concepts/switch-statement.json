@@ -1,0 +1,48 @@
+{
+  "slug": "switch-statement",
+  "track": "software",
+  "title": {
+    "en": "`switch`",
+    "tr": "`switch`"
+  },
+  "summary": {
+    "en": "Picks a branch by value; works with `int`, `short`, `byte`, `char`, `String` and enums, but not `long`.",
+    "tr": "Bir değere göre dal seçer; `int`, `short`, `byte`, `char`, `String` ve enum'larla çalışır, `long` ile çalışmaz."
+  },
+  "detail": {
+    "en": "In the classic form (`case 1:`), execution **falls through** into the next case unless a `break` ends it. The arrow form (`case 1 ->`, described in the Java 17 documentation) never falls through.\n\nA `switch` can also be an **expression** that produces a value. Then it must cover every possible value, usually with `default`.",
+    "tr": "Klasik biçimde (`case 1:`), bir `break` sonlandırmazsa çalışma bir sonraki case'e **düşer (fall-through)**. Ok biçimi (`case 1 ->`, Java 17 belgelerinde anlatılır) hiçbir zaman düşmez.\n\n`switch` bir değer üreten **ifade (expression)** olarak da kullanılabilir. Bu durumda tüm olası değerleri, genellikle `default` ile, karşılaması gerekir."
+  },
+  "usage": {
+    "en": "`switch` is a clean way to choose between many fixed options, such as the selected autonomous routine or a robot state. A forgotten `break` in the classic form is a common bug; the arrow form avoids it.",
+    "tr": "`switch`, seçili otonom rutini ya da robot durumu gibi çok sayıda sabit seçenek arasından seçim yapmanın temiz bir yoludur. Klasik biçimde unutulan bir `break` sık görülen bir hatadır; ok biçimi bu hatayı önler."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A switch expression with the arrow form.",
+        "tr": "Ok biçimiyle bir switch ifadesi."
+      },
+      "code": "String name = switch (gear) {\n  case 1 -> \"low\";\n  case 2 -> \"high\";\n  default -> \"unknown\";\n};"
+    }
+  ],
+  "related": [
+    "if-statement",
+    "int-type",
+    "string-type"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/switch.html",
+      "title": "The switch Statement – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/17/language/switch-expressions-and-statements.html",
+      "title": "Switch Expressions – Java Language Updates",
+      "accessed": "2026-12-12",
+      "version": "Java SE 17"
+    }
+  ]
+}

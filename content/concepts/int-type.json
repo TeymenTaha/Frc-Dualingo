@@ -1,0 +1,42 @@
+{
+  "slug": "int-type",
+  "track": "software",
+  "title": {
+    "en": "`int`",
+    "tr": "`int`"
+  },
+  "summary": {
+    "en": "A 32-bit whole number type, from -2,147,483,648 to 2,147,483,647.",
+    "tr": "32 bitlik tam sayı tipi; -2.147.483.648 ile 2.147.483.647 arası."
+  },
+  "detail": {
+    "en": "`int` holds whole numbers only: there is no fraction part. When both operands of `/` are `int`, Java does **integer division** and drops the fraction.",
+    "tr": "`int` yalnızca tam sayı tutar; ondalık kısmı yoktur. `/` işleminin iki tarafı da `int` olduğunda Java **tam sayı bölmesi** yapar ve ondalık kısmı atar."
+  },
+  "usage": {
+    "en": "Use `int` for things you count or identify: the number of stored game pieces, a CAN ID, a selected gear or a switch case value.",
+    "tr": "Saydığın ya da kimlik olarak kullandığın şeyler için `int` kullan: içerideki oyun parçası sayısı, CAN kimliği, seçili vites ya da bir `switch` dalının değeri."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Whole numbers; the fraction of a division is dropped.",
+        "tr": "Tam sayılar; bölmenin ondalık kısmı atılır."
+      },
+      "code": "int pieces = 3;\nint half = 7 / 2;  // 3"
+    }
+  ],
+  "related": [
+    "primitive-type",
+    "double-type",
+    "integer-division"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html",
+      "title": "Primitive Data Types – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    }
+  ]
+}

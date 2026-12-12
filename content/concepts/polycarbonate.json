@@ -1,0 +1,47 @@
+{
+  "slug": "polycarbonate",
+  "track": "mechanical",
+  "title": {
+    "en": "Polycarbonate",
+    "tr": "Polikarbonat"
+  },
+  "summary": {
+    "en": "A tough plastic for parts that get hit: it almost never shatters. Keep most threadlockers away from it.",
+    "tr": "Darbe alan parçalar için dayanıklı bir plastik: neredeyse hiç kırılıp dağılmaz. Diş sabitleyicilerin çoğunu ondan uzak tut."
+  },
+  "detail": {
+    "en": "The FRCDesign handbook recommends polycarbonate where parts take impacts, because it will almost never shatter; 1/4\" is a typical thickness for impact parts. Where maximum strength is needed, aluminum may be the better choice.\n\nMost Loctite threadlockers attack it: contact makes polycarbonate craze and crack. Henkel's data sheet for Loctite 243 says it is not normally recommended on plastics, particularly thermoplastics, because of possible stress cracking.",
+    "tr": "FRCDesign el kitabı, neredeyse hiç kırılıp dağılmadığı için darbe alan parçalarda polikarbonat önerir; darbe parçaları için tipik kalınlık 1/4\"tir. En yüksek dayanım gerektiğinde alüminyum daha iyi bir seçim olabilir.\n\nLoctite diş sabitleyicilerin çoğu ona zarar verir: temas, polikarbonatta çatlaklara yol açar. Henkel'in Loctite 243 veri sayfası, olası gerilim çatlakları nedeniyle plastiklerde, özellikle termoplastiklerde, normalde önerilmediğini söyler."
+  },
+  "usage": {
+    "en": "Typical uses are guards and covers that may be hit. When bolting polycarbonate, use a lock nut rather than threadlocker.",
+    "tr": "Tipik kullanım yerleri darbe alabilecek koruyucular ve kapaklardır. Polikarbonatı cıvatayla bağlarken diş sabitleyici yerine kilitli somun kullan."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A 1/4\" polycarbonate guard held with bolts and nylock nuts, with no Loctite.",
+        "tr": "Cıvata ve nylock somunlarla tutturulmuş, Loctite kullanılmamış 1/4\"lik polikarbonat koruyucu."
+      }
+    }
+  ],
+  "related": [
+    "threadlocker",
+    "nylock-nut",
+    "aluminum-6061"
+  ],
+  "sources": [
+    {
+      "url": "https://www.frcdesign.org/design-handbook/structure/materials/",
+      "title": "Materials – FRCDesign.org Design Handbook (community reference)",
+      "accessed": "2026-12-12",
+      "version": "Accessed 2026"
+    },
+    {
+      "url": "https://datasheets.tdx.henkel.com/LOCTITE-243-en_GL.pdf",
+      "title": "Technical Data Sheet LOCTITE 243 – Henkel",
+      "accessed": "2026-12-12",
+      "version": "TDS April 2025"
+    }
+  ]
+}

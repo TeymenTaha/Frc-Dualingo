@@ -1,6 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
-import { lessonFileSchema, pathFileSchema, trackFileSchema, type LessonFile } from '@frc/shared';
+import { conceptFileSchema, lessonFileSchema, pathFileSchema, trackFileSchema, type ConceptFile, type LessonFile } from '@frc/shared';
 import type { z } from 'zod';
 import { ContentValidationError, type ContentBundle } from './contentBundle.ts';
 
@@ -30,7 +30,7 @@ async function readJson<Schema extends z.ZodType>(
 
 /**
  * Reads `<root>/tracks/<track>/track.json`, `<root>/tracks/<track>/paths/*.json`
- * and `<root>/tracks/<track>/lessons/*.json`.
+ * `<root>/tracks/<track>/lessons/*.json` and `<root>/concepts/*.json`.
  * Per-file schema errors are collected and thrown together.
  */
 export async function loadContent(root: string): Promise<ContentBundle> {
@@ -69,6 +69,17 @@ export async function loadContent(root: string): Promise<ContentBundle> {
     if (file) tracks.push({ file, paths, lessons });
   }
 
+  const conceptsDir = join(root, 'concepts');
+  const conceptEntries = await readdir(conceptsDir).catch(() => [] as string[]);
+  const concepts: ConceptFile[] = [];
+  for (const name of conceptEntries.filter((entry) => entry.endsWith('.json')).sort()) {
+    const concept = await readJson(join(conceptsDir, name), conceptFileSchema, root, problems);
+    if (concept && `${concept.slug}.json` !== name) {
+      problems.push(`concepts/${name}: slug "${concept.slug}" must match its file name`);
+    }
+    if (concept) concepts.push(concept);
+  }
+
   if (problems.length > 0) throw new ContentValidationError(problems);
-  return { tracks };
+  return { tracks, concepts };
 }

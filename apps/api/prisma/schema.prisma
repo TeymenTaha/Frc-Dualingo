@@ -66,6 +66,7 @@ model User {
   lessonCompletions     LessonCompletion[]
   lessonAttempts        LessonAttempt[]
   xpTransactions        XpTransaction[]
+  concepts              UserConcept[]
   stats                 UserStats?
 
   @@index([teamId])
@@ -96,6 +97,7 @@ model Track {
   users       UserTrack[]
   activeFor   User[]      @relation("ActiveTrack")
   paths       Path[]
+  concepts    Concept[]
 
   @@map("tracks")
 }
@@ -171,6 +173,7 @@ model Lesson {
   completions LessonCompletion[]
   exercises   Exercise[]
   attempts    LessonAttempt[]
+  concepts    LessonConcept[]
 
   @@index([stageId, sortOrder])
   @@map("lessons")
@@ -192,6 +195,62 @@ model Exercise {
 
   @@unique([lessonId, key])
   @@map("exercises")
+}
+
+/// A knowledge card, shared by every lesson that references it. Content-managed.
+model Concept {
+  id          String            @id @default(uuid(7)) @db.Uuid
+  slug        String            @unique
+  trackId     String            @db.Uuid
+  track       Track             @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  /// LocalizedText
+  title       Json
+  /// LocalizedText
+  summary     Json
+  /// LocalizedText (markdown)
+  detail      Json
+  /// LocalizedText (markdown)
+  usage       Json
+  /// ConceptExample[]
+  examples    Json
+  /// Diagram, optional
+  diagram     Json?
+  /// ContentSource[]
+  sources     Json
+  archivedAt  DateTime?
+  relations   ConceptRelation[] @relation("ConceptRelations")
+  relatedFrom ConceptRelation[] @relation("RelatedConcept")
+  lessons     LessonConcept[]
+  learners    UserConcept[]
+
+  @@index([trackId])
+  @@map("concepts")
+}
+
+/// Directed "see also" link shown on a knowledge card.
+model ConceptRelation {
+  conceptId String  @db.Uuid
+  concept   Concept @relation("ConceptRelations", fields: [conceptId], references: [id], onDelete: Cascade)
+  relatedId String  @db.Uuid
+  related   Concept @relation("RelatedConcept", fields: [relatedId], references: [id], onDelete: Cascade)
+  sortOrder Int
+
+  @@id([conceptId, relatedId])
+  @@map("concept_relations")
+}
+
+/// A concept referenced in a lesson's text. Derived from lesson content on import.
+model LessonConcept {
+  lessonId  String  @db.Uuid
+  lesson    Lesson  @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  conceptId String  @db.Uuid
+  concept   Concept @relation(fields: [conceptId], references: [id], onDelete: Cascade)
+  /// Order of first appearance within the lesson.
+  sortOrder Int
+
+  @@id([lessonId, conceptId])
+  @@index([conceptId])
+  @@map("lesson_concepts")
 }
 
 // ---------------------------------------------------------------------------
@@ -281,6 +340,19 @@ model LessonCompletion {
   @@id([userId, lessonId])
   @@index([lessonId])
   @@map("lesson_completions")
+}
+
+/// A concept the user marked as learned.
+model UserConcept {
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  conceptId String   @db.Uuid
+  concept   Concept  @relation(fields: [conceptId], references: [id], onDelete: Cascade)
+  learnedAt DateTime @default(now())
+
+  @@id([userId, conceptId])
+  @@index([conceptId])
+  @@map("user_concepts")
 }
 
 /// A track the user has chosen to learn.

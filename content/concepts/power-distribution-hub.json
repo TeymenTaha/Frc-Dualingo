@@ -1,0 +1,57 @@
+{
+  "slug": "power-distribution-hub",
+  "track": "electronics",
+  "title": {
+    "en": "Power Distribution Hub (PDH)",
+    "tr": "Power Distribution Hub (PDH)"
+  },
+  "summary": {
+    "en": "REV's power distribution device: it splits battery power into 24 protected channels.",
+    "tr": "REV'in güç dağıtım cihazı: akünün gücünü 24 korumalı kanala böler."
+  },
+  "detail": {
+    "en": "The 2026 rules (R609) allow one power distribution device: the CTRE PDP or PDP 2.0, the REV PDH or the AndyMark AMPD. The REV PDH has 24 channels:\n\n- 20 **high-current** channels, each with a breaker of at most 40 A.\n- 3 **low-current** channels (20–22), up to 15 A, protected by small fuses.\n- 1 **switchable** low-current channel that code can turn on and off, intended for LEDs and indicators.",
+    "tr": "2026 kuralları (R609) tek bir güç dağıtım cihazına izin verir: CTRE PDP veya PDP 2.0, REV PDH ya da AndyMark AMPD. REV PDH'de 24 kanal vardır:\n\n- 20 **yüksek akım** kanalı; her birinde en fazla 40 A'lik bir sigorta bulunur.\n- 3 **düşük akım** kanalı (20–22); 15 A'e kadar, küçük sigortalarla korunur.\n- Kodla açılıp kapatılabilen 1 **anahtarlanabilir** düşük akım kanalı; LED'ler ve göstergeler için düşünülmüştür."
+  },
+  "usage": {
+    "en": "Motor controllers go on high-current channels; the roboRIO and radio go on low-current channels with 10 A fuses, as in WPILib's 2026 wiring guide. The PDH is also usually the last device of the CAN chain, where its TERM switch is set to ON.",
+    "tr": "Motor sürücüler yüksek akım kanallarına bağlanır; roboRIO ve radyo ise WPILib'in 2026 kablolama rehberindeki gibi 10 A sigortalı düşük akım kanallarına. PDH genellikle CAN zincirinin de son cihazıdır; orada TERM anahtarı ON konumuna getirilir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A drive motor controller on channel 3 with a 40 A breaker; the roboRIO on channel 20 with a 10 A fuse.",
+        "tr": "Kanal 3'te 40 A sigortalı bir sürüş motoru sürücüsü; kanal 20'de 10 A sigortalı roboRIO."
+      }
+    }
+  ],
+  "related": [
+    "main-breaker",
+    "can-termination",
+    "roborio"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.revrobotics.com/ion-control/pdh/overview",
+      "title": "Power Distribution Hub – REV Robotics documentation",
+      "accessed": "2026-12-12"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-control/pdh/specs",
+      "title": "Power Distribution Hub specifications – REV Robotics documentation",
+      "accessed": "2026-12-12"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-1/intro-to-frc-robot-wiring.html",
+      "title": "Introduction to FRC Robot Wiring – WPILib documentation",
+      "accessed": "2026-12-12",
+      "version": "WPILib docs, stable (2026 KitBot)"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.6 Power Distribution",
+      "accessed": "2026-12-12",
+      "version": "2026 season (REBUILT), manual version TU22"
+    }
+  ]
+}

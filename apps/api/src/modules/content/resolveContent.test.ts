@@ -86,3 +86,30 @@ describe('lesson files', () => {
     expect(problemsOf(bundle)).toEqual(['Lesson file "a-1" is not outlined in any path of track "electronics"']);
   });
 });
+
+describe('concepts', () => {
+  it('collects concept references from lesson text blocks', () => {
+    expect(resolveContent(contentFixture()).lessonConcepts.get('b-1')).toEqual(['variable']);
+  });
+
+  it('rejects unknown references, references in exercises, unknown tracks and unknown related concepts', () => {
+    const bundle = contentFixture();
+    const lesson = bundle.tracks[0]?.lessons[0];
+    const exercise = lesson?.blocks[1];
+    if (!lesson || exercise?.kind !== 'exercise') throw new Error('fixture changed');
+    lesson.blocks[0] = { kind: 'text', body: { en: 'See [[concept:missing|it]]', tr: 'Bak [[concept:missing|şuna]]' } };
+    exercise.exercise.prompt = { en: 'Pick [[concept:variable|a variable]]', tr: 'Seç' };
+    const [variable, integer] = bundle.concepts;
+    if (!variable || !integer) throw new Error('fixture changed');
+    variable.track = 'robotics';
+    integer.related = ['nothing'];
+    expect(problemsOf(bundle)).toEqual(
+      expect.arrayContaining([
+        'Lesson "b-1" references unknown concept "missing"',
+        'Lesson "b-1": concept references are only allowed in text blocks',
+        'Concept "variable" belongs to unknown track "robotics"',
+        'Concept "integer" is related to unknown concept "nothing"',
+      ]),
+    );
+  });
+});

@@ -1,3 +1,4 @@
+import { findConceptReferences, type LessonFile } from '@frc/shared';
 import { ContentValidationError, type ContentBundle, type ResolvedContent, type ResolvedPath } from './contentBundle.ts';
 
 function findDuplicates(values: readonly string[]): string[] {
@@ -35,6 +36,38 @@ function findCycle(paths: readonly ResolvedPath[]): string[] | null {
     if (cycle) return cycle;
   }
   return null;
+}
+
+/**
+ * Checks concept files against tracks and each other, and collects the concepts each lesson
+ * references. References are only allowed in text blocks (exercise options are buttons, where a
+ * nested concept link would not be usable).
+ */
+function resolveConcepts(bundle: ContentBundle, lessonFiles: LessonFile[], problems: string[]): Map<string, string[]> {
+  const trackSlugs = new Set(bundle.tracks.map((track) => track.file.slug));
+  const conceptSlugs = new Set(bundle.concepts.map((concept) => concept.slug));
+  for (const slug of findDuplicates(bundle.concepts.map((concept) => concept.slug))) problems.push(`Duplicate concept slug "${slug}"`);
+  for (const concept of bundle.concepts) {
+    if (!trackSlugs.has(concept.track)) problems.push(`Concept "${concept.slug}" belongs to unknown track "${concept.track}"`);
+    for (const related of concept.related) {
+      if (!conceptSlugs.has(related)) problems.push(`Concept "${concept.slug}" is related to unknown concept "${related}"`);
+    }
+  }
+
+  const lessonConcepts = new Map<string, string[]>();
+  for (const lesson of lessonFiles) {
+    const textBlocks = lesson.blocks.flatMap((block) => (block.kind === 'text' ? [block.body.en, block.body.tr] : []));
+    const references = findConceptReferences(textBlocks.join('\n'));
+    for (const slug of references) {
+      if (!conceptSlugs.has(slug)) problems.push(`Lesson "${lesson.slug}" references unknown concept "${slug}"`);
+    }
+    const exerciseText = JSON.stringify(lesson.blocks.filter((block) => block.kind === 'exercise'));
+    if (findConceptReferences(exerciseText).length > 0) {
+      problems.push(`Lesson "${lesson.slug}": concept references are only allowed in text blocks`);
+    }
+    lessonConcepts.set(lesson.slug, references);
+  }
+  return lessonConcepts;
 }
 
 /**
@@ -99,6 +132,9 @@ export function resolveContent(bundle: ContentBundle): ResolvedContent {
     if (cycle) problems.push(`Prerequisite cycle: ${cycle.join(' -> ')}`);
   }
 
+  const lessonFiles = bundle.tracks.flatMap((track) => track.lessons);
+  const lessonConcepts = resolveConcepts(bundle, lessonFiles, problems);
+
   if (problems.length > 0) throw new ContentValidationError(problems);
-  return { tracks, paths, lessonFiles: bundle.tracks.flatMap((track) => track.lessons) };
+  return { tracks, paths, lessonFiles, concepts: bundle.concepts, lessonConcepts };
 }

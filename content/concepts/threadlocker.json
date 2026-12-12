@@ -1,0 +1,46 @@
+{
+  "slug": "threadlocker",
+  "track": "mechanical",
+  "title": {
+    "en": "Threadlocker",
+    "tr": "Diş sabitleyici"
+  },
+  "summary": {
+    "en": "A liquid applied to metal threads so they do not vibrate loose; blue (for example Loctite 243) can still be removed with hand tools.",
+    "tr": "Metal dişlerin titreşimle gevşemesini önlemek için sürülen sıvı; mavi olanı (örneğin Loctite 243) el aletleriyle sökülebilir."
+  },
+  "detail": {
+    "en": "**Blue threadlocker** such as Loctite 243 keeps metal threads from vibrating loose while still allowing disassembly with hand tools.\n\nHenkel's data sheet says it is not normally recommended on plastics, particularly thermoplastics, because it may cause stress cracking. Keep it away from polycarbonate.",
+    "tr": "Loctite 243 gibi **mavi diş sabitleyici**, metal dişlerin titreşimle gevşemesini önler ve el aletleriyle sökülmeye izin verir.\n\nHenkel'in veri sayfasına göre plastiklerde, özellikle termoplastiklerde, gerilim çatlağına yol açabileceği için normalde önerilmez. Polikarbonattan uzak tut."
+  },
+  "usage": {
+    "en": "Use it on metal-to-metal threads that you cannot lock with a nylock, such as a bolt threaded into a tapped hole.",
+    "tr": "Nylock ile kilitleyemeyeceğin metal-metal dişlerde kullan; örneğin diş açılmış bir deliğe vidalanan cıvatada."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A bolt threaded into a tapped aluminum part: a drop of blue threadlocker. A bolt through polycarbonate: a nylock instead.",
+        "tr": "Diş açılmış bir alüminyum parçaya vidalanan cıvata: bir damla mavi diş sabitleyici. Polikarbonattan geçen cıvata: onun yerine nylock."
+      }
+    }
+  ],
+  "related": [
+    "nylock-nut",
+    "polycarbonate"
+  ],
+  "sources": [
+    {
+      "url": "https://www.frcdesign.org/design-handbook/structure/fasteners/",
+      "title": "Fasteners – FRCDesign.org Design Handbook (community reference)",
+      "accessed": "2026-12-12",
+      "version": "Accessed 2026"
+    },
+    {
+      "url": "https://datasheets.tdx.henkel.com/LOCTITE-243-en_GL.pdf",
+      "title": "Technical Data Sheet LOCTITE 243 – Henkel",
+      "accessed": "2026-12-12",
+      "version": "TDS April 2025"
+    }
+  ]
+}

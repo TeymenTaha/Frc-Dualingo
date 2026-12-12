@@ -1,0 +1,46 @@
+{
+  "slug": "thread-size",
+  "track": "mechanical",
+  "title": {
+    "en": "Bolt size and TPI (#10-32, 1/4\"-20)",
+    "tr": "Cıvata ölçüsü ve TPI (#10-32, 1/4\"-20)"
+  },
+  "summary": {
+    "en": "An imperial bolt name gives its size and its threads per inch: #10-32 is size #10 with 32 TPI.",
+    "tr": "İnç ölçülü bir cıvatanın adı boyutunu ve inç başına diş sayısını verir: #10-32, 32 TPI'lık #10 boyutudur."
+  },
+  "detail": {
+    "en": "The first part is the **size**: #10 is about 3/16\" in diameter, 1/4\" is a quarter inch. The number after the dash is **threads per inch (TPI)**.\n\nMost custom FRC structure uses **#10-32** and **1/4\"-20**. FRC COTS parts almost always use #10-32; 1/4\"-20 is used where more strength is needed.",
+    "tr": "İlk kısım **boyuttur**: #10 yaklaşık 3/16\" çapındadır, 1/4\" ise çeyrek inçtir. Tireden sonraki sayı **inç başına diş sayısıdır (TPI)**.\n\nÖzel yapılmış FRC gövdelerinin çoğu **#10-32** ve **1/4\"-20** kullanır. FRC'deki hazır (COTS) parçalar neredeyse her zaman #10-32 kullanır; daha fazla dayanım gereken yerlerde 1/4\"-20 tercih edilir."
+  },
+  "usage": {
+    "en": "REV suggests picking one standard, such as #10-32, and using it across the robot, so you need fewer tools and spare parts. Head types matter for tools too: a #10-32 socket head cap screw takes a 5/32\" hex key, a button head a 1/8\" key.",
+    "tr": "REV, #10-32 gibi tek bir standart seçip robotun her yerinde kullanmayı önerir; böylece daha az alet ve yedek parça gerekir. Baş tipi de aleti belirler: #10-32 imbus başlı cıvata 5/32\", mercimek başlı ise 1/8\" alyan anahtarı ister."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "\"1/4\"-20\": a quarter-inch bolt with 20 threads per inch.",
+        "tr": "\"1/4\"-20\": inç başına 20 dişi olan çeyrek inçlik cıvata."
+      }
+    }
+  ],
+  "related": [
+    "nylock-nut",
+    "threadlocker",
+    "blind-rivet"
+  ],
+  "sources": [
+    {
+      "url": "https://www.frcdesign.org/design-handbook/structure/fasteners/",
+      "title": "Fasteners – FRCDesign.org Design Handbook (community reference)",
+      "accessed": "2026-12-12",
+      "version": "Accessed 2026"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/structure/hardware",
+      "title": "REV ION Build System Hardware and Tools – REV Robotics documentation",
+      "accessed": "2026-12-12"
+    }
+  ]
+}

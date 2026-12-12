@@ -1,0 +1,48 @@
+{
+  "slug": "variable",
+  "track": "software",
+  "title": {
+    "en": "Variable",
+    "tr": "Değişken"
+  },
+  "summary": {
+    "en": "A named place where a program stores a value, such as the robot's current gear or target speed.",
+    "tr": "Programın bir değeri sakladığı isimli bir yer; robotun o anki vitesi ya da hedef hızı gibi."
+  },
+  "detail": {
+    "en": "Java is statically typed: a variable is declared with its **type** first and then its **name**, for example `int gear`. You can give it a first value in the same statement (initialize it).\n\nLater you change the value with `=` and do not repeat the type. The type stays fixed: a variable declared as `int` can only ever hold `int` values.",
+    "tr": "Java statik tipli bir dildir: değişken önce **tipi**, sonra **adı** yazılarak tanımlanır, örneğin `int gear`. Aynı ifadede ona ilk değerini verebilirsin (initialize).\n\nDaha sonra değerini `=` ile değiştirirsin; tipi tekrar yazmazsın. Tip sabit kalır: `int` olarak tanımlanan bir değişken yalnızca `int` değerleri tutabilir."
+  },
+  "usage": {
+    "en": "Robot code keeps changing state in variables: the selected gear, a target speed, how many game pieces are stored. Clear names make the code readable for the whole team.",
+    "tr": "Robot kodu değişen durumu değişkenlerde tutar: seçili vites, hedef hız, içeride kaç oyun parçası olduğu. Açık isimler, kodun bütün takım tarafından okunmasını kolaylaştırır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Declare and initialize, then update without the type.",
+        "tr": "Tanımla ve ilk değer ver, sonra tipi yazmadan güncelle."
+      },
+      "code": "int gear = 1;\ndouble speed = 0.5;\n\ngear = 2;\nspeed = speed + 0.1;"
+    }
+  ],
+  "related": [
+    "camel-case",
+    "final-constant",
+    "primitive-type"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/variables.html",
+      "title": "Variables – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/variablesummary.html",
+      "title": "Summary of Variables – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    }
+  ]
+}
