@@ -191,7 +191,7 @@ export async function listFriends(db: Db, userId: string, now = new Date()): Pro
 export async function searchUsers(db: Db, userId: string, query: string): Promise<UserSearchDto> {
   const users = await db.user.findMany({
     // Prisma passes the value into LIKE unescaped; "_" (allowed in usernames) must match literally.
-    where: { username: { startsWith: query.replace(/[\\%_]/g, '\\$&') }, id: { not: userId } },
+    where: { username: { startsWith: query.replace(/[\\%_]/g, '\\$&') }, id: { not: userId }, suspendedAt: null },
     select: summarySelect,
     orderBy: { username: 'asc' },
     take: SEARCH_LIMIT,

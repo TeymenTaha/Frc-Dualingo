@@ -83,3 +83,10 @@ export const BellIcon = createIcon(
     <path d="M10 20.5a2 2 0 0 0 4 0" />
   </>,
 );
+
+export const AdminIcon = createIcon(
+  <>
+    <path d="M12 3l7.5 3v5.5c0 4.4-3.1 8.2-7.5 9.5-4.4-1.3-7.5-5.1-7.5-9.5V6z" />
+    <path d="M9 12l2 2 4-4" />
+  </>,
+);

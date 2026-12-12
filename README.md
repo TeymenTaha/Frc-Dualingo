@@ -44,6 +44,7 @@ The integration test database (`frc_learn_test`) is created and migrated automat
 | `npm run test:integration` | API integration tests against `TEST_DATABASE_URL` |
 | `npm run test:e2e` | Playwright E2E + axe accessibility scans; starts its own servers (ports 3100, 5174) and uses the `<TEST_DATABASE_URL>_e2e` database (or `E2E_DATABASE_URL`). First run: `npx playwright install chromium` |
 | `npm run build` | Production build of the web app |
+| `npm run admin:grant --workspace=@frc/api -- <username>` | Give a user the admin role (`admin:revoke` removes it) |
 | `npm run db:migrate --workspace=@frc/api` | Create/apply a migration after editing `prisma/schema.prisma` |
 
 ## Workspaces

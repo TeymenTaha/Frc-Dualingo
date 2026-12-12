@@ -5,6 +5,7 @@ import type { ExerciseView } from '../exercises/registry.ts';
 import type { AchievementCategory } from '../gamification/achievements.ts';
 import type { XpReason } from '../gamification/xpRules.ts';
 import type { DailyGoalXp, ValidationCode } from '../validation/fields.ts';
+import type { AdminActionName, UserRole } from '../validation/admin.ts';
 import type { NotificationType } from '../validation/notifications.ts';
 import type { LeaderboardScope, LeaderboardWeekName } from '../validation/social.ts';
 
@@ -26,6 +27,9 @@ export const API_ERROR_CODES = [
   'CANNOT_FRIEND_SELF',
   'ALREADY_FRIENDS',
   'FRIEND_REQUEST_EXISTS',
+  'ACCOUNT_SUSPENDED',
+  'CANNOT_MODIFY_SELF',
+  'CANNOT_SUSPEND_ADMIN',
   'INTERNAL_ERROR',
 ] as const;
 
@@ -68,6 +72,7 @@ export interface MeDto {
   /** Visible on team and global leaderboards. */
   showOnLeaderboards: boolean;
   mutedNotifications: NotificationType[];
+  role: UserRole;
   createdAt: string;
 }
 
@@ -369,4 +374,53 @@ export type NotificationDto = NotificationBase &
 export interface NotificationListDto {
   notifications: NotificationDto[];
   unread: number;
+}
+
+// ---------------------------------------------------------------------------
+// Admin (role `admin` only)
+// ---------------------------------------------------------------------------
+
+export interface AdminUserSummaryDto {
+  id: string;
+  username: string;
+  email: string;
+  displayName: string | null;
+  role: UserRole;
+  suspendedAt: string | null;
+  createdAt: string;
+  team: TeamDto | null;
+  totalXp: number;
+  /** Last day (user's local `YYYY-MM-DD`) with XP, or null. */
+  lastActiveDay: string | null;
+}
+
+export interface AdminUserListDto {
+  users: AdminUserSummaryDto[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
+export interface AdminAuditEntryDto {
+  id: string;
+  action: AdminActionName;
+  /** Null for command-line changes or when the admin account was deleted. */
+  actorUsername: string | null;
+  targetId: string;
+  targetLabel: string;
+  data: Record<string, string | number | boolean | null>;
+  createdAt: string;
+}
+
+export interface AdminUserDetailDto extends AdminUserSummaryDto {
+  tracks: TrackDto[];
+  completedLessons: number;
+  learnedConcepts: number;
+  activeSessions: number;
+  /** Latest admin changes to this user, newest first. */
+  audit: AdminAuditEntryDto[];
+}
+
+export interface AdminAuditListDto {
+  entries: AdminAuditEntryDto[];
 }

@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router';
+import { createBrowserRouter, Navigate } from 'react-router';
 import { AppShell } from '../components/layout/AppShell.tsx';
 import { AuthLayout } from '../features/auth/AuthLayout.tsx';
 import { LoginPage } from '../features/auth/LoginPage.tsx';
@@ -63,6 +63,28 @@ export const router = createBrowserRouter([
           { path: 'profile', element: <ProfilePage /> },
           { path: 'u/:username', element: <PublicProfilePage /> },
           { path: 'settings', element: <SettingsPage /> },
+          {
+            path: 'admin',
+            lazy: () => import('../features/admin/AdminLayout.tsx').then((module) => ({ Component: module.AdminLayout })),
+            children: [
+              { index: true, element: <Navigate to="users" replace /> },
+              {
+                path: 'users',
+                lazy: () =>
+                  import('../features/admin/AdminUsersPage.tsx').then((module) => ({ Component: module.AdminUsersPage })),
+              },
+              {
+                path: 'users/:userId',
+                lazy: () =>
+                  import('../features/admin/AdminUserPage.tsx').then((module) => ({ Component: module.AdminUserPage })),
+              },
+              {
+                path: 'audit',
+                lazy: () =>
+                  import('../features/admin/AdminAuditPage.tsx').then((module) => ({ Component: module.AdminAuditPage })),
+              },
+            ],
+          },
           { path: '*', element: <NotFoundPage /> },
         ],
       },

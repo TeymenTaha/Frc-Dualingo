@@ -2,12 +2,14 @@ import { NavLink } from 'react-router';
 import { useTranslation } from '../../i18n/useTranslation.ts';
 import { UnreadBadge } from '../../features/notifications/UnreadBadge.tsx';
 import { BrandMark } from './BrandMark.tsx';
-import { NAV_ITEMS } from './navItems.ts';
+import { useCurrentUser } from '../../features/auth/useCurrentUser.ts';
+import { navItemsFor } from './navItems.ts';
 import styles from './SideNav.module.css';
 
 /** Full sidebar on desktop, icon rail on tablet. Hidden on mobile (see BottomNav). */
 export function SideNav() {
   const { t } = useTranslation();
+  const items = navItemsFor(useCurrentUser());
   return (
     <aside className={styles.sidebar}>
       <div className={styles.brand}>
@@ -15,7 +17,7 @@ export function SideNav() {
       </div>
       <nav aria-label={t('nav.mainLabel')}>
         <ul className={styles.list}>
-          {NAV_ITEMS.map(({ to, labelKey, Icon, showsUnreadCount }) => (
+          {items.map(({ to, labelKey, Icon, showsUnreadCount }) => (
             <li key={to}>
               <NavLink
                 to={to}

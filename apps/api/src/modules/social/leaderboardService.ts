@@ -26,14 +26,14 @@ interface RankedRow {
 /**
  * Who takes part in a board. The signed-in user always sees themself. Friends boards list every
  * friend (friends chose each other); team and global boards list only users who earned XP this
- * week and did not opt out of leaderboards.
+ * week and did not opt out of leaderboards. Suspended users are never listed.
  */
 async function scopeFilter(db: Db, userId: string, scope: LeaderboardScope): Promise<Prisma.Sql | null> {
-  const listed = Prisma.sql`(u.id = ${userId}::uuid OR (u."showOnLeaderboards" AND COALESCE(totals.xp, 0) > 0))`;
+  const listed = Prisma.sql`(u.id = ${userId}::uuid OR (u."showOnLeaderboards" AND u."suspendedAt" IS NULL AND COALESCE(totals.xp, 0) > 0))`;
   switch (scope) {
     case 'friends': {
       const ids = [userId, ...(await friendIds(db, userId))];
-      return Prisma.sql`u.id IN (${Prisma.join(ids.map((id) => Prisma.sql`${id}::uuid`))})`;
+      return Prisma.sql`u.id IN (${Prisma.join(ids.map((id) => Prisma.sql`${id}::uuid`))}) AND u."suspendedAt" IS NULL`;
     }
     case 'team': {
       const me = await db.user.findUniqueOrThrow({ where: { id: userId }, select: { teamId: true } });

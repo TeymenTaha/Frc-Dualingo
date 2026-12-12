@@ -3,6 +3,7 @@ import Fastify, { type FastifyInstance } from 'fastify';
 import type { Env } from './config/env.ts';
 import type { PrismaClient } from './lib/db.ts';
 import { authRoutes, DEFAULT_AUTH_RATE_LIMITS, type AuthRateLimits } from './modules/auth/routes.ts';
+import { adminRoutes } from './modules/admin/routes.ts';
 import { healthRoutes } from './modules/health/routes.ts';
 import { learnRoutes } from './modules/learning/routes.ts';
 import { conceptRoutes } from './modules/concepts/routes.ts';
@@ -53,6 +54,7 @@ export function buildApp({ env, prisma, authRateLimits = DEFAULT_AUTH_RATE_LIMIT
       api.register(gamificationRoutes(prisma, requireAuth));
       api.register(socialRoutes(prisma, requireAuth));
       api.register(notificationRoutes(prisma, requireAuth));
+      api.register(adminRoutes(prisma, requireAuth));
     },
     { prefix: '/api' },
   );

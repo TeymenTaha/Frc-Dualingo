@@ -52,7 +52,7 @@ export async function register(prisma: PrismaClient, input: RegisterData, config
 export async function login(prisma: PrismaClient, input: LoginData, config: SessionConfig): Promise<AuthResult> {
   const user = await prisma.user.findUnique({
     where: { email: input.email },
-    select: { id: true, passwordHash: true },
+    select: { id: true, passwordHash: true, suspendedAt: true },
   });
   if (!user) {
     await verifyAgainstDummy(input.password);
@@ -61,6 +61,8 @@ export async function login(prisma: PrismaClient, input: LoginData, config: Sess
   if (!(await verifyPassword(user.passwordHash, input.password))) {
     throw new AppError('INVALID_CREDENTIALS', 'Email or password is incorrect');
   }
+  // Checked after the password, so the suspension is only revealed to the account holder.
+  if (user.suspendedAt) throw new AppError('ACCOUNT_SUSPENDED', 'This account is suspended');
   const session = await createSession(prisma, user.id, config);
   return { me: await getMe(prisma, user.id), session };
 }

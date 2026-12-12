@@ -34,11 +34,12 @@ export async function createSession(db: Db, userId: string, config: SessionConfi
 /** Returns the session for a cookie token, sliding the expiry once half the lifetime has passed. */
 export async function validateSession(db: Db, token: string, config: SessionConfig): Promise<ValidSession | null> {
   const id = hashToken(token);
-  const session = await db.session.findUnique({ where: { id } });
+  const session = await db.session.findUnique({ where: { id }, include: { user: { select: { suspendedAt: true } } } });
   if (!session) return null;
 
   const now = Date.now();
-  if (session.expiresAt.getTime() <= now) {
+  // Suspension deletes sessions too; this also covers a session created in a race with it.
+  if (session.expiresAt.getTime() <= now || session.user.suspendedAt) {
     await db.session.deleteMany({ where: { id } });
     return null;
   }

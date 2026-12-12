@@ -44,6 +44,7 @@ export function toMeDto(user: UserWithRelations): MeDto {
     onboardingCompleted: user.onboardingCompletedAt !== null,
     showOnLeaderboards: user.showOnLeaderboards,
     mutedNotifications: fromDbNotificationTypes(user.mutedNotifications),
+    role: user.role === 'ADMIN' ? 'admin' : 'user',
     createdAt: user.createdAt.toISOString(),
   };
 }

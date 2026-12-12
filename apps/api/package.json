@@ -14,7 +14,9 @@
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio",
     "content:check": "node src/scripts/content.ts check",
-    "content:import": "node --env-file-if-exists=.env src/scripts/content.ts import"
+    "content:import": "node --env-file-if-exists=.env src/scripts/content.ts import",
+    "admin:grant": "node --env-file-if-exists=.env src/scripts/admin.ts grant",
+    "admin:revoke": "node --env-file-if-exists=.env src/scripts/admin.ts revoke"
   },
   "dependencies": {
     "@fastify/cookie": "^11.1.5",

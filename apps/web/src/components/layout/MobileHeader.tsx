@@ -2,19 +2,19 @@ import { NavLink } from 'react-router';
 import { useTranslation } from '../../i18n/useTranslation.ts';
 import { UnreadBadge } from '../../features/notifications/UnreadBadge.tsx';
 import { BrandMark } from './BrandMark.tsx';
-import { NAV_ITEMS } from './navItems.ts';
+import { useCurrentUser } from '../../features/auth/useCurrentUser.ts';
+import { navItemsFor } from './navItems.ts';
 import styles from './MobileHeader.module.css';
-
-const HEADER_ITEMS = NAV_ITEMS.filter((item) => item.mobilePlacement === 'header');
 
 export function MobileHeader() {
   const { t } = useTranslation();
+  const items = navItemsFor(useCurrentUser()).filter((item) => item.mobilePlacement === 'header');
   return (
     <header className={styles.header}>
       <BrandMark />
       <nav aria-label={t('nav.mainLabel')}>
         <ul className={styles.actions}>
-          {HEADER_ITEMS.map(({ to, labelKey, Icon, showsUnreadCount }) => (
+          {items.map(({ to, labelKey, Icon, showsUnreadCount }) => (
             <li key={to}>
               <NavLink
                 to={to}
