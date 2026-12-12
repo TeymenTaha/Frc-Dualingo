@@ -5,6 +5,7 @@ import type { ExerciseView } from '../exercises/registry.ts';
 import type { AchievementCategory } from '../gamification/achievements.ts';
 import type { XpReason } from '../gamification/xpRules.ts';
 import type { DailyGoalXp, ValidationCode } from '../validation/fields.ts';
+import type { LeaderboardScope, LeaderboardWeekName } from '../validation/social.ts';
 
 /** Error codes returned by the API in `ApiErrorBody.error.code`. */
 export const API_ERROR_CODES = [
@@ -21,6 +22,9 @@ export const API_ERROR_CODES = [
   'ATTEMPT_CLOSED',
   'ALREADY_ANSWERED',
   'INVALID_ANSWER',
+  'CANNOT_FRIEND_SELF',
+  'ALREADY_FRIENDS',
+  'FRIEND_REQUEST_EXISTS',
   'INTERNAL_ERROR',
 ] as const;
 
@@ -60,6 +64,8 @@ export interface MeDto {
   tracks: TrackDto[];
   activeTrackSlug: string | null;
   onboardingCompleted: boolean;
+  /** Visible on team and global leaderboards. */
+  showOnLeaderboards: boolean;
   createdAt: string;
 }
 
@@ -70,6 +76,66 @@ export interface PublicProfileDto {
   team: TeamDto | null;
   tracks: TrackDto[];
   createdAt: string;
+  totalXp: number;
+  /** XP in the current leaderboard week. */
+  weeklyXp: number;
+  streak: { current: number; longest: number };
+  /** Unlocked achievements only, most recent first. */
+  achievements: AchievementDto[];
+  relation: FriendRelation;
+}
+
+/** How another user relates to the signed-in user. */
+export type FriendRelation = 'self' | 'none' | 'friends' | 'outgoing' | 'incoming';
+
+/** The public minimum shown wherever another user appears in a list. */
+export interface UserSummaryDto {
+  username: string;
+  avatarUrl: string | null;
+  teamNumber: number | null;
+}
+
+export interface FriendDto extends UserSummaryDto {
+  weeklyXp: number;
+  streak: number;
+  /** When the request was accepted. */
+  since: string;
+}
+
+export interface FriendRequestDto extends UserSummaryDto {
+  createdAt: string;
+}
+
+export interface FriendsDto {
+  friends: FriendDto[];
+  incoming: FriendRequestDto[];
+  outgoing: FriendRequestDto[];
+}
+
+export interface UserSearchDto {
+  users: (UserSummaryDto & { relation: FriendRelation })[];
+}
+
+export interface LeaderboardEntryDto extends UserSummaryDto {
+  /** Competition ranking: equal XP shares a rank (1, 1, 3). */
+  rank: number;
+  xp: number;
+  isMe: boolean;
+}
+
+export interface LeaderboardDto {
+  scope: LeaderboardScope;
+  week: LeaderboardWeekName;
+  startsAt: string;
+  endsAt: string;
+  /** The top of the board. */
+  entries: LeaderboardEntryDto[];
+  /** The signed-in user's row when it is not among `entries`; null otherwise. */
+  me: LeaderboardEntryDto | null;
+  /** Ranked users in total. */
+  total: number;
+  /** False on the team board when the user has no team. */
+  available: boolean;
 }
 
 /** Unlock state computed by the server from the user's completions. */

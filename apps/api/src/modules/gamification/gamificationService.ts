@@ -122,6 +122,19 @@ export async function listAchievements(db: Db, userId: string): Promise<Achievem
   return ACHIEVEMENTS.map((definition) => toAchievementDto(definition, metrics, unlockedAt.get(definition.key) ?? null));
 }
 
+/** Achievements another user has unlocked, most recent first; progress is not shown for others. */
+export async function listUnlockedAchievements(db: Db, userId: string): Promise<AchievementDto[]> {
+  const rows = await db.userAchievement.findMany({ where: { userId }, orderBy: { unlockedAt: 'desc' } });
+  const definitions = new Map(ACHIEVEMENTS.map((definition) => [definition.key, definition]));
+  return rows.flatMap((row) => {
+    const definition = definitions.get(row.key);
+    // Rows of achievements removed from the configuration are kept but not shown.
+    if (!definition) return [];
+    const { key, category, title, description, target } = definition;
+    return [{ key, category, title, description, target, progress: target, unlockedAt: row.unlockedAt.toISOString() }];
+  });
+}
+
 /** The last 7 local days ending today, oldest first, with zero-filled gaps. */
 export async function getWeek(db: Db, userId: string, today: string): Promise<DayActivityDto[]> {
   const keys = Array.from({ length: 7 }, (_, index) => addDays(today, index - 6));

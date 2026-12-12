@@ -1,3 +1,4 @@
+import { localDayKey } from '@frc/shared';
 import type {
   MeDto,
   PublicProfileDto,
@@ -12,7 +13,10 @@ import type { Db, PrismaClient } from '../../lib/db.ts';
 import { AppError } from '../../lib/errors.ts';
 import { resolveTeamId } from '../teams/teamService.ts';
 import { resolveTrackIds } from '../tracks/trackService.ts';
-import { toMeDto, toPublicProfileDto, userDtoInclude } from './userMapper.ts';
+import { getStreak, listUnlockedAchievements } from '../gamification/gamificationService.ts';
+import { relationsTo } from '../social/friendService.ts';
+import { weeklyXpByUser } from '../social/weeklyXp.ts';
+import { toMeDto, toPublicAccount, userDtoInclude } from './userMapper.ts';
 
 export async function getMe(db: Db, userId: string): Promise<MeDto> {
   const user = await db.user.findUnique({ where: { id: userId }, include: userDtoInclude });
@@ -20,10 +24,27 @@ export async function getMe(db: Db, userId: string): Promise<MeDto> {
   return toMeDto(user);
 }
 
-export async function getPublicProfile(db: Db, username: string): Promise<PublicProfileDto> {
-  const user = await db.user.findUnique({ where: { username: username.toLowerCase() }, include: userDtoInclude });
+/** What any signed-in user can see about another user: no email, real name or private settings. */
+export async function getPublicProfile(db: Db, viewerId: string, username: string): Promise<PublicProfileDto> {
+  const user = await db.user.findUnique({
+    where: { username: username.toLowerCase() },
+    include: { ...userDtoInclude, stats: { select: { totalXp: true } } },
+  });
   if (!user) throw new AppError('NOT_FOUND', 'User not found');
-  return toPublicProfileDto(user);
+  const [streak, weekly, achievements, relations] = await Promise.all([
+    getStreak(db, user.id, localDayKey(new Date(), user.timezone)),
+    weeklyXpByUser(db, [user.id]),
+    listUnlockedAchievements(db, user.id),
+    relationsTo(db, viewerId, [user.id]),
+  ]);
+  return {
+    ...toPublicAccount(user),
+    totalXp: user.stats?.totalXp ?? 0,
+    weeklyXp: weekly.get(user.id) ?? 0,
+    streak: { current: streak.current, longest: streak.longest },
+    achievements,
+    relation: relations.get(user.id) ?? 'none',
+  };
 }
 
 // Services receive input already validated by the route (see lib/validation.ts).
@@ -85,6 +106,7 @@ export async function updateSettings(prisma: PrismaClient, userId: string, input
       ...(input.locale !== undefined && { locale: input.locale }),
       ...(input.timezone !== undefined && { timezone: input.timezone }),
       ...(input.dailyGoalXp !== undefined && { dailyGoalXp: input.dailyGoalXp }),
+      ...(input.showOnLeaderboards !== undefined && { showOnLeaderboards: input.showOnLeaderboards }),
     },
   });
   return getMe(prisma, userId);

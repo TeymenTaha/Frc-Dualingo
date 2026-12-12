@@ -9,3 +9,8 @@ export function createPrismaClient(databaseUrl: string): PrismaClient {
 export type Db = PrismaClient | Prisma.TransactionClient;
 
 export type { PrismaClient };
+
+/** True for a Prisma unique-constraint violation (P2002). */
+export function isUniqueViolation(error: unknown): boolean {
+  return typeof error === 'object' && error !== null && 'code' in error && error.code === 'P2002';
+}

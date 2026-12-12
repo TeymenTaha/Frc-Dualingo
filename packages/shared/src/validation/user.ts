@@ -34,6 +34,7 @@ export const updateSettingsInputSchema = z
     locale: localeSchema,
     timezone: timezoneSchema,
     dailyGoalXp: dailyGoalSchema,
+    showOnLeaderboards: z.boolean({ error: 'REQUIRED' }),
   })
   .partial()
   .refine((value) => Object.keys(value).length > 0, { error: 'NO_CHANGES' });

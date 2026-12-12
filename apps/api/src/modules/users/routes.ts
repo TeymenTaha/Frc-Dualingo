@@ -52,7 +52,7 @@ export function userRoutes(prisma: PrismaClient, requireAuth: RequireAuth): Fast
 
     app.get('/users/:username', async (request) => {
       const { username } = parseInput(usernameParamsSchema, request.params);
-      return getPublicProfile(prisma, username);
+      return getPublicProfile(prisma, authenticatedUserId(request), username);
     });
   };
 }

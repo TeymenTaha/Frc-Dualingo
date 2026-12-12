@@ -16,10 +16,8 @@ describe('translate', () => {
   });
 
   it('interpolates parameters and leaves unknown placeholders intact', () => {
-    expect(translate(en, 'planned.notice', { phase: 3 })).toBe(
-      'This page is planned for phase 3 of development.',
-    );
-    expect(translate(en, 'planned.notice')).toContain('{phase}');
+    expect(translate(en, 'social.weeklyXp', { xp: 30 })).toBe('30 XP this week');
+    expect(translate(en, 'social.weeklyXp')).toContain('{xp}');
   });
 });
 

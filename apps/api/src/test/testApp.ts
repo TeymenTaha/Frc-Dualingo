@@ -26,7 +26,7 @@ export function createTestContext(): TestContext {
     app,
     prisma,
     reset: async () => {
-      await prisma.$executeRawUnsafe('TRUNCATE TABLE user_achievements, user_daily_activity, user_concepts, xp_transactions, user_stats, exercise_answers, lesson_attempts, lesson_completions, sessions, user_tracks, users, teams, regions CASCADE');
+      await prisma.$executeRawUnsafe('TRUNCATE TABLE friendships, user_achievements, user_daily_activity, user_concepts, xp_transactions, user_stats, exercise_answers, lesson_attempts, lesson_completions, sessions, user_tracks, users, teams, regions CASCADE');
     },
     close: async () => {
       await app.close();

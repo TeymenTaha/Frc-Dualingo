@@ -1,0 +1,6 @@
+.error {
+  flex-basis: 100%;
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+  text-align: right;
+}

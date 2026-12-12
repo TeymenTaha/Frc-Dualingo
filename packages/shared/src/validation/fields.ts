@@ -31,6 +31,9 @@ export const VALIDATION_CODES = [
   'TRACK_INVALID',
   'ACTIVE_TRACK_NOT_SELECTED',
   'NO_CHANGES',
+  'SEARCH_INVALID',
+  'SCOPE_INVALID',
+  'WEEK_INVALID',
 ] as const;
 
 export type ValidationCode = (typeof VALIDATION_CODES)[number];

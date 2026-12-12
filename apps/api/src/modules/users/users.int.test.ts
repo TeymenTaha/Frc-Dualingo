@@ -117,7 +117,18 @@ describe('GET /api/users/:username', () => {
     const response = await ctx.app.inject({ method: 'GET', url: '/api/users/Grace', headers: { cookie: viewer } });
     expect(response.statusCode).toBe(200);
     const profile = response.json();
-    expect(Object.keys(profile).sort()).toEqual(['avatarUrl', 'createdAt', 'team', 'tracks', 'username']);
+    expect(Object.keys(profile).sort()).toEqual([
+      'achievements',
+      'avatarUrl',
+      'createdAt',
+      'relation',
+      'streak',
+      'team',
+      'totalXp',
+      'tracks',
+      'username',
+      'weeklyXp',
+    ]);
     expect(response.body).not.toContain('Grace Hopper');
     expect(response.body).not.toContain('grace@example.com');
   });

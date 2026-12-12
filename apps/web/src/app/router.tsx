@@ -11,7 +11,6 @@ import { PublicProfilePage } from '../features/profile/PublicProfilePage.tsx';
 import { SettingsPage } from '../features/settings/SettingsPage.tsx';
 import { DashboardPage } from '../features/dashboard/DashboardPage.tsx';
 import { NotFoundPage } from '../pages/NotFoundPage.tsx';
-import { PlannedPage } from '../pages/PlannedPage.tsx';
 
 export const router = createBrowserRouter([
   {
@@ -47,13 +46,12 @@ export const router = createBrowserRouter([
           },
           {
             path: 'leaderboard',
-            element: (
-              <PlannedPage titleKey="nav.leaderboard" descriptionKey="pages.leaderboard.description" phase={7} />
-            ),
+            lazy: () =>
+              import('../features/social/LeaderboardPage.tsx').then((module) => ({ Component: module.LeaderboardPage })),
           },
           {
             path: 'friends',
-            element: <PlannedPage titleKey="nav.friends" descriptionKey="pages.friends.description" phase={7} />,
+            lazy: () => import('../features/social/FriendsPage.tsx').then((module) => ({ Component: module.FriendsPage })),
           },
           { path: 'profile', element: <ProfilePage /> },
           { path: 'u/:username', element: <PublicProfilePage /> },

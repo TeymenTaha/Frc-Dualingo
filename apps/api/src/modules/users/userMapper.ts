@@ -41,11 +41,15 @@ export function toMeDto(user: UserWithRelations): MeDto {
     tracks: user.tracks.map((userTrack) => toTrackDto(userTrack.track)),
     activeTrackSlug: user.activeTrack?.slug ?? null,
     onboardingCompleted: user.onboardingCompletedAt !== null,
+    showOnLeaderboards: user.showOnLeaderboards,
     createdAt: user.createdAt.toISOString(),
   };
 }
 
-export function toPublicProfileDto(user: UserWithRelations): PublicProfileDto {
+/** The account part of a public profile; progress fields are added by the user service. */
+export function toPublicAccount(
+  user: UserWithRelations,
+): Pick<PublicProfileDto, 'username' | 'avatarUrl' | 'team' | 'tracks' | 'createdAt'> {
   return {
     username: user.username,
     avatarUrl: user.avatarUrl,

@@ -1,6 +1,6 @@
 import type { MeDto, loginInputSchema, registerInputSchema } from '@frc/shared';
 import type { z } from 'zod';
-import type { PrismaClient } from '../../lib/db.ts';
+import { isUniqueViolation, type PrismaClient } from '../../lib/db.ts';
 import { AppError } from '../../lib/errors.ts';
 import { getMe } from '../users/userService.ts';
 import { hashPassword, verifyAgainstDummy, verifyPassword } from './password.ts';
@@ -22,10 +22,6 @@ async function assertAvailable(prisma: PrismaClient, email: string, username: st
   if (!existing) return;
   if (existing.email === email) throw new AppError('EMAIL_TAKEN', 'Email is already registered');
   throw new AppError('USERNAME_TAKEN', 'Username is already taken');
-}
-
-function isUniqueViolation(error: unknown): boolean {
-  return typeof error === 'object' && error !== null && 'code' in error && error.code === 'P2002';
 }
 
 export async function register(prisma: PrismaClient, input: RegisterData, config: SessionConfig): Promise<AuthResult> {

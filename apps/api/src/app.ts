@@ -7,6 +7,7 @@ import { healthRoutes } from './modules/health/routes.ts';
 import { learnRoutes } from './modules/learning/routes.ts';
 import { conceptRoutes } from './modules/concepts/routes.ts';
 import { gamificationRoutes } from './modules/gamification/routes.ts';
+import { socialRoutes } from './modules/social/routes.ts';
 import { lessonRoutes } from './modules/lessons/routes.ts';
 import { trackRoutes } from './modules/tracks/routes.ts';
 import { userRoutes } from './modules/users/routes.ts';
@@ -49,6 +50,7 @@ export function buildApp({ env, prisma, authRateLimits = DEFAULT_AUTH_RATE_LIMIT
       api.register(lessonRoutes(prisma, requireAuth));
       api.register(conceptRoutes(prisma, requireAuth));
       api.register(gamificationRoutes(prisma, requireAuth));
+      api.register(socialRoutes(prisma, requireAuth));
     },
     { prefix: '/api' },
   );
