@@ -87,3 +87,13 @@
 .back {
   align-self: flex-start;
 }
+
+.subheading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}

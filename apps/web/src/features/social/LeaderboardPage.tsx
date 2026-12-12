@@ -14,7 +14,7 @@ import { Spinner } from '../../components/ui/Spinner.tsx';
 import { useTranslation } from '../../i18n/useTranslation.ts';
 import { useCurrentUser } from '../auth/useCurrentUser.ts';
 import styles from './LeaderboardPage.module.css';
-import { SegmentedControl } from './SegmentedControl.tsx';
+import { SegmentedControl } from '../../components/ui/SegmentedControl.tsx';
 import { useLeaderboard } from './socialApi.ts';
 import { UserRow } from './UserRow.tsx';
 

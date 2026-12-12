@@ -1,7 +1,8 @@
 import type { Locale, LocalizedText } from '../i18n/locales.ts';
 import type { ConceptExample } from '../content/conceptSchema.ts';
 import type { Diagram } from '../content/diagramSchema.ts';
-import type { ExerciseView } from '../exercises/registry.ts';
+import type { ContentSource } from '../content/lessonSchema.ts';
+import type { ExerciseType, ExerciseView } from '../exercises/registry.ts';
 import type { AchievementCategory } from '../gamification/achievements.ts';
 import type { XpReason } from '../gamification/xpRules.ts';
 import type { DailyGoalXp, ValidationCode } from '../validation/fields.ts';
@@ -423,4 +424,96 @@ export interface AdminUserDetailDto extends AdminUserSummaryDto {
 
 export interface AdminAuditListDto {
   entries: AdminAuditEntryDto[];
+}
+
+/** One UTC day in the admin overview series. */
+export interface AdminDayStatDto {
+  /** `YYYY-MM-DD` (UTC). */
+  day: string;
+  /** Distinct users who earned XP. */
+  activeUsers: number;
+  xp: number;
+  signups: number;
+  lessonsCompleted: number;
+}
+
+export interface AdminOverviewDto {
+  users: { total: number; onboarded: number; admins: number; suspended: number; newLast7Days: number };
+  /** Distinct users with XP since the start of the UTC day, and in the last 7 and 30 UTC days. */
+  activeUsers: { today: number; last7Days: number; last30Days: number };
+  last7Days: { xp: number; lessonsCompleted: number };
+  /** The last 14 UTC days, oldest first. */
+  daily: AdminDayStatDto[];
+}
+
+export interface AdminLessonStatsDto {
+  /** Users who started the lesson at least once. */
+  starters: number;
+  /** Users who completed it at least once. */
+  completers: number;
+  /** Average of each completer's best score (0-100), or null without completions. */
+  averageBestScore: number | null;
+}
+
+export interface AdminContentLessonDto extends AdminLessonStatsDto {
+  slug: string;
+  title: LocalizedText;
+  archived: boolean;
+  hasBody: boolean;
+  exercises: number;
+}
+
+export interface AdminContentStageDto {
+  slug: string;
+  title: LocalizedText;
+  archived: boolean;
+  lessons: AdminContentLessonDto[];
+}
+
+export interface AdminContentPathDto {
+  slug: string;
+  title: LocalizedText;
+  archived: boolean;
+  stages: AdminContentStageDto[];
+}
+
+export interface AdminContentTrackDto {
+  slug: string;
+  name: LocalizedText;
+  paths: AdminContentPathDto[];
+}
+
+export interface AdminContentDto {
+  tracks: AdminContentTrackDto[];
+}
+
+export interface AdminExerciseStatsDto {
+  key: string;
+  type: ExerciseType;
+  prompt: LocalizedText;
+  explanation: LocalizedText;
+  /** Lesson attempts that answered this exercise. */
+  attempts: number;
+  /** All submitted answers, retries included. */
+  answers: number;
+  /** Share (0-1) of attempts whose first answer was correct, or null without attempts. */
+  firstTryCorrectRate: number | null;
+}
+
+export type AdminLessonBlockDto =
+  | { kind: 'text'; body: LocalizedText; code: string | null }
+  | { kind: 'exercise'; exercise: AdminExerciseStatsDto };
+
+export interface AdminLessonDto {
+  slug: string;
+  title: LocalizedText;
+  description: LocalizedText;
+  trackName: LocalizedText;
+  pathTitle: LocalizedText;
+  stageTitle: LocalizedText;
+  archived: boolean;
+  stats: AdminLessonStatsDto;
+  blocks: AdminLessonBlockDto[];
+  concepts: { slug: string; title: LocalizedText }[];
+  sources: ContentSource[];
 }

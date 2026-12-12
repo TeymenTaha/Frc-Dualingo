@@ -1,4 +1,4 @@
-import { adminUserListQuerySchema, idParamSchema, updateRoleInputSchema } from '@frc/shared';
+import { adminUserListQuerySchema, idParamSchema, slugParamSchema, updateRoleInputSchema } from '@frc/shared';
 import type { FastifyPluginAsync } from 'fastify';
 import type { PrismaClient } from '../../lib/db.ts';
 import { parseInput } from '../../lib/validation.ts';
@@ -12,6 +12,8 @@ import {
   unsuspendUser,
 } from './adminUserService.ts';
 import { listAuditEntries } from './auditLog.ts';
+import { getContentOverview, getLessonReview } from './contentStatsService.ts';
+import { getOverview } from './overviewService.ts';
 import { createRequireAdmin } from './requireAdmin.ts';
 
 const AUDIT_PAGE = 100;
@@ -42,6 +44,14 @@ export function adminRoutes(prisma: PrismaClient, requireAuth: RequireAuth): Fas
 
     app.post('/admin/users/:id/sessions/revoke', async (request) =>
       revokeUserSessions(prisma, authenticatedUserId(request), parseInput(idParamSchema, request.params).id),
+    );
+
+    app.get('/admin/overview', async () => getOverview(prisma));
+
+    app.get('/admin/content', async () => getContentOverview(prisma));
+
+    app.get('/admin/content/lessons/:slug', async (request) =>
+      getLessonReview(prisma, parseInput(slugParamSchema, request.params).slug),
     );
 
     app.get('/admin/audit', async () => ({ entries: await listAuditEntries(prisma, { limit: AUDIT_PAGE }) }));

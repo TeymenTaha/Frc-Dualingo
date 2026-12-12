@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate } from 'react-router';
+import { createBrowserRouter } from 'react-router';
 import { AppShell } from '../components/layout/AppShell.tsx';
 import { AuthLayout } from '../features/auth/AuthLayout.tsx';
 import { LoginPage } from '../features/auth/LoginPage.tsx';
@@ -67,7 +67,13 @@ export const router = createBrowserRouter([
             path: 'admin',
             lazy: () => import('../features/admin/AdminLayout.tsx').then((module) => ({ Component: module.AdminLayout })),
             children: [
-              { index: true, element: <Navigate to="users" replace /> },
+              {
+                index: true,
+                lazy: () =>
+                  import('../features/admin/AdminOverviewPage.tsx').then((module) => ({
+                    Component: module.AdminOverviewPage,
+                  })),
+              },
               {
                 path: 'users',
                 lazy: () =>
@@ -77,6 +83,16 @@ export const router = createBrowserRouter([
                 path: 'users/:userId',
                 lazy: () =>
                   import('../features/admin/AdminUserPage.tsx').then((module) => ({ Component: module.AdminUserPage })),
+              },
+              {
+                path: 'content',
+                lazy: () =>
+                  import('../features/admin/AdminContentPage.tsx').then((module) => ({ Component: module.AdminContentPage })),
+              },
+              {
+                path: 'content/lessons/:slug',
+                lazy: () =>
+                  import('../features/admin/AdminLessonPage.tsx').then((module) => ({ Component: module.AdminLessonPage })),
               },
               {
                 path: 'audit',

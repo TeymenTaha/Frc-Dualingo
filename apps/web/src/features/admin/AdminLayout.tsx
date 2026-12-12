@@ -6,8 +6,10 @@ import { NotFoundPage } from '../../pages/NotFoundPage.tsx';
 import { useCurrentUser } from '../auth/useCurrentUser.ts';
 import styles from './AdminLayout.module.css';
 
-const TABS: readonly { to: string; labelKey: MessageKey }[] = [
+const TABS: readonly { to: string; labelKey: MessageKey; end?: boolean }[] = [
+  { to: '/admin', labelKey: 'admin.tabs.overview', end: true },
   { to: '/admin/users', labelKey: 'admin.tabs.users' },
+  { to: '/admin/content', labelKey: 'admin.tabs.content' },
   { to: '/admin/audit', labelKey: 'admin.tabs.audit' },
 ];
 
@@ -22,10 +24,11 @@ export function AdminLayout() {
     <>
       <PageHeader title={t('nav.admin')} description={t('pages.admin.description')} />
       <nav className={styles.tabs} aria-label={t('admin.sectionsLabel')}>
-        {TABS.map(({ to, labelKey }) => (
+        {TABS.map(({ to, labelKey, end }) => (
           <NavLink
             key={to}
             to={to}
+            end={end ?? false}
             className={({ isActive }) => (isActive ? `${styles.tab} ${styles.active}` : styles.tab)}
           >
             {t(labelKey)}

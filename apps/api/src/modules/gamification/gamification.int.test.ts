@@ -1,6 +1,7 @@
-import type { AchievementListDto, CodeOrderingView, DashboardDto, LessonPlayDto, LessonResultDto } from '@frc/shared';
+import type { AchievementListDto, DashboardDto, LessonResultDto } from '@frc/shared';
 import { addDays, localDayKey } from '@frc/shared';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { playLessonB1 } from '../../test/lessonB1.ts';
 import { createTestContext, registerUser } from '../../test/testApp.ts';
 
 const ctx = createTestContext();
@@ -25,17 +26,7 @@ const get = <T>(cookie: string, url: string) => ctx.app.inject({ method: 'GET', 
 
 /** Plays lesson b-1; answers every exercise right on the first try unless `mistake` is set. */
 async function completeB1(cookie: string, mistake = false): Promise<LessonResultDto> {
-  const lesson: LessonPlayDto = (await ctx.app.inject({ method: 'POST', url: '/api/lessons/b-1/attempts', headers: { cookie } })).json();
-  const send = (exerciseKey: string, answer: Record<string, unknown>) =>
-    ctx.app.inject({ method: 'POST', url: `/api/attempts/${lesson.attemptId}/answers`, headers: { cookie }, payload: { exerciseKey, answer } });
-  if (mistake) await send('pick', { selected: ['b'] });
-  await send('pick', { selected: ['a'] });
-  await send('judge', { value: true });
-  const block = lesson.blocks.find((entry) => entry.kind === 'exercise' && entry.exercise.key === 'order');
-  if (block?.kind !== 'exercise') throw new Error('missing ordering exercise');
-  const view = block.exercise as CodeOrderingView;
-  const order = ['int a = 1;', 'int b = a;', 'int c = b;'].map((code) => view.lines.find((line) => line.code === code)?.id);
-  const result = (await send('order', { order })).json().result as LessonResultDto | null;
+  const result = await playLessonB1(ctx.app, cookie, { mistake });
   if (!result) throw new Error('lesson not completed');
   return result;
 }

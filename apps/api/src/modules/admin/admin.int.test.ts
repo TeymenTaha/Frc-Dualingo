@@ -1,5 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { createTestContext, registerUser } from '../../test/testApp.ts';
+import { playLessonB1 } from '../../test/lessonB1.ts';
 import { setUserRole } from './adminUserService.ts';
 
 const ctx = createTestContext();
@@ -134,5 +135,77 @@ describe('roles and suspension', () => {
       'role_changed',
     ]);
     expect(audit.entries[1]).toMatchObject({ actorUsername: null, targetLabel: 'root' });
+  });
+});
+
+describe('statistics', () => {
+  async function learner(username: string): Promise<string> {
+    const { cookie } = await signUp(username);
+    await send(cookie, 'PUT', '/api/me/onboarding', {
+      trackSlugs: ['software'],
+      activeTrackSlug: 'software',
+      teamNumber: null,
+      dailyGoalXp: 20,
+    });
+    return cookie;
+  }
+
+  it('summarises users and activity in UTC days', async () => {
+    const admin = await signUpAdmin();
+    await playLessonB1(ctx.app, await learner('ada'));
+    await learner('grace');
+
+    const overview = (await get(admin.cookie, '/api/admin/overview')).json();
+    expect(overview.users).toEqual({ total: 3, onboarded: 2, admins: 1, suspended: 0, newLast7Days: 3 });
+    expect(overview.activeUsers).toEqual({ today: 1, last7Days: 1, last30Days: 1 });
+    expect(overview.last7Days.lessonsCompleted).toBe(1);
+    expect(overview.daily).toHaveLength(14);
+    expect(overview.daily.at(-1)).toMatchObject({
+      day: new Date().toISOString().slice(0, 10),
+      activeUsers: 1,
+      signups: 3,
+      lessonsCompleted: 1,
+    });
+    expect(overview.daily.at(-1).xp).toBe(overview.last7Days.xp);
+  });
+
+  it('reports starters, completers and first-try accuracy per lesson and exercise', async () => {
+    const admin = await signUpAdmin();
+    await playLessonB1(ctx.app, await learner('ada'));
+    await playLessonB1(ctx.app, await learner('grace'), { stopAfterMistake: true });
+
+    const content = (await get(admin.cookie, '/api/admin/content')).json();
+    const basics = content.tracks[0].paths[0];
+    expect(basics.stages[0].lessons[0]).toMatchObject({
+      slug: 'b-1',
+      hasBody: true,
+      exercises: 3,
+      starters: 2,
+      completers: 1,
+      averageBestScore: 100,
+    });
+    expect(basics.stages[0].lessons[1]).toMatchObject({
+      slug: 'b-2',
+      hasBody: false,
+      starters: 0,
+      averageBestScore: null,
+    });
+
+    const lesson = (await get(admin.cookie, '/api/admin/content/lessons/b-1')).json();
+    expect(lesson.stats).toEqual({ starters: 2, completers: 1, averageBestScore: 100 });
+    expect(lesson.blocks.map((block: { kind: string }) => block.kind)).toEqual([
+      'text',
+      'exercise',
+      'exercise',
+      'exercise',
+    ]);
+    expect(lesson.blocks[1].exercise).toMatchObject({ key: 'pick', attempts: 2, answers: 2, firstTryCorrectRate: 0.5 });
+    expect(lesson.blocks[2].exercise).toMatchObject({ key: 'judge', attempts: 1, firstTryCorrectRate: 1 });
+    expect(lesson.concepts).toEqual([{ slug: 'variable', title: { en: 'variable', tr: 'variable (tr)' } }]);
+
+    expect((await get(admin.cookie, '/api/admin/content/lessons/nope')).statusCode).toBe(404);
+    expect((await get(admin.cookie, '/api/admin/content/lessons/Bad_Slug')).json().error.fields).toEqual({
+      slug: 'ID_INVALID',
+    });
   });
 });

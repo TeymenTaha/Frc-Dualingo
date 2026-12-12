@@ -1,4 +1,11 @@
-import type { AdminAuditListDto, AdminUserDetailDto, AdminUserListDto } from '@frc/shared';
+import type {
+  AdminAuditListDto,
+  AdminContentDto,
+  AdminLessonDto,
+  AdminOverviewDto,
+  AdminUserDetailDto,
+  AdminUserListDto,
+} from '@frc/shared';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '../../lib/apiClient.ts';
 
@@ -26,6 +33,27 @@ export function useAdminAudit() {
   return useQuery({
     queryKey: [...adminQueryKey, 'audit'],
     queryFn: () => apiRequest<AdminAuditListDto>('GET', '/admin/audit'),
+  });
+}
+
+export function useAdminOverview() {
+  return useQuery({
+    queryKey: [...adminQueryKey, 'overview'],
+    queryFn: () => apiRequest<AdminOverviewDto>('GET', '/admin/overview'),
+  });
+}
+
+export function useAdminContent() {
+  return useQuery({
+    queryKey: [...adminQueryKey, 'content'],
+    queryFn: () => apiRequest<AdminContentDto>('GET', '/admin/content'),
+  });
+}
+
+export function useAdminLesson(slug: string) {
+  return useQuery({
+    queryKey: [...adminQueryKey, 'lesson', slug],
+    queryFn: () => apiRequest<AdminLessonDto>('GET', `/admin/content/lessons/${encodeURIComponent(slug)}`),
   });
 }
 

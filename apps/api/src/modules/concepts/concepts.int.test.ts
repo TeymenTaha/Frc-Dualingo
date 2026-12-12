@@ -1,5 +1,6 @@
-import type { ConceptDto, ConceptListDto, CodeOrderingView, LessonPlayDto } from '@frc/shared';
+import type { ConceptDto, ConceptListDto } from '@frc/shared';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { playLessonB1 } from '../../test/lessonB1.ts';
 import { createTestContext, registerUser } from '../../test/testApp.ts';
 
 const ctx = createTestContext();
@@ -25,16 +26,7 @@ const mark = (cookie: string, slug: string, learned: boolean) =>
   ctx.app.inject({ method: learned ? 'PUT' : 'DELETE', url: `/api/me/concepts/${slug}`, headers: { cookie } });
 
 async function completeLessonB1(cookie: string) {
-  const lesson: LessonPlayDto = (await ctx.app.inject({ method: 'POST', url: '/api/lessons/b-1/attempts', headers: { cookie } })).json();
-  const send = (exerciseKey: string, answer: Record<string, unknown>) =>
-    ctx.app.inject({ method: 'POST', url: `/api/attempts/${lesson.attemptId}/answers`, headers: { cookie }, payload: { exerciseKey, answer } });
-  await send('pick', { selected: ['a'] });
-  await send('judge', { value: true });
-  const block = lesson.blocks.find((entry) => entry.kind === 'exercise' && entry.exercise.key === 'order');
-  if (block?.kind !== 'exercise') throw new Error('missing ordering exercise');
-  const view = block.exercise as CodeOrderingView;
-  const order = ['int a = 1;', 'int b = a;', 'int c = b;'].map((code) => view.lines.find((line) => line.code === code)?.id);
-  expect((await send('order', { order })).json()).toMatchObject({ correct: true });
+  expect(await playLessonB1(ctx.app, cookie)).not.toBeNull();
 }
 
 describe('GET /api/concepts/:conceptSlug', () => {

@@ -42,3 +42,11 @@ export type AdminUserListQuery = z.input<typeof adminUserListQuerySchema>;
 export const updateRoleInputSchema = z.object({ role: z.enum(USER_ROLES, { error: 'ROLE_INVALID' }) });
 
 export type UpdateRoleInput = z.input<typeof updateRoleInputSchema>;
+
+/** A content slug in a URL (same shape as `contentSlugSchema`, with a validation code). */
+export const slugParamSchema = z.object({
+  slug: z
+    .string()
+    .max(60, { error: 'ID_INVALID' })
+    .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, { error: 'ID_INVALID' }),
+});
