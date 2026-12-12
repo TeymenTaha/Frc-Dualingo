@@ -28,7 +28,7 @@
   border-width: var(--border-width-strong);
   border-color: var(--color-primary);
   background: var(--color-primary-subtle);
-  color: var(--color-primary);
+  color: var(--color-primary-on-subtle);
 }
 
 .filters {

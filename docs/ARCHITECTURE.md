@@ -34,6 +34,7 @@ Status: approved baseline (Phase 0). Update this document whenever an architectu
 | D26 | Friends and leaderboards | Friendship is mutual: a username search, a request and an acceptance. One `Friendship` row per pair (`pairKey` = sorted user ids) makes duplicate or crossing requests impossible; a request to someone who already asked you accepts theirs. Declining, cancelling and unfriending delete the row; at most 50 open outgoing requests. Leaderboards (friends, team, global) are computed in one SQL query from the XP ledger for the UTC week (`leaderboardWeek`), current or previous, with competition ranking (equal XP shares a rank); the top 50 are returned plus the user's own row. Friends boards list every friend; team and global boards list only users with XP that week who did not turn off `showOnLeaderboards`. The user always sees their own row. Public profiles (`/u/:username`) show username, team, tracks, XP, streak, unlocked achievements and the friendship state, never real name or email. Regional boards can be added as a new scope via `Team.regionId`. |
 | D27 | Notifications | In-app only (no e-mail or push). Event notifications are created where the event happens: friend request (to the addressee), acceptance (to the requester; the handled request notification is removed), achievement unlocked. State notifications are computed when the user opens the app (unread count or list): the streak reminder (streak > 0 and no lesson today; removed once today is done) and last week's friends/team rank (if the user earned XP that week and the board has at least two people). `dedupeKey` (unique per user) turns repeated events into one refreshed row. Muted types (`users.mutedNotifications`) are never created. The unread count is polled every 60 s and on window focus; opening the list marks everything read. |
 | D28 | Account security settings | Password change and account deletion require the current password (field error `PASSWORD_INCORRECT`) and are rate limited per user (10 per 15 min) against guessing with a stolen session. A password change keeps the current session and ends all others. Account deletion removes the user row; every user-owned table cascades (sessions, progress, XP, friendships, notifications), shared content and teams stay. The time zone (IANA) is editable in settings and moves the day boundary of streaks and the daily goal from then on. |
+| D29 | E2E and accessibility checks | Playwright (Chromium) runs the main flows (sign-up and onboarding, lesson with knowledge card, friends, leaderboard, notifications) against its own API on port 3100 and Vite on 5174, with a separate database (`<test db>_e2e`) holding the test fixture content, so real content edits do not break E2E. Every visited page is scanned with axe (WCAG 2.1 A/AA) in three projects: desktop, mobile (Pixel 7) and dark mode. Contrast rule: text on `--color-primary-subtle` uses `--color-primary-on-subtle`; track colours keep >= 4.5:1 against white. Visible button text must be part of the accessible name (WCAG 2.5.3). |
 
 ## 2. Repository layout
 
@@ -43,6 +44,7 @@ apps/api         Fastify + TypeScript backend
 packages/shared  Code shared by web and api (types, zod schemas, exercise evaluators, XP rules)
 content/         Learning content source files (tracks, paths, lessons, exercises, concepts)
 docs/            Architecture and design documentation
+e2e/             Playwright end-to-end tests (own API + web servers and database)
 .claude/skills/  Project skills (content authoring)
 ```
 
@@ -136,5 +138,5 @@ Achievement(criteria JSONB), UserAchievement, Notification
 | 5 ✅ | Knowledge cards (side panel / bottom sheet), learned and seen concepts page with search and track filter, concepts for all lessons with content |
 | 6 ✅ | Streaks, daily goal, achievements, dashboard (continue card, 7-day XP chart), achievements on the profile and the lesson result |
 | 7 ✅ | Friends (search, requests), weekly leaderboards (friends, team, global; this and last week), public profiles, leaderboard privacy setting |
-| 8 | Notifications, settings polish, accessibility and responsive audit, E2E tests |
+| 8 ✅ | In-app notifications, password change, time zone, account deletion, notification preferences, Playwright E2E with axe accessibility scans (desktop, mobile, dark) |
 | Later | Java sandbox, admin/CMS, regional leaderboards, hosting |

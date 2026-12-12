@@ -7,7 +7,8 @@ export default defineConfig({
     port: 5173,
     proxy: {
       // Same-origin API in development so session cookies work without CORS.
-      '/api': 'http://127.0.0.1:3000',
+      // The E2E run points this at its own API server.
+      '/api': process.env['API_PROXY_TARGET'] ?? 'http://127.0.0.1:3000',
     },
   },
   build: {

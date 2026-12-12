@@ -63,6 +63,8 @@
   --color-primary: #1f5eff;
   --color-primary-hover: #194ed6;
   --color-primary-subtle: #e6edff;
+  /* Primary-coloured text on --color-primary-subtle (>= 4.5:1; --color-primary alone is 4.4:1). */
+  --color-primary-on-subtle: #194ed6;
   --color-focus-ring: #1f5eff;
 
   --color-success: #138a4b;
@@ -77,8 +79,9 @@
 
   /* Track accents */
   --color-track-software: #1f5eff;
-  --color-track-mechanical: #d9570d;
-  --color-track-electronics: #0e8f7e;
+  /* Track colours carry white text (stage headers), so each keeps >= 4.5:1 against white. */
+  --color-track-mechanical: #b84a0b;
+  --color-track-electronics: #0b7a6b;
   --color-track-pr: #c2297a;
 
   --shadow-floating: 0 4px 16px rgb(15 23 41 / 0.12);
@@ -116,6 +119,7 @@
     --color-primary: #5b8bff;
     --color-primary-hover: #7aa1ff;
     --color-primary-subtle: #1b2a4d;
+    --color-primary-on-subtle: #7aa1ff;
     --color-focus-ring: #7aa1ff;
 
     --color-success: #3dc07c;
