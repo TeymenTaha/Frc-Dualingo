@@ -1,0 +1,34 @@
+import { NavLink } from 'react-router';
+import { useTranslation } from '../../i18n/useTranslation.ts';
+import { BrandMark } from './BrandMark.tsx';
+import { NAV_ITEMS } from './navItems.ts';
+import styles from './SideNav.module.css';
+
+/** Full sidebar on desktop, icon rail on tablet. Hidden on mobile (see BottomNav). */
+export function SideNav() {
+  const { t } = useTranslation();
+  return (
+    <aside className={styles.sidebar}>
+      <div className={styles.brand}>
+        <BrandMark nameClassName={styles.brandName} />
+      </div>
+      <nav aria-label={t('nav.mainLabel')}>
+        <ul className={styles.list}>
+          {NAV_ITEMS.map(({ to, labelKey, Icon }) => (
+            <li key={to}>
+              <NavLink
+                to={to}
+                end={to === '/'}
+                className={({ isActive }) => (isActive ? `${styles.link} ${styles.active}` : styles.link)}
+                title={t(labelKey)}
+              >
+                <Icon className={styles.icon} />
+                <span className={styles.label}>{t(labelKey)}</span>
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </aside>
+  );
+}

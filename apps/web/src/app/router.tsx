@@ -1,0 +1,64 @@
+import { createBrowserRouter } from 'react-router';
+import { AppShell } from '../components/layout/AppShell.tsx';
+import { AuthLayout } from '../features/auth/AuthLayout.tsx';
+import { LoginPage } from '../features/auth/LoginPage.tsx';
+import { RegisterPage } from '../features/auth/RegisterPage.tsx';
+import { RequireAuth, RequireGuest } from '../features/auth/RouteGuards.tsx';
+import { OnboardingPage } from '../features/onboarding/OnboardingPage.tsx';
+import { ProfilePage } from '../features/profile/ProfilePage.tsx';
+import { PublicProfilePage } from '../features/profile/PublicProfilePage.tsx';
+import { SettingsPage } from '../features/settings/SettingsPage.tsx';
+import { NotFoundPage } from '../pages/NotFoundPage.tsx';
+import { PlannedPage } from '../pages/PlannedPage.tsx';
+
+export const router = createBrowserRouter([
+  {
+    element: <RequireGuest />,
+    children: [
+      {
+        element: <AuthLayout />,
+        children: [
+          { path: 'login', element: <LoginPage /> },
+          { path: 'register', element: <RegisterPage /> },
+        ],
+      },
+    ],
+  },
+  {
+    element: <RequireAuth />,
+    children: [
+      { path: 'onboarding', element: <OnboardingPage /> },
+      {
+        element: <AppShell />,
+        children: [
+          {
+            index: true,
+            element: <PlannedPage titleKey="nav.dashboard" descriptionKey="pages.dashboard.description" phase={6} />,
+          },
+          {
+            path: 'learn',
+            element: <PlannedPage titleKey="nav.learn" descriptionKey="pages.learn.description" phase={2} />,
+          },
+          {
+            path: 'concepts',
+            element: <PlannedPage titleKey="nav.concepts" descriptionKey="pages.concepts.description" phase={5} />,
+          },
+          {
+            path: 'leaderboard',
+            element: (
+              <PlannedPage titleKey="nav.leaderboard" descriptionKey="pages.leaderboard.description" phase={7} />
+            ),
+          },
+          {
+            path: 'friends',
+            element: <PlannedPage titleKey="nav.friends" descriptionKey="pages.friends.description" phase={7} />,
+          },
+          { path: 'profile', element: <ProfilePage /> },
+          { path: 'u/:username', element: <PublicProfilePage /> },
+          { path: 'settings', element: <SettingsPage /> },
+          { path: '*', element: <NotFoundPage /> },
+        ],
+      },
+    ],
+  },
+]);

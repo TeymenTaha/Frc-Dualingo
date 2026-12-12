@@ -1,0 +1,116 @@
+# FRC Learning Platform – Architecture
+
+Status: approved baseline (Phase 0). Update this document whenever an architectural decision changes.
+
+## 1. Decisions log
+
+| # | Topic | Decision |
+|---|-------|----------|
+| D1 | Languages | UI and learning content are bilingual (`tr`, `en`), user-selectable. No user-facing text is hardcoded in components: UI strings live in locale dictionaries, learning content lives in the content system with localized fields. |
+| D2 | Backend | Node.js + TypeScript, Fastify. |
+| D3 | Database | PostgreSQL + Prisma. |
+| D4 | Auth | Email + password only in v1 (argon2 hashes, server-side sessions in an httpOnly cookie). No email verification / password reset in v1. |
+| D5 | Identity | Public identity is the **username** only. Real names are never shown on leaderboards or public profiles. |
+| D6 | Teams | No team creation flow. The user enters their FRC team number; a `Team` row is upserted by number. Everyone with the same number shares the team leaderboard. (Accepted risk: numbers are self-declared.) |
+| D7 | Content authoring | Content is authored by Claude using the `frc-content-author` skill (`.claude/skills/frc-content-author/SKILL.md`), grounded in official FRC sources, stored as files in `content/` and imported into the DB. |
+| D8 | Leaderboards | Weekly, resetting every Monday 00:00 UTC. Computed from the XP ledger for the current week window; all-time totals are kept on the profile. |
+| D9 | Dependencies | Approved stack: React, TypeScript, Vite, React Router, TanStack Query, Fastify, Prisma, PostgreSQL, Zod, dnd-kit, Argon2, Vitest, CSS Modules. Each is added **only in the phase that needs it**. |
+| D10 | Hosting | Provider-agnostic. Possible later target: Vercel (web), Railway/Render (API), Neon (Postgres), S3-compatible object storage (media). v1 focuses on local development. |
+| D11 | i18n implementation | Small in-house typed i18n module (no i18n library). Dictionary keys are derived from the English dictionary; the Turkish dictionary must satisfy the same type, so a missing key is a compile error. |
+| D12 | Sessions | Opaque random token in an httpOnly, SameSite=Lax cookie (`frc_session`); only its SHA-256 hash is stored in `sessions`. 30-day lifetime, extended once half has passed. State-changing requests from a foreign `Origin` are rejected. |
+| D13 | User settings | Locale, time zone and daily goal live on `users` (no separate settings table). One team per user via `users.teamId`; the active track via `users.activeTrackId`. |
+| D14 | Localized API payloads | Small content objects (tracks) are returned with both locales (`LocalizedText`) so the UI can switch language without refetching. Revisit for large lesson payloads in Phase 3. |
+
+## 2. Repository layout
+
+```
+apps/web         React + TypeScript + Vite frontend
+apps/api         Fastify + TypeScript backend
+packages/shared  Code shared by web and api (types, zod schemas, exercise evaluators, XP rules)
+content/         Learning content source files (tracks, paths, lessons, exercises, concepts)
+docs/            Architecture and design documentation
+.claude/skills/  Project skills (content authoring)
+```
+
+npm workspaces; no build step for `packages/shared` (consumed as TypeScript source by Vite and by Node's native type stripping).
+
+## 3. Frontend
+
+- `src/app` – root component, router, providers.
+- `src/styles` – design tokens (`tokens.css`) and global base styles. Radius 3–6px, no gradients, minimal shadows.
+- `src/i18n` – locale dictionaries and `I18nProvider` / `useTranslation`.
+- `src/components/ui` – design-system primitives.
+- `src/components/layout` – `AppShell`, side navigation (desktop/tablet), bottom navigation (mobile).
+- `src/features/<module>` – feature modules (auth, learn, lesson-player, exercises, concepts, gamification, leaderboard, friends, profile, settings). Each owns its API hooks and components.
+- Server state via TanStack Query (added in Phase 1). Learning progress is never stored as permanent frontend state.
+- Dev server proxies `/api` to the Fastify server, so cookies are same-origin.
+
+## 4. Backend
+
+- `src/app.ts` builds the Fastify instance (used by tests via `app.inject`), `src/server.ts` starts it.
+- `src/config/env.ts` validates environment variables with zod; the process fails fast on invalid config.
+- Feature modules under `src/modules/<module>` with `routes.ts` (HTTP), `service.ts` (business logic), and data access through Prisma.
+- All lesson completion, answer evaluation and XP awarding happen on the server.
+
+## 5. Localized content
+
+Content tables store user-facing text as `LocalizedText` JSONB: `{ "tr": "...", "en": "..." }`, validated by zod on import and on read. Both locales are required for published content. See D14 for how it is returned to the client. The user's locale is stored on the account and applied to the UI after sign-in.
+
+## 6. Exercise engine
+
+Each exercise type is a self-contained unit:
+
+```
+packages/shared/src/exercises/<type>/schema.ts    content + solution + answer zod schemas
+packages/shared/src/exercises/<type>/evaluate.ts  (content, solution, answer) -> { correct, feedback[] }
+apps/web/src/features/exercises/<type>/Renderer.tsx  interaction only, no grading
+```
+
+- `exerciseRegistry` (web) maps type → renderer; `evaluatorRegistry` (api) maps type → evaluator.
+- `solution` is never sent to the client before an answer is submitted.
+- Shared interaction primitives: slot drag-and-drop, ordering, SVG hotspots, port-to-port connection graph, branching scenario, numeric answer with tolerance/unit.
+- Running user Java code requires an isolated sandbox and is deferred to a later phase.
+
+Every exercise has: id, type, prompt, instructions, content, solution/validation rules, explanation, xp weight, optional hints, and `sources` (see the content skill).
+
+## 7. Data model (target)
+
+```
+User(teamId?, activeTrackId?, locale, timezone, dailyGoalXp), Session, Region, Team(frcNumber unique, regionId?)
+Friendship(requesterId, addresseeId, status)
+Track, Path, Stage, Lesson, LessonBlock, Exercise, Concept, ConceptRelation, LessonConcept
+UserTrack, LessonAttempt, ExerciseAnswer, LessonCompletion, StageCompletion, UserConcept
+XpTransaction(unique userId+reason+sourceId+dayKey), UserStats
+Achievement(criteria JSONB), UserAchievement, Notification
+```
+
+- Lesson lock state is derived on the server from `LessonCompletion`, never stored.
+- XP is an append-only ledger; `UserStats.totalXp` is a denormalized total. Weekly leaderboard = sum of `XpTransaction.amount` in the current week window.
+
+### XP rules (initial, in `packages/shared/src/gamification`)
+
+- First completion: lesson `baseXp`; perfect run: +5.
+- Repeat completion: small practice XP, at most once per lesson per day.
+- Stage completion bonus: once per stage.
+- Daily goal bonus: once per day. Streak days are computed in the user's timezone.
+
+## 8. API conventions
+
+- All routes are under `/api`. Errors always use `ApiErrorBody` (`packages/shared/src/api/types.ts`): a stable `code` plus optional per-field `ValidationCode`s, which the web app translates.
+- Input is validated in the route with the shared zod schemas (`parseInput`); services receive validated data.
+- Integration tests (`*.int.test.ts`) run against a real PostgreSQL database named by `TEST_DATABASE_URL`; unit tests (`*.test.ts`) need no database.
+
+## 9. Phases
+
+| Phase | Scope |
+|-------|-------|
+| 0 | Monorepo, TypeScript, ESLint, Vitest, Vite web shell (tokens, i18n, AppShell, routing), Fastify API with health check |
+| 1 | Prisma + PostgreSQL, auth (register/login/logout/session), onboarding (tracks, team number, daily goal), basic profile, TanStack Query |
+| 2 | Content schemas, importer, sample path per track, Track Selector, vertical path map, server-side unlock logic |
+| 3 | Exercise engine core + lesson player + server-side grading, completion and XP (text and code exercise types) |
+| 4 | Visual exercise types (dnd-kit): slots, hotspots, circuit graph, mechanical assembly, numeric, branching scenario |
+| 5 | Knowledge cards, learned concepts page |
+| 6 | Streaks, daily goal, achievements, dashboard |
+| 7 | Friends, weekly leaderboards (friends, team, global) |
+| 8 | Notifications, settings polish, accessibility and responsive audit, E2E tests |
+| Later | Java sandbox, admin/CMS, regional leaderboards, hosting |

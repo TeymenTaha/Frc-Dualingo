@@ -1,0 +1,108 @@
+// Database schema. See docs/ARCHITECTURE.md §7 for the target model;
+// tables are added in the phase that needs them.
+
+generator client {
+  provider               = "prisma-client"
+  output                 = "../src/generated/prisma"
+  moduleFormat           = "esm"
+  importFileExtension    = "ts"
+  generatedFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Geographic grouping for future regional leaderboards (country > region).
+model Region {
+  id       String   @id @default(uuid(7)) @db.Uuid
+  code     String   @unique
+  name     String
+  parentId String?  @db.Uuid
+  parent   Region?  @relation("RegionHierarchy", fields: [parentId], references: [id])
+  children Region[] @relation("RegionHierarchy")
+  teams    Team[]
+
+  @@map("regions")
+}
+
+/// An FRC team, identified by its official team number. Created on demand when a user enters the number.
+model Team {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  frcNumber  Int      @unique
+  name       String?
+  regionId   String?  @db.Uuid
+  region     Region?  @relation(fields: [regionId], references: [id])
+  members    User[]
+  createdAt  DateTime @default(now())
+
+  @@map("teams")
+}
+
+model User {
+  id                    String      @id @default(uuid(7)) @db.Uuid
+  /// Stored lowercase.
+  email                 String      @unique
+  /// Stored lowercase; the only public identity.
+  username              String      @unique
+  /// Private; shown only to the user themself.
+  displayName           String?
+  passwordHash          String
+  avatarUrl             String?
+  locale                String      @default("en")
+  /// IANA time zone, used for streak day boundaries.
+  timezone              String      @default("UTC")
+  dailyGoalXp           Int         @default(20)
+  teamId                String?     @db.Uuid
+  team                  Team?       @relation(fields: [teamId], references: [id], onDelete: SetNull)
+  /// Must reference one of the user's selected tracks (validated in the service layer).
+  activeTrackId         String?     @db.Uuid
+  activeTrack           Track?      @relation("ActiveTrack", fields: [activeTrackId], references: [id], onDelete: SetNull)
+  onboardingCompletedAt DateTime?
+  createdAt             DateTime    @default(now())
+  updatedAt             DateTime    @updatedAt
+  sessions              Session[]
+  tracks                UserTrack[]
+
+  @@index([teamId])
+  @@map("users")
+}
+
+/// Server-side session. Only the SHA-256 hash of the cookie token is stored.
+model Session {
+  id        String   @id
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+/// Learning track (Software, Mechanical, Electronics, PR). Content-managed.
+model Track {
+  id          String      @id @default(uuid(7)) @db.Uuid
+  slug        String      @unique
+  /// LocalizedText: { "tr": string, "en": string }
+  name        Json
+  /// LocalizedText: { "tr": string, "en": string }
+  description Json
+  sortOrder   Int
+  users       UserTrack[]
+  activeFor   User[]      @relation("ActiveTrack")
+
+  @@map("tracks")
+}
+
+/// A track the user has chosen to learn.
+model UserTrack {
+  userId     String   @db.Uuid
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  trackId    String   @db.Uuid
+  track      Track    @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  selectedAt DateTime @default(now())
+
+  @@id([userId, trackId])
+  @@map("user_tracks")
+}

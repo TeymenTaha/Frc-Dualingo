@@ -1,0 +1,40 @@
+import { z } from 'zod';
+import {
+  dailyGoalSchema,
+  displayNameSchema,
+  localeSchema,
+  teamNumberSchema,
+  timezoneSchema,
+  trackSelectionSchema,
+} from './fields.ts';
+
+export const onboardingInputSchema = trackSelectionSchema.and(
+  z.object({
+    teamNumber: teamNumberSchema.nullable(),
+    dailyGoalXp: dailyGoalSchema,
+  }),
+);
+
+export type OnboardingInput = z.input<typeof onboardingInputSchema>;
+
+export const updateTracksInputSchema = trackSelectionSchema;
+
+export type UpdateTracksInput = z.input<typeof updateTracksInputSchema>;
+
+export const updateTeamInputSchema = z.object({
+  teamNumber: teamNumberSchema.nullable(),
+});
+
+export type UpdateTeamInput = z.input<typeof updateTeamInputSchema>;
+
+export const updateSettingsInputSchema = z
+  .object({
+    displayName: displayNameSchema,
+    locale: localeSchema,
+    timezone: timezoneSchema,
+    dailyGoalXp: dailyGoalSchema,
+  })
+  .partial()
+  .refine((value) => Object.keys(value).length > 0, { error: 'NO_CHANGES' });
+
+export type UpdateSettingsInput = z.input<typeof updateSettingsInputSchema>;

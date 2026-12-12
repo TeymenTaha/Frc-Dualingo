@@ -1,0 +1,22 @@
+.alert {
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid;
+  border-left-width: 4px;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+}
+
+.error {
+  border-color: var(--color-danger);
+  background: var(--color-danger-subtle);
+}
+
+.success {
+  border-color: var(--color-success);
+  background: var(--color-success-subtle);
+}
+
+.info {
+  border-color: var(--color-primary);
+  background: var(--color-primary-subtle);
+}

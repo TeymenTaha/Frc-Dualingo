@@ -1,0 +1,122 @@
+/* Breakpoints: mobile < 600px, tablet 600–1023px, desktop >= 1024px. */
+.sidebar {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    width: 72px;
+    height: 100dvh;
+    padding: var(--space-4) var(--space-3);
+    border-right: var(--border-width) solid var(--color-border);
+    background: var(--color-surface);
+  }
+}
+
+@media (min-width: 1024px) {
+  .sidebar {
+    width: var(--sidebar-width);
+    padding: var(--space-6) var(--space-4);
+  }
+}
+
+.brand {
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--space-1);
+}
+
+@media (min-width: 1024px) {
+  .brand {
+    justify-content: flex-start;
+    padding: 0 var(--space-3);
+  }
+}
+
+/* Text is hidden on the tablet icon rail, but stays available to screen readers. */
+@media (max-width: 1023px) {
+  .brandName,
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+@media (min-width: 1024px) {
+  .link {
+    justify-content: flex-start;
+  }
+}
+
+.link:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+/* Active state uses an indicator bar and weight, not color alone. */
+.active,
+.active:hover {
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+  font-weight: var(--weight-semibold);
+}
+
+.active::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--space-3));
+  top: var(--space-2);
+  bottom: var(--space-2);
+  width: 3px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--color-primary);
+}
+
+@media (min-width: 1024px) {
+  .active::before {
+    left: calc(-1 * var(--space-4));
+  }
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.label {
+  white-space: nowrap;
+}

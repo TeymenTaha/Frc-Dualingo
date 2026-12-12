@@ -1,0 +1,49 @@
+import cookie from '@fastify/cookie';
+import Fastify, { type FastifyInstance } from 'fastify';
+import type { Env } from './config/env.ts';
+import type { PrismaClient } from './lib/db.ts';
+import { authRoutes, DEFAULT_AUTH_RATE_LIMITS, type AuthRateLimits } from './modules/auth/routes.ts';
+import { healthRoutes } from './modules/health/routes.ts';
+import { trackRoutes } from './modules/tracks/routes.ts';
+import { userRoutes } from './modules/users/routes.ts';
+import { createRequireAuth, registerAuthentication } from './plugins/authentication.ts';
+import { registerErrorHandling } from './plugins/errorHandler.ts';
+import { registerOriginCheck } from './plugins/originCheck.ts';
+
+export interface AppDependencies {
+  env: Env;
+  prisma: PrismaClient;
+  /** Overridable so tests can create many accounts from one IP. */
+  authRateLimits?: AuthRateLimits;
+}
+
+/** Builds the Fastify application without starting it, so tests can use `app.inject`. */
+export function buildApp({ env, prisma, authRateLimits = DEFAULT_AUTH_RATE_LIMITS }: AppDependencies): FastifyInstance {
+  const app = Fastify({
+    logger: { level: env.LOG_LEVEL },
+    // Locally the API sits behind the Vite dev proxy; in production set TRUST_PROXY to the load balancer.
+    trustProxy: env.TRUST_PROXY,
+    bodyLimit: 64 * 1024,
+  });
+
+  const secureCookies = env.NODE_ENV === 'production';
+  const session = { ttlDays: env.SESSION_TTL_DAYS };
+  const requireAuth = createRequireAuth(prisma, { ...session, secureCookies });
+
+  registerErrorHandling(app);
+  registerOriginCheck(app, env.WEB_ORIGIN);
+  registerAuthentication(app);
+  app.register(cookie);
+
+  app.register(
+    async (api) => {
+      api.register(healthRoutes);
+      api.register(authRoutes({ prisma, session, secureCookies, rateLimits: authRateLimits }));
+      api.register(trackRoutes(prisma));
+      api.register(userRoutes(prisma, requireAuth));
+    },
+    { prefix: '/api' },
+  );
+
+  return app;
+}

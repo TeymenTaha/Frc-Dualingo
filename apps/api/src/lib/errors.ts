@@ -1,0 +1,28 @@
+import type { ApiErrorCode, ValidationCode } from '@frc/shared';
+
+const STATUS_BY_CODE: Record<ApiErrorCode, number> = {
+  VALIDATION_FAILED: 400,
+  UNAUTHENTICATED: 401,
+  INVALID_CREDENTIALS: 401,
+  FORBIDDEN: 403,
+  NOT_FOUND: 404,
+  EMAIL_TAKEN: 409,
+  USERNAME_TAKEN: 409,
+  TOO_MANY_REQUESTS: 429,
+  INTERNAL_ERROR: 500,
+};
+
+/** Expected, client-facing error. Anything else is reported as INTERNAL_ERROR. */
+export class AppError extends Error {
+  readonly code: ApiErrorCode;
+  readonly statusCode: number;
+  readonly fields: Record<string, ValidationCode> | undefined;
+
+  constructor(code: ApiErrorCode, message: string, fields?: Record<string, ValidationCode>) {
+    super(message);
+    this.name = 'AppError';
+    this.code = code;
+    this.statusCode = STATUS_BY_CODE[code];
+    this.fields = fields;
+  }
+}

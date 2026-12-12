@@ -1,0 +1,63 @@
+import type { Locale, LocalizedText } from '../i18n/locales.ts';
+import type { DailyGoalXp, ValidationCode } from '../validation/fields.ts';
+
+/** Error codes returned by the API in `ApiErrorBody.error.code`. */
+export const API_ERROR_CODES = [
+  'VALIDATION_FAILED',
+  'UNAUTHENTICATED',
+  'FORBIDDEN',
+  'NOT_FOUND',
+  'EMAIL_TAKEN',
+  'USERNAME_TAKEN',
+  'INVALID_CREDENTIALS',
+  'TOO_MANY_REQUESTS',
+  'INTERNAL_ERROR',
+] as const;
+
+export type ApiErrorCode = (typeof API_ERROR_CODES)[number];
+
+export interface ApiErrorBody {
+  error: {
+    code: ApiErrorCode;
+    message: string;
+    /** Per-field validation codes, keyed by dot-separated field path. */
+    fields?: Record<string, ValidationCode>;
+  };
+}
+
+export interface TrackDto {
+  slug: string;
+  name: LocalizedText;
+  description: LocalizedText;
+}
+
+export interface TeamDto {
+  frcNumber: number;
+  name: string | null;
+}
+
+/** The signed-in user's own account. Contains private fields; never returned for other users. */
+export interface MeDto {
+  id: string;
+  email: string;
+  username: string;
+  displayName: string | null;
+  avatarUrl: string | null;
+  locale: Locale;
+  timezone: string;
+  dailyGoalXp: DailyGoalXp;
+  team: TeamDto | null;
+  tracks: TrackDto[];
+  activeTrackSlug: string | null;
+  onboardingCompleted: boolean;
+  createdAt: string;
+}
+
+/** What other signed-in users can see. Username only, never real name or email. */
+export interface PublicProfileDto {
+  username: string;
+  avatarUrl: string | null;
+  team: TeamDto | null;
+  tracks: TrackDto[];
+  createdAt: string;
+}
