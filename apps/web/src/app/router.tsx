@@ -95,6 +95,11 @@ export const router = createBrowserRouter([
                   import('../features/admin/AdminLessonPage.tsx').then((module) => ({ Component: module.AdminLessonPage })),
               },
               {
+                path: 'teams',
+                lazy: () =>
+                  import('../features/admin/AdminTeamsPage.tsx').then((module) => ({ Component: module.AdminTeamsPage })),
+              },
+              {
                 path: 'audit',
                 lazy: () =>
                   import('../features/admin/AdminAuditPage.tsx').then((module) => ({ Component: module.AdminAuditPage })),

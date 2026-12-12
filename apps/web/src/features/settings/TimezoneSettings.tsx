@@ -1,5 +1,6 @@
-import { useId, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Button } from '../../components/ui/Button.tsx';
+import { SelectField } from '../../components/ui/SelectField.tsx';
 import { useTranslation } from '../../i18n/useTranslation.ts';
 import { useCurrentUser } from '../auth/useCurrentUser.ts';
 import { useUpdateSettings } from '../profile/profileApi.ts';
@@ -21,8 +22,6 @@ export function TimezoneSettings() {
   const { t, locale } = useTranslation();
   const update = useUpdateSettings();
   const [timezone, setTimezone] = useState(me.timezone);
-  const selectId = useId();
-  const hintId = useId();
   const options = useMemo(() => timeZoneOptions(me.timezone), [me.timezone]);
   const device = deviceTimeZone();
   const localTime = new Intl.DateTimeFormat(locale, { timeZone: timezone, hour: '2-digit', minute: '2-digit' }).format(
@@ -37,27 +36,19 @@ export function TimezoneSettings() {
       isSuccess={update.isSuccess}
       error={update.error}
     >
-      <div className={styles.field}>
-        <label htmlFor={selectId} className={styles.label}>
-          {t('settings.timezone.label')}
-        </label>
-        <select
-          id={selectId}
-          className={styles.select}
-          value={timezone}
-          onChange={(event) => setTimezone(event.target.value)}
-          aria-describedby={hintId}
-        >
-          {options.map((zone) => (
-            <option key={zone} value={zone}>
-              {zone.replaceAll('_', ' ')}
-            </option>
-          ))}
-        </select>
-        <p id={hintId} className={styles.hint}>
-          {t('settings.timezone.hint', { time: localTime })}
-        </p>
-      </div>
+      <SelectField
+        label={t('settings.timezone.label')}
+        hint={t('settings.timezone.hint', { time: localTime })}
+        className={styles.field}
+        value={timezone}
+        onChange={(event) => setTimezone(event.target.value)}
+      >
+        {options.map((zone) => (
+          <option key={zone} value={zone}>
+            {zone.replaceAll('_', ' ')}
+          </option>
+        ))}
+      </SelectField>
       {device !== timezone && (
         <div className={styles.device}>
           <span>{t('settings.timezone.device', { zone: device.replaceAll('_', ' ') })}</span>

@@ -50,3 +50,41 @@ export const slugParamSchema = z.object({
     .max(60, { error: 'ID_INVALID' })
     .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, { error: 'ID_INVALID' }),
 });
+
+const nullableUuid = (code: 'ID_INVALID') => z.uuid({ error: code }).nullable();
+
+/** Team number exact match when the query is digits, otherwise a name search. */
+export const adminTeamListQuerySchema = z.object({
+  q: z.string().trim().max(80, { error: 'SEARCH_INVALID' }).default(''),
+  page: adminUserListQuerySchema.shape.page,
+});
+
+export type AdminTeamListQuery = z.input<typeof adminTeamListQuerySchema>;
+
+export const TEAM_NAME_MAX_LENGTH = 80;
+
+export const adminUpdateTeamInputSchema = z.object({
+  /** Empty clears the name. */
+  name: z
+    .string({ error: 'REQUIRED' })
+    .trim()
+    .max(TEAM_NAME_MAX_LENGTH, { error: 'TEAM_NAME_TOO_LONG' })
+    .transform((value) => (value === '' ? null : value)),
+  regionId: nullableUuid('ID_INVALID'),
+});
+
+export type AdminUpdateTeamInput = z.input<typeof adminUpdateTeamInputSchema>;
+
+/** ISO-like codes: "TR", "TR-34", "US-CA". Stored uppercase. */
+export const regionInputSchema = z.object({
+  code: z
+    .string({ error: 'REQUIRED' })
+    .trim()
+    .toUpperCase()
+    .regex(/^[A-Z0-9]{2,10}(-[A-Z0-9]{1,10})*$/, { error: 'REGION_CODE_INVALID' })
+    .max(30, { error: 'REGION_CODE_INVALID' }),
+  name: z.string({ error: 'REQUIRED' }).trim().min(1, { error: 'REQUIRED' }).max(80, { error: 'REGION_NAME_TOO_LONG' }),
+  parentId: nullableUuid('ID_INVALID'),
+});
+
+export type RegionInput = z.input<typeof regionInputSchema>;

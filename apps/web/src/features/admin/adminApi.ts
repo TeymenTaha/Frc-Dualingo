@@ -1,5 +1,11 @@
 import type {
   AdminAuditListDto,
+  AdminRegionDto,
+  AdminRegionListDto,
+  AdminTeamDto,
+  AdminTeamListDto,
+  AdminUpdateTeamInput,
+  RegionInput,
   AdminContentDto,
   AdminLessonDto,
   AdminOverviewDto,
@@ -85,5 +91,59 @@ export function useAdminUserAction(id: string) {
       void queryClient.invalidateQueries({ queryKey: [...adminQueryKey, 'users'] });
       void queryClient.invalidateQueries({ queryKey: [...adminQueryKey, 'audit'] });
     },
+  });
+}
+
+export function useAdminTeams(q: string, page: number) {
+  return useQuery({
+    queryKey: [...adminQueryKey, 'teams', q, page],
+    queryFn: () => apiRequest<AdminTeamListDto>('GET', `/admin/teams?q=${encodeURIComponent(q)}&page=${page}`),
+    placeholderData: keepPreviousData,
+  });
+}
+
+export function useAdminRegions() {
+  return useQuery({
+    queryKey: [...adminQueryKey, 'regions'],
+    queryFn: () => apiRequest<AdminRegionListDto>('GET', '/admin/regions'),
+  });
+}
+
+/** Team and region changes affect both lists (team counts, region names) and the audit log. */
+function useTeamsInvalidation() {
+  const queryClient = useQueryClient();
+  return () => {
+    for (const part of ['teams', 'regions', 'audit']) {
+      void queryClient.invalidateQueries({ queryKey: [...adminQueryKey, part] });
+    }
+  };
+}
+
+export function useUpdateTeam() {
+  const invalidate = useTeamsInvalidation();
+  return useMutation({
+    mutationFn: ({ id, input }: { id: string; input: AdminUpdateTeamInput }) =>
+      apiRequest<AdminTeamDto>('PUT', `/admin/teams/${id}`, input),
+    onSuccess: invalidate,
+  });
+}
+
+/** Creates a region, or updates it when `id` is given. */
+export function useSaveRegion() {
+  const invalidate = useTeamsInvalidation();
+  return useMutation({
+    mutationFn: ({ id, input }: { id: string | null; input: RegionInput }) =>
+      id
+        ? apiRequest<AdminRegionDto>('PUT', `/admin/regions/${id}`, input)
+        : apiRequest<AdminRegionDto>('POST', '/admin/regions', input),
+    onSuccess: invalidate,
+  });
+}
+
+export function useDeleteRegion() {
+  const invalidate = useTeamsInvalidation();
+  return useMutation({
+    mutationFn: (id: string) => apiRequest<undefined>('DELETE', `/admin/regions/${id}`),
+    onSuccess: invalidate,
   });
 }

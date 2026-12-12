@@ -209,3 +209,105 @@ describe('statistics', () => {
     });
   });
 });
+
+describe('teams and regions', () => {
+  async function teamMember(username: string, teamNumber: number): Promise<void> {
+    const { cookie } = await signUp(username);
+    await send(cookie, 'PUT', '/api/me/onboarding', {
+      trackSlugs: ['software'],
+      activeTrackSlug: 'software',
+      teamNumber,
+      dailyGoalXp: 20,
+    });
+  }
+
+  it('creates a region tree and rejects duplicate codes and cycles', async () => {
+    const admin = await signUpAdmin();
+    const turkey = await send(admin.cookie, 'POST', '/api/admin/regions', {
+      code: 'tr',
+      name: 'Türkiye',
+      parentId: null,
+    });
+    expect(turkey.statusCode).toBe(201);
+    expect(turkey.json()).toMatchObject({ code: 'TR', parent: null, teams: 0 });
+
+    const istanbul = (
+      await send(admin.cookie, 'POST', '/api/admin/regions', {
+        code: 'TR-34',
+        name: 'İstanbul',
+        parentId: turkey.json().id,
+      })
+    ).json();
+    expect(istanbul.parent).toMatchObject({ code: 'TR' });
+
+    const duplicate = await send(admin.cookie, 'POST', '/api/admin/regions', {
+      code: 'TR',
+      name: 'Again',
+      parentId: null,
+    });
+    expect(duplicate.json().error.code).toBe('REGION_CODE_TAKEN');
+    const badCode = await send(admin.cookie, 'POST', '/api/admin/regions', {
+      code: 'tr 34',
+      name: 'x',
+      parentId: null,
+    });
+    expect(badCode.json().error.fields).toEqual({ code: 'REGION_CODE_INVALID' });
+
+    const cycle = await send(admin.cookie, 'PUT', `/api/admin/regions/${turkey.json().id}`, {
+      code: 'TR',
+      name: 'Türkiye',
+      parentId: istanbul.id,
+    });
+    expect(cycle.json().error.fields).toEqual({ parentId: 'REGION_PARENT_INVALID' });
+
+    const list = (await get(admin.cookie, '/api/admin/regions')).json();
+    expect(list.regions.map((region: { code: string; children: number }) => [region.code, region.children])).toEqual([
+      ['TR', 1],
+      ['TR-34', 0],
+    ]);
+  });
+
+  it('names teams, assigns regions and only deletes unused regions', async () => {
+    const admin = await signUpAdmin();
+    await teamMember('ada', 6232);
+    await teamMember('grace', 6232);
+    await teamMember('linus', 254);
+    const region = (
+      await send(admin.cookie, 'POST', '/api/admin/regions', { code: 'TR-34', name: 'İstanbul', parentId: null })
+    ).json();
+
+    const teams = (await get(admin.cookie, '/api/admin/teams')).json();
+    expect(teams.teams.map((team: { frcNumber: number; members: number }) => [team.frcNumber, team.members])).toEqual([
+      [254, 1],
+      [6232, 2],
+    ]);
+    const team = (await get(admin.cookie, '/api/admin/teams?q=6232')).json().teams[0];
+
+    const updated = await send(admin.cookie, 'PUT', `/api/admin/teams/${team.id}`, {
+      name: '  Robo Turtles ',
+      regionId: region.id,
+    });
+    expect(updated.json()).toMatchObject({ name: 'Robo Turtles', region: { code: 'TR-34' }, members: 2 });
+    expect((await get(admin.cookie, '/api/admin/teams?q=turtle')).json().total).toBe(1);
+
+    const unknownRegion = await send(admin.cookie, 'PUT', `/api/admin/teams/${team.id}`, {
+      name: '',
+      regionId: '01900000-0000-7000-8000-000000000000',
+    });
+    expect(unknownRegion.json().error.fields).toEqual({ regionId: 'ID_INVALID' });
+
+    const inUse = await send(admin.cookie, 'DELETE', `/api/admin/regions/${region.id}`);
+    expect(inUse.json().error.code).toBe('REGION_IN_USE');
+    await send(admin.cookie, 'PUT', `/api/admin/teams/${team.id}`, { name: '', regionId: null });
+    expect((await send(admin.cookie, 'DELETE', `/api/admin/regions/${region.id}`)).statusCode).toBe(204);
+
+    const audit = (await get(admin.cookie, '/api/admin/audit')).json();
+    expect(audit.entries.slice(0, 4).map((entry: { action: string }) => entry.action)).toEqual([
+      'region_deleted',
+      'team_updated',
+      'team_updated',
+      'region_created',
+    ]);
+    expect(audit.entries[1]).toMatchObject({ targetLabel: '6232', data: { name: null, region: null } });
+  });
+});

@@ -1,4 +1,12 @@
-import { adminUserListQuerySchema, idParamSchema, slugParamSchema, updateRoleInputSchema } from '@frc/shared';
+import {
+  adminTeamListQuerySchema,
+  adminUserListQuerySchema,
+  idParamSchema,
+  regionInputSchema,
+  slugParamSchema,
+  updateRoleInputSchema,
+  adminUpdateTeamInputSchema,
+} from '@frc/shared';
 import type { FastifyPluginAsync } from 'fastify';
 import type { PrismaClient } from '../../lib/db.ts';
 import { parseInput } from '../../lib/validation.ts';
@@ -15,6 +23,7 @@ import { listAuditEntries } from './auditLog.ts';
 import { getContentOverview, getLessonReview } from './contentStatsService.ts';
 import { getOverview } from './overviewService.ts';
 import { createRequireAdmin } from './requireAdmin.ts';
+import { createRegion, deleteRegion, listRegions, listTeams, updateRegion, updateTeam } from './teamAdminService.ts';
 
 const AUDIT_PAGE = 100;
 
@@ -53,6 +62,34 @@ export function adminRoutes(prisma: PrismaClient, requireAuth: RequireAuth): Fas
     app.get('/admin/content/lessons/:slug', async (request) =>
       getLessonReview(prisma, parseInput(slugParamSchema, request.params).slug),
     );
+
+    app.get('/admin/teams', async (request) => listTeams(prisma, parseInput(adminTeamListQuerySchema, request.query)));
+
+    app.put('/admin/teams/:id', async (request) => {
+      const { id } = parseInput(idParamSchema, request.params);
+      return updateTeam(prisma, authenticatedUserId(request), id, parseInput(adminUpdateTeamInputSchema, request.body));
+    });
+
+    app.get('/admin/regions', async () => listRegions(prisma));
+
+    app.post('/admin/regions', async (request, reply) => {
+      const region = await createRegion(
+        prisma,
+        authenticatedUserId(request),
+        parseInput(regionInputSchema, request.body),
+      );
+      return reply.status(201).send(region);
+    });
+
+    app.put('/admin/regions/:id', async (request) => {
+      const { id } = parseInput(idParamSchema, request.params);
+      return updateRegion(prisma, authenticatedUserId(request), id, parseInput(regionInputSchema, request.body));
+    });
+
+    app.delete('/admin/regions/:id', async (request, reply) => {
+      await deleteRegion(prisma, authenticatedUserId(request), parseInput(idParamSchema, request.params).id);
+      return reply.status(204).send();
+    });
 
     app.get('/admin/audit', async () => ({ entries: await listAuditEntries(prisma, { limit: AUDIT_PAGE }) }));
   };

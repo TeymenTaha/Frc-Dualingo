@@ -1,7 +1,6 @@
 import { adminUserListQuerySchema, type AdminUserSummaryDto } from '@frc/shared';
 import { useId, useState } from 'react';
 import { Link } from 'react-router';
-import { Button } from '../../components/ui/Button.tsx';
 import { LoadError } from '../../components/ui/LoadError.tsx';
 import { Section } from '../../components/ui/Section.tsx';
 import { Spinner } from '../../components/ui/Spinner.tsx';
@@ -11,6 +10,7 @@ import { useDebouncedValue } from '../../lib/useDebouncedValue.ts';
 import { useAdminUsers } from './adminApi.ts';
 import styles from './admin.module.css';
 import { formatDayKey } from './formatDay.ts';
+import { Pager } from './Pager.tsx';
 import { RoleBadges } from './RoleBadges.tsx';
 
 /** User list: /admin/users */
@@ -23,7 +23,6 @@ export function AdminUsersPage() {
   const parsed = adminUserListQuerySchema.safeParse({ q: debounced });
   const users = useAdminUsers(parsed.success ? parsed.data.q : '', page);
   const resultsId = useId();
-  const pages = users.data ? Math.max(1, Math.ceil(users.data.total / users.data.pageSize)) : 1;
 
   return (
     <Section title={t('admin.tabs.users')}>
@@ -59,17 +58,7 @@ export function AdminUsersPage() {
           </>
         )}
       </div>
-      {pages > 1 && (
-        <div className={styles.pager}>
-          <Button variant="secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>
-            {t('admin.users.previous')}
-          </Button>
-          <span>{t('admin.users.page', { page, pages })}</span>
-          <Button variant="secondary" disabled={page >= pages} onClick={() => setPage(page + 1)}>
-            {t('admin.users.next')}
-          </Button>
-        </div>
-      )}
+      {users.data && <Pager page={page} total={users.data.total} pageSize={users.data.pageSize} onChange={setPage} />}
     </Section>
   );
 }

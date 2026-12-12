@@ -10,6 +10,7 @@ const TABS: readonly { to: string; labelKey: MessageKey; end?: boolean }[] = [
   { to: '/admin', labelKey: 'admin.tabs.overview', end: true },
   { to: '/admin/users', labelKey: 'admin.tabs.users' },
   { to: '/admin/content', labelKey: 'admin.tabs.content' },
+  { to: '/admin/teams', labelKey: 'admin.tabs.teams' },
   { to: '/admin/audit', labelKey: 'admin.tabs.audit' },
 ];
 

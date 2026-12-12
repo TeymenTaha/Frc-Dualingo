@@ -97,3 +97,22 @@
   font-size: var(--text-md);
   font-weight: var(--weight-semibold);
 }
+
+.form {
+  display: flex;
+  flex: 1 1 100%;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+@media (min-width: 700px) {
+  .formRow {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}

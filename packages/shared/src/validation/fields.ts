@@ -40,6 +40,10 @@ export const VALIDATION_CODES = [
   'ID_INVALID',
   'PAGE_INVALID',
   'ROLE_INVALID',
+  'TEAM_NAME_TOO_LONG',
+  'REGION_CODE_INVALID',
+  'REGION_NAME_TOO_LONG',
+  'REGION_PARENT_INVALID',
 ] as const;
 
 export type ValidationCode = (typeof VALIDATION_CODES)[number];

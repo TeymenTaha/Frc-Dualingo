@@ -31,6 +31,8 @@ export const API_ERROR_CODES = [
   'ACCOUNT_SUSPENDED',
   'CANNOT_MODIFY_SELF',
   'CANNOT_SUSPEND_ADMIN',
+  'REGION_CODE_TAKEN',
+  'REGION_IN_USE',
   'INTERNAL_ERROR',
 ] as const;
 
@@ -516,4 +518,35 @@ export interface AdminLessonDto {
   blocks: AdminLessonBlockDto[];
   concepts: { slug: string; title: LocalizedText }[];
   sources: ContentSource[];
+}
+
+export interface AdminRegionRefDto {
+  id: string;
+  code: string;
+  name: string;
+}
+
+export interface AdminRegionDto extends AdminRegionRefDto {
+  parent: AdminRegionRefDto | null;
+  teams: number;
+  children: number;
+}
+
+export interface AdminRegionListDto {
+  regions: AdminRegionDto[];
+}
+
+export interface AdminTeamDto {
+  id: string;
+  frcNumber: number;
+  name: string | null;
+  region: AdminRegionRefDto | null;
+  members: number;
+}
+
+export interface AdminTeamListDto {
+  teams: AdminTeamDto[];
+  total: number;
+  page: number;
+  pageSize: number;
 }
