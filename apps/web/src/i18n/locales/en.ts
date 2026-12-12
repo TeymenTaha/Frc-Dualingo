@@ -32,6 +32,7 @@ export const en = {
     friends: 'Friends',
     profile: 'Profile',
     settings: 'Settings',
+    notifications: 'Notifications',
   },
   auth: {
     fields: {
@@ -302,6 +303,29 @@ export const en = {
     showOnLeaderboards: 'Show me on team and global leaderboards',
     showOnLeaderboardsHint: 'When off, only your friends see you on leaderboards. Your profile can still be opened by username.',
   },
+  notifications: {
+    unreadCount: '{count} unread notifications',
+    unreadCount_one: '{count} unread notification',
+    new: 'New',
+    empty: 'No notifications yet.',
+    friendRequest: '@{username} sent you a friend request.',
+    friendAccepted: '@{username} accepted your friend request.',
+    achievement: 'New achievement: {title}',
+    streakAtRisk: 'Your {count}-day streak is at risk!',
+    streakAtRiskBody: 'Finish a lesson today to keep it.',
+    weeklyResult: 'You earned {xp} XP last week.',
+    weeklyFriends: '#{rank} of {total} among friends',
+    weeklyTeam: '#{rank} of {total} in your team',
+    settingsTitle: 'Notifications',
+    settingsHint: 'No new notifications are created for types you turn off.',
+    types: {
+      friend_request: 'Friend requests',
+      friend_accepted: 'Accepted requests',
+      achievement: 'New achievements',
+      streak_at_risk: 'Streak reminder',
+      weekly_result: 'Weekly leaderboard result',
+    },
+  },
   lesson: {
     close: 'Exit lesson',
     exitTitle: 'Leave this lesson?',
@@ -337,6 +361,7 @@ export const en = {
     notFound: 'This user does not exist.',
   },
   pages: {
+    notifications: { description: 'Friend requests, achievements, streak reminders and weekly results.' },
     dashboard: { description: 'Your daily goal, streak, XP and where you left off.' },
     learn: { description: 'Follow your learning paths in Software, Mechanical, Electronics and PR.' },
     concepts: { description: 'Your personal technical glossary of the concepts you have learned.' },
@@ -416,6 +441,7 @@ export const en = {
       SEARCH_INVALID: 'Enter at least 2 characters; only letters, digits and underscores.',
       SCOPE_INVALID: 'Choose a valid leaderboard.',
       WEEK_INVALID: 'Choose a valid week.',
+      NOTIFICATION_TYPE_INVALID: 'Choose a valid notification type.',
     },
   },
 } as const;

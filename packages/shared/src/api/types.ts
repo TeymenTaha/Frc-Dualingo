@@ -5,6 +5,7 @@ import type { ExerciseView } from '../exercises/registry.ts';
 import type { AchievementCategory } from '../gamification/achievements.ts';
 import type { XpReason } from '../gamification/xpRules.ts';
 import type { DailyGoalXp, ValidationCode } from '../validation/fields.ts';
+import type { NotificationType } from '../validation/notifications.ts';
 import type { LeaderboardScope, LeaderboardWeekName } from '../validation/social.ts';
 
 /** Error codes returned by the API in `ApiErrorBody.error.code`. */
@@ -66,6 +67,7 @@ export interface MeDto {
   onboardingCompleted: boolean;
   /** Visible on team and global leaderboards. */
   showOnLeaderboards: boolean;
+  mutedNotifications: NotificationType[];
   createdAt: string;
 }
 
@@ -335,4 +337,36 @@ export interface DashboardDto {
 
 export interface AchievementListDto {
   achievements: AchievementDto[];
+}
+
+/** A rank on one weekly board; null when the user was not on that board. */
+export interface WeeklyRankDto {
+  rank: number;
+  total: number;
+}
+
+interface NotificationBase {
+  id: string;
+  createdAt: string;
+  read: boolean;
+}
+
+export type NotificationDto = NotificationBase &
+  (
+    | { type: 'friend_request'; actor: UserSummaryDto }
+    | { type: 'friend_accepted'; actor: UserSummaryDto }
+    | { type: 'achievement'; achievement: Pick<AchievementDto, 'key' | 'category' | 'title' | 'description'> }
+    | { type: 'streak_at_risk'; streak: number }
+    | {
+        type: 'weekly_result';
+        weekStart: string;
+        xp: number;
+        friends: WeeklyRankDto | null;
+        team: WeeklyRankDto | null;
+      }
+  );
+
+export interface NotificationListDto {
+  notifications: NotificationDto[];
+  unread: number;
 }

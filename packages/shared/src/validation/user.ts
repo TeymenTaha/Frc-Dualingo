@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { mutedNotificationsSchema } from './notifications.ts';
 import {
   dailyGoalSchema,
   displayNameSchema,
@@ -35,6 +36,7 @@ export const updateSettingsInputSchema = z
     timezone: timezoneSchema,
     dailyGoalXp: dailyGoalSchema,
     showOnLeaderboards: z.boolean({ error: 'REQUIRED' }),
+    mutedNotifications: mutedNotificationsSchema,
   })
   .partial()
   .refine((value) => Object.keys(value).length > 0, { error: 'NO_CHANGES' });

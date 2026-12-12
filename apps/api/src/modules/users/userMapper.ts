@@ -8,6 +8,7 @@ import {
   type TeamDto,
 } from '@frc/shared';
 import type { Prisma } from '../../generated/prisma/client.ts';
+import { fromDbNotificationTypes } from '../notifications/notificationService.ts';
 import { toTrackDto } from '../tracks/trackService.ts';
 
 /** Relations needed to build user DTOs; use with `include`. */
@@ -42,6 +43,7 @@ export function toMeDto(user: UserWithRelations): MeDto {
     activeTrackSlug: user.activeTrack?.slug ?? null,
     onboardingCompleted: user.onboardingCompletedAt !== null,
     showOnLeaderboards: user.showOnLeaderboards,
+    mutedNotifications: fromDbNotificationTypes(user.mutedNotifications),
     createdAt: user.createdAt.toISOString(),
   };
 }

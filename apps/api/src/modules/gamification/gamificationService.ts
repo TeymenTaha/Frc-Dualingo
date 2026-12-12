@@ -16,6 +16,7 @@ import {
 } from '@frc/shared';
 import type { Db } from '../../lib/db.ts';
 import { loadLearningState } from '../learning/learnService.ts';
+import { notify } from '../notifications/notificationService.ts';
 
 /** Records a completed lesson on the user's local day and returns today's goal state. */
 export async function recordLessonActivity(
@@ -104,6 +105,9 @@ export async function unlockAchievements(db: Db, userId: string, now: Date): Pro
     data: fresh.map((definition) => ({ userId, key: definition.key, unlockedAt: now })),
     skipDuplicates: true,
   });
+  for (const definition of fresh) {
+    await notify(db, { userId, type: 'achievement', dedupeKey: `achievement:${definition.key}`, data: { key: definition.key }, now });
+  }
   return fresh.map((definition) => toAchievementDto(definition, metrics, now));
 }
 

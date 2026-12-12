@@ -55,6 +55,8 @@ model User {
   dailyGoalXp            Int                 @default(20)
   /// When false the user is hidden from team and global leaderboards (friends still see them).
   showOnLeaderboards     Boolean             @default(true)
+  /// Notification types the user turned off; nothing of these types is created for them.
+  mutedNotifications     NotificationType[]  @default([])
   teamId                 String?             @db.Uuid
   team                   Team?               @relation(fields: [teamId], references: [id], onDelete: SetNull)
   /// Must reference one of the user's selected tracks (validated in the service layer).
@@ -73,6 +75,8 @@ model User {
   achievements           UserAchievement[]
   friendRequestsSent     Friendship[]        @relation("FriendRequestsSent")
   friendRequestsReceived Friendship[]        @relation("FriendRequestsReceived")
+  notifications          Notification[]      @relation("NotificationRecipient")
+  notificationsCaused    Notification[]      @relation("NotificationActor")
   stats                  UserStats?
 
   @@index([teamId])
@@ -422,4 +426,33 @@ model Friendship {
   @@index([requesterId, status])
   @@index([addresseeId, status])
   @@map("friendships")
+}
+
+enum NotificationType {
+  FRIEND_REQUEST
+  FRIEND_ACCEPTED
+  ACHIEVEMENT
+  STREAK_AT_RISK
+  WEEKLY_RESULT
+}
+
+/// In-app notification. `dedupeKey` makes repeated events (a re-sent request, the same day's
+/// streak reminder) update one row instead of piling up.
+model Notification {
+  id        String           @id @default(uuid(7)) @db.Uuid
+  userId    String           @db.Uuid
+  user      User             @relation("NotificationRecipient", fields: [userId], references: [id], onDelete: Cascade)
+  type      NotificationType
+  /// The other user involved (friend notifications); deleting them removes the notification.
+  actorId   String?          @db.Uuid
+  actor     User?            @relation("NotificationActor", fields: [actorId], references: [id], onDelete: Cascade)
+  /// Type-specific details (achievement key, streak length, weekly ranks); validated on read.
+  data      Json             @default("{}")
+  dedupeKey String
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+
+  @@unique([userId, dedupeKey])
+  @@index([userId, createdAt])
+  @@map("notifications")
 }

@@ -26,6 +26,7 @@
 }
 
 .action {
+  position: relative;
   display: grid;
   place-items: center;
   width: 44px;

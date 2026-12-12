@@ -30,6 +30,7 @@ export const tr: Messages = {
     friends: 'Arkadaşlar',
     profile: 'Profil',
     settings: 'Ayarlar',
+    notifications: 'Bildirimler',
   },
   auth: {
     fields: {
@@ -300,6 +301,29 @@ export const tr: Messages = {
     showOnLeaderboards: 'Takım ve genel sıralamada görün',
     showOnLeaderboardsHint: 'Kapatırsan yalnızca arkadaşların seni sıralamada görür. Profilin kullanıcı adınla yine açılabilir.',
   },
+  notifications: {
+    unreadCount: '{count} okunmamış bildirim',
+    unreadCount_one: '{count} okunmamış bildirim',
+    new: 'Yeni',
+    empty: 'Henüz bildirimin yok.',
+    friendRequest: '@{username} sana arkadaşlık isteği gönderdi.',
+    friendAccepted: '@{username} arkadaşlık isteğini kabul etti.',
+    achievement: 'Yeni başarım: {title}',
+    streakAtRisk: '{count} günlük serin tehlikede!',
+    streakAtRiskBody: 'Serini korumak için bugün bir ders bitir.',
+    weeklyResult: 'Geçen hafta {xp} XP kazandın.',
+    weeklyFriends: 'Arkadaşlar arasında {rank}. ({total} kişi)',
+    weeklyTeam: 'Takımında {rank}. ({total} kişi)',
+    settingsTitle: 'Bildirimler',
+    settingsHint: 'Kapattığın türler için yeni bildirim oluşturulmaz.',
+    types: {
+      friend_request: 'Arkadaşlık istekleri',
+      friend_accepted: 'Kabul edilen istekler',
+      achievement: 'Yeni başarımlar',
+      streak_at_risk: 'Seri hatırlatması',
+      weekly_result: 'Haftalık sıralama sonucu',
+    },
+  },
   lesson: {
     close: 'Dersten çık',
     exitTitle: 'Dersten çıkılsın mı?',
@@ -335,6 +359,7 @@ export const tr: Messages = {
     notFound: 'Böyle bir kullanıcı yok.',
   },
   pages: {
+    notifications: { description: 'Arkadaşlık istekleri, başarımlar, seri hatırlatmaları ve haftalık sonuçlar.' },
     dashboard: { description: 'Günlük hedefin, serin, XP puanın ve kaldığın yer.' },
     learn: { description: 'Yazılım, Mekanik, Elektronik ve PR öğrenme yollarını takip et.' },
     concepts: { description: 'Öğrendiğin kavramlardan oluşan kişisel teknik sözlüğün.' },
@@ -414,6 +439,7 @@ export const tr: Messages = {
       SEARCH_INVALID: 'En az 2 karakter gir; yalnızca harf, rakam ve alt çizgi kullanılabilir.',
       SCOPE_INVALID: 'Geçerli bir sıralama seç.',
       WEEK_INVALID: 'Geçerli bir hafta seç.',
+      NOTIFICATION_TYPE_INVALID: 'Geçerli bir bildirim türü seç.',
     },
   },
 };

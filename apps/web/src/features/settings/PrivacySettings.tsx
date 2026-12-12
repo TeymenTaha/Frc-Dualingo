@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import { useTranslation } from '../../i18n/useTranslation.ts';
 import { useCurrentUser } from '../auth/useCurrentUser.ts';
 import { useUpdateSettings } from '../profile/profileApi.ts';
-import styles from './PrivacySettings.module.css';
+import styles from './CheckboxSettings.module.css';
 import { SettingsForm } from './SettingsForm.tsx';
 
 export function PrivacySettings() {

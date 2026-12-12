@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '../../lib/apiClient.ts';
 import { conceptsQueryKey } from '../concepts/conceptsApi.ts';
 import { gamificationQueryKey } from '../gamification/gamificationApi.ts';
+import { notificationsQueryKey } from '../notifications/notificationsApi.ts';
 import { socialQueryKey } from '../social/socialApi.ts';
 import { learnQueryKey } from '../learn/learnApi.ts';
 
@@ -37,6 +38,8 @@ export function useSubmitAnswer(attemptId: string) {
           queryClient.invalidateQueries({ queryKey: gamificationQueryKey }),
           // Weekly XP feeds leaderboards and friends' lists.
           queryClient.invalidateQueries({ queryKey: socialQueryKey }),
+          // New achievements notify; today's streak reminder goes away.
+          queryClient.invalidateQueries({ queryKey: notificationsQueryKey }),
         ]);
       }
     },

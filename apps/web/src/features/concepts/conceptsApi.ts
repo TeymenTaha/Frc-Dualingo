@@ -2,6 +2,7 @@ import type { ConceptDto, ConceptListDto, ConceptStatus } from '@frc/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '../../lib/apiClient.ts';
 import { gamificationQueryKey } from '../gamification/gamificationApi.ts';
+import { notificationsQueryKey } from '../notifications/notificationsApi.ts';
 
 /** Root key for concept queries; their status depends on lesson completions too. */
 export const conceptsQueryKey = ['concepts'] as const;
@@ -37,6 +38,7 @@ export function useSetConceptLearned() {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: [...conceptsQueryKey, 'mine'] }),
         queryClient.invalidateQueries({ queryKey: gamificationQueryKey }),
+        queryClient.invalidateQueries({ queryKey: notificationsQueryKey }),
       ]);
     },
   });

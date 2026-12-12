@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router';
 import { useTranslation } from '../../i18n/useTranslation.ts';
+import { UnreadBadge } from '../../features/notifications/UnreadBadge.tsx';
 import { BrandMark } from './BrandMark.tsx';
 import { NAV_ITEMS } from './navItems.ts';
 import styles from './SideNav.module.css';
@@ -14,7 +15,7 @@ export function SideNav() {
       </div>
       <nav aria-label={t('nav.mainLabel')}>
         <ul className={styles.list}>
-          {NAV_ITEMS.map(({ to, labelKey, Icon }) => (
+          {NAV_ITEMS.map(({ to, labelKey, Icon, showsUnreadCount }) => (
             <li key={to}>
               <NavLink
                 to={to}
@@ -24,6 +25,7 @@ export function SideNav() {
               >
                 <Icon className={styles.icon} />
                 <span className={styles.label}>{t(labelKey)}</span>
+                {showsUnreadCount && <UnreadBadge />}
               </NavLink>
             </li>
           ))}

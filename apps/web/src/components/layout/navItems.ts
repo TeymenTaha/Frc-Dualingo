@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import type { MessageKey } from '../../i18n/types.ts';
 import {
+  BellIcon,
   ConceptsIcon,
   DashboardIcon,
   FriendsIcon,
@@ -19,6 +20,8 @@ export interface NavItem {
   Icon: ComponentType<IconProps>;
   /** Where the item lives on small screens: the bottom bar has room for five items. */
   mobilePlacement: 'bottom' | 'header';
+  /** Shows the unread notification count next to the item. */
+  showsUnreadCount?: boolean;
 }
 
 export const NAV_ITEMS: readonly NavItem[] = [
@@ -28,5 +31,6 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { to: '/leaderboard', labelKey: 'nav.leaderboard', Icon: LeaderboardIcon, mobilePlacement: 'bottom' },
   { to: '/friends', labelKey: 'nav.friends', Icon: FriendsIcon, mobilePlacement: 'header' },
   { to: '/profile', labelKey: 'nav.profile', Icon: ProfileIcon, mobilePlacement: 'bottom' },
+  { to: '/notifications', labelKey: 'nav.notifications', Icon: BellIcon, mobilePlacement: 'header', showsUnreadCount: true },
   { to: '/settings', labelKey: 'nav.settings', Icon: SettingsIcon, mobilePlacement: 'header' },
 ];

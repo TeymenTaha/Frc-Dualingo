@@ -53,6 +53,13 @@ export const router = createBrowserRouter([
             path: 'friends',
             lazy: () => import('../features/social/FriendsPage.tsx').then((module) => ({ Component: module.FriendsPage })),
           },
+          {
+            path: 'notifications',
+            lazy: () =>
+              import('../features/notifications/NotificationsPage.tsx').then((module) => ({
+                Component: module.NotificationsPage,
+              })),
+          },
           { path: 'profile', element: <ProfilePage /> },
           { path: 'u/:username', element: <PublicProfilePage /> },
           { path: 'settings', element: <SettingsPage /> },

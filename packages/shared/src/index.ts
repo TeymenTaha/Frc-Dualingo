@@ -3,6 +3,7 @@ export * from './validation/fields.ts';
 export * from './validation/auth.ts';
 export * from './validation/user.ts';
 export * from './validation/social.ts';
+export * from './validation/notifications.ts';
 export * from './content/localizedText.ts';
 export * from './content/schemas.ts';
 export * from './content/lessonSchema.ts';

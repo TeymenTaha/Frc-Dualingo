@@ -14,6 +14,7 @@ import { AppError } from '../../lib/errors.ts';
 import { resolveTeamId } from '../teams/teamService.ts';
 import { resolveTrackIds } from '../tracks/trackService.ts';
 import { getStreak, listUnlockedAchievements } from '../gamification/gamificationService.ts';
+import { toDbNotificationTypes } from '../notifications/notificationService.ts';
 import { relationsTo } from '../social/friendService.ts';
 import { weeklyXpByUser } from '../social/weeklyXp.ts';
 import { toMeDto, toPublicAccount, userDtoInclude } from './userMapper.ts';
@@ -107,6 +108,9 @@ export async function updateSettings(prisma: PrismaClient, userId: string, input
       ...(input.timezone !== undefined && { timezone: input.timezone }),
       ...(input.dailyGoalXp !== undefined && { dailyGoalXp: input.dailyGoalXp }),
       ...(input.showOnLeaderboards !== undefined && { showOnLeaderboards: input.showOnLeaderboards }),
+      ...(input.mutedNotifications !== undefined && {
+        mutedNotifications: toDbNotificationTypes(input.mutedNotifications),
+      }),
     },
   });
   return getMe(prisma, userId);

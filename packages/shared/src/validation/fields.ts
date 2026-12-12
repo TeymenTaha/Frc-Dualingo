@@ -34,6 +34,7 @@ export const VALIDATION_CODES = [
   'SEARCH_INVALID',
   'SCOPE_INVALID',
   'WEEK_INVALID',
+  'NOTIFICATION_TYPE_INVALID',
 ] as const;
 
 export type ValidationCode = (typeof VALIDATION_CODES)[number];

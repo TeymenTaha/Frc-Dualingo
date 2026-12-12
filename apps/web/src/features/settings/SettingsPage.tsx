@@ -2,6 +2,7 @@ import { PageHeader } from '../../components/ui/PageHeader.tsx';
 import { useTranslation } from '../../i18n/useTranslation.ts';
 import { AccountSettings } from './AccountSettings.tsx';
 import { LanguageSettings } from './LanguageSettings.tsx';
+import { NotificationSettings } from './NotificationSettings.tsx';
 import { PrivacySettings } from './PrivacySettings.tsx';
 import { DailyGoalSettings, LearningSettings } from './LearningSettings.tsx';
 import { SessionSettings } from './SessionSettings.tsx';
@@ -19,6 +20,7 @@ export function SettingsPage() {
         <DailyGoalSettings />
         <TeamSettings />
         <PrivacySettings />
+        <NotificationSettings />
         <AccountSettings />
         <SessionSettings />
       </div>

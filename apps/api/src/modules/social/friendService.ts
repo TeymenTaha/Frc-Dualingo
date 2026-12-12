@@ -9,6 +9,7 @@ import {
 } from '@frc/shared';
 import { isUniqueViolation, type Db } from '../../lib/db.ts';
 import { AppError } from '../../lib/errors.ts';
+import { clearFriendRequestNotifications, notify } from '../notifications/notificationService.ts';
 import { weeklyXpByUser } from './weeklyXp.ts';
 
 /** Pending requests one user may have open at a time; keeps request spam bounded. */
@@ -83,6 +84,7 @@ export async function sendFriendRequest(
   if (existing && existing.requesterId === userId) throw new AppError('FRIEND_REQUEST_EXISTS', 'Request already sent');
   if (existing) {
     await db.friendship.update({ where: { id: existing.id }, data: { status: 'ACCEPTED', acceptedAt: new Date() } });
+    await announceAcceptance(db, userId, targetId);
     return { relation: 'friends' };
   }
 
@@ -97,6 +99,7 @@ export async function sendFriendRequest(
     if (isUniqueViolation(error)) throw new AppError('FRIEND_REQUEST_EXISTS', 'Request already exists');
     throw error;
   }
+  await notify(db, { userId: targetId, type: 'friend_request', dedupeKey: `friend-request:${userId}`, actorId: userId });
   return { relation: 'outgoing' };
 }
 
@@ -112,6 +115,7 @@ export async function acceptFriendRequest(
     data: { status: 'ACCEPTED', acceptedAt: new Date() },
   });
   if (count === 0) throw new AppError('NOT_FOUND', 'Friend request not found');
+  await announceAcceptance(db, userId, requesterId);
   return { relation: 'friends' };
 }
 
@@ -119,6 +123,18 @@ export async function acceptFriendRequest(
 export async function removeFriendship(db: Db, userId: string, username: string): Promise<void> {
   const otherId = await findUserId(db, username);
   await db.friendship.deleteMany({ where: { pairKey: pairKey(userId, otherId) } });
+  await clearFriendRequestNotifications(db, userId, otherId);
+}
+
+/** Tells the original requester that `accepterId` accepted; the handled request notification goes away. */
+async function announceAcceptance(db: Db, accepterId: string, requesterId: string): Promise<void> {
+  await clearFriendRequestNotifications(db, accepterId, requesterId);
+  await notify(db, {
+    userId: requesterId,
+    type: 'friend_accepted',
+    dedupeKey: `friend-accepted:${accepterId}`,
+    actorId: accepterId,
+  });
 }
 
 export async function listFriends(db: Db, userId: string, now = new Date()): Promise<FriendsDto> {

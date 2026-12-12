@@ -9,6 +9,7 @@ import {
 } from '@frc/shared';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '../../lib/apiClient.ts';
+import { notificationsQueryKey } from '../notifications/notificationsApi.ts';
 
 /** Root key for friends, search and leaderboards; invalidate after XP changes and friend actions. */
 export const socialQueryKey = ['social'] as const;
@@ -62,6 +63,8 @@ export function useFriendAction() {
         queryClient.invalidateQueries({ queryKey: socialQueryKey }),
         // Public profiles show the relation too.
         queryClient.invalidateQueries({ queryKey: ['users'] }),
+        // Accepting or declining clears the matching request notification.
+        queryClient.invalidateQueries({ queryKey: notificationsQueryKey }),
       ]),
   });
 }
