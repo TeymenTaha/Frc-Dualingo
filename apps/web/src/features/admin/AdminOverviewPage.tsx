@@ -68,7 +68,8 @@ export function AdminOverviewPage() {
           label={t('admin.overview.chartLabel', { metric: t(`admin.overview.metrics.${metric}`) })}
           formatValue={(value) => `${number(value)} ${t(`admin.overview.metrics.${metric}`)}`}
         />
-        <div className={styles.tableWrap}>
+        {/* Scrolls sideways on phones; focusable so keyboard users can scroll it too. */}
+        <div className={styles.tableWrap} role="region" aria-label={t('admin.overview.dailyTitle')} tabIndex={0}>
           <table className={styles.table}>
             <caption className="visually-hidden">{t('admin.overview.dailyTitle')}</caption>
             <thead>

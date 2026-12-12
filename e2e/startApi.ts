@@ -3,27 +3,13 @@
  * test database's name plus `_e2e`): migrates it, imports the fixture content, removes the users
  * of earlier runs, then starts the server on E2E_API_PORT with a high registration limit.
  */
-import { existsSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { buildApp } from '../apps/api/src/app.ts';
 import { loadEnv } from '../apps/api/src/config/env.ts';
 import { createPrismaClient } from '../apps/api/src/lib/db.ts';
 import { DEFAULT_AUTH_RATE_LIMITS } from '../apps/api/src/modules/auth/routes.ts';
 import setupTestDatabase from '../apps/api/src/test/globalSetup.ts';
-
-const envFile = fileURLToPath(new URL('../apps/api/.env', import.meta.url));
-if (existsSync(envFile)) process.loadEnvFile(envFile);
-
-function e2eDatabaseUrl(): string {
-  const explicit = process.env['E2E_DATABASE_URL'];
-  if (explicit) return explicit;
-  const testUrl = process.env['TEST_DATABASE_URL'];
-  if (!testUrl) throw new Error('Set E2E_DATABASE_URL or TEST_DATABASE_URL (see apps/api/.env.example).');
-  const url = new URL(testUrl);
-  url.pathname = `${url.pathname}_e2e`;
-  return url.toString();
-}
+import { e2eDatabaseUrl } from './database.ts';
 
 const databaseUrl = e2eDatabaseUrl();
 process.env['TEST_DATABASE_URL'] = databaseUrl;

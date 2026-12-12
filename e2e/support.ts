@@ -1,3 +1,5 @@
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import AxeBuilder from '@axe-core/playwright';
 import {
   expect,
@@ -7,6 +9,7 @@ import {
   type BrowserContextOptions,
   type Page,
 } from '@playwright/test';
+import { e2eDatabaseUrl } from './database.ts';
 
 export const PASSWORD = 'e2e-test-password';
 
@@ -80,4 +83,14 @@ export async function expectAccessible(page: Page): Promise<void> {
       violation.nodes.map((node) => `    ${node.target.join(' ')}`).join('\n'),
   );
   expect(summary, `Accessibility violations on ${page.url()}`).toEqual([]);
+}
+
+/** Makes a user an admin with the real CLI (`npm run admin:grant`), against the E2E database. */
+export function grantAdminViaCli(username: string): void {
+  execFileSync(process.execPath, ['--env-file-if-exists=.env', 'src/scripts/admin.ts', 'grant', username], {
+    cwd: fileURLToPath(new URL('../apps/api', import.meta.url)),
+    // --env-file never overrides variables that are already set, so this database wins.
+    env: { ...process.env, DATABASE_URL: e2eDatabaseUrl() },
+    stdio: 'pipe',
+  });
 }
