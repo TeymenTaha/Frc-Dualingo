@@ -9,7 +9,18 @@ const answer = (correct: boolean, finished = false): AnswerResultDto => ({
   mistakes: [],
   feedback: [],
   explanation: text,
-  result: finished ? { score: 50, perfect: false, firstCompletion: true, xpAwarded: [], totalXp: 10 } : null,
+  result: finished
+    ? {
+        score: 50,
+        perfect: false,
+        firstCompletion: true,
+        xpAwarded: [],
+        totalXp: 10,
+        streak: { current: 1, longest: 1, activeToday: true },
+        dailyGoal: { xp: 10, goal: 20, reached: false, reachedNow: false },
+        newAchievements: [],
+      }
+    : null,
 });
 
 describe('lessonSessionReducer', () => {

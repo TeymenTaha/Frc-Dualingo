@@ -2,6 +2,7 @@ import type { AnswerResultDto, LessonPlayDto, SubmitAnswerInput } from '@frc/sha
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '../../lib/apiClient.ts';
 import { conceptsQueryKey } from '../concepts/conceptsApi.ts';
+import { gamificationQueryKey } from '../gamification/gamificationApi.ts';
 import { learnQueryKey } from '../learn/learnApi.ts';
 
 /**
@@ -32,6 +33,7 @@ export function useSubmitAnswer(attemptId: string) {
         await Promise.all([
           queryClient.invalidateQueries({ queryKey: learnQueryKey }),
           queryClient.invalidateQueries({ queryKey: conceptsQueryKey }),
+          queryClient.invalidateQueries({ queryKey: gamificationQueryKey }),
         ]);
       }
     },

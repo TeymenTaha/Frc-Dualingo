@@ -104,6 +104,12 @@ describe('POST /api/attempts/:attemptId/answers', () => {
       firstCompletion: true,
       xpAwarded: [{ reason: 'LESSON_COMPLETED', amount: 10 }],
       totalXp: 10,
+      streak: { current: 1, longest: 1, activeToday: true },
+      dailyGoal: { xp: 10, goal: 20, reached: false, reachedNow: false },
+      newAchievements: [
+        expect.objectContaining({ key: 'first-lesson', progress: 1, unlockedAt: expect.any(String) }),
+        expect.objectContaining({ key: 'track-software' }),
+      ],
     });
 
     const path = (await ctx.app.inject({ method: 'GET', url: '/api/learn/paths/basics', headers: { cookie } })).json();

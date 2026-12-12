@@ -12,6 +12,7 @@ import { z } from 'zod';
 import type { Prisma } from '../../generated/prisma/client.ts';
 import type { Db } from '../../lib/db.ts';
 import { AppError } from '../../lib/errors.ts';
+import { unlockAchievements } from '../gamification/gamificationService.ts';
 import { getLessonStatus } from '../learning/learnService.ts';
 import { toTrackDto } from '../tracks/trackService.ts';
 
@@ -194,6 +195,7 @@ export async function setConceptLearned(
       create: { userId, conceptId: concept.id },
       update: {},
     });
+    await unlockAchievements(db, userId, new Date());
   } else {
     await db.userConcept.deleteMany({ where: { userId, conceptId: concept.id } });
   }

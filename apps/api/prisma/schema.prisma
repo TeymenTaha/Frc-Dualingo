@@ -40,33 +40,35 @@ model Team {
 }
 
 model User {
-  id                    String             @id @default(uuid(7)) @db.Uuid
+  id                    String              @id @default(uuid(7)) @db.Uuid
   /// Stored lowercase.
-  email                 String             @unique
+  email                 String              @unique
   /// Stored lowercase; the only public identity.
-  username              String             @unique
+  username              String              @unique
   /// Private; shown only to the user themself.
   displayName           String?
   passwordHash          String
   avatarUrl             String?
-  locale                String             @default("en")
+  locale                String              @default("en")
   /// IANA time zone, used for streak day boundaries.
-  timezone              String             @default("UTC")
-  dailyGoalXp           Int                @default(20)
-  teamId                String?            @db.Uuid
-  team                  Team?              @relation(fields: [teamId], references: [id], onDelete: SetNull)
+  timezone              String              @default("UTC")
+  dailyGoalXp           Int                 @default(20)
+  teamId                String?             @db.Uuid
+  team                  Team?               @relation(fields: [teamId], references: [id], onDelete: SetNull)
   /// Must reference one of the user's selected tracks (validated in the service layer).
-  activeTrackId         String?            @db.Uuid
-  activeTrack           Track?             @relation("ActiveTrack", fields: [activeTrackId], references: [id], onDelete: SetNull)
+  activeTrackId         String?             @db.Uuid
+  activeTrack           Track?              @relation("ActiveTrack", fields: [activeTrackId], references: [id], onDelete: SetNull)
   onboardingCompletedAt DateTime?
-  createdAt             DateTime           @default(now())
-  updatedAt             DateTime           @updatedAt
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
   sessions              Session[]
   tracks                UserTrack[]
   lessonCompletions     LessonCompletion[]
   lessonAttempts        LessonAttempt[]
   xpTransactions        XpTransaction[]
   concepts              UserConcept[]
+  dailyActivity         UserDailyActivity[]
+  achievements          UserAchievement[]
   stats                 UserStats?
 
   @@index([teamId])
@@ -353,6 +355,34 @@ model UserConcept {
   @@id([userId, conceptId])
   @@index([conceptId])
   @@map("user_concepts")
+}
+
+/// Per-user activity on one local calendar day; drives streaks, the daily goal and the week chart.
+/// Written in the same transaction as lesson completions.
+model UserDailyActivity {
+  userId           String   @db.Uuid
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// The user's local date (YYYY-MM-DD) in their time zone at the time of the activity.
+  dayKey           String
+  xp               Int      @default(0)
+  lessonsCompleted Int      @default(0)
+  /// The day's XP reached the daily goal that was set at the time.
+  goalReached      Boolean  @default(false)
+  updatedAt        DateTime @updatedAt
+
+  @@id([userId, dayKey])
+  @@map("user_daily_activity")
+}
+
+/// An unlocked achievement; `key` refers to ACHIEVEMENTS in @frc/shared. Never revoked.
+model UserAchievement {
+  userId     String   @db.Uuid
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  key        String
+  unlockedAt DateTime @default(now())
+
+  @@id([userId, key])
+  @@map("user_achievements")
 }
 
 /// A track the user has chosen to learn.

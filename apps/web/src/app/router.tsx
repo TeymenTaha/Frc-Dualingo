@@ -9,6 +9,7 @@ import { OnboardingPage } from '../features/onboarding/OnboardingPage.tsx';
 import { ProfilePage } from '../features/profile/ProfilePage.tsx';
 import { PublicProfilePage } from '../features/profile/PublicProfilePage.tsx';
 import { SettingsPage } from '../features/settings/SettingsPage.tsx';
+import { DashboardPage } from '../features/dashboard/DashboardPage.tsx';
 import { NotFoundPage } from '../pages/NotFoundPage.tsx';
 import { PlannedPage } from '../pages/PlannedPage.tsx';
 
@@ -38,10 +39,7 @@ export const router = createBrowserRouter([
       {
         element: <AppShell />,
         children: [
-          {
-            index: true,
-            element: <PlannedPage titleKey="nav.dashboard" descriptionKey="pages.dashboard.description" phase={6} />,
-          },
+          { index: true, element: <DashboardPage /> },
           { path: 'learn/:trackSlug?/:pathSlug?', element: <LearnPage /> },
           {
             path: 'concepts',

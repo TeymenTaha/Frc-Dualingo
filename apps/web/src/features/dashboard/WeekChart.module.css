@@ -1,0 +1,65 @@
+.figure {
+  margin: 0;
+}
+
+.chart {
+  position: relative;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.baseline {
+  stroke: var(--color-border-strong);
+  stroke-width: 1;
+}
+
+.goalLine {
+  stroke: var(--color-text-muted);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.goalLabel,
+.dayLabel {
+  fill: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.check {
+  fill: var(--color-text);
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+}
+
+.bar {
+  fill: var(--color-primary);
+}
+
+.barActive {
+  fill: var(--color-primary-hover);
+}
+
+.hit {
+  fill: transparent;
+}
+
+.tooltip {
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-floating);
+  color: var(--color-text);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+}

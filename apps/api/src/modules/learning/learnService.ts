@@ -3,6 +3,7 @@ import {
   type ProgressStatus,
   type LearnTrackDto,
   type LessonNodeDto,
+  type NextLessonDto,
   type PathDetailDto,
   type PathSummaryDto,
   type StageDto,
@@ -55,7 +56,7 @@ function toStructure(path: LoadedPath): PathStructure {
 }
 
 /** Loads content and the user's completions, and computes progress for every path. */
-async function loadLearningState(db: Db, userId: string) {
+export async function loadLearningState(db: Db, userId: string) {
   const [paths, completions] = await Promise.all([
     loadActivePaths(db),
     db.lessonCompletion.findMany({ where: { userId }, select: { lessonId: true } }),
@@ -155,6 +156,26 @@ export async function getLessonStatus(db: Db, userId: string, lessonId: string):
   for (const progress of state.progress.values()) {
     const status = progress.lessonStatuses.get(lessonId);
     if (status) return status;
+  }
+  return null;
+}
+
+/** The first unlocked, playable lesson of a track in curriculum order (null if none). */
+export async function findNextLesson(db: Db, userId: string, trackSlug: string): Promise<NextLessonDto | null> {
+  const state = await loadLearningState(db, userId);
+  for (const path of state.paths.filter((entry) => entry.track.slug === trackSlug)) {
+    const progress = progressOf(state, path.id);
+    for (const lesson of path.stages.flatMap((stage) => stage.lessons)) {
+      if (progress.lessonStatuses.get(lesson.id) === 'available' && lesson._count.exercises > 0) {
+        return {
+          slug: lesson.slug,
+          title: localized(lesson.title),
+          trackSlug,
+          pathSlug: path.slug,
+          pathTitle: localized(path.title),
+        };
+      }
+    }
   }
   return null;
 }

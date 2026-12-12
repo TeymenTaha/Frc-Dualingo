@@ -2,6 +2,7 @@ import type { Locale, LocalizedText } from '../i18n/locales.ts';
 import type { ConceptExample } from '../content/conceptSchema.ts';
 import type { Diagram } from '../content/diagramSchema.ts';
 import type { ExerciseView } from '../exercises/registry.ts';
+import type { AchievementCategory } from '../gamification/achievements.ts';
 import type { XpReason } from '../gamification/xpRules.ts';
 import type { DailyGoalXp, ValidationCode } from '../validation/fields.ts';
 
@@ -144,6 +145,32 @@ export interface XpAwardDto {
   amount: number;
 }
 
+export interface StreakDto {
+  /** Consecutive days with a completed lesson, ending today or yesterday. */
+  current: number;
+  longest: number;
+  /** A lesson was completed today, so the streak is safe for today. */
+  activeToday: boolean;
+}
+
+export interface DailyGoalDto {
+  /** XP earned today (user's local day). */
+  xp: number;
+  goal: DailyGoalXp;
+  reached: boolean;
+}
+
+export interface AchievementDto {
+  key: string;
+  category: AchievementCategory;
+  title: LocalizedText;
+  description: LocalizedText;
+  target: number;
+  /** Current progress, capped at the target. */
+  progress: number;
+  unlockedAt: string | null;
+}
+
 export interface LessonResultDto {
   /** Percent of exercises answered correctly on the first try. */
   score: number;
@@ -151,6 +178,11 @@ export interface LessonResultDto {
   firstCompletion: boolean;
   xpAwarded: XpAwardDto[];
   totalXp: number;
+  streak: StreakDto;
+  /** `reachedNow`: this completion is the one that reached today's goal. */
+  dailyGoal: DailyGoalDto & { reachedNow: boolean };
+  /** Achievements unlocked by this completion. */
+  newAchievements: AchievementDto[];
 }
 
 export interface AnswerResultDto {
@@ -201,4 +233,40 @@ export interface ConceptDto extends Omit<ConceptSummaryDto, 'introducedIn'> {
 
 export interface ConceptListDto {
   concepts: ConceptSummaryDto[];
+}
+
+export interface NextLessonDto {
+  slug: string;
+  title: LocalizedText;
+  trackSlug: string;
+  pathSlug: string;
+  pathTitle: LocalizedText;
+}
+
+export interface DayActivityDto {
+  dayKey: string;
+  xp: number;
+  goalReached: boolean;
+}
+
+export interface DashboardDto {
+  today: DailyGoalDto;
+  streak: StreakDto;
+  totalXp: number;
+  /** The last 7 local days, oldest first, ending today. */
+  week: DayActivityDto[];
+  /** Next playable lesson in the active track; null when there is none (or no active track). */
+  next: NextLessonDto | null;
+  achievements: {
+    /** Most recently unlocked first. */
+    recent: AchievementDto[];
+    /** The locked achievement closest to completion. */
+    next: AchievementDto | null;
+    unlocked: number;
+    total: number;
+  };
+}
+
+export interface AchievementListDto {
+  achievements: AchievementDto[];
 }

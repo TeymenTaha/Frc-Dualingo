@@ -35,4 +35,10 @@ describe('dictionaries', () => {
       }
     }
   });
+
+  it('uses the singular form for a count of one when it exists', () => {
+    expect(translate(en, 'gamification.days', { count: 1 })).toBe('1 day');
+    expect(translate(en, 'gamification.days', { count: 2 })).toBe('2 days');
+    expect(translate(en, 'gamification.streak', { count: 1 })).toBe('Streak');
+  });
 });

@@ -1,5 +1,6 @@
 import {
   evaluateExercise,
+  localDayKey,
   exerciseSchema,
   lessonCompletionAwards,
   lessonScore,
@@ -17,6 +18,7 @@ import type { Db } from '../../lib/db.ts';
 import { AppError } from '../../lib/errors.ts';
 import { storedLessonBodySchema } from '../content/storedLesson.ts';
 import { assertTrackSelected, getLessonStatus } from '../learning/learnService.ts';
+import { getStreak, recordLessonActivity, unlockAchievements } from '../gamification/gamificationService.ts';
 import { grantXp } from '../xp/xpService.ts';
 
 /** Exercises are validated on import; a failure here means the stored data is corrupt. */
@@ -134,7 +136,7 @@ async function completeIfFinished(db: Db, userId: string, attemptId: string, les
     });
 
     const perfect = score === 100;
-    const user = await tx.user.findUniqueOrThrow({ where: { id: userId }, select: { timezone: true } });
+    const user = await tx.user.findUniqueOrThrow({ where: { id: userId }, select: { timezone: true, dailyGoalXp: true } });
     const { granted, totalXp } = await grantXp(tx, {
       userId,
       sourceId: lessonId,
@@ -142,6 +144,24 @@ async function completeIfFinished(db: Db, userId: string, attemptId: string, les
       timeZone: user.timezone,
       now,
     });
-    return { score, perfect, firstCompletion: previous === null, xpAwarded: granted, totalXp };
+    const dailyGoal = await recordLessonActivity(tx, {
+      userId,
+      xpGained: granted.reduce((sum, award) => sum + award.amount, 0),
+      now,
+      timeZone: user.timezone,
+      dailyGoalXp: user.dailyGoalXp,
+    });
+    const streak = await getStreak(tx, userId, localDayKey(now, user.timezone));
+    const newAchievements = await unlockAchievements(tx, userId, now);
+    return {
+      score,
+      perfect,
+      firstCompletion: previous === null,
+      xpAwarded: granted,
+      totalXp,
+      streak,
+      dailyGoal,
+      newAchievements,
+    };
   });
 }

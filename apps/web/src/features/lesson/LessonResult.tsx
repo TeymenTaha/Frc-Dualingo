@@ -1,6 +1,8 @@
 import type { LessonResultDto } from '@frc/shared';
 import { Button } from '../../components/ui/Button.tsx';
+import { FlameIcon, TargetIcon } from '../../components/icons/GamificationIcons.tsx';
 import { CheckIcon } from '../../components/icons/StatusIcons.tsx';
+import { AchievementBadge } from '../gamification/AchievementBadge.tsx';
 import { useTranslation } from '../../i18n/useTranslation.ts';
 import styles from './LessonResult.module.css';
 
@@ -47,6 +49,38 @@ export function LessonResult({ result, review, onBack, onPracticeAgain }: Lesson
         <p className={styles.note}>{t('lesson.noXp')}</p>
       )}
       <p className={styles.total}>{t('lesson.totalXp', { total: result.totalXp })}</p>
+
+      <ul className={styles.progress}>
+        <li>
+          <FlameIcon width={20} height={20} />
+          <span>{t('gamification.resultStreak', { count: result.streak.current })}</span>
+        </li>
+        <li>
+          <TargetIcon width={20} height={20} />
+          <span>
+            {result.dailyGoal.reachedNow
+              ? t('gamification.resultGoalReachedNow', { goal: result.dailyGoal.goal })
+              : result.dailyGoal.reached
+                ? t('gamification.goalReached')
+                : t('gamification.resultGoalProgress', { xp: result.dailyGoal.xp, goal: result.dailyGoal.goal })}
+          </span>
+        </li>
+      </ul>
+
+      {result.newAchievements.length > 0 && (
+        <section className={styles.achievements} aria-labelledby="new-achievements">
+          <h2 id="new-achievements" className={styles.achievementsTitle}>
+            {t('gamification.newAchievements')}
+          </h2>
+          <ul>
+            {result.newAchievements.map((achievement) => (
+              <li key={achievement.key}>
+                <AchievementBadge achievement={achievement} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <div className={styles.actions}>
         <Button autoFocus onClick={onBack}>

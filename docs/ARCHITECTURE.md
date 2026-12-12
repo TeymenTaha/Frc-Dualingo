@@ -30,6 +30,7 @@ Status: approved baseline (Phase 0). Update this document whenever an architectu
 | D22 | Diagrams | Exercise diagrams are authored declaratively in content JSON (`packages/shared/src/content/diagramSchema.ts`: rect, circle, line, path, text with semantic tones) and rendered by React as SVG. No raw SVG/HTML is ever injected, labels stay bilingual, colors follow the light/dark theme, and interactive parts (hotspot regions, wiring ports) are real HTML buttons laid over the picture for keyboard and screen-reader access. |
 | D23 | Drag and drop | dnd-kit (`@dnd-kit/core`, `sortable`) is used for reordering lists, dragging bank tokens into blanks and drawing wires. Every drag interaction also has a tap/keyboard path (arrow buttons, tap-to-place, tap-to-connect), and dnd-kit announcements are localized. |
 | D24 | Knowledge concepts | Concepts are shared, content-managed records (`content/concepts/<slug>.json`, `conceptSchema.ts`). Lessons link to them only from text blocks with `[[concept:slug|text]]`; the importer derives `LessonConcept` rows from those references, so the "introduced in" lesson is the first one in curriculum order. A concept is *learned* only when the user marks it (self-reported, no XP, reversible) and *seen* when the user completed a lesson that references it (derived, not stored). Cards open in a native modal `<dialog>` (side panel on wide screens, bottom sheet on phones); inside the lesson player they show no lesson links, so a card never abandons an attempt. The Learned Concepts list is filtered and searched on the client, since it is bounded by the user's own progress. |
+| D25 | Streaks, daily goal, achievements | Activity is kept per local day (`UserDailyActivity`, keyed by the user's time zone like the XP ledger). A streak counts consecutive days with at least one completed lesson; it stays alive until the end of the day after the last active day. The daily goal is reached the first time that day's XP crosses the goal set at that moment, and the flag is never cleared. Achievements are configured in `packages/shared/src/gamification/achievements.ts` (key, category, target, progress from server-computed metrics); unlocks are stored in `UserAchievement`, never revoked, give no XP, and are re-checked after lesson completion, concept marks and when the list is read, so new achievements reach users who already qualify. |
 
 ## 2. Repository layout
 
@@ -113,6 +114,7 @@ Achievement(criteria JSONB), UserAchievement, Notification
 - Input is validated in the route with the shared zod schemas (`parseInput`); services receive validated data.
 - Lessons: `POST /api/lessons/:lessonSlug/attempts` starts an attempt and returns the lesson blocks with exercise views (`LESSON_LOCKED`, `LESSON_NOT_READY`); `POST /api/attempts/:attemptId/answers` grades one answer (`ATTEMPT_CLOSED`, `ALREADY_ANSWERED`, `INVALID_ANSWER`) and returns the explanation, plus the lesson result with granted XP when the attempt completes.
 - Concepts: `GET /api/concepts/:conceptSlug` (knowledge card with the user's status, related concepts and the introducing lesson with its unlock status), `GET /api/me/concepts` (concepts the user learned or met in completed lessons), `PUT` / `DELETE /api/me/concepts/:conceptSlug` (mark or unmark as learned; idempotent).
+- Gamification: `GET /api/me/dashboard` (today's XP and goal, streak, total XP, last 7 days, next playable lesson in the active track, recent and next achievements), `GET /api/me/achievements` (all achievements with progress and unlock date). The lesson result also carries the streak, daily goal state and newly unlocked achievements.
 - Learning: `GET /api/learn/tracks/:trackSlug` (paths + status/progress + current path), `GET /api/learn/paths/:pathSlug` (stages and lesson nodes with `locked | available | completed`), `PUT /api/me/active-track`.
 - Integration tests (`*.int.test.ts`) run against a real PostgreSQL database named by `TEST_DATABASE_URL`; unit tests (`*.test.ts`) need no database.
 
@@ -126,7 +128,7 @@ Achievement(criteria JSONB), UserAchievement, Notification
 | 3 ✅ | Exercise engine core + lesson player + server-side grading, completion and XP (text and code exercise types) |
 | 4 ✅ | Visual exercise types (dnd-kit, declarative diagrams): numeric, hotspot, sequence (assembly/process order), branching scenario, wiring; drag and drop for ordering and token blanks |
 | 5 ✅ | Knowledge cards (side panel / bottom sheet), learned and seen concepts page with search and track filter, concepts for all lessons with content |
-| 6 | Streaks, daily goal, achievements, dashboard |
+| 6 ✅ | Streaks, daily goal, achievements, dashboard (continue card, 7-day XP chart), achievements on the profile and the lesson result |
 | 7 | Friends, weekly leaderboards (friends, team, global) |
 | 8 | Notifications, settings polish, accessibility and responsive audit, E2E tests |
 | Later | Java sandbox, admin/CMS, regional leaderboards, hosting |

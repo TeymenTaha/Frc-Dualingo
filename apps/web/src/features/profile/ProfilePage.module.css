@@ -1,0 +1,10 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* Keep the heading clear of the mobile header when jumping to #achievements. */
+.anchor {
+  scroll-margin-top: var(--space-16);
+}

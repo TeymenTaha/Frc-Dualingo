@@ -69,6 +69,9 @@
   --color-success-subtle: #e3f5eb;
   --color-warning: #b26a00;
   --color-warning-subtle: #fff3dc;
+  /* Rewards (achievements, streak): same amber as warning, named for its own job. */
+  --color-reward: var(--color-warning);
+  --color-reward-subtle: var(--color-warning-subtle);
   --color-danger: #c62a2a;
   --color-danger-subtle: #fde8e8;
 
@@ -119,6 +122,9 @@
     --color-success-subtle: #12301f;
     --color-warning: #f0a93b;
     --color-warning-subtle: #35270f;
+    /* Rewards (achievements, streak): same amber as warning, named for its own job. */
+    --color-reward: var(--color-warning);
+    --color-reward-subtle: var(--color-warning-subtle);
     --color-danger: #f26464;
     --color-danger-subtle: #3a1717;
 
