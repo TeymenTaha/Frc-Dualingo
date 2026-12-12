@@ -153,75 +153,50 @@
   font-weight: var(--weight-bold);
 }
 
-/* Code ordering */
-.placedLines,
-.availableLines {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin: 0;
-  padding: var(--space-3);
-  list-style: none;
-}
-
-.placedLines {
-  min-height: 120px;
-  border: var(--border-width-strong) dashed var(--color-border-strong);
-  border-radius: var(--radius-md);
-  background: var(--code-bg);
-}
-
-.placeholder {
-  margin: auto;
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-
-.codeLine {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  width: 100%;
-  min-height: 40px;
-  padding: var(--space-2) var(--space-3);
-  border: var(--border-width) solid var(--color-border-strong);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--code-text);
-  text-align: left;
-  cursor: pointer;
-  box-shadow: 0 2px 0 var(--color-border-strong);
-}
-
-.codeLine code {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  white-space: pre;
-}
-
-.codeLine:disabled {
-  cursor: default;
-}
-
-.codeLine[data-verdict='correct'] {
-  border-color: var(--color-success);
-  background: var(--color-success-subtle);
-}
-
-.codeLine[data-verdict='wrong'] {
-  border-color: var(--color-danger);
-  background: var(--color-danger-subtle);
-}
-
-.lineIndex {
-  color: var(--code-comment);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-}
-
 .verdict {
   margin-left: auto;
   font-weight: var(--weight-bold);
+}
+
+/* Numeric */
+.numberRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.numberInput {
+  width: 12ch;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width-strong) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+}
+
+.numberInput:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.numberInput[aria-invalid='true'],
+.numberInput[data-verdict='wrong'] {
+  border-color: var(--color-danger);
+}
+
+.numberInput[data-verdict='correct'] {
+  border-color: var(--color-success);
+}
+
+.numberRow .verdict {
+  margin-left: 0;
+}
+
+.unit {
+  color: var(--color-text-muted);
+  font-weight: var(--weight-semibold);
 }
 
 @media (max-width: 480px) {

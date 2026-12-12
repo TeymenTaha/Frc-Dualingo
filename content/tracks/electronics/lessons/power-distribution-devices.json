@@ -1,0 +1,686 @@
+{
+  "slug": "power-distribution-devices",
+  "sources": [
+    {
+      "url": "https://docs.revrobotics.com/ion-control/pdh/overview",
+      "title": "Power Distribution Hub – REV Robotics documentation",
+      "accessed": "2026-12-12"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-control/pdh/specs",
+      "title": "Power Distribution Hub specifications – REV Robotics documentation",
+      "accessed": "2026-12-12"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-1/intro-to-frc-robot-wiring.html",
+      "title": "Introduction to FRC Robot Wiring – WPILib documentation",
+      "accessed": "2026-12-12",
+      "version": "WPILib docs, stable (2026 KitBot)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/can-wiring-basics.html",
+      "title": "CAN Wiring Basics – WPILib documentation",
+      "accessed": "2026-12-12",
+      "version": "WPILib docs, stable"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.6 Power Distribution",
+      "accessed": "2026-12-12",
+      "version": "2026 season (REBUILT), manual version TU22"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "The **power distribution device** splits battery power into many protected circuits. The 2026 rules (R609) allow one of these: the CTRE PDP or PDP 2.0, the REV Power Distribution Hub (PDH) or the AndyMark AMPD. This lesson uses the REV PDH, which is also what WPILib's 2026 wiring guide shows.\n\nThe PDH has 24 channels:\n\n- 20 **high-current** channels, each protected by a breaker of at most 40 A (motor controllers).\n- 3 **low-current** channels (20–22), up to 15 A, protected by small fuses.\n- 1 **switchable** low-current channel that code can turn on and off, intended for LEDs and indicators.\n\nWPILib's wiring guide powers the roboRIO and the robot radio each from a non-switchable low-current channel (20–22) with a **10 A fuse**.",
+        "tr": "**Güç dağıtım cihazı**, akünün gücünü korumalı birçok devreye böler. 2026 kuralları (R609) şunlardan birine izin verir: CTRE PDP veya PDP 2.0, REV Power Distribution Hub (PDH) ya da AndyMark AMPD. Bu derste, WPILib'in 2026 kablolama rehberinde de gösterilen REV PDH'yi kullanıyoruz.\n\nPDH'de 24 kanal vardır:\n\n- 20 **yüksek akım** kanalı; her biri en fazla 40 A'lik bir sigortayla korunur (motor sürücüler).\n- 3 **düşük akım** kanalı (20–22); 15 A'e kadar, küçük sigortalarla korunur.\n- Kodla açılıp kapatılabilen 1 **anahtarlanabilir** düşük akım kanalı; LED'ler ve göstergeler için düşünülmüştür.\n\nWPILib kablolama rehberi roboRIO'yu ve robot radyosunu, her birini **10 A sigortalı** anahtarlanamayan bir düşük akım kanalından (20–22) besler."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "roborio-power",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "According to WPILib's 2026 wiring guide, where does the roboRIO get its power on a PDH?",
+          "tr": "WPILib'in 2026 kablolama rehberine göre roboRIO, PDH üzerinde gücünü nereden alır?"
+        },
+        "explanation": {
+          "en": "WPILib connects the roboRIO to a non-switchable low-current channel (20–22) with a 10 A fuse, using 18 AWG red/black wire.",
+          "tr": "WPILib, roboRIO'yu 18 AWG kırmızı/siyah kabloyla, 10 A sigortalı, anahtarlanamayan bir düşük akım kanalına (20–22) bağlar."
+        },
+        "options": [
+          {
+            "id": "low",
+            "text": {
+              "en": "A non-switchable low-current channel (20–22) with a 10 A fuse",
+              "tr": "10 A sigortalı, anahtarlanamayan bir düşük akım kanalı (20–22)"
+            }
+          },
+          {
+            "id": "high",
+            "text": {
+              "en": "A high-current channel with a 40 A breaker",
+              "tr": "40 A sigortalı bir yüksek akım kanalı"
+            },
+            "feedback": {
+              "en": "High-current channels are for motor controllers; the guide uses a 10 A fuse on a low-current channel.",
+              "tr": "Yüksek akım kanalları motor sürücüler içindir; rehber düşük akım kanalında 10 A sigorta kullanır."
+            }
+          },
+          {
+            "id": "switch",
+            "text": {
+              "en": "The switchable channel",
+              "tr": "Anahtarlanabilir kanal"
+            },
+            "feedback": {
+              "en": "Code can turn the switchable channel off; it is meant for LEDs and indicators, not the robot controller.",
+              "tr": "Anahtarlanabilir kanal kodla kapatılabilir; robot kontrolcüsü için değil, LED ve göstergeler için düşünülmüştür."
+            }
+          },
+          {
+            "id": "battery",
+            "text": {
+              "en": "Directly from the battery",
+              "tr": "Doğrudan aküden"
+            },
+            "feedback": {
+              "en": "Every circuit after the main breaker is powered from the power distribution device.",
+              "tr": "Ana kesiciden sonraki her devre güç dağıtım cihazından beslenir."
+            }
+          }
+        ],
+        "correct": [
+          "low"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "free-channels",
+        "type": "numeric",
+        "prompt": {
+          "en": "A swerve drive has 4 modules with 2 motors each. The robot also has 1 intake motor and 2 shooter motors. Each motor controller uses its own high-current PDH channel. How many high-current channels are still free?",
+          "tr": "Bir swerve sürüşte her birinde 2 motor olan 4 modül var. Robotta ayrıca 1 intake motoru ve 2 shooter motoru bulunuyor. Her motor sürücü kendi yüksek akım PDH kanalını kullanıyor. Kaç yüksek akım kanalı boş kalır?"
+        },
+        "explanation": {
+          "en": "4 × 2 + 1 + 2 = 11 motor controllers. The PDH has 20 high-current channels, so 20 − 11 = 9 remain.",
+          "tr": "4 × 2 + 1 + 2 = 11 motor sürücü. PDH'de 20 yüksek akım kanalı vardır; 20 − 11 = 9 kanal kalır."
+        },
+        "answer": 9,
+        "tolerance": 0,
+        "unit": {
+          "en": "channels",
+          "tr": "kanal"
+        },
+        "commonMistakes": [
+          {
+            "value": 13,
+            "feedback": {
+              "en": "Check two things: the PDH has 24 channels but only 20 are high-current, and each swerve module here has 2 motors.",
+              "tr": "İki şeyi kontrol et: PDH'de 24 kanal var ama yalnızca 20'si yüksek akım kanalı; buradaki her swerve modülünde de 2 motor var."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**CAN bus** carries data between the roboRIO, motor controllers and the PDH over two wires: **yellow = CAN High** and **green = CAN Low**.\n\nWPILib recommends a **daisy chain**: start at the roboRIO, go into and out of each device, and end at the power distribution device. The bus must be terminated with a 120 Ω resistor at each end. The roboRIO has one built in; on the PDH, WPILib's guide says to set the switch labeled **TERM**, next to the CAN terminals, to ON.",
+        "tr": "**CAN hattı**, roboRIO, motor sürücüler ve PDH arasında iki kabloyla veri taşır: **sarı = CAN High**, **yeşil = CAN Low**.\n\nWPILib **zincir (daisy chain)** yapısını önerir: roboRIO'dan başla, her cihaza girip çık ve güç dağıtım cihazında bitir. Hattın iki ucunda da 120 Ω'luk bir sonlandırma direnci olmalıdır. roboRIO'da bu direnç dahilidir; PDH'de ise WPILib rehberi, CAN terminallerinin yanındaki **TERM** etiketli anahtarı ON konumuna getirmeyi söyler."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "termination",
+        "type": "hotspot",
+        "prompt": {
+          "en": "Which two devices in this chain provide the 120 Ω termination?",
+          "tr": "Bu zincirdeki hangi iki cihaz 120 Ω sonlandırmayı sağlar?"
+        },
+        "explanation": {
+          "en": "Termination belongs at both ends of the bus: the roboRIO (built in) and the PDH at the other end (TERM switch ON).",
+          "tr": "Sonlandırma hattın iki ucunda olur: roboRIO (dahili) ve diğer uçtaki PDH (TERM anahtarı ON)."
+        },
+        "diagram": {
+          "width": 640,
+          "height": 200,
+          "description": {
+            "en": "A CAN bus chain: roboRIO, controller 1, controller 2 and PDH connected one after another with yellow and green wires",
+            "tr": "Bir CAN hattı zinciri: roboRIO, sürücü 1, sürücü 2 ve PDH sarı ve yeşil kablolarla art arda bağlı"
+          },
+          "elements": [
+            {
+              "kind": "rect",
+              "x": 20,
+              "y": 70,
+              "width": 120,
+              "height": 70,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 80,
+              "y": 105,
+              "text": {
+                "en": "roboRIO",
+                "tr": "roboRIO"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 180,
+              "y": 70,
+              "width": 120,
+              "height": 70,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 240,
+              "y": 105,
+              "text": {
+                "en": "Controller 1",
+                "tr": "Sürücü 1"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 340,
+              "y": 70,
+              "width": 120,
+              "height": 70,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 400,
+              "y": 105,
+              "text": {
+                "en": "Controller 2",
+                "tr": "Sürücü 2"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 500,
+              "y": 70,
+              "width": 120,
+              "height": 70,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 560,
+              "y": 105,
+              "text": {
+                "en": "PDH",
+                "tr": "PDH"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "line",
+              "x1": 140,
+              "y1": 95,
+              "x2": 180,
+              "y2": 95,
+              "tone": "yellow",
+              "width": 4
+            },
+            {
+              "kind": "line",
+              "x1": 140,
+              "y1": 115,
+              "x2": 180,
+              "y2": 115,
+              "tone": "green",
+              "width": 4
+            },
+            {
+              "kind": "line",
+              "x1": 300,
+              "y1": 95,
+              "x2": 340,
+              "y2": 95,
+              "tone": "yellow",
+              "width": 4
+            },
+            {
+              "kind": "line",
+              "x1": 300,
+              "y1": 115,
+              "x2": 340,
+              "y2": 115,
+              "tone": "green",
+              "width": 4
+            },
+            {
+              "kind": "line",
+              "x1": 460,
+              "y1": 95,
+              "x2": 500,
+              "y2": 95,
+              "tone": "yellow",
+              "width": 4
+            },
+            {
+              "kind": "line",
+              "x1": 460,
+              "y1": 115,
+              "x2": 500,
+              "y2": 115,
+              "tone": "green",
+              "width": 4
+            },
+            {
+              "kind": "text",
+              "x": 320,
+              "y": 170,
+              "text": {
+                "en": "yellow = CAN H, green = CAN L",
+                "tr": "sarı = CAN H, yeşil = CAN L"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "muted"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "rio",
+            "area": {
+              "kind": "rect",
+              "x": 20,
+              "y": 70,
+              "width": 120,
+              "height": 70
+            }
+          },
+          {
+            "id": "c1",
+            "area": {
+              "kind": "rect",
+              "x": 180,
+              "y": 70,
+              "width": 120,
+              "height": 70
+            },
+            "feedback": {
+              "en": "Devices in the middle of the chain are not terminated; only the two ends are.",
+              "tr": "Zincirin ortasındaki cihazlar sonlandırılmaz; yalnızca iki uç sonlandırılır."
+            }
+          },
+          {
+            "id": "c2",
+            "area": {
+              "kind": "rect",
+              "x": 340,
+              "y": 70,
+              "width": 120,
+              "height": 70
+            },
+            "feedback": {
+              "en": "Devices in the middle of the chain are not terminated; only the two ends are.",
+              "tr": "Zincirin ortasındaki cihazlar sonlandırılmaz; yalnızca iki uç sonlandırılır."
+            }
+          },
+          {
+            "id": "pdh",
+            "area": {
+              "kind": "rect",
+              "x": 500,
+              "y": 70,
+              "width": 120,
+              "height": 70
+            }
+          }
+        ],
+        "correct": [
+          "rio",
+          "pdh"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "wire-can",
+        "type": "wiring",
+        "prompt": {
+          "en": "Wire the CAN bus as a daisy chain from the roboRIO through both controllers to the PDH.",
+          "tr": "CAN hattını roboRIO'dan iki sürücüden geçerek PDH'ye giden bir zincir olarak bağla."
+        },
+        "explanation": {
+          "en": "Each device is entered and exited in turn, CAN H (yellow) to CAN H and CAN L (green) to CAN L: roboRIO → controller 1 → controller 2 → PDH.",
+          "tr": "Her cihaza sırayla girilip çıkılır; CAN H (sarı) CAN H'ye, CAN L (yeşil) CAN L'ye bağlanır: roboRIO → sürücü 1 → sürücü 2 → PDH."
+        },
+        "board": {
+          "width": 640,
+          "height": 250,
+          "description": {
+            "en": "roboRIO, two motor controllers and a PDH with CAN H and CAN L ports, not yet wired",
+            "tr": "CAN H ve CAN L portları olan roboRIO, iki motor sürücü ve PDH; henüz bağlanmamış"
+          },
+          "elements": []
+        },
+        "components": [
+          {
+            "id": "rio",
+            "label": {
+              "en": "roboRIO",
+              "tr": "roboRIO"
+            },
+            "x": 15,
+            "y": 70,
+            "width": 120,
+            "height": 110,
+            "ports": [
+              {
+                "id": "h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "right",
+                "offset": 0.35,
+                "tone": "yellow"
+              },
+              {
+                "id": "l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "right",
+                "offset": 0.65,
+                "tone": "green"
+              }
+            ]
+          },
+          {
+            "id": "c1",
+            "label": {
+              "en": "Controller 1",
+              "tr": "Sürücü 1"
+            },
+            "x": 175,
+            "y": 70,
+            "width": 130,
+            "height": 110,
+            "ports": [
+              {
+                "id": "in-h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "left",
+                "offset": 0.35,
+                "tone": "yellow"
+              },
+              {
+                "id": "in-l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "left",
+                "offset": 0.65,
+                "tone": "green"
+              },
+              {
+                "id": "out-h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "right",
+                "offset": 0.35,
+                "tone": "yellow"
+              },
+              {
+                "id": "out-l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "right",
+                "offset": 0.65,
+                "tone": "green"
+              }
+            ]
+          },
+          {
+            "id": "c2",
+            "label": {
+              "en": "Controller 2",
+              "tr": "Sürücü 2"
+            },
+            "x": 345,
+            "y": 70,
+            "width": 130,
+            "height": 110,
+            "ports": [
+              {
+                "id": "in-h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "left",
+                "offset": 0.35,
+                "tone": "yellow"
+              },
+              {
+                "id": "in-l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "left",
+                "offset": 0.65,
+                "tone": "green"
+              },
+              {
+                "id": "out-h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "right",
+                "offset": 0.35,
+                "tone": "yellow"
+              },
+              {
+                "id": "out-l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "right",
+                "offset": 0.65,
+                "tone": "green"
+              }
+            ]
+          },
+          {
+            "id": "pdh",
+            "label": {
+              "en": "PDH",
+              "tr": "PDH"
+            },
+            "x": 515,
+            "y": 70,
+            "width": 110,
+            "height": 110,
+            "ports": [
+              {
+                "id": "h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "left",
+                "offset": 0.35,
+                "tone": "yellow"
+              },
+              {
+                "id": "l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "left",
+                "offset": 0.65,
+                "tone": "green"
+              }
+            ],
+            "tone": "accent"
+          }
+        ],
+        "connections": [
+          [
+            "rio.h",
+            "c1.in-h"
+          ],
+          [
+            "rio.l",
+            "c1.in-l"
+          ],
+          [
+            "c1.out-h",
+            "c2.in-h"
+          ],
+          [
+            "c1.out-l",
+            "c2.in-l"
+          ],
+          [
+            "c2.out-h",
+            "pdh.h"
+          ],
+          [
+            "c2.out-l",
+            "pdh.l"
+          ]
+        ],
+        "wrongConnections": [
+          {
+            "between": [
+              "rio.h",
+              "c1.in-l"
+            ],
+            "feedback": {
+              "en": "CAN H must connect to CAN H (yellow to yellow).",
+              "tr": "CAN H, CAN H'ye bağlanmalı (sarıdan sarıya)."
+            }
+          },
+          {
+            "between": [
+              "rio.l",
+              "c1.in-h"
+            ],
+            "feedback": {
+              "en": "CAN L must connect to CAN L (green to green).",
+              "tr": "CAN L, CAN L'ye bağlanmalı (yeşilden yeşile)."
+            }
+          },
+          {
+            "between": [
+              "c1.out-h",
+              "pdh.h"
+            ],
+            "feedback": {
+              "en": "Skipping a device breaks the chain: controller 2 would hang off the bus.",
+              "tr": "Bir cihazı atlamak zinciri bozar: sürücü 2 hattın dışında kalır."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "term-switch",
+        "type": "true-false",
+        "prompt": {
+          "en": "When the PDH is at the end of the CAN chain, WPILib's guide says its TERM switch should be ON.",
+          "tr": "PDH, CAN zincirinin ucundaysa WPILib rehberine göre TERM anahtarı ON olmalıdır."
+        },
+        "explanation": {
+          "en": "The PDH is the far end of the chain, so it provides the second 120 Ω termination. The roboRIO provides the other one.",
+          "tr": "PDH zincirin diğer ucudur; ikinci 120 Ω sonlandırmayı o sağlar. Diğerini roboRIO sağlar."
+        },
+        "answer": true
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "power-order",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the power path in order, from the battery to a drive motor.",
+          "tr": "Güç hattını aküden bir sürüş motoruna kadar sıraya koy."
+        },
+        "explanation": {
+          "en": "Battery → Anderson SB connector → 120 A main breaker → PDH → 40 A breaker on a high-current channel → motor controller → motor.",
+          "tr": "Akü → Anderson SB konnektör → 120 A ana kesici → PDH → yüksek akım kanalındaki 40 A sigorta → motor sürücü → motor."
+        },
+        "items": [
+          {
+            "en": "Battery",
+            "tr": "Akü"
+          },
+          {
+            "en": "Anderson SB connector",
+            "tr": "Anderson SB konnektör"
+          },
+          {
+            "en": "120 A main breaker",
+            "tr": "120 A ana kesici"
+          },
+          {
+            "en": "PDH",
+            "tr": "PDH"
+          },
+          {
+            "en": "40 A breaker on a PDH channel",
+            "tr": "PDH kanalındaki 40 A sigorta"
+          },
+          {
+            "en": "Motor controller",
+            "tr": "Motor sürücü"
+          },
+          {
+            "en": "Motor",
+            "tr": "Motor"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,480 @@
+{
+  "slug": "visual-consistency",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/about/policy/first-brand-guidelines.pdf",
+      "title": "FIRST Branding & Design Guidelines",
+      "accessed": "2026-12-12",
+      "version": "Accessed 2026"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Using the FIRST logo correctly is part of looking consistent and professional. The FIRST brand guidelines give a few clear rules:\n\n- **Clear space**: keep an empty safety zone around the logo at least as large as the \"F\" in the FIRST wordmark. Do not adjust the spacing around it.\n- **Calm backgrounds**: do not put the logo on busy or distracting backgrounds and colors.\n- **No additions**: do not add a containing shape or border, and do not add your organization's name or other graphics to the logo.\n- **Right version for the background**: use the full-color logo when possible, and the full-color **reverse** version on black or dark backgrounds. Never use the dark-background version on a light background, or the other way around.",
+        "tr": "FIRST logosunu doğru kullanmak, tutarlı ve profesyonel görünmenin bir parçasıdır. FIRST marka rehberi birkaç net kural verir:\n\n- **Boş alan**: logonun çevresinde, en az FIRST yazısındaki \"F\" harfi kadar büyük boş bir güvenlik alanı bırak. Logonun çevresindeki boşluğu değiştirme.\n- **Sade arka plan**: logoyu kalabalık ya da dikkat dağıtan arka planların ve renklerin üzerine koyma.\n- **Ekleme yok**: logoya çerçeve ya da çevreleyen bir şekil ekleme; kurumunun adını veya başka grafikler ekleme.\n- **Arka plana uygun sürüm**: mümkünse tam renkli logoyu, siyah veya koyu arka planlarda tam renkli **ters (reverse)** sürümü kullan. Koyu arka plan sürümünü açık arka planda kullanma; tersini de yapma."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "poster-check",
+        "type": "hotspot",
+        "prompt": {
+          "en": "Select every panel where the FIRST logo is used incorrectly.",
+          "tr": "FIRST logosunun yanlış kullanıldığı panellerin hepsini seç."
+        },
+        "explanation": {
+          "en": "One panel adds a border around the logo, one puts it on a busy striped background, and one places a heading right against it with no clear space. The remaining panel keeps a calm background and enough clear space.",
+          "tr": "Bir panelde logonun çevresine çerçeve eklenmiş, birinde logo kalabalık çizgili bir arka planın üzerinde, birinde ise başlık hiç boş alan bırakılmadan logoya dayanmış. Kalan panelde sade bir arka plan ve yeterli boş alan var."
+        },
+        "diagram": {
+          "width": 480,
+          "height": 350,
+          "description": {
+            "en": "A simplified team poster with four panels. Each box labeled FIRST stands for the FIRST logo.",
+            "tr": "Dört panelli basitleştirilmiş bir takım afişi. FIRST yazan her kutu FIRST logosunu temsil ediyor."
+          },
+          "elements": [
+            {
+              "kind": "text",
+              "x": 240,
+              "y": 18,
+              "text": {
+                "en": "Team poster",
+                "tr": "Takım afişi"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "tone": "muted",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 20,
+              "y": 40,
+              "width": 210,
+              "height": 140,
+              "tone": "muted"
+            },
+            {
+              "kind": "rect",
+              "x": 250,
+              "y": 40,
+              "width": 210,
+              "height": 140,
+              "tone": "muted"
+            },
+            {
+              "kind": "rect",
+              "x": 20,
+              "y": 195,
+              "width": 210,
+              "height": 140,
+              "tone": "muted"
+            },
+            {
+              "kind": "rect",
+              "x": 250,
+              "y": 195,
+              "width": 210,
+              "height": 140,
+              "tone": "muted"
+            },
+            {
+              "kind": "rect",
+              "x": 75,
+              "y": 90,
+              "width": 100,
+              "height": 40,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 125,
+              "y": 110,
+              "text": {
+                "en": "FIRST",
+                "tr": "FIRST"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "tone": "accent",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 305,
+              "y": 90,
+              "width": 100,
+              "height": 40,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 355,
+              "y": 110,
+              "text": {
+                "en": "FIRST",
+                "tr": "FIRST"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "tone": "accent",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 297,
+              "y": 82,
+              "width": 116,
+              "height": 56,
+              "tone": "default"
+            },
+            {
+              "kind": "line",
+              "x1": 20,
+              "y1": 335,
+              "x2": 110,
+              "y2": 195,
+              "tone": "warning",
+              "width": 3
+            },
+            {
+              "kind": "line",
+              "x1": 46,
+              "y1": 335,
+              "x2": 136,
+              "y2": 195,
+              "tone": "warning",
+              "width": 3
+            },
+            {
+              "kind": "line",
+              "x1": 72,
+              "y1": 335,
+              "x2": 162,
+              "y2": 195,
+              "tone": "warning",
+              "width": 3
+            },
+            {
+              "kind": "line",
+              "x1": 98,
+              "y1": 335,
+              "x2": 188,
+              "y2": 195,
+              "tone": "warning",
+              "width": 3
+            },
+            {
+              "kind": "line",
+              "x1": 124,
+              "y1": 335,
+              "x2": 214,
+              "y2": 195,
+              "tone": "warning",
+              "width": 3
+            },
+            {
+              "kind": "rect",
+              "x": 75,
+              "y": 245,
+              "width": 100,
+              "height": 40,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 125,
+              "y": 265,
+              "text": {
+                "en": "FIRST",
+                "tr": "FIRST"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "tone": "accent",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 262,
+              "y": 245,
+              "width": 100,
+              "height": 40,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 312,
+              "y": 265,
+              "text": {
+                "en": "FIRST",
+                "tr": "FIRST"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "tone": "accent",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 364,
+              "y": 265,
+              "text": {
+                "en": "NEWS",
+                "tr": "HABERLER"
+              },
+              "size": "md",
+              "anchor": "start",
+              "tone": "default",
+              "bold": true
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "ok",
+            "area": {
+              "kind": "rect",
+              "x": 20,
+              "y": 40,
+              "width": 210,
+              "height": 140
+            },
+            "feedback": {
+              "en": "This panel is fine: a calm background and plenty of clear space.",
+              "tr": "Bu panel doğru: sade bir arka plan ve bol boş alan var."
+            }
+          },
+          {
+            "id": "border",
+            "area": {
+              "kind": "rect",
+              "x": 250,
+              "y": 40,
+              "width": 210,
+              "height": 140
+            }
+          },
+          {
+            "id": "busy",
+            "area": {
+              "kind": "rect",
+              "x": 20,
+              "y": 195,
+              "width": 210,
+              "height": 140
+            }
+          },
+          {
+            "id": "space",
+            "area": {
+              "kind": "rect",
+              "x": 250,
+              "y": 195,
+              "width": 210,
+              "height": 140
+            }
+          }
+        ],
+        "correct": [
+          "border",
+          "busy",
+          "space"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Minimum sizes**\n\nThe guidelines set minimum heights so the logo stays readable:\n\n- Digital: horizontal logo at least **30 pixels** tall, vertical logo at least **60 pixels** tall.\n- Print: horizontal logo at least **0.25 inches** tall, vertical logo at least **0.5 inches** tall.\n\nFor very small applications, the guidelines recommend typing FIRST® as text in Roboto Bold Italic or Arial Bold Italic instead of using the logo.",
+        "tr": "**Minimum boyutlar**\n\nRehber, logonun okunaklı kalması için minimum yükseklikler belirler:\n\n- Dijital: yatay logo en az **30 piksel**, dikey logo en az **60 piksel** yüksekliğinde.\n- Baskı: yatay logo en az **0,25 inç**, dikey logo en az **0,5 inç** yüksekliğinde.\n\nÇok küçük kullanımlarda rehber, logo yerine FIRST® kelimesini Roboto Bold Italic ya da Arial Bold Italic yazı tipiyle metin olarak yazmayı önerir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "print-size-mm",
+        "type": "numeric",
+        "prompt": {
+          "en": "Your printer works in millimeters. What is the minimum height of the horizontal FIRST logo in print, in mm? (1 inch = 25.4 mm)",
+          "tr": "Matbaan milimetre ile çalışıyor. Baskıda yatay FIRST logosunun minimum yüksekliği kaç mm'dir? (1 inç = 25,4 mm)"
+        },
+        "explanation": {
+          "en": "The print minimum for the horizontal logo is 0.25 in. 0.25 × 25.4 = 6.35 mm.",
+          "tr": "Yatay logo için baskıdaki minimum 0,25 inçtir. 0,25 × 25,4 = 6,35 mm."
+        },
+        "answer": 6.35,
+        "tolerance": 0.05,
+        "unit": {
+          "en": "mm",
+          "tr": "mm"
+        },
+        "commonMistakes": [
+          {
+            "value": 0.635,
+            "feedback": {
+              "en": "That is the value in centimeters. 1 inch is 25.4 mm (2.54 cm).",
+              "tr": "Bu santimetre cinsinden değer. 1 inç 25,4 mm'dir (2,54 cm)."
+            }
+          },
+          {
+            "value": 12.7,
+            "feedback": {
+              "en": "0.5 in is the minimum for the vertical logo; the horizontal logo needs 0.25 in.",
+              "tr": "0,5 inç dikey logo içindir; yatay logo için 0,25 inç gerekir."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "banner-scenario",
+        "type": "scenario",
+        "prompt": {
+          "en": "You are designing a sponsor banner with a black background, and the FIRST logo must appear on it.",
+          "tr": "Siyah arka planlı bir sponsor afişi tasarlıyorsun ve üzerinde FIRST logosu yer almalı."
+        },
+        "explanation": {
+          "en": "On dark backgrounds use the full-color reverse version, and respect the minimum print size; when there is not enough room, the guidelines recommend typing FIRST® as text instead.",
+          "tr": "Koyu arka planlarda tam renkli ters sürüm kullanılır ve baskıdaki minimum boyuta uyulur; yeterli yer yoksa rehber FIRST®'ü metin olarak yazmayı önerir."
+        },
+        "start": "version",
+        "nodes": [
+          {
+            "id": "version",
+            "text": {
+              "en": "Which version of the horizontal FIRST logo do you place on the black background?",
+              "tr": "Siyah arka plana yatay FIRST logosunun hangi sürümünü koyarsın?"
+            },
+            "choices": [
+              {
+                "id": "reverse",
+                "text": {
+                  "en": "The full-color reverse version",
+                  "tr": "Tam renkli ters (reverse) sürüm"
+                },
+                "next": "size"
+              },
+              {
+                "id": "standard",
+                "text": {
+                  "en": "The standard full-color version made for light backgrounds",
+                  "tr": "Açık arka planlar için yapılmış standart tam renkli sürüm"
+                },
+                "next": "wrong-version"
+              }
+            ]
+          },
+          {
+            "id": "size",
+            "text": {
+              "en": "The sponsor list fills most of the banner. The only free spot would fit the logo at just 0.2 inches tall. What do you do?",
+              "tr": "Sponsor listesi afişin çoğunu dolduruyor. Kalan tek boş yere logo ancak 0,2 inç yüksekliğinde sığıyor. Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "shrink",
+                "text": {
+                  "en": "Print the logo at 0.2 inches",
+                  "tr": "Logoyu 0,2 inç olarak bas"
+                },
+                "next": "too-small"
+              },
+              {
+                "id": "text",
+                "text": {
+                  "en": "Write FIRST® as text in Arial Bold Italic there",
+                  "tr": "Oraya FIRST®'ü Arial Bold Italic ile metin olarak yaz"
+                },
+                "next": "success"
+              }
+            ]
+          },
+          {
+            "id": "wrong-version",
+            "text": {
+              "en": "The printed logo clashes with the black background. The guidelines say not to use a logo made for one background on the opposite one.",
+              "tr": "Basılan logo siyah arka planla uyumsuz duruyor. Rehber, bir arka plan için yapılmış logonun zıt arka planda kullanılmamasını söyler."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "too-small",
+            "text": {
+              "en": "The logo is hard to read on the printed banner: it is below the 0.25 in print minimum for the horizontal logo.",
+              "tr": "Basılan afişte logo zor okunuyor: yatay logo için 0,25 inçlik baskı minimumunun altında."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "success",
+            "text": {
+              "en": "The banner looks clean and every name is readable. The guidelines recommend exactly this for very small spaces.",
+              "tr": "Afiş temiz görünüyor ve her isim okunuyor. Rehber çok küçük alanlar için tam olarak bunu önerir."
+            },
+            "outcome": "success"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "clear-space",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "How much clear space should you leave around the FIRST logo?",
+          "tr": "FIRST logosunun çevresinde ne kadar boş alan bırakmalısın?"
+        },
+        "explanation": {
+          "en": "The minimum clear space is equal to the height and width of the \"F\" in the FIRST wordmark.",
+          "tr": "Minimum boş alan, FIRST yazısındaki \"F\" harfinin yüksekliği ve genişliği kadardır."
+        },
+        "options": [
+          {
+            "id": "f",
+            "text": {
+              "en": "At least the size of the \"F\" in the FIRST wordmark",
+              "tr": "En az FIRST yazısındaki \"F\" harfi kadar"
+            }
+          },
+          {
+            "id": "none",
+            "text": {
+              "en": "None, as long as the logo is not covered",
+              "tr": "Logo örtülmediği sürece hiç gerekmez"
+            },
+            "feedback": {
+              "en": "Text or graphics right against the logo make it harder to read; the guidelines require a safety zone.",
+              "tr": "Logoya dayanan metin ya da grafik onu okumayı zorlaştırır; rehber bir güvenlik alanı ister."
+            }
+          },
+          {
+            "id": "half",
+            "text": {
+              "en": "Half the width of the whole logo",
+              "tr": "Logonun tamamının genişliğinin yarısı"
+            },
+            "feedback": {
+              "en": "The guidelines measure clear space with the \"F\", not the whole logo width.",
+              "tr": "Rehber boş alanı logonun tamamıyla değil, \"F\" harfiyle ölçer."
+            }
+          }
+        ],
+        "correct": [
+          "f"
+        ]
+      }
+    }
+  ]
+}

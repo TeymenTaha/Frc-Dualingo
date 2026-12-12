@@ -26,6 +26,12 @@ export function useSlotFilling(blankIds: readonly string[], onChange: (filled: R
       const next = { ...filled, [target]: index };
       commit(next, firstEmpty(next));
     },
+    /** Drag and drop: puts a bank item into a specific blank, replacing its content. */
+    place(id: string, index: number) {
+      const cleared = Object.fromEntries(Object.entries(filled).filter(([, value]) => value !== index));
+      const next = { ...cleared, [id]: index };
+      commit(next, firstEmpty(next));
+    },
     tapSlot(id: string) {
       if (filled[id] === undefined) {
         setActive(id);

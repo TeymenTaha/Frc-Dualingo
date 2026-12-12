@@ -4,10 +4,15 @@ import { CodeCompletion } from './types/CodeCompletion.tsx';
 import { CodeOrdering } from './types/CodeOrdering.tsx';
 import { ErrorDetection } from './types/ErrorDetection.tsx';
 import { FillBlanks } from './types/FillBlanks.tsx';
+import { Hotspot } from './types/Hotspot.tsx';
 import { Matching } from './types/Matching.tsx';
 import { MultipleChoice } from './types/MultipleChoice.tsx';
+import { Numeric } from './types/Numeric.tsx';
 import { OutputPrediction } from './types/OutputPrediction.tsx';
+import { Scenario } from './types/Scenario.tsx';
+import { Sequence } from './types/Sequence.tsx';
 import { TrueFalse } from './types/TrueFalse.tsx';
+import { Wiring } from './types/Wiring.tsx';
 
 interface ExerciseRendererProps {
   exercise: ExerciseView;
@@ -35,5 +40,15 @@ export function ExerciseRenderer({ exercise, onAnswerChange, checked }: Exercise
       return <ErrorDetection exercise={exercise} {...common} />;
     case 'output-prediction':
       return <OutputPrediction exercise={exercise} {...common} />;
+    case 'numeric':
+      return <Numeric exercise={exercise} {...common} />;
+    case 'hotspot':
+      return <Hotspot exercise={exercise} {...common} />;
+    case 'sequence':
+      return <Sequence exercise={exercise} {...common} />;
+    case 'scenario':
+      return <Scenario exercise={exercise} {...common} />;
+    case 'wiring':
+      return <Wiring exercise={exercise} {...common} />;
   }
 }

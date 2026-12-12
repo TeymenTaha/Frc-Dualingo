@@ -2,7 +2,7 @@ import type { FillBlanksAnswer, FillBlanksView } from '@frc/shared';
 import { useState, type ReactNode } from 'react';
 import { useLocalized } from '../../../i18n/useLocalized.ts';
 import { useTranslation } from '../../../i18n/useTranslation.ts';
-import { Slot, TokenBank } from '../TokenBank.tsx';
+import { Slot, TokenBank, TokenDragArea } from '../TokenBank.tsx';
 import { verdictOf, type ExerciseRendererProps } from '../types.ts';
 import { useSlotFilling } from '../useSlotFilling.ts';
 import styles from './exercise.module.css';
@@ -29,29 +29,32 @@ function BankBlanks({ exercise, onAnswerChange, checked }: ExerciseRendererProps
   const tokenText = (index: number | undefined) => (index === undefined ? null : localized(bank[index]?.text ?? { en: '', tr: '' }));
 
   return (
-    <div className={styles.stack}>
-      <p className={styles.blankText}>
-        {withBlanks(localized(exercise.text), (id, index) => (
-          <Slot
-            key={id}
-            label={t('exercise.blank', { number: index + 1 })}
-            emptyLabel={t('exercise.emptyBlank')}
-            value={tokenText(slots.filled[id])}
-            active={checked === null && slots.active === id}
-            verdict={verdictOf(checked, id, true)}
-            disabled={checked !== null}
-            onClick={() => slots.tapSlot(id)}
-          />
-        ))}
-      </p>
-      <TokenBank
-        label={t('exercise.bank')}
-        tokens={bank.map((option) => localized(option.text))}
-        used={slots.used}
-        disabled={checked !== null}
-        onPick={slots.pick}
-      />
-    </div>
+    <TokenDragArea onDrop={slots.place}>
+      <div className={styles.stack}>
+        <p className={styles.blankText}>
+          {withBlanks(localized(exercise.text), (id, index) => (
+            <Slot
+              key={id}
+              id={id}
+              label={t('exercise.blank', { number: index + 1 })}
+              emptyLabel={t('exercise.emptyBlank')}
+              value={tokenText(slots.filled[id])}
+              active={checked === null && slots.active === id}
+              verdict={verdictOf(checked, id, true)}
+              disabled={checked !== null}
+              onClick={() => slots.tapSlot(id)}
+            />
+          ))}
+        </p>
+        <TokenBank
+          label={t('exercise.bank')}
+          tokens={bank.map((option) => localized(option.text))}
+          used={slots.used}
+          disabled={checked !== null}
+          onPick={slots.pick}
+        />
+      </div>
+    </TokenDragArea>
   );
 }
 

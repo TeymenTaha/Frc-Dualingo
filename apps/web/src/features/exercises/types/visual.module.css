@@ -1,0 +1,211 @@
+/* Hotspot */
+.region {
+  position: absolute;
+  display: grid;
+  place-items: start;
+  padding: 0;
+  border: var(--border-width-strong) dashed var(--color-primary);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-primary) 6%, transparent);
+  cursor: pointer;
+}
+
+.region[data-shape='circle'] {
+  border-radius: 50%;
+  place-items: center;
+}
+
+.region:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-primary) 14%, transparent);
+}
+
+.region[aria-pressed='true'] {
+  border-style: solid;
+  background: color-mix(in srgb, var(--color-primary) 22%, transparent);
+}
+
+.region[data-verdict='correct'] {
+  border: var(--border-width-strong) solid var(--color-success);
+  background: color-mix(in srgb, var(--color-success) 20%, transparent);
+}
+
+.region[data-verdict='wrong'] {
+  border: var(--border-width-strong) solid var(--color-danger);
+  background: color-mix(in srgb, var(--color-danger) 20%, transparent);
+}
+
+.region:disabled {
+  cursor: default;
+}
+
+.region:focus-visible,
+.port:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.regionBadge {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  margin: 2px;
+  padding: 0 4px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+}
+
+.region[data-verdict='correct'] .regionBadge {
+  background: var(--color-success);
+}
+
+.region[data-verdict='wrong'] .regionBadge {
+  background: var(--color-danger);
+}
+
+/* Scenario */
+.story {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story:empty {
+  display: none;
+}
+
+.storyStep {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-left: 3px solid var(--color-border-strong);
+  color: var(--color-text-muted);
+}
+
+.storyChoice {
+  color: var(--color-text);
+  font-weight: var(--weight-medium);
+}
+
+.storyChoice[data-verdict='wrong'] {
+  color: var(--color-danger);
+}
+
+.storyChoice[data-verdict='correct'] {
+  color: var(--color-success);
+}
+
+.storyChoiceLabel {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+}
+
+.storyCurrent {
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-left: 3px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--text-md);
+}
+
+/* Wiring */
+.portLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.port {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 3px solid var(--port-color, var(--color-primary));
+  border-radius: 50%;
+  background: var(--color-surface);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  touch-action: none;
+}
+
+/* Larger invisible touch target */
+.port::before {
+  position: absolute;
+  inset: -10px;
+  content: '';
+}
+
+.port[data-connected] {
+  background: var(--port-color, var(--color-primary));
+}
+
+.port[aria-pressed='true'],
+.port[data-over] {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--port-color, var(--color-primary)) 35%, transparent);
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+.port:disabled {
+  cursor: default;
+  border-color: var(--color-border-strong);
+}
+
+.wireList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wireItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+}
+
+.wireItem[data-verdict='wrong'] {
+  border-color: var(--color-danger);
+  background: var(--color-danger-subtle);
+}
+
+.wireItem[data-verdict='correct'] {
+  border-color: var(--color-success);
+  background: var(--color-success-subtle);
+}
+
+.wireRemove {
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.wireRemove:hover {
+  background: var(--color-surface-muted);
+}
+
+.missing {
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}

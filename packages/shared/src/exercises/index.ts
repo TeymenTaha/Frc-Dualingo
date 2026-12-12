@@ -9,3 +9,9 @@ export type { CodeCompletionView, CodeCompletionAnswer } from './types/codeCompl
 export type { CodeOrderingView, CodeOrderingAnswer } from './types/codeOrdering.ts';
 export type { ErrorDetectionView, ErrorDetectionAnswer } from './types/errorDetection.ts';
 export type { OutputPredictionView, OutputPredictionAnswer } from './types/outputPrediction.ts';
+export type { NumericView, NumericAnswer } from './types/numeric.ts';
+export type { HotspotView, HotspotAnswer } from './types/hotspot.ts';
+export type { SequenceView, SequenceAnswer } from './types/sequence.ts';
+export type { ScenarioView, ScenarioAnswer, ScenarioNodeView } from './types/scenario.ts';
+export type { WiringView, WiringAnswer, WiringComponentView, WiringPortView } from './types/wiring.ts';
+export { connectionKey, MISSING_CONNECTIONS } from './types/wiring.ts';

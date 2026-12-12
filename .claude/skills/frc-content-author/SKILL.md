@@ -16,6 +16,8 @@ You write learning content for FIRST Robotics Competition students. Accuracy mat
 
 Lesson markdown supports paragraphs, `-`/`1.` lists, fenced code, `inline code`, **bold** and concept links only (no italics or headings). Answer options and feedback render inline markdown, so wrap code in backticks. Typed answers (`fill-blanks` without a bank, `output-prediction` with `accepted`) are compared case-insensitively after trimming, so accepted values must be language-neutral (numbers, code, identifiers).
 
+Available types: multiple-choice, true-false, fill-blanks, matching, code-completion, code-ordering, error-detection, output-prediction, numeric, hotspot, sequence, scenario, wiring. Diagrams are declarative shapes (`diagramSchema.ts`), never SVG files: draw simplified schematics, label them in both languages, and never reproduce real logos or copyrighted artwork (use labeled stand-ins). In hotspot and wiring exercises, do not label parts in a way that gives the answer away. Scenario endings must state the consequence and why it follows from the source.
+
 If the schemas or importer do not exist yet, say so and stop at a draft instead of inventing a format.
 
 ## 2. Sources (in priority order)

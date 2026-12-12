@@ -1,0 +1,433 @@
+{
+  "slug": "common-materials",
+  "sources": [
+    {
+      "url": "https://www.frcdesign.org/design-handbook/structure/materials/",
+      "title": "Materials – FRCDesign.org Design Handbook (community reference)",
+      "accessed": "2026-12-12",
+      "version": "Accessed 2026"
+    },
+    {
+      "url": "https://www.frcdesign.org/design-handbook/structure/fasteners/",
+      "title": "Fasteners – FRCDesign.org Design Handbook (community reference)",
+      "accessed": "2026-12-12",
+      "version": "Accessed 2026"
+    },
+    {
+      "url": "https://www.allianceorg.com/pdfs/alumext/6061t6.pdf",
+      "title": "Aluminum 6061-T6 data sheet – Alliance LLC",
+      "accessed": "2026-12-12"
+    },
+    {
+      "url": "https://andymark.com/am-3214-6",
+      "title": "Aluminium Box Tube Extrusion – AndyMark",
+      "accessed": "2026-12-12"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Most FRC robots are built mainly from **aluminum**. The FRCDesign handbook says 6061-T6 is the most common alloy in FRC, because it is both strong and easy to machine. 7075 is used where more strength is needed for higher loads.\n\nAluminum comes as **tube** and **sheet**. Box tube such as 2×1\" and 1×1\" with 1/16\" or 1/8\" walls is sold by FRC vendors. For the outer frame tubes of a drivetrain, the handbook calls 1/8\" walls best practice. Thin 1/16\" sheet is used almost only for supports such as gussets and bellypans, while 1/8\" sheet can be structural.",
+        "tr": "FRC robotlarının çoğu ağırlıklı olarak **alüminyumdan** yapılır. FRCDesign el kitabına göre FRC'de en yaygın alaşım 6061-T6'dır, çünkü hem sağlam hem de işlemesi kolaydır. Daha yüksek yükler için daha fazla dayanım gereken yerlerde 7075 kullanılır.\n\nAlüminyum **profil (tube)** ve **sac (sheet)** olarak bulunur. 2×1\" ve 1×1\" gibi, 1/16\" veya 1/8\" et kalınlıklı kutu profiller FRC tedarikçilerinde satılır. El kitabı, sürüş sisteminin dış şasi profilleri için 1/8\" et kalınlığını en iyi uygulama sayar. İnce 1/16\" sac neredeyse yalnızca köşebent (gusset) ve alt plaka (bellypan) gibi destekler için kullanılır; 1/8\" sac ise yapısal olabilir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "frame-wall",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which wall thickness does the FRCDesign handbook recommend for the outer frame tubes of a drivetrain?",
+          "tr": "FRCDesign el kitabı sürüş sisteminin dış şasi profilleri için hangi et kalınlığını önerir?"
+        },
+        "explanation": {
+          "en": "Outer drivetrain frame tubes take hits from other robots and field elements, and the handbook calls 1/8\" walls best practice for them.",
+          "tr": "Dış şasi profilleri diğer robotlardan ve saha elemanlarından darbe alır; el kitabı bunlar için 1/8\" et kalınlığını en iyi uygulama sayar."
+        },
+        "options": [
+          {
+            "id": "eighth",
+            "text": {
+              "en": "1/8\"",
+              "tr": "1/8\""
+            }
+          },
+          {
+            "id": "sixteenth",
+            "text": {
+              "en": "1/16\"",
+              "tr": "1/16\""
+            },
+            "feedback": {
+              "en": "The handbook recommends 1/8\" rather than 1/16\" for outer drivetrain tubes.",
+              "tr": "El kitabı dış şasi profilleri için 1/16\" yerine 1/8\" önerir."
+            }
+          },
+          {
+            "id": "thirtysecond",
+            "text": {
+              "en": "1/32\"",
+              "tr": "1/32\""
+            },
+            "feedback": {
+              "en": "Such thin material is far too weak for a frame that takes impacts.",
+              "tr": "Bu kadar ince malzeme darbe alan bir şasi için fazlasıyla zayıftır."
+            }
+          }
+        ],
+        "correct": [
+          "eighth"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "plate-mass",
+        "type": "numeric",
+        "prompt": {
+          "en": "6061 aluminum has a density of 2.70 g/cm³. What is the mass of this plate in grams?",
+          "tr": "6061 alüminyumun yoğunluğu 2,70 g/cm³'tür. Bu plakanın kütlesi kaç gramdır?"
+        },
+        "explanation": {
+          "en": "Volume = 200 mm × 100 mm × 3.2 mm = 64,000 mm³ = 64 cm³ (1 cm³ = 1,000 mm³). Mass = 64 cm³ × 2.70 g/cm³ ≈ 172.8 g.",
+          "tr": "Hacim = 200 mm × 100 mm × 3,2 mm = 64.000 mm³ = 64 cm³ (1 cm³ = 1.000 mm³). Kütle = 64 cm³ × 2,70 g/cm³ ≈ 172,8 g."
+        },
+        "hint": {
+          "en": "Find the volume in cm³ first: 1 cm³ is 1,000 mm³.",
+          "tr": "Önce hacmi cm³ cinsinden bul: 1 cm³ = 1.000 mm³."
+        },
+        "diagram": {
+          "width": 420,
+          "height": 230,
+          "description": {
+            "en": "A rectangular aluminum plate, 200 mm long and 100 mm wide, cut from 3.2 mm sheet",
+            "tr": "3,2 mm sacdan kesilmiş, 200 mm uzunluğunda ve 100 mm genişliğinde dikdörtgen alüminyum plaka"
+          },
+          "elements": [
+            {
+              "kind": "rect",
+              "x": 60,
+              "y": 60,
+              "width": 240,
+              "height": 120,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "line",
+              "x1": 60,
+              "y1": 40,
+              "x2": 300,
+              "y2": 40,
+              "tone": "muted",
+              "width": 1
+            },
+            {
+              "kind": "line",
+              "x1": 60,
+              "y1": 34,
+              "x2": 60,
+              "y2": 46,
+              "tone": "muted",
+              "width": 1
+            },
+            {
+              "kind": "line",
+              "x1": 300,
+              "y1": 34,
+              "x2": 300,
+              "y2": 46,
+              "tone": "muted",
+              "width": 1
+            },
+            {
+              "kind": "text",
+              "x": 180,
+              "y": 26,
+              "text": {
+                "en": "200 mm",
+                "tr": "200 mm"
+              },
+              "size": "md",
+              "anchor": "middle"
+            },
+            {
+              "kind": "line",
+              "x1": 320,
+              "y1": 60,
+              "x2": 320,
+              "y2": 180,
+              "tone": "muted",
+              "width": 1
+            },
+            {
+              "kind": "line",
+              "x1": 314,
+              "y1": 60,
+              "x2": 326,
+              "y2": 60,
+              "tone": "muted",
+              "width": 1
+            },
+            {
+              "kind": "line",
+              "x1": 314,
+              "y1": 180,
+              "x2": 326,
+              "y2": 180,
+              "tone": "muted",
+              "width": 1
+            },
+            {
+              "kind": "text",
+              "x": 330,
+              "y": 120,
+              "text": {
+                "en": "100 mm",
+                "tr": "100 mm"
+              },
+              "size": "md",
+              "anchor": "start"
+            },
+            {
+              "kind": "text",
+              "x": 180,
+              "y": 205,
+              "text": {
+                "en": "thickness 3.2 mm (1/8\")",
+                "tr": "kalınlık 3,2 mm (1/8\")"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "muted"
+            },
+            {
+              "kind": "text",
+              "x": 180,
+              "y": 120,
+              "text": {
+                "en": "6061-T6",
+                "tr": "6061-T6"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "tone": "muted",
+              "bold": true
+            }
+          ]
+        },
+        "answer": 172.8,
+        "tolerance": 2,
+        "unit": {
+          "en": "g",
+          "tr": "g"
+        },
+        "commonMistakes": [
+          {
+            "value": 172800,
+            "feedback": {
+              "en": "The volume was left in mm³. Convert to cm³ (divide by 1,000) before multiplying by the density.",
+              "tr": "Hacim mm³ olarak kalmış. Yoğunlukla çarpmadan önce cm³'e çevir (1.000'e böl)."
+            }
+          },
+          {
+            "value": 54,
+            "feedback": {
+              "en": "Mass is volume times density, not volume divided by density.",
+              "tr": "Kütle, hacim çarpı yoğunluktur; hacim bölü yoğunluk değil."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Other materials**\n\n- **Polycarbonate** is used where parts get hit: it will almost never shatter. 1/4\" is a typical thickness for impact parts. For maximum strength, aluminum may be the better choice. Keep most Loctite threadlockers away from it: contact makes polycarbonate craze and crack.\n- **Steel** is an alternative when maximum strength is needed, or as ballast.\n- **Wood** is useful for prototyping and testing ideas, but because it is brittle the handbook says it should almost never be on an FRC robot.",
+        "tr": "**Diğer malzemeler**\n\n- **Polikarbonat**, darbe alan parçalarda kullanılır: neredeyse hiç kırılıp dağılmaz. Darbe parçaları için tipik kalınlık 1/4\"tir. En yüksek dayanım gerekiyorsa alüminyum daha iyi bir seçim olabilir. Loctite diş sabitleyicilerin çoğunu ondan uzak tut: temas, polikarbonatta çatlaklara yol açar.\n- **Çelik**, en yüksek dayanım gerektiğinde ya da safra (ballast) olarak alüminyuma alternatiftir.\n- **Ahşap**, prototip yapmak ve fikirleri denemek için kullanışlıdır; ama kırılgan olduğu için el kitabı onun FRC robotunda neredeyse hiç bulunmaması gerektiğini söyler."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "material-uses",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each material to its typical FRC use.",
+          "tr": "Her malzemeyi FRC'deki tipik kullanımıyla eşleştir."
+        },
+        "explanation": {
+          "en": "6061-T6 is the everyday structural alloy, 7075 handles higher loads, polycarbonate takes impacts, steel gives maximum strength or ballast, and wood is for prototypes.",
+          "tr": "6061-T6 günlük yapısal alaşımdır, 7075 daha yüksek yükleri taşır, polikarbonat darbeyi karşılar, çelik en yüksek dayanımı ya da safrayı sağlar, ahşap ise prototip içindir."
+        },
+        "pairs": [
+          {
+            "id": "al6061",
+            "left": {
+              "en": "6061-T6 aluminum",
+              "tr": "6061-T6 alüminyum"
+            },
+            "right": {
+              "en": "Most common structure; strong and easy to machine",
+              "tr": "En yaygın yapı malzemesi; sağlam ve kolay işlenir"
+            }
+          },
+          {
+            "id": "al7075",
+            "left": {
+              "en": "7075 aluminum",
+              "tr": "7075 alüminyum"
+            },
+            "right": {
+              "en": "Higher loads that need more strength",
+              "tr": "Daha fazla dayanım gereken yüksek yükler"
+            }
+          },
+          {
+            "id": "poly",
+            "left": {
+              "en": "Polycarbonate",
+              "tr": "Polikarbonat"
+            },
+            "right": {
+              "en": "High-impact parts; almost never shatters",
+              "tr": "Yüksek darbeli parçalar; neredeyse hiç kırılmaz"
+            }
+          },
+          {
+            "id": "steel",
+            "left": {
+              "en": "Steel",
+              "tr": "Çelik"
+            },
+            "right": {
+              "en": "Maximum strength or ballast",
+              "tr": "En yüksek dayanım veya safra"
+            }
+          },
+          {
+            "id": "wood",
+            "left": {
+              "en": "Wood",
+              "tr": "Ahşap"
+            },
+            "right": {
+              "en": "Prototyping and testing ideas",
+              "tr": "Prototip ve fikir denemeleri"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "guard-scenario",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your intake has a plywood guard that cracked after a hard hit at an event. Fix it before the next match.",
+          "tr": "Intake'inin kontrplak koruyucusu bir etkinlikte sert bir darbeden sonra çatladı. Bir sonraki maçtan önce düzelt."
+        },
+        "explanation": {
+          "en": "Polycarbonate is the usual material for parts that take impacts, and nylock nuts resist vibration without the threadlocker that makes polycarbonate crack.",
+          "tr": "Darbe alan parçalar için olağan malzeme polikarbonattır; nylock somunlar da polikarbonatı çatlatan diş sabitleyiciye gerek kalmadan titreşime direnir."
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "The pit crew has spare 1/4\" polycarbonate and spare plywood. What do you make the new guard from?",
+              "tr": "Pit ekibinde yedek 1/4\" polikarbonat ve yedek kontrplak var. Yeni koruyucuyu neyden yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "poly",
+                "text": {
+                  "en": "1/4\" polycarbonate",
+                  "tr": "1/4\" polikarbonat"
+                },
+                "next": "bolts"
+              },
+              {
+                "id": "wood",
+                "text": {
+                  "en": "Thicker plywood",
+                  "tr": "Daha kalın kontrplak"
+                },
+                "next": "wood-cracks"
+              }
+            ]
+          },
+          {
+            "id": "bolts",
+            "text": {
+              "en": "The polycarbonate guard is mounted, but in the practice match its bolts start to vibrate loose. How do you keep them tight?",
+              "tr": "Polikarbonat koruyucu takıldı, ama antrenman maçında cıvataları titreşimle gevşemeye başladı. Onları nasıl sıkı tutarsın?"
+            },
+            "choices": [
+              {
+                "id": "loctite",
+                "text": {
+                  "en": "Put blue Loctite on the bolts",
+                  "tr": "Cıvatalara mavi Loctite sür"
+                },
+                "next": "poly-cracks"
+              },
+              {
+                "id": "nylock",
+                "text": {
+                  "en": "Use nylock nuts",
+                  "tr": "Nylock somun kullan"
+                },
+                "next": "success"
+              }
+            ]
+          },
+          {
+            "id": "wood-cracks",
+            "text": {
+              "en": "The thicker plywood cracks again two matches later. Wood is brittle, which is why it should almost never be on an FRC robot.",
+              "tr": "Daha kalın kontrplak iki maç sonra yine çatlıyor. Ahşap kırılgandır; bu yüzden FRC robotunda neredeyse hiç bulunmamalıdır."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "poly-cracks",
+            "text": {
+              "en": "Small cracks spread from the bolt holes: most Loctites make polycarbonate craze and crack, even before they cure.",
+              "tr": "Cıvata deliklerinden küçük çatlaklar yayılıyor: Loctite'lerin çoğu, kürlenmeden önce bile polikarbonatta çatlaklara yol açar."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "success",
+            "text": {
+              "en": "The guard survives every hit for the rest of the event, and the nylock nuts stay tight.",
+              "tr": "Koruyucu etkinliğin geri kalanında her darbeye dayanıyor ve nylock somunlar sıkı kalıyor."
+            },
+            "outcome": "success"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "wood-final",
+        "type": "true-false",
+        "prompt": {
+          "en": "Wood is a good material for final robot parts that take hits.",
+          "tr": "Ahşap, darbe alan nihai robot parçaları için iyi bir malzemedir."
+        },
+        "explanation": {
+          "en": "Wood is great for prototypes, but it is brittle; the handbook says it should almost never be on an FRC robot.",
+          "tr": "Ahşap prototip için harikadır ama kırılgandır; el kitabı onun FRC robotunda neredeyse hiç bulunmaması gerektiğini söyler."
+        },
+        "answer": false
+      }
+    }
+  ]
+}

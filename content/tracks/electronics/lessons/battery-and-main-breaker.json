@@ -178,6 +178,245 @@
     {
       "kind": "exercise",
       "exercise": {
+        "key": "wire-power-path",
+        "type": "wiring",
+        "prompt": {
+          "en": "Wire the main power path: battery → Anderson SB connector → 120 A main breaker → PDH.",
+          "tr": "Ana güç hattını bağla: akü → Anderson SB konnektör → 120 A ana kesici → PDH."
+        },
+        "explanation": {
+          "en": "R609 puts the parts in series: battery, a single pair of Anderson SB connectors, the single 120 A main breaker and the power distribution device. WPILib wires the breaker on the positive (red) side: its second terminal goes to the red power input of the PDH. The negative (black) side runs from the connector straight to the PDH.",
+          "tr": "R609 parçaları seri bağlar: akü, tek bir çift Anderson SB konnektör, tek 120 A ana kesici ve güç dağıtım cihazı. WPILib kesiciyi pozitif (kırmızı) tarafa koyar: kesicinin ikinci terminali PDH'nin kırmızı güç girişine gider. Negatif (siyah) taraf konnektörden doğrudan PDH'ye gider."
+        },
+        "hint": {
+          "en": "Follow the red (+) side first: every positive path passes through the breaker.",
+          "tr": "Önce kırmızı (+) tarafı takip et: pozitif hat kesiciden geçer."
+        },
+        "board": {
+          "width": 640,
+          "height": 260,
+          "description": {
+            "en": "Battery, Anderson SB connector, 120 A main breaker and PDH, not yet wired",
+            "tr": "Henüz bağlanmamış akü, Anderson SB konnektör, 120 A ana kesici ve PDH"
+          },
+          "elements": []
+        },
+        "components": [
+          {
+            "id": "battery",
+            "label": {
+              "en": "Battery",
+              "tr": "Akü"
+            },
+            "x": 15,
+            "y": 100,
+            "width": 120,
+            "height": 110,
+            "ports": [
+              {
+                "id": "pos",
+                "label": {
+                  "en": "+",
+                  "tr": "+"
+                },
+                "side": "right",
+                "offset": 0.3,
+                "tone": "red"
+              },
+              {
+                "id": "neg",
+                "label": {
+                  "en": "−",
+                  "tr": "−"
+                },
+                "side": "right",
+                "offset": 0.7,
+                "tone": "black"
+              }
+            ],
+            "tone": "metal"
+          },
+          {
+            "id": "sb",
+            "label": {
+              "en": "Anderson SB",
+              "tr": "Anderson SB"
+            },
+            "x": 175,
+            "y": 100,
+            "width": 150,
+            "height": 110,
+            "ports": [
+              {
+                "id": "bat-pos",
+                "label": {
+                  "en": "+",
+                  "tr": "+"
+                },
+                "side": "left",
+                "offset": 0.3,
+                "tone": "red"
+              },
+              {
+                "id": "bat-neg",
+                "label": {
+                  "en": "−",
+                  "tr": "−"
+                },
+                "side": "left",
+                "offset": 0.7,
+                "tone": "black"
+              },
+              {
+                "id": "out-pos",
+                "label": {
+                  "en": "+",
+                  "tr": "+"
+                },
+                "side": "right",
+                "offset": 0.3,
+                "tone": "red"
+              },
+              {
+                "id": "out-neg",
+                "label": {
+                  "en": "−",
+                  "tr": "−"
+                },
+                "side": "right",
+                "offset": 0.7,
+                "tone": "black"
+              }
+            ]
+          },
+          {
+            "id": "breaker",
+            "label": {
+              "en": "120 A breaker",
+              "tr": "120 A kesici"
+            },
+            "x": 365,
+            "y": 20,
+            "width": 130,
+            "height": 70,
+            "ports": [
+              {
+                "id": "t1",
+                "label": {
+                  "en": "1",
+                  "tr": "1"
+                },
+                "side": "left",
+                "offset": 0.5,
+                "tone": "red"
+              },
+              {
+                "id": "t2",
+                "label": {
+                  "en": "2",
+                  "tr": "2"
+                },
+                "side": "right",
+                "offset": 0.5,
+                "tone": "red"
+              }
+            ],
+            "tone": "danger"
+          },
+          {
+            "id": "pdh",
+            "label": {
+              "en": "PDH",
+              "tr": "PDH"
+            },
+            "x": 530,
+            "y": 100,
+            "width": 95,
+            "height": 130,
+            "ports": [
+              {
+                "id": "pos",
+                "label": {
+                  "en": "+",
+                  "tr": "+"
+                },
+                "side": "left",
+                "offset": 0.3,
+                "tone": "red"
+              },
+              {
+                "id": "neg",
+                "label": {
+                  "en": "−",
+                  "tr": "−"
+                },
+                "side": "left",
+                "offset": 0.7,
+                "tone": "black"
+              }
+            ],
+            "tone": "accent"
+          }
+        ],
+        "connections": [
+          [
+            "battery.pos",
+            "sb.bat-pos"
+          ],
+          [
+            "battery.neg",
+            "sb.bat-neg"
+          ],
+          [
+            "sb.out-pos",
+            "breaker.t1"
+          ],
+          [
+            "breaker.t2",
+            "pdh.pos"
+          ],
+          [
+            "sb.out-neg",
+            "pdh.neg"
+          ]
+        ],
+        "wrongConnections": [
+          {
+            "between": [
+              "sb.out-pos",
+              "pdh.pos"
+            ],
+            "feedback": {
+              "en": "This skips the main breaker: nothing could switch the robot off or protect the wiring.",
+              "tr": "Bu bağlantı ana kesiciyi atlıyor: robotu kapatacak ya da kabloları koruyacak bir şey kalmaz."
+            }
+          },
+          {
+            "between": [
+              "battery.pos",
+              "sb.bat-neg"
+            ],
+            "feedback": {
+              "en": "Polarity is reversed: + must meet + and − must meet −.",
+              "tr": "Kutuplar ters: + ile +, − ile − buluşmalı."
+            }
+          },
+          {
+            "between": [
+              "sb.out-neg",
+              "breaker.t1"
+            ],
+            "feedback": {
+              "en": "The main breaker sits on the positive (red) side.",
+              "tr": "Ana kesici pozitif (kırmızı) taraftadır."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
         "key": "numbers",
         "type": "fill-blanks",
         "prompt": {

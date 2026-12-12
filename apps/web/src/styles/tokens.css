@@ -89,6 +89,13 @@
   --code-number: #b4530d;
   --code-comment: #6b7487;
   --code-annotation: #9c6a00;
+
+  /* Diagram tones (exercise diagrams, wiring) */
+  --diagram-metal: #7b8494;
+  --diagram-red: #d0312d;
+  --diagram-black: #1d2433;
+  --diagram-yellow: #c99a00;
+  --diagram-green: #1f9a4a;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -130,5 +137,11 @@
     --code-number: #f3a96b;
     --code-comment: #8792a8;
     --code-annotation: #e7c56c;
+
+    --diagram-metal: #a3abba;
+    --diagram-red: #f26a64;
+    --diagram-black: #c9d1de;
+    --diagram-yellow: #f2c94c;
+    --diagram-green: #4fd17f;
   }
 }

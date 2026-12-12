@@ -27,6 +27,8 @@ Status: approved baseline (Phase 0). Update this document whenever an architectu
 | D19 | Exercise grading | Exercises (with solutions) stay on the server. The client receives a view without solutions, shuffled with a seed derived from the attempt id; matching and ordering items carry opaque ids. Each answer is graded server-side by the type's evaluator. |
 | D20 | XP ledger | XP is granted only through `XpTransaction`, unique on (user, reason, source, dayKey). First completion +10, perfect run +5 (once per lesson), repeat completion +3 (once per lesson per day, in the user's time zone). Duplicate grants are skipped by the unique key, so XP cannot be farmed. Rules live in `packages/shared/src/gamification/xpRules.ts`. |
 | D21 | Lesson readiness | A lesson is playable only once it has at least one active exercise. Outlined lessons without content show "in preparation" and block progression past them. |
+| D22 | Diagrams | Exercise diagrams are authored declaratively in content JSON (`packages/shared/src/content/diagramSchema.ts`: rect, circle, line, path, text with semantic tones) and rendered by React as SVG. No raw SVG/HTML is ever injected, labels stay bilingual, colors follow the light/dark theme, and interactive parts (hotspot regions, wiring ports) are real HTML buttons laid over the picture for keyboard and screen-reader access. |
+| D23 | Drag and drop | dnd-kit (`@dnd-kit/core`, `sortable`) is used for reordering lists, dragging bank tokens into blanks and drawing wires. Every drag interaction also has a tap/keyboard path (arrow buttons, tap-to-place, tap-to-connect), and dnd-kit announcements are localized. |
 
 ## 2. Repository layout
 
@@ -76,11 +78,12 @@ apps/web/src/features/exercises/ExerciseRenderer.tsx  type -> renderer switch
 ```
 
 - Types in Phase 3: `multiple-choice`, `true-false`, `fill-blanks` (word bank or typed), `matching`, `code-completion`, `code-ordering`, `error-detection`, `output-prediction`.
+- Types in Phase 4: `numeric` (absolute tolerance, unit, common-mistake feedback), `hotspot` (regions on a diagram, opaque ids), `sequence` (order steps/parts), `scenario` (acyclic decision graph; endings are only revealed by the graded result, and choices after which no success is reachable are reported as mistakes), `wiring` (connect component ports; one wire per port, direction-independent).
 - `evaluateExercise` validates the untrusted answer with the type's answer schema; an invalid shape returns `null` (API: `INVALID_ANSWER`). The result is `{ correct, mistakes, feedback }`; `mistakes` are ids the UI marks as wrong.
 - The solution and explanation are never in the view; the explanation is returned only with the answer result.
 - Typed answers are compared after trimming, collapsing spaces and (unless `caseSensitive`) lower-casing, so accepted values must be language-neutral.
 - Lesson player (`apps/web/src/features/lesson`): full-screen route `/lesson/:lessonSlug` outside the app shell; a reducer (`lessonSession.ts`) holds the queue and re-queues wrong answers.
-- Running user Java code requires an isolated sandbox and is deferred to a later phase. Visual types (hotspots, circuit graph, assembly, numeric, scenarios) come in Phase 4.
+- Running user Java code requires an isolated sandbox and is deferred to a later phase.
 
 ## 7. Data model (target)
 
@@ -119,7 +122,7 @@ Achievement(criteria JSONB), UserAchievement, Notification
 | 1 ✅ | Prisma + PostgreSQL, auth (register/login/logout/session), onboarding (tracks, team number, daily goal), basic profile, TanStack Query |
 | 2 ✅ | Content schemas, importer, sample path per track, Track Selector, vertical path map, server-side unlock logic |
 | 3 | Exercise engine core + lesson player + server-side grading, completion and XP (text and code exercise types) |
-| 4 | Visual exercise types (dnd-kit): slots, hotspots, circuit graph, mechanical assembly, numeric, branching scenario |
+| 4 | Visual exercise types (dnd-kit, declarative diagrams): numeric, hotspot, sequence (assembly/process order), branching scenario, wiring; drag and drop for ordering and token blanks |
 | 5 | Knowledge cards, learned concepts page |
 | 6 | Streaks, daily goal, achievements, dashboard |
 | 7 | Friends, weekly leaderboards (friends, team, global) |

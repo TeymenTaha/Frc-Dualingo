@@ -22,5 +22,8 @@ Rules (enforced by the importer):
   identify the exercise (renaming one archives the old exercise).
 - Exercise shapes are defined in `packages/shared/src/exercises/types/<type>.ts`. Placeholders use
   `{{id}}` and must appear exactly once in both locales.
+- Diagrams (in `hotspot`, `numeric`, `sequence`, `scenario` and the `board` of `wiring`) use the
+  declarative shapes in `packages/shared/src/content/diagramSchema.ts`; coordinates are in the
+  diagram's own units and regions/components must lie inside it.
 - Lessons without a content file are shown as "in preparation" and block progress past them.
 - Removing an item archives it instead of deleting it, so user progress is preserved.

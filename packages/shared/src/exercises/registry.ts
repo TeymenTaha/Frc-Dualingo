@@ -64,6 +64,46 @@ import {
   type TrueFalseAnswer,
   type TrueFalseView,
 } from './types/trueFalse.ts';
+import {
+  evaluateNumeric,
+  numericAnswerSchema,
+  numericSchema,
+  toNumericView,
+  type NumericAnswer,
+  type NumericView,
+} from './types/numeric.ts';
+import {
+  evaluateHotspot,
+  hotspotAnswerSchema,
+  hotspotSchema,
+  toHotspotView,
+  type HotspotAnswer,
+  type HotspotView,
+} from './types/hotspot.ts';
+import {
+  evaluateSequence,
+  sequenceAnswerSchema,
+  sequenceSchema,
+  toSequenceView,
+  type SequenceAnswer,
+  type SequenceView,
+} from './types/sequence.ts';
+import {
+  evaluateScenario,
+  scenarioAnswerSchema,
+  scenarioSchema,
+  toScenarioView,
+  type ScenarioAnswer,
+  type ScenarioView,
+} from './types/scenario.ts';
+import {
+  evaluateWiring,
+  wiringAnswerSchema,
+  wiringSchema,
+  toWiringView,
+  type WiringAnswer,
+  type WiringView,
+} from './types/wiring.ts';
 
 /** An authored exercise, including its solution. Server-side only. */
 export const exerciseSchema = z.discriminatedUnion('type', [
@@ -75,6 +115,11 @@ export const exerciseSchema = z.discriminatedUnion('type', [
   codeOrderingSchema,
   errorDetectionSchema,
   outputPredictionSchema,
+  numericSchema,
+  hotspotSchema,
+  sequenceSchema,
+  scenarioSchema,
+  wiringSchema,
 ]);
 
 export type Exercise = z.infer<typeof exerciseSchema>;
@@ -89,7 +134,12 @@ export type ExerciseView =
   | CodeCompletionView
   | CodeOrderingView
   | ErrorDetectionView
-  | OutputPredictionView;
+  | OutputPredictionView
+  | NumericView
+  | HotspotView
+  | SequenceView
+  | ScenarioView
+  | WiringView;
 
 export interface ExerciseAnswerMap {
   'multiple-choice': MultipleChoiceAnswer;
@@ -100,6 +150,11 @@ export interface ExerciseAnswerMap {
   'code-ordering': CodeOrderingAnswer;
   'error-detection': ErrorDetectionAnswer;
   'output-prediction': OutputPredictionAnswer;
+  numeric: NumericAnswer;
+  hotspot: HotspotAnswer;
+  sequence: SequenceAnswer;
+  scenario: ScenarioAnswer;
+  wiring: WiringAnswer;
 }
 
 export type ExerciseAnswer = ExerciseAnswerMap[ExerciseType];
@@ -123,6 +178,16 @@ export function toExerciseView(exercise: Exercise, ctx: ExerciseContext): Exerci
       return { ...base, ...toErrorDetectionView(exercise, ctx) };
     case 'output-prediction':
       return { ...base, ...toOutputPredictionView(exercise, ctx) };
+    case 'numeric':
+      return { ...base, ...toNumericView(exercise) };
+    case 'hotspot':
+      return { ...base, ...toHotspotView(exercise, ctx) };
+    case 'sequence':
+      return { ...base, ...toSequenceView(exercise, ctx) };
+    case 'scenario':
+      return { ...base, ...toScenarioView(exercise, ctx) };
+    case 'wiring':
+      return { ...base, ...toWiringView(exercise) };
   }
 }
 
@@ -160,6 +225,26 @@ export function evaluateExercise(exercise: Exercise, answer: unknown, ctx: Exerc
     case 'output-prediction': {
       const parsed = outputPredictionAnswerSchema.safeParse(answer);
       return parsed.success ? evaluateOutputPrediction(exercise, parsed.data) : null;
+    }
+    case 'numeric': {
+      const parsed = numericAnswerSchema.safeParse(answer);
+      return parsed.success ? evaluateNumeric(exercise, parsed.data) : null;
+    }
+    case 'hotspot': {
+      const parsed = hotspotAnswerSchema.safeParse(answer);
+      return parsed.success ? evaluateHotspot(exercise, parsed.data, ctx) : null;
+    }
+    case 'sequence': {
+      const parsed = sequenceAnswerSchema.safeParse(answer);
+      return parsed.success ? evaluateSequence(exercise, parsed.data, ctx) : null;
+    }
+    case 'scenario': {
+      const parsed = scenarioAnswerSchema.safeParse(answer);
+      return parsed.success ? evaluateScenario(exercise, parsed.data, ctx) : null;
+    }
+    case 'wiring': {
+      const parsed = wiringAnswerSchema.safeParse(answer);
+      return parsed.success ? evaluateWiring(exercise, parsed.data) : null;
     }
   }
 }
