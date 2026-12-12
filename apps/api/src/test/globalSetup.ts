@@ -2,11 +2,13 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { createPrismaClient } from '../lib/db.ts';
-import { seedTracks } from '../modules/tracks/trackSeed.ts';
+import { importContent } from '../modules/content/importContent.ts';
+import { resolveContent } from '../modules/content/resolveContent.ts';
+import { contentFixture } from './fixtures/content.ts';
 
 const apiRoot = fileURLToPath(new URL('../..', import.meta.url));
 
-/** Creates the test database if needed, applies migrations and seeds reference data. */
+/** Creates the test database if needed, applies migrations and imports the fixture content. */
 export default async function setup(): Promise<void> {
   const url = process.env['TEST_DATABASE_URL'];
   if (!url) {
@@ -33,7 +35,7 @@ export default async function setup(): Promise<void> {
 
   const prisma = createPrismaClient(url);
   try {
-    await seedTracks(prisma);
+    await importContent(prisma, resolveContent(contentFixture()));
   } finally {
     await prisma.$disconnect();
   }

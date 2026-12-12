@@ -28,41 +28,42 @@ model Region {
 
 /// An FRC team, identified by its official team number. Created on demand when a user enters the number.
 model Team {
-  id         String   @id @default(uuid(7)) @db.Uuid
-  frcNumber  Int      @unique
-  name       String?
-  regionId   String?  @db.Uuid
-  region     Region?  @relation(fields: [regionId], references: [id])
-  members    User[]
-  createdAt  DateTime @default(now())
+  id        String   @id @default(uuid(7)) @db.Uuid
+  frcNumber Int      @unique
+  name      String?
+  regionId  String?  @db.Uuid
+  region    Region?  @relation(fields: [regionId], references: [id])
+  members   User[]
+  createdAt DateTime @default(now())
 
   @@map("teams")
 }
 
 model User {
-  id                    String      @id @default(uuid(7)) @db.Uuid
+  id                    String             @id @default(uuid(7)) @db.Uuid
   /// Stored lowercase.
-  email                 String      @unique
+  email                 String             @unique
   /// Stored lowercase; the only public identity.
-  username              String      @unique
+  username              String             @unique
   /// Private; shown only to the user themself.
   displayName           String?
   passwordHash          String
   avatarUrl             String?
-  locale                String      @default("en")
+  locale                String             @default("en")
   /// IANA time zone, used for streak day boundaries.
-  timezone              String      @default("UTC")
-  dailyGoalXp           Int         @default(20)
-  teamId                String?     @db.Uuid
-  team                  Team?       @relation(fields: [teamId], references: [id], onDelete: SetNull)
+  timezone              String             @default("UTC")
+  dailyGoalXp           Int                @default(20)
+  teamId                String?            @db.Uuid
+  team                  Team?              @relation(fields: [teamId], references: [id], onDelete: SetNull)
   /// Must reference one of the user's selected tracks (validated in the service layer).
-  activeTrackId         String?     @db.Uuid
-  activeTrack           Track?      @relation("ActiveTrack", fields: [activeTrackId], references: [id], onDelete: SetNull)
+  activeTrackId         String?            @db.Uuid
+  activeTrack           Track?             @relation("ActiveTrack", fields: [activeTrackId], references: [id], onDelete: SetNull)
   onboardingCompletedAt DateTime?
-  createdAt             DateTime    @default(now())
-  updatedAt             DateTime    @updatedAt
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
   sessions              Session[]
   tracks                UserTrack[]
+  lessonCompletions     LessonCompletion[]
 
   @@index([teamId])
   @@map("users")
@@ -91,8 +92,99 @@ model Track {
   sortOrder   Int
   users       UserTrack[]
   activeFor   User[]      @relation("ActiveTrack")
+  paths       Path[]
 
   @@map("tracks")
+}
+
+// ---------------------------------------------------------------------------
+// Learning content (managed by the content importer, shared by all users).
+// Items removed from content/ are archived, not deleted, so user progress survives.
+// ---------------------------------------------------------------------------
+
+model Path {
+  id            String             @id @default(uuid(7)) @db.Uuid
+  slug          String             @unique
+  trackId       String             @db.Uuid
+  track         Track              @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  /// LocalizedText
+  title         Json
+  /// LocalizedText
+  description   Json
+  sortOrder     Int
+  archivedAt    DateTime?
+  stages        Stage[]
+  prerequisites PathPrerequisite[] @relation("PathPrerequisites")
+  requiredBy    PathPrerequisite[] @relation("RequiredPath")
+
+  @@index([trackId, sortOrder])
+  @@map("paths")
+}
+
+/// `pathId` unlocks once every lesson of `requiredPathId` is completed.
+model PathPrerequisite {
+  pathId         String @db.Uuid
+  path           Path   @relation("PathPrerequisites", fields: [pathId], references: [id], onDelete: Cascade)
+  requiredPathId String @db.Uuid
+  requiredPath   Path   @relation("RequiredPath", fields: [requiredPathId], references: [id], onDelete: Cascade)
+
+  @@id([pathId, requiredPathId])
+  @@map("path_prerequisites")
+}
+
+model Stage {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  slug        String    @unique
+  pathId      String    @db.Uuid
+  path        Path      @relation(fields: [pathId], references: [id], onDelete: Cascade)
+  /// LocalizedText
+  title       Json
+  /// LocalizedText, optional
+  description Json?
+  sortOrder   Int
+  archivedAt  DateTime?
+  lessons     Lesson[]
+
+  @@index([pathId, sortOrder])
+  @@map("stages")
+}
+
+model Lesson {
+  id          String             @id @default(uuid(7)) @db.Uuid
+  slug        String             @unique
+  stageId     String             @db.Uuid
+  stage       Stage              @relation(fields: [stageId], references: [id], onDelete: Cascade)
+  /// LocalizedText
+  title       Json
+  /// LocalizedText
+  description Json
+  sortOrder   Int
+  archivedAt  DateTime?
+  completions LessonCompletion[]
+
+  @@index([stageId, sortOrder])
+  @@map("lessons")
+}
+
+// ---------------------------------------------------------------------------
+// User progress
+// ---------------------------------------------------------------------------
+
+/// One row per user and lesson; written by the server when a lesson attempt is validated (Phase 3).
+model LessonCompletion {
+  userId           String   @db.Uuid
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lessonId         String   @db.Uuid
+  lesson           Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  firstCompletedAt DateTime @default(now())
+  lastCompletedAt  DateTime @default(now())
+  /// Best score in percent (0–100).
+  bestScore        Int
+  completionCount  Int      @default(1)
+
+  @@id([userId, lessonId])
+  @@index([lessonId])
+  @@map("lesson_completions")
 }
 
 /// A track the user has chosen to learn.

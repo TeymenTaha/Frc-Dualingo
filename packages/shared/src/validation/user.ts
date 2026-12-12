@@ -6,6 +6,7 @@ import {
   teamNumberSchema,
   timezoneSchema,
   trackSelectionSchema,
+  trackSlugSchema,
 } from './fields.ts';
 
 export const onboardingInputSchema = trackSelectionSchema.and(
@@ -38,3 +39,7 @@ export const updateSettingsInputSchema = z
   .refine((value) => Object.keys(value).length > 0, { error: 'NO_CHANGES' });
 
 export type UpdateSettingsInput = z.input<typeof updateSettingsInputSchema>;
+
+export const setActiveTrackInputSchema = z.object({ trackSlug: trackSlugSchema });
+
+export type SetActiveTrackInput = z.input<typeof setActiveTrackInputSchema>;

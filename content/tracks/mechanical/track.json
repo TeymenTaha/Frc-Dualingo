@@ -1,0 +1,15 @@
+{
+  "slug": "mechanical",
+  "sortOrder": 2,
+  "name": {
+    "en": "Mechanical",
+    "tr": "Mekanik"
+  },
+  "description": {
+    "en": "Mechanisms, gearboxes, drivetrains and design.",
+    "tr": "Mekanizmalar, dişli kutuları, sürüş sistemleri ve tasarım."
+  },
+  "paths": [
+    "mechanical-fundamentals"
+  ]
+}

@@ -61,3 +61,51 @@ export interface PublicProfileDto {
   tracks: TrackDto[];
   createdAt: string;
 }
+
+/** Unlock state computed by the server from the user's completions. */
+export type ProgressStatus = 'locked' | 'available' | 'completed';
+
+export interface PathPrerequisiteDto {
+  slug: string;
+  trackSlug: string;
+  title: LocalizedText;
+  completed: boolean;
+}
+
+export interface PathSummaryDto {
+  slug: string;
+  trackSlug: string;
+  title: LocalizedText;
+  description: LocalizedText;
+  status: ProgressStatus;
+  completedLessons: number;
+  totalLessons: number;
+  prerequisites: PathPrerequisiteDto[];
+}
+
+/** Learn page data for one of the user's tracks. */
+export interface LearnTrackDto {
+  track: TrackDto;
+  paths: PathSummaryDto[];
+  /** Path the Learn page opens by default: the first unfinished available path. */
+  currentPathSlug: string | null;
+}
+
+export interface LessonNodeDto {
+  slug: string;
+  title: LocalizedText;
+  description: LocalizedText;
+  status: ProgressStatus;
+}
+
+export interface StageDto {
+  slug: string;
+  title: LocalizedText;
+  description: LocalizedText | null;
+  status: ProgressStatus;
+  lessons: LessonNodeDto[];
+}
+
+export interface PathDetailDto extends PathSummaryDto {
+  stages: StageDto[];
+}

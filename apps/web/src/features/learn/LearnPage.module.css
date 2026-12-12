@@ -1,0 +1,20 @@
+.layout {
+  display: grid;
+  gap: var(--space-8);
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: 260px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .paths {
+    position: sticky;
+    top: var(--space-8);
+  }
+}
+
+.map {
+  min-width: 0;
+}

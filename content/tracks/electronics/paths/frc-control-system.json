@@ -1,0 +1,108 @@
+{
+  "slug": "frc-control-system",
+  "title": {
+    "en": "FRC Control System",
+    "tr": "FRC Kontrol Sistemi"
+  },
+  "description": {
+    "en": "How power and signals flow through an FRC robot.",
+    "tr": "Bir FRC robotunda güç ve sinyallerin nasıl aktığı."
+  },
+  "stages": [
+    {
+      "slug": "power-distribution",
+      "title": {
+        "en": "Power Distribution",
+        "tr": "Güç Dağıtımı"
+      },
+      "lessons": [
+        {
+          "slug": "battery-and-main-breaker",
+          "title": {
+            "en": "Battery and Main Breaker",
+            "tr": "Akü ve Ana Sigorta"
+          },
+          "description": {
+            "en": "Where robot power starts and how it is switched off.",
+            "tr": "Robotun gücü nereden başlar ve nasıl kesilir."
+          }
+        },
+        {
+          "slug": "power-distribution-devices",
+          "title": {
+            "en": "Power Distribution Devices",
+            "tr": "Güç Dağıtım Cihazları"
+          },
+          "description": {
+            "en": "How power reaches every device on the robot.",
+            "tr": "Güç robottaki her cihaza nasıl ulaşır."
+          }
+        },
+        {
+          "slug": "breakers-and-wire-gauge",
+          "title": {
+            "en": "Breakers and Wire Gauge",
+            "tr": "Sigortalar ve Kablo Kesiti"
+          },
+          "description": {
+            "en": "Match circuit protection to wire size.",
+            "tr": "Devre korumasını kablo kesitine göre seç."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "control-and-communication",
+      "title": {
+        "en": "Control and Communication",
+        "tr": "Kontrol ve İletişim"
+      },
+      "lessons": [
+        {
+          "slug": "roborio-overview",
+          "title": {
+            "en": "roboRIO Overview",
+            "tr": "roboRIO'ya Genel Bakış"
+          },
+          "description": {
+            "en": "The robot controller and its ports.",
+            "tr": "Robot kontrolcüsü ve portları."
+          }
+        },
+        {
+          "slug": "robot-radio",
+          "title": {
+            "en": "Robot Radio",
+            "tr": "Robot Radyosu"
+          },
+          "description": {
+            "en": "How the robot talks to the driver station.",
+            "tr": "Robot sürücü istasyonuyla nasıl haberleşir."
+          }
+        },
+        {
+          "slug": "can-bus-basics",
+          "title": {
+            "en": "CAN Bus Basics",
+            "tr": "CAN Bus Temelleri"
+          },
+          "description": {
+            "en": "Daisy-chaining devices on the CAN bus.",
+            "tr": "CAN bus üzerinde cihazları zincirleme bağlama."
+          }
+        },
+        {
+          "slug": "pwm-vs-can",
+          "title": {
+            "en": "PWM vs CAN",
+            "tr": "PWM ve CAN"
+          },
+          "description": {
+            "en": "Two ways to command a motor controller.",
+            "tr": "Bir motor sürücüye komut vermenin iki yolu."
+          }
+        }
+      ]
+    }
+  ]
+}

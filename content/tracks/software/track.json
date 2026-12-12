@@ -1,0 +1,16 @@
+{
+  "slug": "software",
+  "sortOrder": 1,
+  "name": {
+    "en": "Software",
+    "tr": "Yazılım"
+  },
+  "description": {
+    "en": "Java, WPILib and command-based robot programming.",
+    "tr": "Java, WPILib ve command-based robot programlama."
+  },
+  "paths": [
+    "java-fundamentals",
+    "robot-control"
+  ]
+}

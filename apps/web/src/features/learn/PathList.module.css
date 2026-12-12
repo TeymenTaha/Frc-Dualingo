@@ -1,0 +1,81 @@
+.list {
+  display: flex;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0 0 var(--space-2);
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+}
+
+.list > li {
+  flex: 0 0 min(260px, 80%);
+  scroll-snap-align: start;
+}
+
+@media (min-width: 1024px) {
+  .list {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .list > li {
+    flex-basis: auto;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  height: 100%;
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.card:hover {
+  border-color: var(--color-border-strong);
+}
+
+/* Selected: colored border plus a left bar, not color alone. */
+.card[aria-current='true'] {
+  border-color: var(--track-color);
+  box-shadow: inset 4px 0 0 var(--track-color);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.title {
+  font-weight: var(--weight-semibold);
+}
+
+.card[data-status='locked'] .title {
+  color: var(--color-text-muted);
+}
+
+.badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+}
+
+.card[data-status='completed'] .badge {
+  color: var(--color-success);
+}
+
+.meta,
+.requires {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}

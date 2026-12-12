@@ -20,6 +20,9 @@ Status: approved baseline (Phase 0). Update this document whenever an architectu
 | D12 | Sessions | Opaque random token in an httpOnly, SameSite=Lax cookie (`frc_session`); only its SHA-256 hash is stored in `sessions`. 30-day lifetime, extended once half has passed. State-changing requests from a foreign `Origin` are rejected. |
 | D13 | User settings | Locale, time zone and daily goal live on `users` (no separate settings table). One team per user via `users.teamId`; the active track via `users.activeTrackId`. |
 | D14 | Localized API payloads | Small content objects (tracks) are returned with both locales (`LocalizedText`) so the UI can switch language without refetching. Revisit for large lesson payloads in Phase 3. |
+| D15 | Content system | Content is authored as JSON in `content/` (validated by shared zod schemas + cross-file checks) and imported with `npm run content:import`, upserting by globally unique slugs. Content removed from files is **archived** (`archivedAt`), never deleted, so user progress survives and is restored if the item comes back. |
+| D16 | Path unlocking | A path declares `requires` (paths in any track); default is the previous path of its track. A path is open when all prerequisites are complete, or once the user has completed any lesson in it (content changes never re-lock started work). Inside a path lessons open strictly in order; completed lessons stay open for review. Computed only on the server (`apps/api/src/modules/learning/progress.ts`). |
+| D17 | Learn screen | Track selector (switching also saves the active track) + path list with progress + the selected path's vertical stage/lesson map. URL: `/learn/:trackSlug/:pathSlug`. Learning endpoints only serve tracks the user selected. |
 
 ## 2. Repository layout
 
@@ -98,15 +101,16 @@ Achievement(criteria JSONB), UserAchievement, Notification
 
 - All routes are under `/api`. Errors always use `ApiErrorBody` (`packages/shared/src/api/types.ts`): a stable `code` plus optional per-field `ValidationCode`s, which the web app translates.
 - Input is validated in the route with the shared zod schemas (`parseInput`); services receive validated data.
+- Learning: `GET /api/learn/tracks/:trackSlug` (paths + status/progress + current path), `GET /api/learn/paths/:pathSlug` (stages and lesson nodes with `locked | available | completed`), `PUT /api/me/active-track`.
 - Integration tests (`*.int.test.ts`) run against a real PostgreSQL database named by `TEST_DATABASE_URL`; unit tests (`*.test.ts`) need no database.
 
 ## 9. Phases
 
 | Phase | Scope |
 |-------|-------|
-| 0 | Monorepo, TypeScript, ESLint, Vitest, Vite web shell (tokens, i18n, AppShell, routing), Fastify API with health check |
-| 1 | Prisma + PostgreSQL, auth (register/login/logout/session), onboarding (tracks, team number, daily goal), basic profile, TanStack Query |
-| 2 | Content schemas, importer, sample path per track, Track Selector, vertical path map, server-side unlock logic |
+| 0 ✅ | Monorepo, TypeScript, ESLint, Vitest, Vite web shell (tokens, i18n, AppShell, routing), Fastify API with health check |
+| 1 ✅ | Prisma + PostgreSQL, auth (register/login/logout/session), onboarding (tracks, team number, daily goal), basic profile, TanStack Query |
+| 2 ✅ | Content schemas, importer, sample path per track, Track Selector, vertical path map, server-side unlock logic |
 | 3 | Exercise engine core + lesson player + server-side grading, completion and XP (text and code exercise types) |
 | 4 | Visual exercise types (dnd-kit): slots, hotspots, circuit graph, mechanical assembly, numeric, branching scenario |
 | 5 | Knowledge cards, learned concepts page |

@@ -1,0 +1,15 @@
+{
+  "slug": "electronics",
+  "sortOrder": 3,
+  "name": {
+    "en": "Electronics",
+    "tr": "Elektronik"
+  },
+  "description": {
+    "en": "Power distribution, CAN, motor controllers and sensors.",
+    "tr": "Güç dağıtımı, CAN, motor sürücüler ve sensörler."
+  },
+  "paths": [
+    "frc-control-system"
+  ]
+}

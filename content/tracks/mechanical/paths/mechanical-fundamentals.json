@@ -1,0 +1,97 @@
+{
+  "slug": "mechanical-fundamentals",
+  "title": {
+    "en": "Mechanical Fundamentals",
+    "tr": "Mekanik Temeller"
+  },
+  "description": {
+    "en": "Materials, hardware and how motion is transmitted.",
+    "tr": "Malzemeler, bağlantı elemanları ve hareketin aktarılması."
+  },
+  "stages": [
+    {
+      "slug": "materials-and-hardware",
+      "title": {
+        "en": "Materials and Hardware",
+        "tr": "Malzemeler ve Bağlantı Elemanları"
+      },
+      "lessons": [
+        {
+          "slug": "fasteners-and-hardware",
+          "title": {
+            "en": "Fasteners and Hardware",
+            "tr": "Bağlantı Elemanları"
+          },
+          "description": {
+            "en": "Bolts, nuts, rivets and when to use them.",
+            "tr": "Cıvata, somun, perçin ve ne zaman kullanılacakları."
+          }
+        },
+        {
+          "slug": "common-materials",
+          "title": {
+            "en": "Common Materials",
+            "tr": "Yaygın Malzemeler"
+          },
+          "description": {
+            "en": "Aluminum, polycarbonate and other robot materials.",
+            "tr": "Alüminyum, polikarbonat ve diğer robot malzemeleri."
+          }
+        },
+        {
+          "slug": "measuring-tools",
+          "title": {
+            "en": "Measuring Tools",
+            "tr": "Ölçüm Aletleri"
+          },
+          "description": {
+            "en": "Measure parts accurately before you cut.",
+            "tr": "Kesmeden önce parçaları doğru ölç."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "power-transmission",
+      "title": {
+        "en": "Power Transmission",
+        "tr": "Güç Aktarımı"
+      },
+      "lessons": [
+        {
+          "slug": "gear-ratios",
+          "title": {
+            "en": "Gear Ratios",
+            "tr": "Dişli Oranları"
+          },
+          "description": {
+            "en": "Trade speed for torque with gears.",
+            "tr": "Dişlilerle hızı tork karşılığında değiştir."
+          }
+        },
+        {
+          "slug": "chains-and-belts",
+          "title": {
+            "en": "Chains and Belts",
+            "tr": "Zincir ve Kayışlar"
+          },
+          "description": {
+            "en": "Transmit motion over distance.",
+            "tr": "Hareketi mesafe boyunca aktar."
+          }
+        },
+        {
+          "slug": "shafts-and-bearings",
+          "title": {
+            "en": "Shafts and Bearings",
+            "tr": "Miller ve Rulmanlar"
+          },
+          "description": {
+            "en": "Support rotating parts.",
+            "tr": "Dönen parçaları destekle."
+          }
+        }
+      ]
+    }
+  ]
+}

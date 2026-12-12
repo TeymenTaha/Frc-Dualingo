@@ -1,0 +1,61 @@
+import { afterAll, afterEach, describe, expect, it } from 'vitest';
+import { contentFixture } from '../../test/fixtures/content.ts';
+import { createTestContext, registerUser } from '../../test/testApp.ts';
+import { importContent } from './importContent.ts';
+import { resolveContent } from './resolveContent.ts';
+
+const ctx = createTestContext();
+
+afterEach(async () => {
+  await ctx.reset();
+  // Leave the shared fixture content exactly as globalSetup imported it.
+  await importContent(ctx.prisma, resolveContent(contentFixture()));
+});
+afterAll(() => ctx.close());
+
+describe('importContent', () => {
+  it('stores ordered paths, stages, lessons and prerequisites', async () => {
+    const advanced = await ctx.prisma.path.findUniqueOrThrow({
+      where: { slug: 'advanced' },
+      include: { prerequisites: { include: { requiredPath: true } }, stages: { include: { lessons: true } } },
+    });
+    expect(advanced.sortOrder).toBe(2);
+    expect(advanced.prerequisites.map((p) => p.requiredPath.slug).sort()).toEqual(['basics', 'wiring']);
+    expect(advanced.stages[0]?.lessons.map((lesson) => [lesson.slug, lesson.sortOrder])).toEqual([
+      ['a-1', 1],
+      ['a-2', 2],
+    ]);
+    const stage = await ctx.prisma.stage.findUniqueOrThrow({ where: { slug: 'basics-1' } });
+    expect(stage.description).toBeNull();
+  });
+
+  it('is idempotent', async () => {
+    const before = await ctx.prisma.lesson.findMany({ orderBy: { slug: 'asc' } });
+    const summary = await importContent(ctx.prisma, resolveContent(contentFixture()));
+    const after = await ctx.prisma.lesson.findMany({ orderBy: { slug: 'asc' } });
+    expect(after.map((lesson) => lesson.id)).toEqual(before.map((lesson) => lesson.id));
+    expect(summary.archived).toEqual({ paths: 0, stages: 0, lessons: 0 });
+  });
+
+  it('archives removed lessons without losing progress and restores them when re-added', async () => {
+    await registerUser(ctx.app);
+    const user = await ctx.prisma.user.findFirstOrThrow();
+    const lesson = await ctx.prisma.lesson.findUniqueOrThrow({ where: { slug: 'b-2' } });
+    await ctx.prisma.lessonCompletion.create({ data: { userId: user.id, lessonId: lesson.id, bestScore: 100 } });
+
+    const bundle = contentFixture();
+    const stage = bundle.tracks[0]?.paths[0]?.stages[0];
+    if (stage) stage.lessons = stage.lessons.filter((entry) => entry.slug !== 'b-2');
+    const summary = await importContent(ctx.prisma, resolveContent(bundle));
+    expect(summary.archived.lessons).toBe(1);
+
+    const archived = await ctx.prisma.lesson.findUniqueOrThrow({ where: { slug: 'b-2' } });
+    expect(archived.archivedAt).not.toBeNull();
+    expect(await ctx.prisma.lessonCompletion.count()).toBe(1);
+
+    await importContent(ctx.prisma, resolveContent(contentFixture()));
+    const restored = await ctx.prisma.lesson.findUniqueOrThrow({ where: { slug: 'b-2' } });
+    expect(restored.archivedAt).toBeNull();
+    expect(restored.id).toBe(lesson.id);
+  });
+});

@@ -1,0 +1,15 @@
+{
+  "slug": "pr",
+  "sortOrder": 4,
+  "name": {
+    "en": "PR",
+    "tr": "PR"
+  },
+  "description": {
+    "en": "Outreach, sponsorship, branding and social media.",
+    "tr": "Outreach, sponsorluk, marka ve sosyal medya."
+  },
+  "paths": [
+    "team-communication"
+  ]
+}

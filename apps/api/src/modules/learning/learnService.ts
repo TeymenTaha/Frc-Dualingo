@@ -1,0 +1,135 @@
+import {
+  localizedTextSchema,
+  type LearnTrackDto,
+  type LessonNodeDto,
+  type PathDetailDto,
+  type PathSummaryDto,
+  type StageDto,
+} from '@frc/shared';
+import type { Db } from '../../lib/db.ts';
+import { AppError } from '../../lib/errors.ts';
+import { toTrackDto } from '../tracks/trackService.ts';
+import { computePathProgress, isPathComplete, type PathProgress, type PathStructure } from './progress.ts';
+
+const localized = (value: unknown) => localizedTextSchema.parse(value);
+
+/** Every active (non-archived) path with its ordered stages and lessons. */
+async function loadActivePaths(db: Db) {
+  return db.path.findMany({
+    where: { archivedAt: null },
+    orderBy: [{ track: { sortOrder: 'asc' } }, { sortOrder: 'asc' }],
+    include: {
+      track: { select: { slug: true } },
+      prerequisites: { select: { requiredPathId: true } },
+      stages: {
+        where: { archivedAt: null },
+        orderBy: { sortOrder: 'asc' },
+        include: { lessons: { where: { archivedAt: null }, orderBy: { sortOrder: 'asc' } } },
+      },
+    },
+  });
+}
+
+type LoadedPath = Awaited<ReturnType<typeof loadActivePaths>>[number];
+
+function toStructure(path: LoadedPath): PathStructure {
+  return {
+    id: path.id,
+    prerequisitePathIds: path.prerequisites.map((entry) => entry.requiredPathId),
+    stages: path.stages.map((stage) => ({ lessonIds: stage.lessons.map((lesson) => lesson.id) })),
+  };
+}
+
+/** Loads content and the user's completions, and computes progress for every path. */
+async function loadLearningState(db: Db, userId: string) {
+  const [paths, completions] = await Promise.all([
+    loadActivePaths(db),
+    db.lessonCompletion.findMany({ where: { userId }, select: { lessonId: true } }),
+  ]);
+  const completedLessonIds = new Set(completions.map((completion) => completion.lessonId));
+  const structures = new Map(paths.map((path) => [path.id, toStructure(path)]));
+  const completedPathIds = new Set(
+    [...structures.values()].filter((structure) => isPathComplete(structure, completedLessonIds)).map((s) => s.id),
+  );
+  const progress = new Map<string, PathProgress>();
+  for (const [id, structure] of structures) {
+    progress.set(id, computePathProgress(structure, completedLessonIds, completedPathIds));
+  }
+  return { paths, progress, completedPathIds, pathsById: new Map(paths.map((path) => [path.id, path])) };
+}
+
+type LearningState = Awaited<ReturnType<typeof loadLearningState>>;
+
+function progressOf(state: LearningState, pathId: string): PathProgress {
+  const progress = state.progress.get(pathId);
+  if (!progress) throw new Error(`Missing progress for path ${pathId}`);
+  return progress;
+}
+
+function toPathSummary(state: LearningState, path: LoadedPath): PathSummaryDto {
+  const progress = progressOf(state, path.id);
+  return {
+    slug: path.slug,
+    trackSlug: path.track.slug,
+    title: localized(path.title),
+    description: localized(path.description),
+    status: progress.status,
+    completedLessons: progress.completedLessons,
+    totalLessons: progress.totalLessons,
+    prerequisites: path.prerequisites.flatMap(({ requiredPathId }) => {
+      const required = state.pathsById.get(requiredPathId);
+      if (!required) return [];
+      return [
+        {
+          slug: required.slug,
+          trackSlug: required.track.slug,
+          title: localized(required.title),
+          completed: state.completedPathIds.has(required.id),
+        },
+      ];
+    }),
+  };
+}
+
+/** Learning is limited to the tracks the user has selected. */
+async function assertTrackSelected(db: Db, userId: string, trackSlug: string): Promise<void> {
+  const selected = await db.userTrack.findFirst({ where: { userId, track: { slug: trackSlug } }, select: { trackId: true } });
+  if (!selected) throw new AppError('FORBIDDEN', 'Track is not selected');
+}
+
+export async function getLearnTrack(db: Db, userId: string, trackSlug: string): Promise<LearnTrackDto> {
+  const track = await db.track.findUnique({ where: { slug: trackSlug } });
+  if (!track) throw new AppError('NOT_FOUND', 'Track not found');
+  await assertTrackSelected(db, userId, trackSlug);
+
+  const state = await loadLearningState(db, userId);
+  const paths = state.paths.filter((path) => path.trackId === track.id).map((path) => toPathSummary(state, path));
+  const current = paths.find((path) => path.status === 'available') ?? paths[0];
+  return { track: toTrackDto(track), paths, currentPathSlug: current?.slug ?? null };
+}
+
+export async function getPathDetail(db: Db, userId: string, pathSlug: string): Promise<PathDetailDto> {
+  const state = await loadLearningState(db, userId);
+  const path = state.paths.find((entry) => entry.slug === pathSlug);
+  if (!path) throw new AppError('NOT_FOUND', 'Path not found');
+  await assertTrackSelected(db, userId, path.track.slug);
+
+  const progress = progressOf(state, path.id);
+  const stages = path.stages.map(
+    (stage, index): StageDto => ({
+      slug: stage.slug,
+      title: localized(stage.title),
+      description: stage.description === null ? null : localized(stage.description),
+      status: progress.stageStatuses[index] ?? 'locked',
+      lessons: stage.lessons.map(
+        (lesson): LessonNodeDto => ({
+          slug: lesson.slug,
+          title: localized(lesson.title),
+          description: localized(lesson.description),
+          status: progress.lessonStatuses.get(lesson.id) ?? 'locked',
+        }),
+      ),
+    }),
+  );
+  return { ...toPathSummary(state, path), stages };
+}

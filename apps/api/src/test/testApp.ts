@@ -8,7 +8,7 @@ import { DEFAULT_AUTH_RATE_LIMITS } from '../modules/auth/routes.ts';
 export interface TestContext {
   app: FastifyInstance;
   prisma: PrismaClient;
-  /** Removes all user-generated rows; reference data (tracks) is kept. */
+  /** Removes all user-generated rows; content (tracks, paths, lessons) is kept. */
   reset: () => Promise<void>;
   close: () => Promise<void>;
 }
@@ -26,7 +26,7 @@ export function createTestContext(): TestContext {
     app,
     prisma,
     reset: async () => {
-      await prisma.$executeRawUnsafe('TRUNCATE TABLE sessions, user_tracks, users, teams, regions CASCADE');
+      await prisma.$executeRawUnsafe('TRUNCATE TABLE lesson_completions, sessions, user_tracks, users, teams, regions CASCADE');
     },
     close: async () => {
       await app.close();

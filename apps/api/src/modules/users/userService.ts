@@ -2,6 +2,7 @@ import type {
   MeDto,
   PublicProfileDto,
   onboardingInputSchema,
+  setActiveTrackInputSchema,
   updateSettingsInputSchema,
   updateTeamInputSchema,
   updateTracksInputSchema,
@@ -30,6 +31,7 @@ type OnboardingData = z.output<typeof onboardingInputSchema>;
 type TrackSelectionData = z.output<typeof updateTracksInputSchema>;
 type TeamData = z.output<typeof updateTeamInputSchema>;
 type SettingsData = z.output<typeof updateSettingsInputSchema>;
+type ActiveTrackData = z.output<typeof setActiveTrackInputSchema>;
 
 /** Replaces the user's track selection, keeping `selectedAt` of tracks that stay selected. */
 async function applyTrackSelection(
@@ -85,5 +87,18 @@ export async function updateSettings(prisma: PrismaClient, userId: string, input
       ...(input.dailyGoalXp !== undefined && { dailyGoalXp: input.dailyGoalXp }),
     },
   });
+  return getMe(prisma, userId);
+}
+
+/** Switches the active track; it must be one of the user's selected tracks. */
+export async function setActiveTrack(prisma: PrismaClient, userId: string, input: ActiveTrackData): Promise<MeDto> {
+  const selected = await prisma.userTrack.findFirst({
+    where: { userId, track: { slug: input.trackSlug } },
+    select: { trackId: true },
+  });
+  if (!selected) {
+    throw new AppError('VALIDATION_FAILED', 'Track is not selected', { trackSlug: 'TRACK_INVALID' });
+  }
+  await prisma.user.update({ where: { id: userId }, data: { activeTrackId: selected.trackId } });
   return getMe(prisma, userId);
 }

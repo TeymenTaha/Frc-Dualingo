@@ -1,0 +1,79 @@
+{
+  "slug": "robot-control",
+  "title": {
+    "en": "Sensors and Control",
+    "tr": "Sensörler ve Kontrol"
+  },
+  "description": {
+    "en": "Read sensors in code and use feedback to control mechanisms.",
+    "tr": "Sensörleri kodda oku ve mekanizmaları geri beslemeyle kontrol et."
+  },
+  "requires": [
+    "java-fundamentals",
+    "frc-control-system"
+  ],
+  "stages": [
+    {
+      "slug": "reading-sensors",
+      "title": {
+        "en": "Reading Sensors",
+        "tr": "Sensör Okuma"
+      },
+      "lessons": [
+        {
+          "slug": "encoders-in-code",
+          "title": {
+            "en": "Encoders in Code",
+            "tr": "Kodda Encoder"
+          },
+          "description": {
+            "en": "Read position and velocity from an encoder.",
+            "tr": "Encoder'dan konum ve hız oku."
+          }
+        },
+        {
+          "slug": "gyros-in-code",
+          "title": {
+            "en": "Gyroscopes in Code",
+            "tr": "Kodda Jiroskop"
+          },
+          "description": {
+            "en": "Read the robot's heading.",
+            "tr": "Robotun yönünü oku."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "feedback-control",
+      "title": {
+        "en": "Feedback Control",
+        "tr": "Geri Beslemeli Kontrol"
+      },
+      "lessons": [
+        {
+          "slug": "pid-introduction",
+          "title": {
+            "en": "Introduction to PID",
+            "tr": "PID'ye Giriş"
+          },
+          "description": {
+            "en": "Use error feedback to reach a target.",
+            "tr": "Hedefe ulaşmak için hata geri beslemesi kullan."
+          }
+        },
+        {
+          "slug": "feedforward-introduction",
+          "title": {
+            "en": "Introduction to Feedforward",
+            "tr": "Feedforward'a Giriş"
+          },
+          "description": {
+            "en": "Predict the output a mechanism needs.",
+            "tr": "Bir mekanizmanın ihtiyaç duyduğu çıkışı önceden tahmin et."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "slug": "java-fundamentals",
+  "title": {
+    "en": "Java Fundamentals",
+    "tr": "Java Temelleri"
+  },
+  "description": {
+    "en": "The Java you need before writing robot code.",
+    "tr": "Robot kodu yazmadan önce ihtiyacın olan Java bilgisi."
+  },
+  "stages": [
+    {
+      "slug": "intro-to-java",
+      "title": {
+        "en": "Introduction to Java",
+        "tr": "Java'ya Giriş"
+      },
+      "lessons": [
+        {
+          "slug": "java-variables",
+          "title": {
+            "en": "Variables",
+            "tr": "Değişkenler"
+          },
+          "description": {
+            "en": "Store and update values in your program.",
+            "tr": "Programında değerleri sakla ve güncelle."
+          }
+        },
+        {
+          "slug": "java-data-types",
+          "title": {
+            "en": "Data Types",
+            "tr": "Veri Tipleri"
+          },
+          "description": {
+            "en": "int, double, boolean and String, and when to use each.",
+            "tr": "int, double, boolean ve String; hangisi ne zaman kullanılır."
+          }
+        },
+        {
+          "slug": "java-operators",
+          "title": {
+            "en": "Operators",
+            "tr": "Operatörler"
+          },
+          "description": {
+            "en": "Arithmetic, comparison and logical operators.",
+            "tr": "Aritmetik, karşılaştırma ve mantıksal operatörler."
+          }
+        },
+        {
+          "slug": "java-conditionals",
+          "title": {
+            "en": "Conditional Statements",
+            "tr": "Koşullu İfadeler"
+          },
+          "description": {
+            "en": "Make decisions with if, else and switch.",
+            "tr": "if, else ve switch ile karar ver."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "java-oop-basics",
+      "title": {
+        "en": "Object-Oriented Programming",
+        "tr": "Nesne Yönelimli Programlama"
+      },
+      "lessons": [
+        {
+          "slug": "java-classes",
+          "title": {
+            "en": "Classes",
+            "tr": "Sınıflar"
+          },
+          "description": {
+            "en": "Group data and behavior into a class.",
+            "tr": "Veriyi ve davranışı bir sınıfta topla."
+          }
+        },
+        {
+          "slug": "java-objects",
+          "title": {
+            "en": "Objects",
+            "tr": "Nesneler"
+          },
+          "description": {
+            "en": "Create objects from classes and call their methods.",
+            "tr": "Sınıflardan nesne oluştur ve metotlarını çağır."
+          }
+        },
+        {
+          "slug": "java-inheritance",
+          "title": {
+            "en": "Inheritance",
+            "tr": "Kalıtım"
+          },
+          "description": {
+            "en": "Extend classes and override behavior.",
+            "tr": "Sınıfları genişlet ve davranışı yeniden tanımla."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "frc-programming-intro",
+      "title": {
+        "en": "FRC Programming",
+        "tr": "FRC Programlama"
+      },
+      "lessons": [
+        {
+          "slug": "wpilib-introduction",
+          "title": {
+            "en": "WPILib Introduction",
+            "tr": "WPILib'e Giriş"
+          },
+          "description": {
+            "en": "What WPILib is and how a robot project is organized.",
+            "tr": "WPILib nedir ve bir robot projesi nasıl düzenlenir."
+          }
+        },
+        {
+          "slug": "command-based-overview",
+          "title": {
+            "en": "Command-Based Programming",
+            "tr": "Command-Based Programlama"
+          },
+          "description": {
+            "en": "The idea behind commands, subsystems and the scheduler.",
+            "tr": "Command, subsystem ve scheduler fikri."
+          }
+        },
+        {
+          "slug": "subsystems",
+          "title": {
+            "en": "Subsystems",
+            "tr": "Subsystem'ler"
+          },
+          "description": {
+            "en": "Model a mechanism of the robot as a subsystem.",
+            "tr": "Robotun bir mekanizmasını subsystem olarak modelle."
+          }
+        },
+        {
+          "slug": "commands",
+          "title": {
+            "en": "Commands",
+            "tr": "Command'lar"
+          },
+          "description": {
+            "en": "Write commands that use subsystems.",
+            "tr": "Subsystem kullanan command'lar yaz."
+          }
+        }
+      ]
+    }
+  ]
+}

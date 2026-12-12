@@ -1,0 +1,86 @@
+{
+  "slug": "team-communication",
+  "title": {
+    "en": "Team Communication",
+    "tr": "Takım İletişimi"
+  },
+  "description": {
+    "en": "Present your team and build relationships with your community.",
+    "tr": "Takımını tanıt ve çevrenle ilişkiler kur."
+  },
+  "stages": [
+    {
+      "slug": "team-identity",
+      "title": {
+        "en": "Team Identity",
+        "tr": "Takım Kimliği"
+      },
+      "lessons": [
+        {
+          "slug": "team-branding",
+          "title": {
+            "en": "Team Branding",
+            "tr": "Takım Markası"
+          },
+          "description": {
+            "en": "What makes a team recognizable.",
+            "tr": "Bir takımı tanınır kılan nedir."
+          }
+        },
+        {
+          "slug": "visual-consistency",
+          "title": {
+            "en": "Visual Consistency",
+            "tr": "Görsel Tutarlılık"
+          },
+          "description": {
+            "en": "Keep colors, logos and fonts consistent.",
+            "tr": "Renkleri, logoları ve yazı tiplerini tutarlı tut."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "outreach-and-sponsorship",
+      "title": {
+        "en": "Outreach and Sponsorship",
+        "tr": "Outreach ve Sponsorluk"
+      },
+      "lessons": [
+        {
+          "slug": "outreach-basics",
+          "title": {
+            "en": "Outreach Basics",
+            "tr": "Outreach Temelleri"
+          },
+          "description": {
+            "en": "Share STEM with your community.",
+            "tr": "STEM'i çevrenle paylaş."
+          }
+        },
+        {
+          "slug": "finding-sponsors",
+          "title": {
+            "en": "Finding Sponsors",
+            "tr": "Sponsor Bulma"
+          },
+          "description": {
+            "en": "Identify organizations that may support your team.",
+            "tr": "Takımını destekleyebilecek kurumları belirle."
+          }
+        },
+        {
+          "slug": "sponsorship-email",
+          "title": {
+            "en": "Writing a Sponsorship Email",
+            "tr": "Sponsorluk E-postası Yazma"
+          },
+          "description": {
+            "en": "Write a clear, professional first message.",
+            "tr": "Açık ve profesyonel bir ilk mesaj yaz."
+          }
+        }
+      ]
+    }
+  ]
+}

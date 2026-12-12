@@ -1,5 +1,6 @@
 import {
   onboardingInputSchema,
+  setActiveTrackInputSchema,
   updateSettingsInputSchema,
   updateTeamInputSchema,
   updateTracksInputSchema,
@@ -14,6 +15,7 @@ import {
   completeOnboarding,
   getMe,
   getPublicProfile,
+  setActiveTrack,
   updateSettings,
   updateTeam,
   updateTracks,
@@ -34,6 +36,10 @@ export function userRoutes(prisma: PrismaClient, requireAuth: RequireAuth): Fast
 
     app.put('/me/tracks', async (request) =>
       updateTracks(prisma, authenticatedUserId(request), parseInput(updateTracksInputSchema, request.body)),
+    );
+
+    app.put('/me/active-track', async (request) =>
+      setActiveTrack(prisma, authenticatedUserId(request), parseInput(setActiveTrackInputSchema, request.body)),
     );
 
     app.put('/me/team', async (request) =>

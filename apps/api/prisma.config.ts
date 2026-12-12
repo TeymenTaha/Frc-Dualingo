@@ -8,7 +8,7 @@ export default defineConfig({
   schema: 'prisma/schema.prisma',
   migrations: {
     path: 'prisma/migrations',
-    seed: 'node prisma/seed.ts',
+    seed: 'node --env-file-if-exists=.env src/scripts/content.ts import',
   },
   datasource: {
     // Not required for `prisma generate`; migrate/seed commands fail clearly without it.

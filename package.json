@@ -18,7 +18,9 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:unit": "vitest run --project shared --project web --project api",
-    "test:integration": "vitest run --project api-integration"
+    "test:integration": "vitest run --project api-integration",
+    "content:check": "npm run content:check --workspace=@frc/api",
+    "content:import": "npm run content:import --workspace=@frc/api"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

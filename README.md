@@ -15,7 +15,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for architecture, decisions and
 npm install
 cp apps/api/.env.example apps/api/.env      # then adjust DATABASE_URL / TEST_DATABASE_URL
 npm run db:deploy --workspace=@frc/api       # apply migrations
-npm run db:seed --workspace=@frc/api         # seed the learning tracks
+npm run content:import                       # import learning content from content/ (re-run after editing it)
 npm run dev                                  # API on :3000, web on :5173 (proxies /api to the API)
 ```
 

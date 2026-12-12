@@ -4,6 +4,7 @@ import { AuthLayout } from '../features/auth/AuthLayout.tsx';
 import { LoginPage } from '../features/auth/LoginPage.tsx';
 import { RegisterPage } from '../features/auth/RegisterPage.tsx';
 import { RequireAuth, RequireGuest } from '../features/auth/RouteGuards.tsx';
+import { LearnPage } from '../features/learn/LearnPage.tsx';
 import { OnboardingPage } from '../features/onboarding/OnboardingPage.tsx';
 import { ProfilePage } from '../features/profile/ProfilePage.tsx';
 import { PublicProfilePage } from '../features/profile/PublicProfilePage.tsx';
@@ -35,9 +36,10 @@ export const router = createBrowserRouter([
             index: true,
             element: <PlannedPage titleKey="nav.dashboard" descriptionKey="pages.dashboard.description" phase={6} />,
           },
+          { path: 'learn/:trackSlug?/:pathSlug?', element: <LearnPage /> },
           {
-            path: 'learn',
-            element: <PlannedPage titleKey="nav.learn" descriptionKey="pages.learn.description" phase={2} />,
+            path: 'lesson/:lessonSlug',
+            element: <PlannedPage titleKey="pages.lesson.title" descriptionKey="pages.lesson.description" phase={3} />,
           },
           {
             path: 'concepts',
