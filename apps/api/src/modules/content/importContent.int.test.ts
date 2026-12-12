@@ -29,12 +29,40 @@ describe('importContent', () => {
     expect(stage.description).toBeNull();
   });
 
+  it('stores lesson bodies and exercises, and archives removed exercises', async () => {
+    const lesson = await ctx.prisma.lesson.findUniqueOrThrow({
+      where: { slug: 'b-1' },
+      include: { exercises: { orderBy: { sortOrder: 'asc' } } },
+    });
+    expect(lesson.body).toEqual([
+      { kind: 'text', body: { en: 'Intro', tr: 'Intro (tr)' }, code: 'int x = 1;' },
+      { kind: 'exercise', key: 'pick' },
+      { kind: 'exercise', key: 'judge' },
+      { kind: 'exercise', key: 'order' },
+    ]);
+    expect(lesson.exercises.map((exercise) => [exercise.key, exercise.type])).toEqual([
+      ['pick', 'multiple-choice'],
+      ['judge', 'true-false'],
+      ['order', 'code-ordering'],
+    ]);
+    expect((await ctx.prisma.lesson.findUniqueOrThrow({ where: { slug: 'b-2' } })).body).toBeNull();
+
+    const bundle = contentFixture();
+    const body = bundle.tracks[0]?.lessons[0];
+    if (body) body.blocks = body.blocks.filter((block) => block.kind !== 'exercise' || block.exercise.key !== 'judge');
+    const summary = await importContent(ctx.prisma, resolveContent(bundle));
+    expect(summary.archived.exercises).toBe(1);
+    const judge = await ctx.prisma.exercise.findFirstOrThrow({ where: { key: 'judge' } });
+    expect(judge.archivedAt).not.toBeNull();
+  });
+
   it('is idempotent', async () => {
     const before = await ctx.prisma.lesson.findMany({ orderBy: { slug: 'asc' } });
     const summary = await importContent(ctx.prisma, resolveContent(contentFixture()));
     const after = await ctx.prisma.lesson.findMany({ orderBy: { slug: 'asc' } });
     expect(after.map((lesson) => lesson.id)).toEqual(before.map((lesson) => lesson.id));
-    expect(summary.archived).toEqual({ paths: 0, stages: 0, lessons: 0 });
+    expect(summary.archived).toEqual({ paths: 0, stages: 0, lessons: 0, exercises: 0 });
+    expect(summary).toMatchObject({ lessonBodies: 1, exercises: 3 });
   });
 
   it('archives removed lessons without losing progress and restores them when re-added', async () => {

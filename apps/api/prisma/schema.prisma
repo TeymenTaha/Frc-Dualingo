@@ -64,6 +64,9 @@ model User {
   sessions              Session[]
   tracks                UserTrack[]
   lessonCompletions     LessonCompletion[]
+  lessonAttempts        LessonAttempt[]
+  xpTransactions        XpTransaction[]
+  stats                 UserStats?
 
   @@index([teamId])
   @@map("users")
@@ -160,15 +163,108 @@ model Lesson {
   description Json
   sortOrder   Int
   archivedAt  DateTime?
+  /// Ordered blocks: { kind: 'text', body, code? } | { kind: 'exercise', key }.
+  /// Null while the lesson has only an outline (not playable yet).
+  body        Json?
+  /// ContentSource[] the lesson is based on.
+  sources     Json?
   completions LessonCompletion[]
+  exercises   Exercise[]
+  attempts    LessonAttempt[]
 
   @@index([stageId, sortOrder])
   @@map("lessons")
 }
 
+/// An exercise of a lesson. `data` is the full authored exercise including its solution:
+/// it is never sent to the client as is (see toExerciseView in @frc/shared).
+model Exercise {
+  id         String           @id @default(uuid(7)) @db.Uuid
+  lessonId   String           @db.Uuid
+  lesson     Lesson           @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  /// Unique within the lesson.
+  key        String
+  type       String
+  data       Json
+  sortOrder  Int
+  archivedAt DateTime?
+  answers    ExerciseAnswer[]
+
+  @@unique([lessonId, key])
+  @@map("exercises")
+}
+
 // ---------------------------------------------------------------------------
 // User progress
 // ---------------------------------------------------------------------------
+
+/// One run through a lesson. Its id also seeds the shuffling of exercise views.
+model LessonAttempt {
+  id          String           @id @default(uuid(7)) @db.Uuid
+  userId      String           @db.Uuid
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lessonId    String           @db.Uuid
+  lesson      Lesson           @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  startedAt   DateTime         @default(now())
+  completedAt DateTime?
+  /// Percent of exercises answered correctly on the first try; set on completion.
+  score       Int?
+  answers     ExerciseAnswer[]
+
+  @@index([userId, lessonId])
+  @@map("lesson_attempts")
+}
+
+/// Every submitted answer, graded by the server.
+model ExerciseAnswer {
+  id         String        @id @default(uuid(7)) @db.Uuid
+  attemptId  String        @db.Uuid
+  attempt    LessonAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  exerciseId String        @db.Uuid
+  exercise   Exercise      @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  answer     Json
+  correct    Boolean
+  createdAt  DateTime      @default(now())
+
+  @@index([attemptId])
+  @@index([exerciseId])
+  @@map("exercise_answers")
+}
+
+enum XpReason {
+  LESSON_COMPLETED
+  LESSON_PERFECT
+  LESSON_PRACTICE
+}
+
+/// Append-only XP ledger. The unique key enforces each rule's scope
+/// (dayKey is "once" for one-time awards, the user's local date for daily ones).
+model XpTransaction {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount    Int
+  reason    XpReason
+  /// The rewarded item, e.g. the lesson id.
+  sourceId  String   @db.Uuid
+  dayKey    String
+  createdAt DateTime @default(now())
+
+  @@unique([userId, reason, sourceId, dayKey])
+  @@index([userId, createdAt])
+  @@index([createdAt])
+  @@map("xp_transactions")
+}
+
+/// Denormalized per-user totals, updated in the same transaction as the ledger.
+model UserStats {
+  userId    String   @id @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  totalXp   Int      @default(0)
+  updatedAt DateTime @updatedAt
+
+  @@map("user_stats")
+}
 
 /// One row per user and lesson; written by the server when a lesson attempt is validated (Phase 3).
 model LessonCompletion {

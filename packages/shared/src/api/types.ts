@@ -1,4 +1,6 @@
 import type { Locale, LocalizedText } from '../i18n/locales.ts';
+import type { ExerciseView } from '../exercises/registry.ts';
+import type { XpReason } from '../gamification/xpRules.ts';
 import type { DailyGoalXp, ValidationCode } from '../validation/fields.ts';
 
 /** Error codes returned by the API in `ApiErrorBody.error.code`. */
@@ -11,6 +13,11 @@ export const API_ERROR_CODES = [
   'USERNAME_TAKEN',
   'INVALID_CREDENTIALS',
   'TOO_MANY_REQUESTS',
+  'LESSON_LOCKED',
+  'LESSON_NOT_READY',
+  'ATTEMPT_CLOSED',
+  'ALREADY_ANSWERED',
+  'INVALID_ANSWER',
   'INTERNAL_ERROR',
 ] as const;
 
@@ -96,6 +103,8 @@ export interface LessonNodeDto {
   title: LocalizedText;
   description: LocalizedText;
   status: ProgressStatus;
+  /** False while the lesson has only an outline; it cannot be started yet. */
+  ready: boolean;
 }
 
 export interface StageDto {
@@ -108,4 +117,46 @@ export interface StageDto {
 
 export interface PathDetailDto extends PathSummaryDto {
   stages: StageDto[];
+}
+
+export type LessonBlockDto =
+  | { kind: 'text'; body: LocalizedText; code: string | null }
+  | { kind: 'exercise'; exercise: ExerciseView };
+
+/** A started lesson run: teaching blocks and exercise views (no solutions). */
+export interface LessonPlayDto {
+  attemptId: string;
+  lesson: {
+    slug: string;
+    title: LocalizedText;
+    trackSlug: string;
+    pathSlug: string;
+    /** The user already completed it: this run is a review. */
+    completed: boolean;
+  };
+  blocks: LessonBlockDto[];
+}
+
+export interface XpAwardDto {
+  reason: XpReason;
+  amount: number;
+}
+
+export interface LessonResultDto {
+  /** Percent of exercises answered correctly on the first try. */
+  score: number;
+  perfect: boolean;
+  firstCompletion: boolean;
+  xpAwarded: XpAwardDto[];
+  totalXp: number;
+}
+
+export interface AnswerResultDto {
+  correct: boolean;
+  /** Ids of wrong parts of the answer (type-specific), for highlighting. */
+  mistakes: string[];
+  feedback: LocalizedText[];
+  explanation: LocalizedText;
+  /** Set when this answer completed the lesson. */
+  result: LessonResultDto | null;
 }

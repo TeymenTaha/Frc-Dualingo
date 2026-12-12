@@ -1,0 +1,29 @@
+.dialog {
+  width: min(400px, calc(100vw - 32px));
+  padding: var(--space-6);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-floating);
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+
+.title {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-lg);
+}
+
+.body {
+  margin-bottom: var(--space-5);
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}

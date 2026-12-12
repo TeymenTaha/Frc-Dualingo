@@ -1,0 +1,251 @@
+{
+  "slug": "java-conditionals",
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/if.html",
+      "title": "The if-then and if-then-else Statements – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/switch.html",
+      "title": "The switch Statement – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/17/language/switch-expressions-and-statements.html",
+      "title": "Switch Expressions – Java Language Updates",
+      "accessed": "2026-12-12",
+      "version": "Java SE 17"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html",
+      "title": "The Java Language Specification, Chapter 15: Expressions",
+      "accessed": "2026-12-12",
+      "version": "Java SE 17"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "An `if` statement runs a block only when its condition is `true`. Add `else` for the other case, and `else if` to check more conditions in order.\n\nIn an `if` / `else if` chain, Java checks the conditions from top to bottom. **Only the first true branch runs**; the rest are skipped.\n\nBraces `{ }` are optional for a single statement, but always using them keeps code safe when you add lines later.",
+        "tr": "`if` ifadesi, bir bloğu yalnızca koşulu `true` olduğunda çalıştırır. Diğer durum için `else`, sırayla başka koşulları denemek için `else if` eklenir.\n\n`if` / `else if` zincirinde Java koşulları yukarıdan aşağıya kontrol eder. **Yalnızca doğru olan ilk dal çalışır**; geri kalanlar atlanır.\n\nTek bir komut için süslü parantez `{ }` zorunlu değildir; ama her zaman kullanmak, sonradan satır eklerken kodu güvende tutar."
+      },
+      "code": "if (distanceMeters < 1.0) {\n    speed = 0.2;\n} else if (distanceMeters < 3.0) {\n    speed = 0.5;\n} else {\n    speed = 0.8;\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "else-if",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "What does this print?",
+          "tr": "Bu kod ne yazdırır?"
+        },
+        "explanation": {
+          "en": "2.5 < 1.0 is false, 2.5 < 3.0 is true, so \"medium\" is printed and the `else` branch is skipped.",
+          "tr": "2.5 < 1.0 yanlış, 2.5 < 3.0 doğrudur; bu yüzden \"medium\" yazdırılır ve `else` dalı atlanır."
+        },
+        "code": "double distance = 2.5;\nif (distance < 1.0) {\n    System.out.println(\"close\");\n} else if (distance < 3.0) {\n    System.out.println(\"medium\");\n} else {\n    System.out.println(\"far\");\n}",
+        "options": [
+          {
+            "id": "close",
+            "output": "close"
+          },
+          {
+            "id": "medium",
+            "output": "medium"
+          },
+          {
+            "id": "far",
+            "output": "far",
+            "feedback": {
+              "en": "`else` runs only when every condition above it is false.",
+              "tr": "`else`, yalnızca üstündeki tüm koşullar yanlışsa çalışır."
+            }
+          },
+          {
+            "id": "medium-far",
+            "output": "medium\nfar",
+            "feedback": {
+              "en": "Only the first true branch of an if / else if / else chain runs.",
+              "tr": "if / else if / else zincirinde yalnızca doğru olan ilk dal çalışır."
+            }
+          }
+        ],
+        "correct": "medium"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "order-if",
+        "type": "code-ordering",
+        "prompt": {
+          "en": "Put the lines in order: shoot if the robot has a game piece, otherwise run the intake.",
+          "tr": "Satırları sıraya koy: robotta oyun parçası varsa atış yap, yoksa intake'i çalıştır."
+        },
+        "explanation": {
+          "en": "The condition comes first, then the \"true\" block, then `} else {` and the other block, and a closing brace.",
+          "tr": "Önce koşul, sonra \"doğru\" bloğu, ardından `} else {` ve diğer blok, en sonda da kapanış parantezi gelir."
+        },
+        "lines": [
+          "if (hasGamePiece) {",
+          "    shooter.shoot();",
+          "} else {",
+          "    intake.run();",
+          "}"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "if-chain-tf",
+        "type": "true-false",
+        "prompt": {
+          "en": "In an `if` / `else if` chain, if two conditions are true, both of their branches run.",
+          "tr": "Bir `if` / `else if` zincirinde iki koşul doğruysa, ikisinin dalı da çalışır."
+        },
+        "explanation": {
+          "en": "Once a condition is satisfied, the remaining conditions are not even evaluated.",
+          "tr": "Bir koşul sağlandığında, kalan koşullar değerlendirilmez bile."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "`switch` picks a branch by value. It works with `int` (and other integer types), `char`, `String` and enums.\n\nIn the classic form with `case 1:`, execution **falls through** into the next case unless you write `break`.\n\nThe arrow form `case 1 ->` (shown in the Java 17 documentation) never falls through. A `switch` can also be an **expression** that produces a value; then it must cover every possible value, usually with `default`.",
+        "tr": "`switch`, bir değere göre dal seçer. `int` (ve diğer tam sayı tipleri), `char`, `String` ve enum tipleriyle çalışır.\n\n`case 1:` biçimindeki klasik kullanımda `break` yazmazsan çalışma bir sonraki case'e **düşer (fall-through)**.\n\nOk biçimi `case 1 ->` (Java 17 belgelerinde anlatılır) hiçbir zaman düşmez. `switch` bir değer üreten **ifade (expression)** olarak da kullanılabilir; bu durumda tüm olası değerleri, genellikle `default` ile, karşılaması gerekir."
+      },
+      "code": "String action = switch (buttonId) {\n    case 1 -> \"intake\";\n    case 2 -> \"shoot\";\n    default -> \"idle\";\n};"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "fall-through",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "`level` is 2. What does this print?",
+          "tr": "`level` değeri 2. Bu kod ne yazdırır?"
+        },
+        "explanation": {
+          "en": "Execution starts at `case 2`, prints \"mid\", and because there is no `break` it falls through to `case 3`, printing \"high\". The `break` there stops it before `default`.",
+          "tr": "Çalışma `case 2`den başlar ve \"mid\" yazdırır; `break` olmadığı için `case 3`e düşer ve \"high\" yazdırır. Oradaki `break`, `default`a gelmeden durdurur."
+        },
+        "code": "int level = 2;\nswitch (level) {\n    case 1:\n        System.out.println(\"low\");\n    case 2:\n        System.out.println(\"mid\");\n    case 3:\n        System.out.println(\"high\");\n        break;\n    default:\n        System.out.println(\"none\");\n}",
+        "options": [
+          {
+            "id": "mid",
+            "output": "mid",
+            "feedback": {
+              "en": "Without `break`, a classic case falls through into the next one.",
+              "tr": "`break` yoksa klasik case bir sonrakine düşer."
+            }
+          },
+          {
+            "id": "mid-high",
+            "output": "mid\nhigh"
+          },
+          {
+            "id": "mid-high-none",
+            "output": "mid\nhigh\nnone",
+            "feedback": {
+              "en": "The `break` after \"high\" ends the switch before `default`.",
+              "tr": "\"high\"dan sonraki `break`, switch'i `default`tan önce bitirir."
+            }
+          }
+        ],
+        "correct": "mid-high"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "arrow-switch",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Complete the switch expression.",
+          "tr": "switch ifadesini tamamla."
+        },
+        "explanation": {
+          "en": "The arrow form uses `->`. A switch expression must cover every value, so the last branch is `default`.",
+          "tr": "Ok biçimi `->` kullanır. switch ifadesi tüm değerleri karşılamak zorundadır; bu yüzden son dal `default`tur."
+        },
+        "code": "String action = switch (buttonId) {\n    case 1 {{arrow}} \"intake\";\n    case 2 -> \"shoot\";\n    {{fallback}} -> \"idle\";\n};",
+        "bank": [
+          "->",
+          ":",
+          "default",
+          "else",
+          "break"
+        ],
+        "blanks": {
+          "arrow": [
+            "->"
+          ],
+          "fallback": [
+            "default"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "string-equals",
+        "type": "error-detection",
+        "prompt": {
+          "en": "This code compiles, but it may not start auto even when the mode is \"auto\". Find the faulty line.",
+          "tr": "Bu kod derleniyor ama mod \"auto\" olsa bile otonomu başlatmayabilir. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "For objects such as Strings, `==` checks whether both sides are the same object, not whether they contain the same text. Compare text with `mode.equals(\"auto\")`.",
+          "tr": "String gibi nesnelerde `==`, iki tarafın aynı nesne olup olmadığını kontrol eder; aynı metni içerip içermediğini değil. Metni `mode.equals(\"auto\")` ile karşılaştır."
+        },
+        "code": "String mode = readSelectedMode();\nif (mode == \"auto\") {\n    startAuto();\n}",
+        "errorLines": [
+          2
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "reference",
+              "text": {
+                "en": "`==` compares String objects, not their text; use equals()",
+                "tr": "`==` String nesnelerini karşılaştırır, metinlerini değil; equals() kullanılmalı"
+              }
+            },
+            {
+              "id": "assign",
+              "text": {
+                "en": "It should be `mode = \"auto\"`",
+                "tr": "`mode = \"auto\"` olmalı"
+              },
+              "feedback": {
+                "en": "That would assign a value, not compare it, and would not compile as an if condition.",
+                "tr": "Bu karşılaştırma değil atama olur ve if koşulu olarak derlenmez."
+              }
+            },
+            {
+              "id": "switch",
+              "text": {
+                "en": "Strings can only be compared in a switch",
+                "tr": "String'ler yalnızca switch içinde karşılaştırılabilir"
+              },
+              "feedback": {
+                "en": "Strings can be compared anywhere with equals(); switch is just one option.",
+                "tr": "String'ler equals() ile her yerde karşılaştırılabilir; switch yalnızca bir seçenektir."
+              }
+            }
+          ],
+          "correct": "reference"
+        }
+      }
+    }
+  ]
+}

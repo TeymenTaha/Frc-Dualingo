@@ -4,4 +4,7 @@ export * from './validation/auth.ts';
 export * from './validation/user.ts';
 export * from './content/localizedText.ts';
 export * from './content/schemas.ts';
+export * from './content/lessonSchema.ts';
+export * from './exercises/index.ts';
+export * from './gamification/xpRules.ts';
 export * from './api/types.ts';

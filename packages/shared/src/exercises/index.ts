@@ -1,0 +1,11 @@
+export type { Evaluation, ExerciseContext, ExerciseViewBase } from './common.ts';
+export { placeholderIds } from './common.ts';
+export * from './registry.ts';
+export type { MultipleChoiceView, MultipleChoiceAnswer } from './types/multipleChoice.ts';
+export type { TrueFalseView, TrueFalseAnswer } from './types/trueFalse.ts';
+export type { FillBlanksView, FillBlanksAnswer } from './types/fillBlanks.ts';
+export type { MatchingView, MatchingAnswer } from './types/matching.ts';
+export type { CodeCompletionView, CodeCompletionAnswer } from './types/codeCompletion.ts';
+export type { CodeOrderingView, CodeOrderingAnswer } from './types/codeOrdering.ts';
+export type { ErrorDetectionView, ErrorDetectionAnswer } from './types/errorDetection.ts';
+export type { OutputPredictionView, OutputPredictionAnswer } from './types/outputPrediction.ts';

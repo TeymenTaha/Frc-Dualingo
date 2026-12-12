@@ -1,0 +1,372 @@
+{
+  "slug": "fasteners-and-hardware",
+  "sources": [
+    {
+      "url": "https://www.frcdesign.org/design-handbook/structure/fasteners/",
+      "title": "Fasteners – FRCDesign.org Design Handbook (community reference)",
+      "accessed": "2026-12-12",
+      "version": "Accessed 2026"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/structure/hardware",
+      "title": "REV ION Build System Hardware and Tools – REV Robotics documentation",
+      "accessed": "2026-12-12"
+    },
+    {
+      "url": "https://datasheets.tdx.henkel.com/LOCTITE-243-en_GL.pdf",
+      "title": "Technical Data Sheet LOCTITE 243 – Henkel",
+      "accessed": "2026-12-12",
+      "version": "TDS April 2025"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Most custom FRC structure is held together with two imperial bolt sizes: **#10-32** and **1/4\"-20**. FRC COTS (commercial off-the-shelf) parts almost always use #10-32; 1/4\"-20 is used where more strength is needed.\n\nThe name has two parts: the first is the **size** (#10 is about 3/16\" in diameter, 1/4\" is a quarter inch), and the number after the dash is **threads per inch (TPI)**. REV suggests picking one standard, such as #10-32, and using it across the robot so you need fewer tools and spare parts.",
+        "tr": "Özel yapılmış FRC gövdelerinin çoğu iki inç ölçülü cıvata boyutuyla birleştirilir: **#10-32** ve **1/4\"-20**. FRC'deki hazır (COTS) parçalar neredeyse her zaman #10-32 kullanır; daha fazla dayanım gereken yerlerde 1/4\"-20 tercih edilir.\n\nİsim iki parçadan oluşur: ilki **boyuttur** (#10 yaklaşık 3/16\" çapındadır, 1/4\" ise çeyrek inçtir), tireden sonraki sayı ise **inç başına diş sayısıdır (TPI)**. REV, #10-32 gibi tek bir standart seçip robotun her yerinde kullanmayı önerir; böylece daha az alet ve yedek parça gerekir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "tpi",
+        "type": "fill-blanks",
+        "prompt": {
+          "en": "What does the \"32\" in #10-32 mean?",
+          "tr": "#10-32 içindeki \"32\" ne anlama gelir?"
+        },
+        "explanation": {
+          "en": "The number after the dash is the thread count per inch. #10-32 has 32 threads per inch; 1/4\"-20 has 20.",
+          "tr": "Tireden sonraki sayı inç başına diş sayısıdır. #10-32'de inç başına 32, 1/4\"-20'de 20 diş vardır."
+        },
+        "text": {
+          "en": "In #10-32, 32 is the {{meaning}}.",
+          "tr": "#10-32'de 32, {{meaning}}."
+        },
+        "bank": [
+          {
+            "id": "tpi",
+            "text": {
+              "en": "number of threads per inch",
+              "tr": "inç başına diş sayısıdır"
+            }
+          },
+          {
+            "id": "length",
+            "text": {
+              "en": "length in millimeters",
+              "tr": "milimetre cinsinden uzunluktur"
+            }
+          },
+          {
+            "id": "head",
+            "text": {
+              "en": "head width",
+              "tr": "baş genişliğidir"
+            }
+          },
+          {
+            "id": "strength",
+            "text": {
+              "en": "strength grade",
+              "tr": "dayanım sınıfıdır"
+            }
+          }
+        ],
+        "blanks": {
+          "meaning": [
+            "tpi"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "which-size",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "You are mounting a COTS gearbox bracket. Which bolt size will it most likely expect?",
+          "tr": "Hazır (COTS) bir şanzıman braketini monte ediyorsun. Büyük olasılıkla hangi cıvata boyutunu bekler?"
+        },
+        "explanation": {
+          "en": "FRC COTS parts almost always use #10-32. 1/4\"-20 is mainly chosen for joints that need extra strength.",
+          "tr": "FRC'deki hazır parçalar neredeyse her zaman #10-32 kullanır. 1/4\"-20 çoğunlukla ek dayanım gereken bağlantılarda seçilir."
+        },
+        "options": [
+          {
+            "id": "ten",
+            "text": {
+              "en": "#10-32",
+              "tr": "#10-32"
+            }
+          },
+          {
+            "id": "quarter",
+            "text": {
+              "en": "1/4\"-20",
+              "tr": "1/4\"-20"
+            },
+            "feedback": {
+              "en": "Possible for high-strength joints, but COTS FRC parts almost always use #10-32.",
+              "tr": "Yüksek dayanımlı bağlantılarda olabilir; ama FRC hazır parçaları neredeyse her zaman #10-32 kullanır."
+            }
+          },
+          {
+            "id": "m8",
+            "text": {
+              "en": "M8",
+              "tr": "M8"
+            },
+            "feedback": {
+              "en": "Metric sizes appear on some older COTS parts, but M8 is not a common FRC size.",
+              "tr": "Metrik ölçüler bazı eski hazır parçalarda görülür, ama M8 FRC'de yaygın bir boyut değildir."
+            }
+          }
+        ],
+        "correct": [
+          "ten"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Head types**\n\n- **Socket head cap screw (SHCS)**: the standard choice; hard to strip. A #10-32 SHCS takes a 5/32\" hex key.\n- **Button head cap screw (BHCS)**: low, rounded head. A #10-32 BHCS takes a 1/8\" hex key.\n- **Flat head (countersunk)**: sits flush with the surface; the hole must be countersunk.\n\n**Nuts**: a **nylon-insert lock nut (nylock)** grips the threads with its nylon ring, so it resists loosening from vibration. It is the preferred nut for most FRC joints.",
+        "tr": "**Baş tipleri**\n\n- **İmbus başlı cıvata (SHCS)**: standart seçim; kolay yalama olmaz. #10-32 SHCS için 5/32\" alyan anahtarı gerekir.\n- **Mercimek başlı cıvata (BHCS)**: alçak, yuvarlak başlıdır. #10-32 BHCS için 1/8\" alyan anahtarı gerekir.\n- **Havşa başlı cıvata**: yüzeyle aynı hizada durur; deliğin havşalanması gerekir.\n\n**Somunlar**: **naylon halkalı kilitli somun (nylock)**, içindeki naylon halkayla dişleri kavrar; bu sayede titreşimle gevşemeye direnir. Çoğu FRC bağlantısı için tercih edilen somundur."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "heads",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each fastener to its description.",
+          "tr": "Her bağlantı elemanını açıklamasıyla eşleştir."
+        },
+        "explanation": {
+          "en": "SHCS: standard and hard to strip. BHCS: low rounded head. Flat head: flush, needs a countersunk hole. Nylock: nylon insert that resists vibration.",
+          "tr": "SHCS: standart ve kolay yalama olmaz. BHCS: alçak, yuvarlak baş. Havşa baş: yüzeyle aynı hizada, havşalı delik ister. Nylock: titreşime direnen naylon halka."
+        },
+        "pairs": [
+          {
+            "id": "shcs",
+            "left": {
+              "en": "Socket head cap screw",
+              "tr": "İmbus başlı cıvata"
+            },
+            "right": {
+              "en": "Standard, hard to strip",
+              "tr": "Standart, kolay yalama olmaz"
+            }
+          },
+          {
+            "id": "bhcs",
+            "left": {
+              "en": "Button head cap screw",
+              "tr": "Mercimek başlı cıvata"
+            },
+            "right": {
+              "en": "Low, rounded head",
+              "tr": "Alçak, yuvarlak baş"
+            }
+          },
+          {
+            "id": "fhcs",
+            "left": {
+              "en": "Flat head screw",
+              "tr": "Havşa başlı cıvata"
+            },
+            "right": {
+              "en": "Sits flush, needs a countersunk hole",
+              "tr": "Yüzeyle aynı hizada, havşalı delik ister"
+            }
+          },
+          {
+            "id": "nylock",
+            "left": {
+              "en": "Nylock nut",
+              "tr": "Nylock somun"
+            },
+            "right": {
+              "en": "Nylon insert resists vibration",
+              "tr": "Naylon halka titreşime direnir"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "hex-key",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which hex key fits a #10-32 button head cap screw?",
+          "tr": "#10-32 mercimek başlı cıvataya hangi alyan anahtarı uyar?"
+        },
+        "explanation": {
+          "en": "A #10-32 button head takes 1/8\". The 5/32\" key is for the #10-32 socket head.",
+          "tr": "#10-32 mercimek baş için 1/8\" gerekir. 5/32\" anahtar #10-32 imbus baş içindir."
+        },
+        "options": [
+          {
+            "id": "eighth",
+            "text": {
+              "en": "1/8\"",
+              "tr": "1/8\""
+            }
+          },
+          {
+            "id": "five-32",
+            "text": {
+              "en": "5/32\"",
+              "tr": "5/32\""
+            },
+            "feedback": {
+              "en": "That size fits the #10-32 socket head cap screw, which has a larger socket.",
+              "tr": "Bu boyut, soketi daha büyük olan #10-32 imbus başlı cıvataya uyar."
+            }
+          },
+          {
+            "id": "three-16",
+            "text": {
+              "en": "3/16\"",
+              "tr": "3/16\""
+            },
+            "feedback": {
+              "en": "That is the socket head size for 1/4\"-20.",
+              "tr": "Bu, 1/4\"-20 imbus başın ölçüsüdür."
+            }
+          }
+        ],
+        "correct": [
+          "eighth"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Rivets and threadlocker**\n\n**Blind (pop) rivets** are installed from one side, so they are ideal for joining plates to tube where you cannot reach the inside. 3/16\" is the most common size in FRC. A rivet must match the total thickness it clamps (its grip range). Rivets are permanent, light and fast, but they weaken under vibration and are poor in shear, so the FRCDesign handbook recommends including at least one bolt in any riveted structural joint.\n\n**Blue threadlocker** (for example Loctite 243) keeps metal threads from vibrating loose and can still be removed with hand tools. Henkel's data sheet says it is not normally recommended for plastics, especially thermoplastics, because it can cause stress cracking. Keep threadlocker away from **polycarbonate** parts.",
+        "tr": "**Perçinler ve diş sabitleyici**\n\n**Kör (pop) perçinler** tek taraftan takılır; bu yüzden içine ulaşamadığın profillere plaka bağlamak için idealdir. FRC'de en yaygın boyut 3/16\"tir. Perçin, sıktığı toplam kalınlığa (sıkma aralığına) uygun olmalıdır. Perçinler kalıcı, hafif ve hızlıdır; ama titreşimde zayıflar ve kesme kuvvetine karşı iyi değildir. Bu nedenle FRCDesign el kitabı, perçinli her yapısal bağlantıda en az bir cıvata kullanmayı önerir.\n\n**Mavi diş sabitleyici** (örneğin Loctite 243), metal dişlerin titreşimle gevşemesini önler ve el aletleriyle yine sökülebilir. Henkel'in teknik veri sayfasına göre plastiklerde, özellikle termoplastiklerde, gerilim çatlağına yol açabileceği için normalde önerilmez. Diş sabitleyiciyi **polikarbonat** parçalardan uzak tut."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "rivet-choice",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "You must attach a gusset to the outside of a closed aluminum tube, and you cannot reach inside the tube. What is the usual choice?",
+          "tr": "Kapalı bir alüminyum profilin dışına bir köşebent (gusset) bağlaman gerekiyor ve profilin içine ulaşamıyorsun. Olağan seçim nedir?"
+        },
+        "explanation": {
+          "en": "Blind rivets are installed entirely from one side, which is exactly this situation.",
+          "tr": "Kör perçinler tamamen tek taraftan takılır; bu durum tam olarak bunu gerektirir."
+        },
+        "options": [
+          {
+            "id": "rivet",
+            "text": {
+              "en": "Blind (pop) rivets",
+              "tr": "Kör (pop) perçin"
+            }
+          },
+          {
+            "id": "bolt-nut",
+            "text": {
+              "en": "#10-32 bolts with nylock nuts",
+              "tr": "Nylock somunlu #10-32 cıvatalar"
+            },
+            "feedback": {
+              "en": "A nut has to be held on the back side, which you cannot reach inside a closed tube.",
+              "tr": "Somunun arka tarafta tutulması gerekir; kapalı profilin içine ulaşamazsın."
+            }
+          },
+          {
+            "id": "glue",
+            "text": {
+              "en": "Glue only",
+              "tr": "Yalnızca yapıştırıcı"
+            },
+            "feedback": {
+              "en": "Glue is not a substitute for mechanical fasteners in a structural joint.",
+              "tr": "Yapısal bir bağlantıda yapıştırıcı, mekanik bağlantı elemanlarının yerini tutmaz."
+            }
+          }
+        ],
+        "correct": [
+          "rivet"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "rivet-bolt",
+        "type": "true-false",
+        "prompt": {
+          "en": "A riveted structural joint should include at least one bolt.",
+          "tr": "Perçinli yapısal bir bağlantıda en az bir cıvata bulunmalıdır."
+        },
+        "explanation": {
+          "en": "Rivets weaken with vibration and perform poorly in shear, so FRCDesign recommends at least one bolt in riveted structural joints.",
+          "tr": "Perçinler titreşimde zayıflar ve kesmeye karşı iyi değildir; bu yüzden FRCDesign, perçinli yapısal bağlantılarda en az bir cıvata önerir."
+        },
+        "answer": true
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "polycarb",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A bolt holding a polycarbonate guard keeps vibrating loose. Which fix is best?",
+          "tr": "Polikarbonat bir koruyucuyu tutan cıvata titreşimle sürekli gevşiyor. En iyi çözüm hangisi?"
+        },
+        "explanation": {
+          "en": "A nylock nut resists vibration mechanically and does not harm the plastic. Threadlockers like Loctite 243 are not recommended on thermoplastics because they can cause stress cracking.",
+          "tr": "Nylock somun titreşime mekanik olarak direnir ve plastiğe zarar vermez. Loctite 243 gibi diş sabitleyiciler, gerilim çatlağına yol açabildiği için termoplastiklerde önerilmez."
+        },
+        "options": [
+          {
+            "id": "nylock",
+            "text": {
+              "en": "Use a nylock nut",
+              "tr": "Nylock somun kullanmak"
+            }
+          },
+          {
+            "id": "loctite",
+            "text": {
+              "en": "Put blue threadlocker on the threads that touch the polycarbonate",
+              "tr": "Polikarbonata değen dişlere mavi diş sabitleyici sürmek"
+            },
+            "feedback": {
+              "en": "Threadlocker can make thermoplastics such as polycarbonate crack.",
+              "tr": "Diş sabitleyici, polikarbonat gibi termoplastiklerin çatlamasına neden olabilir."
+            }
+          },
+          {
+            "id": "tighter",
+            "text": {
+              "en": "Tighten it as hard as possible",
+              "tr": "Olabildiğince sıkı sıkmak"
+            },
+            "feedback": {
+              "en": "Overtightening can crack the plastic or strip the threads, and it still may vibrate loose.",
+              "tr": "Aşırı sıkmak plastiği çatlatabilir ya da dişleri yalama yapabilir; yine de gevşeyebilir."
+            }
+          }
+        ],
+        "correct": [
+          "nylock"
+        ]
+      }
+    }
+  ]
+}

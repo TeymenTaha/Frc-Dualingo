@@ -1,0 +1,294 @@
+{
+  "slug": "java-variables",
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/variables.html",
+      "title": "Variables – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html",
+      "title": "Primitive Data Types – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/variablesummary.html",
+      "title": "Summary of Variables – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A **variable** is a named place where your program stores a value, like a robot's current gear or its target speed.\n\nJava is statically typed: when you declare a variable you write its **type** first, then its **name**. You can give it a first value (initialize it) in the same line. Later you update it with `=`, without repeating the type.",
+        "tr": "**Değişken**, programının bir değeri sakladığı isimli bir yerdir; robotun o anki vitesi ya da hedef hızı gibi.\n\nJava statik tipli bir dildir: bir değişkeni tanımlarken önce **tipini**, sonra **adını** yazarsın. Aynı satırda ona ilk değerini verebilirsin (initialize). Sonradan değerini `=` ile güncellersin; tipi tekrar yazmazsın."
+      },
+      "code": "int gear = 1;        // declare and initialize\ndouble speed = 0.5;\n\ngear = 2;            // update: no type this time\nspeed = speed + 0.1;"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "valid-declaration",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which line correctly declares a whole-number variable named `gear` with the value 1?",
+          "tr": "Hangi satır `gear` adında, değeri 1 olan bir tam sayı değişkenini doğru tanımlar?"
+        },
+        "explanation": {
+          "en": "The type comes first, then the name, then `=` and the value: `int gear = 1;`.",
+          "tr": "Önce tip, sonra ad, ardından `=` ve değer gelir: `int gear = 1;`."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "`int gear = 1;`",
+              "tr": "`int gear = 1;`"
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "`gear int = 1;`",
+              "tr": "`gear int = 1;`"
+            },
+            "feedback": {
+              "en": "The type must come before the name.",
+              "tr": "Tip, addan önce yazılmalı."
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "`int gear == 1;`",
+              "tr": "`int gear == 1;`"
+            },
+            "feedback": {
+              "en": "`==` compares two values; `=` assigns a value.",
+              "tr": "`==` iki değeri karşılaştırır; değer atamak için `=` kullanılır."
+            }
+          },
+          {
+            "id": "d",
+            "text": {
+              "en": "`int 1gear = 1;`",
+              "tr": "`int 1gear = 1;`"
+            },
+            "feedback": {
+              "en": "A variable name cannot start with a digit.",
+              "tr": "Değişken adı rakamla başlayamaz."
+            }
+          }
+        ],
+        "correct": [
+          "a"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "complete-update",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Complete the code: declare the arm angle as a decimal number, then change it to 90.0.",
+          "tr": "Kodu tamamla: kol açısını ondalıklı bir sayı olarak tanımla, sonra değerini 90.0 yap."
+        },
+        "explanation": {
+          "en": "`double` stores decimal numbers. To change the value later, use the assignment operator `=` without repeating the type.",
+          "tr": "`double` ondalıklı sayıları saklar. Değeri sonradan değiştirmek için tipi tekrar yazmadan atama operatörü `=` kullanılır."
+        },
+        "code": "{{type}} armAngle = 45.5;\narmAngle {{op}} 90.0;",
+        "bank": [
+          "double",
+          "int",
+          "boolean",
+          "=",
+          "==",
+          ":"
+        ],
+        "blanks": {
+          "type": [
+            "double"
+          ],
+          "op": [
+            "="
+          ]
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Naming rules and conventions**\n\n- Names are case-sensitive: `speed` and `Speed` are different variables.\n- A name starts with a letter and cannot be a Java keyword such as `int` or `class`.\n- By convention, variable names use **camelCase**: `armAngle`, `currentGear`. Use full words, not cryptic abbreviations.\n- A value that never changes is marked `final`. Constants are written in UPPER_CASE with underscores, like `MAX_SPEED`; the underscore is not used in other names by convention.",
+        "tr": "**İsimlendirme kuralları ve alışkanlıklar**\n\n- İsimler büyük/küçük harfe duyarlıdır: `speed` ve `Speed` farklı değişkenlerdir.\n- İsim bir harfle başlar ve `int`, `class` gibi bir Java anahtar kelimesi olamaz.\n- Alışkanlık olarak değişken adları **camelCase** yazılır: `armAngle`, `currentGear`. Anlaşılmaz kısaltmalar yerine tam kelimeler kullan.\n- Hiç değişmeyecek bir değer `final` ile işaretlenir. Sabitler alt çizgili BÜYÜK_HARFLE yazılır, örneğin `MAX_SPEED`; alışkanlık olarak alt çizgi başka isimlerde kullanılmaz."
+      },
+      "code": "static final double MAX_SPEED = 0.8;   // constant\ndouble driveSpeed = 0.0;               // variable"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "naming",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which names follow Java conventions for an ordinary (non-constant) variable?",
+          "tr": "Hangi isimler sıradan (sabit olmayan) bir değişken için Java alışkanlıklarına uyuyor?"
+        },
+        "explanation": {
+          "en": "Ordinary variables use camelCase that starts with a lowercase letter, like `armAngle` and `wheelDiameter`.",
+          "tr": "Sıradan değişkenler küçük harfle başlayan camelCase ile yazılır: `armAngle`, `wheelDiameter` gibi."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "`armAngle`",
+              "tr": "`armAngle`"
+            }
+          },
+          {
+            "id": "b",
+            "text": {
+              "en": "`wheelDiameter`",
+              "tr": "`wheelDiameter`"
+            }
+          },
+          {
+            "id": "c",
+            "text": {
+              "en": "`arm_angle`",
+              "tr": "`arm_angle`"
+            },
+            "feedback": {
+              "en": "By convention, underscores are used only in constants such as MAX_SPEED.",
+              "tr": "Alışkanlık olarak alt çizgi yalnızca MAX_SPEED gibi sabitlerde kullanılır."
+            }
+          },
+          {
+            "id": "d",
+            "text": {
+              "en": "`2ndArm`",
+              "tr": "`2ndArm`"
+            },
+            "feedback": {
+              "en": "This is not even legal: a name cannot start with a digit.",
+              "tr": "Bu geçerli bile değil: isim rakamla başlayamaz."
+            }
+          }
+        ],
+        "correct": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "copy-value",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "What does this code print?",
+          "tr": "Bu kod ne yazdırır?"
+        },
+        "explanation": {
+          "en": "`b = a` copies the value 4 into `b`. Changing `a` afterwards does not change `b`, so it prints 4.",
+          "tr": "`b = a`, 4 değerini `b`ye kopyalar. Sonradan `a`yı değiştirmek `b`yi değiştirmez; bu yüzden 4 yazdırılır."
+        },
+        "code": "int a = 4;\nint b = a;\na = 9;\nSystem.out.println(b);",
+        "options": [
+          {
+            "id": "four",
+            "output": "4"
+          },
+          {
+            "id": "nine",
+            "output": "9",
+            "feedback": {
+              "en": "`b` received a copy of the value of `a` at that moment; it is not linked to `a`.",
+              "tr": "`b`, o andaki `a` değerinin bir kopyasını aldı; `a`ya bağlı değildir."
+            }
+          },
+          {
+            "id": "thirteen",
+            "output": "13"
+          }
+        ],
+        "correct": "four"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "uninitialized",
+        "type": "error-detection",
+        "prompt": {
+          "en": "This code does not compile. Find the line with the error.",
+          "tr": "Bu kod derlenmiyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "`gear` is declared on line 1 but never given a value. Local variables have no default value, so using `gear` on line 3 is a compile-time error.",
+          "tr": "`gear` 1. satırda tanımlanıyor ama hiç değer verilmiyor. Yerel değişkenlerin varsayılan değeri yoktur; bu yüzden 3. satırda `gear` kullanmak derleme hatasıdır."
+        },
+        "code": "int gear;\ndouble speed = 0.5;\nint nextGear = gear + 1;\nSystem.out.println(nextGear);",
+        "errorLines": [
+          3
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "no-value",
+              "text": {
+                "en": "`gear` is used before it has a value",
+                "tr": "`gear` değer almadan kullanılıyor"
+              }
+            },
+            {
+              "id": "mixed",
+              "text": {
+                "en": "int and double variables cannot be in the same code",
+                "tr": "int ve double değişkenler aynı kodda olamaz"
+              },
+              "feedback": {
+                "en": "Different types can live side by side; each variable just has its own type.",
+                "tr": "Farklı tipler yan yana durabilir; her değişkenin kendi tipi vardır."
+              }
+            },
+            {
+              "id": "name",
+              "text": {
+                "en": "`nextGear` is not a valid name",
+                "tr": "`nextGear` geçerli bir isim değil"
+              },
+              "feedback": {
+                "en": "`nextGear` is a valid camelCase name.",
+                "tr": "`nextGear` geçerli bir camelCase isimdir."
+              }
+            }
+          ],
+          "correct": "no-value"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "final-constant",
+        "type": "true-false",
+        "prompt": {
+          "en": "After `final double MAX_SPEED = 1.0;`, the line `MAX_SPEED = 0.5;` can change the value.",
+          "tr": "`final double MAX_SPEED = 1.0;` satırından sonra `MAX_SPEED = 0.5;` satırı değeri değiştirebilir."
+        },
+        "explanation": {
+          "en": "`final` means the value never changes after it is set; assigning a new value is a compile error.",
+          "tr": "`final`, değer bir kez verildikten sonra asla değişmeyeceği anlamına gelir; yeni değer atamak derleme hatasıdır."
+        },
+        "answer": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+import { describe, expect, it } from 'vitest';
+import { parseInline, parseMarkdown } from './markdown.ts';
+
+describe('parseInline', () => {
+  it('parses code, strong and concept references', () => {
+    expect(parseInline('Use `int` for **whole [[concept:integer|numbers]]**.')).toEqual([
+      { type: 'text', value: 'Use ' },
+      { type: 'code', value: 'int' },
+      { type: 'text', value: ' for ' },
+      {
+        type: 'strong',
+        children: [
+          { type: 'text', value: 'whole ' },
+          { type: 'concept', slug: 'integer', text: 'numbers' },
+        ],
+      },
+      { type: 'text', value: '.' },
+    ]);
+  });
+
+  it('keeps markup-looking text as text', () => {
+    expect(parseInline('<b>hi</b>')).toEqual([{ type: 'text', value: '<b>hi</b>' }]);
+  });
+});
+
+describe('parseMarkdown', () => {
+  it('splits paragraphs, lists and fenced code', () => {
+    const blocks = parseMarkdown('First line\nsame paragraph.\n\n- one\n- two\n\n```java\nint x = 1;\n```\n1. a\n2. b');
+    expect(blocks).toEqual([
+      { type: 'paragraph', children: [{ type: 'text', value: 'First line same paragraph.' }] },
+      { type: 'list', ordered: false, items: [[{ type: 'text', value: 'one' }], [{ type: 'text', value: 'two' }]] },
+      { type: 'code', language: 'java', value: 'int x = 1;' },
+      { type: 'list', ordered: true, items: [[{ type: 'text', value: 'a' }], [{ type: 'text', value: 'b' }]] },
+    ]);
+  });
+});

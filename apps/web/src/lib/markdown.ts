@@ -1,0 +1,80 @@
+/**
+ * Tiny markdown subset for lesson text, parsed into a tree that React renders as elements
+ * (never as HTML, so content cannot inject markup).
+ * Blocks: paragraphs, "- " / "1. " lists, ``` fenced code. Inline: `code`, **strong**,
+ * [[concept:slug|text]] concept references.
+ */
+
+export type Inline =
+  | { type: 'text'; value: string }
+  | { type: 'code'; value: string }
+  | { type: 'strong'; children: Inline[] }
+  | { type: 'concept'; slug: string; text: string };
+
+export type Block =
+  | { type: 'paragraph'; children: Inline[] }
+  | { type: 'list'; ordered: boolean; items: Inline[][] }
+  | { type: 'code'; language: string | null; value: string };
+
+const INLINE = /`([^`]+)`|\*\*(.+?)\*\*|\[\[concept:([a-z0-9-]+)\|([^\]]+)\]\]/g;
+
+export function parseInline(text: string): Inline[] {
+  const result: Inline[] = [];
+  let last = 0;
+  for (const match of text.matchAll(INLINE)) {
+    const index = match.index;
+    if (index > last) result.push({ type: 'text', value: text.slice(last, index) });
+    if (match[1] !== undefined) result.push({ type: 'code', value: match[1] });
+    else if (match[2] !== undefined) result.push({ type: 'strong', children: parseInline(match[2]) });
+    else result.push({ type: 'concept', slug: match[3] ?? '', text: match[4] ?? '' });
+    last = index + match[0].length;
+  }
+  if (last < text.length) result.push({ type: 'text', value: text.slice(last) });
+  return result;
+}
+
+const UNORDERED = /^\s*[-*]\s+(.*)$/;
+const ORDERED = /^\s*\d+[.)]\s+(.*)$/;
+
+export function parseMarkdown(source: string): Block[] {
+  const lines = source.replace(/\r\n?/g, '\n').split('\n');
+  const blocks: Block[] = [];
+  let paragraph: string[] = [];
+
+  const flush = () => {
+    if (paragraph.length > 0) blocks.push({ type: 'paragraph', children: parseInline(paragraph.join(' ')) });
+    paragraph = [];
+  };
+
+  for (let index = 0; index < lines.length; index++) {
+    const line = lines[index] ?? '';
+    const fence = /^```\s*([\w-]*)\s*$/.exec(line);
+    if (fence) {
+      flush();
+      const code: string[] = [];
+      index++;
+      while (index < lines.length && !/^```\s*$/.test(lines[index] ?? '')) code.push(lines[index++] ?? '');
+      blocks.push({ type: 'code', language: fence[1] || null, value: code.join('\n') });
+      continue;
+    }
+    const listMatch = UNORDERED.exec(line) ?? ORDERED.exec(line);
+    if (listMatch) {
+      flush();
+      const ordered = !UNORDERED.test(line);
+      const items: Inline[][] = [];
+      while (index < lines.length) {
+        const item = (ordered ? ORDERED : UNORDERED).exec(lines[index] ?? '');
+        if (!item) break;
+        items.push(parseInline(item[1] ?? ''));
+        index++;
+      }
+      index--;
+      blocks.push({ type: 'list', ordered, items });
+      continue;
+    }
+    if (line.trim() === '') flush();
+    else paragraph.push(line.trim());
+  }
+  flush();
+  return blocks;
+}

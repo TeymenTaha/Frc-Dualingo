@@ -51,7 +51,14 @@ export function resolveContent(bundle: ContentBundle): ResolvedContent {
   }
 
   const paths: ResolvedPath[] = [];
-  for (const { file: track, paths: pathFiles } of bundle.tracks) {
+  for (const { file: track, paths: pathFiles, lessons: lessonFiles } of bundle.tracks) {
+    const outlined = new Set(pathFiles.flatMap((path) => path.stages.flatMap((stage) => stage.lessons.map((lesson) => lesson.slug))));
+    for (const lesson of lessonFiles) {
+      if (!outlined.has(lesson.slug)) {
+        problems.push(`Lesson file "${lesson.slug}" is not outlined in any path of track "${track.slug}"`);
+      }
+    }
+
     const fileSlugs = new Set(pathFiles.map((path) => path.slug));
     for (const slug of track.paths) {
       if (!fileSlugs.has(slug)) problems.push(`Track "${track.slug}" lists path "${slug}" but it has no path file`);
@@ -93,5 +100,5 @@ export function resolveContent(bundle: ContentBundle): ResolvedContent {
   }
 
   if (problems.length > 0) throw new ContentValidationError(problems);
-  return { tracks, paths };
+  return { tracks, paths, lessonFiles: bundle.tracks.flatMap((track) => track.lessons) };
 }

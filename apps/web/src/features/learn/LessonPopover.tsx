@@ -44,6 +44,8 @@ export function LessonPopover({ id, lesson, top, lockedMessage, onClose }: Lesso
       <p className={styles.description}>{localized(lesson.description)}</p>
       {lesson.status === 'locked' ? (
         <p className={styles.locked}>{lockedMessage}</p>
+      ) : !lesson.ready ? (
+        <p className={styles.locked}>{t('learn.notReady')}</p>
       ) : (
         <Link to={`/lesson/${lesson.slug}`} className={styles.action}>
           {lesson.status === 'completed' ? t('learn.reviewLesson') : t('learn.startLesson')}

@@ -1,0 +1,261 @@
+{
+  "slug": "java-operators",
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op1.html",
+      "title": "Assignment, Arithmetic, and Unary Operators – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html",
+      "title": "Equality, Relational, and Conditional Operators – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/operators.html",
+      "title": "Operators – The Java Tutorials (precedence table)",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html",
+      "title": "The Java Language Specification, Chapter 15: Expressions",
+      "accessed": "2026-12-12",
+      "version": "Java SE 17"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Arithmetic operators**: `+`, `-`, `*`, `/` and `%` (remainder).\n\nWatch out for **integer division**: when both operands are `int`, the result is an `int` and the fraction is dropped. It rounds toward zero, so `7 / 2` is `3`. If at least one operand is a `double`, Java does floating-point division: `7 / 2.0` is `3.5`.\n\n`%` gives the remainder: `17 % 5` is `2`.\n\nAs in math, `*`, `/` and `%` are applied before `+` and `-`.",
+        "tr": "**Aritmetik operatörler**: `+`, `-`, `*`, `/` ve `%` (kalan).\n\n**Tam sayı bölmesine** dikkat et: iki işlenen de `int` ise sonuç da `int` olur ve ondalık kısım atılır. Sonuç sıfıra doğru yuvarlanır; yani `7 / 2` sonucu `3`tür. İşlenenlerden en az biri `double` ise Java ondalıklı bölme yapar: `7 / 2.0` sonucu `3.5`tir.\n\n`%` kalanı verir: `17 % 5` sonucu `2`dir.\n\nMatematikteki gibi `*`, `/` ve `%`, `+` ve `-`den önce uygulanır."
+      },
+      "code": "int a = 7 / 2;       // 3\ndouble b = 7 / 2.0;  // 3.5\nint c = 17 % 5;      // 2\nint d = 2 + 3 * 4;   // 14"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "int-division",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "What does this print?",
+          "tr": "Bu kod ne yazdırır?"
+        },
+        "explanation": {
+          "en": "Both 7 and 2 are `int`, so this is integer division: the result is 3 and the .5 is dropped (it is not rounded to 4).",
+          "tr": "7 ve 2'nin ikisi de `int` olduğu için bu bir tam sayı bölmesidir: sonuç 3 olur ve .5 atılır (4'e yuvarlanmaz)."
+        },
+        "code": "System.out.println(7 / 2);",
+        "options": [
+          {
+            "id": "three",
+            "output": "3"
+          },
+          {
+            "id": "three-five",
+            "output": "3.5",
+            "feedback": {
+              "en": "That would need a double operand, e.g. 7 / 2.0.",
+              "tr": "Bunun için işlenenlerden biri double olmalı, örneğin 7 / 2.0."
+            }
+          },
+          {
+            "id": "four",
+            "output": "4",
+            "feedback": {
+              "en": "Integer division drops the fraction (rounds toward zero); it does not round to the nearest number.",
+              "tr": "Tam sayı bölmesi ondalığı atar (sıfıra doğru yuvarlar); en yakın sayıya yuvarlamaz."
+            }
+          }
+        ],
+        "correct": "three"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "div-and-mod",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "17 game pieces are packed in boxes of 5. Type exactly what the program prints.",
+          "tr": "17 oyun parçası 5'erli kutulara konuyor. Programın yazdırdığını aynen yaz."
+        },
+        "explanation": {
+          "en": "`17 / 5` is 3 full boxes (integer division) and `17 % 5` is the 2 pieces left over.",
+          "tr": "`17 / 5`, 3 dolu kutudur (tam sayı bölmesi); `17 % 5` ise artan 2 parçadır."
+        },
+        "code": "int pieces = 17;\nSystem.out.println(pieces / 5);\nSystem.out.println(pieces % 5);",
+        "accepted": [
+          "3\n2"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "precedence",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "What does this print?",
+          "tr": "Bu kod ne yazdırır?"
+        },
+        "explanation": {
+          "en": "Multiplication is applied before addition: 3 * 4 = 12, then 2 + 12 = 14.",
+          "tr": "Çarpma, toplamadan önce yapılır: 3 * 4 = 12, sonra 2 + 12 = 14."
+        },
+        "code": "System.out.println(2 + 3 * 4);",
+        "options": [
+          {
+            "id": "fourteen",
+            "output": "14"
+          },
+          {
+            "id": "twenty",
+            "output": "20",
+            "feedback": {
+              "en": "Java does not simply go left to right here: * has higher precedence than +.",
+              "tr": "Java burada soldan sağa gitmez: * işleminin önceliği + işleminden yüksektir."
+            }
+          }
+        ],
+        "correct": "fourteen"
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Updating values**: `x += 3` is a shortcut for `x = x + 3`. `x++` adds 1.\n\n**Comparison** operators produce a `boolean`: `==` (equal), `!=` (not equal), `<`, `>`, `<=`, `>=`. Do not confuse `==` (compare) with `=` (assign).\n\n**Logical** operators combine booleans: `&&` (and) is true only if both sides are true, `||` (or) is true if at least one side is true, and `!` flips a boolean. `&&` and `||` skip the right side when the left side already decides the answer.",
+        "tr": "**Değer güncelleme**: `x += 3`, `x = x + 3` ifadesinin kısaltmasıdır. `x++` 1 ekler.\n\n**Karşılaştırma** operatörleri bir `boolean` üretir: `==` (eşit), `!=` (eşit değil), `<`, `>`, `<=`, `>=`. `==` (karşılaştır) ile `=` (ata) işaretlerini karıştırma.\n\n**Mantıksal** operatörler boolean değerleri birleştirir: `&&` (ve) yalnızca iki taraf da doğruysa doğrudur, `||` (veya) en az bir taraf doğruysa doğrudur, `!` ise boolean değeri tersine çevirir. Sol taraf sonucu zaten belirliyorsa `&&` ve `||` sağ tarafı hiç değerlendirmez."
+      },
+      "code": "int count = 5;\ncount += 3;           // 8\ncount++;              // 9\n\nboolean canShoot = isEnabled && hasGamePiece;\nboolean shouldStop = !isEnabled || isAtLimit;"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "compound",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "What does this print? Type the output.",
+          "tr": "Bu kod ne yazdırır? Çıktıyı yaz."
+        },
+        "explanation": {
+          "en": "5 + 3 = 8 with `+=`, then `++` adds 1, so 9 is printed.",
+          "tr": "`+=` ile 5 + 3 = 8 olur, sonra `++` 1 ekler; 9 yazdırılır."
+        },
+        "code": "int count = 5;\ncount += 3;\ncount++;\nSystem.out.println(count);",
+        "accepted": [
+          "9"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "equals-zero",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which expression checks whether `speed` is equal to 0?",
+          "tr": "Hangi ifade `speed` değerinin 0'a eşit olup olmadığını kontrol eder?"
+        },
+        "explanation": {
+          "en": "`==` compares two primitive values and gives a boolean. A single `=` would assign 0 to `speed` instead.",
+          "tr": "`==` iki ilkel değeri karşılaştırır ve boolean verir. Tek `=` ise `speed`e 0 atar."
+        },
+        "options": [
+          {
+            "id": "eq",
+            "text": {
+              "en": "`speed == 0`",
+              "tr": "`speed == 0`"
+            }
+          },
+          {
+            "id": "assign",
+            "text": {
+              "en": "`speed = 0`",
+              "tr": "`speed = 0`"
+            },
+            "feedback": {
+              "en": "A single = assigns a value; it does not compare.",
+              "tr": "Tek = değer atar; karşılaştırma yapmaz."
+            }
+          },
+          {
+            "id": "neq",
+            "text": {
+              "en": "`speed != 0`",
+              "tr": "`speed != 0`"
+            },
+            "feedback": {
+              "en": "!= means \"not equal\".",
+              "tr": "!= \"eşit değil\" anlamına gelir."
+            }
+          }
+        ],
+        "correct": [
+          "eq"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "logic",
+        "type": "fill-blanks",
+        "prompt": {
+          "en": "Complete the sentences about logical operators.",
+          "tr": "Mantıksal operatörlerle ilgili cümleleri tamamla."
+        },
+        "explanation": {
+          "en": "`a && b` needs both operands to be true. `a || b` needs at least one of them to be true.",
+          "tr": "`a && b` için iki işlenenin de doğru olması gerekir. `a || b` için en az birinin doğru olması yeterlidir."
+        },
+        "text": {
+          "en": "isEnabled && hasGamePiece is true only when {{and}} operands are true. isEnabled || hasGamePiece is true when {{or}} operand is true.",
+          "tr": "isEnabled && hasGamePiece yalnızca {{and}} işlenen doğruysa doğrudur. isEnabled || hasGamePiece, {{or}} işlenen doğruysa doğrudur."
+        },
+        "bank": [
+          {
+            "id": "both",
+            "text": {
+              "en": "both",
+              "tr": "iki"
+            }
+          },
+          {
+            "id": "at-least-one",
+            "text": {
+              "en": "at least one",
+              "tr": "en az bir"
+            }
+          },
+          {
+            "id": "neither",
+            "text": {
+              "en": "neither",
+              "tr": "hiçbir"
+            }
+          },
+          {
+            "id": "exactly-one",
+            "text": {
+              "en": "exactly one",
+              "tr": "yalnızca bir"
+            }
+          }
+        ],
+        "blanks": {
+          "and": [
+            "both"
+          ],
+          "or": [
+            "at-least-one"
+          ]
+        }
+      }
+    }
+  ]
+}

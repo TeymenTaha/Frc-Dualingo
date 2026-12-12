@@ -1,13 +1,29 @@
 import { Prisma } from '../../generated/prisma/client.ts';
 import type { PrismaClient } from '../../lib/db.ts';
+import type { Exercise, LessonFile } from '@frc/shared';
 import type { ResolvedContent } from './contentBundle.ts';
+import type { StoredLessonBlock } from './storedLesson.ts';
+
+function lessonBody(file: LessonFile): StoredLessonBlock[] {
+  return file.blocks.map((block): StoredLessonBlock => {
+    if (block.kind === 'exercise') return { kind: 'exercise', key: block.exercise.key };
+    return block.code === undefined ? { kind: 'text', body: block.body } : { kind: 'text', body: block.body, code: block.code };
+  });
+}
+
+function exercisesOf(file: LessonFile): Exercise[] {
+  return file.blocks.flatMap((block) => (block.kind === 'exercise' ? [block.exercise] : []));
+}
 
 export interface ImportSummary {
   tracks: number;
   paths: number;
   stages: number;
   lessons: number;
-  archived: { paths: number; stages: number; lessons: number };
+  /** Lessons with a playable body. */
+  lessonBodies: number;
+  exercises: number;
+  archived: { paths: number; stages: number; lessons: number; exercises: number };
 }
 
 /**
@@ -30,6 +46,9 @@ export async function importContent(prisma: PrismaClient, content: ResolvedConte
         trackIds.set(track.slug, row.id);
       }
 
+      const bodies = new Map(content.lessonFiles.map((file) => [file.slug, file]));
+      let exerciseCount = 0;
+      let archivedExercises = 0;
       const pathIds = new Map<string, string>();
       const stageSlugs: string[] = [];
       const lessonSlugs: string[] = [];
@@ -69,19 +88,40 @@ export async function importContent(prisma: PrismaClient, content: ResolvedConte
           stageSlugs.push(stage.slug);
 
           for (const [lessonIndex, lesson] of stage.lessons.entries()) {
+            const file = bodies.get(lesson.slug);
             const lessonData = {
               stageId: stageRow.id,
               title: lesson.title,
               description: lesson.description,
               sortOrder: lessonIndex + 1,
               archivedAt: null,
+              body: file ? lessonBody(file) : Prisma.DbNull,
+              sources: file ? file.sources : Prisma.DbNull,
             };
-            await tx.lesson.upsert({
+            const lessonRow = await tx.lesson.upsert({
               where: { slug: lesson.slug },
               create: { slug: lesson.slug, ...lessonData },
               update: lessonData,
+              select: { id: true },
             });
             lessonSlugs.push(lesson.slug);
+
+            const exercises = file ? exercisesOf(file) : [];
+            for (const [exerciseIndex, exercise] of exercises.entries()) {
+              const exerciseData = { type: exercise.type, data: exercise, sortOrder: exerciseIndex + 1, archivedAt: null };
+              await tx.exercise.upsert({
+                where: { lessonId_key: { lessonId: lessonRow.id, key: exercise.key } },
+                create: { lessonId: lessonRow.id, key: exercise.key, ...exerciseData },
+                update: exerciseData,
+              });
+            }
+            exerciseCount += exercises.length;
+            archivedExercises += (
+              await tx.exercise.updateMany({
+                where: { lessonId: lessonRow.id, key: { notIn: exercises.map((exercise) => exercise.key) }, archivedAt: null },
+                data: { archivedAt: new Date() },
+              })
+            ).count;
           }
         }
       }
@@ -121,7 +161,9 @@ export async function importContent(prisma: PrismaClient, content: ResolvedConte
         paths: content.paths.length,
         stages: stageSlugs.length,
         lessons: lessonSlugs.length,
-        archived,
+        lessonBodies: bodies.size,
+        exercises: exerciseCount,
+        archived: { ...archived, exercises: archivedExercises },
       };
     },
     { timeout: 60_000 },

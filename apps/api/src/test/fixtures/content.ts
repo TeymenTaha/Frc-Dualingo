@@ -1,3 +1,4 @@
+import type { LessonFile } from '@frc/shared';
 import type { ContentBundle } from '../../modules/content/contentBundle.ts';
 
 const text = (en: string, tr = `${en} (tr)`) => ({ en, tr });
@@ -8,6 +9,45 @@ const lesson = (slug: string) => ({ slug, title: text(slug), description: text(`
  * software: basics (2 stages, 3 lessons) -> advanced (requires basics and electronics/wiring)
  * electronics: wiring (1 lesson); mechanical and pr have no paths.
  */
+/** Playable body for lesson b-1: one text block and three exercises of different types. */
+export function lessonB1(): LessonFile {
+  return {
+    slug: 'b-1',
+    sources: [{ url: 'https://docs.wpilib.org/', title: 'WPILib docs', accessed: '2026-12-12' }],
+    blocks: [
+      { kind: 'text', body: text('Intro'), code: 'int x = 1;' },
+      {
+        kind: 'exercise',
+        exercise: {
+          key: 'pick',
+          type: 'multiple-choice',
+          prompt: text('Pick A'),
+          explanation: text('A is right'),
+          options: [
+            { id: 'a', text: text('A') },
+            { id: 'b', text: text('B'), feedback: text('Not B') },
+          ],
+          correct: ['a'],
+        },
+      },
+      {
+        kind: 'exercise',
+        exercise: { key: 'judge', type: 'true-false', prompt: text('True?'), explanation: text('Yes'), answer: true },
+      },
+      {
+        kind: 'exercise',
+        exercise: {
+          key: 'order',
+          type: 'code-ordering',
+          prompt: text('Order'),
+          explanation: text('Top to bottom'),
+          lines: ['int a = 1;', 'int b = a;', 'int c = b;'],
+        },
+      },
+    ],
+  };
+}
+
 export function contentFixture(): ContentBundle {
   return {
     tracks: [
@@ -31,10 +71,12 @@ export function contentFixture(): ContentBundle {
             stages: [{ slug: 'advanced-1', title: text('Advanced 1'), lessons: [lesson('a-1'), lesson('a-2')] }],
           },
         ],
+        lessons: [lessonB1()],
       },
       {
         file: { slug: 'mechanical', sortOrder: 2, name: text('Mechanical', 'Mekanik'), description: text('Build'), paths: [] },
         paths: [],
+        lessons: [],
       },
       {
         file: { slug: 'electronics', sortOrder: 3, name: text('Electronics', 'Elektronik'), description: text('Wire'), paths: ['wiring'] },
@@ -46,8 +88,9 @@ export function contentFixture(): ContentBundle {
             stages: [{ slug: 'wiring-1', title: text('Wiring 1'), lessons: [lesson('w-1')] }],
           },
         ],
+        lessons: [],
       },
-      { file: { slug: 'pr', sortOrder: 4, name: text('PR', 'PR'), description: text('Talk'), paths: [] }, paths: [] },
+      { file: { slug: 'pr', sortOrder: 4, name: text('PR', 'PR'), description: text('Talk'), paths: [] }, paths: [], lessons: [] },
     ],
   };
 }

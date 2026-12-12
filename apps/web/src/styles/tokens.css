@@ -79,6 +79,16 @@
   --color-track-pr: #c2297a;
 
   --shadow-floating: 0 4px 16px rgb(15 23 41 / 0.12);
+
+  /* Code (syntax colors are always paired with a fixed code background) */
+  --code-bg: #f3f5f9;
+  --code-text: #1d2433;
+  --code-keyword: #8a2fc9;
+  --code-type: #0f6d8c;
+  --code-string: #1c7a33;
+  --code-number: #b4530d;
+  --code-comment: #6b7487;
+  --code-annotation: #9c6a00;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -111,5 +121,14 @@
     --color-track-pr: #e8559f;
 
     --shadow-floating: 0 4px 16px rgb(0 0 0 / 0.4);
+
+    --code-bg: #0f1522;
+    --code-text: #dbe2ee;
+    --code-keyword: #c792ea;
+    --code-type: #7fcfe6;
+    --code-string: #9fd88b;
+    --code-number: #f3a96b;
+    --code-comment: #8792a8;
+    --code-annotation: #e7c56c;
   }
 }

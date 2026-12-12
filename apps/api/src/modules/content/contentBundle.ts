@@ -1,8 +1,9 @@
-import type { PathFile, TrackFile } from '@frc/shared';
+import type { LessonFile, PathFile, TrackFile } from '@frc/shared';
 
 /** All content files of one import run, after per-file schema validation. */
 export interface ContentBundle {
-  tracks: { file: TrackFile; paths: PathFile[] }[];
+  /** `lessons`: lesson bodies; lessons without a file are outline-only (not playable yet). */
+  tracks: { file: TrackFile; paths: PathFile[]; lessons: LessonFile[] }[];
 }
 
 /** A path with its prerequisites resolved to explicit path slugs. */
@@ -15,6 +16,7 @@ export interface ResolvedPath extends PathFile {
 export interface ResolvedContent {
   tracks: TrackFile[];
   paths: ResolvedPath[];
+  lessonFiles: LessonFile[];
 }
 
 export class ContentValidationError extends Error {

@@ -77,3 +77,12 @@ describe('repository content', () => {
     expect(resolved.tracks.map((track) => track.slug).sort()).toEqual(['electronics', 'mechanical', 'pr', 'software']);
   });
 });
+
+describe('lesson files', () => {
+  it('must belong to a lesson outlined in the same track', () => {
+    const bundle = contentFixture();
+    const body = bundle.tracks[0]?.lessons[0];
+    if (body) bundle.tracks[2]?.lessons.push({ ...body, slug: 'a-1' });
+    expect(problemsOf(bundle)).toEqual(['Lesson file "a-1" is not outlined in any path of track "electronics"']);
+  });
+});

@@ -19,10 +19,14 @@ Status: approved baseline (Phase 0). Update this document whenever an architectu
 | D11 | i18n implementation | Small in-house typed i18n module (no i18n library). Dictionary keys are derived from the English dictionary; the Turkish dictionary must satisfy the same type, so a missing key is a compile error. |
 | D12 | Sessions | Opaque random token in an httpOnly, SameSite=Lax cookie (`frc_session`); only its SHA-256 hash is stored in `sessions`. 30-day lifetime, extended once half has passed. State-changing requests from a foreign `Origin` are rejected. |
 | D13 | User settings | Locale, time zone and daily goal live on `users` (no separate settings table). One team per user via `users.teamId`; the active track via `users.activeTrackId`. |
-| D14 | Localized API payloads | Small content objects (tracks) are returned with both locales (`LocalizedText`) so the UI can switch language without refetching. Revisit for large lesson payloads in Phase 3. |
+| D14 | Localized API payloads | Small content objects (tracks) are returned with both locales (`LocalizedText`) so the UI can switch language without refetching. Lesson attempts (Phase 3) also return both locales; payloads are small enough (one lesson). |
 | D15 | Content system | Content is authored as JSON in `content/` (validated by shared zod schemas + cross-file checks) and imported with `npm run content:import`, upserting by globally unique slugs. Content removed from files is **archived** (`archivedAt`), never deleted, so user progress survives and is restored if the item comes back. |
 | D16 | Path unlocking | A path declares `requires` (paths in any track); default is the previous path of its track. A path is open when all prerequisites are complete, or once the user has completed any lesson in it (content changes never re-lock started work). Inside a path lessons open strictly in order; completed lessons stay open for review. Computed only on the server (`apps/api/src/modules/learning/progress.ts`). |
 | D17 | Learn screen | Track selector (switching also saves the active track) + path list with progress + the selected path's vertical stage/lesson map. URL: `/learn/:trackSlug/:pathSlug`. Learning endpoints only serve tracks the user selected. |
+| D18 | Lesson flow | A lesson is played as one `LessonAttempt`. No hearts: a wrongly answered exercise is re-asked at the end of the lesson until answered correctly. Score = share of exercises answered correctly on the first try. The attempt completes on the server when every active exercise has a correct answer; the client never reports completion. |
+| D19 | Exercise grading | Exercises (with solutions) stay on the server. The client receives a view without solutions, shuffled with a seed derived from the attempt id; matching and ordering items carry opaque ids. Each answer is graded server-side by the type's evaluator. |
+| D20 | XP ledger | XP is granted only through `XpTransaction`, unique on (user, reason, source, dayKey). First completion +10, perfect run +5 (once per lesson), repeat completion +3 (once per lesson per day, in the user's time zone). Duplicate grants are skipped by the unique key, so XP cannot be farmed. Rules live in `packages/shared/src/gamification/xpRules.ts`. |
+| D21 | Lesson readiness | A lesson is playable only once it has at least one active exercise. Outlined lessons without content show "in preparation" and block progression past them. |
 
 ## 2. Repository layout
 
@@ -44,7 +48,7 @@ npm workspaces; no build step for `packages/shared` (consumed as TypeScript sour
 - `src/i18n` – locale dictionaries and `I18nProvider` / `useTranslation`.
 - `src/components/ui` – design-system primitives.
 - `src/components/layout` – `AppShell`, side navigation (desktop/tablet), bottom navigation (mobile).
-- `src/features/<module>` – feature modules (auth, learn, lesson-player, exercises, concepts, gamification, leaderboard, friends, profile, settings). Each owns its API hooks and components.
+- `src/features/<module>` – feature modules (auth, learn, lesson, exercises, concepts, gamification, leaderboard, friends, profile, settings). Each owns its API hooks and components.
 - Server state via TanStack Query (added in Phase 1). Learning progress is never stored as permanent frontend state.
 - Dev server proxies `/api` to the Fastify server, so cookies are same-origin.
 
@@ -64,17 +68,19 @@ Content tables store user-facing text as `LocalizedText` JSONB: `{ "tr": "...", 
 Each exercise type is a self-contained unit:
 
 ```
-packages/shared/src/exercises/<type>/schema.ts    content + solution + answer zod schemas
-packages/shared/src/exercises/<type>/evaluate.ts  (content, solution, answer) -> { correct, feedback[] }
-apps/web/src/features/exercises/<type>/Renderer.tsx  interaction only, no grading
+packages/shared/src/exercises/types/<type>.ts   authored schema (with solution), client view, answer schema,
+                                                toView(exercise, ctx) and evaluate(exercise, answer, ctx)
+packages/shared/src/exercises/registry.ts       discriminated union + toExerciseView / evaluateExercise
+apps/web/src/features/exercises/types/<Type>.tsx  renderer: interaction only, reports an answer or null
+apps/web/src/features/exercises/ExerciseRenderer.tsx  type -> renderer switch
 ```
 
-- `exerciseRegistry` (web) maps type → renderer; `evaluatorRegistry` (api) maps type → evaluator.
-- `solution` is never sent to the client before an answer is submitted.
-- Shared interaction primitives: slot drag-and-drop, ordering, SVG hotspots, port-to-port connection graph, branching scenario, numeric answer with tolerance/unit.
-- Running user Java code requires an isolated sandbox and is deferred to a later phase.
-
-Every exercise has: id, type, prompt, instructions, content, solution/validation rules, explanation, xp weight, optional hints, and `sources` (see the content skill).
+- Types in Phase 3: `multiple-choice`, `true-false`, `fill-blanks` (word bank or typed), `matching`, `code-completion`, `code-ordering`, `error-detection`, `output-prediction`.
+- `evaluateExercise` validates the untrusted answer with the type's answer schema; an invalid shape returns `null` (API: `INVALID_ANSWER`). The result is `{ correct, mistakes, feedback }`; `mistakes` are ids the UI marks as wrong.
+- The solution and explanation are never in the view; the explanation is returned only with the answer result.
+- Typed answers are compared after trimming, collapsing spaces and (unless `caseSensitive`) lower-casing, so accepted values must be language-neutral.
+- Lesson player (`apps/web/src/features/lesson`): full-screen route `/lesson/:lessonSlug` outside the app shell; a reducer (`lessonSession.ts`) holds the queue and re-queues wrong answers.
+- Running user Java code requires an isolated sandbox and is deferred to a later phase. Visual types (hotspots, circuit graph, assembly, numeric, scenarios) come in Phase 4.
 
 ## 7. Data model (target)
 
@@ -92,8 +98,8 @@ Achievement(criteria JSONB), UserAchievement, Notification
 
 ### XP rules (initial, in `packages/shared/src/gamification`)
 
-- First completion: lesson `baseXp`; perfect run: +5.
-- Repeat completion: small practice XP, at most once per lesson per day.
+- First completion: +10; perfect run: +5 (once per lesson). Implemented in Phase 3.
+- Repeat completion: +3 practice XP, at most once per lesson per day. Implemented in Phase 3.
 - Stage completion bonus: once per stage.
 - Daily goal bonus: once per day. Streak days are computed in the user's timezone.
 
@@ -101,6 +107,7 @@ Achievement(criteria JSONB), UserAchievement, Notification
 
 - All routes are under `/api`. Errors always use `ApiErrorBody` (`packages/shared/src/api/types.ts`): a stable `code` plus optional per-field `ValidationCode`s, which the web app translates.
 - Input is validated in the route with the shared zod schemas (`parseInput`); services receive validated data.
+- Lessons: `POST /api/lessons/:lessonSlug/attempts` starts an attempt and returns the lesson blocks with exercise views (`LESSON_LOCKED`, `LESSON_NOT_READY`); `POST /api/attempts/:attemptId/answers` grades one answer (`ATTEMPT_CLOSED`, `ALREADY_ANSWERED`, `INVALID_ANSWER`) and returns the explanation, plus the lesson result with granted XP when the attempt completes.
 - Learning: `GET /api/learn/tracks/:trackSlug` (paths + status/progress + current path), `GET /api/learn/paths/:pathSlug` (stages and lesson nodes with `locked | available | completed`), `PUT /api/me/active-track`.
 - Integration tests (`*.int.test.ts`) run against a real PostgreSQL database named by `TEST_DATABASE_URL`; unit tests (`*.test.ts`) need no database.
 

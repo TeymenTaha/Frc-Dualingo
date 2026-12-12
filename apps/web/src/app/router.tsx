@@ -5,6 +5,7 @@ import { LoginPage } from '../features/auth/LoginPage.tsx';
 import { RegisterPage } from '../features/auth/RegisterPage.tsx';
 import { RequireAuth, RequireGuest } from '../features/auth/RouteGuards.tsx';
 import { LearnPage } from '../features/learn/LearnPage.tsx';
+import { LessonPlayerPage } from '../features/lesson/LessonPlayerPage.tsx';
 import { OnboardingPage } from '../features/onboarding/OnboardingPage.tsx';
 import { ProfilePage } from '../features/profile/ProfilePage.tsx';
 import { PublicProfilePage } from '../features/profile/PublicProfilePage.tsx';
@@ -29,6 +30,8 @@ export const router = createBrowserRouter([
     element: <RequireAuth />,
     children: [
       { path: 'onboarding', element: <OnboardingPage /> },
+      // Lessons are full screen, outside the app shell.
+      { path: 'lesson/:lessonSlug', element: <LessonPlayerPage /> },
       {
         element: <AppShell />,
         children: [
@@ -37,10 +40,6 @@ export const router = createBrowserRouter([
             element: <PlannedPage titleKey="nav.dashboard" descriptionKey="pages.dashboard.description" phase={6} />,
           },
           { path: 'learn/:trackSlug?/:pathSlug?', element: <LearnPage /> },
-          {
-            path: 'lesson/:lessonSlug',
-            element: <PlannedPage titleKey="pages.lesson.title" descriptionKey="pages.lesson.description" phase={3} />,
-          },
           {
             path: 'concepts',
             element: <PlannedPage titleKey="nav.concepts" descriptionKey="pages.concepts.description" phase={5} />,

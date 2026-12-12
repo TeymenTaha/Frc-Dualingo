@@ -1,0 +1,311 @@
+{
+  "slug": "battery-and-main-breaker",
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.6 Power Distribution (R601–R613)",
+      "accessed": "2026-12-12",
+      "version": "2026 season (REBUILT), manual version TU22"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/robot-battery.html",
+      "title": "Robot Battery Basics – WPILib documentation",
+      "accessed": "2026-12-12",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/roborio-info/roborio-brownouts.html",
+      "title": "roboRIO Brownout and Understanding Current Draw – WPILib documentation",
+      "accessed": "2026-12-12",
+      "version": "WPILib docs, stable (2026)"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "All robot power comes from **one** battery. In the 2026 game manual (R601) the only legal robot power source is a single non-spillable **sealed lead acid (SLA)** battery with a nominal voltage of **12 V** and a capacity of 17–18.2 Ah.\n\nEven a healthy battery is always energized and can deliver very high current: WPILib notes it can briefly supply over 180 A. A short circuit across its terminals causes a dangerous arc, so every terminal must be fully insulated (R607) and the battery must be secured so it cannot come loose, even if the robot tips over (R606). Never carry a battery by its cables.",
+        "tr": "Robotun tüm gücü **tek** bir aküden gelir. 2026 oyun kılavuzuna (R601) göre robot için tek yasal güç kaynağı, nominal gerilimi **12 V** ve kapasitesi 17–18,2 Ah olan, sızdırmaz tek bir **kapalı kurşun asit (SLA)** aküdür.\n\nSağlıklı bir akü her zaman enerjilidir ve çok yüksek akım verebilir: WPILib, kısa süreliğine 180 A'in üzerine çıkabildiğini belirtir. Kutupları arasındaki bir kısa devre tehlikeli bir ark oluşturur. Bu yüzden her kutup tamamen yalıtılmalı (R607) ve akü, robot devrilse bile yerinden çıkmayacak şekilde sabitlenmelidir (R606). Aküyü asla kablolarından tutarak taşıma."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "battery-facts",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which statements about the FRC robot battery are true? (2026 rules)",
+          "tr": "FRC robot aküsü hakkında hangi ifadeler doğru? (2026 kuralları)"
+        },
+        "explanation": {
+          "en": "R601 allows exactly one non-spillable 12 V sealed lead acid battery. Lithium packs are not a legal main power source, and you should never carry a battery by its leads.",
+          "tr": "R601 tam olarak bir adet sızdırmaz, 12 V kapalı kurşun asit aküye izin verir. Lityum paketler yasal ana güç kaynağı değildir ve akü asla kablolarından taşınmamalıdır."
+        },
+        "options": [
+          {
+            "id": "voltage",
+            "text": {
+              "en": "Its nominal voltage is 12 V.",
+              "tr": "Nominal gerilimi 12 V'tur."
+            }
+          },
+          {
+            "id": "sla",
+            "text": {
+              "en": "It is a non-spillable sealed lead acid battery.",
+              "tr": "Sızdırmaz, kapalı kurşun asit bir aküdür."
+            }
+          },
+          {
+            "id": "carry",
+            "text": {
+              "en": "It is fine to carry it by its cables.",
+              "tr": "Kablolarından tutarak taşımak sorun değildir."
+            },
+            "feedback": {
+              "en": "WPILib explicitly warns: do not carry a battery by its cables.",
+              "tr": "WPILib açıkça uyarır: aküyü kablolarından tutarak taşıma."
+            }
+          },
+          {
+            "id": "lithium",
+            "text": {
+              "en": "Any 12 V lithium pack may be used instead.",
+              "tr": "Yerine herhangi bir 12 V lityum paket kullanılabilir."
+            },
+            "feedback": {
+              "en": "R601 makes the single SLA battery the only legal source of robot power.",
+              "tr": "R601, tek SLA aküyü robotun tek yasal güç kaynağı yapar."
+            }
+          }
+        ],
+        "correct": [
+          "voltage",
+          "sla"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "ballast",
+        "type": "true-false",
+        "prompt": {
+          "en": "A team may mount a second battery on the robot just as extra weight, as long as it is not connected.",
+          "tr": "Bir takım, bağlı olmadığı sürece robota yalnızca ek ağırlık olarak ikinci bir akü takabilir."
+        },
+        "explanation": {
+          "en": "R605 (\"Batteries are not ballast\") forbids any battery beyond those allowed by R601 and R602, whether or not it supplies power.",
+          "tr": "R605 (\"Aküler safra değildir\"), R601 ve R602'nin izin verdikleri dışındaki her aküyü yasaklar; güç verip vermemesi fark etmez."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**The main power path** (R609) connects these parts in order, using **6 AWG** (16 mm²) copper wire or larger:\n\n1. the robot battery\n2. a single pair of Anderson **SB** connectors (batteries supplied by FIRST come with a red or pink SB50)\n3. a single **120 A** main circuit breaker\n4. a single power distribution device (for example the REV PDH or CTRE PDP)\n\nEvery other circuit is powered from the power distribution device, not from the main power input.\n\nThe main breaker is how the robot is turned on and off. R612 requires it to be **quickly and safely accessible from outside the robot**: not under an access panel or door, and not on, under or right next to moving parts. Labeling it clearly is strongly recommended.",
+        "tr": "**Ana güç hattı** (R609) şu parçaları sırasıyla, **6 AWG** (16 mm²) veya daha kalın bakır kabloyla bağlar:\n\n1. robot aküsü\n2. tek bir çift Anderson **SB** konnektörü (FIRST'ün verdiği akülerde kırmızı veya pembe SB50 takılı gelir)\n3. tek bir **120 A** ana devre kesici (main breaker)\n4. tek bir güç dağıtım cihazı (örneğin REV PDH veya CTRE PDP)\n\nDiğer tüm devreler güç dağıtım cihazından beslenir, ana güç girişinden değil.\n\nRobot, ana devre kesiciyle açılıp kapatılır. R612, kesicinin **robotun dışından hızlıca ve güvenle erişilebilir** olmasını ister: bir erişim kapağının altında olmamalı, hareketli parçaların üstünde, altında ya da hemen yanında bulunmamalıdır. Yerinin açıkça etiketlenmesi şiddetle önerilir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "power-path",
+        "type": "fill-blanks",
+        "prompt": {
+          "en": "Complete the main power path.",
+          "tr": "Ana güç hattını tamamla."
+        },
+        "explanation": {
+          "en": "R609: battery → Anderson SB connector pair → 120 A main breaker → power distribution device. The roboRIO and motor controllers are powered from the power distribution device.",
+          "tr": "R609: akü → Anderson SB konnektör çifti → 120 A ana kesici → güç dağıtım cihazı. roboRIO ve motor sürücüleri güç dağıtım cihazından beslenir."
+        },
+        "text": {
+          "en": "Battery → {{first}} → {{second}} → {{third}}",
+          "tr": "Akü → {{first}} → {{second}} → {{third}}"
+        },
+        "bank": [
+          {
+            "id": "sb",
+            "text": {
+              "en": "Anderson SB connector pair",
+              "tr": "Anderson SB konnektör çifti"
+            }
+          },
+          {
+            "id": "breaker",
+            "text": {
+              "en": "120 A main breaker",
+              "tr": "120 A ana kesici"
+            }
+          },
+          {
+            "id": "pd",
+            "text": {
+              "en": "power distribution device (PDH/PDP)",
+              "tr": "güç dağıtım cihazı (PDH/PDP)"
+            }
+          },
+          {
+            "id": "roborio",
+            "text": {
+              "en": "roboRIO",
+              "tr": "roboRIO"
+            }
+          },
+          {
+            "id": "motor",
+            "text": {
+              "en": "motor controller",
+              "tr": "motor sürücü"
+            }
+          }
+        ],
+        "blanks": {
+          "first": [
+            "sb"
+          ],
+          "second": [
+            "breaker"
+          ],
+          "third": [
+            "pd"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "numbers",
+        "type": "fill-blanks",
+        "prompt": {
+          "en": "Fill in the numbers from the 2026 rules.",
+          "tr": "2026 kurallarındaki sayıları doldur."
+        },
+        "explanation": {
+          "en": "R609 requires 6 AWG copper wire or larger for the main power path and a single 120 A main breaker.",
+          "tr": "R609, ana güç hattı için 6 AWG veya daha kalın bakır kablo ve tek bir 120 A ana kesici ister."
+        },
+        "text": {
+          "en": "Main power wiring must be at least {{gauge}} AWG copper, and the main breaker is rated {{amps}} A.",
+          "tr": "Ana güç kablosu en az {{gauge}} AWG bakır olmalı; ana kesici ise {{amps}} A değerindedir."
+        },
+        "blanks": {
+          "gauge": [
+            "6"
+          ],
+          "amps": [
+            "120"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "breaker-location",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your team is choosing where to mount the main breaker. Which location follows R612?",
+          "tr": "Takımın ana kesicinin yerini seçiyor. Hangi konum R612'ye uyar?"
+        },
+        "explanation": {
+          "en": "The breaker must be quickly and safely reachable from outside the robot, away from moving parts. Labeling it helps field staff find it.",
+          "tr": "Kesici, robotun dışından hızlıca ve güvenle erişilebilir olmalı, hareketli parçalardan uzak durmalıdır. Etiketlemek, saha görevlilerinin onu bulmasına yardım eder."
+        },
+        "options": [
+          {
+            "id": "outside",
+            "text": {
+              "en": "On the top of the frame, reachable from outside, away from moving parts and clearly labeled",
+              "tr": "Şasinin üstünde, dışarıdan erişilebilir, hareketli parçalardan uzak ve açıkça etiketli"
+            }
+          },
+          {
+            "id": "panel",
+            "text": {
+              "en": "Inside the robot, behind a removable access panel",
+              "tr": "Robotun içinde, sökülebilir bir erişim kapağının arkasında"
+            },
+            "feedback": {
+              "en": "R612 gives \"covered by an access panel or door\" as an example of not quickly accessible.",
+              "tr": "R612, \"bir erişim kapağı veya kapıyla örtülü\" olmayı hızlı erişilemez örneği olarak verir."
+            }
+          },
+          {
+            "id": "intake",
+            "text": {
+              "en": "Right next to the intake rollers, where it is easy to see",
+              "tr": "Kolay görülsün diye intake silindirlerinin hemen yanında"
+            },
+            "feedback": {
+              "en": "Mounting on or right next to moving components is not considered safely accessible.",
+              "tr": "Hareketli parçaların üstüne veya hemen yanına takmak güvenli erişim sayılmaz."
+            }
+          }
+        ],
+        "correct": [
+          "outside"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Voltage and brownouts**\n\nWPILib gives these guidelines: a fully charged battery reads about 12.7–13.5 V with no load. If an idle robot shows 12.5 V, swap the battery and charge it before the match.\n\nVoltage drops while motors pull current. If it drops too far, the roboRIO enters **brownout**: it disables motor outputs to keep itself running, and the Driver Station shows \"Voltage Brownout\". The threshold is 6.3 V on the roboRIO 1.0; on the roboRIO 2.0 the default is 6.75 V and can be changed in code.",
+        "tr": "**Gerilim ve brownout**\n\nWPILib şu yönergeleri verir: tam dolu bir akü yüksüzken yaklaşık 12,7–13,5 V gösterir. Boşta duran robot 12,5 V gösteriyorsa maçtan önce aküyü değiştir ve şarj et.\n\nMotorlar akım çektikçe gerilim düşer. Çok düşerse roboRIO **brownout** durumuna geçer: kendisi çalışmaya devam edebilsin diye motor çıkışlarını kapatır ve Driver Station'da \"Voltage Brownout\" yazar. Eşik, roboRIO 1.0'da 6,3 V'tur; roboRIO 2.0'da varsayılan değer 6,75 V'tur ve kodla değiştirilebilir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "brownout",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "During a match, the Driver Station shows \"Voltage Brownout\" and the drivetrain stops for a moment, but the roboRIO keeps running. What happened?",
+          "tr": "Maç sırasında Driver Station \"Voltage Brownout\" gösteriyor ve sürüş sistemi bir anlığına duruyor, ama roboRIO çalışmaya devam ediyor. Ne oldu?"
+        },
+        "explanation": {
+          "en": "Battery voltage fell below the roboRIO brownout threshold, so the roboRIO disabled its outputs (including CAN motor controllers) to protect itself. A weak or low battery and high current draw make this more likely.",
+          "tr": "Akü gerilimi roboRIO brownout eşiğinin altına düştü; roboRIO da kendini korumak için çıkışlarını (CAN motor sürücüleri dahil) kapattı. Zayıf ya da boşalmış bir akü ve yüksek akım çekişi bunu daha olası kılar."
+        },
+        "options": [
+          {
+            "id": "brownout",
+            "text": {
+              "en": "Battery voltage dropped below the brownout threshold, so the roboRIO disabled its outputs",
+              "tr": "Akü gerilimi brownout eşiğinin altına düştü, roboRIO çıkışları kapattı"
+            }
+          },
+          {
+            "id": "breaker",
+            "text": {
+              "en": "The 120 A main breaker tripped",
+              "tr": "120 A ana kesici attı"
+            },
+            "feedback": {
+              "en": "If the main breaker tripped, power to the whole robot would be cut, including the roboRIO.",
+              "tr": "Ana kesici atsaydı roboRIO dahil bütün robotun gücü kesilirdi."
+            }
+          },
+          {
+            "id": "charged",
+            "text": {
+              "en": "The battery was overcharged",
+              "tr": "Akü fazla şarj edilmiş"
+            },
+            "feedback": {
+              "en": "A brownout is caused by voltage dropping too low, not by too much charge.",
+              "tr": "Brownout, gerilimin fazla düşmesinden kaynaklanır; fazla şarjdan değil."
+            }
+          }
+        ],
+        "correct": [
+          "brownout"
+        ]
+      }
+    }
+  ]
+}

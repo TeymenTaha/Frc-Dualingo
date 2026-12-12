@@ -5,6 +5,7 @@ import type { PrismaClient } from './lib/db.ts';
 import { authRoutes, DEFAULT_AUTH_RATE_LIMITS, type AuthRateLimits } from './modules/auth/routes.ts';
 import { healthRoutes } from './modules/health/routes.ts';
 import { learnRoutes } from './modules/learning/routes.ts';
+import { lessonRoutes } from './modules/lessons/routes.ts';
 import { trackRoutes } from './modules/tracks/routes.ts';
 import { userRoutes } from './modules/users/routes.ts';
 import { createRequireAuth, registerAuthentication } from './plugins/authentication.ts';
@@ -43,6 +44,7 @@ export function buildApp({ env, prisma, authRateLimits = DEFAULT_AUTH_RATE_LIMIT
       api.register(trackRoutes(prisma));
       api.register(userRoutes(prisma, requireAuth));
       api.register(learnRoutes(prisma, requireAuth));
+      api.register(lessonRoutes(prisma, requireAuth));
     },
     { prefix: '/api' },
   );

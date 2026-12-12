@@ -1,0 +1,317 @@
+{
+  "slug": "team-branding",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/about/policy/first-brand-guidelines.pdf",
+      "title": "FIRST Branding & Design Guidelines",
+      "accessed": "2026-12-12",
+      "version": "Accessed 2026"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/about/policy/ip-policy-trademarks-copyrighted-materials-first-lego.pdf",
+      "title": "Policy on the Use of FIRST Trademarks and Copyrighted Materials",
+      "accessed": "2026-12-12",
+      "version": "rev. 04/19/25"
+    },
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/awards",
+      "title": "Awards – FIRST Robotics Competition",
+      "accessed": "2026-12-12",
+      "version": "Accessed 2026"
+    },
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/team-management-resources",
+      "title": "Team Management Resources – FIRST Robotics Competition (Imagery Worksheet)",
+      "accessed": "2026-12-12",
+      "version": "Accessed 2026"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A team's **brand** is how people recognize it: the team number and name, the logo, colors, fonts and the overall look of the robot, shirts, pit and social media.\n\nFIRST treats this as part of the competition experience: the **Imagery Award** celebrates outstanding visual integration of the machine and the team's appearance. FIRST also links an **Imagery Worksheet** (from the Compass Alliance) in its team management resources to help teams define their identity.\n\nGeneral communication practice (not a FIRST rule): write your brand basics down in one shared place, such as the logo files, the exact color codes and the fonts, so every member creates matching materials.",
+        "tr": "Bir takımın **markası**, insanların onu nasıl tanıdığıdır: takım numarası ve adı, logo, renkler, yazı tipleri ve robotun, tişörtlerin, pit alanının ve sosyal medyanın genel görünümü.\n\nFIRST bunu yarışma deneyiminin bir parçası olarak görür: **Imagery Award**, robot ile takım görünümünün görsel olarak üstün biçimde bütünleşmesini ödüllendirir. FIRST ayrıca takım yönetimi kaynaklarında, takımların kimliklerini belirlemesine yardım eden bir **Imagery Worksheet** (Compass Alliance hazırlamıştır) paylaşır.\n\nGenel iletişim pratiği (FIRST kuralı değildir): markanın temel öğelerini (logo dosyaları, tam renk kodları ve yazı tipleri) ortak bir yerde yazılı tut; böylece her üye birbiriyle uyumlu materyaller hazırlar."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "consistency",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Two members made event posters: one uses your team's blue, the other uses a purple \"that looked nicer\". What is the best long-term fix?",
+          "tr": "İki üye etkinlik afişi hazırladı: biri takımın mavisini, diğeri \"daha güzel görünen\" bir mor kullandı. Uzun vadede en iyi çözüm hangisi?"
+        },
+        "explanation": {
+          "en": "A short shared brand guide (logo files, exact colors, fonts) prevents the problem from happening again. This is general communication practice.",
+          "tr": "Kısa ve ortak bir marka rehberi (logo dosyaları, tam renkler, yazı tipleri) sorunun tekrar yaşanmasını önler. Bu genel bir iletişim pratiğidir."
+        },
+        "options": [
+          {
+            "id": "guide",
+            "text": {
+              "en": "Create a shared brand guide with the logo files, exact color codes and fonts",
+              "tr": "Logo dosyalarını, tam renk kodlarını ve yazı tiplerini içeren ortak bir marka rehberi hazırlamak"
+            }
+          },
+          {
+            "id": "vote",
+            "text": {
+              "en": "Let each member choose the colors they like for each poster",
+              "tr": "Her üyenin her afiş için beğendiği renkleri seçmesine izin vermek"
+            },
+            "feedback": {
+              "en": "Changing colors every time makes the team harder to recognize.",
+              "tr": "Renkleri her seferinde değiştirmek takımı tanımayı zorlaştırır."
+            }
+          },
+          {
+            "id": "fix-once",
+            "text": {
+              "en": "Only fix this one poster",
+              "tr": "Yalnızca bu afişi düzeltmek"
+            },
+            "feedback": {
+              "en": "That fixes today, but the same problem will come back with the next design.",
+              "tr": "Bu bugünü kurtarır ama sorun bir sonraki tasarımda tekrar ortaya çıkar."
+            }
+          }
+        ],
+        "correct": [
+          "guide"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Using the FIRST name and logos**\n\nRegistered FIRST teams may use FIRST word marks and logos to identify their own team and activities, for example \"FIRST® Robotics Competition Wonderbots\", without asking FIRST for permission in advance.\n\nWhen you write the name in text:\n\n- FIRST is always in **capital letters and italics**, with no other characters such as periods.\n- Add the ® symbol after FIRST the first time it appears in a document.\n- Never use it in plural or possessive form (not \"FIRST's\"), and keep it separate from other words (not \"UtahFIRST\").\n\nUse FIRST logo files **as they are**: do not alter, recolor, rotate, stretch or crop them, and do not add your team name or any graphic to them.",
+        "tr": "**FIRST adını ve logolarını kullanmak**\n\nKayıtlı FIRST takımları, kendi takımlarını ve etkinliklerini tanıtmak için FIRST adını ve logolarını önceden FIRST'ten izin almadan kullanabilir; örneğin \"FIRST® Robotics Competition Wonderbots\".\n\nAdı metin içinde yazarken:\n\n- FIRST her zaman **büyük harflerle ve italik** yazılır; nokta gibi başka karakterler eklenmez.\n- Bir belgede ilk geçtiği yerde FIRST'ten sonra ® simgesi eklenir.\n- Çoğul veya iyelik ekiyle kullanılmaz (İngilizcede \"FIRST's\" yazılmaz) ve başka kelimelere bitiştirilmez (\"UtahFIRST\" yazılmaz).\n\nFIRST logo dosyalarını **olduğu gibi** kullan: değiştirme, yeniden renklendirme, döndürme, esnetme ya da kırpma; üzerlerine takım adını veya başka bir grafik ekleme."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "name-format",
+        "type": "fill-blanks",
+        "prompt": {
+          "en": "Complete the rule for writing the FIRST name in text.",
+          "tr": "FIRST adını metinde yazma kuralını tamamla."
+        },
+        "explanation": {
+          "en": "The brand guidelines ask for FIRST in capital letters and italics, with a superscript ® on first use in a document.",
+          "tr": "Marka rehberi, FIRST'ün büyük harf ve italik yazılmasını, bir belgede ilk kullanımda üst simge ® eklenmesini ister."
+        },
+        "text": {
+          "en": "On first use in a document, write FIRST followed by the {{symbol}} symbol, in capital letters and {{style}}.",
+          "tr": "Bir belgede ilk kullanımda FIRST'ü {{symbol}} simgesiyle, büyük harflerle ve {{style}} yaz."
+        },
+        "bank": [
+          {
+            "id": "reg",
+            "text": {
+              "en": "®",
+              "tr": "®"
+            }
+          },
+          {
+            "id": "tm",
+            "text": {
+              "en": "™",
+              "tr": "™"
+            }
+          },
+          {
+            "id": "copy",
+            "text": {
+              "en": "©",
+              "tr": "©"
+            }
+          },
+          {
+            "id": "italic",
+            "text": {
+              "en": "italics",
+              "tr": "italik"
+            }
+          },
+          {
+            "id": "bold",
+            "text": {
+              "en": "bold",
+              "tr": "kalın"
+            }
+          },
+          {
+            "id": "underline",
+            "text": {
+              "en": "underlined",
+              "tr": "altı çizili"
+            }
+          }
+        ],
+        "blanks": {
+          "symbol": [
+            "reg"
+          ],
+          "style": [
+            "italic"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "name-usage",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which phrases follow the FIRST trademark rules? (Imagine FIRST is in italics where it appears.)",
+          "tr": "Hangi ifadeler FIRST marka kurallarına uyuyor? (FIRST geçen yerlerde italik yazıldığını varsay.)"
+        },
+        "explanation": {
+          "en": "Use FIRST® as a separate word in capital letters. Possessive forms (\"FIRST's\"), joined words (\"IstanbulFIRST\") and lower-case versions (\"First\") break the rules.",
+          "tr": "FIRST® büyük harfle ve ayrı bir kelime olarak kullanılır. İyelik biçimleri (\"FIRST's\"), bitişik kelimeler (\"IstanbulFIRST\") ve küçük harfli yazımlar (\"First\") kurallara aykırıdır."
+        },
+        "options": [
+          {
+            "id": "ok",
+            "text": {
+              "en": "Team 6232 competes in FIRST® Robotics Competition.",
+              "tr": "6232 numaralı takım FIRST® Robotics Competition'da yarışıyor."
+            }
+          },
+          {
+            "id": "possessive",
+            "text": {
+              "en": "Join FIRST's newest team!",
+              "tr": "Join FIRST's newest team!"
+            },
+            "feedback": {
+              "en": "The policy forbids plural and possessive forms such as \"FIRST's\".",
+              "tr": "Politika \"FIRST's\" gibi çoğul ve iyelik biçimlerini yasaklar."
+            }
+          },
+          {
+            "id": "joined",
+            "text": {
+              "en": "IstanbulFIRST Robotics Club",
+              "tr": "IstanbulFIRST Robotik Kulübü"
+            },
+            "feedback": {
+              "en": "FIRST must be kept separate from other names, e.g. never \"UtahFIRST\".",
+              "tr": "FIRST başka isimlerden ayrı tutulmalıdır; örneğin \"UtahFIRST\" asla yazılmaz."
+            }
+          },
+          {
+            "id": "lower",
+            "text": {
+              "en": "We love First Robotics!",
+              "tr": "First Robotics'i seviyoruz!"
+            },
+            "feedback": {
+              "en": "FIRST must always appear in all capital letters.",
+              "tr": "FIRST her zaman tamamen büyük harfle yazılmalıdır."
+            }
+          }
+        ],
+        "correct": [
+          "ok"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "recolor",
+        "type": "true-false",
+        "prompt": {
+          "en": "Your team may recolor the FIRST logo to match your team colors on your shirts.",
+          "tr": "Takımın, tişörtlerde FIRST logosunu takım renklerine uyacak şekilde yeniden renklendirebilir."
+        },
+        "explanation": {
+          "en": "The brand guidelines say not to change the color of the logo or alter it in any way; use the official logo files as they are.",
+          "tr": "Marka rehberi logonun rengini değiştirmemeyi ve onu hiçbir şekilde bozmamayı söyler; resmî logo dosyaları olduğu gibi kullanılmalıdır."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "shirt",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "You are designing the team shirt and want both your logo and the FIRST logo on it. What is the correct approach?",
+          "tr": "Takım tişörtünü tasarlıyorsun ve üzerinde hem takım logonuzun hem de FIRST logosunun olmasını istiyorsun. Doğru yaklaşım hangisi?"
+        },
+        "explanation": {
+          "en": "Use the official FIRST logo file unchanged and keep it separate from your team logo. Adding your name to it, merging it into your logo or stretching it are all listed as incorrect usage.",
+          "tr": "Resmî FIRST logo dosyasını değiştirmeden kullan ve takım logonuzdan ayrı tut. Logoya ad eklemek, kendi logonla birleştirmek veya esnetmek hatalı kullanım olarak listelenir."
+        },
+        "options": [
+          {
+            "id": "separate",
+            "text": {
+              "en": "Place the official FIRST logo file unchanged, separate from your team logo",
+              "tr": "Resmî FIRST logo dosyasını değiştirmeden, takım logonuzdan ayrı yerleştirmek"
+            }
+          },
+          {
+            "id": "merge",
+            "text": {
+              "en": "Merge the FIRST logo into your team logo to make one emblem",
+              "tr": "Tek bir amblem olsun diye FIRST logosunu takım logonuzla birleştirmek"
+            },
+            "feedback": {
+              "en": "Do not add anything to the logo, such as your organization's name or graphics.",
+              "tr": "Logoya kurumunuzun adı ya da grafikler gibi hiçbir şey eklenmemeli."
+            }
+          },
+          {
+            "id": "stretch",
+            "text": {
+              "en": "Stretch the FIRST logo so it fills the width of the back",
+              "tr": "FIRST logosunu sırtın genişliğini dolduracak şekilde esnetmek"
+            },
+            "feedback": {
+              "en": "Always scale the logo proportionally; never distort it.",
+              "tr": "Logo her zaman orantılı ölçeklenmeli; asla bozulmamalı."
+            }
+          },
+          {
+            "id": "redraw",
+            "text": {
+              "en": "Redraw the logo by hand in your team's style",
+              "tr": "Logoyu takımınızın tarzında elle yeniden çizmek"
+            },
+            "feedback": {
+              "en": "Logo files should be used as they are.",
+              "tr": "Logo dosyaları olduğu gibi kullanılmalı."
+            }
+          }
+        ],
+        "correct": [
+          "separate"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "permission",
+        "type": "true-false",
+        "prompt": {
+          "en": "A registered team must ask FIRST for permission before writing \"FIRST® Robotics Competition\" in its own team name and materials.",
+          "tr": "Kayıtlı bir takım, kendi takım adında ve materyallerinde \"FIRST® Robotics Competition\" yazmadan önce FIRST'ten izin almak zorundadır."
+        },
+        "explanation": {
+          "en": "The policy lets registered teams use FIRST word marks and logos in connection with their own team names and activities without advance permission or notice.",
+          "tr": "Politika, kayıtlı takımların FIRST adını ve logolarını kendi takım adları ve etkinlikleriyle ilgili olarak önceden izin almadan ve bildirim yapmadan kullanmasına izin verir."
+        },
+        "answer": false
+      }
+    }
+  ]
+}

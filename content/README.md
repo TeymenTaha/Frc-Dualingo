@@ -7,6 +7,7 @@ Source of truth for tracks, paths, stages and lessons. Imported into the databas
 ```
 tracks/<track>/track.json         track metadata and ordered path slugs
 tracks/<track>/paths/<path>.json  path with stages and lesson outlines
+tracks/<track>/lessons/<lesson>.json  lesson body: sources, text blocks and exercises
 ```
 
 Rules (enforced by the importer):
@@ -16,4 +17,10 @@ Rules (enforced by the importer):
 - Every user-facing text has both `en` and `tr`.
 - `requires` lists path slugs (any track) that must be completed first. Omit it to require the
   previous path of the same track; use `[]` for no prerequisites. Cycles are rejected.
+- A lesson file must match a lesson outlined in a path of the same track. It needs at least one
+  `sources` entry, two blocks and one exercise; exercise `key`s are unique within the lesson and
+  identify the exercise (renaming one archives the old exercise).
+- Exercise shapes are defined in `packages/shared/src/exercises/types/<type>.ts`. Placeholders use
+  `{{id}}` and must appear exactly once in both locales.
+- Lessons without a content file are shown as "in preparation" and block progress past them.
 - Removing an item archives it instead of deleting it, so user progress is preserved.

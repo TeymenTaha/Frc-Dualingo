@@ -1,0 +1,293 @@
+{
+  "slug": "java-data-types",
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html",
+      "title": "Primitive Data Types – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/variablesummary.html",
+      "title": "Summary of Variables – The Java Tutorials",
+      "accessed": "2026-12-12",
+      "version": "Oracle Java Tutorials (written for JDK 8)"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Every variable has a **type** that decides what values it can hold. Java has eight **primitive** types; four types appear in almost all robot code:\n\n- `int`: whole numbers, 32-bit, from -2,147,483,648 to 2,147,483,647. Good for counts and IDs.\n- `double`: decimal numbers, 64-bit floating point. It is the usual choice for decimals such as distances and speeds.\n- `boolean`: only `true` or `false`. Good for flags like \"is the robot enabled?\".\n- `String`: text in double quotes. It is a class, **not** a primitive type.\n\nA single character (`char`) uses single quotes: `'A'`.",
+        "tr": "Her değişkenin, hangi değerleri tutabileceğini belirleyen bir **tipi** vardır. Java'da sekiz **ilkel (primitive)** tip bulunur; robot kodlarının neredeyse hepsinde dört tip görürsün:\n\n- `int`: tam sayılar, 32 bit; -2.147.483.648 ile 2.147.483.647 arası. Sayaçlar ve kimlik numaraları için uygundur.\n- `double`: ondalıklı sayılar, 64 bit kayan nokta. Mesafe ve hız gibi ondalıklı değerler için olağan seçimdir.\n- `boolean`: yalnızca `true` ya da `false`. \"Robot etkin mi?\" gibi bayraklar için uygundur.\n- `String`: çift tırnak içinde metin. Bir sınıftır, ilkel tip **değildir**.\n\nTek bir karakter (`char`) tek tırnakla yazılır: `'A'`."
+      },
+      "code": "int teamNumber = 6232;\ndouble wheelDiameterMeters = 0.1524;\nboolean isEnabled = false;\nString robotName = \"Atlas\";\nchar grade = 'A';"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "match-literals",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each value to the type that holds it.",
+          "tr": "Her değeri, onu tutan tiple eşleştir."
+        },
+        "explanation": {
+          "en": "Whole numbers are `int`, numbers with a decimal point are `double`, `true`/`false` are `boolean`, double quotes make a `String` and single quotes a `char`.",
+          "tr": "Tam sayılar `int`, ondalık noktalı sayılar `double`, `true`/`false` `boolean`dır; çift tırnak `String`, tek tırnak `char` oluşturur."
+        },
+        "pairs": [
+          {
+            "id": "int",
+            "left": {
+              "en": "`42`",
+              "tr": "`42`"
+            },
+            "right": {
+              "en": "`int`",
+              "tr": "`int`"
+            }
+          },
+          {
+            "id": "double",
+            "left": {
+              "en": "`0.75`",
+              "tr": "`0.75`"
+            },
+            "right": {
+              "en": "`double`",
+              "tr": "`double`"
+            }
+          },
+          {
+            "id": "boolean",
+            "left": {
+              "en": "`true`",
+              "tr": "`true`"
+            },
+            "right": {
+              "en": "`boolean`",
+              "tr": "`boolean`"
+            }
+          },
+          {
+            "id": "string",
+            "left": {
+              "en": "`\"Ready\"`",
+              "tr": "`\"Ready\"`"
+            },
+            "right": {
+              "en": "`String`",
+              "tr": "`String`"
+            }
+          },
+          {
+            "id": "char",
+            "left": {
+              "en": "`'R'`",
+              "tr": "`'R'`"
+            },
+            "right": {
+              "en": "`char`",
+              "tr": "`char`"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pick-type",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "You need to store a wheel diameter of 0.1524 meters. Which type fits best?",
+          "tr": "0,1524 metrelik bir tekerlek çapını saklaman gerekiyor. En uygun tip hangisi?"
+        },
+        "explanation": {
+          "en": "The value has a fractional part, and `double` is the usual type for decimal values.",
+          "tr": "Değerin ondalık kısmı var ve ondalıklı değerler için olağan tip `double`dır."
+        },
+        "options": [
+          {
+            "id": "double",
+            "text": {
+              "en": "`double`",
+              "tr": "`double`"
+            }
+          },
+          {
+            "id": "int",
+            "text": {
+              "en": "`int`",
+              "tr": "`int`"
+            },
+            "feedback": {
+              "en": "An int holds only whole numbers; the fractional part would be lost.",
+              "tr": "int yalnızca tam sayı tutar; ondalık kısım kaybolur."
+            }
+          },
+          {
+            "id": "boolean",
+            "text": {
+              "en": "`boolean`",
+              "tr": "`boolean`"
+            },
+            "feedback": {
+              "en": "A boolean holds only true or false.",
+              "tr": "boolean yalnızca true ya da false tutar."
+            }
+          },
+          {
+            "id": "string",
+            "text": {
+              "en": "`String`",
+              "tr": "`String`"
+            },
+            "feedback": {
+              "en": "A String stores text; you could not do math with it directly.",
+              "tr": "String metin saklar; onunla doğrudan hesap yapamazsın."
+            }
+          }
+        ],
+        "correct": [
+          "double"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "bit-sizes",
+        "type": "fill-blanks",
+        "prompt": {
+          "en": "Fill in the sizes.",
+          "tr": "Boyutları doldur."
+        },
+        "explanation": {
+          "en": "An `int` is a 32-bit signed integer and a `double` is a 64-bit floating-point number.",
+          "tr": "`int` 32 bitlik işaretli bir tam sayıdır, `double` ise 64 bitlik bir kayan nokta sayısıdır."
+        },
+        "text": {
+          "en": "An int uses {{int-bits}} bits and a double uses {{double-bits}} bits.",
+          "tr": "Bir int {{int-bits}} bit, bir double ise {{double-bits}} bit kullanır."
+        },
+        "blanks": {
+          "int-bits": [
+            "32"
+          ],
+          "double-bits": [
+            "64"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "declare-types",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Choose the right type for each variable.",
+          "tr": "Her değişken için doğru tipi seç."
+        },
+        "explanation": {
+          "en": "6232 is a whole number (`int`), 8.45 is a decimal (`double`), `true` is a `boolean` and text in double quotes is a `String`. A `float` would need an `f` suffix (8.45f), because a decimal literal is a double by default.",
+          "tr": "6232 tam sayıdır (`int`), 8.45 ondalıklıdır (`double`), `true` bir `boolean`dır, çift tırnaklı metin ise `String`tir. `float` için sonda `f` gerekir (8.45f), çünkü ondalıklı bir sabit varsayılan olarak double sayılır."
+        },
+        "code": "{{a}} teamNumber = 6232;\n{{b}} gearRatio = 8.45;\n{{c}} isRedAlliance = true;\n{{d}} robotName = \"Atlas\";",
+        "bank": [
+          "int",
+          "double",
+          "boolean",
+          "String",
+          "char",
+          "float"
+        ],
+        "blanks": {
+          "a": [
+            "int"
+          ],
+          "b": [
+            "double"
+          ],
+          "c": [
+            "boolean"
+          ],
+          "d": [
+            "String"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "boolean-error",
+        "type": "error-detection",
+        "prompt": {
+          "en": "One line has a type error. Find it.",
+          "tr": "Bir satırda tip hatası var. Bul."
+        },
+        "explanation": {
+          "en": "A `boolean` can only hold `true` or `false`. `\"true\"` in quotes is a String, so line 3 does not compile. Write `boolean isEnabled = true;`.",
+          "tr": "`boolean` yalnızca `true` ya da `false` tutabilir. Tırnak içindeki `\"true\"` bir String olduğundan 3. satır derlenmez. Doğrusu `boolean isEnabled = true;`."
+        },
+        "code": "int teamNumber = 6232;\ndouble wheelDiameter = 0.1524;\nboolean isEnabled = \"true\";\nString robotName = \"Atlas\";",
+        "errorLines": [
+          3
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "quotes",
+              "text": {
+                "en": "A boolean holds true/false, not text in quotes",
+                "tr": "boolean, tırnaklı metin değil true/false tutar"
+              }
+            },
+            {
+              "id": "string-case",
+              "text": {
+                "en": "`String` should be written `string`",
+                "tr": "`String`, `string` diye yazılmalı"
+              },
+              "feedback": {
+                "en": "`String` is a class name and is written with a capital S.",
+                "tr": "`String` bir sınıf adıdır ve büyük S ile yazılır."
+              }
+            },
+            {
+              "id": "decimal",
+              "text": {
+                "en": "0.1524 needs an f at the end",
+                "tr": "0.1524 sonuna f gerekir"
+              },
+              "feedback": {
+                "en": "That is only needed for float; a decimal literal is already a double.",
+                "tr": "Bu yalnızca float için gerekir; ondalıklı sabit zaten double sayılır."
+              }
+            }
+          ],
+          "correct": "quotes"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "string-primitive",
+        "type": "true-false",
+        "prompt": {
+          "en": "`String` is one of the eight primitive types in Java.",
+          "tr": "`String`, Java'daki sekiz ilkel tipten biridir."
+        },
+        "explanation": {
+          "en": "The eight primitives are byte, short, int, long, float, double, boolean and char. `String` is a class (`java.lang.String`).",
+          "tr": "Sekiz ilkel tip byte, short, int, long, float, double, boolean ve char'dır. `String` bir sınıftır (`java.lang.String`)."
+        },
+        "answer": false
+      }
+    }
+  ]
+}

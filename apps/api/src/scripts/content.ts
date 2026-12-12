@@ -21,14 +21,18 @@ async function main(command: string | undefined): Promise<void> {
   const root = process.env['CONTENT_DIR'] ?? DEFAULT_CONTENT_DIR;
   const content = resolveContent(await loadContent(root));
   const lessons = content.paths.flatMap((path) => path.stages).flatMap((stage) => stage.lessons).length;
-  console.log(`Content OK: ${content.tracks.length} tracks, ${content.paths.length} paths, ${lessons} lessons.`);
+  const exercises = content.lessonFiles.flatMap((file) => file.blocks.filter((block) => block.kind === 'exercise')).length;
+  console.log(
+    `Content OK: ${content.tracks.length} tracks, ${content.paths.length} paths, ${lessons} lessons ` +
+      `(${content.lessonFiles.length} with content, ${exercises} exercises).`,
+  );
   if (command === 'check') return;
 
   const prisma = createPrismaClient(loadEnv().DATABASE_URL);
   try {
     const summary = await importContent(prisma, content);
     console.log(
-      `Imported. Archived: ${summary.archived.paths} paths, ${summary.archived.stages} stages, ${summary.archived.lessons} lessons.`,
+      `Imported. Archived: ${summary.archived.paths} paths, ${summary.archived.stages} stages, ${summary.archived.lessons} lessons, ${summary.archived.exercises} exercises.`,
     );
   } finally {
     await prisma.$disconnect();

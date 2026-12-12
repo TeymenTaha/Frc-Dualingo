@@ -1,5 +1,6 @@
 import {
   localizedTextSchema,
+  type ProgressStatus,
   type LearnTrackDto,
   type LessonNodeDto,
   type PathDetailDto,
@@ -24,7 +25,20 @@ async function loadActivePaths(db: Db) {
       stages: {
         where: { archivedAt: null },
         orderBy: { sortOrder: 'asc' },
-        include: { lessons: { where: { archivedAt: null }, orderBy: { sortOrder: 'asc' } } },
+        include: {
+          lessons: {
+            where: { archivedAt: null },
+            orderBy: { sortOrder: 'asc' },
+            select: {
+              id: true,
+              slug: true,
+              title: true,
+              description: true,
+              // Lessons with active exercises have a playable body (the importer writes both together).
+              _count: { select: { exercises: { where: { archivedAt: null } } } },
+            },
+          },
+        },
       },
     },
   });
@@ -92,7 +106,7 @@ function toPathSummary(state: LearningState, path: LoadedPath): PathSummaryDto {
 }
 
 /** Learning is limited to the tracks the user has selected. */
-async function assertTrackSelected(db: Db, userId: string, trackSlug: string): Promise<void> {
+export async function assertTrackSelected(db: Db, userId: string, trackSlug: string): Promise<void> {
   const selected = await db.userTrack.findFirst({ where: { userId, track: { slug: trackSlug } }, select: { trackId: true } });
   if (!selected) throw new AppError('FORBIDDEN', 'Track is not selected');
 }
@@ -127,9 +141,20 @@ export async function getPathDetail(db: Db, userId: string, pathSlug: string): P
           title: localized(lesson.title),
           description: localized(lesson.description),
           status: progress.lessonStatuses.get(lesson.id) ?? 'locked',
+          ready: lesson._count.exercises > 0,
         }),
       ),
     }),
   );
   return { ...toPathSummary(state, path), stages };
+}
+
+/** Server-side unlock status of one lesson for a user (null if it is not part of active content). */
+export async function getLessonStatus(db: Db, userId: string, lessonId: string): Promise<ProgressStatus | null> {
+  const state = await loadLearningState(db, userId);
+  for (const progress of state.progress.values()) {
+    const status = progress.lessonStatuses.get(lessonId);
+    if (status) return status;
+  }
+  return null;
 }
