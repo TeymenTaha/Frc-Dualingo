@@ -1,0 +1,46 @@
+{
+  "slug": "proportional-gain",
+  "track": "software",
+  "title": {
+    "en": "Proportional gain (kP)",
+    "tr": "Oransal kazanç (kP)"
+  },
+  "summary": {
+    "en": "The PID gain that multiplies the current error.",
+    "tr": "O anki hatayı çarpan PID kazancı."
+  },
+  "detail": {
+    "en": "P output = kP × error. WPILib describes it as a software spring: a bigger error pulls harder. Near the setpoint the pull becomes small, which can leave steady-state error. Its unit is output per unit of error, e.g. volts per meter.",
+    "tr": "P çıkışı = kP × hata. WPILib bunu yazılımla yapılmış bir yay olarak anlatır: hata büyüdükçe daha güçlü çeker. Setpoint'e yakınken çekiş küçülür; bu da kalıcı hata bırakabilir. Birimi, hata birimi başına çıkıştır; örneğin volt/metre."
+  },
+  "usage": {
+    "en": "Raise kP until a setpoint jump gives a sharp response. If the mechanism oscillates around the setpoint, reduce kP (WPILib turret tuning guide).",
+    "tr": "Setpoint'teki ani bir değişim keskin bir tepki verene kadar kP'yi artır. Mekanizma setpoint etrafında salınıyorsa kP'yi düşür (WPILib taret ayar rehberi)."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "kP = 4.0 V/m, error 0.5 m → 2.0 V.",
+        "tr": "kP = 4,0 V/m, hata 0,5 m → 2,0 V."
+      }
+    }
+  ],
+  "related": [
+    "pid-controller",
+    "derivative-term"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-pid.html",
+      "title": "Introduction to PID",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-turret.html",
+      "title": "Tuning a Turret Position Controller",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

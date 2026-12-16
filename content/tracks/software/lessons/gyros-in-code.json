@@ -1,0 +1,358 @@
+{
+  "slug": "gyros-in-code",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/sensors/gyros-software.html",
+      "title": "Gyroscopes - Software",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/basic-programming/coordinate-system.html",
+      "title": "Coordinate System",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/ADXRS450_Gyro.html",
+      "title": "ADXRS450_Gyro (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/core/CorePigeon2.html",
+      "title": "CorePigeon2 (Phoenix 6 Java API)",
+      "version": "CTRE Phoenix 6 26.3.1",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A [[concept:gyroscope|gyroscope]] (gyro) measures how fast the robot is rotating. The angle is found by adding up (integrating) that rate over time, so:\n\n- The angle is relative to a zero set at power-on or by a zeroing call such as `reset()`.\n- Small errors add up as **drift** over a match.\n- **Calibration** must happen while the robot is completely still; WPILib calls this crucial.\n\nThe robot's [[concept:robot-heading|heading]] is the direction it faces on the field, and most drive code depends on it.",
+        "tr": "[[concept:gyroscope|Jiroskop]] (gyro), robotun ne kadar hızlı döndüğünü ölçer. Açı, bu hızın zaman içinde toplanmasıyla (integral alınarak) bulunur; bu yüzden:\n\n- Açı, açılışta ya da `reset()` gibi bir sıfırlama çağrısıyla belirlenen sıfıra göre bağıldır.\n- Küçük hatalar maç boyunca birikerek **drift**'e (kaymaya) dönüşür.\n- **Kalibrasyon**, robot tamamen hareketsizken yapılmalıdır; WPILib bunu kritik olarak tanımlar.\n\nRobotun [[concept:robot-heading|yönü (heading)]], sahada baktığı yöndür ve sürüş kodunun büyük kısmı ona dayanır."
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "WPILib's `ADXRS450_Gyro` (WPILib 2026) shows a trap you will meet with many gyros: two methods with **opposite signs**.\n\n- `getAngle()`: degrees, **clockwise positive**, continuous (it goes from 360 to 361, it does not wrap to 0).\n- `getRate()`: degrees per second, clockwise positive.\n- `getRotation2d()`: a `Rotation2d`, **counterclockwise positive**, also continuous.\n\nWPILib's coordinate system uses **counterclockwise positive** rotation, and classes such as odometry expect it. Some IMUs (the docs name the navX) report clockwise positive, so read the vendor docs and verify. With a CTRE Pigeon 2 (Phoenix 6 26.x), `getYaw()` returns the yaw in degrees.",
+        "tr": "WPILib'in `ADXRS450_Gyro` sınıfı (WPILib 2026), birçok gyro'da karşılaşacağın bir tuzağı gösterir: **zıt işaretli** iki metot.\n\n- `getAngle()`: derece, **saat yönü pozitif**, süreklidir (360'tan 361'e geçer, 0'a dönmez).\n- `getRate()`: derece/saniye, saat yönü pozitif.\n- `getRotation2d()`: bir `Rotation2d`, **saat yönünün tersi pozitif**, bu da süreklidir.\n\nWPILib koordinat sistemi **saat yönünün tersini (CCW) pozitif** kabul eder; odometri gibi sınıflar da bunu bekler. Bazı IMU'lar (belgeler navX'i örnek verir) saat yönünü pozitif kabul eder; bu yüzden üretici belgelerini oku ve doğrula. CTRE Pigeon 2 (Phoenix 6 26.x) kullanıyorsan `getYaw()` yaw açısını derece olarak döndürür."
+      },
+      "code": "// WPILib 2026\nprivate final ADXRS450_Gyro gyro = new ADXRS450_Gyro(); // onboard SPI port\n\npublic Rotation2d getHeading() {\n    return gyro.getRotation2d(); // CCW positive, as WPILib expects\n}\n\npublic void zeroHeading() {\n    gyro.reset();\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "continuous-angle",
+        "type": "true-false",
+        "prompt": {
+          "en": "When the robot spins one and a half turns clockwise from zero, `ADXRS450_Gyro.getAngle()` reads 180°, because the angle wraps back to 0 after 360°.",
+          "tr": "Robot sıfırdan saat yönünde bir buçuk tur dönünce `ADXRS450_Gyro.getAngle()` 180° gösterir, çünkü açı 360°'den sonra 0'a döner."
+        },
+        "explanation": {
+          "en": "The angle is continuous: the Javadoc says it continues from 360 to 361 degrees. After one and a half clockwise turns it reads 540°.",
+          "tr": "Açı süreklidir: Javadoc, 360'tan 361 dereceye devam ettiğini söyler. Saat yönünde bir buçuk turdan sonra 540° gösterir."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "calibrate-still",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your team's heading is wrong from the very start of every match, and it slowly gets worse. The code calibrates the gyro when the robot program starts. What is the most likely cause?",
+          "tr": "Takımının heading değeri her maçın en başından yanlış ve giderek kötüleşiyor. Kod, gyro'yu robot programı başlarken kalibre ediyor. En olası neden nedir?"
+        },
+        "explanation": {
+          "en": "Calibration measures the gyro's output at rest to find its center value. If the robot is moved (for example, carried onto the field) while this happens, that motion is treated as \"zero\" and the integrated angle drifts.",
+          "tr": "Kalibrasyon, gyro'nun durağan haldeki çıkışını ölçerek merkez değerini bulur. Bu sırada robot hareket ettirilirse (örneğin sahaya taşınırken), bu hareket \"sıfır\" kabul edilir ve integrali alınan açı kayar."
+        },
+        "hint": {
+          "en": "What must be true about the robot while calibrating?",
+          "tr": "Kalibrasyon sırasında robotla ilgili ne doğru olmalı?"
+        },
+        "options": [
+          {
+            "id": "moving",
+            "text": {
+              "en": "The robot is moved while the gyro calibrates",
+              "tr": "Gyro kalibre olurken robot hareket ettiriliyor"
+            }
+          },
+          {
+            "id": "ccw",
+            "text": {
+              "en": "The code uses getRotation2d() instead of getAngle()",
+              "tr": "Kod getAngle() yerine getRotation2d() kullanıyor"
+            },
+            "feedback": {
+              "en": "That only changes the sign convention; it does not cause drift from the start.",
+              "tr": "Bu yalnızca işaret kuralını değiştirir; baştan itibaren kaymaya yol açmaz."
+            }
+          },
+          {
+            "id": "reset",
+            "text": {
+              "en": "The code calls reset() at the start of autonomous",
+              "tr": "Kod otonomun başında reset() çağırıyor"
+            },
+            "feedback": {
+              "en": "Zeroing at a known starting position is normal and useful.",
+              "tr": "Bilinen bir başlangıç konumunda sıfırlamak normal ve faydalıdır."
+            }
+          },
+          {
+            "id": "continuous",
+            "text": {
+              "en": "The angle is continuous and goes past 360°",
+              "tr": "Açı süreklidir ve 360°'yi geçer"
+            },
+            "feedback": {
+              "en": "Continuous angles are expected behavior, not an error source.",
+              "tr": "Sürekli açı beklenen bir davranıştır, hata kaynağı değildir."
+            }
+          }
+        ],
+        "correct": [
+          "moving"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "sign-convention",
+        "type": "numeric",
+        "prompt": {
+          "en": "A robot starts at 0° after `reset()`. It turns 30° counterclockwise, then 120° clockwise. What does `gyro.getRotation2d().getDegrees()` return?",
+          "tr": "Bir robot `reset()` sonrasında 0°'de başlıyor. Önce saat yönünün tersine 30°, sonra saat yönünde 120° dönüyor. `gyro.getRotation2d().getDegrees()` ne döndürür?"
+        },
+        "explanation": {
+          "en": "`getRotation2d()` is counterclockwise positive: +30° then −120° gives −90°.",
+          "tr": "`getRotation2d()` saat yönünün tersini pozitif kabul eder: +30° sonra −120°, toplam −90° eder."
+        },
+        "hint": {
+          "en": "Decide which direction is positive for getRotation2d() first.",
+          "tr": "Önce getRotation2d() için hangi yönün pozitif olduğuna karar ver."
+        },
+        "answer": -90,
+        "tolerance": 0.5,
+        "unit": {
+          "en": "°",
+          "tr": "°"
+        },
+        "commonMistakes": [
+          {
+            "value": 90,
+            "feedback": {
+              "en": "That is the clockwise-positive value that `getAngle()` would report. `getRotation2d()` is counterclockwise positive.",
+              "tr": "Bu, `getAngle()`'ın vereceği saat yönü pozitif değerdir. `getRotation2d()` ise saat yönünün tersini pozitif kabul eder."
+            }
+          },
+          {
+            "value": 150,
+            "feedback": {
+              "en": "Turning in opposite directions partly cancels out; subtract the clockwise turn.",
+              "tr": "Zıt yönlerdeki dönüşler birbirini kısmen götürür; saat yönündeki dönüşü çıkar."
+            }
+          },
+          {
+            "value": 270,
+            "feedback": {
+              "en": "The value is continuous and is not wrapped into 0–360°.",
+              "tr": "Değer süreklidir ve 0–360° aralığına sarılmaz."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Because the heading is continuous, 370° and 10° point the same way. When you need a value in 0–360°, wrap it yourself. Careful: Java's [[concept:remainder-operator|`%` operator]] keeps the sign of the left side (`-90.0 % 360.0` is `-90.0`), so add 360 and take the remainder again.",
+        "tr": "Heading sürekli olduğu için 370° ile 10° aynı yönü gösterir. 0–360° arasında bir değer gerekiyorsa sarmayı kendin yaparsın. Dikkat: Java'nın [[concept:remainder-operator|`%` operatörü]] sol tarafın işaretini korur (`-90.0 % 360.0` sonucu `-90.0`dır); bu yüzden 360 ekleyip kalanı yeniden al."
+      },
+      "code": "double wrapped = ((angle % 360.0) + 360.0) % 360.0;"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "wrap-heading",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "What does this print?",
+          "tr": "Bu kod ne yazdırır?"
+        },
+        "explanation": {
+          "en": "370 % 360 = 10, +360 = 370, % 360 = 10.0. −90 % 360 = −90 (Java keeps the sign), +360 = 270, % 360 = 270.0. 720 % 360 = 0, +360 = 360, % 360 = 0.0.",
+          "tr": "370 % 360 = 10, +360 = 370, % 360 = 10.0. −90 % 360 = −90 (Java işareti korur), +360 = 270, % 360 = 270.0. 720 % 360 = 0, +360 = 360, % 360 = 0.0."
+        },
+        "code": "double[] angles = {370.0, -90.0, 720.0};\nfor (double angle : angles) {\n    double wrapped = ((angle % 360.0) + 360.0) % 360.0;\n    System.out.println(wrapped);\n}",
+        "options": [
+          {
+            "id": "correct",
+            "output": "10.0\n270.0\n0.0"
+          },
+          {
+            "id": "neg",
+            "output": "10.0\n-90.0\n0.0",
+            "feedback": {
+              "en": "Adding 360 before the second `%` turns −90 into 270.",
+              "tr": "İkinci `%` işleminden önce 360 eklemek −90'ı 270'e çevirir."
+            }
+          },
+          {
+            "id": "pos90",
+            "output": "10.0\n90.0\n0.0",
+            "feedback": {
+              "en": "−90° and 90° point in different directions; wrapping must not drop the sign information.",
+              "tr": "−90° ve 90° farklı yönleri gösterir; sarma işlemi işaret bilgisini kaybetmemeli."
+            }
+          },
+          {
+            "id": "same",
+            "output": "370.0\n-90.0\n720.0",
+            "feedback": {
+              "en": "`%` returns the remainder after division, so the values change.",
+              "tr": "`%` bölmeden kalanı döndürür; bu yüzden değerler değişir."
+            }
+          }
+        ],
+        "correct": "correct"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "wrong-sign-heading",
+        "type": "error-detection",
+        "prompt": {
+          "en": "This code compiles, but the robot's position estimate turns the wrong way whenever the robot turns. Find the faulty line.",
+          "tr": "Bu kod derleniyor ama robot her döndüğünde konum tahmini ters yöne dönüyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "Line 4 builds a `Rotation2d` from `getAngle()`, which is clockwise positive. WPILib geometry and odometry use counterclockwise positive, so every turn is mirrored. Use `gyro.getRotation2d()`.",
+          "tr": "4. satır, saat yönü pozitif olan `getAngle()` değerinden bir `Rotation2d` oluşturuyor. WPILib geometri ve odometri sınıfları saat yönünün tersini pozitif kabul eder; bu yüzden her dönüş ayna görüntüsü gibi ters çıkar. `gyro.getRotation2d()` kullanılmalı."
+        },
+        "hint": {
+          "en": "Check which direction each gyro method treats as positive.",
+          "tr": "Her gyro metodunun hangi yönü pozitif saydığını kontrol et."
+        },
+        "code": "private final ADXRS450_Gyro gyro = new ADXRS450_Gyro();\n\npublic Rotation2d getHeading() {\n    return Rotation2d.fromDegrees(gyro.getAngle());\n}",
+        "errorLines": [
+          4
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "cw",
+              "text": {
+                "en": "getAngle() is clockwise positive, but WPILib expects counterclockwise positive",
+                "tr": "getAngle() saat yönü pozitif, ama WPILib saat yönünün tersini pozitif bekler"
+              }
+            },
+            {
+              "id": "radians",
+              "text": {
+                "en": "getAngle() returns radians, so fromDegrees is wrong",
+                "tr": "getAngle() radyan döndürür, bu yüzden fromDegrees yanlış"
+              },
+              "feedback": {
+                "en": "`getAngle()` returns degrees, so `fromDegrees` is the right unit; the sign is the problem.",
+                "tr": "`getAngle()` derece döndürür; `fromDegrees` doğru birimdir. Sorun işarettir."
+              }
+            },
+            {
+              "id": "wrap",
+              "text": {
+                "en": "The angle must be wrapped to 0–360° first",
+                "tr": "Açı önce 0–360° aralığına sarılmalı"
+              },
+              "feedback": {
+                "en": "`Rotation2d` handles any angle; wrapping would not fix the mirrored turns.",
+                "tr": "`Rotation2d` her açıyla çalışır; sarmak ters dönen yönü düzeltmez."
+              }
+            }
+          ],
+          "correct": "cw"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "gyro-methods",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each `ADXRS450_Gyro` method (WPILib 2026) with what it does.",
+          "tr": "Her `ADXRS450_Gyro` metodunu (WPILib 2026) yaptığı işle eşleştir."
+        },
+        "explanation": {
+          "en": "`getAngle()` and `getRate()` are clockwise positive; `getRotation2d()` is counterclockwise positive; `reset()` zeroes the heading; `calibrate()` finds the center value and needs a stationary robot.",
+          "tr": "`getAngle()` ve `getRate()` saat yönü pozitiftir; `getRotation2d()` saat yönünün tersi pozitiftir; `reset()` heading'i sıfırlar; `calibrate()` merkez değerini bulur ve robotun hareketsiz olmasını gerektirir."
+        },
+        "pairs": [
+          {
+            "id": "angle",
+            "left": {
+              "en": "`getAngle()`",
+              "tr": "`getAngle()`"
+            },
+            "right": {
+              "en": "Heading in degrees, clockwise positive",
+              "tr": "Derece cinsinden heading, saat yönü pozitif"
+            }
+          },
+          {
+            "id": "rate",
+            "left": {
+              "en": "`getRate()`",
+              "tr": "`getRate()`"
+            },
+            "right": {
+              "en": "Turn speed in degrees per second",
+              "tr": "Derece/saniye cinsinden dönüş hızı"
+            }
+          },
+          {
+            "id": "rot",
+            "left": {
+              "en": "`getRotation2d()`",
+              "tr": "`getRotation2d()`"
+            },
+            "right": {
+              "en": "Heading as a Rotation2d, counterclockwise positive",
+              "tr": "Rotation2d olarak heading, saat yönünün tersi pozitif"
+            }
+          },
+          {
+            "id": "reset",
+            "left": {
+              "en": "`reset()`",
+              "tr": "`reset()`"
+            },
+            "right": {
+              "en": "Sets the current heading to zero",
+              "tr": "Mevcut heading'i sıfır yapar"
+            }
+          },
+          {
+            "id": "cal",
+            "left": {
+              "en": "`calibrate()`",
+              "tr": "`calibrate()`"
+            },
+            "right": {
+              "en": "Measures the center value while the robot is still",
+              "tr": "Robot hareketsizken merkez değerini ölçer"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

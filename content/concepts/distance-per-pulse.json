@@ -1,0 +1,52 @@
+{
+  "slug": "distance-per-pulse",
+  "track": "software",
+  "title": {
+    "en": "Distance per pulse",
+    "tr": "Pulse başına mesafe"
+  },
+  "summary": {
+    "en": "The scale that turns encoder pulses into a real distance such as meters.",
+    "tr": "Encoder pulse'larını metre gibi gerçek bir mesafeye çeviren ölçek."
+  },
+  "detail": {
+    "en": "For an encoder on a wheel shaft: distance per pulse = π × wheel diameter ÷ pulses per revolution. If the encoder is on the motor side of a gearbox, also divide by the gear reduction.\n\nThe WPILib `Encoder` Javadoc says not to include the decoding type (1X/2X/4X) in this value; the class handles it.",
+    "tr": "Tekerlek milindeki bir encoder için: pulse başına mesafe = π × tekerlek çapı ÷ tur başına pulse. Encoder dişli kutusunun motor tarafındaysa dişli oranına da bölünür.\n\nWPILib `Encoder` Javadoc'u, çözümleme tipinin (1X/2X/4X) bu değere katılmamasını söyler; sınıf bunu kendisi halleder."
+  },
+  "usage": {
+    "en": "Set it once in the subsystem constructor with `setDistancePerPulse()`. After that `getDistance()` and `getRate()` return your unit (meters and meters per second). Use SI units, because WPILib's math classes do.",
+    "tr": "Subsystem'in yapıcısında `setDistancePerPulse()` ile bir kez ayarlanır. Sonra `getDistance()` ve `getRate()` senin biriminde (metre ve metre/saniye) değer döndürür. WPILib'in matematik sınıfları SI kullandığı için SI birimleri kullan."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "4 in (0.1016 m) wheel, 360 pulses per revolution: 0.3192 m ÷ 360 ≈ 0.000887 m per pulse.",
+        "tr": "4 inç (0,1016 m) tekerlek, tur başına 360 pulse: 0,3192 m ÷ 360 ≈ 0,000887 m/pulse."
+      },
+      "code": "encoder.setDistancePerPulse(Math.PI * 0.1016 / 360);"
+    }
+  ],
+  "related": [
+    "encoder"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/sensors/encoders-software.html",
+      "title": "Encoders - Software",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/Encoder.html",
+      "title": "Encoder (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/basic-programming/java-units.html",
+      "title": "The Java Units Library",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

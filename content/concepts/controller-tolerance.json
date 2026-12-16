@@ -1,0 +1,47 @@
+{
+  "slug": "controller-tolerance",
+  "track": "software",
+  "title": {
+    "en": "Controller tolerance",
+    "tr": "Kontrolcü toleransı"
+  },
+  "summary": {
+    "en": "How close to the setpoint counts as \"there\" for `atSetpoint()`.",
+    "tr": "`atSetpoint()` için setpoint'e ne kadar yakının \"ulaşıldı\" sayılacağı."
+  },
+  "detail": {
+    "en": "`PIDController.setTolerance(errorTolerance)` or `setTolerance(errorTolerance, errorDerivativeTolerance)` sets the limits. In WPILib 2026 the error tolerance defaults to 0.05 and the error-derivative tolerance to infinity. `atSetpoint()` returns false until at least one `calculate()` has run.",
+    "tr": "`PIDController.setTolerance(errorTolerance)` ya da `setTolerance(errorTolerance, errorDerivativeTolerance)` sınırları belirler. WPILib 2026'da hata toleransı varsayılan olarak 0,05, hata türevi toleransı ise sonsuzdur. En az bir `calculate()` çalışana kadar `atSetpoint()` false döndürür."
+  },
+  "usage": {
+    "en": "Use it to end commands (\"finished when the arm is at the setpoint\") and to wait before shooting. Choose a tolerance in the measurement's units; also set a derivative tolerance if the mechanism must be nearly stopped.",
+    "tr": "Komutları bitirmek (\"kol setpoint'e ulaşınca bitti\") ve atıştan önce beklemek için kullanılır. Toleransı ölçümün biriminde seç; mekanizmanın neredeyse durmuş olması gerekiyorsa türev toleransı da ayarla."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Within 2 cm and moving slower than 5 cm/s.",
+        "tr": "2 cm içinde ve 5 cm/s'den yavaş."
+      },
+      "code": "pid.setTolerance(0.02, 0.05);\nboolean ready = pid.atSetpoint();"
+    }
+  ],
+  "related": [
+    "pid-controller",
+    "setpoint"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/controllers/pidcontroller.html",
+      "title": "PID Control in WPILib",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/controller/PIDController.html",
+      "title": "PIDController (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

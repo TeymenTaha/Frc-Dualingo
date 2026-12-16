@@ -1,0 +1,400 @@
+{
+  "slug": "encoders-in-code",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/sensors/encoders-software.html",
+      "title": "Encoders - Software",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/sensors/encoders-hardware.html",
+      "title": "Encoders - Hardware",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/Encoder.html",
+      "title": "Encoder (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/basic-programming/java-units.html",
+      "title": "The Java Units Library",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/core/CoreTalonFX.html",
+      "title": "CoreTalonFX (Phoenix 6 Java API)",
+      "version": "CTRE Phoenix 6 26.3.1",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.revrobotics.com/revlib/spark/closed-loop/units",
+      "title": "Closed Loop Units - REVLib",
+      "version": "REVLib (docs.revrobotics.com, 2026 season)",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "An [[concept:encoder|encoder]] measures how far a shaft has turned. A quadrature encoder has two outputs, **A** and **B**, that produce square waves 90° out of phase. Which channel leads tells the code the direction of rotation.\n\nOne full period of both channels is one **pulse** (also called a cycle). It contains **4 edges**. WPILib's `Encoder` class counts edges on the [[concept:roborio|roboRIO]] DIO ports; with the default 4X decoding it uses every edge for precision, but distance is still calculated **per pulse**.",
+        "tr": "[[concept:encoder|Encoder]], bir milin ne kadar döndüğünü ölçer. Quadrature (dörtlü) encoder'ın **A** ve **B** adlı iki çıkışı vardır; ikisi de aralarında 90° faz farkı olan kare dalga üretir. Hangi kanalın önde olduğu, koda dönüş yönünü söyler.\n\nİki kanalın tam bir periyodu bir **pulse**'tur (darbe ya da cycle da denir) ve içinde **4 kenar (edge)** vardır. WPILib'in `Encoder` sınıfı bu kenarları [[concept:roborio|roboRIO]]'nun DIO portlarında sayar. Varsayılan 4X çözümleme hassasiyet için her kenarı kullanır, ama mesafe yine de **pulse başına** hesaplanır."
+      },
+      "image": {
+        "file": "encoders-in-code-quadrature.svg",
+        "alt": {
+          "en": "Two square waves labelled A and B. B rises a quarter period after A. A bracket marks one pulse that contains four edges, numbered 1 to 4. A note says that which channel leads decides the direction.",
+          "tr": "A ve B etiketli iki kare dalga. B, A'dan çeyrek periyot sonra yükseliyor. Bir köşeli işaret, 1'den 4'e numaralanmış dört kenarı içeren bir pulse'u gösteriyor. Bir not, hangi kanalın önde olduğunun yönü belirlediğini söylüyor."
+        },
+        "caption": {
+          "en": "One pulse (cycle) = 4 edges. The leading channel gives the direction.",
+          "tr": "Bir pulse (cycle) = 4 kenar. Önde olan kanal yönü verir."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "quadrature-direction",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Why does a quadrature encoder need two channels (A and B)?",
+          "tr": "Quadrature encoder neden iki kanala (A ve B) ihtiyaç duyar?"
+        },
+        "explanation": {
+          "en": "The two square waves are 90° out of phase. The channel that changes first (\"leads\") tells which way the shaft turns, so the count can go up or down.",
+          "tr": "İki kare dalga arasında 90° faz farkı vardır. Önce değişen (\"önde olan\") kanal milin hangi yöne döndüğünü söyler; böylece sayım artabilir ya da azalabilir."
+        },
+        "options": [
+          {
+            "id": "direction",
+            "text": {
+              "en": "Comparing which channel leads gives the direction of rotation",
+              "tr": "Hangi kanalın önde olduğuna bakarak dönüş yönü bulunur"
+            }
+          },
+          {
+            "id": "backup",
+            "text": {
+              "en": "B is a spare copy of A in case one wire breaks",
+              "tr": "B, bir kablo koparsa diye A'nın yedeğidir"
+            },
+            "feedback": {
+              "en": "B is not a copy: it is shifted by 90°, and that shift is what carries the direction.",
+              "tr": "B bir kopya değildir: 90° kaydırılmıştır ve yön bilgisini taşıyan da bu kaymadır."
+            }
+          },
+          {
+            "id": "absolute",
+            "text": {
+              "en": "Together they give the absolute angle of the shaft at power-on",
+              "tr": "İkisi birlikte, açılışta milin mutlak açısını verir"
+            },
+            "feedback": {
+              "en": "A quadrature encoder only counts changes. WPILib notes its distance is relative to where it was at power-on or the last reset.",
+              "tr": "Quadrature encoder yalnızca değişimleri sayar. WPILib, mesafenin açılıştaki ya da son reset'teki konuma göre bağıl olduğunu belirtir."
+            }
+          },
+          {
+            "id": "speed-only",
+            "text": {
+              "en": "A measures position and B measures speed",
+              "tr": "A konumu, B ise hızı ölçer"
+            },
+            "feedback": {
+              "en": "Both channels are the same kind of signal. Speed is calculated from how fast the count changes.",
+              "tr": "İki kanal da aynı türde sinyaldir. Hız, sayımın ne kadar hızlı değiştiğinden hesaplanır."
+            }
+          }
+        ],
+        "correct": [
+          "direction"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Raw pulses are not useful in robot code; you want meters. Tell the encoder its [[concept:distance-per-pulse|distance per pulse]] once, then `getDistance()` returns meters and `getRate()` returns meters per second (WPILib always uses seconds for rate).\n\nFor an encoder on the wheel shaft: distance per pulse = wheel circumference ÷ pulses per revolution = π × diameter ÷ pulses per revolution. WPILib's math classes use SI units, so convert inches to meters (1 in = 0.0254 m) before you start.\n\nThe Javadoc warns: **do not include the decoding type** (1X/2X/4X) in this value; the class already handles it. `getDistance()` is relative: it starts from 0 at power-on and after `reset()`.",
+        "tr": "Ham pulse sayısı robot kodunda pek işe yaramaz; sen metre istersin. Encoder'a [[concept:distance-per-pulse|pulse başına mesafeyi]] bir kez söylersin; sonra `getDistance()` metre, `getRate()` ise metre/saniye döndürür (WPILib hızda zaman birimi olarak her zaman saniye kullanır).\n\nTekerlek milindeki bir encoder için: pulse başına mesafe = tekerlek çevresi ÷ tur başına pulse = π × çap ÷ tur başına pulse. WPILib'in matematik sınıfları SI birimleri kullanır; bu yüzden işe başlamadan inç'i metreye çevir (1 inç = 0,0254 m).\n\nJavadoc uyarır: bu değere **çözümleme tipini (1X/2X/4X) katma**; sınıf bunu zaten hesaba katar. `getDistance()` bağıldır: açılışta ve `reset()` sonrasında 0'dan başlar."
+      },
+      "code": "// WPILib 2026 – edu.wpi.first.wpilibj.Encoder\nprivate static final double kWheelDiameterMeters = 0.1016; // 4 in\nprivate static final int kPulsesPerRev = 2048;             // example encoder\n\nprivate final Encoder leftEncoder = new Encoder(0, 1); // DIO 0 and 1, 4X by default\n\npublic DriveSubsystem() {\n    leftEncoder.setDistancePerPulse(Math.PI * kWheelDiameterMeters / kPulsesPerRev);\n}\n\npublic double getLeftDistanceMeters() {\n    return leftEncoder.getDistance(); // meters since power-on or reset()\n}\n\npublic double getLeftVelocity() {\n    return leftEncoder.getRate();     // meters per second\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pulses-to-meters",
+        "type": "numeric",
+        "prompt": {
+          "en": "An encoder on the wheel shaft gives 360 pulses per revolution. The wheel diameter is 0.1016 m (4 in). How far has the robot driven after 1800 pulses? (no slipping)",
+          "tr": "Tekerlek milindeki bir encoder tur başına 360 pulse veriyor. Tekerlek çapı 0,1016 m (4 inç). 1800 pulse sonra robot ne kadar yol almıştır? (patinaj yok)"
+        },
+        "explanation": {
+          "en": "1800 ÷ 360 = 5 wheel revolutions. One revolution moves the robot one circumference: π × 0.1016 m ≈ 0.3192 m. 5 × 0.3192 m ≈ 1.596 m.",
+          "tr": "1800 ÷ 360 = 5 tekerlek turu. Bir tur, robotu bir çevre uzunluğu kadar ilerletir: π × 0,1016 m ≈ 0,3192 m. 5 × 0,3192 m ≈ 1,596 m."
+        },
+        "hint": {
+          "en": "First find how many times the wheel turned, then how far one turn rolls.",
+          "tr": "Önce tekerleğin kaç tur döndüğünü, sonra bir turun ne kadar yol aldırdığını bul."
+        },
+        "answer": 1.596,
+        "tolerance": 0.01,
+        "unit": {
+          "en": "m",
+          "tr": "m"
+        },
+        "commonMistakes": [
+          {
+            "value": 0.798,
+            "feedback": {
+              "en": "That uses the radius. Circumference is π × diameter (or 2π × radius).",
+              "tr": "Bu yarıçapla hesaplanmış. Çevre π × çap (ya da 2π × yarıçap) olur."
+            }
+          },
+          {
+            "value": 0.508,
+            "feedback": {
+              "en": "Each turn rolls one circumference (π × diameter), not one diameter.",
+              "tr": "Her tur bir çap değil, bir çevre uzunluğu (π × çap) kadar yol aldırır."
+            }
+          },
+          {
+            "value": 0.399,
+            "feedback": {
+              "en": "Do not divide by 4 for 4X decoding: distance is counted per pulse, and the Encoder class already handles the decoding.",
+              "tr": "4X çözümleme için 4'e bölme: mesafe pulse başına sayılır ve çözümlemeyi Encoder sınıfı zaten halleder."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "set-distance-per-pulse",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Configure the encoder so it reports meters, then read the distance.",
+          "tr": "Encoder'ı metre verecek şekilde ayarla, sonra mesafeyi oku."
+        },
+        "explanation": {
+          "en": "`setDistancePerPulse` takes the distance for one pulse: circumference (π × diameter) divided by pulses per revolution. After that, `getDistance()` returns meters. `get()` would return a count, not a distance.",
+          "tr": "`setDistancePerPulse`, bir pulse'luk mesafeyi alır: çevre (π × çap) bölü tur başına pulse. Bundan sonra `getDistance()` metre döndürür. `get()` ise mesafe değil, sayım döndürürdü."
+        },
+        "hint": {
+          "en": "One pulse covers a fraction of the wheel's circumference.",
+          "tr": "Bir pulse, tekerlek çevresinin bir kesrine karşılık gelir."
+        },
+        "code": "Encoder encoder = new Encoder(0, 1);\nencoder.{{config}}({{circumference}} / kPulsesPerRev);\n\ndouble meters = encoder.{{read}}();",
+        "bank": [
+          "setDistancePerPulse",
+          "setReverseDirection",
+          "Math.PI * kWheelDiameterMeters",
+          "kWheelDiameterMeters",
+          "Math.PI * kWheelDiameterMeters * 4",
+          "getDistance",
+          "getRate",
+          "get"
+        ],
+        "blanks": {
+          "config": [
+            "setDistancePerPulse"
+          ],
+          "circumference": [
+            "Math.PI * kWheelDiameterMeters"
+          ],
+          "read": [
+            "getDistance"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "relative-distance",
+        "type": "true-false",
+        "prompt": {
+          "en": "A quadrature `Encoder` remembers the mechanism's position after the robot is power-cycled, so `getDistance()` continues from where it was.",
+          "tr": "Quadrature `Encoder`, robotun gücü kesilip açılınca mekanizmanın konumunu hatırlar; bu yüzden `getDistance()` kaldığı yerden devam eder."
+        },
+        "explanation": {
+          "en": "WPILib says quadrature distance is relative: it depends on where the encoder was at power-up or at the last `reset()`. That is why mechanisms are often \"homed\" (moved to a known position and reset).",
+          "tr": "WPILib'e göre quadrature mesafesi bağıldır: encoder'ın açılıştaki ya da son `reset()` anındaki konumuna bağlıdır. Mekanizmaların sık sık \"homing\" yapılmasının (bilinen bir konuma götürülüp sıfırlanmasının) nedeni budur."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "decoding-factor",
+        "type": "error-detection",
+        "prompt": {
+          "en": "The robot drives 2 m but `getDistance()` reports 0.5 m. Find the faulty line.",
+          "tr": "Robot 2 m gidiyor ama `getDistance()` 0,5 m gösteriyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "Line 3 multiplies the pulse count by 4 because of 4X decoding. The Encoder Javadoc says not to include the decoding type in distance per pulse, so every reading becomes 4 times too small (2 m → 0.5 m).",
+          "tr": "3. satır, 4X çözümleme yüzünden pulse sayısını 4 ile çarpıyor. Encoder Javadoc'u, pulse başına mesafeye çözümleme tipinin katılmamasını söyler; bu yüzden her okuma 4 kat küçük çıkar (2 m → 0,5 m)."
+        },
+        "hint": {
+          "en": "Compare the error factor (2 m vs 0.5 m) with the numbers in the code.",
+          "tr": "Hata oranını (2 m'ye karşı 0,5 m) koddaki sayılarla karşılaştır."
+        },
+        "code": "Encoder encoder = new Encoder(0, 1); // 4X decoding by default\ndouble circumference = Math.PI * kWheelDiameterMeters;\nencoder.setDistancePerPulse(circumference / (kPulsesPerRev * 4));\ndouble distance = encoder.getDistance();",
+        "errorLines": [
+          3
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "decoding",
+              "text": {
+                "en": "The decoding factor (×4) must not be in distance per pulse",
+                "tr": "Çözümleme çarpanı (×4) pulse başına mesafede yer almamalı"
+              }
+            },
+            {
+              "id": "radius",
+              "text": {
+                "en": "The circumference should use the radius, not the diameter",
+                "tr": "Çevre, çap yerine yarıçapla hesaplanmalı"
+              },
+              "feedback": {
+                "en": "π × diameter is correct for circumference. Using the radius would halve the result, not quarter it.",
+                "tr": "Çevre için π × çap doğrudur. Yarıçap kullanmak sonucu dörtte bire değil, yarıya düşürürdü."
+              }
+            },
+            {
+              "id": "rate",
+              "text": {
+                "en": "Distance should be read with getRate()",
+                "tr": "Mesafe getRate() ile okunmalı"
+              },
+              "feedback": {
+                "en": "`getRate()` returns velocity (distance per second), not distance.",
+                "tr": "`getRate()` mesafe değil, hız (saniye başına mesafe) döndürür."
+              }
+            }
+          ],
+          "correct": "decoding"
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Many FRC motors have an encoder built in, read over CAN through the vendor library instead of `Encoder`. These report **motor rotations**, so a gearbox between motor and wheel must be included:\n\n- CTRE Phoenix 6 (26.x): `TalonFX.getPosition()` is in rotations and `getVelocity()` in rotations per second.\n- REVLib (SPARK MAX / SPARK Flex): the built-in encoder reports rotations and RPM by default; conversion factors can change this.\n\nWheel distance = motor rotations ÷ gear reduction × wheel circumference.",
+        "tr": "Birçok FRC motorunun içinde encoder vardır; bunlar `Encoder` sınıfı yerine üretici kütüphanesi üzerinden CAN ile okunur. Bu encoder'lar **motor turu** verir; bu yüzden motorla tekerlek arasındaki dişli kutusu hesaba katılmalıdır:\n\n- CTRE Phoenix 6 (26.x): `TalonFX.getPosition()` tur, `getVelocity()` tur/saniye cinsindendir.\n- REVLib (SPARK MAX / SPARK Flex): dahili encoder varsayılan olarak tur ve RPM verir; dönüşüm katsayıları (conversion factor) ile bu değiştirilebilir.\n\nTekerlek mesafesi = motor turu ÷ dişli oranı × tekerlek çevresi."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "gear-ratio-distance",
+        "type": "numeric",
+        "prompt": {
+          "en": "A drive motor's built-in encoder reports 24 motor rotations. The gearbox reduction is 8:1 (8 motor turns = 1 wheel turn) and the wheel diameter is 0.1016 m. How far did the robot drive?",
+          "tr": "Bir sürüş motorunun dahili encoder'ı 24 motor turu gösteriyor. Dişli kutusu oranı 8:1 (8 motor turu = 1 tekerlek turu), tekerlek çapı 0,1016 m. Robot ne kadar yol almıştır?"
+        },
+        "explanation": {
+          "en": "24 ÷ 8 = 3 wheel rotations. 3 × π × 0.1016 m ≈ 3 × 0.3192 m ≈ 0.958 m.",
+          "tr": "24 ÷ 8 = 3 tekerlek turu. 3 × π × 0,1016 m ≈ 3 × 0,3192 m ≈ 0,958 m."
+        },
+        "hint": {
+          "en": "The encoder sits on the motor, before the gearbox.",
+          "tr": "Encoder dişli kutusundan önce, motorun üzerinde."
+        },
+        "answer": 0.958,
+        "tolerance": 0.01,
+        "unit": {
+          "en": "m",
+          "tr": "m"
+        },
+        "commonMistakes": [
+          {
+            "value": 7.66,
+            "feedback": {
+              "en": "You treated motor rotations as wheel rotations. Divide by the 8:1 reduction first.",
+              "tr": "Motor turlarını tekerlek turu gibi kullandın. Önce 8:1 orana böl."
+            }
+          },
+          {
+            "value": 61.28,
+            "feedback": {
+              "en": "The reduction makes the wheel turn slower than the motor, so divide by 8 instead of multiplying.",
+              "tr": "Redüksiyon tekerleği motordan yavaş döndürür; bu yüzden 8 ile çarpma, 8'e böl."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "inverted-encoder",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "The robot drives forward, but the left drive `Encoder`'s `getDistance()` becomes more and more negative. The right side is fine. What is the cleanest fix?",
+          "tr": "Robot ileri gidiyor ama sol sürüş `Encoder`'ının `getDistance()` değeri giderek daha negatif oluyor. Sağ taraf doğru çalışıyor. En temiz çözüm nedir?"
+        },
+        "explanation": {
+          "en": "The left encoder is mounted mirrored relative to the right one. `setReverseDirection(true)` (or `true` as the third constructor argument) flips its sign so forward motion counts positive everywhere in your code.",
+          "tr": "Sol encoder, sağdakine göre ayna simetrisiyle takılmıştır. `setReverseDirection(true)` (ya da yapıcının üçüncü argümanı olarak `true`) işaretini çevirir; böylece ileri hareket kodun her yerinde pozitif sayılır."
+        },
+        "options": [
+          {
+            "id": "reverse",
+            "text": {
+              "en": "Call `setReverseDirection(true)` on the left encoder",
+              "tr": "Sol encoder'da `setReverseDirection(true)` çağır"
+            }
+          },
+          {
+            "id": "negate-dpp",
+            "text": {
+              "en": "Give the left encoder a negative distance per pulse and leave a comment",
+              "tr": "Sol encoder'a negatif pulse başına mesafe ver ve yorum ekle"
+            },
+            "feedback": {
+              "en": "It may flip the sign, but WPILib provides `setReverseDirection` exactly for mounting direction; keep distance per pulse a physical, positive scale.",
+              "tr": "İşareti çevirebilir; ama WPILib montaj yönü için tam olarak `setReverseDirection` sağlar. Pulse başına mesafeyi fiziksel, pozitif bir ölçek olarak tut."
+            }
+          },
+          {
+            "id": "swap-dio",
+            "text": {
+              "en": "Move the encoder to a different pair of DIO ports",
+              "tr": "Encoder'ı başka bir DIO port çiftine tak"
+            },
+            "feedback": {
+              "en": "The port number does not change which channel leads; the direction would still be reversed.",
+              "tr": "Port numarası hangi kanalın önde olduğunu değiştirmez; yön yine ters olur."
+            }
+          },
+          {
+            "id": "k1x",
+            "text": {
+              "en": "Switch to 1X decoding",
+              "tr": "1X çözümlemeye geç"
+            },
+            "feedback": {
+              "en": "Decoding type changes resolution, not direction.",
+              "tr": "Çözümleme tipi yönü değil, çözünürlüğü değiştirir."
+            }
+          }
+        ],
+        "correct": [
+          "reverse"
+        ]
+      }
+    }
+  ]
+}

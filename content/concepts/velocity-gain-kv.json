@@ -1,0 +1,52 @@
+{
+  "slug": "velocity-gain-kv",
+  "track": "software",
+  "title": {
+    "en": "Velocity gain (kV)",
+    "tr": "Hız kazancı (kV)"
+  },
+  "summary": {
+    "en": "The feedforward voltage per unit of velocity needed to hold a constant speed.",
+    "tr": "Sabit hızı korumak için hız birimi başına gereken feedforward voltajı."
+  },
+  "detail": {
+    "en": "kV covers back-EMF and speed-dependent friction; WPILib notes the speed-voltage relationship is almost linear for FRC motors. Its unit is volts per (unit/s), e.g. V/(m/s), so it must match the units you pass to `calculate()`.",
+    "tr": "kV, ters EMK'yı (back-EMF) ve hıza bağlı sürtünmeyi karşılar; WPILib, FRC motorlarında hız-voltaj ilişkisinin neredeyse doğrusal olduğunu belirtir. Birimi volt/(birim/s)'dir, örneğin V/(m/s); bu yüzden `calculate()`'e verdiğin birimle uyuşmalıdır."
+  },
+  "usage": {
+    "en": "Tune flywheels by raising kV until the wheel approaches the setpoint, and lowering it if it overshoots (WPILib flywheel guide). Then add PID on top.",
+    "tr": "Flywheel'leri, çark setpoint'e yaklaşana kadar kV'yi artırıp aşarsa düşürerek ayarla (WPILib flywheel rehberi). Ardından üzerine PID ekle."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "kV = 2.0 V/(m/s) at 1.5 m/s gives 3.0 V (plus kS).",
+        "tr": "kV = 2,0 V/(m/s), 1,5 m/s'de 3,0 V verir (artı kS)."
+      }
+    }
+  ],
+  "related": [
+    "feedforward",
+    "static-gain-ks"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-feedforward.html",
+      "title": "Introduction to DC Motor Feedforward",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/controller/SimpleMotorFeedforward.html",
+      "title": "SimpleMotorFeedforward (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-flywheel.html",
+      "title": "Tuning a Flywheel Velocity Controller",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

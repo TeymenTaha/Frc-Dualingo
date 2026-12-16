@@ -1,0 +1,55 @@
+{
+  "slug": "feedforward",
+  "track": "software",
+  "title": {
+    "en": "Feedforward",
+    "tr": "Feedforward (ileri besleme)"
+  },
+  "summary": {
+    "en": "Control that predicts the needed output from a model, before any error appears.",
+    "tr": "Gereken çıkışı, hata oluşmadan bir modelden tahmin eden kontrol."
+  },
+  "detail": {
+    "en": "For a permanent-magnet DC motor WPILib uses V = kS·sgn(v) + kV·v + kA·a. Elevators add a constant kG and arms add kG·cos(θ) for gravity. Feedforward cannot react to disturbances, so it is combined with feedback.",
+    "tr": "Kalıcı mıknatıslı DC motor için WPILib V = kS·sgn(v) + kV·v + kA·a modelini kullanır. Asansörlerde yerçekimi için sabit bir kG, kollarda kG·cos(θ) eklenir. Feedforward bozucu etkilere tepki veremez; bu yüzden geri beslemeyle birlikte kullanılır."
+  },
+  "usage": {
+    "en": "WPILib 2026: `SimpleMotorFeedforward` (also `ElevatorFeedforward`, `ArmFeedforward`). Its output is in volts, so apply it with `setVoltage()`. Gains are measured with SysId or estimated with ReCalc; tune feedforward first, then PID on top.",
+    "tr": "WPILib 2026: `SimpleMotorFeedforward` (ayrıca `ElevatorFeedforward`, `ArmFeedforward`). Çıkışı volttur; `setVoltage()` ile uygulanır. Kazançlar SysId ile ölçülür ya da ReCalc ile tahmin edilir; önce feedforward, sonra üzerine PID ayarlanır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Feedforward plus PID for velocity control.",
+        "tr": "Hız kontrolü için feedforward artı PID."
+      },
+      "code": "double volts = feedforward.calculate(target) + pid.calculate(encoder.getRate(), target);\nmotor.setVoltage(volts);"
+    }
+  ],
+  "related": [
+    "static-gain-ks",
+    "velocity-gain-kv",
+    "pid-controller",
+    "feedback-control"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-feedforward.html",
+      "title": "Introduction to DC Motor Feedforward",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/controllers/feedforward.html",
+      "title": "Feedforward Control in WPILib",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/controller/SimpleMotorFeedforward.html",
+      "title": "SimpleMotorFeedforward (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "slug": "static-gain-ks",
+  "track": "software",
+  "title": {
+    "en": "Static gain (kS)",
+    "tr": "Statik kazanç (kS)"
+  },
+  "summary": {
+    "en": "The feedforward voltage needed to overcome static friction.",
+    "tr": "Statik sürtünmeyi yenmek için gereken feedforward voltajı."
+  },
+  "detail": {
+    "en": "kS is added as kS·sgn(v): the same size at any speed, with the sign of the direction of motion, because friction always opposes motion. Its unit is volts.",
+    "tr": "kS, kS·sgn(v) olarak eklenir: her hızda aynı büyüklükte, işareti hareket yönünde, çünkü sürtünme her zaman harekete karşı koyar. Birimi volttur."
+  },
+  "usage": {
+    "en": "Measure by hand by slowly raising the voltage until the mechanism starts to move; the largest voltage before motion is kS. SysId also measures it. A turret with high friction can get stuck near (but not at) the setpoint when the output falls below kS.",
+    "tr": "Elle ölçmek için voltajı mekanizma hareket etmeye başlayana kadar yavaşça artır; hareketten önceki en yüksek voltaj kS'dir. SysId de ölçer. Sürtünmesi yüksek bir taret, çıkış kS'nin altına düşünce setpoint'in yakınında (ama tam üstünde değil) takılı kalabilir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "kS = 0.2 V: at +1.5 m/s it adds +0.2 V, at −1.0 m/s it adds −0.2 V.",
+        "tr": "kS = 0,2 V: +1,5 m/s'de +0,2 V, −1,0 m/s'de −0,2 V ekler."
+      }
+    }
+  ],
+  "related": [
+    "feedforward",
+    "velocity-gain-kv"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-feedforward.html",
+      "title": "Introduction to DC Motor Feedforward",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-turret.html",
+      "title": "Tuning a Turret Position Controller",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-flywheel.html",
+      "title": "Tuning a Flywheel Velocity Controller",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

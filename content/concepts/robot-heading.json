@@ -1,0 +1,53 @@
+{
+  "slug": "robot-heading",
+  "track": "software",
+  "title": {
+    "en": "Robot heading",
+    "tr": "Robot yönü (heading)"
+  },
+  "summary": {
+    "en": "The direction the robot faces on the field, usually from a gyro.",
+    "tr": "Robotun sahada baktığı yön; genellikle gyro'dan okunur."
+  },
+  "detail": {
+    "en": "WPILib measures rotation counterclockwise positive (90° points along +Y). Many gyro APIs give a **continuous** angle: after one turn it reads 360°, then 361°, not 0°. 370° and 10° point the same way.\n\nWhen a controller works on a heading, the two ends of the range are the same direction, so `PIDController.enableContinuousInput(-180, 180)` is used to take the short path.",
+    "tr": "WPILib dönüşü saat yönünün tersi pozitif olarak ölçer (90°, +Y yönünü gösterir). Birçok gyro API'si **sürekli** bir açı verir: bir turdan sonra 0° değil, 360° ve sonra 361° gösterir. 370° ile 10° aynı yönü gösterir.\n\nBir kontrolcü heading üzerinde çalışırken aralığın iki ucu aynı yöndür; kısa yoldan dönmek için `PIDController.enableContinuousInput(-180, 180)` kullanılır."
+  },
+  "usage": {
+    "en": "Field-oriented swerve, turn-to-angle commands, odometry and autonomous paths all depend on a correct heading. Zero it at a known starting pose and check its sign before tuning anything.",
+    "tr": "Sahaya göre swerve sürüş, açıya dönme komutları, odometri ve otonom rotalar doğru bir heading'e dayanır. Bilinen bir başlangıç konumunda sıfırla ve herhangi bir ayara başlamadan önce işaretini kontrol et."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Wrapping a continuous angle into 0–360° (Java's % keeps the sign).",
+        "tr": "Sürekli bir açıyı 0–360° aralığına sarma (Java'da % işareti korur)."
+      },
+      "code": "double wrapped = ((angle % 360.0) + 360.0) % 360.0;"
+    }
+  ],
+  "related": [
+    "gyroscope",
+    "pid-controller"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/basic-programming/coordinate-system.html",
+      "title": "Coordinate System",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/ADXRS450_Gyro.html",
+      "title": "ADXRS450_Gyro (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/controllers/pidcontroller.html",
+      "title": "PID Control in WPILib",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

@@ -1,0 +1,510 @@
+{
+  "slug": "feedforward-introduction",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-feedforward.html",
+      "title": "Introduction to DC Motor Feedforward",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/controllers/feedforward.html",
+      "title": "Feedforward Control in WPILib",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/controller/SimpleMotorFeedforward.html",
+      "title": "SimpleMotorFeedforward (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-flywheel.html",
+      "title": "Tuning a Flywheel Velocity Controller",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-turret.html",
+      "title": "Tuning a Turret Position Controller",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/motorcontrol/MotorController.html",
+      "title": "MotorController (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Feedback only reacts once the mechanism is already behind. [[concept:feedforward|Feedforward]] does the opposite: it uses a model of the mechanism to **predict** the voltage it needs, before any error appears.\n\nWPILib's model for a permanent-magnet DC motor is:\n\nV = kS·sgn(v) + kV·v + kA·a\n\n- [[concept:static-gain-ks|kS]]: volts to overcome static friction. Its size is constant; its sign follows the direction of motion.\n- [[concept:velocity-gain-kv|kV]]: volts per unit of velocity, to hold a constant speed.\n- kA: volts per unit of acceleration.\n\nFor an elevator, WPILib adds a constant kG for gravity; for an arm, kG·cos(θ).",
+        "tr": "Geri besleme, ancak mekanizma geride kaldığında tepki verir. [[concept:feedforward|Feedforward]] ise tersini yapar: mekanizmanın bir modelini kullanarak, daha hata oluşmadan gereken voltajı **önceden tahmin eder**.\n\nWPILib'in kalıcı mıknatıslı DC motor modeli şudur:\n\nV = kS·sgn(v) + kV·v + kA·a\n\n- [[concept:static-gain-ks|kS]]: statik sürtünmeyi yenmek için gereken volt. Büyüklüğü sabittir; işareti hareket yönünü izler.\n- [[concept:velocity-gain-kv|kV]]: sabit bir hızı korumak için hız birimi başına volt.\n- kA: ivme birimi başına volt.\n\nAsansör (elevator) için WPILib yerçekimine karşı sabit bir kG ekler; kol (arm) için kG·cos(θ)."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "gain-meanings",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each feedforward gain with what it accounts for.",
+          "tr": "Her feedforward kazancını neyi karşıladığıyla eşleştir."
+        },
+        "explanation": {
+          "en": "kS covers static friction, kV the voltage to hold a speed, kA the voltage to accelerate, and kG gravity on an elevator or arm.",
+          "tr": "kS statik sürtünmeyi, kV bir hızı korumak için gereken voltajı, kA hızlanmak için gereken voltajı, kG ise asansör veya koldaki yerçekimini karşılar."
+        },
+        "pairs": [
+          {
+            "id": "ks",
+            "left": {
+              "en": "kS",
+              "tr": "kS"
+            },
+            "right": {
+              "en": "Static friction: the voltage needed just to start moving",
+              "tr": "Statik sürtünme: harekete başlamak için gereken voltaj"
+            }
+          },
+          {
+            "id": "kv",
+            "left": {
+              "en": "kV",
+              "tr": "kV"
+            },
+            "right": {
+              "en": "Voltage per unit of velocity to hold a constant speed",
+              "tr": "Sabit hızı korumak için hız birimi başına voltaj"
+            }
+          },
+          {
+            "id": "ka",
+            "left": {
+              "en": "kA",
+              "tr": "kA"
+            },
+            "right": {
+              "en": "Voltage per unit of acceleration",
+              "tr": "İvme birimi başına voltaj"
+            }
+          },
+          {
+            "id": "kg",
+            "left": {
+              "en": "kG",
+              "tr": "kG"
+            },
+            "right": {
+              "en": "Gravity on an elevator or arm",
+              "tr": "Asansör veya koldaki yerçekimi"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "ff-volts",
+        "type": "numeric",
+        "prompt": {
+          "en": "A drivetrain side has kS = 0.2 V and kV = 2.0 V per (m/s). The target is a steady 1.5 m/s (acceleration 0). What voltage does feedforward predict?",
+          "tr": "Bir sürüş tarafında kS = 0,2 V ve kV = 2,0 V/(m/s). Hedef, sabit 1,5 m/s (ivme 0). Feedforward kaç volt tahmin eder?"
+        },
+        "explanation": {
+          "en": "V = kS·sgn(v) + kV·v = 0.2 V × (+1) + 2.0 V/(m/s) × 1.5 m/s = 0.2 V + 3.0 V = 3.2 V.",
+          "tr": "V = kS·sgn(v) + kV·v = 0,2 V × (+1) + 2,0 V/(m/s) × 1,5 m/s = 0,2 V + 3,0 V = 3,2 V."
+        },
+        "hint": {
+          "en": "Add the two terms; acceleration is zero.",
+          "tr": "İki terimi topla; ivme sıfır."
+        },
+        "answer": 3.2,
+        "tolerance": 0.01,
+        "unit": {
+          "en": "V",
+          "tr": "V"
+        },
+        "commonMistakes": [
+          {
+            "value": 3.0,
+            "feedback": {
+              "en": "You left out kS. It is added whenever the mechanism moves.",
+              "tr": "kS'yi unuttun. Mekanizma hareket ettiği sürece eklenir."
+            }
+          },
+          {
+            "value": 3.7,
+            "feedback": {
+              "en": "kV is multiplied by the velocity, not added to it.",
+              "tr": "kV hızla çarpılır, ona eklenmez."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "ff-reverse",
+        "type": "numeric",
+        "prompt": {
+          "en": "Same gains (kS = 0.2 V, kV = 2.0 V per (m/s)). Now the target is −1.0 m/s (driving backward). What voltage does feedforward predict?",
+          "tr": "Aynı kazançlar (kS = 0,2 V, kV = 2,0 V/(m/s)). Şimdi hedef −1,0 m/s (geri gidiş). Feedforward kaç volt tahmin eder?"
+        },
+        "explanation": {
+          "en": "sgn(−1.0) = −1, so V = 0.2 V × (−1) + 2.0 × (−1.0) = −0.2 V − 2.0 V = −2.2 V. Friction always opposes motion, so kS must push in the direction of travel.",
+          "tr": "sgn(−1,0) = −1; bu yüzden V = 0,2 V × (−1) + 2,0 × (−1,0) = −0,2 V − 2,0 V = −2,2 V. Sürtünme her zaman harekete karşı koyar; bu yüzden kS hareket yönünde itmelidir."
+        },
+        "hint": {
+          "en": "What does sgn(v) do when v is negative?",
+          "tr": "v negatifken sgn(v) ne yapar?"
+        },
+        "answer": -2.2,
+        "tolerance": 0.01,
+        "unit": {
+          "en": "V",
+          "tr": "V"
+        },
+        "commonMistakes": [
+          {
+            "value": -1.8,
+            "feedback": {
+              "en": "kS is multiplied by sgn(v), so it flips sign with the direction. Adding +0.2 V would help friction instead of fighting it.",
+              "tr": "kS, sgn(v) ile çarpılır; bu yüzden yön değişince işareti de değişir. +0,2 V eklemek sürtünmeyle mücadele etmek yerine ona yardım eder."
+            }
+          },
+          {
+            "value": 2.2,
+            "feedback": {
+              "en": "The robot drives backward, so the voltage must be negative.",
+              "tr": "Robot geri gidiyor; bu yüzden voltaj negatif olmalı."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "WPILib (2026) implements this as `SimpleMotorFeedforward` in `edu.wpi.first.math.controller`. `calculate(velocity)` returns **volts**, so apply it with `setVoltage()`, which compensates for battery voltage sag (it must be called every loop).\n\nFeedforward cannot see disturbances, so combine it with [[concept:pid-controller|feedback]]: feedforward does most of the work, PID corrects what the model misses. WPILib's tuning guides recommend tuning feedforward first, then PID on top. Use the same units everywhere (here m/s), and give kP in volts per (m/s) so both parts add up in volts.",
+        "tr": "WPILib (2026) bunu `edu.wpi.first.math.controller` paketindeki `SimpleMotorFeedforward` sınıfıyla uygular. `calculate(velocity)` **volt** döndürür; bu yüzden onu akü voltajı düşüşünü telafi eden `setVoltage()` ile uygula (her döngüde çağrılmalıdır).\n\nFeedforward bozucu etkileri (disturbance) göremez; bu yüzden onu [[concept:pid-controller|geri beslemeyle]] birleştir: işin çoğunu feedforward yapar, PID modelin kaçırdığını düzeltir. WPILib ayar rehberleri önce feedforward'u, sonra onun üzerine PID'yi ayarlamayı önerir. Her yerde aynı birimi kullan (burada m/s) ve kP'yi volt/(m/s) olarak ver ki iki parça volt olarak toplansın."
+      },
+      "code": "// WPILib 2026 – example gains, find yours with SysId\nprivate final SimpleMotorFeedforward feedforward = new SimpleMotorFeedforward(0.2, 2.0); // kS [V], kV [V/(m/s)]\nprivate final PIDController velocityPid = new PIDController(0.5, 0.0, 0.0);           // kP [V/(m/s)]\n\npublic void driveAtVelocity(double targetMetersPerSecond) {\n    double ffVolts = feedforward.calculate(targetMetersPerSecond);\n    double fbVolts = velocityPid.calculate(encoder.getRate(), targetMetersPerSecond);\n    motor.setVoltage(ffVolts + fbVolts);\n}",
+      "image": {
+        "file": "feedforward-introduction-ff-plus-fb.svg",
+        "alt": {
+          "en": "Block diagram: the target velocity goes both to a feedforward block (kS·sgn(v) + kV·v + kA·a) and to a PID feedback block. Their outputs are added into volts and sent to the motor with setVoltage. The measured velocity from the encoder feeds back into the PID block.",
+          "tr": "Blok şeması: hedef hız hem bir feedforward bloğuna (kS·sgn(v) + kV·v + kA·a) hem de bir PID geri besleme bloğuna gider. Çıkışları volt olarak toplanır ve setVoltage ile motora gönderilir. Encoder'dan gelen ölçülen hız PID bloğuna geri beslenir."
+        },
+        "caption": {
+          "en": "Feedforward predicts, feedback corrects.",
+          "tr": "Feedforward tahmin eder, geri besleme düzeltir."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "ff-plus-pid",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Complete the velocity control: feedforward plus PID, applied as volts.",
+          "tr": "Hız kontrolünü tamamla: feedforward artı PID, volt olarak uygulanacak."
+        },
+        "explanation": {
+          "en": "`feedforward.calculate(velocity)` gives the predicted volts. The PID compares the measured velocity (`getRate()`, m/s) with the target. The sum is in volts, so it goes to `setVoltage()`; `set()` expects a value between −1.0 and 1.0.",
+          "tr": "`feedforward.calculate(velocity)` tahmin edilen voltu verir. PID, ölçülen hızı (`getRate()`, m/s) hedefle karşılaştırır. Toplam volt cinsindendir; bu yüzden `setVoltage()`'a gider. `set()` ise −1,0 ile 1,0 arasında bir değer bekler."
+        },
+        "hint": {
+          "en": "This is velocity control. Which encoder method returns a velocity?",
+          "tr": "Bu bir hız kontrolü. Hangi encoder metodu hız döndürür?"
+        },
+        "code": "double ffVolts = feedforward.{{ff}}(targetMetersPerSecond);\ndouble fbVolts = pid.calculate(encoder.{{measure}}(), targetMetersPerSecond);\nmotor.{{apply}}(ffVolts + fbVolts);",
+        "bank": [
+          "calculate",
+          "atSetpoint",
+          "getRate",
+          "getDistance",
+          "setVoltage",
+          "set",
+          "setSetpoint"
+        ],
+        "blanks": {
+          "ff": [
+            "calculate"
+          ],
+          "measure": [
+            "getRate"
+          ],
+          "apply": [
+            "setVoltage"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "volts-to-set",
+        "type": "error-detection",
+        "prompt": {
+          "en": "The drivetrain runs at full speed for almost any requested velocity. Find the faulty line.",
+          "tr": "Sürüş sistemi, istenen hız ne olursa olsun neredeyse hep tam hızla gidiyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "`calculate()` returns volts (e.g. 3.2 V), but `set()` expects a value between −1.0 and 1.0, so almost every request saturates at full output. Use `leftMotor.setVoltage(volts)`, which also compensates for battery sag.",
+          "tr": "`calculate()` volt döndürür (ör. 3,2 V), ama `set()` −1,0 ile 1,0 arasında bir değer bekler; bu yüzden neredeyse her istek tam çıkışa doyar. Aküdeki voltaj düşüşünü de telafi eden `leftMotor.setVoltage(volts)` kullanılmalı."
+        },
+        "hint": {
+          "en": "Look at the units each method expects.",
+          "tr": "Her metodun beklediği birime bak."
+        },
+        "code": "SimpleMotorFeedforward feedforward = new SimpleMotorFeedforward(0.2, 2.0);\n\npublic void drive(double targetMetersPerSecond) {\n    double volts = feedforward.calculate(targetMetersPerSecond);\n    leftMotor.set(volts);\n}",
+        "errorLines": [
+          5
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "units",
+              "text": {
+                "en": "set() takes −1.0…1.0, but the feedforward output is in volts",
+                "tr": "set() −1,0…1,0 alır ama feedforward çıkışı volttur"
+              }
+            },
+            {
+              "id": "ka",
+              "text": {
+                "en": "The constructor needs kA as a third value",
+                "tr": "Yapıcıya üçüncü değer olarak kA verilmeli"
+              },
+              "feedback": {
+                "en": "kA may be omitted; WPILib then uses 0.",
+                "tr": "kA verilmeyebilir; WPILib o zaman 0 kullanır."
+              }
+            },
+            {
+              "id": "pid",
+              "text": {
+                "en": "Feedforward cannot be used without a PIDController",
+                "tr": "Feedforward, PIDController olmadan kullanılamaz"
+              },
+              "feedback": {
+                "en": "Feedforward alone is allowed (WPILib's docs show it); it just cannot correct disturbances.",
+                "tr": "Tek başına feedforward kullanılabilir (WPILib belgeleri gösterir); sadece bozucu etkileri düzeltemez."
+              }
+            }
+          ],
+          "correct": "units"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "why-not-p-only",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Why does WPILib's flywheel tuning guide say a pure feedback (PID) controller cannot hold a flywheel at speed by itself?",
+          "tr": "WPILib'in flywheel ayar rehberi, saf geri besleme (PID) kontrolcüsünün flywheel'i tek başına hızda tutamayacağını neden söyler?"
+        },
+        "explanation": {
+          "en": "A spinning flywheel needs non-zero voltage just to keep its speed, but a P controller's output goes to zero when the error is zero. Feedforward (kV·v) supplies that holding voltage.",
+          "tr": "Dönen bir flywheel hızını korumak için bile sıfırdan farklı voltaja ihtiyaç duyar; ama P kontrolcüsünün çıkışı hata sıfırken sıfır olur. Bu tutma voltajını feedforward (kV·v) sağlar."
+        },
+        "options": [
+          {
+            "id": "zero",
+            "text": {
+              "en": "At zero error the output is zero, but the flywheel needs voltage just to keep spinning",
+              "tr": "Hata sıfırken çıkış sıfırdır, ama flywheel'in dönmeye devam etmesi için bile voltaj gerekir"
+            }
+          },
+          {
+            "id": "slow",
+            "text": {
+              "en": "PID runs too slowly on the roboRIO for flywheels",
+              "tr": "PID, roboRIO'da flywheel için fazla yavaş çalışır"
+            },
+            "feedback": {
+              "en": "The loop rate is not the problem; the issue is what the controller outputs at the setpoint.",
+              "tr": "Sorun döngü hızı değil; kontrolcünün setpoint'teki çıkışıdır."
+            }
+          },
+          {
+            "id": "encoder",
+            "text": {
+              "en": "Encoders cannot measure velocity accurately enough",
+              "tr": "Encoder'lar hızı yeterince doğru ölçemez"
+            },
+            "feedback": {
+              "en": "Velocity measurement is not the limitation described in the guide.",
+              "tr": "Rehberde anlatılan sınırlama hız ölçümü değildir."
+            }
+          },
+          {
+            "id": "ki",
+            "text": {
+              "en": "PID is fine; you only need a large kI",
+              "tr": "PID yeterli; yalnızca büyük bir kI gerekir"
+            },
+            "feedback": {
+              "en": "The guide calls integral gain a sub-optimal way to remove this error; feedforward is the intended fix.",
+              "tr": "Rehber, bu hatayı gidermek için integral kazancını ideal olmayan bir yol olarak görür; asıl çözüm feedforward'dur."
+            }
+          }
+        ],
+        "correct": [
+          "zero"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "flywheel-tuning",
+        "type": "scenario",
+        "prompt": {
+          "en": "You are tuning a shooter flywheel's velocity control, starting with feedforward (kV) only.",
+          "tr": "Bir shooter flywheel'inin hız kontrolünü, yalnızca feedforward (kV) ile başlayarak ayarlıyorsun."
+        },
+        "explanation": {
+          "en": "WPILib's flywheel guide: raise kV until the flywheel approaches the setpoint (lower it if it overshoots). Feedforward alone cannot reject disturbances, so after a game piece slows the wheel it recovers slowly; add feedback (kP) on top of the tuned feedforward.",
+          "tr": "WPILib flywheel rehberi: flywheel setpoint'e yaklaşana kadar kV'yi artır (aşarsa azalt). Tek başına feedforward bozucu etkileri bastıramaz; bu yüzden oyun parçası çarkı yavaşlattıktan sonra toparlanma yavaş olur. Ayarlanmış feedforward'un üzerine geri besleme (kP) ekle."
+        },
+        "start": "below",
+        "nodes": [
+          {
+            "id": "below",
+            "text": {
+              "en": "With your first kV guess, the flywheel levels off well below the target speed. What do you do?",
+              "tr": "İlk kV tahmininle flywheel hedef hızın epey altında sabitleniyor. Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "raise-kv",
+                "text": {
+                  "en": "Increase kV",
+                  "tr": "kV'yi artır"
+                },
+                "next": "disturbance"
+              },
+              {
+                "id": "lower-kv",
+                "text": {
+                  "en": "Decrease kV",
+                  "tr": "kV'yi azalt"
+                },
+                "next": "slower"
+              },
+              {
+                "id": "raise-ks",
+                "text": {
+                  "en": "Increase kS a lot",
+                  "tr": "kS'yi çok artır"
+                },
+                "next": "ks-wrong"
+              }
+            ]
+          },
+          {
+            "id": "disturbance",
+            "text": {
+              "en": "Now it reaches the target. But each time a game piece goes through, the speed drops and takes a long time to recover. What next?",
+              "tr": "Artık hedefe ulaşıyor. Ama her oyun parçası geçtiğinde hız düşüyor ve toparlanması uzun sürüyor. Sırada ne var?"
+            },
+            "choices": [
+              {
+                "id": "add-kp",
+                "text": {
+                  "en": "Add a PID controller (kP) on top of the feedforward",
+                  "tr": "Feedforward'un üzerine bir PID kontrolcü (kP) ekle"
+                },
+                "next": "tuned"
+              },
+              {
+                "id": "more-kv",
+                "text": {
+                  "en": "Raise kV further",
+                  "tr": "kV'yi daha da artır"
+                },
+                "next": "overshoot"
+              },
+              {
+                "id": "p-only",
+                "text": {
+                  "en": "Remove feedforward and use only kP",
+                  "tr": "Feedforward'u kaldır, yalnızca kP kullan"
+                },
+                "next": "p-only-fail"
+              }
+            ]
+          },
+          {
+            "id": "slower",
+            "outcome": "failure",
+            "text": {
+              "en": "The flywheel settles even lower. kV is the voltage per unit of speed; less kV means less voltage at every speed.",
+              "tr": "Flywheel daha da düşük bir hızda oturur. kV hız birimi başına volttur; daha az kV her hızda daha az volt demektir."
+            }
+          },
+          {
+            "id": "ks-wrong",
+            "outcome": "failure",
+            "text": {
+              "en": "kS is a constant for static friction, not for speed. A huge kS adds the same voltage at every speed, so the model no longer matches the mechanism.",
+              "tr": "kS statik sürtünme için bir sabittir, hız için değil. Çok büyük bir kS her hızda aynı voltajı ekler; model artık mekanizmayla örtüşmez."
+            }
+          },
+          {
+            "id": "overshoot",
+            "outcome": "failure",
+            "text": {
+              "en": "Now the flywheel runs above the target in steady state. Feedforward alone cannot react to disturbances, so changing kV only moves the steady speed.",
+              "tr": "Artık flywheel kararlı durumda hedefin üstünde döner. Feedforward tek başına bozucu etkilere tepki veremez; kV'yi değiştirmek sadece kararlı hızı kaydırır."
+            }
+          },
+          {
+            "id": "p-only-fail",
+            "outcome": "failure",
+            "text": {
+              "en": "The flywheel cannot hold its speed: the P output goes to zero at the setpoint, but the wheel needs voltage to keep spinning.",
+              "tr": "Flywheel hızını koruyamaz: P çıkışı setpoint'te sıfıra iner, ama çarkın dönmeye devam etmesi için voltaj gerekir."
+            }
+          },
+          {
+            "id": "tuned",
+            "outcome": "success",
+            "text": {
+              "en": "Feedforward holds the speed and PID quickly corrects the drop when a game piece passes. WPILib's guide notes PID is much easier to tune on top of an accurate feedforward.",
+              "tr": "Feedforward hızı korur, PID de oyun parçası geçtiğindeki düşüşü hızla düzeltir. WPILib rehberi, PID'nin doğru bir feedforward'un üzerine çok daha kolay ayarlandığını belirtir."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "measure-ks",
+        "type": "true-false",
+        "prompt": {
+          "en": "To measure kS by hand, you slowly increase the voltage to the mechanism until it starts to move; the largest voltage before it moves is kS.",
+          "tr": "kS'yi elle ölçmek için mekanizmaya verilen voltajı hareket etmeye başlayana kadar yavaşça artırırsın; hareket etmeden önceki en yüksek voltaj kS'dir."
+        },
+        "explanation": {
+          "en": "That is the manual method described in WPILib's tuning guides. SysId can also measure kS, kV and kA from logged data.",
+          "tr": "Bu, WPILib ayar rehberlerinde anlatılan elle ölçme yöntemidir. SysId de kayıtlı verilerden kS, kV ve kA'yı ölçebilir."
+        },
+        "answer": true
+      }
+    }
+  ]
+}

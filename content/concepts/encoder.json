@@ -1,0 +1,54 @@
+{
+  "slug": "encoder",
+  "track": "software",
+  "title": {
+    "en": "Encoder",
+    "tr": "Encoder"
+  },
+  "summary": {
+    "en": "A sensor that measures how far a shaft has turned, and from that position and velocity.",
+    "tr": "Bir milin ne kadar döndüğünü, buradan da konum ve hızı ölçen sensör."
+  },
+  "detail": {
+    "en": "A quadrature encoder outputs two square waves, A and B, 90° out of phase. One full period is one pulse (cycle) with 4 edges; which channel leads gives the direction.\n\nQuadrature distance is **relative**: it counts from power-on or the last `reset()`. Absolute encoders (duty cycle or analog) report a position within one turn instead.",
+    "tr": "Quadrature encoder, aralarında 90° faz farkı olan A ve B adlı iki kare dalga üretir. Tam bir periyot, 4 kenar içeren bir pulse'tur (cycle); hangi kanalın önde olduğu yönü verir.\n\nQuadrature mesafesi **bağıldır**: açılıştan ya da son `reset()`'ten itibaren sayar. Mutlak (absolute) encoder'lar (duty cycle veya analog) ise bir tur içindeki konumu bildirir."
+  },
+  "usage": {
+    "en": "Drivetrain distance and speed, elevator height, arm and turret angle. In WPILib 2026 a DIO encoder is read with the `Encoder` class; motor-integrated encoders are read through the vendor library (CTRE Phoenix 6, REVLib) and report motor rotations.",
+    "tr": "Sürüş mesafesi ve hızı, asansör yüksekliği, kol ve taret açısı. WPILib 2026'da DIO'ya bağlı encoder `Encoder` sınıfıyla okunur; motorun içindeki encoder'lar üretici kütüphanesiyle (CTRE Phoenix 6, REVLib) okunur ve motor turu bildirir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Reading a drivetrain encoder in meters (WPILib 2026).",
+        "tr": "Sürüş encoder'ını metre cinsinden okuma (WPILib 2026)."
+      },
+      "code": "Encoder encoder = new Encoder(0, 1);\nencoder.setDistancePerPulse(Math.PI * 0.1016 / 2048);\ndouble meters = encoder.getDistance();\ndouble metersPerSecond = encoder.getRate();"
+    }
+  ],
+  "related": [
+    "distance-per-pulse",
+    "roborio",
+    "feedback-control"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/sensors/encoders-hardware.html",
+      "title": "Encoders - Hardware",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/sensors/encoders-software.html",
+      "title": "Encoders - Software",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/Encoder.html",
+      "title": "Encoder (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

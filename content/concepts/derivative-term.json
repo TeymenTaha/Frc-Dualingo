@@ -1,0 +1,46 @@
+{
+  "slug": "derivative-term",
+  "track": "software",
+  "title": {
+    "en": "Derivative term (kD)",
+    "tr": "Türev terimi (kD)"
+  },
+  "summary": {
+    "en": "The PID term that reacts to how fast the error is changing.",
+    "tr": "Hatanın ne kadar hızlı değiştiğine tepki veren PID terimi."
+  },
+  "detail": {
+    "en": "D output = kD × rate of change of error. With a constant setpoint it opposes motion, acting like a damper that slows the mechanism as it approaches the target. WPILib describes it as matching the output's velocity to the setpoint's velocity.",
+    "tr": "D çıkışı = kD × hatanın değişim hızı. Sabit bir setpoint'te harekete karşı koyar; hedefe yaklaşırken mekanizmayı yavaşlatan bir sönümleyici gibi davranır. WPILib bunu, çıkışın hızını setpoint'in hızına eşitleme olarak anlatır."
+  },
+  "usage": {
+    "en": "After kP is set, raise kD to reduce lag when tracking a moving setpoint (WPILib turret guide). If raising kD causes oscillation, reduce it.",
+    "tr": "kP ayarlandıktan sonra, hareketli bir setpoint'i takip ederken gecikmeyi azaltmak için kD'yi artır (WPILib taret rehberi). kD'yi artırmak salınıma yol açarsa düşür."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "WPILib's turret example gains: kP = 0.3, kD = 0.05 (on top of kV = 0.15).",
+        "tr": "WPILib taret örneğindeki kazançlar: kP = 0,3, kD = 0,05 (kV = 0,15 üzerine)."
+      }
+    }
+  ],
+  "related": [
+    "pid-controller",
+    "proportional-gain"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-pid.html",
+      "title": "Introduction to PID",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-turret.html",
+      "title": "Tuning a Turret Position Controller",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

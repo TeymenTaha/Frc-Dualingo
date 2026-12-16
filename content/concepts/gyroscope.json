@@ -1,0 +1,59 @@
+{
+  "slug": "gyroscope",
+  "track": "software",
+  "title": {
+    "en": "Gyroscope (gyro)",
+    "tr": "Jiroskop (gyro)"
+  },
+  "summary": {
+    "en": "A sensor that measures rotation rate; integrating it gives the robot's heading.",
+    "tr": "Dönüş hızını ölçen sensör; bunun integrali robotun yönünü (heading) verir."
+  },
+  "detail": {
+    "en": "The angle is calculated by adding up the measured rate over time, so it is relative to a zero set at power-on or by a reset, and small errors build up as drift. Calibration must be done while the robot is completely still.\n\nSign conventions differ: WPILib uses counterclockwise positive, but `ADXRS450_Gyro.getAngle()` and some IMUs such as the navX report clockwise positive.",
+    "tr": "Açı, ölçülen hızın zaman içinde toplanmasıyla hesaplanır; bu yüzden açılışta ya da reset ile belirlenen sıfıra göre bağıldır ve küçük hatalar drift (kayma) olarak birikir. Kalibrasyon, robot tamamen hareketsizken yapılmalıdır.\n\nİşaret kuralları farklıdır: WPILib saat yönünün tersini pozitif kabul eder, ama `ADXRS450_Gyro.getAngle()` ve navX gibi bazı IMU'lar saat yönünü pozitif bildirir."
+  },
+  "usage": {
+    "en": "Field-oriented driving, turning to an angle, driving straight and odometry. Common FRC options include the ADXRS450 (WPILib class), the CTRE Pigeon 2 (Phoenix 6, over CAN) and the navX (`AHRS`).",
+    "tr": "Sahaya göre sürüş (field-oriented), belirli bir açıya dönme, düz gitme ve odometri. FRC'de yaygın seçenekler ADXRS450 (WPILib sınıfı), CTRE Pigeon 2 (Phoenix 6, CAN üzerinden) ve navX'tir (`AHRS`)."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Reading a heading in WPILib's counterclockwise-positive convention (WPILib 2026).",
+        "tr": "WPILib'in saat yönünün tersi pozitif kuralıyla heading okuma (WPILib 2026)."
+      },
+      "code": "ADXRS450_Gyro gyro = new ADXRS450_Gyro();\nRotation2d heading = gyro.getRotation2d();"
+    }
+  ],
+  "related": [
+    "robot-heading",
+    "can-bus"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/sensors/gyros-software.html",
+      "title": "Gyroscopes - Software",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/basic-programming/coordinate-system.html",
+      "title": "Coordinate System",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/ADXRS450_Gyro.html",
+      "title": "ADXRS450_Gyro (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/core/CorePigeon2.html",
+      "title": "CorePigeon2 (Phoenix 6 Java API)",
+      "version": "CTRE Phoenix 6 26.3.1",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

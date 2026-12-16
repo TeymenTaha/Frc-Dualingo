@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" width="680" height="260" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111827"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="680" height="260" fill="#ffffff"/>
+  <text x="16" y="105" font-size="14" fill="#111827">target velocity</text>
+  <line x1="16" y1="120" x2="90" y2="120" stroke="#111827" stroke-width="2"/>
+  <line x1="90" y1="50" x2="90" y2="170" stroke="#111827" stroke-width="2"/>
+  <line x1="90" y1="50" x2="198" y2="50" stroke="#111827" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="200" y="22" width="170" height="56" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="285" y="45" font-size="15" text-anchor="middle" fill="#4c1d95">feedforward</text>
+  <text x="285" y="65" font-size="12" text-anchor="middle" fill="#4c1d95">kS·sgn(v) + kV·v + kA·a</text>
+  <line x1="90" y1="170" x2="198" y2="170" stroke="#111827" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="200" y="142" width="170" height="56" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="285" y="166" font-size="15" text-anchor="middle" fill="#1e3a8a">feedback (PID)</text>
+  <text x="285" y="186" font-size="12" text-anchor="middle" fill="#1e3a8a">corrects the error</text>
+  <line x1="370" y1="50" x2="430" y2="50" stroke="#111827" stroke-width="2"/>
+  <line x1="430" y1="50" x2="430" y2="98" stroke="#111827" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="370" y1="170" x2="430" y2="170" stroke="#111827" stroke-width="2"/>
+  <line x1="430" y1="170" x2="430" y2="142" stroke="#111827" stroke-width="2" marker-end="url(#arrow)"/>
+  <circle cx="430" cy="120" r="20" fill="#ffffff" stroke="#111827" stroke-width="2"/>
+  <text x="430" y="126" font-size="18" text-anchor="middle" fill="#111827">+</text>
+  <line x1="450" y1="120" x2="518" y2="120" stroke="#111827" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="458" y="110" font-size="13" fill="#111827">volts</text>
+  <rect x="520" y="92" width="140" height="56" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="590" y="116" font-size="14" text-anchor="middle" fill="#78350f">motor</text>
+  <text x="590" y="134" font-size="12" text-anchor="middle" fill="#78350f">setVoltage(...)</text>
+  <line x1="590" y1="148" x2="590" y2="235" stroke="#111827" stroke-width="2"/>
+  <line x1="590" y1="235" x2="285" y2="235" stroke="#111827" stroke-width="2"/>
+  <line x1="285" y1="235" x2="285" y2="200" stroke="#111827" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="440" y="252" font-size="13" fill="#111827">measured velocity (encoder)</text>
+</svg>

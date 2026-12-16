@@ -1,0 +1,445 @@
+{
+  "slug": "pid-introduction",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-pid.html",
+      "title": "Introduction to PID",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/controllers/pidcontroller.html",
+      "title": "PID Control in WPILib",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/controller/PIDController.html",
+      "title": "PIDController (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-turret.html",
+      "title": "Tuning a Turret Position Controller",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "With [[concept:feedback-control|feedback control]], the code compares where a mechanism should be with where a sensor says it is, and reacts to the difference every loop.\n\n- The [[concept:setpoint|setpoint]] (reference) is the desired state, e.g. 1.5 m or 90°.\n- The measurement comes from a sensor such as an encoder or gyro.\n- **Error = setpoint − measurement.**\n\nA [[concept:pid-controller|PID controller]] turns the error into an output:\n\nu = kP·e + kI·∫e dt + kD·de/dt",
+        "tr": "[[concept:feedback-control|Geri beslemeli kontrolde]] kod, mekanizmanın olması gereken yer ile sensörün söylediği yeri karşılaştırır ve her döngüde aradaki farka tepki verir.\n\n- [[concept:setpoint|Setpoint]] (hedef değer, referans) istenen durumdur; örneğin 1,5 m ya da 90°.\n- Ölçüm, encoder veya gyro gibi bir sensörden gelir.\n- **Hata (error) = setpoint − ölçüm.**\n\n[[concept:pid-controller|PID kontrolcü]] hatayı bir çıkışa dönüştürür:\n\nu = kP·e + kI·∫e dt + kD·de/dt"
+      },
+      "image": {
+        "file": "pid-introduction-feedback-loop.svg",
+        "alt": {
+          "en": "Block diagram of a feedback loop: the setpoint enters a summing junction, the sensor measurement is subtracted to form the error, the PID block turns the error into an output for the motor and mechanism, and a sensor measures the mechanism and feeds the measurement back to the summing junction.",
+          "tr": "Geri besleme döngüsünün blok şeması: setpoint bir toplama noktasına girer, sensör ölçümü çıkarılarak hata elde edilir, PID bloğu hatayı motor ve mekanizma için bir çıkışa çevirir, sensör mekanizmayı ölçüp ölçümü toplama noktasına geri besler."
+        },
+        "caption": {
+          "en": "The loop runs again every robot cycle.",
+          "tr": "Döngü her robot periyodunda yeniden çalışır."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "WPILib's intro to PID describes the three terms like this:\n\n- [[concept:proportional-gain|P (kP)]] pushes in proportion to the current error, like a software spring. Near the setpoint the push gets small, which can leave a steady-state error.\n- [[concept:integral-term|I (kI)]] adds up error over time to remove steady-state error, but can cause overshoot and windup. WPILib says integral gain is generally not recommended for FRC.\n- [[concept:derivative-term|D (kD)]] reacts to how fast the error changes, like a damper that slows the mechanism down.\n\nThe output's unit follows from the gains: with error in meters and kP in volts per meter, the P term is in volts.",
+        "tr": "WPILib'in PID'ye giriş yazısı üç terimi şöyle anlatır:\n\n- [[concept:proportional-gain|P (kP)]] o anki hatayla orantılı bir itiş uygular; yazılımla yapılmış bir yay gibidir. Setpoint'e yaklaştıkça itiş küçülür; bu da kalıcı hata (steady-state error) bırakabilir.\n- [[concept:integral-term|I (kI)]] hatayı zaman içinde toplayarak kalıcı hatayı giderir, ama aşmaya (overshoot) ve windup'a yol açabilir. WPILib, integral kazancının FRC'de genelde önerilmediğini söyler.\n- [[concept:derivative-term|D (kD)]] hatanın ne kadar hızlı değiştiğine tepki verir; mekanizmayı yavaşlatan bir sönümleyici (damper) gibidir.\n\nÇıkışın birimi kazançlardan gelir: hata metre, kP volt/metre ise P terimi volt olur."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "p-term-volts",
+        "type": "numeric",
+        "prompt": {
+          "en": "An elevator uses P-only control with kP = 4.0 V per meter. The setpoint is 1.5 m and the encoder reads 1.0 m. What voltage does the controller output?",
+          "tr": "Bir asansör (elevator) yalnızca P kontrolü kullanıyor; kP = 4,0 V/m. Setpoint 1,5 m, encoder 1,0 m okuyor. Kontrolcü kaç volt çıkış verir?"
+        },
+        "explanation": {
+          "en": "Error = setpoint − measurement = 1.5 m − 1.0 m = 0.5 m. Output = kP × error = 4.0 V/m × 0.5 m = 2.0 V (positive: move up toward the setpoint).",
+          "tr": "Hata = setpoint − ölçüm = 1,5 m − 1,0 m = 0,5 m. Çıkış = kP × hata = 4,0 V/m × 0,5 m = 2,0 V (pozitif: setpoint'e doğru yukarı)."
+        },
+        "hint": {
+          "en": "Find the error first; its sign tells the direction.",
+          "tr": "Önce hatayı bul; işareti yönü söyler."
+        },
+        "answer": 2.0,
+        "tolerance": 0.01,
+        "unit": {
+          "en": "V",
+          "tr": "V"
+        },
+        "commonMistakes": [
+          {
+            "value": -2.0,
+            "feedback": {
+              "en": "Error is setpoint − measurement, not measurement − setpoint. A negative output would drive away from the target.",
+              "tr": "Hata ölçüm − setpoint değil, setpoint − ölçümdür. Negatif çıkış mekanizmayı hedeften uzaklaştırırdı."
+            }
+          },
+          {
+            "value": 6.0,
+            "feedback": {
+              "en": "P acts on the error, not on the setpoint itself.",
+              "tr": "P, setpoint'in kendisine değil, hataya etki eder."
+            }
+          },
+          {
+            "value": 4.0,
+            "feedback": {
+              "en": "P acts on the error, not on the measurement.",
+              "tr": "P, ölçüme değil, hataya etki eder."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "p-output-clamp",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "A P-only controller for a turret uses a motor output limited to −1.0…1.0. What does this print?",
+          "tr": "Bir taret için yalnızca P kullanan bir kontrolcü, −1,0…1,0 aralığıyla sınırlanmış motor çıkışı kullanıyor. Bu kod ne yazdırır?"
+        },
+        "explanation": {
+          "en": "Errors are 90 − 70 = 20, 90 − 86 = 4 and 90 − 94 = −4. Times 0.125: 2.5, 0.5, −0.5. The clamp limits 2.5 to 1.0. Past the setpoint the error is negative, so the output reverses.",
+          "tr": "Hatalar 90 − 70 = 20, 90 − 86 = 4 ve 90 − 94 = −4. 0,125 ile çarpınca: 2,5, 0,5, −0,5. Sınırlama 2,5'i 1,0'a indirir. Setpoint geçilince hata negatif olur, bu yüzden çıkış ters döner."
+        },
+        "code": "double kP = 0.125;\ndouble setpoint = 90.0;\ndouble[] readings = {70.0, 86.0, 94.0};\nfor (double measurement : readings) {\n    double output = kP * (setpoint - measurement);\n    output = Math.max(-1.0, Math.min(1.0, output));\n    System.out.println(output);\n}",
+        "options": [
+          {
+            "id": "correct",
+            "output": "1.0\n0.5\n-0.5"
+          },
+          {
+            "id": "noclamp",
+            "output": "2.5\n0.5\n-0.5",
+            "feedback": {
+              "en": "The `Math.max`/`Math.min` line clamps the output to the −1.0…1.0 range.",
+              "tr": "`Math.max`/`Math.min` satırı çıkışı −1,0…1,0 aralığına sınırlar."
+            }
+          },
+          {
+            "id": "nosign",
+            "output": "1.0\n0.5\n0.5",
+            "feedback": {
+              "en": "At 94° the measurement is past the setpoint, so the error (and output) is negative.",
+              "tr": "94°'de ölçüm setpoint'i geçmiştir; hata (ve çıkış) negatiftir."
+            }
+          },
+          {
+            "id": "flipped",
+            "output": "-1.0\n-0.5\n0.5",
+            "feedback": {
+              "en": "The code computes setpoint − measurement, which is positive when the turret is below 90°.",
+              "tr": "Kod setpoint − ölçüm hesaplar; taret 90°'nin altındayken bu pozitiftir."
+            }
+          }
+        ],
+        "correct": "correct"
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "WPILib's `PIDController` (`edu.wpi.first.math.controller`, WPILib 2026) does this math for you. Call `calculate()` **exactly once per loop**: it assumes it runs at its period, 20 ms by default.\n\n- `calculate(measurement, setpoint)` returns the output.\n- [[concept:controller-tolerance|`setTolerance()`]] sets how close counts as \"done\"; `atSetpoint()` then reports it. The default error tolerance is 0.05.\n- For angles, `enableContinuousInput(-180, 180)` tells the controller that −180° and 180° are the same point, so it takes the short way around.",
+        "tr": "WPILib'in `PIDController` sınıfı (`edu.wpi.first.math.controller`, WPILib 2026) bu hesabı senin yerine yapar. `calculate()` metodunu **her döngüde tam bir kez** çağır: periyodunda (varsayılan 20 ms) çalıştığını varsayar.\n\n- `calculate(measurement, setpoint)` çıkışı döndürür.\n- [[concept:controller-tolerance|`setTolerance()`]], ne kadar yakının \"tamam\" sayılacağını belirler; `atSetpoint()` de bunu bildirir. Varsayılan hata toleransı 0,05'tir.\n- Açılar için `enableContinuousInput(-180, 180)`, kontrolcüye −180° ile 180°'nin aynı nokta olduğunu söyler; böylece kısa yoldan döner."
+      },
+      "code": "// WPILib 2026\nprivate final PIDController armPid = new PIDController(kP, 0.0, kD);\n\npublic ArmSubsystem() {\n    armPid.setTolerance(0.02); // meters\n}\n\n@Override\npublic void periodic() {\n    double volts = armPid.calculate(encoder.getDistance(), targetMeters);\n    motor.setVoltage(volts);\n}\n\npublic boolean atTarget() {\n    return armPid.atSetpoint();\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pid-controller-code",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Complete the elevator code: drive toward the target height and report when it is within 2 cm.",
+          "tr": "Elevator kodunu tamamla: hedef yüksekliğe doğru sür ve 2 cm içine girince bunu bildir."
+        },
+        "explanation": {
+          "en": "`calculate(measurement, setpoint)` takes the current position (`getDistance()`, in meters) first and the setpoint second. `setTolerance(0.02)` plus `atSetpoint()` tells you when the error is within 2 cm.",
+          "tr": "`calculate(measurement, setpoint)` önce mevcut konumu (`getDistance()`, metre) sonra setpoint'i alır. `setTolerance(0.02)` ile `atSetpoint()` birlikte, hatanın 2 cm içinde olduğunu söyler."
+        },
+        "hint": {
+          "en": "Position is a distance, not a rate.",
+          "tr": "Konum bir mesafedir, hız değil."
+        },
+        "code": "PIDController pid = new PIDController(kP, 0.0, 0.0);\npid.{{tol}}(0.02);\n\ndouble volts = pid.calculate(encoder.{{measure}}(), targetMeters);\nmotor.setVoltage(volts);\n\nboolean done = pid.{{check}}();",
+        "bank": [
+          "setTolerance",
+          "setSetpoint",
+          "getDistance",
+          "getRate",
+          "atSetpoint",
+          "reset",
+          "enableContinuousInput"
+        ],
+        "blanks": {
+          "tol": [
+            "setTolerance"
+          ],
+          "measure": [
+            "getDistance"
+          ],
+          "check": [
+            "atSetpoint"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "continuous-heading",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A turn-to-angle command uses a `PIDController` on the gyro heading (in degrees, −180…180). The robot faces 170° and the target is −170°. **Without** `enableContinuousInput`, what does the robot do?",
+          "tr": "Bir açıya dönme komutu, gyro heading'i (derece, −180…180) üzerinde bir `PIDController` kullanıyor. Robot 170°'ye bakıyor, hedef −170°. `enableContinuousInput` **olmadan** robot ne yapar?"
+        },
+        "explanation": {
+          "en": "Error = −170 − 170 = −340°, so the robot turns 340° the long way. With `enableContinuousInput(-180, 180)` the controller knows the ends meet and uses the 20° short path.",
+          "tr": "Hata = −170 − 170 = −340°; bu yüzden robot uzun yoldan 340° döner. `enableContinuousInput(-180, 180)` ile kontrolcü uçların birleştiğini bilir ve 20°'lik kısa yolu kullanır."
+        },
+        "hint": {
+          "en": "Compute setpoint − measurement as plain numbers.",
+          "tr": "setpoint − ölçümü düz sayılar olarak hesapla."
+        },
+        "options": [
+          {
+            "id": "long",
+            "text": {
+              "en": "It turns about 340° the long way around",
+              "tr": "Uzun yoldan yaklaşık 340° döner"
+            }
+          },
+          {
+            "id": "short",
+            "text": {
+              "en": "It turns 20°, the short way",
+              "tr": "Kısa yoldan 20° döner"
+            },
+            "feedback": {
+              "en": "That is what happens with continuous input enabled. Without it, the controller only sees the numbers 170 and −170.",
+              "tr": "Bu, continuous input açıkken olur. Kapalıyken kontrolcü yalnızca 170 ve −170 sayılarını görür."
+            }
+          },
+          {
+            "id": "none",
+            "text": {
+              "en": "It does not move, because both angles have the same size",
+              "tr": "Hareket etmez, çünkü iki açının büyüklüğü aynıdır"
+            },
+            "feedback": {
+              "en": "The error is setpoint − measurement = −340°, which is far from zero.",
+              "tr": "Hata setpoint − ölçüm = −340°'dir; sıfırdan çok uzaktır."
+            }
+          },
+          {
+            "id": "spin",
+            "text": {
+              "en": "It spins forever because the angle never matches",
+              "tr": "Açı hiç tutmadığı için sonsuza kadar döner"
+            },
+            "feedback": {
+              "en": "It will reach −170° eventually, just by the long path.",
+              "tr": "Sonunda −170°'ye ulaşır, sadece uzun yoldan."
+            }
+          }
+        ],
+        "correct": [
+          "long"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "swapped-arguments",
+        "type": "error-detection",
+        "prompt": {
+          "en": "When enabled, the arm drives away from its target and slams into the hard stop. Find the faulty line.",
+          "tr": "Etkinleştirildiğinde kol hedefinden uzaklaşıyor ve mekanik durdurucuya çarpıyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "`calculate(measurement, setpoint)` takes the measurement first. Line 4 passes them swapped, so the error has the wrong sign and the controller pushes away from the target (positive feedback).",
+          "tr": "`calculate(measurement, setpoint)` önce ölçümü alır. 4. satır ikisini ters veriyor; bu yüzden hatanın işareti ters olur ve kontrolcü hedeften uzağa iter (pozitif geri besleme)."
+        },
+        "hint": {
+          "en": "Check the order of the arguments.",
+          "tr": "Argümanların sırasını kontrol et."
+        },
+        "code": "PIDController armPid = new PIDController(0.8, 0.0, 0.0);\n\npublic void periodic() {\n    double volts = armPid.calculate(targetPosition, encoder.getDistance());\n    motor.setVoltage(volts);\n}",
+        "errorLines": [
+          4
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "order",
+              "text": {
+                "en": "Measurement and setpoint are swapped, so the error sign is flipped",
+                "tr": "Ölçüm ve setpoint yer değiştirmiş; hatanın işareti ters"
+              }
+            },
+            {
+              "id": "kd",
+              "text": {
+                "en": "kD must not be 0",
+                "tr": "kD 0 olmamalı"
+              },
+              "feedback": {
+                "en": "P-only control can work; missing D would cause oscillation, not driving away.",
+                "tr": "Yalnızca P ile kontrol çalışabilir; D eksikliği uzaklaşmaya değil, salınıma yol açar."
+              }
+            },
+            {
+              "id": "voltage",
+              "text": {
+                "en": "setVoltage cannot take a PID output",
+                "tr": "setVoltage, PID çıkışını alamaz"
+              },
+              "feedback": {
+                "en": "If the gains are in volts per unit of error, the output is in volts and `setVoltage` is the right call.",
+                "tr": "Kazançlar hata birimi başına volt ise çıkış volttur ve `setVoltage` doğru çağrıdır."
+              }
+            }
+          ],
+          "correct": "order"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "default-tolerance",
+        "type": "true-false",
+        "prompt": {
+          "en": "If you never call `setTolerance()`, `PIDController.atSetpoint()` can never return true.",
+          "tr": "`setTolerance()` hiç çağrılmazsa `PIDController.atSetpoint()` asla true döndüremez."
+        },
+        "explanation": {
+          "en": "In WPILib 2026 the error tolerance defaults to 0.05 (and the error-derivative tolerance to infinity). That default may be far too loose or too tight for your units, so set it explicitly.",
+          "tr": "WPILib 2026'da hata toleransı varsayılan olarak 0,05'tir (hata türevi toleransı ise sonsuz). Bu varsayılan, kullandığın birimlere göre çok gevşek ya da çok sıkı olabilir; bu yüzden açıkça ayarla."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "tuning-symptoms",
+        "type": "scenario",
+        "prompt": {
+          "en": "You are tuning a turret position controller (feedback only).",
+          "tr": "Bir taret konum kontrolcüsünü ayarlıyorsun (yalnızca geri besleme)."
+        },
+        "explanation": {
+          "en": "WPILib's turret tuning guide: raise kP until a setpoint jump gives a sharp response; if it oscillates around the setpoint, reduce kP until it stops; then raise kD to reduce lag when tracking a moving setpoint. Integral gain is generally not recommended for FRC.",
+          "tr": "WPILib'in taret ayar rehberi: setpoint'teki ani bir değişim keskin bir tepki verene kadar kP'yi artır; setpoint etrafında salınım yaparsa durana kadar kP'yi azalt; ardından hareketli bir hedefi takip ederken gecikmeyi azaltmak için kD'yi artır. Integral kazancı FRC'de genelde önerilmez."
+        },
+        "start": "oscillating",
+        "nodes": [
+          {
+            "id": "oscillating",
+            "text": {
+              "en": "After raising kP, the turret swings back and forth around the setpoint and never settles. What do you change?",
+              "tr": "kP'yi artırdıktan sonra taret setpoint etrafında ileri geri sallanıyor ve hiç oturmuyor. Neyi değiştirirsin?"
+            },
+            "choices": [
+              {
+                "id": "lower-kp",
+                "text": {
+                  "en": "Reduce kP until the oscillation stops",
+                  "tr": "Salınım durana kadar kP'yi azalt"
+                },
+                "next": "lagging"
+              },
+              {
+                "id": "raise-kp",
+                "text": {
+                  "en": "Raise kP more so it reaches the target faster",
+                  "tr": "Hedefe daha hızlı ulaşsın diye kP'yi daha da artır"
+                },
+                "next": "worse"
+              },
+              {
+                "id": "add-ki",
+                "text": {
+                  "en": "Add kI to remove the error",
+                  "tr": "Hatayı gidermek için kI ekle"
+                },
+                "next": "windup"
+              }
+            ]
+          },
+          {
+            "id": "lagging",
+            "text": {
+              "en": "The turret now settles after a sudden jump, but it lags behind when tracking a moving target. What next?",
+              "tr": "Taret artık ani bir değişimden sonra oturuyor, ama hareketli bir hedefi takip ederken geride kalıyor. Sırada ne var?"
+            },
+            "choices": [
+              {
+                "id": "raise-kd",
+                "text": {
+                  "en": "Raise kD",
+                  "tr": "kD'yi artır"
+                },
+                "next": "tuned"
+              },
+              {
+                "id": "raise-kp-lot",
+                "text": {
+                  "en": "Double kP",
+                  "tr": "kP'yi iki katına çıkar"
+                },
+                "next": "worse2"
+              }
+            ]
+          },
+          {
+            "id": "worse",
+            "outcome": "failure",
+            "text": {
+              "en": "The oscillation grows. The P term acts like a stiffer spring; with no damping it overshoots harder each time.",
+              "tr": "Salınım büyür. P terimi daha sert bir yay gibi davranır; sönümleme olmadan her seferinde daha çok aşar."
+            }
+          },
+          {
+            "id": "windup",
+            "outcome": "failure",
+            "text": {
+              "en": "The turret overshoots even more: the integral keeps building while the error swings. WPILib notes I can cause overshoot and is generally not recommended for FRC.",
+              "tr": "Taret daha da çok aşar: hata salınırken integral birikmeye devam eder. WPILib, I teriminin aşmaya yol açabileceğini ve FRC'de genelde önerilmediğini belirtir."
+            }
+          },
+          {
+            "id": "worse2",
+            "outcome": "failure",
+            "text": {
+              "en": "The oscillation you just removed comes back. kP was already as high as the turret could take.",
+              "tr": "Az önce giderdiğin salınım geri gelir. kP zaten taretin kaldırabileceği kadar yüksekti."
+            }
+          },
+          {
+            "id": "tuned",
+            "outcome": "success",
+            "text": {
+              "en": "The turret tracks the moving target more closely. The D term reacts to how fast the error changes, which is what the WPILib turret guide uses to reduce tracking lag.",
+              "tr": "Taret hareketli hedefi daha yakından takip eder. D terimi hatanın ne kadar hızlı değiştiğine tepki verir; WPILib taret rehberi de takip gecikmesini azaltmak için bunu kullanır."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

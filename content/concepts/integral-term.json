@@ -1,0 +1,47 @@
+{
+  "slug": "integral-term",
+  "track": "software",
+  "title": {
+    "en": "Integral term (kI)",
+    "tr": "İntegral terimi (kI)"
+  },
+  "summary": {
+    "en": "The PID term that adds up error over time to remove steady-state error.",
+    "tr": "Kalıcı hatayı gidermek için hatayı zaman içinde toplayan PID terimi."
+  },
+  "detail": {
+    "en": "I output = kI × accumulated error. It can remove a small leftover error, but too much causes overshoot, and the accumulated value can grow very large (integral windup). WPILib says integral gain is generally not recommended for FRC; if used, protect against windup.",
+    "tr": "I çıkışı = kI × birikmiş hata. Küçük bir kalan hatayı giderebilir, ama fazlası aşmaya yol açar ve birikmiş değer çok büyüyebilir (integral windup). WPILib, integral kazancının FRC'de genelde önerilmediğini söyler; kullanılırsa windup'a karşı koruma eklenmelidir."
+  },
+  "usage": {
+    "en": "In WPILib 2026 `PIDController`, `setIZone()` and `setIntegratorRange()` limit the integral; by default its contribution is limited to −1.0…1.0. Prefer feedforward (e.g. kS, kG) to fix steady-state error.",
+    "tr": "WPILib 2026 `PIDController`'da `setIZone()` ve `setIntegratorRange()` integrali sınırlar; varsayılan olarak katkısı −1,0…1,0 ile sınırlıdır. Kalıcı hatayı düzeltmek için feedforward'u (ör. kS, kG) tercih et."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Integral only applies when the error is below 2 units.",
+        "tr": "İntegral yalnızca hata 2 birimin altındayken uygulanır."
+      },
+      "code": "pid.setIZone(2);"
+    }
+  ],
+  "related": [
+    "pid-controller",
+    "feedforward"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-pid.html",
+      "title": "Introduction to PID",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/controllers/pidcontroller.html",
+      "title": "PID Control in WPILib",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

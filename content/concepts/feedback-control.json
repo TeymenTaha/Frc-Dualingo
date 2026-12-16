@@ -1,0 +1,42 @@
+{
+  "slug": "feedback-control",
+  "track": "software",
+  "title": {
+    "en": "Feedback control",
+    "tr": "Geri beslemeli kontrol"
+  },
+  "summary": {
+    "en": "Control that measures the result with a sensor and corrects based on the error.",
+    "tr": "Sonucu bir sensörle ölçen ve hataya göre düzelten kontrol."
+  },
+  "detail": {
+    "en": "Each loop the controller compares the setpoint with the measurement. Error = setpoint − measurement, and the controller output pushes to make that error smaller. Because it only reacts to error, feedback acts after the mechanism is already off target.",
+    "tr": "Kontrolcü her döngüde setpoint'i ölçümle karşılaştırır. Hata = setpoint − ölçüm; kontrolcünün çıkışı bu hatayı küçültmek için iter. Yalnızca hataya tepki verdiği için geri besleme, mekanizma hedeften saptıktan sonra devreye girer."
+  },
+  "usage": {
+    "en": "PID on an elevator height, arm angle, turret angle or flywheel speed. It is usually combined with feedforward, which predicts most of the needed output.",
+    "tr": "Asansör yüksekliği, kol açısı, taret açısı veya flywheel hızı üzerinde PID. Genellikle gereken çıkışın çoğunu tahmin eden feedforward ile birlikte kullanılır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Setpoint 1.5 m, measurement 1.0 m: error = +0.5 m, so the controller drives up.",
+        "tr": "Setpoint 1,5 m, ölçüm 1,0 m: hata = +0,5 m; kontrolcü yukarı sürer."
+      }
+    }
+  ],
+  "related": [
+    "setpoint",
+    "pid-controller",
+    "feedforward",
+    "encoder"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-pid.html",
+      "title": "Introduction to PID",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

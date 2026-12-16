@@ -1,0 +1,57 @@
+{
+  "slug": "pid-controller",
+  "track": "software",
+  "title": {
+    "en": "PID controller",
+    "tr": "PID kontrolcü"
+  },
+  "summary": {
+    "en": "A feedback controller whose output is kP·error + kI·∫error + kD·d(error)/dt.",
+    "tr": "Çıkışı kP·hata + kI·∫hata + kD·d(hata)/dt olan bir geri besleme kontrolcüsü."
+  },
+  "detail": {
+    "en": "P pushes in proportion to the current error (a spring), I accumulates past error (WPILib generally does not recommend it for FRC), D reacts to how fast the error changes (a damper).\n\nWPILib 2026's `PIDController` (`edu.wpi.first.math.controller`) assumes `calculate()` is called once per loop at its period (20 ms by default). It also offers `setTolerance()`/`atSetpoint()` and `enableContinuousInput()` for angles.",
+    "tr": "P o anki hatayla orantılı iter (yay), I geçmiş hatayı biriktirir (WPILib genelde FRC için önermez), D hatanın ne kadar hızlı değiştiğine tepki verir (sönümleyici).\n\nWPILib 2026'daki `PIDController` (`edu.wpi.first.math.controller`), `calculate()`'in her döngüde periyodunda (varsayılan 20 ms) bir kez çağrıldığını varsayar. Ayrıca `setTolerance()`/`atSetpoint()` ve açılar için `enableContinuousInput()` sunar."
+  },
+  "usage": {
+    "en": "Elevator and arm position, turret angle, turn-to-angle, and velocity control on top of feedforward. Tune kP first, then kD; reduce kP if it oscillates.",
+    "tr": "Asansör ve kol konumu, taret açısı, açıya dönme ve feedforward üzerine hız kontrolü. Önce kP'yi, sonra kD'yi ayarla; salınım varsa kP'yi düşür."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A heading controller that takes the short way around.",
+        "tr": "Kısa yoldan dönen bir heading kontrolcüsü."
+      },
+      "code": "PIDController turnPid = new PIDController(0.02, 0.0, 0.001);\nturnPid.enableContinuousInput(-180, 180);\nturnPid.setTolerance(2.0); // degrees"
+    }
+  ],
+  "related": [
+    "proportional-gain",
+    "integral-term",
+    "derivative-term",
+    "setpoint",
+    "controller-tolerance",
+    "feedforward"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-pid.html",
+      "title": "Introduction to PID",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/controllers/pidcontroller.html",
+      "title": "PID Control in WPILib",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/controller/PIDController.html",
+      "title": "PIDController (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-16"
+    }
+  ]
+}
