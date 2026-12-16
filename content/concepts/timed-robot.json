@@ -1,0 +1,54 @@
+{
+  "slug": "timed-robot",
+  "track": "software",
+  "title": {
+    "en": "`TimedRobot`",
+    "tr": "`TimedRobot`"
+  },
+  "summary": {
+    "en": "The WPILib base class whose init and periodic methods are called for you, every 20 ms by default.",
+    "tr": "Init ve periodic metotları senin yerine, varsayılan olarak her 20 ms'de bir çağrılan WPILib temel sınıfı."
+  },
+  "detail": {
+    "en": "A `TimedRobot` program overrides methods that WPILib calls in each robot mode (autonomous, teleop, disabled, test):\n\n- `...Init()` runs once when the robot enters the mode.\n- `...Periodic()` runs repeatedly while the robot stays in the mode.\n- `robotPeriodic()` runs repeatedly in every mode.\n\nThe default period is 20 ms (50 times per second). In WPILib 2026 the templates put start-up code in the `Robot()` constructor; the WPILib 2027 pre-release removes the older `robotInit()` method.",
+    "tr": "Bir `TimedRobot` programı, WPILib'in her robot modunda (autonomous, teleop, disabled, test) çağırdığı metotları override eder:\n\n- `...Init()`, robot o moda girdiğinde bir kez çalışır.\n- `...Periodic()`, robot o modda kaldığı sürece tekrar tekrar çalışır.\n- `robotPeriodic()`, her modda tekrar tekrar çalışır.\n\nVarsayılan periyot 20 ms'dir (saniyede 50 kez). WPILib 2026'da şablonlar başlangıç kodunu `Robot()` constructor'ına koyar; WPILib 2027 ön sürümü eski `robotInit()` metodunu kaldırıyor."
+  },
+  "usage": {
+    "en": "The WPILib docs recommend `TimedRobot` for most users, and the Command Robot template is built on it: its `robotPeriodic()` runs the command scheduler.",
+    "tr": "WPILib belgeleri çoğu kullanıcıya `TimedRobot`'u önerir; Command Robot şablonu da onun üzerine kuruludur: `robotPeriodic()` metodu command scheduler'ı çalıştırır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "`teleopInit()` runs once when teleop starts; `teleopPeriodic()` runs every 20 ms during teleop.",
+        "tr": "`teleopInit()` teleop başladığında bir kez, `teleopPeriodic()` ise teleop boyunca her 20 ms'de çalışır."
+      },
+      "code": "@Override\npublic void teleopInit() {\n  // once\n}\n\n@Override\npublic void teleopPeriodic() {\n  // every 20 ms\n}"
+    }
+  ],
+  "related": [
+    "wpilib",
+    "robot-container",
+    "command-scheduler"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/vscode-overview/creating-robot-program.html",
+      "title": "Creating a Robot Program – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/structuring-command-based-project.html",
+      "title": "Structuring a Command-Based Robot Project – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/latest/docs/yearly-overview/yearly-changelog.html",
+      "title": "New for 2027 – WPILib documentation (latest)",
+      "version": "WPILib 2027 pre-release (alpha)",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

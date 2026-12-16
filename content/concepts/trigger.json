@@ -1,0 +1,48 @@
+{
+  "slug": "trigger",
+  "track": "software",
+  "title": {
+    "en": "Trigger",
+    "tr": "Trigger"
+  },
+  "summary": {
+    "en": "A condition, most often a controller button, that schedules or cancels commands when it changes.",
+    "tr": "Değiştiğinde command'ları zamanlayan ya da iptal eden bir koşul; çoğunlukla bir kumanda tuşu."
+  },
+  "detail": {
+    "en": "In WPILib 2026, `CommandXboxController` methods such as `a()` or `rightBumper()` return a `Trigger`, and `new Trigger(condition)` turns any boolean condition into one. You bind a command to it:\n\n- `onTrue`: schedule once when the condition becomes true.\n- `whileTrue`: schedule when it becomes true, cancel when it becomes false.\n- `onFalse` / `whileFalse`: the same for the opposite change.\n- `toggleOnTrue`: start or stop the command on each press (the docs prefer two separate buttons).\n\nThe scheduler polls triggers every iteration, so bindings are declared only once.",
+    "tr": "WPILib 2026'da `CommandXboxController` sınıfının `a()` ya da `rightBumper()` gibi metotları bir `Trigger` döndürür; `new Trigger(condition)` ise herhangi bir boolean koşulu trigger'a dönüştürür. Ona bir command bağlarsın:\n\n- `onTrue`: koşul true olduğunda bir kez zamanla.\n- `whileTrue`: true olduğunda zamanla, false olduğunda iptal et.\n- `onFalse` / `whileFalse`: aynısını ters yöndeki değişim için yap.\n- `toggleOnTrue`: her basışta command'ı başlat ya da durdur (belgeler iki ayrı tuşu tercih eder).\n\nScheduler trigger'ları her turda kontrol eder; bu yüzden bağlantılar yalnızca bir kez tanımlanır."
+  },
+  "usage": {
+    "en": "Declare all bindings in `RobotContainer.configureBindings()`. Use `whileTrue` for actions that should stop when the button is released, such as running an intake.",
+    "tr": "Tüm bağlantıları `RobotContainer.configureBindings()` içinde tanımla. Tuş bırakılınca durması gereken eylemler (örneğin intake'i çalıştırmak) için `whileTrue` kullan."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Two bindings in `configureBindings()`.",
+        "tr": "`configureBindings()` içinde iki bağlantı."
+      },
+      "code": "m_driverController.a().whileTrue(m_intake.intakeCommand());\nm_driverController.y().onTrue(m_arm.retractCommand());"
+    }
+  ],
+  "related": [
+    "command",
+    "command-scheduler",
+    "robot-container"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/binding-commands-to-triggers.html",
+      "title": "Binding Commands to Triggers – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/what-is-command-based.html",
+      "title": "What Is “Command-Based” Programming? – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

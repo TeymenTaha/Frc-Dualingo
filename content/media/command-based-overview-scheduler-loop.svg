@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="640" height="420" fill="#ffffff"/>
+  <defs>
+    <marker id="cbo-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <text x="320" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">CommandScheduler.run() — every 20 ms</text>
+  <g stroke="#334155" stroke-width="2">
+    <rect x="40" y="60" width="250" height="70" rx="4" fill="#dcfce7"/>
+    <rect x="350" y="60" width="250" height="70" rx="4" fill="#fef9c3"/>
+    <rect x="350" y="200" width="250" height="90" rx="4" fill="#e0f2fe"/>
+    <rect x="40" y="200" width="250" height="90" rx="4" fill="#ede9fe"/>
+  </g>
+  <g font-size="16" font-weight="bold" fill="#0f172a" text-anchor="middle">
+    <text x="165" y="88">1. Subsystems</text>
+    <text x="475" y="88">2. Triggers</text>
+    <text x="475" y="228">3. Commands</text>
+    <text x="165" y="228">4. Default commands</text>
+  </g>
+  <g font-size="14" fill="#334155" text-anchor="middle">
+    <text x="165" y="112">periodic() of each one</text>
+    <text x="475" y="112">poll buttons, schedule</text>
+    <text x="475" y="252">execute(), then isFinished()</text>
+    <text x="475" y="274">finished: end(false)</text>
+    <text x="165" y="252">for every subsystem</text>
+    <text x="165" y="274">no command is using</text>
+  </g>
+  <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#cbo-arrow)">
+    <line x1="290" y1="95" x2="348" y2="95"/>
+    <line x1="475" y1="130" x2="475" y2="198"/>
+    <line x1="350" y1="245" x2="292" y2="245"/>
+    <path d="M165,290 L165,340 L20,340 L20,95 L38,95"/>
+  </g>
+  <text x="320" y="370" text-anchor="middle" font-size="14" fill="#334155">called from robotPeriodic(), then the loop repeats</text>
+</svg>

@@ -1,0 +1,48 @@
+{
+  "slug": "wpilib",
+  "track": "software",
+  "title": {
+    "en": "WPILib",
+    "tr": "WPILib"
+  },
+  "summary": {
+    "en": "The standard software library FRC teams use to program their robots, available for Java, C++ and Python.",
+    "tr": "FRC takımlarının robotlarını programlamak için kullandığı, Java, C++ ve Python için sunulan standart yazılım kütüphanesi."
+  },
+  "detail": {
+    "en": "WPILib (WPI Robotics Library) provides classes for the FRC control system: motor controllers, sensors and communication with the Driver Station. It comes as WPILibJ (Java), WPILibC (C++) and RobotPy (Python); the developers keep the features as consistent as possible across them.\n\nWPILib is released per season (for example WPILib 2026), and APIs can change between seasons, so always read the documentation for the year you are using.",
+    "tr": "WPILib (WPI Robotics Library), FRC kontrol sistemi için sınıflar sunar: motor sürücüler, sensörler ve Driver Station ile haberleşme. WPILibJ (Java), WPILibC (C++) ve RobotPy (Python) olarak gelir; geliştiriciler özellikleri bu sürümler arasında olabildiğince tutarlı tutar.\n\nWPILib her sezon için yayınlanır (örneğin WPILib 2026) ve API'ler sezonlar arasında değişebilir; bu yüzden her zaman kullandığın yılın belgelerini oku."
+  },
+  "usage": {
+    "en": "Every FRC robot program is built on WPILib. The WPILib docs recommend Java for new programmers, and most teams start from the Command Robot project template.",
+    "tr": "Her FRC robot programı WPILib üzerine kurulur. WPILib belgeleri yeni başlayanlara Java'yı önerir; takımların çoğu Command Robot proje şablonuyla başlar."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A robot program is a class that extends a WPILib base class such as `TimedRobot`.",
+        "tr": "Bir robot programı, `TimedRobot` gibi bir WPILib temel sınıfını genişleten bir sınıftır."
+      },
+      "code": "public class Robot extends TimedRobot {\n  // WPILib calls your methods every 20 ms\n}"
+    }
+  ],
+  "related": [
+    "timed-robot",
+    "command-based",
+    "roborio"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/what-is-wpilib.html",
+      "title": "What is WPILib? – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/vscode-overview/creating-robot-program.html",
+      "title": "Creating a Robot Program – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

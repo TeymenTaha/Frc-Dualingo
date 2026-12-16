@@ -1,0 +1,55 @@
+{
+  "slug": "default-command",
+  "track": "software",
+  "title": {
+    "en": "Default command",
+    "tr": "Default command"
+  },
+  "summary": {
+    "en": "The command a subsystem runs automatically whenever no other command is using it.",
+    "tr": "Bir subsystem'in, başka hiçbir command onu kullanmadığında otomatik olarak çalıştırdığı command."
+  },
+  "detail": {
+    "en": "At the end of every scheduler iteration, each subsystem that no command is using gets its default command scheduled. In WPILib 2026 a default command must require its subsystem and should be written to never end on its own. You set it with `subsystem.setDefaultCommand(command)`.",
+    "tr": "Her scheduler turunun sonunda, hiçbir command'ın kullanmadığı her subsystem için default command zamanlanır. WPILib 2026'da default command, subsystem'ini gerektirmek zorundadır ve kendiliğinden hiç bitmeyecek şekilde yazılmalıdır. `subsystem.setDefaultCommand(command)` ile ayarlanır."
+  },
+  "usage": {
+    "en": "Typical uses: joystick driving for the drivetrain, or holding an intake stopped. When another command takes the subsystem, the default command is interrupted; when that command ends, the default comes back.",
+    "tr": "Tipik kullanımlar: sürüş sistemi için joystick'le sürüş ya da intake'i durdurulmuş tutmak. Başka bir command subsystem'i aldığında default command kesilir; o command bitince default geri gelir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Joystick driving as the drivetrain's default command; `m_drive.run(...)` requires `m_drive` and never ends.",
+        "tr": "Sürüş sisteminin default command'ı olarak joystick'le sürüş; `m_drive.run(...)` `m_drive`'ı gerektirir ve hiç bitmez."
+      },
+      "code": "m_drive.setDefaultCommand(\n    m_drive.run(() -> m_drive.arcadeDrive(\n        -m_driverController.getLeftY(),\n        -m_driverController.getRightX())));"
+    }
+  ],
+  "related": [
+    "subsystem",
+    "command",
+    "command-requirements",
+    "command-scheduler"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/subsystems.html",
+      "title": "Subsystems – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/command-scheduler.html",
+      "title": "The Command Scheduler – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/CommandScheduler.html",
+      "title": "CommandScheduler – WPILib Java API",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

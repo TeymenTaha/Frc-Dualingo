@@ -1,0 +1,49 @@
+{
+  "slug": "subsystem",
+  "track": "software",
+  "title": {
+    "en": "Subsystem",
+    "tr": "Subsystem"
+  },
+  "summary": {
+    "en": "A part of the robot, such as the drivetrain or intake, written as a class that groups its hardware and hides the details.",
+    "tr": "Sürüş sistemi ya da intake gibi robotun bir parçası; donanımını bir araya toplayan ve ayrıntıları gizleyen bir sınıf olarak yazılır."
+  },
+  "detail": {
+    "en": "In WPILib 2026 you create a subsystem by extending `SubsystemBase`, whose constructor registers it with the scheduler. The subsystem keeps its motor controllers and sensors as `private final` fields and offers public methods or command factories (`run`, `runOnce`, `startEnd`, `runEnd`) that describe what the mechanism can do.\n\nThe scheduler calls its `periodic()` method once per iteration, whether or not a command is using it, and `simulationPeriodic()` only in simulation. Only one command can use a subsystem at a time.",
+    "tr": "WPILib 2026'da bir subsystem'i `SubsystemBase` sınıfını genişleterek oluşturursun; bu sınıfın constructor'ı onu scheduler'a kaydeder. Subsystem, motor sürücülerini ve sensörlerini `private final` alanlar olarak tutar ve mekanizmanın neler yapabildiğini anlatan public metotlar ya da command factory'ler (`run`, `runOnce`, `startEnd`, `runEnd`) sunar.\n\nScheduler, `periodic()` metodunu subsystem'i bir command kullanıyor olsun ya da olmasın her turda bir kez çağırır; `simulationPeriodic()` ise yalnızca simülasyonda çalışır. Bir subsystem'i aynı anda yalnızca bir command kullanabilir."
+  },
+  "usage": {
+    "en": "Make one subsystem per independent mechanism. Use `periodic()` for telemetry, not for setting outputs, so it never fights the active command.",
+    "tr": "Her bağımsız mekanizma için bir subsystem yap. `periodic()` metodunu çıkış ayarlamak için değil telemetri için kullan; böylece etkin command'la hiç çakışmaz."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "An intake subsystem with a command factory (WPILib 2026).",
+        "tr": "Command factory içeren bir intake subsystem'i (WPILib 2026)."
+      },
+      "code": "public class Intake extends SubsystemBase {\n  private final PWMSparkMax m_motor = new PWMSparkMax(0);\n\n  public void setSpeed(double speed) {\n    m_motor.set(speed);\n  }\n\n  public void stop() {\n    m_motor.set(0.0);\n  }\n\n  public Command intakeCommand() {\n    return startEnd(() -> setSpeed(0.6), this::stop);\n  }\n}"
+    }
+  ],
+  "related": [
+    "command",
+    "default-command",
+    "command-requirements",
+    "command-scheduler"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/subsystems.html",
+      "title": "Subsystems – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Subsystem.html",
+      "title": "Subsystem – WPILib Java API",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

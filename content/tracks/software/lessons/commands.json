@@ -1,0 +1,456 @@
+{
+  "slug": "commands",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/commands.html",
+      "title": "Commands – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/command-scheduler.html",
+      "title": "The Command Scheduler – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Command.html",
+      "title": "Command – WPILib Java API",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Commands.html",
+      "title": "Commands – WPILib Java API",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Subsystem.html",
+      "title": "Subsystem – WPILib Java API",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/CommandScheduler.html",
+      "title": "CommandScheduler – WPILib Java API",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "In WPILib 2026 a [[concept:command|Command]] is a class that extends the abstract `Command` class. The scheduler calls four methods during its life:\n\n- `initialize()`: **once**, when the command is scheduled. Set up a known starting state here.\n- `execute()`: **every loop** while the command is scheduled. Update motor outputs here.\n- `isFinished()`: checked **after** each `execute()`. Return `true` to end the command. If you do not [[concept:method-overriding|override]] it, it returns `false` and the command runs until it is interrupted.\n- `end(boolean interrupted)`: **once**, when the command ends. `interrupted` is `false` if `isFinished()` returned `true`, and `true` if the command was cancelled or interrupted. Clean up here, for example stop the motor.",
+        "tr": "WPILib 2026'da bir [[concept:command|Command]], soyut (abstract) `Command` sınıfını genişleten bir sınıftır. Scheduler, command'ın yaşamı boyunca dört metodu çağırır:\n\n- `initialize()`: command zamanlandığında **bir kez**. Burada bilinen bir başlangıç durumu kur.\n- `execute()`: command zamanlanmış olduğu sürece **her döngüde**. Motor çıkışlarını burada güncelle.\n- `isFinished()`: her `execute()` çağrısından **sonra** kontrol edilir. Command'ı bitirmek için `true` döndür. Bu metodu [[concept:method-overriding|override]] etmezsen `false` döndürür ve command kesilene kadar çalışır.\n- `end(boolean interrupted)`: command bittiğinde **bir kez**. `isFinished()` `true` döndürdüyse `interrupted` değeri `false`, command iptal edildiyse ya da kesildiyse `true` olur. Temizliği burada yap; örneğin motoru durdur."
+      },
+      "image": {
+        "file": "commands-lifecycle.svg",
+        "alt": {
+          "en": "Command lifecycle diagram: when a command is scheduled, initialize() runs once, then execute() runs each loop followed by isFinished(). If isFinished() returns false, execute() runs again on the next loop; if it returns true, end(false) runs. If another command needs the subsystem, the command is interrupted and end(true) runs.",
+          "tr": "Command yaşam döngüsü şeması: command zamanlandığında initialize() bir kez çalışır, ardından her döngüde execute() ve onun ardından isFinished() çalışır. isFinished() false döndürürse bir sonraki döngüde execute() tekrar çalışır; true döndürürse end(false) çalışır. Başka bir command subsystem'e ihtiyaç duyarsa command kesilir ve end(true) çalışır."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "lifecycle-match",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each lifecycle method to when the scheduler calls it.",
+          "tr": "Her yaşam döngüsü metodunu, scheduler'ın onu ne zaman çağırdığıyla eşleştir."
+        },
+        "explanation": {
+          "en": "`initialize` and `end` run once, at the start and at the end. `execute` runs every loop, and `isFinished` is checked right after each `execute` to decide whether to stop.",
+          "tr": "`initialize` ve `end` birer kez, başta ve sonda çalışır. `execute` her döngüde çalışır; `isFinished` ise durup durmamaya karar vermek için her `execute` çağrısının hemen ardından kontrol edilir."
+        },
+        "pairs": [
+          {
+            "id": "initialize",
+            "left": {
+              "en": "`initialize()`",
+              "tr": "`initialize()`"
+            },
+            "right": {
+              "en": "Once, when the command is scheduled",
+              "tr": "Command zamanlandığında bir kez"
+            }
+          },
+          {
+            "id": "execute",
+            "left": {
+              "en": "`execute()`",
+              "tr": "`execute()`"
+            },
+            "right": {
+              "en": "Every loop while the command is scheduled",
+              "tr": "Command zamanlanmış olduğu sürece her döngüde"
+            }
+          },
+          {
+            "id": "is-finished",
+            "left": {
+              "en": "`isFinished()`",
+              "tr": "`isFinished()`"
+            },
+            "right": {
+              "en": "After each `execute()`, to decide whether to stop",
+              "tr": "Her `execute()` sonrasında, durup durmamaya karar vermek için"
+            }
+          },
+          {
+            "id": "end",
+            "left": {
+              "en": "`end(boolean interrupted)`",
+              "tr": "`end(boolean interrupted)`"
+            },
+            "right": {
+              "en": "Once, when the command finishes or is interrupted",
+              "tr": "Command bittiğinde ya da kesildiğinde bir kez"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "default-is-finished",
+        "type": "true-false",
+        "prompt": {
+          "en": "If a command does not override `isFinished()`, it ends after its first `execute()`.",
+          "tr": "Bir command `isFinished()` metodunu override etmezse, ilk `execute()` çağrısından sonra biter."
+        },
+        "explanation": {
+          "en": "The default `isFinished()` returns `false`, so the command never finishes on its own and runs until it is interrupted or cancelled, for example when a `whileTrue` button is released.",
+          "tr": "Varsayılan `isFinished()` `false` döndürür; bu yüzden command kendiliğinden hiç bitmez ve kesilene ya da iptal edilene kadar çalışır; örneğin `whileTrue` ile bağlı tuş bırakıldığında."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "call-order",
+        "type": "code-ordering",
+        "prompt": {
+          "en": "A command's `isFinished()` returns `true` once `execute()` has run twice. Put the scheduler's calls in order, from scheduling to the end.",
+          "tr": "Bir command'ın `isFinished()` metodu, `execute()` iki kez çalıştıktan sonra `true` döndürüyor. Scheduler'ın çağrılarını, zamanlamadan bitişe kadar sıraya koy."
+        },
+        "explanation": {
+          "en": "`initialize()` runs once. Then every loop the scheduler calls `execute()` followed by `isFinished()`. After the second `execute()`, `isFinished()` returns `true`, so `end(false)` runs: `false` because the command finished by itself.",
+          "tr": "`initialize()` bir kez çalışır. Sonra scheduler her döngüde önce `execute()`, ardından `isFinished()` çağırır. İkinci `execute()` sonrasında `isFinished()` `true` döndürür ve `end(false)` çalışır; command kendiliğinden bittiği için değer `false`tur."
+        },
+        "hint": {
+          "en": "`isFinished()` is always checked right after `execute()`.",
+          "tr": "`isFinished()` her zaman `execute()` çağrısının hemen ardından kontrol edilir."
+        },
+        "lines": [
+          "initialize();",
+          "execute();     // 1st loop",
+          "isFinished();  // false",
+          "execute();     // 2nd loop",
+          "isFinished();  // true",
+          "end(false);"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "A command must tell the scheduler which subsystems it uses. Call `addRequirements(...)` in the constructor; these are the command's [[concept:command-requirements|requirements]].\n\nIf you forget it, the scheduler does not know the command uses the intake. It will not interrupt another command that is driving the intake, including the default command, and both will send outputs to the same motor.",
+        "tr": "Bir command, hangi subsystem'leri kullandığını scheduler'a söylemek zorundadır. Constructor içinde `addRequirements(...)` çağır; bunlar command'ın [[concept:command-requirements|requirement'larıdır]].\n\nBunu unutursan scheduler, command'ın intake'i kullandığını bilmez. Intake'i süren başka bir command'ı (default command dahil) kesmez ve ikisi de aynı motora çıkış gönderir."
+      },
+      "code": "public class RunIntake extends Command {\n  private final Intake m_intake;\n\n  public RunIntake(Intake intake) {\n    m_intake = intake;\n    addRequirements(m_intake);\n  }\n\n  @Override\n  public void execute() {\n    m_intake.setSpeed(0.6);\n  }\n\n  @Override\n  public void end(boolean interrupted) {\n    m_intake.stop();\n  }\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "complete-command",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Complete the command that runs the intake until it holds a game piece. Assume `Intake` also has a `hasGamePiece()` method.",
+          "tr": "Intake'i oyun parçasını alana kadar çalıştıran command'ı tamamla. `Intake` sınıfının bir de `hasGamePiece()` metodu olduğunu varsay."
+        },
+        "explanation": {
+          "en": "The class extends `Command`, declares the intake with `addRequirements` in the constructor, and ends through `isFinished()` returning `true` when a game piece is held. `end` then stops the motor.",
+          "tr": "Sınıf `Command`'ı genişletir, constructor'da intake'i `addRequirements` ile bildirir ve oyun parçası alındığında `true` döndüren `isFinished()` ile biter. Ardından `end` motoru durdurur."
+        },
+        "hint": {
+          "en": "One blank tells the scheduler which subsystem is used; another decides when to stop.",
+          "tr": "Boşluklardan biri scheduler'a hangi subsystem'in kullanıldığını söyler, bir diğeri ne zaman durulacağına karar verir."
+        },
+        "code": "public class IntakeUntilLoaded extends {{base}} {\n  private final Intake m_intake;\n\n  public IntakeUntilLoaded(Intake intake) {\n    m_intake = intake;\n    {{req}}(m_intake);\n  }\n\n  @Override\n  public void execute() {\n    m_intake.setSpeed(0.6);\n  }\n\n  @Override\n  public boolean {{done}}() {\n    return m_intake.hasGamePiece();\n  }\n\n  @Override\n  public void end(boolean interrupted) {\n    m_intake.stop();\n  }\n}",
+        "bank": [
+          "Command",
+          "SubsystemBase",
+          "addRequirements",
+          "setDefaultCommand",
+          "register",
+          "isFinished",
+          "initialize",
+          "end"
+        ],
+        "blanks": {
+          "base": [
+            "Command"
+          ],
+          "req": [
+            "addRequirements"
+          ],
+          "done": [
+            "isFinished"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "missing-requirement",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "The intake's default command is `m_intake.run(m_intake::stop)`. The driver holds a button bound with `whileTrue(new SpitOut(m_intake))`. What happens?",
+          "tr": "Intake'in default command'ı `m_intake.run(m_intake::stop)`. Sürücü, `whileTrue(new SpitOut(m_intake))` ile bağlı bir tuşu basılı tutuyor. Ne olur?"
+        },
+        "explanation": {
+          "en": "`SpitOut` never calls `addRequirements(m_intake)`, so it has no requirements. The scheduler sees no conflict, does not interrupt the default command, and both run every loop: one sets -0.6, the other sets 0. Adding `addRequirements(m_intake)` to the constructor fixes it.",
+          "tr": "`SpitOut` hiç `addRequirements(m_intake)` çağırmıyor, yani hiç requirement'ı yok. Scheduler bir çakışma görmez, default command'ı kesmez ve ikisi de her döngüde çalışır: biri -0.6, diğeri 0 ayarlar. Constructor'a `addRequirements(m_intake)` eklemek sorunu çözer."
+        },
+        "hint": {
+          "en": "Read the constructor carefully.",
+          "tr": "Constructor'ı dikkatle oku."
+        },
+        "code": "public class SpitOut extends Command {\n  private final Intake m_intake;\n\n  public SpitOut(Intake intake) {\n    m_intake = intake;\n  }\n\n  @Override\n  public void execute() {\n    m_intake.setSpeed(-0.6);\n  }\n\n  @Override\n  public void end(boolean interrupted) {\n    m_intake.stop();\n  }\n}",
+        "options": [
+          {
+            "id": "both-run",
+            "text": {
+              "en": "Both commands run and send conflicting outputs to the same motor",
+              "tr": "İki command da çalışır ve aynı motora çelişkili çıkışlar gönderir"
+            }
+          },
+          {
+            "id": "interrupts",
+            "text": {
+              "en": "`SpitOut` interrupts the default command, as intended",
+              "tr": "`SpitOut`, istendiği gibi default command'ı keser"
+            },
+            "feedback": {
+              "en": "The scheduler only interrupts commands that share a requirement, and `SpitOut` declares none.",
+              "tr": "Scheduler yalnızca ortak bir requirement'ı olan command'ları keser; `SpitOut` ise hiç requirement bildirmiyor."
+            }
+          },
+          {
+            "id": "rejected",
+            "text": {
+              "en": "The scheduler refuses to schedule `SpitOut`",
+              "tr": "Scheduler `SpitOut`'u zamanlamayı reddeder"
+            },
+            "feedback": {
+              "en": "A command without requirements can always be scheduled; nothing conflicts with it.",
+              "tr": "Requirement'ı olmayan bir command her zaman zamanlanabilir; hiçbir şeyle çakışmaz."
+            }
+          },
+          {
+            "id": "compile",
+            "text": {
+              "en": "The code does not compile without `addRequirements`",
+              "tr": "Kod `addRequirements` olmadan derlenmez"
+            },
+            "feedback": {
+              "en": "It compiles fine, which is what makes this mistake easy to miss.",
+              "tr": "Kod sorunsuz derlenir; bu hatayı gözden kaçırmayı kolaylaştıran da budur."
+            }
+          }
+        ],
+        "correct": [
+          "both-run"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "interrupted-output",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "This command is scheduled. Right after its first `execute()` and `isFinished()`, another command that requires the same subsystem is scheduled and interrupts it. What has been printed?",
+          "tr": "Bu command zamanlanıyor. İlk `execute()` ve `isFinished()` çağrılarının hemen ardından, aynı subsystem'i gerektiren başka bir command zamanlanıp onu kesiyor. Ekrana ne yazdırılmış olur?"
+        },
+        "explanation": {
+          "en": "`initialize()` prints \"init\", the first `execute()` prints \"execute 1\" and `isFinished()` returns `false` (1 < 3). The interruption then calls `end(true)`, which prints \"end true\". It never reaches a third `execute()`.",
+          "tr": "`initialize()` \"init\" yazdırır, ilk `execute()` \"execute 1\" yazdırır ve `isFinished()` `false` döndürür (1 < 3). Ardından kesilme `end(true)` çağırır ve \"end true\" yazdırılır. Üçüncü `execute()` çağrısına hiç gelinmez."
+        },
+        "code": "public class CountCommand extends Command {\n  private int m_count;\n\n  @Override\n  public void initialize() {\n    m_count = 0;\n    System.out.println(\"init\");\n  }\n\n  @Override\n  public void execute() {\n    m_count++;\n    System.out.println(\"execute \" + m_count);\n  }\n\n  @Override\n  public boolean isFinished() {\n    return m_count >= 3;\n  }\n\n  @Override\n  public void end(boolean interrupted) {\n    System.out.println(\"end \" + interrupted);\n  }\n}",
+        "options": [
+          {
+            "id": "interrupted",
+            "output": "init\nexecute 1\nend true"
+          },
+          {
+            "id": "end-false",
+            "output": "init\nexecute 1\nend false",
+            "feedback": {
+              "en": "`interrupted` is `false` only when `isFinished()` returned `true`. Here the command was interrupted.",
+              "tr": "`interrupted`, yalnızca `isFinished()` `true` döndürdüğünde `false` olur. Burada command kesildi."
+            }
+          },
+          {
+            "id": "no-end",
+            "output": "init\nexecute 1",
+            "feedback": {
+              "en": "`end()` is called both when a command finishes and when it is interrupted.",
+              "tr": "`end()`, command hem bittiğinde hem de kesildiğinde çağrılır."
+            }
+          },
+          {
+            "id": "full-run",
+            "output": "init\nexecute 1\nexecute 2\nexecute 3\nend false",
+            "feedback": {
+              "en": "That is what would happen without the interruption. The new command stops it after the first loop.",
+              "tr": "Kesilme olmasaydı bu olurdu. Yeni command onu ilk döngüden sonra durduruyor."
+            }
+          }
+        ],
+        "correct": "interrupted"
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Every method of a command must **return quickly**. The scheduler runs all commands one after another, synchronously, inside the main robot loop. If `execute()` contains a `while` loop that waits for something, the scheduler cannot finish its iteration: no other command, subsystem `periodic()` or button check runs until the loop ends.\n\nInstead, do one step per call: set the output in `execute()` and let `isFinished()` decide when to stop.",
+        "tr": "Bir command'ın her metodu **hızlıca geri dönmelidir**. Scheduler tüm command'ları ana robot döngüsünün içinde, senkron olarak sırayla çalıştırır. `execute()` içinde bir şeyi bekleyen bir `while` döngüsü varsa scheduler turunu bitiremez: döngü bitene kadar başka hiçbir command, subsystem `periodic()` metodu ya da tuş kontrolü çalışmaz.\n\nBunun yerine her çağrıda bir adım at: çıkışı `execute()` içinde ayarla, ne zaman durulacağına `isFinished()` karar versin."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "blocking-execute",
+        "type": "error-detection",
+        "prompt": {
+          "en": "While this command runs, the robot stops responding to the driver until a game piece arrives. Find the faulty line.",
+          "tr": "Bu command çalışırken robot, oyun parçası gelene kadar sürücüye yanıt vermiyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "The `while` loop keeps `execute()` from returning, so the whole scheduler iteration waits for the game piece: no other command, `periodic()` or button binding can run. Set the speed once per `execute()` and return `m_intake.hasGamePiece()` from `isFinished()` instead.",
+          "tr": "`while` döngüsü `execute()` metodunun geri dönmesini engeller; bu yüzden scheduler'ın tüm turu oyun parçasını bekler: başka hiçbir command, `periodic()` ya da tuş bağlantısı çalışamaz. Bunun yerine hızı her `execute()` çağrısında bir kez ayarla ve `isFinished()` içinden `m_intake.hasGamePiece()` döndür."
+        },
+        "hint": {
+          "en": "How long does one call to `execute()` take here?",
+          "tr": "Burada tek bir `execute()` çağrısı ne kadar sürüyor?"
+        },
+        "code": "@Override\npublic void execute() {\n  while (!m_intake.hasGamePiece()) {\n    m_intake.setSpeed(0.6);\n  }\n}\n\n@Override\npublic void end(boolean interrupted) {\n  m_intake.stop();\n}",
+        "errorLines": [
+          3
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "blocks",
+              "text": {
+                "en": "The loop blocks the scheduler until a game piece arrives",
+                "tr": "Döngü, oyun parçası gelene kadar scheduler'ı bloke ediyor"
+              }
+            },
+            {
+              "id": "speed",
+              "text": {
+                "en": "0.6 is too fast for an intake",
+                "tr": "0.6 bir intake için fazla hızlı"
+              },
+              "feedback": {
+                "en": "The speed is a tuning choice; the robot freezes because `execute()` never returns.",
+                "tr": "Hız bir ayar tercihidir; robot `execute()` geri dönmediği için donuyor."
+              }
+            },
+            {
+              "id": "end",
+              "text": {
+                "en": "`end()` should also contain the `while` loop",
+                "tr": "`end()` metodu da `while` döngüsünü içermeli"
+              },
+              "feedback": {
+                "en": "No command method should wait in a loop; `end()` should just stop the motor.",
+                "tr": "Hiçbir command metodu bir döngüde beklememeli; `end()` yalnızca motoru durdurmalı."
+              }
+            }
+          ],
+          "correct": "blocks"
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "For simple actions you do not need a whole class. WPILib 2026 has **inline command factories**:\n\n- On a subsystem: `m_intake.run(...)`, `m_intake.runOnce(...)`, `m_intake.startEnd(..., ...)`, `m_intake.runEnd(..., ...)`. These automatically require that subsystem.\n- In the `Commands` class: `Commands.run(action, requirements...)` and friends. Here **you** list the requirements as the last arguments; if you list none, the command has none.\n\nDecorators change a command, for example `withTimeout(2.0)` ends it after 2 seconds.",
+        "tr": "Basit eylemler için koca bir sınıfa gerek yoktur. WPILib 2026'da **inline command factory**'ler (satır içi command üreticileri) vardır:\n\n- Bir subsystem üzerinde: `m_intake.run(...)`, `m_intake.runOnce(...)`, `m_intake.startEnd(..., ...)`, `m_intake.runEnd(..., ...)`. Bunlar o subsystem'i otomatik olarak gerektirir.\n- `Commands` sınıfında: `Commands.run(action, requirements...)` ve benzerleri. Burada requirement'ları son argümanlar olarak **sen** listelersin; hiç listelemezsen command'ın hiç requirement'ı olmaz.\n\nDecorator'lar bir command'ı değiştirir; örneğin `withTimeout(2.0)` onu 2 saniye sonra bitirir."
+      },
+      "code": "// Equivalent to the RunIntake class above\nCommand runIntake = m_intake.runEnd(() -> m_intake.setSpeed(0.6), m_intake::stop);\n\n// Same thing with the Commands class: the requirement is passed explicitly\nCommand runIntake2 = Commands.runEnd(() -> m_intake.setSpeed(0.6), m_intake::stop, m_intake);\n\n// Run the intake for at most 2 seconds\nCommand shortIntake = runIntake.withTimeout(2.0);"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "inline-equivalent",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which inline command behaves like this class: it sets the intake to 0.6 every loop, stops it when it ends, and requires the intake?",
+          "tr": "Hangi inline command bu sınıf gibi davranır: intake'i her döngüde 0.6'ya ayarlar, bittiğinde durdurur ve intake'i gerektirir?"
+        },
+        "explanation": {
+          "en": "`m_intake.runEnd(run, end)` runs the first action every loop, the second when the command ends, and requires `m_intake` because it is called on the subsystem.",
+          "tr": "`m_intake.runEnd(run, end)` ilk eylemi her döngüde, ikincisini command bittiğinde çalıştırır ve subsystem üzerinde çağrıldığı için `m_intake`'i gerektirir."
+        },
+        "code": "public class RunIntake extends Command {\n  private final Intake m_intake;\n\n  public RunIntake(Intake intake) {\n    m_intake = intake;\n    addRequirements(m_intake);\n  }\n\n  @Override\n  public void execute() {\n    m_intake.setSpeed(0.6);\n  }\n\n  @Override\n  public void end(boolean interrupted) {\n    m_intake.stop();\n  }\n}",
+        "options": [
+          {
+            "id": "run-end",
+            "text": {
+              "en": "`m_intake.runEnd(() -> m_intake.setSpeed(0.6), m_intake::stop)`",
+              "tr": "`m_intake.runEnd(() -> m_intake.setSpeed(0.6), m_intake::stop)`"
+            }
+          },
+          {
+            "id": "commands-no-req",
+            "text": {
+              "en": "`Commands.runEnd(() -> m_intake.setSpeed(0.6), m_intake::stop)`",
+              "tr": "`Commands.runEnd(() -> m_intake.setSpeed(0.6), m_intake::stop)`"
+            },
+            "feedback": {
+              "en": "Without the subsystem as a last argument, this command has no requirements.",
+              "tr": "Subsystem son argüman olarak verilmediği için bu command'ın hiç requirement'ı yok."
+            }
+          },
+          {
+            "id": "run-only",
+            "text": {
+              "en": "`m_intake.run(() -> m_intake.setSpeed(0.6))`",
+              "tr": "`m_intake.run(() -> m_intake.setSpeed(0.6))`"
+            },
+            "feedback": {
+              "en": "This never stops the motor when the command ends; there is no end action.",
+              "tr": "Bu, command bittiğinde motoru hiç durdurmaz; bitiş eylemi yok."
+            }
+          },
+          {
+            "id": "run-once",
+            "text": {
+              "en": "`m_intake.runOnce(() -> m_intake.setSpeed(0.6))`",
+              "tr": "`m_intake.runOnce(() -> m_intake.setSpeed(0.6))`"
+            },
+            "feedback": {
+              "en": "This sets the speed once and finishes immediately, leaving the motor running.",
+              "tr": "Bu, hızı bir kez ayarlayıp hemen biter ve motoru çalışır halde bırakır."
+            }
+          }
+        ],
+        "correct": [
+          "run-end"
+        ]
+      }
+    }
+  ]
+}

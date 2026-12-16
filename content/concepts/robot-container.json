@@ -1,0 +1,43 @@
+{
+  "slug": "robot-container",
+  "track": "software",
+  "title": {
+    "en": "`RobotContainer`",
+    "tr": "`RobotContainer`"
+  },
+  "summary": {
+    "en": "The class in the Command Robot template where subsystems are created, buttons are bound to commands and the autonomous command is chosen.",
+    "tr": "Command Robot şablonunda subsystem'lerin oluşturulduğu, tuşların command'lara bağlandığı ve otonom command'ın seçildiği sınıf."
+  },
+  "detail": {
+    "en": "`Robot` creates one `RobotContainer` in its constructor. The container holds the subsystems as `private final` fields and passes them to the commands that use them. Its constructor calls `configureBindings()`, where triggers such as controller buttons are bound to commands, and `getAutonomousCommand()` returns the command that `Robot` schedules when autonomous starts.\n\nKeeping this setup here lets `Robot` stay almost empty.",
+    "tr": "`Robot`, constructor'ında bir `RobotContainer` oluşturur. Container, subsystem'leri `private final` alanlar olarak tutar ve onları kullanan command'lara aktarır. Constructor'ı `configureBindings()` metodunu çağırır; kumanda tuşları gibi trigger'lar orada command'lara bağlanır. `getAutonomousCommand()` ise otonom başladığında `Robot`'un zamanlayacağı command'ı döndürür.\n\nBu kurulumun burada yapılması `Robot`'un neredeyse boş kalmasını sağlar."
+  },
+  "usage": {
+    "en": "When you add a mechanism, create its subsystem in `RobotContainer`, set its default command there and add its button bindings to `configureBindings()`.",
+    "tr": "Yeni bir mekanizma eklediğinde subsystem'ini `RobotContainer` içinde oluştur, default command'ını orada ayarla ve tuş bağlantılarını `configureBindings()` metoduna ekle."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A minimal container with one subsystem and one binding (WPILib 2026).",
+        "tr": "Bir subsystem ve bir tuş bağlantısı içeren en basit container (WPILib 2026)."
+      },
+      "code": "public class RobotContainer {\n  private final Intake m_intake = new Intake();\n  private final CommandXboxController m_driverController = new CommandXboxController(0);\n\n  public RobotContainer() {\n    configureBindings();\n  }\n\n  private void configureBindings() {\n    m_driverController.a().whileTrue(m_intake.intakeCommand());\n  }\n}"
+    }
+  ],
+  "related": [
+    "timed-robot",
+    "subsystem",
+    "trigger",
+    "command-based"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/structuring-command-based-project.html",
+      "title": "Structuring a Command-Based Robot Project – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

@@ -1,0 +1,431 @@
+{
+  "slug": "subsystems",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/subsystems.html",
+      "title": "Subsystems – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/command-scheduler.html",
+      "title": "The Command Scheduler – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/structuring-command-based-project.html",
+      "title": "Structuring a Command-Based Robot Project – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Subsystem.html",
+      "title": "Subsystem – WPILib Java API",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/SubsystemBase.html",
+      "title": "SubsystemBase – WPILib Java API",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Commands.html",
+      "title": "Commands – WPILib Java API",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/motorcontrol/PWMSparkMax.html",
+      "title": "PWMSparkMax – WPILib Java API",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A [[concept:subsystem|Subsystem]] models one mechanism of the robot: the drivetrain, the intake, the arm. In WPILib 2026 you write one by extending the `SubsystemBase` class. Its constructor registers the subsystem with the scheduler for you.\n\nA good subsystem:\n\n- owns its hardware as [[concept:access-modifier|`private`]] `final` fields, so no other class can drive the motor directly;\n- offers small public methods (`setSpeed`, `stop`) that describe what the mechanism can do;\n- does not decide **when** to do it: that is the job of commands.\n\nThe example uses WPILib's `PWMSparkMax` class for a motor controller on PWM port 0. A motor controller's `set()` takes a value from -1.0 to 1.0.",
+        "tr": "[[concept:subsystem|Subsystem]], robotun bir mekanizmasını modeller: sürüş sistemi, intake, kol. WPILib 2026'da bir subsystem'i `SubsystemBase` sınıfını genişleterek (extends) yazarsın. Bu sınıfın constructor'ı subsystem'i scheduler'a senin yerine kaydeder.\n\nİyi bir subsystem:\n\n- donanımını [[concept:access-modifier|`private`]] `final` alanlar olarak sahiplenir, böylece başka hiçbir sınıf motoru doğrudan süremez;\n- mekanizmanın neler yapabildiğini anlatan küçük public metotlar (`setSpeed`, `stop`) sunar;\n- bunları **ne zaman** yapacağına karar vermez: bu command'ların işidir.\n\nÖrnekte, PWM portu 0'a bağlı bir motor sürücü için WPILib'in `PWMSparkMax` sınıfı kullanılıyor. Bir motor sürücünün `set()` metodu -1.0 ile 1.0 arasında bir değer alır."
+      },
+      "code": "public class Intake extends SubsystemBase {\n  private final PWMSparkMax m_motor = new PWMSparkMax(0);\n\n  public void setSpeed(double speed) {\n    m_motor.set(speed);\n  }\n\n  public void stop() {\n    m_motor.set(0.0);\n  }\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "extend-subsystembase",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Complete the arm subsystem (WPILib 2026).",
+          "tr": "Kol (arm) subsystem'ini tamamla (WPILib 2026)."
+        },
+        "explanation": {
+          "en": "A subsystem extends `SubsystemBase`. The motor is `private` so only the subsystem's own methods can drive it, and `final` because the field never points to a different motor.",
+          "tr": "Bir subsystem `SubsystemBase` sınıfını genişletir. Motor `private` tanımlanır ki onu yalnızca subsystem'in kendi metotları sürebilsin; alan hiçbir zaman başka bir motoru göstermeyeceği için de `final` olur."
+        },
+        "hint": {
+          "en": "Other classes should go through the subsystem's methods, not touch the motor.",
+          "tr": "Diğer sınıflar motora dokunmamalı, subsystem'in metotlarını kullanmalı."
+        },
+        "code": "public class Arm extends {{base}} {\n  {{access}} final PWMSparkMax m_motor = new PWMSparkMax(1);\n\n  public void setSpeed(double speed) {\n    m_motor.set(speed);\n  }\n}",
+        "bank": [
+          "SubsystemBase",
+          "TimedRobot",
+          "Command",
+          "private",
+          "public",
+          "static"
+        ],
+        "blanks": {
+          "base": [
+            "SubsystemBase"
+          ],
+          "access": [
+            "private"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Every subsystem has a `periodic()` method. The scheduler calls it **once per iteration** (usually every 20 ms), whether or not a command is using the subsystem. Use it for work that does not fight with commands, such as sending values to the dashboard.\n\nThere is also `simulationPeriodic()`, which runs only in simulation.",
+        "tr": "Her subsystem'in bir `periodic()` metodu vardır. Scheduler onu **her turda bir kez** (genellikle her 20 ms'de) çağırır; subsystem'i bir command kullanıyor olsun ya da olmasın. Bunu command'larla çakışmayan işler için kullan; örneğin değerleri dashboard'a göndermek.\n\nBir de yalnızca simülasyonda çalışan `simulationPeriodic()` vardır."
+      },
+      "code": "@Override\npublic void periodic() {\n  SmartDashboard.putNumber(\"Intake output\", m_motor.get());\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "periodic-always-runs",
+        "type": "true-false",
+        "prompt": {
+          "en": "A subsystem's `periodic()` runs only while a command that requires the subsystem is scheduled.",
+          "tr": "Bir subsystem'in `periodic()` metodu yalnızca o subsystem'i gerektiren bir command zamanlanmışken çalışır."
+        },
+        "explanation": {
+          "en": "The scheduler calls `periodic()` on every registered subsystem at the start of each iteration, even when no command uses it. That is why it is a good place for telemetry.",
+          "tr": "Scheduler, her turun başında kayıtlı tüm subsystem'lerin `periodic()` metodunu çağırır; hiçbir command onu kullanmıyor olsa bile. Bu yüzden telemetri için iyi bir yerdir."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "periodic-use",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which code belongs in the intake subsystem's `periodic()`?",
+          "tr": "Hangi kod intake subsystem'inin `periodic()` metoduna yazılmalı?"
+        },
+        "explanation": {
+          "en": "`periodic()` runs every loop no matter which command is active, so it suits work that does not change the mechanism's output, such as telemetry. Setting the motor there would override every command; hardware objects are created once as fields; bindings belong in `RobotContainer`.",
+          "tr": "`periodic()` hangi command etkin olursa olsun her döngüde çalışır; bu yüzden mekanizmanın çıkışını değiştirmeyen işlere, örneğin telemetriye uygundur. Motoru orada ayarlamak her command'ı ezer; donanım nesneleri alan olarak bir kez oluşturulur; tuş bağlantıları ise `RobotContainer`'a aittir."
+        },
+        "options": [
+          {
+            "id": "telemetry",
+            "text": {
+              "en": "`SmartDashboard.putNumber(\"Intake output\", m_motor.get());`",
+              "tr": "`SmartDashboard.putNumber(\"Intake output\", m_motor.get());`"
+            }
+          },
+          {
+            "id": "set-motor",
+            "text": {
+              "en": "`m_motor.set(0.6);`",
+              "tr": "`m_motor.set(0.6);`"
+            },
+            "feedback": {
+              "en": "This would run every 20 ms and override whatever a command asks the intake to do.",
+              "tr": "Bu her 20 ms'de çalışır ve bir command'ın intake'ten istediği her şeyi ezer."
+            }
+          },
+          {
+            "id": "new-motor",
+            "text": {
+              "en": "`m_motor = new PWMSparkMax(0);`",
+              "tr": "`m_motor = new PWMSparkMax(0);`"
+            },
+            "feedback": {
+              "en": "Hardware is created once, as a field; creating it every loop is wrong, and a `final` field cannot be reassigned anyway.",
+              "tr": "Donanım bir kez, alan olarak oluşturulur; her döngüde oluşturmak yanlıştır, ayrıca `final` bir alana yeniden atama yapılamaz."
+            }
+          },
+          {
+            "id": "binding",
+            "text": {
+              "en": "`m_controller.a().whileTrue(intakeCommand());`",
+              "tr": "`m_controller.a().whileTrue(intakeCommand());`"
+            },
+            "feedback": {
+              "en": "Bindings are declared once in `RobotContainer.configureBindings()`, not every loop inside a subsystem.",
+              "tr": "Tuş bağlantıları bir kez `RobotContainer.configureBindings()` içinde tanımlanır, bir subsystem içinde her döngüde değil."
+            }
+          }
+        ],
+        "correct": [
+          "telemetry"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "A subsystem can also offer **command factories**: public methods that return a ready-made command. `SubsystemBase` inherits helper methods that build commands which automatically require the subsystem itself:\n\n- `runOnce(action)`: runs the action once and finishes.\n- `run(action)`: runs the action every loop until interrupted.\n- `startEnd(start, end)`: runs `start` once, and `end` when the command ends.\n- `runEnd(run, end)`: runs `run` every loop, and `end` when the command ends.\n\nThis way `RobotContainer` can write `m_intake.intakeCommand()` without knowing how the intake works.",
+        "tr": "Bir subsystem ayrıca **command factory** (command üreten metot) sunabilir: hazır bir command döndüren public metotlar. `SubsystemBase`, subsystem'in kendisini otomatik olarak gerektiren command'lar üreten yardımcı metotları miras alır:\n\n- `runOnce(action)`: eylemi bir kez çalıştırır ve biter.\n- `run(action)`: eylemi kesilene kadar her döngüde çalıştırır.\n- `startEnd(start, end)`: `start` eylemini bir kez, `end` eylemini command bittiğinde çalıştırır.\n- `runEnd(run, end)`: `run` eylemini her döngüde, `end` eylemini command bittiğinde çalıştırır.\n\nBöylece `RobotContainer`, intake'in nasıl çalıştığını bilmeden `m_intake.intakeCommand()` yazabilir."
+      },
+      "code": "// Inside the Intake class\npublic Command intakeCommand() {\n  return startEnd(() -> setSpeed(0.6), this::stop);\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "factory-match",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each subsystem factory method (WPILib 2026) to the command it builds.",
+          "tr": "Her subsystem factory metodunu (WPILib 2026) ürettiği command ile eşleştir."
+        },
+        "explanation": {
+          "en": "`runOnce` finishes right away; `run` repeats until interrupted; `startEnd` acts once at the start and once at the end; `runEnd` repeats and then acts once at the end. All of them require the subsystem they are called on.",
+          "tr": "`runOnce` hemen biter; `run` kesilene kadar tekrarlar; `startEnd` başta bir kez ve sonda bir kez iş yapar; `runEnd` tekrarlar ve sonda bir kez iş yapar. Hepsi çağrıldıkları subsystem'i gerektirir."
+        },
+        "pairs": [
+          {
+            "id": "run-once",
+            "left": {
+              "en": "`runOnce(action)`",
+              "tr": "`runOnce(action)`"
+            },
+            "right": {
+              "en": "Runs the action once and finishes immediately",
+              "tr": "Eylemi bir kez çalıştırır ve hemen biter"
+            }
+          },
+          {
+            "id": "run",
+            "left": {
+              "en": "`run(action)`",
+              "tr": "`run(action)`"
+            },
+            "right": {
+              "en": "Runs the action every loop until interrupted",
+              "tr": "Eylemi kesilene kadar her döngüde çalıştırır"
+            }
+          },
+          {
+            "id": "start-end",
+            "left": {
+              "en": "`startEnd(start, end)`",
+              "tr": "`startEnd(start, end)`"
+            },
+            "right": {
+              "en": "Runs one action at the start and another when it ends",
+              "tr": "Başta bir eylemi, bittiğinde başka bir eylemi çalıştırır"
+            }
+          },
+          {
+            "id": "run-end",
+            "left": {
+              "en": "`runEnd(run, end)`",
+              "tr": "`runEnd(run, end)`"
+            },
+            "right": {
+              "en": "Runs one action every loop and another when it ends",
+              "tr": "Bir eylemi her döngüde, bittiğinde ise başka bir eylemi çalıştırır"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "A [[concept:default-command|default command]] runs whenever no other command is using the subsystem. A typical example is driving with the joysticks: the drivetrain follows the sticks unless an autonomous or aiming command takes over, and returns to the sticks when that command ends.\n\nTwo rules from WPILib 2026:\n\n- The default command **must require** its subsystem.\n- It should be written to **never end** on its own.\n\nSet it in `RobotContainer` with `setDefaultCommand`. The subsystem's own `run(...)` factory is a simple way to satisfy both rules.",
+        "tr": "[[concept:default-command|Default command]], subsystem'i başka hiçbir command kullanmadığında çalışır. Tipik örnek joystick'lerle sürüştür: sürüş sistemi, otonom ya da nişan alma gibi bir command devralmadıkça joystick'leri izler; o command bitince yeniden joystick'lere döner.\n\nWPILib 2026'dan iki kural:\n\n- Default command, subsystem'ini **gerektirmek (require)** zorundadır.\n- Kendiliğinden **hiç bitmeyecek** şekilde yazılmalıdır.\n\nBunu `RobotContainer` içinde `setDefaultCommand` ile ayarlarsın. Subsystem'in kendi `run(...)` factory'si iki kuralı da sağlamanın basit bir yoludur."
+      },
+      "code": "// In RobotContainer\nm_drive.setDefaultCommand(\n    m_drive.run(() -> m_drive.arcadeDrive(\n        -m_driverController.getLeftY(),\n        -m_driverController.getRightX())));"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "after-release",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "The intake's default command stops the motor. The A button is bound with `whileTrue(m_intake.intakeCommand())`. The driver releases A. What runs on the intake next?",
+          "tr": "Intake'in default command'ı motoru durduruyor. A tuşu `whileTrue(m_intake.intakeCommand())` ile bağlı. Sürücü A'yı bırakıyor. Intake'te bundan sonra ne çalışır?"
+        },
+        "explanation": {
+          "en": "Releasing A cancels the intake command, so its `end` action runs and the intake becomes free. At the end of the scheduler iteration, the scheduler schedules the default command of every free subsystem, so the stop command takes over.",
+          "tr": "A bırakılınca intake command'ı iptal edilir; `end` eylemi çalışır ve intake serbest kalır. Scheduler, turun sonunda boşta kalan her subsystem'in default command'ını zamanlar; böylece durdurma command'ı devralır."
+        },
+        "options": [
+          {
+            "id": "default",
+            "text": {
+              "en": "The default command is scheduled automatically",
+              "tr": "Default command otomatik olarak zamanlanır"
+            }
+          },
+          {
+            "id": "keeps",
+            "text": {
+              "en": "The intake command keeps running until it finishes by itself",
+              "tr": "Intake command'ı kendiliğinden bitene kadar çalışmaya devam eder"
+            },
+            "feedback": {
+              "en": "`whileTrue` cancels the command when the button is released.",
+              "tr": "`whileTrue`, tuş bırakıldığında command'ı iptal eder."
+            }
+          },
+          {
+            "id": "nothing",
+            "text": {
+              "en": "Nothing: default commands only run when the robot is enabled for the first time",
+              "tr": "Hiçbir şey: default command'lar yalnızca robot ilk kez etkinleştirildiğinde çalışır"
+            },
+            "feedback": {
+              "en": "The scheduler checks every iteration for free subsystems and schedules their default commands again.",
+              "tr": "Scheduler her turda boşta kalan subsystem'leri kontrol eder ve default command'larını yeniden zamanlar."
+            }
+          },
+          {
+            "id": "rebind",
+            "text": {
+              "en": "You must call `setDefaultCommand` again in `teleopPeriodic()`",
+              "tr": "`setDefaultCommand` metodunu `teleopPeriodic()` içinde yeniden çağırman gerekir"
+            },
+            "feedback": {
+              "en": "A default command is set once; the scheduler brings it back every time the subsystem is free.",
+              "tr": "Default command bir kez ayarlanır; subsystem her boşta kaldığında scheduler onu geri getirir."
+            }
+          }
+        ],
+        "correct": [
+          "default"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "default-needs-requirement",
+        "type": "error-detection",
+        "prompt": {
+          "en": "This `RobotContainer` code breaks one of the WPILib 2026 rules for default commands. Find the faulty line.",
+          "tr": "Bu `RobotContainer` kodu, WPILib 2026'nın default command kurallarından birini çiğniyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "`Commands.run(action)` without a subsystem argument builds a command with no requirements, but a default command must require its subsystem. Pass the subsystem, `Commands.run(m_intake::stop, m_intake)`, or use the subsystem's own factory `m_intake.run(m_intake::stop)`.",
+          "tr": "Subsystem argümanı verilmeden çağrılan `Commands.run(action)`, hiç requirement'ı olmayan bir command üretir; oysa default command subsystem'ini gerektirmek zorundadır. Subsystem'i de ver: `Commands.run(m_intake::stop, m_intake)`, ya da subsystem'in kendi factory'sini kullan: `m_intake.run(m_intake::stop)`."
+        },
+        "hint": {
+          "en": "Look at which subsystems each command requires.",
+          "tr": "Her command'ın hangi subsystem'leri gerektirdiğine bak."
+        },
+        "code": "public RobotContainer() {\n  m_drive.setDefaultCommand(\n      m_drive.run(() -> m_drive.arcadeDrive(\n          -m_driverController.getLeftY(),\n          -m_driverController.getRightX())));\n  m_intake.setDefaultCommand(Commands.run(m_intake::stop));\n  configureBindings();\n}",
+        "errorLines": [
+          6
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "no-requirement",
+              "text": {
+                "en": "The default command does not require the intake",
+                "tr": "Default command intake'i gerektirmiyor"
+              }
+            },
+            {
+              "id": "never-ends",
+              "text": {
+                "en": "A `run` command never ends, so it cannot be a default command",
+                "tr": "`run` command'ı hiç bitmez, bu yüzden default command olamaz"
+              },
+              "feedback": {
+                "en": "The opposite: default commands should never end on their own.",
+                "tr": "Tam tersi: default command'lar kendiliğinden hiç bitmemelidir."
+              }
+            },
+            {
+              "id": "order",
+              "text": {
+                "en": "Default commands must be set after `configureBindings()`",
+                "tr": "Default command'lar `configureBindings()` çağrısından sonra ayarlanmalı"
+              },
+              "feedback": {
+                "en": "The order of these calls in the constructor does not matter here; the problem is the missing requirement.",
+                "tr": "Constructor'daki bu çağrıların sırası burada önemli değil; sorun eksik requirement."
+              }
+            }
+          ],
+          "correct": "no-requirement"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "why-private-hardware",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Why should a subsystem keep its motor controller `private` and offer methods or command factories instead?",
+          "tr": "Bir subsystem, motor sürücüsünü neden `private` tutmalı ve onun yerine metotlar ya da command factory'ler sunmalı?"
+        },
+        "explanation": {
+          "en": "If only the subsystem can touch the motor, every movement goes through code that the scheduler can manage with requirements, and the rest of the program does not depend on hardware details. Swapping the motor controller later only changes one class.",
+          "tr": "Motora yalnızca subsystem dokunabilirse her hareket, scheduler'ın requirement'larla yönetebildiği koddan geçer ve programın geri kalanı donanım ayrıntılarına bağlı kalmaz. Motor sürücüyü sonradan değiştirmek yalnızca tek bir sınıfı etkiler."
+        },
+        "options": [
+          {
+            "id": "control",
+            "text": {
+              "en": "So the hardware is only driven through code the scheduler can manage, and its details stay hidden",
+              "tr": "Donanım yalnızca scheduler'ın yönetebildiği kod üzerinden sürülsün ve ayrıntıları gizli kalsın diye"
+            }
+          },
+          {
+            "id": "speed",
+            "text": {
+              "en": "Because `private` fields make the robot code run faster",
+              "tr": "Çünkü `private` alanlar robot kodunun daha hızlı çalışmasını sağlar"
+            },
+            "feedback": {
+              "en": "Access modifiers change who may use a field, not how fast the code runs.",
+              "tr": "Erişim belirleyiciler bir alanı kimin kullanabileceğini değiştirir, kodun hızını değil."
+            }
+          },
+          {
+            "id": "required",
+            "text": {
+              "en": "Because `SubsystemBase` does not compile with public fields",
+              "tr": "Çünkü `SubsystemBase` public alanlarla derlenmez"
+            },
+            "feedback": {
+              "en": "Public fields would compile; keeping them private is a design choice that follows the WPILib docs' advice to hide hardware details inside the subsystem.",
+              "tr": "Public alanlar da derlenir; onları private tutmak, donanım ayrıntılarını subsystem içinde gizleme yönündeki WPILib önerisine uyan bir tasarım tercihidir."
+            }
+          },
+          {
+            "id": "periodic",
+            "text": {
+              "en": "So that `periodic()` can call the motor",
+              "tr": "`periodic()` motoru çağırabilsin diye"
+            },
+            "feedback": {
+              "en": "`periodic()` is inside the class, so it could use the motor whether it is private or public.",
+              "tr": "`periodic()` sınıfın içinde olduğu için motor private da olsa public da olsa onu kullanabilir."
+            }
+          }
+        ],
+        "correct": [
+          "control"
+        ]
+      }
+    }
+  ]
+}

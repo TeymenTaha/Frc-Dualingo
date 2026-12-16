@@ -1,0 +1,365 @@
+{
+  "slug": "wpilib-introduction",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/what-is-wpilib.html",
+      "title": "What is WPILib? – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/vscode-overview/creating-robot-program.html",
+      "title": "Creating a Robot Program – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/structuring-command-based-project.html",
+      "title": "Structuring a Command-Based Robot Project – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/command-scheduler.html",
+      "title": "The Command Scheduler – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/latest/docs/yearly-overview/yearly-changelog.html",
+      "title": "New for 2027 – WPILib documentation (latest)",
+      "version": "WPILib 2027 pre-release (alpha)",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "[[concept:wpilib|WPILib]] is the standard software library FRC teams use to program their robots. It gives you ready-made classes for the FRC control system: motor controllers, sensors and communication with the Driver Station.\n\nWPILib comes in three languages: Java (WPILibJ), C++ (WPILibC) and Python (RobotPy). The WPILib documentation recommends Java for new programmers, so this course uses Java.\n\nEverything in this stage is written for **WPILib 2026**. Version matters: APIs change from season to season, so always check that the documentation you read matches the year you are using.",
+        "tr": "[[concept:wpilib|WPILib]], FRC takımlarının robotlarını programlamak için kullandığı standart yazılım kütüphanesidir. FRC kontrol sistemi için hazır sınıflar sunar: motor sürücüler, sensörler ve Driver Station ile haberleşme.\n\nWPILib üç dilde gelir: Java (WPILibJ), C++ (WPILibC) ve Python (RobotPy). WPILib belgeleri yeni başlayanlara Java'yı önerir; bu yüzden bu kursta Java kullanıyoruz.\n\nBu aşamadaki her şey **WPILib 2026** için yazıldı. Sürüm önemlidir: API'ler sezondan sezona değişir, bu yüzden okuduğun belgelerin kullandığın yılla eşleştiğini her zaman kontrol et."
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Your robot program is a class named `Robot` that [[concept:inheritance|extends]] [[concept:timed-robot|`TimedRobot`]]. You do not write a main loop yourself: WPILib calls your methods for you.\n\n- The [[concept:constructor|constructor]] `Robot()` runs once when the program starts. The WPILib 2026 templates put start-up code here.\n- Each mode (autonomous, teleop, disabled, test) has an `...Init()` method, called **once** when the robot enters that mode, and a `...Periodic()` method, called **repeatedly** while it stays in that mode.\n- `robotPeriodic()` is called repeatedly in **every** mode.\n\nBy default the periodic methods run every **20 ms**, which is 50 times per second.\n\nVersion note: older code often uses a `robotInit()` method for start-up. The WPILib 2027 pre-release removes `robotInit()` in favour of the constructor.",
+        "tr": "Robot programın, [[concept:timed-robot|`TimedRobot`]] sınıfını [[concept:inheritance|genişleten (extends)]] `Robot` adlı bir sınıftır. Ana döngüyü kendin yazmazsın: metotlarını WPILib senin yerine çağırır.\n\n- `Robot()` [[concept:constructor|constructor]]'ı program başlarken bir kez çalışır. WPILib 2026 şablonları başlangıç kodunu buraya koyar.\n- Her modun (autonomous, teleop, disabled, test) bir `...Init()` metodu vardır; robot o moda girdiğinde **bir kez** çağrılır. Bir de `...Periodic()` metodu vardır; robot o modda kaldığı sürece **tekrar tekrar** çağrılır.\n- `robotPeriodic()` ise **her** modda tekrar tekrar çağrılır.\n\nVarsayılan olarak periodic metotlar **20 ms**'de bir, yani saniyede 50 kez çalışır.\n\nSürüm notu: eski kodlarda başlangıç için sık sık `robotInit()` metodu görülür. WPILib 2027 ön sürümü `robotInit()` metodunu kaldırıp yerine constructor'ı kullanıyor."
+      },
+      "code": "public class Robot extends TimedRobot {\n  public Robot() {\n    // runs once at start-up\n  }\n\n  @Override\n  public void robotPeriodic() {\n    // every 20 ms, in every mode\n  }\n\n  @Override\n  public void teleopInit() {\n    // once, when teleop starts\n  }\n\n  @Override\n  public void teleopPeriodic() {\n    // every 20 ms during teleop\n  }\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "loop-period",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "In WPILib 2026, how often does `TimedRobot` call the periodic methods by default?",
+          "tr": "WPILib 2026'da `TimedRobot`, periodic metotları varsayılan olarak ne sıklıkla çağırır?"
+        },
+        "explanation": {
+          "en": "The default period is 20 ms, so the periodic methods run 50 times per second. Teams can pass a different period to the constructor, but WPILib warns that changing it can cause loop overruns.",
+          "tr": "Varsayılan periyot 20 ms'dir; yani periodic metotlar saniyede 50 kez çalışır. Takımlar constructor'a farklı bir periyot verebilir, ama WPILib bunun döngü taşmalarına (loop overrun) yol açabileceği konusunda uyarır."
+        },
+        "hint": {
+          "en": "It is 50 times per second.",
+          "tr": "Saniyede 50 kez."
+        },
+        "options": [
+          {
+            "id": "1ms",
+            "text": {
+              "en": "Every 1 ms",
+              "tr": "Her 1 ms'de bir"
+            },
+            "feedback": {
+              "en": "That would be 1000 times per second; the default loop is much slower.",
+              "tr": "Bu saniyede 1000 kez demek olurdu; varsayılan döngü çok daha yavaştır."
+            }
+          },
+          {
+            "id": "20ms",
+            "text": {
+              "en": "Every 20 ms",
+              "tr": "Her 20 ms'de bir"
+            }
+          },
+          {
+            "id": "100ms",
+            "text": {
+              "en": "Every 100 ms",
+              "tr": "Her 100 ms'de bir"
+            },
+            "feedback": {
+              "en": "That would be only 10 times per second; the default is 50.",
+              "tr": "Bu saniyede yalnızca 10 kez olurdu; varsayılan değer 50'dir."
+            }
+          },
+          {
+            "id": "once",
+            "text": {
+              "en": "Only once, when the mode starts",
+              "tr": "Yalnızca bir kez, mod başladığında"
+            },
+            "feedback": {
+              "en": "That describes the `...Init()` methods, not the periodic ones.",
+              "tr": "Bu `...Init()` metotlarını anlatıyor, periodic olanları değil."
+            }
+          }
+        ],
+        "correct": [
+          "20ms"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "init-runs-once",
+        "type": "true-false",
+        "prompt": {
+          "en": "`teleopInit()` is called every 20 ms while the robot is in teleop.",
+          "tr": "Robot teleop modundayken `teleopInit()` her 20 ms'de bir çağrılır."
+        },
+        "explanation": {
+          "en": "`teleopInit()` runs once, when the robot enters teleop. The method that repeats every loop during teleop is `teleopPeriodic()`.",
+          "tr": "`teleopInit()`, robot teleop moduna girdiğinde bir kez çalışır. Teleop boyunca her döngüde tekrarlanan metot `teleopPeriodic()`tir."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Most teams start from WPILib's **Command Robot** template, which the WPILib docs recommend for new teams. It splits the project into a few files:\n\n- `Main.java`: starts the program. Leave it alone.\n- `Robot.java`: follows the robot through its modes and contains very little logic. Its `robotPeriodic()` runs the command scheduler, and its constructor creates the `RobotContainer`.\n- [[concept:robot-container|`RobotContainer.java`]]: where the robot is put together. It creates the subsystems, connects controller buttons to commands in `configureBindings()` and returns the autonomous routine from `getAutonomousCommand()`.\n- `Constants.java`: values used across the project, such as motor ports, as `public static final` fields.\n- `subsystems/` and `commands/` folders: your mechanisms and the actions they perform. You will write them in the next lessons.",
+        "tr": "Çoğu takım, WPILib belgelerinin yeni takımlara önerdiği **Command Robot** şablonuyla başlar. Bu şablon projeyi birkaç dosyaya böler:\n\n- `Main.java`: programı başlatır. Ona dokunma.\n- `Robot.java`: robotu modlar arasında takip eder ve çok az mantık içerir. `robotPeriodic()` metodu command scheduler'ı çalıştırır; constructor'ı da `RobotContainer`'ı oluşturur.\n- [[concept:robot-container|`RobotContainer.java`]]: robotun bir araya getirildiği yer. Subsystem'leri oluşturur, `configureBindings()` içinde kumanda tuşlarını command'lara bağlar ve `getAutonomousCommand()` ile otonom rutini döndürür.\n- `Constants.java`: proje genelinde kullanılan değerler (örneğin motor portları), `public static final` alanlar olarak.\n- `subsystems/` ve `commands/` klasörleri: mekanizmaların ve yaptıkları işler. Bunları sonraki derslerde yazacaksın."
+      },
+      "image": {
+        "file": "wpilib-introduction-project-structure.svg",
+        "alt": {
+          "en": "Diagram of a WPILib 2026 Command Robot project: Main.java starts Robot.java, which extends TimedRobot and runs CommandScheduler.run() in robotPeriodic(). Robot creates RobotContainer, which creates the subsystems and commands, sets up configureBindings() and getAutonomousCommand(). Constants.java holds shared values.",
+          "tr": "WPILib 2026 Command Robot projesinin şeması: Main.java, Robot.java'yı başlatır; Robot, TimedRobot'u genişletir ve robotPeriodic() içinde CommandScheduler.run() çağırır. Robot, RobotContainer'ı oluşturur; RobotContainer subsystem'leri ve command'ları oluşturur, configureBindings() ve getAutonomousCommand() metotlarını içerir. Constants.java ortak değerleri tutar."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "project-files",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each file of the Command Robot template to its job.",
+          "tr": "Command Robot şablonundaki her dosyayı göreviyle eşleştir."
+        },
+        "explanation": {
+          "en": "`Main` only starts the program, `Robot` follows the modes and runs the scheduler, `RobotContainer` creates subsystems and bindings, and `Constants` holds shared values.",
+          "tr": "`Main` yalnızca programı başlatır, `Robot` modları takip eder ve scheduler'ı çalıştırır, `RobotContainer` subsystem'leri ve tuş bağlantılarını oluşturur, `Constants` ise ortak değerleri tutar."
+        },
+        "pairs": [
+          {
+            "id": "main",
+            "left": {
+              "en": "`Main.java`",
+              "tr": "`Main.java`"
+            },
+            "right": {
+              "en": "Starts the program; new users should not change it",
+              "tr": "Programı başlatır; yeni kullanıcılar değiştirmemeli"
+            }
+          },
+          {
+            "id": "robot",
+            "left": {
+              "en": "`Robot.java`",
+              "tr": "`Robot.java`"
+            },
+            "right": {
+              "en": "Follows the robot's modes and runs the scheduler in `robotPeriodic()`",
+              "tr": "Robotun modlarını takip eder ve `robotPeriodic()` içinde scheduler'ı çalıştırır"
+            }
+          },
+          {
+            "id": "container",
+            "left": {
+              "en": "`RobotContainer.java`",
+              "tr": "`RobotContainer.java`"
+            },
+            "right": {
+              "en": "Creates subsystems and binds buttons to commands",
+              "tr": "Subsystem'leri oluşturur ve tuşları command'lara bağlar"
+            }
+          },
+          {
+            "id": "constants",
+            "left": {
+              "en": "`Constants.java`",
+              "tr": "`Constants.java`"
+            },
+            "right": {
+              "en": "Holds values such as motor ports as `public static final` fields",
+              "tr": "Motor portları gibi değerleri `public static final` alanlar olarak tutar"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "robot-class",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Complete `Robot.java` from the Command Robot template (WPILib 2026).",
+          "tr": "Command Robot şablonundaki `Robot.java` dosyasını tamamla (WPILib 2026)."
+        },
+        "explanation": {
+          "en": "`Robot` extends `TimedRobot`. The scheduler must run in `robotPeriodic()`, which is called every loop in every mode; `CommandScheduler.getInstance().run()` runs one scheduler iteration.",
+          "tr": "`Robot`, `TimedRobot`'u genişletir. Scheduler, her modda her döngüde çağrılan `robotPeriodic()` içinde çalışmalıdır; `CommandScheduler.getInstance().run()` scheduler'ın bir turunu çalıştırır."
+        },
+        "hint": {
+          "en": "The scheduler has to run in autonomous and in teleop.",
+          "tr": "Scheduler hem autonomous hem teleop modunda çalışmalı."
+        },
+        "code": "public class Robot extends {{base}} {\n  private final RobotContainer m_robotContainer;\n\n  public Robot() {\n    m_robotContainer = new RobotContainer();\n  }\n\n  @Override\n  public void {{loop}}() {\n    CommandScheduler.getInstance().{{call}}();\n  }\n}",
+        "bank": [
+          "TimedRobot",
+          "SubsystemBase",
+          "robotPeriodic",
+          "teleopPeriodic",
+          "robotInit",
+          "run",
+          "schedule"
+        ],
+        "blanks": {
+          "base": [
+            "TimedRobot"
+          ],
+          "loop": [
+            "robotPeriodic"
+          ],
+          "call": [
+            "run"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "bindings-location",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "You want the A button to run the intake. In the Command Robot template, where should this button binding go?",
+          "tr": "A tuşunun intake'i çalıştırmasını istiyorsun. Command Robot şablonunda bu tuş bağlantısı nereye yazılmalı?"
+        },
+        "explanation": {
+          "en": "Bindings are declared once, in `configureBindings()` of `RobotContainer`, which its constructor calls. After that WPILib checks the button every loop for you.",
+          "tr": "Tuş bağlantıları bir kez, `RobotContainer`'ın constructor'ının çağırdığı `configureBindings()` içinde tanımlanır. Ondan sonra tuşu her döngüde WPILib senin yerine kontrol eder."
+        },
+        "options": [
+          {
+            "id": "bindings",
+            "text": {
+              "en": "In `configureBindings()` in `RobotContainer`",
+              "tr": "`RobotContainer` içindeki `configureBindings()` metoduna"
+            }
+          },
+          {
+            "id": "teleop",
+            "text": {
+              "en": "In `teleopPeriodic()` in `Robot`",
+              "tr": "`Robot` içindeki `teleopPeriodic()` metoduna"
+            },
+            "feedback": {
+              "en": "That method runs every 20 ms; a binding only needs to be declared once. `Robot` should stay almost empty.",
+              "tr": "Bu metot her 20 ms'de çalışır; bir bağlantının yalnızca bir kez tanımlanması yeterlidir. `Robot` neredeyse boş kalmalı."
+            }
+          },
+          {
+            "id": "main",
+            "text": {
+              "en": "In `Main.java`",
+              "tr": "`Main.java` dosyasına"
+            },
+            "feedback": {
+              "en": "`Main` only starts the program and should not be changed.",
+              "tr": "`Main` yalnızca programı başlatır ve değiştirilmemelidir."
+            }
+          },
+          {
+            "id": "constants",
+            "text": {
+              "en": "In `Constants.java`",
+              "tr": "`Constants.java` dosyasına"
+            },
+            "feedback": {
+              "en": "`Constants` holds values such as the controller port, not behaviour.",
+              "tr": "`Constants` kumanda portu gibi değerleri tutar, davranışı değil."
+            }
+          }
+        ],
+        "correct": [
+          "bindings"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "scheduler-in-teleop",
+        "type": "error-detection",
+        "prompt": {
+          "en": "With this `Robot.java`, the autonomous routine never moves the robot, although teleop works. Find the one line you must change to fix it.",
+          "tr": "Bu `Robot.java` ile otonom rutin robotu hiç hareket ettirmiyor, ama teleop çalışıyor. Sorunu çözmek için değiştirmen gereken tek satırı bul."
+        },
+        "explanation": {
+          "en": "The scheduler only runs inside `teleopPeriodic()`, so in autonomous nothing calls it and the scheduled autonomous command never executes. Renaming the method on line 10 to `robotPeriodic()` fixes it: the template calls `CommandScheduler.getInstance().run()` there because it runs in every mode.",
+          "tr": "Scheduler yalnızca `teleopPeriodic()` içinde çalışıyor; otonomda onu çağıran olmadığı için zamanlanan otonom command hiç yürütülmez. 10. satırdaki metodun adını `robotPeriodic()` yapmak sorunu çözer: şablon `CommandScheduler.getInstance().run()` çağrısını, her modda çalıştığı için orada yapar."
+        },
+        "hint": {
+          "en": "Which methods are called during autonomous?",
+          "tr": "Otonom sırasında hangi metotlar çağrılıyor?"
+        },
+        "code": "@Override\npublic void autonomousInit() {\n  m_autonomousCommand = m_robotContainer.getAutonomousCommand();\n  if (m_autonomousCommand != null) {\n    CommandScheduler.getInstance().schedule(m_autonomousCommand);\n  }\n}\n\n@Override\npublic void teleopPeriodic() {\n  CommandScheduler.getInstance().run();\n}",
+        "errorLines": [
+          10
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "wrong-mode",
+              "text": {
+                "en": "The scheduler runs only in teleop; it belongs in `robotPeriodic()`",
+                "tr": "Scheduler yalnızca teleop'ta çalışıyor; `robotPeriodic()` içinde olmalı"
+              }
+            },
+            {
+              "id": "schedule-twice",
+              "text": {
+                "en": "The command must also be scheduled in `teleopPeriodic()`",
+                "tr": "Command'ın `teleopPeriodic()` içinde de zamanlanması gerekir"
+              },
+              "feedback": {
+                "en": "Scheduling once is enough; the problem is that the scheduler is not running during autonomous.",
+                "tr": "Bir kez zamanlamak yeterlidir; sorun, otonom sırasında scheduler'ın çalışmaması."
+              }
+            },
+            {
+              "id": "null-check",
+              "text": {
+                "en": "The `null` check stops the command from being scheduled",
+                "tr": "`null` kontrolü command'ın zamanlanmasını engelliyor"
+              },
+              "feedback": {
+                "en": "The check only skips scheduling when there is no autonomous command; the template uses it too.",
+                "tr": "Bu kontrol yalnızca otonom command yoksa zamanlamayı atlar; şablon da bunu kullanır."
+              }
+            }
+          ],
+          "correct": "wrong-mode"
+        }
+      }
+    }
+  ]
+}

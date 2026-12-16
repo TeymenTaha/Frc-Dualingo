@@ -1,0 +1,57 @@
+{
+  "slug": "command-scheduler",
+  "track": "software",
+  "title": {
+    "en": "CommandScheduler",
+    "tr": "CommandScheduler"
+  },
+  "summary": {
+    "en": "The single WPILib object that runs commands, checks triggers and prevents two commands from using the same subsystem.",
+    "tr": "Command'ları çalıştıran, trigger'ları kontrol eden ve iki command'ın aynı subsystem'i kullanmasını engelleyen tekil WPILib nesnesi."
+  },
+  "detail": {
+    "en": "The scheduler is a singleton reached with `CommandScheduler.getInstance()`. It does nothing unless `run()` is called; the template calls it in `robotPeriodic()`. Each `run()` is one iteration, in this order:\n\n1. Call `periodic()` on every registered subsystem.\n2. Poll triggers and schedule their commands.\n3. For each scheduled command, call `execute()` then `isFinished()`; finished commands get `end(false)` and free their subsystems.\n4. Schedule the default command of every subsystem no command is using.\n\nWhen a new command needs a subsystem already in use, the running command is interrupted by default (`end(true)`) and the new one starts.",
+    "tr": "Scheduler, `CommandScheduler.getInstance()` ile erişilen tekil (singleton) bir nesnedir. `run()` çağrılmadıkça hiçbir şey yapmaz; şablon onu `robotPeriodic()` içinde çağırır. Her `run()` bir turdur ve şu sırayla ilerler:\n\n1. Kayıtlı her subsystem'in `periodic()` metodunu çağır.\n2. Trigger'ları kontrol et ve command'larını zamanla.\n3. Zamanlanmış her command için önce `execute()`, sonra `isFinished()` çağır; biten command'lar `end(false)` alır ve subsystem'lerini serbest bırakır.\n4. Hiçbir command'ın kullanmadığı her subsystem için default command'ı zamanla.\n\nYeni bir command kullanımdaki bir subsystem'e ihtiyaç duyarsa, çalışan command varsayılan olarak kesilir (`end(true)`) ve yenisi başlar."
+  },
+  "usage": {
+    "en": "If no command runs at all, first check that `CommandScheduler.getInstance().run()` is called in `robotPeriodic()`. Because it runs everything synchronously in the main loop, command methods must return quickly.",
+    "tr": "Hiçbir command çalışmıyorsa önce `CommandScheduler.getInstance().run()` çağrısının `robotPeriodic()` içinde yapıldığını kontrol et. Scheduler her şeyi ana döngüde senkron olarak çalıştırdığı için command metotları hızlıca geri dönmelidir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "The one line every command-based robot needs (WPILib 2026 template).",
+        "tr": "Her command-based robotun ihtiyaç duyduğu tek satır (WPILib 2026 şablonu)."
+      },
+      "code": "@Override\npublic void robotPeriodic() {\n  CommandScheduler.getInstance().run();\n}"
+    }
+  ],
+  "related": [
+    "command-based",
+    "command",
+    "subsystem",
+    "default-command",
+    "command-requirements",
+    "timed-robot"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/command-scheduler.html",
+      "title": "The Command Scheduler – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/CommandScheduler.html",
+      "title": "CommandScheduler – WPILib Java API",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/structuring-command-based-project.html",
+      "title": "Structuring a Command-Based Robot Project – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

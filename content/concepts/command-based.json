@@ -1,0 +1,49 @@
+{
+  "slug": "command-based",
+  "track": "software",
+  "title": {
+    "en": "Command-based programming",
+    "tr": "Command-based programlama"
+  },
+  "summary": {
+    "en": "A WPILib way of writing robot code where you declare actions (commands) for parts of the robot (subsystems), and a scheduler runs them.",
+    "tr": "Robotun parçaları (subsystem'ler) için eylemleri (command'lar) bildirdiğin ve bunları bir scheduler'ın yürüttüğü WPILib kod yazma yöntemi."
+  },
+  "detail": {
+    "en": "Command-based is a declarative pattern: instead of writing per-loop `if` checks, you describe what should happen (\"while A is held, run the intake\") and the library handles the loop logic. It has four pieces: subsystems (hardware groups), commands (actions), triggers (conditions such as buttons) and the command scheduler, which runs everything and makes sure only one command uses a subsystem at a time.\n\nThe WPILib docs present it as one option among several, not a requirement. In WPILib 2027 a new framework, Commands v3, is being introduced for Java in pre-release.",
+    "tr": "Command-based bildirimsel (declarative) bir yapıdır: her döngü için `if` kontrolleri yazmak yerine ne olması gerektiğini anlatırsın (\"A basılı tutulduğu sürece intake'i çalıştır\") ve döngü mantığını kütüphane yürütür. Dört parçası vardır: subsystem'ler (donanım grupları), command'lar (eylemler), trigger'lar (tuşlar gibi koşullar) ve her şeyi yürüten, bir subsystem'i aynı anda yalnızca bir command'ın kullanmasını sağlayan command scheduler.\n\nWPILib belgeleri onu bir zorunluluk değil, seçeneklerden biri olarak sunar. WPILib 2027'de Java için yeni bir framework olan Commands v3, ön sürüm olarak tanıtılıyor."
+  },
+  "usage": {
+    "en": "Most FRC teams use it because robot code grows quickly during a season: new mechanisms become new subsystems and commands without rewriting the main loop.",
+    "tr": "FRC takımlarının çoğu bunu kullanır, çünkü robot kodu sezon boyunca hızla büyür: yeni mekanizmalar ana döngüyü yeniden yazmadan yeni subsystem ve command'lar olarak eklenir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "One line declares the behaviour; the scheduler checks the button every loop.",
+        "tr": "Tek satır davranışı bildirir; scheduler tuşu her döngüde kontrol eder."
+      },
+      "code": "m_driverController.a().whileTrue(m_intake.intakeCommand());"
+    }
+  ],
+  "related": [
+    "subsystem",
+    "command",
+    "trigger",
+    "command-scheduler"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/what-is-command-based.html",
+      "title": "What Is “Command-Based” Programming? – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/latest/docs/yearly-overview/yearly-changelog.html",
+      "title": "New for 2027 – WPILib documentation (latest)",
+      "version": "WPILib 2027 pre-release (alpha)",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

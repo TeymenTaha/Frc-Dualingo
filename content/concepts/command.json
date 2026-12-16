@@ -1,0 +1,50 @@
+{
+  "slug": "command",
+  "track": "software",
+  "title": {
+    "en": "Command",
+    "tr": "Command"
+  },
+  "summary": {
+    "en": "An action the robot can take, run by the scheduler through the methods `initialize`, `execute`, `isFinished` and `end`.",
+    "tr": "Robotun yapabileceği bir eylem; scheduler onu `initialize`, `execute`, `isFinished` ve `end` metotları üzerinden yürütür."
+  },
+  "detail": {
+    "en": "In WPILib 2026 a command class extends the abstract `Command` class:\n\n- `initialize()` runs once when the command is scheduled.\n- `execute()` runs every loop while it is scheduled.\n- `isFinished()` is checked after each `execute()`; it returns `false` by default, so the command runs until interrupted.\n- `end(boolean interrupted)` runs once at the end; `interrupted` is `true` if it was cancelled or interrupted.\n\nSimple commands can be built inline with factories such as `subsystem.run(...)` or `Commands.runOnce(..., subsystem)` instead of a class. Every command method must return quickly, because the scheduler runs them synchronously in the main loop.",
+    "tr": "WPILib 2026'da bir command sınıfı soyut `Command` sınıfını genişletir:\n\n- `initialize()`, command zamanlandığında bir kez çalışır.\n- `execute()`, zamanlanmış olduğu sürece her döngüde çalışır.\n- `isFinished()`, her `execute()` sonrasında kontrol edilir; varsayılan olarak `false` döndürür, yani command kesilene kadar çalışır.\n- `end(boolean interrupted)` sonda bir kez çalışır; command iptal edildiyse ya da kesildiyse `interrupted` değeri `true` olur.\n\nBasit command'lar bir sınıf yerine `subsystem.run(...)` ya da `Commands.runOnce(..., subsystem)` gibi factory'lerle satır içinde oluşturulabilir. Scheduler command metotlarını ana döngüde senkron çalıştırdığı için her metot hızlıca geri dönmelidir."
+  },
+  "usage": {
+    "en": "Write a class for commands with real logic (for example \"intake until a game piece is detected\"), and inline factories for one-liners. Always stop motors in `end`.",
+    "tr": "Gerçek mantık içeren command'lar için (örneğin \"oyun parçası algılanana kadar intake çalıştır\") bir sınıf, tek satırlık işler için inline factory'ler yaz. Motorları her zaman `end` içinde durdur."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A command class and its inline equivalent.",
+        "tr": "Bir command sınıfı ve onun inline karşılığı."
+      },
+      "code": "public class RunIntake extends Command {\n  private final Intake m_intake;\n\n  public RunIntake(Intake intake) {\n    m_intake = intake;\n    addRequirements(m_intake);\n  }\n\n  @Override\n  public void execute() {\n    m_intake.setSpeed(0.6);\n  }\n\n  @Override\n  public void end(boolean interrupted) {\n    m_intake.stop();\n  }\n}\n\n// Inline equivalent\nm_intake.runEnd(() -> m_intake.setSpeed(0.6), m_intake::stop);"
+    }
+  ],
+  "related": [
+    "subsystem",
+    "command-requirements",
+    "command-scheduler",
+    "trigger",
+    "default-command"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/commands.html",
+      "title": "Commands – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Command.html",
+      "title": "Command – WPILib Java API",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

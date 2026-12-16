@@ -1,0 +1,406 @@
+{
+  "slug": "command-based-overview",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/what-is-command-based.html",
+      "title": "What Is “Command-Based” Programming? – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/command-scheduler.html",
+      "title": "The Command Scheduler – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/binding-commands-to-triggers.html",
+      "title": "Binding Commands to Triggers – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/structuring-command-based-project.html",
+      "title": "Structuring a Command-Based Robot Project – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/CommandScheduler.html",
+      "title": "CommandScheduler – WPILib Java API",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/latest/docs/yearly-overview/yearly-changelog.html",
+      "title": "New for 2027 – WPILib documentation (latest)",
+      "version": "WPILib 2027 pre-release (alpha)",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "[[concept:command-based|Command-based programming]] is one way to organise robot code with WPILib, and the one most FRC teams use. Instead of writing `if` checks in a periodic method yourself, you **declare** what the robot should do (\"when A is pressed, extend the piston\") and the library runs the per-loop logic for you.\n\nCompare the two versions below. The command-based one is a single line, and the library remembers whether the button was already pressed. The imperative one needs its own `pressed` variable.",
+        "tr": "[[concept:command-based|Command-based programlama]], WPILib ile robot kodunu düzenlemenin yollarından biridir ve FRC takımlarının çoğu bunu kullanır. Periodic bir metotta `if` kontrollerini kendin yazmak yerine robotun ne yapması gerektiğini **bildirirsin** (\"A'ya basılınca pistonu it\"); her döngüde yapılacak işleri kütüphane senin yerine yürütür.\n\nAşağıdaki iki sürümü karşılaştır. Command-based olan tek satırdır ve tuşun daha önce basılı olup olmadığını kütüphane hatırlar. İmperatif (adım adım) olan ise kendi `pressed` değişkenine ihtiyaç duyar."
+      },
+      "code": "// Command-based (WPILib 2026)\nm_driverController.a().onTrue(Commands.runOnce(() -> m_piston.set(DoubleSolenoid.Value.kForward)));\n\n// Imperative, inside a periodic method\nif (m_driverController.getHID().getAButton()) {\n  if (!pressed) {\n    m_piston.set(DoubleSolenoid.Value.kForward);\n    pressed = true;\n  }\n} else {\n  pressed = false;\n}"
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Command-based code is built from four pieces:\n\n- A [[concept:subsystem|Subsystem]] is a part of the robot, such as the drivetrain or the intake. It groups the hardware (motor controllers, sensors) and hides its details from the rest of the code.\n- A [[concept:command|Command]] is an action the robot can take, such as \"run the intake\" or \"drive forward 2 m\".\n- A [[concept:trigger|Trigger]] is a condition that starts or stops commands, most often a controller button.\n- The [[concept:command-scheduler|CommandScheduler]] runs everything: it runs the scheduled commands, checks the triggers and prevents conflicts.\n\nEach command declares which subsystems it uses: these are its [[concept:command-requirements|requirements]]. **Only one command can use a given subsystem at a time**, so two commands can never send conflicting outputs to the same motor.",
+        "tr": "Command-based kod dört parçadan oluşur:\n\n- [[concept:subsystem|Subsystem]], robotun bir parçasıdır; örneğin sürüş sistemi (drivetrain) ya da intake. Donanımı (motor sürücüler, sensörler) bir araya toplar ve ayrıntılarını kodun geri kalanından gizler.\n- [[concept:command|Command]], robotun yapabileceği bir eylemdir; örneğin \"intake'i çalıştır\" ya da \"2 m ileri git\".\n- [[concept:trigger|Trigger]], command'ları başlatan ya da durduran bir koşuldur; çoğunlukla bir kumanda tuşudur.\n- [[concept:command-scheduler|CommandScheduler]] her şeyi yürütür: zamanlanmış command'ları çalıştırır, trigger'ları kontrol eder ve çakışmaları önler.\n\nHer command hangi subsystem'leri kullandığını bildirir; bunlar onun [[concept:command-requirements|requirement'larıdır (gereksinimleri)]]. **Bir subsystem'i aynı anda yalnızca bir command kullanabilir**; böylece iki command aynı motora asla çelişkili çıkışlar gönderemez."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "four-pieces",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each piece of command-based code to its role.",
+          "tr": "Command-based kodun her parçasını göreviyle eşleştir."
+        },
+        "explanation": {
+          "en": "Subsystems are the hardware groups, commands are the actions, triggers decide when actions start, and the scheduler runs it all every loop.",
+          "tr": "Subsystem'ler donanım gruplarıdır, command'lar eylemlerdir, trigger'lar eylemlerin ne zaman başlayacağına karar verir, scheduler ise her döngüde hepsini yürütür."
+        },
+        "pairs": [
+          {
+            "id": "subsystem",
+            "left": {
+              "en": "Subsystem",
+              "tr": "Subsystem"
+            },
+            "right": {
+              "en": "Groups the hardware of one part of the robot",
+              "tr": "Robotun bir parçasının donanımını bir araya toplar"
+            }
+          },
+          {
+            "id": "command",
+            "left": {
+              "en": "Command",
+              "tr": "Command"
+            },
+            "right": {
+              "en": "An action the robot can take",
+              "tr": "Robotun yapabileceği bir eylem"
+            }
+          },
+          {
+            "id": "trigger",
+            "left": {
+              "en": "Trigger",
+              "tr": "Trigger"
+            },
+            "right": {
+              "en": "A condition, such as a button, that starts or stops commands",
+              "tr": "Command'ları başlatan ya da durduran, tuş gibi bir koşul"
+            }
+          },
+          {
+            "id": "scheduler",
+            "left": {
+              "en": "CommandScheduler",
+              "tr": "CommandScheduler"
+            },
+            "right": {
+              "en": "Runs commands every loop and prevents conflicts",
+              "tr": "Her döngüde command'ları çalıştırır ve çakışmaları önler"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "one-command-per-subsystem",
+        "type": "true-false",
+        "prompt": {
+          "en": "Two commands that both require the intake subsystem can run at the same time.",
+          "tr": "İkisi de intake subsystem'ini gerektiren iki command aynı anda çalışabilir."
+        },
+        "explanation": {
+          "en": "The scheduler never runs two commands that require the same subsystem at the same time. That is exactly what requirements are for: they stop two commands from fighting over the same motor.",
+          "tr": "Scheduler, aynı subsystem'i gerektiren iki command'ı asla aynı anda çalıştırmaz. Requirement'lar tam da bunun içindir: iki command'ın aynı motor için çekişmesini engeller."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "The scheduler is a single object, reached with `CommandScheduler.getInstance()`. It does nothing unless its `run()` method is called; the template calls it in `robotPeriodic()`, so it runs every 20 ms.\n\nEach call to `run()` is one **iteration**, in this order:\n\n1. Call `periodic()` on every subsystem.\n2. Check the triggers and schedule the commands whose condition is met.\n3. For each scheduled command: call `execute()`, then `isFinished()`. A finished command is ended and its subsystems become free.\n4. Schedule the **default command** of every subsystem that no command is using.\n\nWhen a new command needs a subsystem that another command is using, the scheduler by default **interrupts** the running command and starts the new one.",
+        "tr": "Scheduler tek bir nesnedir ve `CommandScheduler.getInstance()` ile erişilir. `run()` metodu çağrılmadıkça hiçbir şey yapmaz; şablon onu `robotPeriodic()` içinde çağırır, böylece her 20 ms'de bir çalışır.\n\n`run()` metodunun her çağrısı bir **tur (iteration)** demektir ve şu sırayla ilerler:\n\n1. Her subsystem'in `periodic()` metodunu çağır.\n2. Trigger'ları kontrol et ve koşulu sağlanan command'ları zamanla.\n3. Zamanlanmış her command için: önce `execute()`, sonra `isFinished()` çağır. Biten command sonlandırılır ve subsystem'leri serbest kalır.\n4. Hiçbir command'ın kullanmadığı her subsystem için **default command**'ı zamanla.\n\nYeni bir command, başka bir command'ın kullandığı bir subsystem'e ihtiyaç duyarsa scheduler varsayılan olarak çalışan command'ı **keser (interrupt)** ve yenisini başlatır."
+      },
+      "image": {
+        "file": "command-based-overview-scheduler-loop.svg",
+        "alt": {
+          "en": "Loop diagram of one CommandScheduler.run() iteration, repeated every 20 ms from robotPeriodic(): 1. subsystems run periodic(), 2. triggers are polled and commands scheduled, 3. commands run execute() then isFinished(), finished ones get end(false), 4. default commands are scheduled for subsystems no command is using, then the loop starts again.",
+          "tr": "robotPeriodic() içinden her 20 ms'de tekrarlanan bir CommandScheduler.run() turunun döngü şeması: 1. subsystem'ler periodic() çalıştırır, 2. trigger'lar kontrol edilir ve command'lar zamanlanır, 3. command'lar önce execute() sonra isFinished() çalıştırır, bitenler end(false) alır, 4. hiçbir command'ın kullanmadığı subsystem'ler için default command zamanlanır, ardından döngü yeniden başlar."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "scheduler-order",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the steps of one scheduler iteration (WPILib 2026) in order.",
+          "tr": "Scheduler'ın bir turundaki adımları (WPILib 2026) sıraya koy."
+        },
+        "explanation": {
+          "en": "Subsystems update first, then triggers can schedule new commands, then the scheduled commands run and are checked for completion, and finally default commands fill any free subsystem.",
+          "tr": "Önce subsystem'ler güncellenir, sonra trigger'lar yeni command'lar zamanlayabilir, ardından zamanlanmış command'lar çalışır ve bitip bitmedikleri kontrol edilir, en sonda da default command'lar boşta kalan subsystem'leri doldurur."
+        },
+        "hint": {
+          "en": "Default commands only make sense once you know which subsystems are still free.",
+          "tr": "Default command'lar ancak hangi subsystem'lerin boş kaldığı bilindiğinde anlam kazanır."
+        },
+        "items": [
+          {
+            "en": "Call `periodic()` on every subsystem",
+            "tr": "Her subsystem'in `periodic()` metodunu çağır"
+          },
+          {
+            "en": "Poll triggers and schedule their commands",
+            "tr": "Trigger'ları kontrol et ve command'larını zamanla"
+          },
+          {
+            "en": "Call `execute()` and then `isFinished()` on each scheduled command",
+            "tr": "Zamanlanmış her command'da önce `execute()`, sonra `isFinished()` çağır"
+          },
+          {
+            "en": "Schedule default commands for subsystems no command is using",
+            "tr": "Hiçbir command'ın kullanmadığı subsystem'ler için default command'ları zamanla"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "interrupt",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A command that requires the intake is running. The driver presses a button that schedules another command that also requires the intake. With default settings (WPILib 2026), what happens?",
+          "tr": "Intake'i gerektiren bir command çalışıyor. Sürücü, yine intake'i gerektiren başka bir command'ı zamanlayan bir tuşa basıyor. Varsayılan ayarlarla (WPILib 2026) ne olur?"
+        },
+        "explanation": {
+          "en": "By default a running command can be interrupted. The scheduler calls `end(true)` on the old command, then starts the new one with `initialize()`. A command can opt out with `withInterruptBehavior(InterruptionBehavior.kCancelIncoming)`, but that is not the default.",
+          "tr": "Varsayılan olarak çalışan bir command kesilebilir. Scheduler eski command'da `end(true)` çağırır, sonra yeni command'ı `initialize()` ile başlatır. Bir command `withInterruptBehavior(InterruptionBehavior.kCancelIncoming)` ile bunu reddedebilir, ama varsayılan davranış bu değildir."
+        },
+        "options": [
+          {
+            "id": "interrupt",
+            "text": {
+              "en": "The running command is interrupted and the new one starts",
+              "tr": "Çalışan command kesilir ve yenisi başlar"
+            }
+          },
+          {
+            "id": "both",
+            "text": {
+              "en": "Both commands run and share the intake",
+              "tr": "İki command da çalışır ve intake'i paylaşır"
+            },
+            "feedback": {
+              "en": "Requirements exist to prevent exactly this: only one command can use a subsystem at a time.",
+              "tr": "Requirement'lar tam da bunu önlemek için vardır: bir subsystem'i aynı anda yalnızca bir command kullanabilir."
+            }
+          },
+          {
+            "id": "ignored",
+            "text": {
+              "en": "The new command is ignored",
+              "tr": "Yeni command yok sayılır"
+            },
+            "feedback": {
+              "en": "That only happens if the running command was set to `kCancelIncoming`, which is not the default.",
+              "tr": "Bu yalnızca çalışan command `kCancelIncoming` olarak ayarlandıysa olur; bu varsayılan değildir."
+            }
+          },
+          {
+            "id": "queue",
+            "text": {
+              "en": "The new command waits until the running one finishes",
+              "tr": "Yeni command, çalışan command bitene kadar sırada bekler"
+            },
+            "feedback": {
+              "en": "The scheduler has no waiting queue for conflicts; it either interrupts the old command or drops the new one.",
+              "tr": "Scheduler'ın çakışmalar için bir bekleme sırası yoktur; ya eski command'ı keser ya da yenisini düşürür."
+            }
+          }
+        ],
+        "correct": [
+          "interrupt"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Buttons become triggers through `CommandXboxController`: `m_driverController.a()` returns the [[concept:trigger|Trigger]] for the A button. You then choose how the trigger controls a command:\n\n- `onTrue(command)`: schedule the command once when the button is pressed.\n- `whileTrue(command)`: schedule it when the button is pressed and cancel it when it is released.\n- `onFalse` and `whileFalse` do the same for releasing.\n\nBindings are declared **once**, in `configureBindings()`. From then on, the scheduler checks the buttons every loop.",
+        "tr": "Tuşlar `CommandXboxController` aracılığıyla trigger'a dönüşür: `m_driverController.a()`, A tuşunun [[concept:trigger|Trigger]] nesnesini döndürür. Sonra trigger'ın command'ı nasıl yöneteceğini seçersin:\n\n- `onTrue(command)`: tuşa basıldığında command'ı bir kez zamanla.\n- `whileTrue(command)`: tuşa basıldığında zamanla, bırakıldığında iptal et.\n- `onFalse` ve `whileFalse` aynısını tuş bırakılırken yapar.\n\nTuş bağlantıları `configureBindings()` içinde **bir kez** tanımlanır. Ondan sonra scheduler tuşları her döngüde kontrol eder."
+      },
+      "code": "private void configureBindings() {\n  // Run the intake only while A is held\n  m_driverController.a().whileTrue(m_intake.intakeCommand());\n  // Retract the arm once when Y is pressed\n  m_driverController.y().onTrue(m_arm.retractCommand());\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "while-held",
+        "type": "code-completion",
+        "prompt": {
+          "en": "The shooter should spin only while the driver holds the right bumper, and stop as soon as it is released. Complete the binding.",
+          "tr": "Shooter yalnızca sürücü sağ bumper tuşunu basılı tuttuğu sürece dönmeli, bırakır bırakmaz durmalı. Bağlantıyı tamamla."
+        },
+        "explanation": {
+          "en": "`whileTrue` schedules the command when the button is pressed and cancels it when it is released. `onTrue` would start it once and leave it running, and `toggleOnTrue` would need a second press to stop it.",
+          "tr": "`whileTrue`, tuşa basıldığında command'ı zamanlar ve bırakıldığında iptal eder. `onTrue` command'ı bir kez başlatıp çalışır halde bırakır; `toggleOnTrue` ise durdurmak için ikinci bir basış ister."
+        },
+        "hint": {
+          "en": "Stopping on release is part of what you need.",
+          "tr": "Tuş bırakılınca durması da istenenin bir parçası."
+        },
+        "code": "private void configureBindings() {\n  m_driverController.rightBumper().{{bind}}(m_shooter.spinCommand());\n}",
+        "bank": [
+          "whileTrue",
+          "onTrue",
+          "toggleOnTrue",
+          "onFalse"
+        ],
+        "blanks": {
+          "bind": [
+            "whileTrue"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "binding-in-loop",
+        "type": "error-detection",
+        "prompt": {
+          "en": "A student moved a button binding into `Robot.java`. Find the line that goes against how bindings are meant to be used.",
+          "tr": "Bir öğrenci bir tuş bağlantısını `Robot.java` içine taşımış. Bağlantıların kullanım amacına aykırı olan satırı bul."
+        },
+        "explanation": {
+          "en": "`teleopPeriodic()` runs every 20 ms, so this line creates a new binding 50 times per second. A binding only needs to be declared once, in `configureBindings()` of `RobotContainer`; after that the scheduler checks the button by itself.",
+          "tr": "`teleopPeriodic()` her 20 ms'de çalışır; yani bu satır saniyede 50 kez yeni bir bağlantı oluşturur. Bir bağlantının yalnızca bir kez, `RobotContainer` içindeki `configureBindings()` metodunda tanımlanması yeterlidir; ondan sonra tuşu scheduler kendisi kontrol eder."
+        },
+        "code": "@Override\npublic void robotPeriodic() {\n  CommandScheduler.getInstance().run();\n}\n\n@Override\npublic void teleopPeriodic() {\n  m_driverController.a().whileTrue(m_intake.intakeCommand());\n}",
+        "errorLines": [
+          8
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "every-loop",
+              "text": {
+                "en": "It declares a new binding every loop instead of once in `configureBindings()`",
+                "tr": "Bağlantıyı bir kez `configureBindings()` içinde değil, her döngüde yeniden tanımlıyor"
+              }
+            },
+            {
+              "id": "scheduler",
+              "text": {
+                "en": "The scheduler should not be called in `robotPeriodic()`",
+                "tr": "Scheduler `robotPeriodic()` içinde çağrılmamalı"
+              },
+              "feedback": {
+                "en": "`robotPeriodic()` is exactly where the template runs the scheduler.",
+                "tr": "`robotPeriodic()`, şablonun scheduler'ı çalıştırdığı yerin ta kendisidir."
+              }
+            },
+            {
+              "id": "ontrue",
+              "text": {
+                "en": "`whileTrue` does not work in teleop; it must be `onTrue`",
+                "tr": "`whileTrue` teleop'ta çalışmaz; `onTrue` olmalı"
+              },
+              "feedback": {
+                "en": "Both binding types work in every mode; the problem is where and how often the binding is declared.",
+                "tr": "İki bağlantı türü de her modda çalışır; sorun, bağlantının nerede ve ne sıklıkla tanımlandığı."
+              }
+            }
+          ],
+          "correct": "every-loop"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "why-command-based",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your team is choosing between command-based code and writing all logic in `teleopPeriodic()`. Which is a real advantage of command-based?",
+          "tr": "Takımın, command-based kod ile tüm mantığı `teleopPeriodic()` içine yazmak arasında seçim yapıyor. Hangisi command-based yaklaşımın gerçek bir avantajıdır?"
+        },
+        "explanation": {
+          "en": "The scheduler handles the per-loop bookkeeping (button edges, starting and stopping actions) and uses requirements to stop two actions from driving the same hardware. That keeps the code clean and easy to extend. It is not faster, and it is not required: the WPILib docs call it one option among several.",
+          "tr": "Scheduler her döngüdeki takip işlerini (tuş geçişleri, eylemleri başlatıp durdurma) üstlenir ve requirement'larla iki eylemin aynı donanımı sürmesini engeller. Bu da kodu temiz ve genişletilebilir tutar. Daha hızlı değildir ve zorunlu da değildir: WPILib belgeleri onu birkaç seçenekten biri olarak tanımlar."
+        },
+        "options": [
+          {
+            "id": "conflicts",
+            "text": {
+              "en": "The scheduler runs the per-loop logic and prevents two actions from using the same subsystem at once",
+              "tr": "Scheduler her döngüdeki mantığı yürütür ve iki eylemin aynı subsystem'i aynı anda kullanmasını engeller"
+            }
+          },
+          {
+            "id": "faster",
+            "text": {
+              "en": "Command-based code makes the robot loop run faster than 20 ms",
+              "tr": "Command-based kod, robot döngüsünün 20 ms'den hızlı çalışmasını sağlar"
+            },
+            "feedback": {
+              "en": "The scheduler still runs from `robotPeriodic()`, every 20 ms by default.",
+              "tr": "Scheduler yine `robotPeriodic()` içinden, varsayılan olarak her 20 ms'de çalışır."
+            }
+          },
+          {
+            "id": "required",
+            "text": {
+              "en": "FRC rules require command-based code",
+              "tr": "FRC kuralları command-based kod kullanmayı zorunlu kılar"
+            },
+            "feedback": {
+              "en": "It is a recommended pattern, not a rule; teams may also use plain `TimedRobot` code.",
+              "tr": "Önerilen bir yapıdır, kural değildir; takımlar düz `TimedRobot` kodu da kullanabilir."
+            }
+          },
+          {
+            "id": "motors",
+            "text": {
+              "en": "Only commands are allowed to set motor outputs",
+              "tr": "Motor çıkışlarını yalnızca command'lar ayarlayabilir"
+            },
+            "feedback": {
+              "en": "Any code can call motor methods; command-based just organises who does it and when.",
+              "tr": "Motor metotlarını her kod çağırabilir; command-based yalnızca bunu kimin ve ne zaman yapacağını düzenler."
+            }
+          }
+        ],
+        "correct": [
+          "conflicts"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Version note: everything in this lesson is the command framework of **WPILib 2026** (often called Commands v2). The WPILib 2027 pre-release adds a new framework, Commands v3, for Java. Its documentation was still being written at the time of writing, so check the docs for your season before switching.",
+        "tr": "Sürüm notu: bu dersteki her şey **WPILib 2026** command framework'üdür (genellikle Commands v2 olarak anılır). WPILib 2027 ön sürümü Java için yeni bir framework olan Commands v3'ü ekliyor. Bu ders yazıldığında belgeleri henüz hazırlanıyordu; geçiş yapmadan önce kendi sezonunun belgelerini kontrol et."
+      }
+    }
+  ]
+}

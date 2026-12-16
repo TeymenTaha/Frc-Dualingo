@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="640" height="380" fill="#ffffff"/>
+  <defs>
+    <marker id="cmd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <g stroke="#334155" stroke-width="2">
+    <rect x="20" y="40" width="130" height="60" rx="4" fill="#f1f5f9"/>
+    <rect x="190" y="40" width="130" height="60" rx="4" fill="#dcfce7"/>
+    <rect x="360" y="40" width="130" height="60" rx="4" fill="#e0f2fe"/>
+    <rect x="360" y="170" width="130" height="60" rx="4" fill="#fef9c3"/>
+    <rect x="360" y="290" width="130" height="60" rx="4" fill="#ffedd5"/>
+    <rect x="530" y="40" width="100" height="60" rx="4" fill="#fee2e2"/>
+  </g>
+  <g font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">
+    <text x="85" y="76">scheduled</text>
+    <text x="255" y="76">initialize()</text>
+    <text x="425" y="76">execute()</text>
+    <text x="425" y="206">isFinished()</text>
+    <text x="425" y="316">end(false)</text>
+    <text x="580" y="66">end(true)</text>
+  </g>
+  <g font-size="13" fill="#334155" text-anchor="middle">
+    <text x="255" y="122">once</text>
+    <text x="425" y="222">after execute()</text>
+    <text x="425" y="338">finished normally</text>
+    <text x="580" y="86">interrupted</text>
+  </g>
+  <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#cmd-arrow)">
+    <line x1="150" y1="70" x2="188" y2="70"/>
+    <line x1="320" y1="70" x2="358" y2="70"/>
+    <line x1="425" y1="100" x2="425" y2="168"/>
+    <line x1="425" y1="230" x2="425" y2="288"/>
+    <path d="M360,200 L300,200 L300,130 L380,130 L380,102"/>
+    <line x1="490" y1="70" x2="528" y2="70"/>
+  </g>
+  <text x="250" y="190" text-anchor="middle" font-size="13" fill="#334155">false:</text>
+  <text x="250" y="206" text-anchor="middle" font-size="13" fill="#334155">next loop</text>
+  <text x="440" y="262" font-size="13" fill="#334155">true</text>
+  <text x="580" y="130" text-anchor="middle" font-size="13" fill="#334155">e.g. another</text>
+  <text x="580" y="146" text-anchor="middle" font-size="13" fill="#334155">command needs</text>
+  <text x="580" y="162" text-anchor="middle" font-size="13" fill="#334155">the subsystem</text>
+</svg>

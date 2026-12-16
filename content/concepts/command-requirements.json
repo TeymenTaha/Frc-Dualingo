@@ -1,0 +1,55 @@
+{
+  "slug": "command-requirements",
+  "track": "software",
+  "title": {
+    "en": "Command requirements",
+    "tr": "Command requirement'ları"
+  },
+  "summary": {
+    "en": "The subsystems a command declares it uses; the scheduler never runs two commands that require the same subsystem at once.",
+    "tr": "Bir command'ın kullandığını bildirdiği subsystem'ler; scheduler aynı subsystem'i gerektiren iki command'ı asla aynı anda çalıştırmaz."
+  },
+  "detail": {
+    "en": "A command class declares its requirements with `addRequirements(...)` in its constructor. Subsystem factories such as `m_intake.run(...)` require that subsystem automatically, while `Commands` factories take the requirements as their last arguments. A command group requires every subsystem its members require.\n\nWhen a command is scheduled and one of its requirements is in use, the running command is interrupted by default; if it was set to `kCancelIncoming`, the new command is not scheduled instead.",
+    "tr": "Bir command sınıfı requirement'larını constructor'ında `addRequirements(...)` ile bildirir. `m_intake.run(...)` gibi subsystem factory'leri o subsystem'i otomatik olarak gerektirir; `Commands` factory'leri ise requirement'ları son argümanlar olarak alır. Bir command grubu, üyelerinin gerektirdiği tüm subsystem'leri gerektirir.\n\nBir command zamanlandığında requirement'larından biri kullanımdaysa çalışan command varsayılan olarak kesilir; o command `kCancelIncoming` olarak ayarlandıysa bu kez yeni command zamanlanmaz."
+  },
+  "usage": {
+    "en": "Forgetting `addRequirements` is a classic bug: the code compiles, but two commands (often the default command and a button command) drive the same motor at the same time.",
+    "tr": "`addRequirements` çağrısını unutmak klasik bir hatadır: kod derlenir, ama iki command (çoğunlukla default command ve bir tuş command'ı) aynı motoru aynı anda sürer."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Declaring the requirement in the constructor, and the same with a `Commands` factory.",
+        "tr": "Requirement'ı constructor'da bildirmek ve aynısını bir `Commands` factory'si ile yapmak."
+      },
+      "code": "public SpitOut(Intake intake) {\n  m_intake = intake;\n  addRequirements(m_intake);\n}\n\n// Factory: the last argument is the requirement\nCommands.run(() -> m_intake.setSpeed(-0.6), m_intake);"
+    }
+  ],
+  "related": [
+    "command",
+    "subsystem",
+    "command-scheduler",
+    "default-command"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/commands.html",
+      "title": "Commands – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/command-scheduler.html",
+      "title": "The Command Scheduler – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Command.html",
+      "title": "Command – WPILib Java API",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-16"
+    }
+  ]
+}
