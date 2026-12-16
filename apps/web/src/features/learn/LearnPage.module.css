@@ -18,3 +18,7 @@
 .map {
   min-width: 0;
 }
+
+.practice {
+  margin-bottom: var(--space-4);
+}

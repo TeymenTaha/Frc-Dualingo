@@ -1,4 +1,4 @@
-import { localizedTextSchema, type TextBlockDto } from '@frc/shared';
+import { exerciseSchema, localizedTextSchema, type Exercise, type TextBlockDto } from '@frc/shared';
 import { z } from 'zod';
 
 /** Lesson body as stored in `lessons.body`: text blocks as authored, exercises by key. */
@@ -26,4 +26,9 @@ export function toTextBlockDto(block: Extract<StoredLessonBlock, { kind: 'text' 
     code: block.code ?? null,
     image: block.image ? { src: block.image.src, alt: block.image.alt, caption: block.image.caption ?? null } : null,
   };
+}
+
+/** Exercises are validated on import; a failure here means the stored data is corrupt. */
+export function parseExercise(data: unknown): Exercise {
+  return exerciseSchema.parse(data);
 }

@@ -16,3 +16,5 @@ export * from './gamification/streak.ts';
 export * from './gamification/achievements.ts';
 export * from './gamification/leaderboardWeek.ts';
 export * from './api/types.ts';
+export * from './practice/practiceRules.ts';
+export * from './validation/practice.ts';

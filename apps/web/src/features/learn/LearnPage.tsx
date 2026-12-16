@@ -4,6 +4,7 @@ import { LoadError } from '../../components/ui/LoadError.tsx';
 import { Spinner } from '../../components/ui/Spinner.tsx';
 import { useTranslation } from '../../i18n/useTranslation.ts';
 import { useCurrentUser } from '../auth/useCurrentUser.ts';
+import { PracticeCard } from '../practice/PracticeCard.tsx';
 import { useLearnTrack, usePathDetail, useSetActiveTrack } from './learnApi.ts';
 import { PathList } from './PathList.tsx';
 import { PathMap } from './PathMap.tsx';
@@ -41,6 +42,8 @@ function TrackLearning({ trackSlug }: { trackSlug: string }) {
   return (
     <>
       {me.tracks.length > 1 && <TrackSelector tracks={me.tracks} value={trackSlug} onChange={selectTrack} />}
+
+      <PracticeCard trackSlug={trackSlug} hideWhenEmpty className={styles.practice} />
 
       {learn.isPending && <Spinner label={t('common.loading')} />}
       {learn.isError && <LoadError error={learn.error} onRetry={() => void learn.refetch()} />}

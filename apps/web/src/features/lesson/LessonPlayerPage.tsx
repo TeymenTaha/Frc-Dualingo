@@ -27,7 +27,8 @@ export function LessonPlayerPage() {
   }
 
   if (attempt.isError) {
-    const retryable = !(attempt.error instanceof ApiError) || ['NETWORK_ERROR', 'INTERNAL_ERROR'].includes(attempt.error.code);
+    const retryable =
+      !(attempt.error instanceof ApiError) || ['NETWORK_ERROR', 'INTERNAL_ERROR'].includes(attempt.error.code);
     return (
       <main className={styles.center}>
         <div className={styles.errorBox}>
@@ -50,7 +51,11 @@ export function LessonPlayerPage() {
   // Leaving for another lesson from a card would abandon this attempt, so cards show no lesson links.
   return (
     <ConceptCardProvider lessonLinks={false}>
-      <LessonPlayer key={attempt.data.attemptId} lesson={attempt.data} onPracticeAgain={() => setRun((value) => value + 1)} />
+      <LessonPlayer
+        key={attempt.data.attemptId}
+        lesson={attempt.data}
+        onPracticeAgain={() => setRun((value) => value + 1)}
+      />
     </ConceptCardProvider>
   );
 }

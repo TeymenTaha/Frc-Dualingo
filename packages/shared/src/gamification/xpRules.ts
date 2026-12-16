@@ -11,9 +11,11 @@ export const XP_RULES = {
   lessonPerfect: 5,
   /** Completing an already completed lesson again; once per lesson per day. */
   lessonPractice: 3,
+  /** A completed practice session; the first PRACTICE_XP_SESSIONS_PER_DAY sessions of a day. */
+  practiceSession: 5,
 } as const;
 
-export const XP_REASONS = ['LESSON_COMPLETED', 'LESSON_PERFECT', 'LESSON_PRACTICE'] as const;
+export const XP_REASONS = ['LESSON_COMPLETED', 'LESSON_PERFECT', 'LESSON_PRACTICE', 'PRACTICE_SESSION'] as const;
 export type XpReason = (typeof XP_REASONS)[number];
 
 /** `once`: at most once per source ever. `daily`: at most once per source per local day. */

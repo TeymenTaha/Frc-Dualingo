@@ -14,20 +14,34 @@ import {
   type DayActivityDto,
   type StreakDto,
 } from '@frc/shared';
+import type { Prisma } from '../../generated/prisma/client.ts';
 import type { Db } from '../../lib/db.ts';
 import { loadLearningState } from '../learning/learnService.ts';
 import { notify } from '../notifications/notificationService.ts';
 
-/** Records a completed lesson on the user's local day and returns today's goal state. */
-export async function recordLessonActivity(
+/** A day with at least one completed lesson or practice session counts for the streak. */
+export const ACTIVE_DAY_WHERE = {
+  OR: [{ lessonsCompleted: { gt: 0 } }, { practiceSessions: { gt: 0 } }],
+} satisfies Prisma.UserDailyActivityWhereInput;
+
+/** Records a completed lesson or practice session on the user's local day and returns today's goal state. */
+export async function recordActivity(
   db: Db,
-  input: { userId: string; xpGained: number; now: Date; timeZone: string; dailyGoalXp: number },
+  input: {
+    userId: string;
+    kind: 'lesson' | 'practice';
+    xpGained: number;
+    now: Date;
+    timeZone: string;
+    dailyGoalXp: number;
+  },
 ): Promise<DailyGoalDto & { reachedNow: boolean }> {
   const dayKey = localDayKey(input.now, input.timeZone);
+  const counter = input.kind === 'lesson' ? 'lessonsCompleted' : 'practiceSessions';
   const day = await db.userDailyActivity.upsert({
     where: { userId_dayKey: { userId: input.userId, dayKey } },
-    create: { userId: input.userId, dayKey, xp: input.xpGained, lessonsCompleted: 1 },
-    update: { xp: { increment: input.xpGained }, lessonsCompleted: { increment: 1 } },
+    create: { userId: input.userId, dayKey, xp: input.xpGained, [counter]: 1 },
+    update: { xp: { increment: input.xpGained }, [counter]: { increment: 1 } },
   });
   // The goal counts as reached with the goal that is set at the moment it is crossed.
   const reachedNow = !day.goalReached && day.xp >= input.dailyGoalXp;
@@ -37,12 +51,17 @@ export async function recordLessonActivity(
       data: { goalReached: true },
     });
   }
-  return { xp: day.xp, goal: dailyGoalSchema.parse(input.dailyGoalXp), reached: day.goalReached || reachedNow, reachedNow };
+  return {
+    xp: day.xp,
+    goal: dailyGoalSchema.parse(input.dailyGoalXp),
+    reached: day.goalReached || reachedNow,
+    reachedNow,
+  };
 }
 
 async function activeDays(db: Db, userId: string): Promise<string[]> {
   const days = await db.userDailyActivity.findMany({
-    where: { userId, lessonsCompleted: { gt: 0 } },
+    where: { userId, ...ACTIVE_DAY_WHERE },
     select: { dayKey: true },
   });
   return days.map((day) => day.dayKey);
@@ -57,7 +76,10 @@ async function loadMetrics(db: Db, userId: string): Promise<AchievementMetrics> 
   const [completions, state, days, goalDays, stats, conceptsLearned] = await Promise.all([
     db.lessonCompletion.findMany({
       where: { userId },
-      select: { bestScore: true, lesson: { select: { stage: { select: { path: { select: { track: { select: { slug: true } } } } } } } } },
+      select: {
+        bestScore: true,
+        lesson: { select: { stage: { select: { path: { select: { track: { select: { slug: true } } } } } } } },
+      },
     }),
     loadLearningState(db, userId),
     activeDays(db, userId),
@@ -77,7 +99,11 @@ async function loadMetrics(db: Db, userId: string): Promise<AchievementMetrics> 
   };
 }
 
-function toAchievementDto(definition: AchievementDefinition, metrics: AchievementMetrics, unlockedAt: Date | null): AchievementDto {
+function toAchievementDto(
+  definition: AchievementDefinition,
+  metrics: AchievementMetrics,
+  unlockedAt: Date | null,
+): AchievementDto {
   return {
     key: definition.key,
     category: definition.category,
@@ -106,7 +132,13 @@ export async function unlockAchievements(db: Db, userId: string, now: Date): Pro
     skipDuplicates: true,
   });
   for (const definition of fresh) {
-    await notify(db, { userId, type: 'achievement', dedupeKey: `achievement:${definition.key}`, data: { key: definition.key }, now });
+    await notify(db, {
+      userId,
+      type: 'achievement',
+      dedupeKey: `achievement:${definition.key}`,
+      data: { key: definition.key },
+      now,
+    });
   }
   return fresh.map((definition) => toAchievementDto(definition, metrics, now));
 }
@@ -123,7 +155,9 @@ export async function listAchievements(db: Db, userId: string): Promise<Achievem
     db.userAchievement.findMany({ where: { userId }, select: { key: true, unlockedAt: true } }),
   ]);
   const unlockedAt = new Map(unlocked.map((row) => [row.key, row.unlockedAt]));
-  return ACHIEVEMENTS.map((definition) => toAchievementDto(definition, metrics, unlockedAt.get(definition.key) ?? null));
+  return ACHIEVEMENTS.map((definition) =>
+    toAchievementDto(definition, metrics, unlockedAt.get(definition.key) ?? null),
+  );
 }
 
 /** Achievements another user has unlocked, most recent first; progress is not shown for others. */
@@ -144,5 +178,9 @@ export async function getWeek(db: Db, userId: string, today: string): Promise<Da
   const keys = Array.from({ length: 7 }, (_, index) => addDays(today, index - 6));
   const rows = await db.userDailyActivity.findMany({ where: { userId, dayKey: { in: keys } } });
   const byDay = new Map(rows.map((row) => [row.dayKey, row]));
-  return keys.map((dayKey) => ({ dayKey, xp: byDay.get(dayKey)?.xp ?? 0, goalReached: byDay.get(dayKey)?.goalReached ?? false }));
+  return keys.map((dayKey) => ({
+    dayKey,
+    xp: byDay.get(dayKey)?.xp ?? 0,
+    goalReached: byDay.get(dayKey)?.goalReached ?? false,
+  }));
 }

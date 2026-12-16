@@ -24,6 +24,7 @@ export const API_ERROR_CODES = [
   'LESSON_NOT_READY',
   'ATTEMPT_CLOSED',
   'ALREADY_ANSWERED',
+  'NOTHING_TO_PRACTICE',
   'INVALID_ANSWER',
   'CANNOT_FRIEND_SELF',
   'ALREADY_FRIENDS',
@@ -274,15 +275,52 @@ export interface LessonResultDto {
   newAchievements: AchievementDto[];
 }
 
-export interface AnswerResultDto {
+/** A graded answer; `Result` is the lesson or practice result the final answer produces. */
+export interface AnswerResultDto<Result = LessonResultDto> {
   correct: boolean;
   /** Ids of wrong parts of the answer (type-specific), for highlighting. */
   mistakes: string[];
   feedback: LocalizedText[];
   explanation: LocalizedText;
-  /** Set when this answer completed the lesson. */
-  result: LessonResultDto | null;
+  /** Set when this answer completed the lesson or practice session. */
+  result: Result | null;
 }
+
+/** Due practice for the dashboard and the Learn page. */
+export interface PracticeSummaryDto {
+  /** Exercises due now (mistakes included). */
+  due: number;
+  /** Of those, exercises answered wrongly last time. */
+  mistakes: number;
+  /** When the next exercise becomes due, if none is due now. */
+  nextDueAt: string | null;
+}
+
+export interface PracticeBlockDto {
+  kind: 'exercise';
+  /** `exercise.key` is the exercise id here (practice mixes lessons, where keys repeat). */
+  exercise: ExerciseView;
+  lesson: { slug: string; title: LocalizedText; trackSlug: string };
+}
+
+export interface PracticePlayDto {
+  sessionId: string;
+  blocks: PracticeBlockDto[];
+}
+
+export interface PracticeResultDto {
+  exercises: number;
+  firstTryCorrect: number;
+  xpAwarded: XpAwardDto[];
+  totalXp: number;
+  streak: StreakDto;
+  dailyGoal: DailyGoalDto & { reachedNow: boolean };
+  newAchievements: AchievementDto[];
+  /** Exercises still due after this session. */
+  remaining: number;
+}
+
+export type PracticeAnswerResultDto = AnswerResultDto<PracticeResultDto>;
 
 /** The user's relation to a concept: marked as learned, met in a completed lesson, or neither. */
 export type ConceptStatus = 'learned' | 'seen' | 'new';

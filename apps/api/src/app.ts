@@ -11,6 +11,7 @@ import { gamificationRoutes } from './modules/gamification/routes.ts';
 import { notificationRoutes } from './modules/notifications/routes.ts';
 import { socialRoutes } from './modules/social/routes.ts';
 import { lessonRoutes } from './modules/lessons/routes.ts';
+import { practiceRoutes } from './modules/practice/routes.ts';
 import { trackRoutes } from './modules/tracks/routes.ts';
 import { userRoutes } from './modules/users/routes.ts';
 import { createRequireAuth, registerAuthentication } from './plugins/authentication.ts';
@@ -67,6 +68,7 @@ export function buildApp({
       api.register(userRoutes(prisma, requireAuth));
       api.register(learnRoutes(prisma, requireAuth));
       api.register(lessonRoutes(prisma, requireAuth));
+      api.register(practiceRoutes(prisma, requireAuth));
       api.register(conceptRoutes(prisma, requireAuth));
       api.register(gamificationRoutes(prisma, requireAuth));
       api.register(socialRoutes(prisma, requireAuth));

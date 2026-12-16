@@ -11,6 +11,7 @@ import { useLocalized } from '../../i18n/useLocalized.ts';
 import { useTranslation } from '../../i18n/useTranslation.ts';
 import { AchievementBadge } from '../gamification/AchievementBadge.tsx';
 import { useDashboard } from '../gamification/gamificationApi.ts';
+import { PracticeCard } from '../practice/PracticeCard.tsx';
 import { trackAccent } from '../tracks/trackAccent.ts';
 import styles from './DashboardPage.module.css';
 import { WeekChart } from './WeekChart.tsx';
@@ -35,6 +36,9 @@ function DashboardContent({ data }: { data: DashboardDto }) {
     <div className={styles.grid}>
       <div className={styles.full}>
         <ContinueCard next={data.next} />
+      </div>
+      <div className={styles.full}>
+        <PracticeCard />
       </div>
       <dl className={`${styles.stats} ${styles.full}`}>
         <div className={styles.stat}>

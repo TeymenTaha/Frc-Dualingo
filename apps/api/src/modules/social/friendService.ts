@@ -9,6 +9,7 @@ import {
 } from '@frc/shared';
 import { isUniqueViolation, type Db } from '../../lib/db.ts';
 import { AppError } from '../../lib/errors.ts';
+import { ACTIVE_DAY_WHERE } from '../gamification/gamificationService.ts';
 import { clearFriendRequestNotifications, notify } from '../notifications/notificationService.ts';
 import { weeklyXpByUser } from './weeklyXp.ts';
 
@@ -153,7 +154,7 @@ export async function listFriends(db: Db, userId: string, now = new Date()): Pro
   const [weekly, activity] = await Promise.all([
     weeklyXpByUser(db, ids, now),
     db.userDailyActivity.findMany({
-      where: { userId: { in: ids }, lessonsCompleted: { gt: 0 } },
+      where: { userId: { in: ids }, ...ACTIVE_DAY_WHERE },
       select: { userId: true, dayKey: true },
     }),
   ]);

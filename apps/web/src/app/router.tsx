@@ -33,7 +33,13 @@ export const router = createBrowserRouter([
       // exercise renderers (with dnd-kit) are a separate chunk the rest of the app does not need.
       {
         path: 'lesson/:lessonSlug',
-        lazy: () => import('../features/lesson/LessonPlayerPage.tsx').then((module) => ({ Component: module.LessonPlayerPage })),
+        lazy: () =>
+          import('../features/lesson/LessonPlayerPage.tsx').then((module) => ({ Component: module.LessonPlayerPage })),
+      },
+      {
+        path: 'practice',
+        lazy: () =>
+          import('../features/practice/PracticePage.tsx').then((module) => ({ Component: module.PracticePage })),
       },
       {
         element: <AppShell />,
@@ -42,16 +48,20 @@ export const router = createBrowserRouter([
           { path: 'learn/:trackSlug?/:pathSlug?', element: <LearnPage /> },
           {
             path: 'concepts',
-            lazy: () => import('../features/concepts/ConceptsPage.tsx').then((module) => ({ Component: module.ConceptsPage })),
+            lazy: () =>
+              import('../features/concepts/ConceptsPage.tsx').then((module) => ({ Component: module.ConceptsPage })),
           },
           {
             path: 'leaderboard',
             lazy: () =>
-              import('../features/social/LeaderboardPage.tsx').then((module) => ({ Component: module.LeaderboardPage })),
+              import('../features/social/LeaderboardPage.tsx').then((module) => ({
+                Component: module.LeaderboardPage,
+              })),
           },
           {
             path: 'friends',
-            lazy: () => import('../features/social/FriendsPage.tsx').then((module) => ({ Component: module.FriendsPage })),
+            lazy: () =>
+              import('../features/social/FriendsPage.tsx').then((module) => ({ Component: module.FriendsPage })),
           },
           {
             path: 'notifications',
@@ -65,7 +75,8 @@ export const router = createBrowserRouter([
           { path: 'settings', element: <SettingsPage /> },
           {
             path: 'admin',
-            lazy: () => import('../features/admin/AdminLayout.tsx').then((module) => ({ Component: module.AdminLayout })),
+            lazy: () =>
+              import('../features/admin/AdminLayout.tsx').then((module) => ({ Component: module.AdminLayout })),
             children: [
               {
                 index: true,
@@ -77,7 +88,9 @@ export const router = createBrowserRouter([
               {
                 path: 'users',
                 lazy: () =>
-                  import('../features/admin/AdminUsersPage.tsx').then((module) => ({ Component: module.AdminUsersPage })),
+                  import('../features/admin/AdminUsersPage.tsx').then((module) => ({
+                    Component: module.AdminUsersPage,
+                  })),
               },
               {
                 path: 'users/:userId',
@@ -87,22 +100,30 @@ export const router = createBrowserRouter([
               {
                 path: 'content',
                 lazy: () =>
-                  import('../features/admin/AdminContentPage.tsx').then((module) => ({ Component: module.AdminContentPage })),
+                  import('../features/admin/AdminContentPage.tsx').then((module) => ({
+                    Component: module.AdminContentPage,
+                  })),
               },
               {
                 path: 'content/lessons/:slug',
                 lazy: () =>
-                  import('../features/admin/AdminLessonPage.tsx').then((module) => ({ Component: module.AdminLessonPage })),
+                  import('../features/admin/AdminLessonPage.tsx').then((module) => ({
+                    Component: module.AdminLessonPage,
+                  })),
               },
               {
                 path: 'teams',
                 lazy: () =>
-                  import('../features/admin/AdminTeamsPage.tsx').then((module) => ({ Component: module.AdminTeamsPage })),
+                  import('../features/admin/AdminTeamsPage.tsx').then((module) => ({
+                    Component: module.AdminTeamsPage,
+                  })),
               },
               {
                 path: 'audit',
                 lazy: () =>
-                  import('../features/admin/AdminAuditPage.tsx').then((module) => ({ Component: module.AdminAuditPage })),
+                  import('../features/admin/AdminAuditPage.tsx').then((module) => ({
+                    Component: module.AdminAuditPage,
+                  })),
               },
             ],
           },

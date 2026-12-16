@@ -1,23 +1,24 @@
-import type { AnswerResultDto, LessonBlockDto, LessonResultDto } from '@frc/shared';
+import type { AnswerResultDto, LessonBlockDto } from '@frc/shared';
 
 /**
- * Client-side flow of one lesson run. Grading and completion happen on the server;
+ * Client-side flow of one lesson or practice run. Grading and completion happen on the server;
  * this only decides what to show next. Wrongly answered exercises go to the end of the queue.
+ * `Result` is what the server returns when the run is complete.
  */
-export interface LessonSessionState {
+export interface LessonSessionState<Result> {
   /** Block indexes still to go; the first one is on screen. */
   queue: number[];
   completedSteps: number;
   totalSteps: number;
   /** How many times each block has been shown (used to remount a retried exercise). */
   rounds: Record<number, number>;
-  checked: AnswerResultDto | null;
-  result: LessonResultDto | null;
+  checked: AnswerResultDto<Result> | null;
+  result: Result | null;
 }
 
-export type LessonSessionAction = { type: 'checked'; answer: AnswerResultDto } | { type: 'continue' };
+export type LessonSessionAction<Result> = { type: 'checked'; answer: AnswerResultDto<Result> } | { type: 'continue' };
 
-export function initialSession(blocks: readonly LessonBlockDto[]): LessonSessionState {
+export function initialSession<Result>(blocks: readonly LessonBlockDto[]): LessonSessionState<Result> {
   return {
     queue: blocks.map((_, index) => index),
     completedSteps: 0,
@@ -28,7 +29,10 @@ export function initialSession(blocks: readonly LessonBlockDto[]): LessonSession
   };
 }
 
-export function lessonSessionReducer(state: LessonSessionState, action: LessonSessionAction): LessonSessionState {
+export function lessonSessionReducer<Result>(
+  state: LessonSessionState<Result>,
+  action: LessonSessionAction<Result>,
+): LessonSessionState<Result> {
   switch (action.type) {
     case 'checked':
       return { ...state, checked: action.answer, result: action.answer.result ?? state.result };
@@ -48,6 +52,6 @@ export function lessonSessionReducer(state: LessonSessionState, action: LessonSe
   }
 }
 
-export function isFinished(state: LessonSessionState): boolean {
+export function isFinished(state: LessonSessionState<unknown>): boolean {
   return state.queue.length === 0;
 }

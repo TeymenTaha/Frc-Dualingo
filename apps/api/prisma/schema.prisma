@@ -77,6 +77,8 @@ model User {
   tracks                 UserTrack[]
   lessonCompletions      LessonCompletion[]
   lessonAttempts         LessonAttempt[]
+  exerciseReviews        ExerciseReview[]
+  practiceSessions       PracticeSession[]
   xpTransactions         XpTransaction[]
   concepts               UserConcept[]
   dailyActivity          UserDailyActivity[]
@@ -201,16 +203,18 @@ model Lesson {
 /// An exercise of a lesson. `data` is the full authored exercise including its solution:
 /// it is never sent to the client as is (see toExerciseView in @frc/shared).
 model Exercise {
-  id         String           @id @default(uuid(7)) @db.Uuid
-  lessonId   String           @db.Uuid
-  lesson     Lesson           @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  id              String           @id @default(uuid(7)) @db.Uuid
+  lessonId        String           @db.Uuid
+  lesson          Lesson           @relation(fields: [lessonId], references: [id], onDelete: Cascade)
   /// Unique within the lesson.
-  key        String
-  type       String
-  data       Json
-  sortOrder  Int
-  archivedAt DateTime?
-  answers    ExerciseAnswer[]
+  key             String
+  type            String
+  data            Json
+  sortOrder       Int
+  archivedAt      DateTime?
+  answers         ExerciseAnswer[]
+  reviews         ExerciseReview[]
+  practiceAnswers PracticeAnswer[]
 
   @@unique([lessonId, key])
   @@map("exercises")
@@ -313,6 +317,7 @@ enum XpReason {
   LESSON_COMPLETED
   LESSON_PERFECT
   LESSON_PRACTICE
+  PRACTICE_SESSION
 }
 
 /// Append-only XP ledger. The unique key enforces each rule's scope
@@ -383,6 +388,8 @@ model UserDailyActivity {
   dayKey           String
   xp               Int      @default(0)
   lessonsCompleted Int      @default(0)
+  /// Completed practice sessions; like lessons, they keep the streak alive.
+  practiceSessions Int      @default(0)
   /// The day's XP reached the daily goal that was set at the time.
   goalReached      Boolean  @default(false)
   updatedAt        DateTime @updatedAt
@@ -493,4 +500,52 @@ model AdminAuditEntry {
   @@index([createdAt])
   @@index([targetId, createdAt])
   @@map("admin_audit_entries")
+}
+
+/// Spaced repetition state of one exercise for one user (Leitner boxes, see shared practice rules).
+model ExerciseReview {
+  userId         String    @db.Uuid
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exerciseId     String    @db.Uuid
+  exercise       Exercise  @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  /// 0 = answered wrongly last time (due now); higher boxes wait longer.
+  box            Int       @default(0)
+  dueAt          DateTime
+  /// How often the exercise went back to box 0.
+  lapses         Int       @default(0)
+  lastReviewedAt DateTime?
+  createdAt      DateTime  @default(now())
+
+  @@id([userId, exerciseId])
+  @@index([userId, dueAt])
+  @@map("exercise_reviews")
+}
+
+/// A practice run over due exercises from completed lessons.
+model PracticeSession {
+  id          String           @id @default(uuid(7)) @db.Uuid
+  userId      String           @db.Uuid
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// Exercises in play order.
+  exerciseIds String[]         @db.Uuid
+  startedAt   DateTime         @default(now())
+  completedAt DateTime?
+  answers     PracticeAnswer[]
+
+  @@index([userId, startedAt])
+  @@map("practice_sessions")
+}
+
+model PracticeAnswer {
+  id         String          @id @default(uuid(7)) @db.Uuid
+  sessionId  String          @db.Uuid
+  session    PracticeSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  exerciseId String          @db.Uuid
+  exercise   Exercise        @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  answer     Json
+  correct    Boolean
+  createdAt  DateTime        @default(now())
+
+  @@index([sessionId])
+  @@map("practice_answers")
 }

@@ -6,7 +6,7 @@ import { useTranslation } from '../../i18n/useTranslation.ts';
 import styles from './FeedbackPanel.module.css';
 
 /** Result of a check: verdict (icon + words), targeted feedback and the explanation. */
-export function FeedbackPanel({ answer }: { answer: AnswerResultDto }) {
+export function FeedbackPanel({ answer }: { answer: AnswerResultDto<unknown> }) {
   const { t } = useTranslation();
   const localized = useLocalized();
   return (

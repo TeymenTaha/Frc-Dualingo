@@ -1,13 +1,11 @@
 import {
   evaluateExercise,
   localDayKey,
-  exerciseSchema,
   lessonCompletionAwards,
   lessonScore,
   localizedTextSchema,
   toExerciseView,
   type AnswerResultDto,
-  type Exercise,
   type LessonBlockDto,
   type LessonPlayDto,
   type LessonResultDto,
@@ -16,15 +14,11 @@ import {
 import type { Prisma } from '../../generated/prisma/client.ts';
 import type { Db } from '../../lib/db.ts';
 import { AppError } from '../../lib/errors.ts';
-import { storedLessonBodySchema, toTextBlockDto } from '../content/storedLesson.ts';
+import { parseExercise, storedLessonBodySchema, toTextBlockDto } from '../content/storedLesson.ts';
 import { assertTrackSelected, getLessonStatus } from '../learning/learnService.ts';
-import { getStreak, recordLessonActivity, unlockAchievements } from '../gamification/gamificationService.ts';
+import { getStreak, recordActivity, unlockAchievements } from '../gamification/gamificationService.ts';
+import { scheduleLessonReviews } from '../practice/reviewService.ts';
 import { grantXp } from '../xp/xpService.ts';
-
-/** Exercises are validated on import; a failure here means the stored data is corrupt. */
-function parseExercise(data: unknown): Exercise {
-  return exerciseSchema.parse(data);
-}
 
 async function activeExercises(db: Db | Prisma.TransactionClient, lessonId: string) {
   return db.exercise.findMany({ where: { lessonId, archivedAt: null }, orderBy: { sortOrder: 'asc' } });
@@ -44,7 +38,8 @@ export async function startAttempt(db: Db, userId: string, lessonSlug: string): 
   if (status === 'locked') throw new AppError('LESSON_LOCKED', 'Lesson is locked');
 
   const exercises = await activeExercises(db, lesson.id);
-  if (lesson.body === null || exercises.length === 0) throw new AppError('LESSON_NOT_READY', 'Lesson has no content yet');
+  if (lesson.body === null || exercises.length === 0)
+    throw new AppError('LESSON_NOT_READY', 'Lesson has no content yet');
 
   const attempt = await db.lessonAttempt.create({ data: { userId, lessonId: lesson.id }, select: { id: true } });
   const ctx = { seed: attempt.id };
@@ -91,7 +86,12 @@ export async function submitAnswer(
   if (!evaluation) throw new AppError('INVALID_ANSWER', 'Answer does not match the exercise type');
 
   await db.exerciseAnswer.create({
-    data: { attemptId, exerciseId: exercise.id, answer: input.answer as Prisma.InputJsonObject, correct: evaluation.correct },
+    data: {
+      attemptId,
+      exerciseId: exercise.id,
+      answer: input.answer as Prisma.InputJsonObject,
+      correct: evaluation.correct,
+    },
   });
 
   const result = evaluation.correct ? await completeIfFinished(db, userId, attempt.id, attempt.lessonId) : null;
@@ -104,7 +104,12 @@ export async function submitAnswer(
   };
 }
 
-async function completeIfFinished(db: Db, userId: string, attemptId: string, lessonId: string): Promise<LessonResultDto | null> {
+async function completeIfFinished(
+  db: Db,
+  userId: string,
+  attemptId: string,
+  lessonId: string,
+): Promise<LessonResultDto | null> {
   return db.$transaction(async (tx) => {
     const exercises = await activeExercises(tx, lessonId);
     const answers = await tx.exerciseAnswer.findMany({ where: { attemptId }, orderBy: { createdAt: 'asc' } });
@@ -112,7 +117,8 @@ async function completeIfFinished(db: Db, userId: string, attemptId: string, les
     if (!exercises.every((exercise) => solved.has(exercise.id))) return null;
 
     const firstAnswers = new Map<string, boolean>();
-    for (const answer of answers) if (!firstAnswers.has(answer.exerciseId)) firstAnswers.set(answer.exerciseId, answer.correct);
+    for (const answer of answers)
+      if (!firstAnswers.has(answer.exerciseId)) firstAnswers.set(answer.exerciseId, answer.correct);
     const firstTryCorrect = exercises.filter((exercise) => firstAnswers.get(exercise.id) === true).length;
     const score = lessonScore(firstTryCorrect, exercises.length);
     const now = new Date();
@@ -135,8 +141,13 @@ async function completeIfFinished(db: Db, userId: string, attemptId: string, les
       },
     });
 
+    await scheduleLessonReviews(tx, userId, firstAnswers, now);
+
     const perfect = score === 100;
-    const user = await tx.user.findUniqueOrThrow({ where: { id: userId }, select: { timezone: true, dailyGoalXp: true } });
+    const user = await tx.user.findUniqueOrThrow({
+      where: { id: userId },
+      select: { timezone: true, dailyGoalXp: true },
+    });
     const { granted, totalXp } = await grantXp(tx, {
       userId,
       sourceId: lessonId,
@@ -144,8 +155,9 @@ async function completeIfFinished(db: Db, userId: string, attemptId: string, les
       timeZone: user.timezone,
       now,
     });
-    const dailyGoal = await recordLessonActivity(tx, {
+    const dailyGoal = await recordActivity(tx, {
       userId,
+      kind: 'lesson',
       xpGained: granted.reduce((sum, award) => sum + award.amount, 0),
       now,
       timeZone: user.timezone,
