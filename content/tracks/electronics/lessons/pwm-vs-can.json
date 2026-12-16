@@ -1,0 +1,422 @@
+{
+  "slug": "pwm-vs-can",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/motors/pwm-controllers.html",
+      "title": "PWM Motor Controllers in Depth – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/motors/using-motor-controllers.html",
+      "title": "Using Motor Controllers in Code – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/frc-glossary.html",
+      "title": "FRC Glossary – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/controls-overviews/control-system-hardware.html",
+      "title": "Hardware Component Overview – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-1/basic-robot-wiring.html",
+      "title": "How to Wire an FRC Robot – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (roboRIO control system)"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/control-interfaces",
+      "title": "SPARK MAX Control Interfaces – REV Robotics documentation",
+      "accessed": "2026-12-16",
+      "version": "SPARK MAX (2026)"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, sections 8.6 Power Distribution and 8.7 Control, Command & Signals System",
+      "accessed": "2026-12-16",
+      "version": "2026 season (REBUILT), manual version TU22"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A motor controller needs a command from the roboRIO: how much output, in which direction. There are two ways to send it.\n\n**PWM** (pulse-width modulation): each controller gets its own 3-wire cable from a roboRIO **PWM port**. The command is the **width of a repeating pulse**, the [[concept:pwm-signal|PWM signal]]. WPILib explains that many controllers use hobby RC timing: about **1 ms** for full output one way, **1.5 ms** for neutral (stop) and about **2 ms** for full output the other way. REV gives the SPARK MAX's factory default range as 1000–2000 µs with 1500 µs neutral.",
+        "tr": "Bir motor sürücü roboRIO'dan bir komut almalıdır: ne kadar çıkış, hangi yönde. Bu komutu göndermenin iki yolu vardır.\n\n**PWM** (darbe genişlik modülasyonu): her sürücü roboRIO'nun bir **PWM portundan** gelen kendi 3 telli kablosunu kullanır. Komut, **tekrarlanan bir darbenin genişliğidir**: [[concept:pwm-signal|PWM sinyali]]. WPILib, birçok sürücünün hobi RC zamanlamasını kullandığını açıklar: bir yönde tam çıkış için yaklaşık **1 ms**, nötr (dur) için **1,5 ms**, diğer yönde tam çıkış için yaklaşık **2 ms**. REV, SPARK MAX'ın fabrika varsayılan aralığını 1500 µs nötr olmak üzere 1000–2000 µs olarak verir."
+      },
+      "image": {
+        "file": "pwm-vs-can-pulse-widths.svg",
+        "alt": {
+          "en": "Three PWM pulse trains with the same period: a 1.0 ms pulse for full output in one direction, a 1.5 ms pulse for neutral and a 2.0 ms pulse for full output in the other direction. Only the pulse width changes.",
+          "tr": "Aynı periyoda sahip üç PWM darbe dizisi: bir yönde tam çıkış için 1,0 ms darbe, nötr için 1,5 ms darbe ve diğer yönde tam çıkış için 2,0 ms darbe. Yalnızca darbe genişliği değişir."
+        },
+        "credit": "Drawn for FRC Learn",
+        "caption": {
+          "en": "Typical hobby RC timing used by many PWM motor controllers.",
+          "tr": "Birçok PWM motor sürücünün kullandığı tipik hobi RC zamanlaması."
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "In code you create a PWM controller with the PWM channel it is plugged into, then set a value from −1.0 to 1.0. `Spark` is one of WPILib's PWM motor controller classes (WPILib 2026); here the controller is on PWM port 0.",
+        "tr": "Kodda bir PWM sürücüyü takılı olduğu PWM kanalıyla oluşturur, sonra −1,0 ile 1,0 arasında bir değer verirsin. `Spark`, WPILib'in PWM motor sürücü sınıflarından biridir (WPILib 2026); burada sürücü 0 numaralı PWM portundadır."
+      },
+      "code": "private final Spark m_motor = new Spark(0);\n\n// later, in a command or periodic method:\nm_motor.set(0.5); // half output"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "neutral-pulse",
+        "type": "numeric",
+        "prompt": {
+          "en": "A SPARK MAX is controlled over PWM with its factory default pulse range. What pulse width makes it output zero (neutral)?",
+          "tr": "Bir SPARK MAX, fabrika varsayılan darbe aralığıyla PWM üzerinden kontrol ediliyor. Hangi darbe genişliği çıkışı sıfır (nötr) yapar?"
+        },
+        "explanation": {
+          "en": "REV gives a default range of 1000–2000 µs. Neutral is the middle: 1500 µs (1.5 ms), which matches the 1.5 ms midpoint in WPILib's description.",
+          "tr": "REV varsayılan aralığı 1000–2000 µs olarak verir. Nötr, aralığın ortasıdır: 1500 µs (1,5 ms); bu, WPILib'in anlattığı 1,5 ms orta noktayla aynıdır."
+        },
+        "hint": {
+          "en": "Neutral sits exactly halfway between the two full-output pulse widths.",
+          "tr": "Nötr, iki tam çıkış darbe genişliğinin tam ortasındadır."
+        },
+        "answer": 1500,
+        "tolerance": 5,
+        "unit": {
+          "en": "µs",
+          "tr": "µs"
+        },
+        "commonMistakes": [
+          {
+            "value": 1000,
+            "feedback": {
+              "en": "1000 µs is one end of the range: full output in one direction, not stop.",
+              "tr": "1000 µs aralığın bir ucudur: durma değil, bir yönde tam çıkış."
+            }
+          },
+          {
+            "value": 2000,
+            "feedback": {
+              "en": "2000 µs is one end of the range: full output in one direction, not stop.",
+              "tr": "2000 µs aralığın bir ucudur: durma değil, bir yönde tam çıkış."
+            }
+          },
+          {
+            "value": 0,
+            "feedback": {
+              "en": "No pulse at all is not neutral in this scheme; the command is the width of a pulse that keeps repeating.",
+              "tr": "Bu düzende hiç darbe olmaması nötr demek değildir; komut, sürekli tekrarlanan bir darbenin genişliğidir."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "constructor-number",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "In this WPILib code, what does the `0` mean?",
+          "tr": "Bu WPILib kodunda `0` neyi ifade eder?"
+        },
+        "code": "private final Spark m_motor = new Spark(0);",
+        "explanation": {
+          "en": "`Spark` is a PWM motor controller class, so its constructor takes the roboRIO PWM channel the controller is plugged into. CAN controllers use vendor classes whose constructors take a CAN ID instead.",
+          "tr": "`Spark` bir PWM motor sürücü sınıfıdır; bu yüzden yapıcısı sürücünün takılı olduğu roboRIO PWM kanalını alır. CAN sürücüler ise yapıcısı CAN ID alan üretici sınıflarını kullanır."
+        },
+        "options": [
+          {
+            "id": "pwm",
+            "text": {
+              "en": "The roboRIO PWM port the controller is plugged into",
+              "tr": "Sürücünün takılı olduğu roboRIO PWM portu"
+            }
+          },
+          {
+            "id": "canid",
+            "text": {
+              "en": "The controller's CAN ID",
+              "tr": "Sürücünün CAN ID'si"
+            },
+            "feedback": {
+              "en": "`Spark` is a PWM class; it never uses the CAN bus.",
+              "tr": "`Spark` bir PWM sınıfıdır; CAN bus'ı hiç kullanmaz."
+            }
+          },
+          {
+            "id": "pdh",
+            "text": {
+              "en": "The PDH channel that powers the controller",
+              "tr": "Sürücüyü besleyen PDH kanalı"
+            },
+            "feedback": {
+              "en": "The code does not know which PD channel powers a device; the number is the signal port.",
+              "tr": "Kod, cihazı hangi PD kanalının beslediğini bilmez; bu sayı sinyal portudur."
+            }
+          },
+          {
+            "id": "speed",
+            "text": {
+              "en": "The starting speed of the motor",
+              "tr": "Motorun başlangıç hızı"
+            },
+            "feedback": {
+              "en": "Output is set later with `set()`, from −1.0 to 1.0.",
+              "tr": "Çıkış daha sonra `set()` ile −1,0 ile 1,0 arasında verilir."
+            }
+          }
+        ],
+        "correct": [
+          "pwm"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**CAN** works differently. Controllers are daisy-chained on the [[concept:can-bus|CAN bus]] and addressed by [[concept:can-id|CAN ID]], so one pair of wires serves many devices. Most importantly, CAN is **two-way**: WPILib notes that a CAN controller can send detailed status back to the roboRIO, while a PWM controller can only be set to a value. A SPARK MAX on CAN, for example, sends periodic status frames such as motor velocity, position and temperature, and WPILib's hardware overview says smart controllers use their advanced control modes with sensors when controlled over CAN (or USB).\n\nMany controllers support both: WPILib lists the SPARK MAX, SPARK Flex, Talon SRX and Victor SPX as controllable over PWM or CAN. The 2026 rules add two limits:\n\n- R712: every PWM motor controller must be connected to a roboRIO PWM port (directly, through a WCP Spartan Sensor Board, or via a legal MXP connection).\n- R714: a CAN motor controller is controlled by the roboRIO via PWM **or** CAN, but **both shall not be wired at the same time** on the same device.\n\nWhen you plug a PWM cable into the roboRIO, WPILib's wiring guide says to put the **black** wire (brown on Y-cables) toward the outside edge of the roboRIO.",
+        "tr": "**CAN** farklı çalışır. Sürücüler [[concept:can-bus|CAN bus]] üzerinde zincirlenir ve [[concept:can-id|CAN ID]] ile adreslenir; böylece tek bir kablo çifti birçok cihaza hizmet eder. En önemlisi, CAN **çift yönlüdür**: WPILib, bir CAN sürücünün roboRIO'ya ayrıntılı durum bilgisi gönderebildiğini, PWM sürücüye ise yalnızca bir değer verilebildiğini belirtir. Örneğin CAN üzerindeki bir SPARK MAX, motor hızı, konumu ve sıcaklığı gibi periyodik durum mesajları gönderir. WPILib'in donanım özeti de akıllı sürücülerin gelişmiş kontrol modlarını sensörlerle birlikte CAN (veya USB) üzerinden kontrol edildiklerinde kullandığını söyler.\n\nBirçok sürücü ikisini de destekler: WPILib, SPARK MAX, SPARK Flex, Talon SRX ve Victor SPX'in PWM veya CAN ile kontrol edilebildiğini listeler. 2026 kuralları iki sınır ekler:\n\n- R712: her PWM motor sürücü bir roboRIO PWM portuna bağlanmalıdır (doğrudan, WCP Spartan Sensor Board üzerinden veya kurala uygun bir MXP bağlantısıyla).\n- R714: bir CAN motor sürücü roboRIO tarafından PWM **veya** CAN ile kontrol edilir; ama aynı cihaza **ikisi aynı anda bağlanamaz**.\n\nBir PWM kablosunu roboRIO'ya takarken WPILib'in kablolama rehberi **siyah** kablonun (Y kablolarda kahverengi) roboRIO'nun dış kenarına bakmasını söyler."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "can-only",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which of these does a motor controller give you over CAN but not over PWM? Select all that apply.",
+          "tr": "Bunlardan hangilerini bir motor sürücü PWM ile değil, yalnızca CAN ile sağlar? Uygun olanların hepsini seç."
+        },
+        "explanation": {
+          "en": "PWM is one-way: the roboRIO sets an output and hears nothing back. Over CAN the controller reports status such as velocity and temperature, and it can use advanced control modes with its sensors. Setting an output and being enabled or disabled by the roboRIO work with both (R714).",
+          "tr": "PWM tek yönlüdür: roboRIO bir çıkış verir ve geri hiçbir şey duymaz. CAN üzerinden sürücü hız ve sıcaklık gibi durum bilgilerini bildirir ve sensörleriyle gelişmiş kontrol modlarını kullanabilir. Çıkış vermek ve roboRIO tarafından etkinleştirilip devre dışı bırakılmak ikisinde de çalışır (R714)."
+        },
+        "options": [
+          {
+            "id": "status",
+            "text": {
+              "en": "Reading motor velocity and temperature back in code",
+              "tr": "Motor hızını ve sıcaklığını kodda geri okumak"
+            }
+          },
+          {
+            "id": "modes",
+            "text": {
+              "en": "Advanced control modes using the controller's own sensors",
+              "tr": "Sürücünün kendi sensörlerini kullanan gelişmiş kontrol modları"
+            }
+          },
+          {
+            "id": "output",
+            "text": {
+              "en": "Setting the output from −1.0 to 1.0",
+              "tr": "Çıkışı −1,0 ile 1,0 arasında ayarlamak"
+            },
+            "feedback": {
+              "en": "Both interfaces do this; it is exactly what a PWM command is.",
+              "tr": "İki arayüz de bunu yapar; PWM komutu tam olarak budur."
+            }
+          },
+          {
+            "id": "enable",
+            "text": {
+              "en": "Being enabled and disabled by the roboRIO",
+              "tr": "roboRIO tarafından etkinleştirilip devre dışı bırakılmak"
+            },
+            "feedback": {
+              "en": "R714 allows the enable/disable signal to come via PWM or CAN.",
+              "tr": "R714, etkinleştirme/devre dışı bırakma sinyalinin PWM veya CAN ile gelmesine izin verir."
+            }
+          }
+        ],
+        "correct": [
+          "status",
+          "modes"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "both-wired",
+        "type": "true-false",
+        "prompt": {
+          "en": "For redundancy, a team may connect a SPARK MAX to the roboRIO with a PWM cable and to the CAN bus at the same time (2026 rules).",
+          "tr": "Yedeklilik için bir takım, bir SPARK MAX'ı aynı anda hem PWM kablosuyla roboRIO'ya hem de CAN bus'a bağlayabilir (2026 kuralları)."
+        },
+        "explanation": {
+          "en": "False. R714 says a CAN motor controller is controlled via PWM or CAN, but both shall not be wired simultaneously on the same device. Pick one interface per controller.",
+          "tr": "Yanlış. R714'e göre bir CAN motor sürücü PWM veya CAN ile kontrol edilir, ama aynı cihaza ikisi aynı anda bağlanamaz. Her sürücü için tek bir arayüz seç."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pwm-cable-orientation",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "You plug a standard PWM cable into a roboRIO PWM port. According to WPILib's wiring guide, which wire faces the outside edge of the roboRIO?",
+          "tr": "Standart bir PWM kablosunu roboRIO PWM portuna takıyorsun. WPILib'in kablolama rehberine göre hangi kablo roboRIO'nun dış kenarına bakar?"
+        },
+        "explanation": {
+          "en": "WPILib's guide puts the black wire (brown on Y-cables) toward the outside of the roboRIO.",
+          "tr": "WPILib rehberi siyah kabloyu (Y kablolarda kahverengi) roboRIO'nun dış tarafına koyar."
+        },
+        "options": [
+          {
+            "id": "black",
+            "text": {
+              "en": "The black wire (brown on a Y-cable)",
+              "tr": "Siyah kablo (Y kabloda kahverengi)"
+            }
+          },
+          {
+            "id": "red",
+            "text": {
+              "en": "The red wire",
+              "tr": "Kırmızı kablo"
+            },
+            "feedback": {
+              "en": "WPILib's guide puts the black wire, not the red one, toward the outside.",
+              "tr": "WPILib rehberi dışa kırmızıyı değil siyah kabloyu koyar."
+            }
+          },
+          {
+            "id": "signal",
+            "text": {
+              "en": "The signal wire",
+              "tr": "Sinyal kablosu"
+            },
+            "feedback": {
+              "en": "WPILib's guide puts the black wire toward the outside, so the signal wire faces inward.",
+              "tr": "WPILib rehberi siyah kabloyu dışa koyar; sinyal kablosu içe bakar."
+            }
+          }
+        ],
+        "correct": [
+          "black"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "shooter-feedback",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your shooter SPARK MAX is wired with PWM. The programmers now need the flywheel's velocity in code to know when it is ready to shoot. What do you do?",
+          "tr": "Shooter'daki SPARK MAX PWM ile bağlı. Yazılımcılar artık atışa hazır olup olmadığını anlamak için flywheel hızına kodda ihtiyaç duyuyor. Ne yaparsın?"
+        },
+        "explanation": {
+          "en": "Velocity has to come back from the controller, which only CAN (or USB for configuration) provides. Switch that controller to CAN: remove the PWM cable (R714), add it to the daisy chain and give it a unique ID.",
+          "tr": "Hızın sürücüden geri gelmesi gerekir; bunu yalnızca CAN sağlar (USB yalnızca yapılandırma içindir). O sürücüyü CAN'e geçir: PWM kablosunu çıkar (R714), zincire ekle ve benzersiz bir ID ver."
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "Choose an approach.",
+              "tr": "Bir yaklaşım seç."
+            },
+            "choices": [
+              {
+                "id": "can",
+                "text": {
+                  "en": "Switch the shooter controller to CAN",
+                  "tr": "Shooter sürücüsünü CAN'e geçir"
+                },
+                "next": "how"
+              },
+              {
+                "id": "both",
+                "text": {
+                  "en": "Keep PWM for control and add a CAN connection just for data",
+                  "tr": "Kontrol için PWM'i koru, yalnızca veri için CAN bağlantısı ekle"
+                },
+                "next": "fail-both"
+              },
+              {
+                "id": "read",
+                "text": {
+                  "en": "Read the velocity back from the PWM port in code",
+                  "tr": "Hızı kodda PWM portundan geri oku"
+                },
+                "next": "fail-read"
+              }
+            ]
+          },
+          {
+            "id": "how",
+            "text": {
+              "en": "How do you connect it?",
+              "tr": "Nasıl bağlarsın?"
+            },
+            "choices": [
+              {
+                "id": "chain",
+                "text": {
+                  "en": "Remove the PWM cable, add the controller into the CAN daisy chain and give it an unused ID",
+                  "tr": "PWM kablosunu çıkar, sürücüyü CAN zincirine ekle ve kullanılmayan bir ID ver"
+                },
+                "next": "ok"
+              },
+              {
+                "id": "stub",
+                "text": {
+                  "en": "Leave it at ID 0 and plug it in at the end after the PDH, keeping the PDH TERM switch ON",
+                  "tr": "ID 0'da bırak, PDH'den sonra zincirin sonuna tak ve PDH TERM anahtarını ON bırak"
+                },
+                "next": "fail-stub"
+              }
+            ]
+          },
+          {
+            "id": "fail-both",
+            "outcome": "failure",
+            "text": {
+              "en": "Not legal: R714 forbids wiring both PWM and CAN to the same controller at the same time.",
+              "tr": "Kurala uygun değil: R714, aynı sürücüye PWM ve CAN'in aynı anda bağlanmasını yasaklar."
+            }
+          },
+          {
+            "id": "fail-read",
+            "outcome": "failure",
+            "text": {
+              "en": "A PWM port only sends commands. WPILib notes that a PWM controller can only be set to a value; nothing comes back over that cable.",
+              "tr": "PWM portu yalnızca komut gönderir. WPILib'e göre PWM sürücüye yalnızca bir değer verilebilir; o kablodan geri bir şey gelmez."
+            }
+          },
+          {
+            "id": "fail-stub",
+            "outcome": "failure",
+            "text": {
+              "en": "Two problems: ID 0 is the default that every new device ships with, so it must be changed to a unique ID, and a device after the PDH leaves the PDH termination in the middle of the bus instead of at the end.",
+              "tr": "İki sorun var: ID 0 her yeni cihazın varsayılan ID'sidir, benzersiz bir ID ile değiştirilmelidir; PDH'den sonra eklenen cihaz da PDH'deki sonlandırmayı hattın sonunda değil ortasında bırakır."
+            }
+          },
+          {
+            "id": "ok",
+            "outcome": "success",
+            "text": {
+              "en": "Now the controller reports its velocity over CAN, and the code can wait until the flywheel is up to speed before shooting.",
+              "tr": "Artık sürücü hızını CAN üzerinden bildiriyor; kod, atış yapmadan önce flywheel'in hızlanmasını bekleyebilir."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

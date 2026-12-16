@@ -1,0 +1,473 @@
+{
+  "slug": "roborio-overview",
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, sections 8.6 Power Distribution and 8.7 Control, Command & Signals System",
+      "accessed": "2026-12-16",
+      "version": "2026 season (REBUILT), manual version TU22"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/roborio-info/roborio-introduction.html",
+      "title": "roboRIO Introduction – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/sensors/digital-inputs-hardware.html",
+      "title": "Digital Inputs – Hardware – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026, roboRIO)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/sensors/analog-inputs-hardware.html",
+      "title": "Analog Inputs – Hardware – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026, roboRIO)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-1/intro-to-frc-robot-wiring.html",
+      "title": "Introduction to FRC Robot Wiring – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026 KitBot)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-1/basic-robot-wiring.html",
+      "title": "How to Wire an FRC Robot – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (roboRIO control system)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/controls-overviews/control-system-hardware.html",
+      "title": "Hardware Component Overview – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://www.firstinspires.org/community-blog/2026-systemcore-on-sale-date-update",
+      "title": "Systemcore On-Sale Date Update – FIRST Community Blog (17 November 2026)",
+      "accessed": "2026-12-16",
+      "version": "2027 season announcement"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/latest/docs/yearly-overview/yearly-changelog.html",
+      "title": "New for 2027 – WPILib documentation (latest)",
+      "accessed": "2026-12-16",
+      "version": "WPILib 2027 pre-release documentation"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "The [[concept:roborio|roboRIO]] is the robot controller: WPILib calls it the robot's \"brain\", running the team's code that commands all the other hardware. In the 2026 rules (R701) a robot must be controlled by **one** roboRIO or roboRIO 2.0.\n\nIts ports fall into a few groups:\n\n- **Power input** (V and C terminals): 12 V from the power distribution device\n- **Ethernet**: to the robot radio\n- **USB**: cameras and other USB devices, or a laptop tether\n- **CAN** terminals (YEL and GRN): the start of the [[concept:can-bus|CAN bus]] to smart motor controllers and the PDH\n- **PWM** headers: PWM motor controllers and servos\n- **DIO** 0–9: 10 digital inputs/outputs, for example limit switches and beam breaks\n- **Analog In** 0–3: 4 inputs measuring 0–5 V\n- **Relay**, **I2C**, **SPI**, **RS-232** and the **MXP** expansion port (extra PWM, DIO and analog pins)\n- **RSL**: the [[concept:robot-signal-light|Robot Signal Light]]",
+        "tr": "[[concept:roborio|roboRIO]] robotun kontrolcüsüdür: WPILib onu robotun \"beyni\" olarak tanımlar; takımın yazdığı ve diğer tüm donanıma komut veren kodu çalıştırır. 2026 kurallarına (R701) göre bir robot **tek bir** roboRIO veya roboRIO 2.0 ile kontrol edilmelidir.\n\nPortları birkaç gruba ayrılır:\n\n- **Güç girişi** (V ve C terminalleri): güç dağıtım cihazından gelen 12 V\n- **Ethernet**: robot radyosuna\n- **USB**: kameralar ve diğer USB cihazları ya da laptop bağlantısı\n- **CAN** terminalleri (YEL ve GRN): akıllı motor sürücülere ve PDH'ye giden [[concept:can-bus|CAN bus]] hattının başlangıcı\n- **PWM** pinleri: PWM motor sürücüler ve servolar\n- **DIO** 0–9: 10 dijital giriş/çıkış; örneğin limit switch ve beam break sensörleri\n- **Analog In** 0–3: 0–5 V ölçen 4 giriş\n- **Relay**, **I2C**, **SPI**, **RS-232** ve **MXP** genişleme portu (ek PWM, DIO ve analog pinler)\n- **RSL**: [[concept:robot-signal-light|Robot Signal Light]] (robot sinyal lambası)"
+      },
+      "image": {
+        "file": "roborio-overview-connections.svg",
+        "alt": {
+          "en": "Block diagram of the roboRIO in the middle with its port groups and what connects to each: power input from a 10 A PDH fuse, Ethernet to the radio, CAN to motor controllers and the PDH, PWM to PWM controllers and servos, DIO to switches, analog inputs to 0–5 V sensors, RSL to the signal light and USB to cameras.",
+          "tr": "Ortada roboRIO ve port gruplarıyla her birine ne bağlandığını gösteren blok şema: 10 A PDH sigortasından güç girişi, radyoya Ethernet, motor sürücülere ve PDH'ye CAN, PWM sürücülere ve servolara PWM, anahtarlara DIO, 0–5 V sensörlere analog girişler, sinyal lambasına RSL ve kameralara USB."
+        },
+        "credit": "Drawn for FRC Learn",
+        "caption": {
+          "en": "What plugs into which roboRIO port (2026 control system). Port positions are simplified.",
+          "tr": "roboRIO'nun hangi portuna ne takılır (2026 kontrol sistemi). Port konumları basitleştirilmiştir."
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "match-ports",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each device with the roboRIO port it connects to.",
+          "tr": "Her cihazı bağlandığı roboRIO portuyla eşleştir."
+        },
+        "explanation": {
+          "en": "Smart motor controllers join the CAN bus, a limit switch is a digital (on/off) signal for a DIO port, a sensor with a 0–5 V output goes to Analog In, the radio uses Ethernet and the signal light has its own RSL port.",
+          "tr": "Akıllı motor sürücüler CAN bus hattına katılır; limit switch açık/kapalı bir dijital sinyaldir ve DIO portuna gider; 0–5 V çıkışlı sensör Analog In'e bağlanır; radyo Ethernet kullanır; sinyal lambasının kendi RSL portu vardır."
+        },
+        "pairs": [
+          {
+            "id": "can",
+            "left": {
+              "en": "Motor controller daisy-chained by ID",
+              "tr": "ID ile zincirlenmiş motor sürücü"
+            },
+            "right": {
+              "en": "CAN (YEL/GRN)",
+              "tr": "CAN (YEL/GRN)"
+            }
+          },
+          {
+            "id": "dio",
+            "left": {
+              "en": "Limit switch",
+              "tr": "Limit switch"
+            },
+            "right": {
+              "en": "DIO",
+              "tr": "DIO"
+            }
+          },
+          {
+            "id": "ana",
+            "left": {
+              "en": "Sensor with a 0–5 V output",
+              "tr": "0–5 V çıkışlı sensör"
+            },
+            "right": {
+              "en": "Analog In",
+              "tr": "Analog In"
+            }
+          },
+          {
+            "id": "eth",
+            "left": {
+              "en": "Robot radio",
+              "tr": "Robot radyosu"
+            },
+            "right": {
+              "en": "Ethernet",
+              "tr": "Ethernet"
+            }
+          },
+          {
+            "id": "rsl",
+            "left": {
+              "en": "Robot Signal Light",
+              "tr": "Robot Signal Light"
+            },
+            "right": {
+              "en": "RSL",
+              "tr": "RSL"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "free-dio",
+        "type": "numeric",
+        "prompt": {
+          "en": "A robot uses 2 limit switches and 1 beam-break sensor (both digital on/off signals) and 2 analog distance sensors. Every sensor uses a built-in roboRIO port, not the MXP. How many built-in DIO ports are still free?",
+          "tr": "Bir robotta 2 limit switch, 1 beam break sensörü (ikisi de açık/kapalı dijital sinyal) ve 2 analog mesafe sensörü var. Hepsi MXP'yi değil, roboRIO'nun dahili portlarını kullanıyor. Kaç dahili DIO portu boş kalır?"
+        },
+        "explanation": {
+          "en": "The roboRIO has 10 built-in DIO ports (0–9). Only the 3 digital sensors use them: 10 − 3 = 7. The analog sensors go to the separate Analog In ports (0–3).",
+          "tr": "roboRIO'da 10 dahili DIO portu (0–9) vardır. Bunları yalnızca 3 dijital sensör kullanır: 10 − 3 = 7. Analog sensörler ayrı Analog In portlarına (0–3) bağlanır."
+        },
+        "hint": {
+          "en": "Which of these sensors actually need a DIO port?",
+          "tr": "Bu sensörlerden hangileri gerçekten DIO portu kullanır?"
+        },
+        "answer": 7,
+        "tolerance": 0,
+        "unit": {
+          "en": "ports",
+          "tr": "port"
+        },
+        "commonMistakes": [
+          {
+            "value": 5,
+            "feedback": {
+              "en": "Analog sensors do not use DIO ports; they go to the Analog In ports.",
+              "tr": "Analog sensörler DIO portu kullanmaz; Analog In portlarına bağlanır."
+            }
+          },
+          {
+            "value": 3,
+            "feedback": {
+              "en": "3 is the number of DIO ports in use. The question asks how many of the 10 are still free.",
+              "tr": "3, kullanılan DIO portu sayısıdır. Soru, 10 porttan kaçının boş kaldığını soruyor."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Power and safety rules (2026)**\n\nR615 says the roboRIO power input must connect **directly** to a **non-switched** output pair of the PD with a **10 A** fuse or breaker, and **no other load** may share that fuse. WPILib's 2026 guide uses one of the PDH's low-current channels 20–22 with a 10 A fuse and 18 AWG wire: red to **V**, black to **C**.\n\nR711 forbids connecting 12 V power, relay outputs or motor controller outputs to any roboRIO port other than the power input. Motor power goes to motor controllers; the roboRIO only sends them signals.\n\nR709 requires 1 or 2 Robot Signal Lights connected to the roboRIO's RSL terminals. The light **flashes while the robot is enabled** and stays solid while it is disabled.",
+        "tr": "**Güç ve güvenlik kuralları (2026)**\n\nR615'e göre roboRIO güç girişi, PD'nin **anahtarlanmayan** (switched olmayan) bir çıkış çiftine **doğrudan** ve **10 A**'lik eriyen sigorta ya da sigortayla bağlanmalıdır; bu sigortayı **başka hiçbir yük** paylaşamaz. WPILib'in 2026 rehberi PDH'nin düşük akım kanallarından birini (20–22), 10 A eriyen sigorta ve 18 AWG kabloyla kullanır: kırmızı **V**'ye, siyah **C**'ye.\n\nR711, 12 V gücün, röle çıkışlarının veya motor sürücü çıkışlarının roboRIO'nun güç girişi dışındaki herhangi bir portuna bağlanmasını yasaklar. Motor gücü motor sürücülere gider; roboRIO onlara yalnızca sinyal gönderir.\n\nR709, roboRIO'nun RSL terminallerine bağlı 1 veya 2 Robot Signal Light ister. Lamba **robot etkinken (enabled) yanıp söner**, devre dışıyken (disabled) sabit yanar."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "rsl-flashing",
+        "type": "true-false",
+        "prompt": {
+          "en": "A flashing Robot Signal Light means the robot is disabled and safe to approach.",
+          "tr": "Yanıp sönen Robot Signal Light, robotun devre dışı (disabled) olduğunu ve yaklaşmanın güvenli olduğunu gösterir."
+        },
+        "explanation": {
+          "en": "False. The RSL flashes while the robot is enabled and stays solid while it is disabled. A flashing light means the robot can move at any moment.",
+          "tr": "Yanlış. RSL robot etkinken (enabled) yanıp söner, devre dışıyken sabit yanar. Yanıp sönen lamba, robotun her an hareket edebileceği anlamına gelir."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "power-new-rio",
+        "type": "scenario",
+        "prompt": {
+          "en": "You are wiring power to a new roboRIO on a REV PDH. Make the choices that satisfy the 2026 rules.",
+          "tr": "REV PDH kullanan bir robotta yeni bir roboRIO'nun gücünü bağlıyorsun. 2026 kurallarına uyan seçimleri yap."
+        },
+        "explanation": {
+          "en": "R615: the roboRIO gets its own non-switched PD output with a 10 A fuse or breaker, and nothing else may be connected to that fuse. On the PDH that means one of channels 20–22, not the switchable channel.",
+          "tr": "R615: roboRIO, 10 A eriyen sigorta veya sigortalı, anahtarlanmayan kendi PD çıkışını kullanır ve bu sigortaya başka hiçbir şey bağlanamaz. PDH'de bu, anahtarlanabilir kanal değil 20–22 numaralı kanallardan biridir."
+        },
+        "start": "channel",
+        "nodes": [
+          {
+            "id": "channel",
+            "text": {
+              "en": "Which PDH output do you use?",
+              "tr": "Hangi PDH çıkışını kullanırsın?"
+            },
+            "choices": [
+              {
+                "id": "switch",
+                "text": {
+                  "en": "The switchable low-current channel, so code can reset the roboRIO.",
+                  "tr": "Anahtarlanabilir düşük akım kanalı; böylece kod roboRIO'yu resetleyebilir."
+                },
+                "next": "fail-switch"
+              },
+              {
+                "id": "ch21",
+                "text": {
+                  "en": "Low-current channel 21.",
+                  "tr": "Düşük akım kanalı 21."
+                },
+                "next": "fuse"
+              },
+              {
+                "id": "ch5",
+                "text": {
+                  "en": "High-current channel 5 with a 40 A breaker.",
+                  "tr": "40 A sigortalı yüksek akım kanalı 5."
+                },
+                "next": "fail-40"
+              }
+            ]
+          },
+          {
+            "id": "fuse",
+            "text": {
+              "en": "Which fuse goes into channel 21?",
+              "tr": "Kanal 21'e hangi eriyen sigorta takılır?"
+            },
+            "choices": [
+              {
+                "id": "f10",
+                "text": {
+                  "en": "10 A",
+                  "tr": "10 A"
+                },
+                "next": "share"
+              },
+              {
+                "id": "f15",
+                "text": {
+                  "en": "15 A, the channel's maximum",
+                  "tr": "15 A, kanalın üst sınırı"
+                },
+                "next": "fail-15"
+              }
+            ]
+          },
+          {
+            "id": "share",
+            "text": {
+              "en": "A teammate wants to splice the LED strip controller onto the same roboRIO power wires. Do you allow it?",
+              "tr": "Bir takım arkadaşın LED şerit kontrolcüsünü aynı roboRIO güç kablolarına eklemek istiyor. İzin verir misin?"
+            },
+            "choices": [
+              {
+                "id": "no",
+                "text": {
+                  "en": "No, the LEDs get their own PD channel.",
+                  "tr": "Hayır, LED'ler kendi PD kanalını kullanır."
+                },
+                "next": "ok"
+              },
+              {
+                "id": "yes",
+                "text": {
+                  "en": "Yes, the LEDs draw very little current.",
+                  "tr": "Evet, LED'ler çok az akım çeker."
+                },
+                "next": "fail-share"
+              }
+            ]
+          },
+          {
+            "id": "fail-switch",
+            "outcome": "failure",
+            "text": {
+              "en": "Not legal: R615 requires a non-switched output. A channel that code can turn off could cut power to the controller that runs the code.",
+              "tr": "Kurala uygun değil: R615 anahtarlanmayan bir çıkış ister. Kodun kapatabildiği bir kanal, kodu çalıştıran kontrolcünün gücünü kesebilir."
+            }
+          },
+          {
+            "id": "fail-40",
+            "outcome": "failure",
+            "text": {
+              "en": "Not legal: R615 requires a 10 A fuse or breaker on the roboRIO circuit, not 40 A.",
+              "tr": "Kurala uygun değil: R615, roboRIO devresinde 40 A değil 10 A eriyen sigorta veya sigorta ister."
+            }
+          },
+          {
+            "id": "fail-15",
+            "outcome": "failure",
+            "text": {
+              "en": "Not legal: the channel accepts 15 A, but R615 specifically requires 10 A for the roboRIO.",
+              "tr": "Kurala uygun değil: kanal 15 A kabul eder, ancak R615 roboRIO için özellikle 10 A ister."
+            }
+          },
+          {
+            "id": "fail-share",
+            "outcome": "failure",
+            "text": {
+              "en": "Not legal: R615 says no other electrical load can be connected to the fuse supplying the roboRIO, however small.",
+              "tr": "Kurala uygun değil: R615'e göre roboRIO'yu besleyen sigortaya, ne kadar küçük olursa olsun, başka hiçbir elektrik yükü bağlanamaz."
+            }
+          },
+          {
+            "id": "ok",
+            "outcome": "success",
+            "text": {
+              "en": "Correct: a non-switched channel (21), a 10 A fuse and no other load on it. This matches R615 and WPILib's 2026 wiring guide.",
+              "tr": "Doğru: anahtarlanmayan bir kanal (21), 10 A eriyen sigorta ve üzerinde başka yük yok. Bu, R615'e ve WPILib'in 2026 kablolama rehberine uyar."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "motor-output-rio",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A student wants to run a small 12 V fan by connecting it to a spare roboRIO PWM port. What is the problem?",
+          "tr": "Bir öğrenci küçük bir 12 V fanı boştaki bir roboRIO PWM portuna bağlayarak çalıştırmak istiyor. Sorun nedir?"
+        },
+        "explanation": {
+          "en": "roboRIO ports carry control signals, not motor power. R711 forbids connecting 12 V power or motor controller outputs to the roboRIO except at its 12 V power input. A fan is powered from its own protected PD circuit (Table 8-3 allows fans up to 20 A).",
+          "tr": "roboRIO portları motor gücü değil kontrol sinyali taşır. R711, 12 V gücün veya motor sürücü çıkışlarının roboRIO'ya, 12 V güç girişi dışında bağlanmasını yasaklar. Fan kendi korumalı PD devresinden beslenir (Tablo 8-3 fanlara 20 A'e kadar izin verir)."
+        },
+        "options": [
+          {
+            "id": "signal",
+            "text": {
+              "en": "roboRIO ports are for signals; 12 V loads must be powered from the PD (R711).",
+              "tr": "roboRIO portları sinyal içindir; 12 V yükler PD'den beslenmelidir (R711)."
+            }
+          },
+          {
+            "id": "mxp",
+            "text": {
+              "en": "It would work if the fan used the MXP port instead.",
+              "tr": "Fan MXP portunu kullansa çalışırdı."
+            },
+            "feedback": {
+              "en": "The MXP is also a signal port; R711 applies to every roboRIO port except the power input.",
+              "tr": "MXP de bir sinyal portudur; R711 güç girişi dışındaki tüm roboRIO portları için geçerlidir."
+            }
+          },
+          {
+            "id": "code",
+            "text": {
+              "en": "Nothing, as long as the code sets the PWM port to full output.",
+              "tr": "Kod PWM portunu tam çıkışa ayarladığı sürece sorun yok."
+            },
+            "feedback": {
+              "en": "A PWM port sends a pulse signal to a controller; it is not a power output for a load.",
+              "tr": "PWM portu bir sürücüye darbe sinyali gönderir; bir yükü besleyecek güç çıkışı değildir."
+            }
+          },
+          {
+            "id": "relay",
+            "text": {
+              "en": "Fans must always be wired to the roboRIO Relay port.",
+              "tr": "Fanlar her zaman roboRIO'nun Relay portuna bağlanmalıdır."
+            },
+            "feedback": {
+              "en": "The Relay port sends signals to a relay module; the fan's power still comes from the PD.",
+              "tr": "Relay portu bir röle modülüne sinyal gönderir; fanın gücü yine PD'den gelir."
+            }
+          }
+        ],
+        "correct": [
+          "signal"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Looking ahead to 2027**\n\nEverything above follows the 2026 rules. In a post on 17 November 2026, FIRST said that **Systemcore** is the only legal main robot controller for official FRC events in **2027**. WPILib's 2027 pre-release documentation describes some differences, for example 6 Smart I/O ports (0–5) working at 3.3 V instead of separate DIO and analog headers, and support for multiple CAN buses. Check the 2027 Game Manual after kickoff for the exact rules.",
+        "tr": "**2027'ye bakış**\n\nYukarıdakilerin hepsi 2026 kurallarına dayanır. FIRST, 17 Kasım 2026 tarihli bir yazısında **2027** yılında resmî FRC etkinliklerinde geçerli tek ana robot kontrolcüsünün **Systemcore** olduğunu duyurdu. WPILib'in 2027 ön sürüm belgeleri bazı farkları anlatır: örneğin ayrı DIO ve analog pinler yerine 3.3 V ile çalışan 6 Smart I/O portu (0–5) ve birden fazla CAN bus desteği. Kesin kurallar için kickoff'tan sonra 2027 Game Manual'a bak."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "controller-2027",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "According to FIRST's November 2026 announcement, which main robot controller is legal at official FRC events in 2027?",
+          "tr": "FIRST'ün Kasım 2026 duyurusuna göre 2027'de resmî FRC etkinliklerinde hangi ana robot kontrolcüsü kullanılabilir?"
+        },
+        "explanation": {
+          "en": "FIRST states that Systemcore is the only legal main robot controller for official FRC events in 2027. The roboRIO rules in this lesson are the 2026 rules.",
+          "tr": "FIRST, 2027'de resmî FRC etkinlikleri için geçerli tek ana robot kontrolcüsünün Systemcore olduğunu belirtir. Bu dersteki roboRIO kuralları 2026 kurallarıdır."
+        },
+        "options": [
+          {
+            "id": "sc",
+            "text": {
+              "en": "Systemcore only",
+              "tr": "Yalnızca Systemcore"
+            }
+          },
+          {
+            "id": "either",
+            "text": {
+              "en": "Either a roboRIO 2.0 or Systemcore",
+              "tr": "roboRIO 2.0 veya Systemcore"
+            },
+            "feedback": {
+              "en": "The announcement says Systemcore is the only legal main robot controller in 2027.",
+              "tr": "Duyuru, 2027'de geçerli tek ana robot kontrolcüsünün Systemcore olduğunu söylüyor."
+            }
+          },
+          {
+            "id": "rio",
+            "text": {
+              "en": "roboRIO 2.0 only",
+              "tr": "Yalnızca roboRIO 2.0"
+            },
+            "feedback": {
+              "en": "That was true in 2026 (R701), not for 2027.",
+              "tr": "Bu 2026 için geçerliydi (R701), 2027 için değil."
+            }
+          }
+        ],
+        "correct": [
+          "sc"
+        ]
+      }
+    }
+  ]
+}

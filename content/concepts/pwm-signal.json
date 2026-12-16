@@ -1,0 +1,59 @@
+{
+  "slug": "pwm-signal",
+  "track": "electronics",
+  "title": {
+    "en": "PWM signal",
+    "tr": "PWM sinyali"
+  },
+  "summary": {
+    "en": "A one-way command where the width of a repeating pulse sets a motor controller's output: about 1 ms full one way, 1.5 ms neutral, about 2 ms full the other way.",
+    "tr": "Tekrarlanan bir darbenin genişliğinin motor sürücünün çıkışını belirlediği tek yönlü komut: bir yönde tam çıkış için yaklaşık 1 ms, nötr için 1,5 ms, diğer yönde tam çıkış için yaklaşık 2 ms."
+  },
+  "detail": {
+    "en": "Pulse-width modulation sends a pulse over and over; the controller reads how long each pulse is. WPILib notes that many controllers use hobby RC timing of 1 ms to 2 ms with a **1.5 ms** midpoint; REV gives the SPARK MAX default range as 1000–2000 µs.\n\nEach PWM controller needs its own cable from a roboRIO PWM port (R712, 2026). PWM is **one-way**: WPILib says a PWM controller can only be set to a value, while a CAN controller can send status back.",
+    "tr": "Darbe genişlik modülasyonu bir darbeyi tekrar tekrar gönderir; sürücü her darbenin ne kadar sürdüğünü okur. WPILib, birçok sürücünün **1,5 ms** orta noktalı 1–2 ms hobi RC zamanlamasını kullandığını belirtir; REV, SPARK MAX'ın varsayılan aralığını 1000–2000 µs olarak verir.\n\nHer PWM sürücü, roboRIO'nun bir PWM portundan gelen kendi kablosuna ihtiyaç duyar (R712, 2026). PWM **tek yönlüdür**: WPILib'e göre PWM sürücüye yalnızca bir değer verilebilir, CAN sürücü ise durum bilgisi geri gönderebilir."
+  },
+  "usage": {
+    "en": "PWM is simple and works for basic mechanisms. When you need feedback such as velocity or temperature from the controller, use CAN instead; R714 does not allow both on the same controller.",
+    "tr": "PWM basittir ve temel mekanizmalar için yeterlidir. Sürücüden hız veya sıcaklık gibi geri bildirim gerekiyorsa CAN kullan; R714 aynı sürücüde ikisine birden izin vermez."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "`new Spark(0)` creates a WPILib PWM controller on roboRIO PWM port 0; `set(0.0)` commands neutral.",
+        "tr": "`new Spark(0)`, roboRIO'nun 0 numaralı PWM portunda bir WPILib PWM sürücüsü oluşturur; `set(0.0)` nötr komutu verir."
+      },
+      "code": "Spark motor = new Spark(0);\nmotor.set(0.0); // neutral"
+    }
+  ],
+  "related": [
+    "can-bus",
+    "roborio"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/motors/pwm-controllers.html",
+      "title": "PWM Motor Controllers in Depth – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/motors/using-motor-controllers.html",
+      "title": "Using Motor Controllers in Code – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/control-interfaces",
+      "title": "SPARK MAX Control Interfaces – REV Robotics documentation",
+      "accessed": "2026-12-16",
+      "version": "SPARK MAX (2026)"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, sections 8.6 Power Distribution and 8.7 Control, Command & Signals System",
+      "accessed": "2026-12-16",
+      "version": "2026 season (REBUILT), manual version TU22"
+    }
+  ]
+}

@@ -1,0 +1,737 @@
+{
+  "slug": "breakers-and-wire-gauge",
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, sections 8.6 Power Distribution and 8.7 Control, Command & Signals System",
+      "accessed": "2026-12-16",
+      "version": "2026 season (REBUILT), manual version TU22"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/controls-overviews/control-system-hardware.html",
+      "title": "Hardware Component Overview – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-1/intro-to-frc-robot-wiring.html",
+      "title": "Introduction to FRC Robot Wiring – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026 KitBot)"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "After the [[concept:main-breaker|main breaker]], power is split into **branch circuits**. The 2026 rules say each circuit gets its power from **one protected output pair** of the power distribution device (R610), protected by **exactly one** breaker or fuse on that device (R621).\n\nTable 8-3 of the 2026 manual sets the largest [[concept:branch-circuit-breaker|branch circuit breaker]] for each kind of load. Some examples:\n\n- motor controller: up to **40 A**, and only **1** motor controller per breaker\n- compressor-driving PCM/PH, Servo Hub or Servo Power Module: up to 20 A, 1 per breaker\n- CUSTOM CIRCUIT: up to 40 A\n\nR619 also limits which breakers fit in the PD: Snap Action VB3/AT2 and MX5 series, or REV/CTRE ATO auto-resetting breakers, all **40 A or lower**. A smaller breaker than the table maximum is always allowed.",
+        "tr": "Güç, [[concept:main-breaker|ana sigortadan]] sonra **dal devrelerine** ayrılır. 2026 kurallarına göre her devre gücünü güç dağıtım cihazının **tek bir korumalı çıkış çiftinden** alır (R610) ve bu cihazdaki **tam olarak bir** sigorta veya eriyen sigortayla korunur (R621).\n\n2026 kılavuzundaki Tablo 8-3, her yük türü için kullanılabilecek en büyük [[concept:branch-circuit-breaker|dal devresi sigortasını]] belirler. Birkaç örnek:\n\n- motor sürücü: en fazla **40 A** ve sigorta başına yalnızca **1** motor sürücü\n- kompresör çalıştıran PCM/PH, Servo Hub veya Servo Power Module: en fazla 20 A, sigorta başına 1 adet\n- CUSTOM CIRCUIT (özel devre): en fazla 40 A\n\nR619, PD'ye takılabilecek sigortaları da sınırlar: Snap Action VB3/AT2 ve MX5 serisi ya da REV/CTRE ATO kendiliğinden resetlenen sigortalar; hepsi **40 A veya daha düşük** olmalıdır. Tablodaki üst sınırdan daha küçük bir sigorta kullanmak her zaman serbesttir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "motor-breaker-max",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "What is the largest breaker the 2026 rules allow on a PD channel that powers one motor controller?",
+          "tr": "2026 kurallarına göre tek bir motor sürücüyü besleyen PD kanalına takılabilecek en büyük sigorta hangisidir?"
+        },
+        "explanation": {
+          "en": "Table 8-3 allows up to 40 A for a motor controller, and R619 only permits PD breakers rated 40 A or lower. WPILib adds that breaker ratings are for continuous current; short peaks can be considerably higher without tripping.",
+          "tr": "Tablo 8-3 motor sürücü için en fazla 40 A'e izin verir; R619 da yalnızca 40 A veya daha düşük PD sigortalarına izin verir. WPILib, sigorta değerlerinin sürekli akım için olduğunu, kısa süreli tepe akımların sigortayı attırmadan çok daha yüksek olabileceğini de belirtir."
+        },
+        "options": [
+          {
+            "id": "a20",
+            "text": {
+              "en": "20 A",
+              "tr": "20 A"
+            },
+            "feedback": {
+              "en": "20 A is legal but not the maximum; Table 8-3 allows a motor controller up to 40 A.",
+              "tr": "20 A kurala uygun ama en büyük değer değil; Tablo 8-3 motor sürücüye 40 A'e kadar izin verir."
+            }
+          },
+          {
+            "id": "a40",
+            "text": {
+              "en": "40 A",
+              "tr": "40 A"
+            }
+          },
+          {
+            "id": "a60",
+            "text": {
+              "en": "60 A",
+              "tr": "60 A"
+            },
+            "feedback": {
+              "en": "No PD breaker above 40 A is permitted (R619).",
+              "tr": "PD'de 40 A'in üzerinde sigortaya izin verilmez (R619)."
+            }
+          },
+          {
+            "id": "a120",
+            "text": {
+              "en": "120 A",
+              "tr": "120 A"
+            },
+            "feedback": {
+              "en": "120 A is the main breaker for the whole robot, and R612 allows only one 120 A breaker.",
+              "tr": "120 A, tüm robotun ana sigortasıdır ve R612 yalnızca bir adet 120 A sigortaya izin verir."
+            }
+          }
+        ],
+        "correct": [
+          "a40"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "share-breaker",
+        "type": "true-false",
+        "prompt": {
+          "en": "Two small motor controllers may share one 40 A PDH channel, as long as their combined current stays below 40 A.",
+          "tr": "Toplam akımları 40 A'in altında kaldığı sürece iki küçük motor sürücü aynı 40 A PDH kanalını paylaşabilir."
+        },
+        "explanation": {
+          "en": "False. Table 8-3 allows only 1 motor controller per breaker, whatever the current. The only exception in R621 is a permitted motor power adapter board placed between the PD and the controllers.",
+          "tr": "Yanlış. Tablo 8-3, akım ne olursa olsun sigorta başına yalnızca 1 motor sürücüye izin verir. R621'deki tek istisna, PD ile sürücüler arasına yerleştirilen izinli bir motor güç adaptör kartıdır."
+        },
+        "hint": {
+          "en": "Look at the \"Quantity Allowed Per Breaker\" column of Table 8-3.",
+          "tr": "Tablo 8-3'teki \"sigorta başına izin verilen adet\" sütununa bak."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "A breaker does not only protect the device: it protects the **wire**. In general electrical practice the breaker must open before the wire gets hot enough to damage its insulation, so a bigger breaker needs a thicker wire. Remember that for [[concept:wire-gauge|AWG]], a **smaller number means a thicker wire**.\n\nR622 turns this into a table (Table 8-4, 2026 manual). Minimum insulated copper wire size:\n\n- 31–40 A breaker: **12 AWG**\n- 21–30 A breaker: **14 AWG**\n- 6–20 A breaker, or 11–20 A fuse: **18 AWG**\n- 5 A breaker or less, or 10 A fuse or less: **22 AWG**\n- signal-level circuits such as CAN: 28 AWG\n\nThicker wire is always allowed. Wires originally attached to a legal device (for example a motor controller's own leads) are legal as they are, provided they are powered by the smallest breaker or fuse that lets the device work properly. WPILib's 2026 wiring guide, for example, powers the roboRIO from a 10 A fuse with 18 AWG wire, which is thicker than the minimum.",
+        "tr": "Sigorta yalnızca cihazı değil, **kabloyu** da korur. Genel elektrik uygulamasında sigorta, kablo yalıtımına zarar verecek kadar ısınmadan önce devreyi açmalıdır; bu yüzden büyük sigorta daha kalın kablo ister. [[concept:wire-gauge|AWG]] sisteminde **numara küçüldükçe kablonun kalınlaştığını** unutma.\n\nR622 bunu bir tabloya çevirir (2026 kılavuzu, Tablo 8-4). Yalıtımlı bakır kablo için en küçük kesitler:\n\n- 31–40 A sigorta: **12 AWG**\n- 21–30 A sigorta: **14 AWG**\n- 6–20 A sigorta veya 11–20 A eriyen sigorta: **18 AWG**\n- 5 A veya daha küçük sigorta ya da 10 A veya daha küçük eriyen sigorta: **22 AWG**\n- CAN gibi sinyal seviyesindeki devreler: 28 AWG\n\nDaha kalın kablo kullanmak her zaman serbesttir. Kurala uygun bir cihaza fabrikadan bağlı gelen kablolar (örneğin bir motor sürücünün kendi kabloları), cihazın düzgün çalışmasına izin veren en küçük sigortayla beslendikleri sürece olduğu gibi kullanılabilir. Örneğin WPILib'in 2026 kablolama rehberi roboRIO'yu 10 A eriyen sigortadan 18 AWG kabloyla besler; bu, gereken en ince kablodan daha kalındır."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "match-wire-size",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each breaker with the thinnest wire Table 8-4 allows for it (2026 rules).",
+          "tr": "Her sigortayı, Tablo 8-4'ün ona izin verdiği en ince kabloyla eşleştir (2026 kuralları)."
+        },
+        "explanation": {
+          "en": "31–40 A → 12 AWG, 21–30 A → 14 AWG, 6–20 A → 18 AWG and 5 A or less → 22 AWG. As the breaker gets smaller, a thinner wire (bigger AWG number) is enough.",
+          "tr": "31–40 A → 12 AWG, 21–30 A → 14 AWG, 6–20 A → 18 AWG, 5 A ve altı → 22 AWG. Sigorta küçüldükçe daha ince bir kablo (daha büyük AWG numarası) yeterli olur."
+        },
+        "pairs": [
+          {
+            "id": "b40",
+            "left": {
+              "en": "40 A breaker",
+              "tr": "40 A sigorta"
+            },
+            "right": {
+              "en": "12 AWG",
+              "tr": "12 AWG"
+            }
+          },
+          {
+            "id": "b30",
+            "left": {
+              "en": "30 A breaker",
+              "tr": "30 A sigorta"
+            },
+            "right": {
+              "en": "14 AWG",
+              "tr": "14 AWG"
+            }
+          },
+          {
+            "id": "b20",
+            "left": {
+              "en": "20 A breaker",
+              "tr": "20 A sigorta"
+            },
+            "right": {
+              "en": "18 AWG",
+              "tr": "18 AWG"
+            }
+          },
+          {
+            "id": "b5",
+            "left": {
+              "en": "5 A breaker",
+              "tr": "5 A sigorta"
+            },
+            "right": {
+              "en": "22 AWG",
+              "tr": "22 AWG"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "roborio-min-awg",
+        "type": "numeric",
+        "prompt": {
+          "en": "The roboRIO is powered through a 10 A fuse in the PDH. Under Table 8-4 (2026), what is the largest AWG number (the thinnest wire) you may use for this circuit?",
+          "tr": "roboRIO, PDH'deki 10 A'lik bir eriyen sigortadan besleniyor. Tablo 8-4'e (2026) göre bu devrede kullanabileceğin en büyük AWG numarası (en ince kablo) kaçtır?"
+        },
+        "explanation": {
+          "en": "A 10 A fuse falls in the \"≤10 A fuse protected circuit\" row, which needs at least 22 AWG. WPILib's guide uses 18 AWG here: that is legal too, because 18 AWG is thicker than 22 AWG.",
+          "tr": "10 A'lik eriyen sigorta \"≤10 A eriyen sigortayla korunan devre\" satırına girer ve en az 22 AWG ister. WPILib rehberi burada 18 AWG kullanır; bu da kurala uygundur çünkü 18 AWG, 22 AWG'den daha kalındır."
+        },
+        "hint": {
+          "en": "Fuses and breakers have separate rows in the table; find the row for a fuse of 10 A or less.",
+          "tr": "Tabloda eriyen sigortalar ve sigortalar için ayrı satırlar var; 10 A veya daha küçük eriyen sigorta satırını bul."
+        },
+        "answer": 22,
+        "tolerance": 0,
+        "unit": {
+          "en": "AWG",
+          "tr": "AWG"
+        },
+        "commonMistakes": [
+          {
+            "value": 18,
+            "feedback": {
+              "en": "18 AWG is what WPILib's guide uses and it is legal, but it is not the thinnest allowed wire. Check the row for fuses of 10 A or less.",
+              "tr": "18 AWG, WPILib rehberinin kullandığı ve kurala uygun bir kablo; ama izin verilen en ince kablo değil. 10 A ve altı eriyen sigorta satırına bak."
+            }
+          },
+          {
+            "value": 28,
+            "feedback": {
+              "en": "28 AWG is only for signal-level circuits (≤1 A). A 10 A power circuit needs a much thicker wire.",
+              "tr": "28 AWG yalnızca sinyal seviyesindeki (≤1 A) devreler içindir. 10 A'lik bir güç devresi çok daha kalın kablo ister."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "find-illegal-circuits",
+        "type": "hotspot",
+        "prompt": {
+          "en": "An inspector checks five branch circuits. Select every circuit whose wire is too thin for its breaker (2026 rules, Table 8-4).",
+          "tr": "Bir denetçi beş dal devresini kontrol ediyor. Kablosu sigortasına göre fazla ince olan tüm devreleri seç (2026 kuralları, Tablo 8-4)."
+        },
+        "explanation": {
+          "en": "Table 8-4 sets the minimum wire for each breaker range: 31–40 A needs 12 AWG, 21–30 A needs 14 AWG and 6–20 A needs 18 AWG. Circuit 2 puts 14 AWG on a 40 A breaker and circuit 5 puts 18 AWG on a 30 A breaker: in both cases the wire is thinner than the breaker allows.",
+          "tr": "Tablo 8-4 her sigorta aralığı için en ince kabloyu belirler: 31–40 A için 12 AWG, 21–30 A için 14 AWG, 6–20 A için 18 AWG. Devre 2, 40 A sigortaya 14 AWG; devre 5 ise 30 A sigortaya 18 AWG kablo bağlamış. İki durumda da kablo, sigortanın izin verdiğinden daha incedir."
+        },
+        "hint": {
+          "en": "For each circuit, look up the breaker range in the table, then compare AWG numbers: a bigger AWG number is a thinner wire.",
+          "tr": "Her devre için sigorta aralığını tabloda bul, sonra AWG numaralarını karşılaştır: AWG numarası büyüdükçe kablo incelir."
+        },
+        "diagram": {
+          "width": 600,
+          "height": 330,
+          "description": {
+            "en": "Five branch circuits, each with a breaker and a wire: 1) 40 A with 12 AWG, 2) 40 A with 14 AWG, 3) 30 A with 14 AWG, 4) 20 A with 18 AWG, 5) 30 A with 18 AWG.",
+            "tr": "Her birinde bir sigorta ve kablo olan beş dal devresi: 1) 40 A ile 12 AWG, 2) 40 A ile 14 AWG, 3) 30 A ile 14 AWG, 4) 20 A ile 18 AWG, 5) 30 A ile 18 AWG."
+          },
+          "elements": [
+            {
+              "kind": "text",
+              "x": 300,
+              "y": 24,
+              "text": {
+                "en": "Five branch circuits on a PDH",
+                "tr": "PDH üzerindeki beş dal devresi"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 30,
+              "y": 44,
+              "width": 540,
+              "height": 44,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 50,
+              "y": 72,
+              "text": {
+                "en": "Circuit 1",
+                "tr": "Devre 1"
+              },
+              "size": "md",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 170,
+              "y": 52,
+              "width": 150,
+              "height": 28,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 245,
+              "y": 71,
+              "text": {
+                "en": "40 A breaker",
+                "tr": "40 A sigorta"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "line",
+              "x1": 320,
+              "y1": 66,
+              "x2": 420,
+              "y2": 66,
+              "tone": "red",
+              "width": 4
+            },
+            {
+              "kind": "text",
+              "x": 440,
+              "y": 71,
+              "text": {
+                "en": "12 AWG wire",
+                "tr": "12 AWG kablo"
+              },
+              "size": "sm"
+            },
+            {
+              "kind": "rect",
+              "x": 30,
+              "y": 100,
+              "width": 540,
+              "height": 44,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 50,
+              "y": 128,
+              "text": {
+                "en": "Circuit 2",
+                "tr": "Devre 2"
+              },
+              "size": "md",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 170,
+              "y": 108,
+              "width": 150,
+              "height": 28,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 245,
+              "y": 127,
+              "text": {
+                "en": "40 A breaker",
+                "tr": "40 A sigorta"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "line",
+              "x1": 320,
+              "y1": 122,
+              "x2": 420,
+              "y2": 122,
+              "tone": "red",
+              "width": 4
+            },
+            {
+              "kind": "text",
+              "x": 440,
+              "y": 127,
+              "text": {
+                "en": "14 AWG wire",
+                "tr": "14 AWG kablo"
+              },
+              "size": "sm"
+            },
+            {
+              "kind": "rect",
+              "x": 30,
+              "y": 156,
+              "width": 540,
+              "height": 44,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 50,
+              "y": 184,
+              "text": {
+                "en": "Circuit 3",
+                "tr": "Devre 3"
+              },
+              "size": "md",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 170,
+              "y": 164,
+              "width": 150,
+              "height": 28,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 245,
+              "y": 183,
+              "text": {
+                "en": "30 A breaker",
+                "tr": "30 A sigorta"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "line",
+              "x1": 320,
+              "y1": 178,
+              "x2": 420,
+              "y2": 178,
+              "tone": "red",
+              "width": 4
+            },
+            {
+              "kind": "text",
+              "x": 440,
+              "y": 183,
+              "text": {
+                "en": "14 AWG wire",
+                "tr": "14 AWG kablo"
+              },
+              "size": "sm"
+            },
+            {
+              "kind": "rect",
+              "x": 30,
+              "y": 212,
+              "width": 540,
+              "height": 44,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 50,
+              "y": 240,
+              "text": {
+                "en": "Circuit 4",
+                "tr": "Devre 4"
+              },
+              "size": "md",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 170,
+              "y": 220,
+              "width": 150,
+              "height": 28,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 245,
+              "y": 239,
+              "text": {
+                "en": "20 A breaker",
+                "tr": "20 A sigorta"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "line",
+              "x1": 320,
+              "y1": 234,
+              "x2": 420,
+              "y2": 234,
+              "tone": "red",
+              "width": 4
+            },
+            {
+              "kind": "text",
+              "x": 440,
+              "y": 239,
+              "text": {
+                "en": "18 AWG wire",
+                "tr": "18 AWG kablo"
+              },
+              "size": "sm"
+            },
+            {
+              "kind": "rect",
+              "x": 30,
+              "y": 268,
+              "width": 540,
+              "height": 44,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 50,
+              "y": 296,
+              "text": {
+                "en": "Circuit 5",
+                "tr": "Devre 5"
+              },
+              "size": "md",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 170,
+              "y": 276,
+              "width": 150,
+              "height": 28,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 245,
+              "y": 295,
+              "text": {
+                "en": "30 A breaker",
+                "tr": "30 A sigorta"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "line",
+              "x1": 320,
+              "y1": 290,
+              "x2": 420,
+              "y2": 290,
+              "tone": "red",
+              "width": 4
+            },
+            {
+              "kind": "text",
+              "x": 440,
+              "y": 295,
+              "text": {
+                "en": "18 AWG wire",
+                "tr": "18 AWG kablo"
+              },
+              "size": "sm"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "a",
+            "area": {
+              "kind": "rect",
+              "x": 30,
+              "y": 44,
+              "width": 540,
+              "height": 44
+            },
+            "feedback": {
+              "en": "This one is legal: Table 8-4 accepts this wire for this breaker size.",
+              "tr": "Bu devre kurala uygun: Tablo 8-4 bu sigorta için bu kabloyu kabul eder."
+            }
+          },
+          {
+            "id": "b",
+            "area": {
+              "kind": "rect",
+              "x": 30,
+              "y": 100,
+              "width": 540,
+              "height": 44
+            }
+          },
+          {
+            "id": "c",
+            "area": {
+              "kind": "rect",
+              "x": 30,
+              "y": 156,
+              "width": 540,
+              "height": 44
+            },
+            "feedback": {
+              "en": "This one is legal: Table 8-4 accepts this wire for this breaker size.",
+              "tr": "Bu devre kurala uygun: Tablo 8-4 bu sigorta için bu kabloyu kabul eder."
+            }
+          },
+          {
+            "id": "d",
+            "area": {
+              "kind": "rect",
+              "x": 30,
+              "y": 212,
+              "width": 540,
+              "height": 44
+            },
+            "feedback": {
+              "en": "This one is legal: Table 8-4 accepts this wire for this breaker size.",
+              "tr": "Bu devre kurala uygun: Tablo 8-4 bu sigorta için bu kabloyu kabul eder."
+            }
+          },
+          {
+            "id": "e",
+            "area": {
+              "kind": "rect",
+              "x": 30,
+              "y": 268,
+              "width": 540,
+              "height": 44
+            }
+          }
+        ],
+        "correct": [
+          "b",
+          "e"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "intake-extension",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your intake motor controller is on a 40 A PDH channel. To reach it, a teammate made an extension from the PDH to the controller using leftover 18 AWG wire. Decide what to do before inspection (2026 rules).",
+          "tr": "Intake motor sürücün 40 A'lik bir PDH kanalında. Sürücüye ulaşmak için bir takım arkadaşın PDH'den sürücüye artık 18 AWG kabloyla bir uzatma yapmış. Denetimden önce ne yapacağına karar ver (2026 kuralları)."
+        },
+        "explanation": {
+          "en": "Table 8-4 ties wire size to the breaker, not to how much current the motor usually draws. 18 AWG is only legal up to a 20 A breaker. Either use 12 AWG so the 40 A breaker is allowed, or lower the breaker to match the wire. Raising the breaker on a thin wire is never the fix.",
+          "tr": "Tablo 8-4 kablo kesitini motorun genelde çektiği akıma değil, sigortaya bağlar. 18 AWG yalnızca 20 A'e kadar olan sigortalarda kurala uygundur. Ya 40 A sigortaya izin veren 12 AWG kullanılır ya da sigorta kabloya göre küçültülür. İnce kablodaki sigortayı büyütmek asla çözüm değildir."
+        },
+        "hint": {
+          "en": "Ask which wire size Table 8-4 requires for the breaker that is actually installed.",
+          "tr": "Takılı olan sigorta için Tablo 8-4'ün hangi kablo kesitini istediğini düşün."
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "The intake motor rarely draws more than 15 A in testing. What do you do?",
+              "tr": "Testlerde intake motoru nadiren 15 A'den fazla çekiyor. Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "keep",
+                "text": {
+                  "en": "Keep it: the motor draws less than 20 A anyway.",
+                  "tr": "Olduğu gibi bırak: motor zaten 20 A'den az çekiyor."
+                },
+                "next": "fail-keep"
+              },
+              {
+                "id": "rewire",
+                "text": {
+                  "en": "Replace the extension with 12 AWG wire and keep the 40 A breaker.",
+                  "tr": "Uzatmayı 12 AWG kabloyla değiştir ve 40 A sigortayı koru."
+                },
+                "next": "ok-rewire"
+              },
+              {
+                "id": "smaller",
+                "text": {
+                  "en": "Keep the 18 AWG wire and swap the breaker for a 20 A one.",
+                  "tr": "18 AWG kabloyu koru ve sigortayı 20 A'lik biriyle değiştir."
+                },
+                "next": "jam"
+              }
+            ]
+          },
+          {
+            "id": "jam",
+            "text": {
+              "en": "The 20 A breaker is legal with 18 AWG. But when the intake jams in practice, the breaker trips and the intake stops for a few seconds. What now?",
+              "tr": "20 A sigorta 18 AWG ile kurala uygun. Ancak antrenmanda intake sıkıştığında sigorta atıyor ve intake birkaç saniye duruyor. Şimdi ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "thirty",
+                "text": {
+                  "en": "Use a 30 A breaker but keep the 18 AWG wire.",
+                  "tr": "30 A sigorta tak ama 18 AWG kabloyu koru."
+                },
+                "next": "fail-thirty"
+              },
+              {
+                "id": "upgrade",
+                "text": {
+                  "en": "Rewire with 12 AWG and go back to a 40 A breaker.",
+                  "tr": "12 AWG ile yeniden kablola ve 40 A sigortaya geri dön."
+                },
+                "next": "ok-upgrade"
+              }
+            ]
+          },
+          {
+            "id": "fail-keep",
+            "outcome": "failure",
+            "text": {
+              "en": "Inspection fails the circuit. Table 8-4 looks at the breaker, not the typical current: a 40 A breaker needs at least 12 AWG. During a hard jam the thin wire could carry far more than it is sized for before the breaker opens.",
+              "tr": "Denetimde devre geçemez. Tablo 8-4 tipik akıma değil sigortaya bakar: 40 A sigorta en az 12 AWG ister. Sert bir sıkışmada ince kablo, sigorta açılmadan önce kaldırabileceğinden çok daha fazla akım taşıyabilir."
+            }
+          },
+          {
+            "id": "ok-rewire",
+            "outcome": "success",
+            "text": {
+              "en": "Legal and robust: 12 AWG is the minimum for a 31–40 A breaker, so the wire is protected and the intake keeps its full 40 A breaker.",
+              "tr": "Kurala uygun ve sağlam: 12 AWG, 31–40 A sigorta için en küçük kesittir; kablo korunur ve intake 40 A sigortasını korur."
+            }
+          },
+          {
+            "id": "fail-thirty",
+            "outcome": "failure",
+            "text": {
+              "en": "Not legal: a 21–30 A breaker needs at least 14 AWG, and 18 AWG is thinner than that.",
+              "tr": "Kurala uygun değil: 21–30 A sigorta en az 14 AWG ister ve 18 AWG bundan daha incedir."
+            }
+          },
+          {
+            "id": "ok-upgrade",
+            "outcome": "success",
+            "text": {
+              "en": "Legal: with 12 AWG the 40 A breaker is allowed, so the circuit can carry the jam current that tripped the 20 A breaker.",
+              "tr": "Kurala uygun: 12 AWG ile 40 A sigortaya izin verilir; devre, 20 A sigortayı attıran sıkışma akımını taşıyabilir."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

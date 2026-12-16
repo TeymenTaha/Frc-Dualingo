@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="720" height="380" fill="#ffffff"/>
+  <text x="360" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">PWM: the pulse width is the command</text>
+  <g font-size="15" font-weight="bold" fill="#0f172a">
+    <text x="20" y="95">1.0 ms</text>
+    <text x="20" y="195">1.5 ms</text>
+    <text x="20" y="295">2.0 ms</text>
+  </g>
+  <g font-size="13" fill="#334155">
+    <text x="20" y="115">full, one way</text>
+    <text x="20" y="215">neutral (stop)</text>
+    <text x="20" y="315">full, other way</text>
+  </g>
+  <g stroke="#2563eb" stroke-width="3" fill="none">
+    <path d="M140,120 L160,120 L160,70 L200,70 L200,120 L360,120 L360,70 L400,70 L400,120 L560,120 L560,70 L600,70 L600,120 L700,120"/>
+    <path d="M140,220 L160,220 L160,170 L220,170 L220,220 L360,220 L360,170 L420,170 L420,220 L560,220 L560,170 L620,170 L620,220 L700,220"/>
+    <path d="M140,320 L160,320 L160,270 L240,270 L240,320 L360,320 L360,270 L440,270 L440,320 L560,320 L560,270 L640,270 L640,320 L700,320"/>
+  </g>
+  <g stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4">
+    <line x1="160" y1="55" x2="160" y2="335"/>
+    <line x1="360" y1="55" x2="360" y2="335"/>
+  </g>
+  <text x="260" y="52" text-anchor="middle" font-size="12" fill="#475569">same period every time</text>
+  <text x="360" y="362" text-anchor="middle" font-size="13" fill="#475569">Typical hobby RC timing (WPILib). Not to scale. PWM carries no data back.</text>
+</svg>

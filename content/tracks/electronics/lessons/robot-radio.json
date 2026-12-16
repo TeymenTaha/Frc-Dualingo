@@ -1,0 +1,751 @@
+{
+  "slug": "robot-radio",
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, sections 8.6 Power Distribution and 8.7 Control, Command & Signals System",
+      "accessed": "2026-12-16",
+      "version": "2026 season (REBUILT), manual version TU22"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/controls-overviews/control-system-hardware.html",
+      "title": "Hardware Component Overview – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-1/intro-to-frc-robot-wiring.html",
+      "title": "Introduction to FRC Robot Wiring – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026 KitBot)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-3/radio-programming.html",
+      "title": "Programming your Radio – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026, VH-109)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/networking/networking-introduction/networking-basics.html",
+      "title": "Networking Basics – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/wiring-best-practices.html",
+      "title": "Wiring Best Practices – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://frc-radio.vivid-hosting.net/overview/quick-start-guide",
+      "title": "VH-109 Quick Start Guide – Vivid-Hosting FRC Radio documentation",
+      "accessed": "2026-12-16",
+      "version": "VH-109, firmware 1.3.0+"
+    },
+    {
+      "url": "https://frc-radio.vivid-hosting.net/overview/support/frequently-asked-questions",
+      "title": "VH-109 Frequently Asked Questions – Vivid-Hosting FRC Radio documentation",
+      "accessed": "2026-12-16",
+      "version": "VH-109"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "The [[concept:robot-radio|robot radio]] is the robot's only link to the drivers during a match. At an official event the path looks like this:\n\n1. The Driver Station laptop plugs into the **Ethernet cable** provided at the driver station, which connects it to the Field Management System (FMS). R903 (2026) forbids putting a switch in between.\n2. The FMS includes the field's wireless access point.\n3. The robot radio connects wirelessly to that access point.\n4. The [[concept:roborio|roboRIO]] is connected to the radio by an Ethernet cable.\n\nIn the 2026 rules (R702) the only permitted radio is the **Vivid-Hosting VH-109** (events in China use an OpenMesh OM5P). It uses Wi-Fi 6E, so its main link runs in the less crowded **6 GHz** band. R705 requires the roboRIO, Driver Station software and radio to be configured for your team number; at competition WPILib says the radio is configured by a provided computer, while at home you set it up yourself.",
+        "tr": "[[concept:robot-radio|Robot radyosu]], maç sırasında robotun sürücülerle tek bağlantısıdır. Resmî bir etkinlikte yol şöyledir:\n\n1. Driver Station laptopu, sürücü istasyonunda verilen **Ethernet kablosuna** takılır; bu kablo onu Field Management System'e (FMS) bağlar. R903 (2026) araya bir switch koymayı yasaklar.\n2. FMS, sahanın kablosuz erişim noktasını (access point) da içerir.\n3. Robot radyosu bu erişim noktasına kablosuz olarak bağlanır.\n4. [[concept:roborio|roboRIO]] radyoya bir Ethernet kablosuyla bağlıdır.\n\n2026 kurallarında (R702) izin verilen tek radyo **Vivid-Hosting VH-109**'dur (Çin'deki etkinliklerde OpenMesh OM5P kullanılır). Wi-Fi 6E kullandığı için ana bağlantısı daha az kalabalık olan **6 GHz** bandında çalışır. R705, roboRIO'nun, Driver Station yazılımının ve radyonun takım numaranıza göre yapılandırılmasını ister; WPILib'e göre yarışmada radyo, organizasyonun sağladığı bir bilgisayarla yapılandırılır, evde ise ayarı siz yaparsınız."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "ds-connection",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "During a match at an official 2026 event, how is the Driver Station laptop connected?",
+          "tr": "2026'daki resmî bir etkinlikte maç sırasında Driver Station laptopu nasıl bağlanır?"
+        },
+        "explanation": {
+          "en": "The laptop uses the Ethernet cable at the driver station to reach the FMS (R903). The FMS access point talks to the robot radio wirelessly; the laptop never connects to the robot directly.",
+          "tr": "Laptop, FMS'e ulaşmak için sürücü istasyonundaki Ethernet kablosunu kullanır (R903). Robot radyosuyla kablosuz konuşan FMS erişim noktasıdır; laptop robota hiçbir zaman doğrudan bağlanmaz."
+        },
+        "options": [
+          {
+            "id": "fms",
+            "text": {
+              "en": "With the Ethernet cable provided at the driver station, to the FMS",
+              "tr": "Sürücü istasyonunda verilen Ethernet kablosuyla FMS'e"
+            }
+          },
+          {
+            "id": "wifi",
+            "text": {
+              "en": "Through the laptop's own Wi-Fi, straight to the robot radio",
+              "tr": "Laptopun kendi Wi-Fi'ı üzerinden doğrudan robot radyosuna"
+            },
+            "feedback": {
+              "en": "Wireless links during a match are limited to the field network (R707); the laptop is wired to the FMS.",
+              "tr": "Maç sırasındaki kablosuz bağlantılar saha ağıyla sınırlıdır (R707); laptop FMS'e kabloyla bağlanır."
+            }
+          },
+          {
+            "id": "switch",
+            "text": {
+              "en": "Through the team's own network switch, so a second laptop can join",
+              "tr": "İkinci bir laptop da bağlanabilsin diye takımın kendi switch'i üzerinden"
+            },
+            "feedback": {
+              "en": "R903 requires the FMS cable to go directly to the Driver Station device, not through a switch.",
+              "tr": "R903, FMS kablosunun switch üzerinden değil doğrudan Driver Station cihazına gitmesini ister."
+            }
+          },
+          {
+            "id": "usb",
+            "text": {
+              "en": "With a long USB cable to the roboRIO",
+              "tr": "roboRIO'ya uzun bir USB kablosuyla"
+            },
+            "feedback": {
+              "en": "USB tethering is for the pit or bench, not for driving on the field.",
+              "tr": "USB bağlantısı pit veya masa başı içindir, sahada sürüş için değil."
+            }
+          }
+        ],
+        "correct": [
+          "fms"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "command-path",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the path of a driver's joystick command in order, from the laptop to a CAN motor controller (official 2026 event).",
+          "tr": "Bir sürücünün joystick komutunun yolunu laptoptan bir CAN motor sürücüye kadar sırala (2026 resmî etkinlik)."
+        },
+        "explanation": {
+          "en": "Driver Station software → Ethernet cable at the driver station → FMS and its access point → robot radio (VH-109) → Ethernet to the roboRIO → CAN bus to the motor controller.",
+          "tr": "Driver Station yazılımı → sürücü istasyonundaki Ethernet kablosu → FMS ve erişim noktası → robot radyosu (VH-109) → roboRIO'ya Ethernet → motor sürücüye CAN bus."
+        },
+        "hint": {
+          "en": "The only wireless step is between the field and the robot.",
+          "tr": "Tek kablosuz adım saha ile robot arasındadır."
+        },
+        "items": [
+          {
+            "en": "Driver Station software on the laptop",
+            "tr": "Laptoptaki Driver Station yazılımı"
+          },
+          {
+            "en": "Ethernet cable at the driver station",
+            "tr": "Sürücü istasyonundaki Ethernet kablosu"
+          },
+          {
+            "en": "FMS and the field access point",
+            "tr": "FMS ve saha erişim noktası"
+          },
+          {
+            "en": "Robot radio (VH-109)",
+            "tr": "Robot radyosu (VH-109)"
+          },
+          {
+            "en": "roboRIO, over Ethernet",
+            "tr": "Ethernet üzerinden roboRIO"
+          },
+          {
+            "en": "Motor controller, over the CAN bus",
+            "tr": "CAN bus üzerinden motor sürücü"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "radio-ip",
+        "type": "fill-blanks",
+        "prompt": {
+          "en": "FRC networks use addresses of the form 10.TE.AM.x. Fill in the robot radio's address for team 2468.",
+          "tr": "FRC ağları 10.TE.AM.x biçiminde adresler kullanır. 2468 numaralı takımın robot radyosunun adresini doldur."
+        },
+        "explanation": {
+          "en": "The team number is split into TE.AM: 2468 → 24.68. WPILib gives the robot radio the address ending in .1, so it is 10.24.68.1.",
+          "tr": "Takım numarası TE.AM olarak bölünür: 2468 → 24.68. WPILib'e göre robot radyosunun adresi .1 ile biter; yani 10.24.68.1 olur."
+        },
+        "hint": {
+          "en": "Split the four digits into two pairs.",
+          "tr": "Dört rakamı iki çifte böl."
+        },
+        "text": {
+          "en": "Robot radio: 10.{{te}}.{{am}}.{{host}}",
+          "tr": "Robot radyosu: 10.{{te}}.{{am}}.{{host}}"
+        },
+        "blanks": {
+          "te": [
+            "24"
+          ],
+          "am": [
+            "68"
+          ],
+          "host": [
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Power, wiring and mounting (2026)**\n\n- R616: VH-109 power comes from the PD, either injected into the radio's **RIO** port with a passive PoE injector or modified Ethernet cable, and/or wired to the radio's **12 V** input terminals.\n- R617: that supply uses a **non-switched** PD output with a **10 A** fuse or breaker and **no other load**. WPILib's guide uses a PDH channel 20–22.\n- R703: on a VH-109 v1.5 the roboRIO's Ethernet goes to the port labelled **RIO**.\n- WPILib suggests using **both** PoE and the 12 V terminals: if one cable comes loose, the other keeps the radio powered.\n- R708: mount the radio so its diagnostic lights are **visible** to field staff, and away from noise sources such as motors, PCM/PH and VRM/RPM. Vivid-Hosting also advises keeping it away from motors and **not enclosing** it, which traps heat. WPILib notes the radio is not designed for a mobile robot, so shock mounting helps.",
+        "tr": "**Güç, kablolama ve montaj (2026)**\n\n- R616: VH-109'un gücü PD'den gelir; ya pasif bir PoE enjektörü veya değiştirilmiş Ethernet kablosuyla radyonun **RIO** portuna verilir ve/veya radyonun **12 V** giriş terminallerine bağlanır.\n- R617: bu besleme, **10 A** eriyen sigorta veya sigortalı, **anahtarlanmayan** bir PD çıkışını kullanır ve **başka hiçbir yük** bağlanamaz. WPILib rehberi PDH'nin 20–22 numaralı kanallarından birini kullanır.\n- R703: VH-109 v1.5'te roboRIO'nun Ethernet kablosu **RIO** etiketli porta gider.\n- WPILib, PoE ve 12 V terminallerini **birlikte** kullanmayı önerir: kablolardan biri çıkarsa diğeri radyoyu beslemeye devam eder.\n- R708: radyoyu, teşhis ışıkları saha görevlilerinden **görünecek** şekilde ve motorlar, PCM/PH ve VRM/RPM gibi gürültü kaynaklarından uzağa monte et. Vivid-Hosting de radyoyu motorlardan uzak tutmayı ve ısıyı hapsettiği için **kapalı bir kutuya koymamayı** önerir. WPILib, radyonun hareketli bir robot için tasarlanmadığını, bu yüzden darbe sönümleyici montajın faydalı olduğunu belirtir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "radio-power",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which ways of powering a VH-109 follow the 2026 rules? Select all that apply.",
+          "tr": "Bir VH-109'u beslemenin hangi yolları 2026 kurallarına uyar? Uygun olanların hepsini seç."
+        },
+        "explanation": {
+          "en": "R616 allows PoE injected into the RIO port and/or the 12 V input terminals, both supplied from the PD. R617 requires a non-switched output with a 10 A fuse or breaker that feeds nothing else. The VRM option in R616 is only for OM5P radios at events in China.",
+          "tr": "R616, RIO portuna PoE ile ve/veya 12 V giriş terminallerinden beslemeye izin verir; ikisi de PD'den gelir. R617, başka hiçbir şeyi beslemeyen, 10 A eriyen sigorta veya sigortalı, anahtarlanmayan bir çıkış ister. R616'daki VRM seçeneği yalnızca Çin'deki etkinliklerde kullanılan OM5P radyolar içindir."
+        },
+        "options": [
+          {
+            "id": "poe",
+            "text": {
+              "en": "Passive PoE into the RIO port, from a 10 A PDH channel used only by the radio",
+              "tr": "Yalnızca radyonun kullandığı 10 A'lik PDH kanalından RIO portuna pasif PoE"
+            }
+          },
+          {
+            "id": "v12",
+            "text": {
+              "en": "The 12 V input terminals, from a 10 A PDH channel used only by the radio",
+              "tr": "Yalnızca radyonun kullandığı 10 A'lik PDH kanalından 12 V giriş terminalleri"
+            }
+          },
+          {
+            "id": "shared",
+            "text": {
+              "en": "The 12 V terminals, spliced onto the roboRIO's 10 A circuit",
+              "tr": "roboRIO'nun 10 A devresine eklenmiş 12 V terminalleri"
+            },
+            "feedback": {
+              "en": "R615 and R617 both forbid any other load on these fuses: the radio and roboRIO each need their own.",
+              "tr": "R615 ve R617 bu sigortalara başka yük bağlanmasını yasaklar: radyo ve roboRIO'nun her birinin kendi sigortası olmalı."
+            }
+          },
+          {
+            "id": "usb",
+            "text": {
+              "en": "A USB cable from the roboRIO",
+              "tr": "roboRIO'dan bir USB kablosu"
+            },
+            "feedback": {
+              "en": "R616 only allows power from the PD, through PoE in the RIO port or the 12 V terminals.",
+              "tr": "R616 yalnızca PD'den, RIO portundaki PoE veya 12 V terminalleri üzerinden beslemeye izin verir."
+            }
+          },
+          {
+            "id": "switched",
+            "text": {
+              "en": "The PDH switchable channel, so code can reboot the radio",
+              "tr": "Kodun radyoyu yeniden başlatabilmesi için PDH'nin anahtarlanabilir kanalı"
+            },
+            "feedback": {
+              "en": "R617 requires a non-switched output.",
+              "tr": "R617 anahtarlanmayan bir çıkış ister."
+            }
+          }
+        ],
+        "correct": [
+          "poe",
+          "v12"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "radio-mount",
+        "type": "hotspot",
+        "prompt": {
+          "en": "Where should the VH-109 be mounted on this robot? Choose the best spot.",
+          "tr": "VH-109 bu robotta nereye monte edilmeli? En iyi yeri seç."
+        },
+        "explanation": {
+          "en": "B is open, away from the drive motors and keeps the diagnostic lights visible (R708). A traps heat in a closed box next to a motor, C sits right beside a motor, and D hides the lights under the robot.",
+          "tr": "B açık, sürüş motorlarından uzak ve teşhis ışıklarını görünür tutuyor (R708). A, motorun yanındaki kapalı kutuda ısıyı hapseder; C, motorun hemen yanında; D ise ışıkları robotun altına saklar."
+        },
+        "hint": {
+          "en": "Think about three things: motor noise, heat and whether field staff can see the lights.",
+          "tr": "Üç şeyi düşün: motor gürültüsü, ısı ve saha görevlilerinin ışıkları görüp göremediği."
+        },
+        "diagram": {
+          "width": 680,
+          "height": 340,
+          "description": {
+            "en": "Top view of a robot with four drive motors at the corners and four possible radio spots: A inside a closed box next to a drive motor, B high on an upright with lights facing out, C on the frame rail right beside a motor, D under the belly pan with lights facing the floor.",
+            "tr": "Köşelerinde dört sürüş motoru olan bir robotun üstten görünüşü ve dört olası radyo yeri: A sürüş motorunun yanındaki kapalı kutunun içi, B dikmenin üst kısmı ve ışıklar dışa dönük, C motorun hemen yanında şasi profili üzeri, D alt plakanın altı ve ışıklar yere bakıyor."
+          },
+          "elements": [
+            {
+              "kind": "rect",
+              "x": 60,
+              "y": 40,
+              "width": 380,
+              "height": 280,
+              "tone": "metal",
+              "fill": "outline"
+            },
+            {
+              "kind": "text",
+              "x": 250,
+              "y": 28,
+              "text": {
+                "en": "Robot, top view",
+                "tr": "Robot, üstten görünüş"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "muted"
+            },
+            {
+              "kind": "rect",
+              "x": 75,
+              "y": 55,
+              "width": 50,
+              "height": 40,
+              "tone": "muted",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 375,
+              "y": 55,
+              "width": 50,
+              "height": 40,
+              "tone": "muted",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 75,
+              "y": 265,
+              "width": 50,
+              "height": 40,
+              "tone": "muted",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 375,
+              "y": 265,
+              "width": 50,
+              "height": 40,
+              "tone": "muted",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 100,
+              "y": 80,
+              "text": {
+                "en": "motor",
+                "tr": "motor"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "text",
+              "x": 400,
+              "y": 80,
+              "text": {
+                "en": "motor",
+                "tr": "motor"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "text",
+              "x": 100,
+              "y": 290,
+              "text": {
+                "en": "motor",
+                "tr": "motor"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "text",
+              "x": 400,
+              "y": 290,
+              "text": {
+                "en": "motor",
+                "tr": "motor"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 135,
+              "y": 245,
+              "width": 90,
+              "height": 60,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 180,
+              "y": 240,
+              "text": {
+                "en": "closed box",
+                "tr": "kapalı kutu"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 220,
+              "y": 120,
+              "width": 60,
+              "height": 100,
+              "tone": "default",
+              "fill": "outline",
+              "dashed": true
+            },
+            {
+              "kind": "text",
+              "x": 250,
+              "y": 115,
+              "text": {
+                "en": "upright",
+                "tr": "dikme"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "circle",
+              "cx": 180,
+              "cy": 275,
+              "r": 18,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 180,
+              "y": 281,
+              "text": {
+                "en": "A",
+                "tr": "A"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "circle",
+              "cx": 250,
+              "cy": 160,
+              "r": 18,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 250,
+              "y": 166,
+              "text": {
+                "en": "B",
+                "tr": "B"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "circle",
+              "cx": 340,
+              "cy": 75,
+              "r": 18,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 340,
+              "y": 81,
+              "text": {
+                "en": "C",
+                "tr": "C"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "circle",
+              "cx": 340,
+              "cy": 285,
+              "r": 18,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 340,
+              "y": 291,
+              "text": {
+                "en": "D",
+                "tr": "D"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 460,
+              "y": 70,
+              "text": {
+                "en": "A: inside a closed box",
+                "tr": "A: kapalı kutunun içi"
+              },
+              "size": "sm"
+            },
+            {
+              "kind": "text",
+              "x": 460,
+              "y": 95,
+              "text": {
+                "en": "   next to a drive motor",
+                "tr": "   sürüş motorunun yanı"
+              },
+              "size": "sm"
+            },
+            {
+              "kind": "text",
+              "x": 460,
+              "y": 130,
+              "text": {
+                "en": "B: high on the upright,",
+                "tr": "B: dikmenin üst kısmı,"
+              },
+              "size": "sm"
+            },
+            {
+              "kind": "text",
+              "x": 460,
+              "y": 155,
+              "text": {
+                "en": "   open, lights face out",
+                "tr": "   açık, ışıklar dışa dönük"
+              },
+              "size": "sm"
+            },
+            {
+              "kind": "text",
+              "x": 460,
+              "y": 190,
+              "text": {
+                "en": "C: right beside a motor,",
+                "tr": "C: motorun hemen yanı,"
+              },
+              "size": "sm"
+            },
+            {
+              "kind": "text",
+              "x": 460,
+              "y": 215,
+              "text": {
+                "en": "   on the frame rail",
+                "tr": "   şasi profili üzerinde"
+              },
+              "size": "sm"
+            },
+            {
+              "kind": "text",
+              "x": 460,
+              "y": 250,
+              "text": {
+                "en": "D: under the belly pan,",
+                "tr": "D: alt plakanın altı,"
+              },
+              "size": "sm"
+            },
+            {
+              "kind": "text",
+              "x": 460,
+              "y": 275,
+              "text": {
+                "en": "   lights face the floor",
+                "tr": "   ışıklar yere bakıyor"
+              },
+              "size": "sm"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "a",
+            "area": {
+              "kind": "circle",
+              "cx": 180,
+              "cy": 275,
+              "r": 22
+            },
+            "feedback": {
+              "en": "A closed box traps heat, and this spot is next to a drive motor.",
+              "tr": "Kapalı kutu ısıyı hapseder ve bu yer bir sürüş motorunun yanında."
+            }
+          },
+          {
+            "id": "b",
+            "area": {
+              "kind": "circle",
+              "cx": 250,
+              "cy": 160,
+              "r": 22
+            }
+          },
+          {
+            "id": "c",
+            "area": {
+              "kind": "circle",
+              "cx": 340,
+              "cy": 75,
+              "r": 22
+            },
+            "feedback": {
+              "en": "Right beside a motor is exactly where R708 and Vivid-Hosting advise not to put the radio.",
+              "tr": "Motorun hemen yanı, R708'in ve Vivid-Hosting'in radyoyu koymamayı önerdiği yerdir."
+            }
+          },
+          {
+            "id": "d",
+            "area": {
+              "kind": "circle",
+              "cx": 340,
+              "cy": 285,
+              "r": 22
+            },
+            "feedback": {
+              "en": "R708 requires the diagnostic lights to be visible to field staff.",
+              "tr": "R708, teşhis ışıklarının saha görevlilerince görülebilmesini ister."
+            }
+          }
+        ],
+        "correct": [
+          "b"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "drops-on-impact",
+        "type": "scenario",
+        "prompt": {
+          "en": "In practice matches your robot loses communication for a few seconds every time it hits a wall. The radio is powered only through its 12 V terminals. Pick the fix.",
+          "tr": "Antrenman maçlarında robotun her duvara çarptığında birkaç saniyeliğine bağlantıyı kaybediyor. Radyo yalnızca 12 V terminallerinden besleniyor. Çözümü seç."
+        },
+        "explanation": {
+          "en": "A short loss on impact points to a connection that moves when the robot is hit. WPILib recommends redundant power (PoE plus the 12 V terminals) and secure, strain-relieved cables. Adding a switch or sealing the radio in a box goes against Vivid-Hosting's guidance.",
+          "tr": "Çarpmada kısa süreli kopma, robot sarsıldığında oynayan bir bağlantıya işaret eder. WPILib yedekli besleme (PoE ve 12 V terminalleri birlikte) ve sabitlenmiş, gerilimi alınmış kablolar önerir. Araya switch eklemek veya radyoyu bir kutuya kapatmak Vivid-Hosting'in önerilerine aykırıdır."
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "What do you change first?",
+              "tr": "İlk olarak neyi değiştirirsin?"
+            },
+            "choices": [
+              {
+                "id": "redundant",
+                "text": {
+                  "en": "Add PoE power into the RIO port as a second power path and secure both cables.",
+                  "tr": "RIO portuna ikinci bir besleme yolu olarak PoE ekle ve iki kabloyu da sabitle."
+                },
+                "next": "ok"
+              },
+              {
+                "id": "switch",
+                "text": {
+                  "en": "Put an Ethernet switch between the radio and the roboRIO.",
+                  "tr": "Radyo ile roboRIO arasına bir Ethernet switch koy."
+                },
+                "next": "fail-switch"
+              },
+              {
+                "id": "box",
+                "text": {
+                  "en": "Seal the radio in a foam-filled closed box so it cannot move.",
+                  "tr": "Radyoyu hareket etmesin diye köpük dolu kapalı bir kutuya kapat."
+                },
+                "next": "fail-box"
+              }
+            ]
+          },
+          {
+            "id": "ok",
+            "outcome": "success",
+            "text": {
+              "en": "With two power paths, one loose cable no longer reboots the radio. This is the redundancy WPILib recommends, and R616 allows both paths together.",
+              "tr": "İki besleme yolu olduğunda tek bir gevşek kablo artık radyoyu yeniden başlatmaz. Bu, WPILib'in önerdiği yedekliliktir ve R616 iki yolun birlikte kullanılmasına izin verir."
+            }
+          },
+          {
+            "id": "fail-switch",
+            "outcome": "failure",
+            "text": {
+              "en": "A switch adds another device and more connections that can fail, and it does not fix the power problem. Vivid-Hosting advises avoiding a switch, and field staff may ask you to connect the roboRIO directly to the radio.",
+              "tr": "Switch, arızalanabilecek bir cihaz ve ek bağlantılar ekler; güç sorununu da çözmez. Vivid-Hosting switch kullanmaktan kaçınmayı önerir ve saha görevlileri roboRIO'yu doğrudan radyoya bağlamanı isteyebilir."
+            }
+          },
+          {
+            "id": "fail-box",
+            "outcome": "failure",
+            "text": {
+              "en": "Enclosing the VH-109 traps heat and can reduce its performance (Vivid-Hosting), and the loose power connection is still there.",
+              "tr": "VH-109'u kapalı bir kutuya koymak ısıyı hapseder ve performansını düşürebilir (Vivid-Hosting); gevşek güç bağlantısı da olduğu gibi kalır."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "event-config",
+        "type": "true-false",
+        "prompt": {
+          "en": "At an official 2026 event, teams configure the VH-109 for the field themselves through the radio's web page, the same way as at home.",
+          "tr": "Resmî bir 2026 etkinliğinde takımlar VH-109'u saha için, evde olduğu gibi radyonun web sayfasından kendileri yapılandırır."
+        },
+        "explanation": {
+          "en": "False. WPILib says that at competition the radio is configured by a provided computer (the Radio Kiosk), and the manual web configuration should not be used there. The web page is for setting up the radio at home.",
+          "tr": "Yanlış. WPILib'e göre yarışmada radyo, organizasyonun sağladığı bir bilgisayarla (Radio Kiosk) yapılandırılır ve orada web üzerinden elle yapılandırma kullanılmamalıdır. Web sayfası radyoyu evde kurmak içindir."
+        },
+        "answer": false
+      }
+    }
+  ]
+}

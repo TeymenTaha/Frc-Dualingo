@@ -1,0 +1,53 @@
+{
+  "slug": "can-id",
+  "track": "electronics",
+  "title": {
+    "en": "CAN ID",
+    "tr": "CAN ID"
+  },
+  "summary": {
+    "en": "The device number that lets the roboRIO address one device on the shared CAN bus. New devices ship with ID 0; give each one a unique ID.",
+    "tr": "roboRIO'nun ortak CAN bus üzerindeki tek bir cihazı adreslemesini sağlayan cihaz numarası. Yeni cihazlar ID 0 ile gelir; her birine benzersiz bir ID ver."
+  },
+  "detail": {
+    "en": "Every device on the CAN bus hears every message. In WPILib's FRC CAN specification a message identifies the manufacturer, the device type and a **device number**, and devices should default to ID 0.\n\nREV states that each device on the bus must be assigned a **unique** CAN ID (set with the REV Hardware Client), and CTRE's Phoenix Tuner X reports devices of the same model that share an ID. The ID in your code must match the ID stored in the device.",
+    "tr": "CAN bus üzerindeki her cihaz her mesajı duyar. WPILib'in FRC CAN belirtiminde bir mesaj üreticiyi, cihaz türünü ve bir **cihaz numarasını** tanımlar; cihazların varsayılan ID'si 0 olmalıdır.\n\nREV, hattaki her cihaza **benzersiz** bir CAN ID verilmesi gerektiğini söyler (REV Hardware Client ile ayarlanır); CTRE'nin Phoenix Tuner X aracı da aynı modelden aynı ID'yi paylaşan cihazları bildirir. Koddaki ID, cihazda kayıtlı ID ile aynı olmalıdır."
+  },
+  "usage": {
+    "en": "Give every new device an unused ID before using it, write the ID on a label on the device and keep a list of IDs with the robot's wiring documentation.",
+    "tr": "Her yeni cihaza kullanmadan önce kullanılmayan bir ID ver, ID'yi cihazın üzerindeki bir etikete yaz ve ID listesini robotun kablolama belgeleriyle birlikte tut."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Two new SPARK MAX controllers both arrive with ID 0. Set them to, say, 5 and 6 in the REV Hardware Client and use 5 and 6 in code.",
+        "tr": "İki yeni SPARK MAX'ın ikisi de ID 0 ile gelir. REV Hardware Client'ta örneğin 5 ve 6 yap ve kodda 5 ile 6'yı kullan."
+      }
+    }
+  ],
+  "related": [
+    "can-bus",
+    "can-termination",
+    "roborio"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/can-devices/can-addressing.html",
+      "title": "FRC CAN Device Specifications (CAN addressing) – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/control-interfaces",
+      "title": "SPARK MAX Control Interfaces – REV Robotics documentation",
+      "accessed": "2026-12-16",
+      "version": "SPARK MAX (2026)"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/troubleshooting/canbus-troubleshooting.html",
+      "title": "CAN Bus Troubleshooting – CTR Electronics Phoenix 6 documentation",
+      "accessed": "2026-12-16",
+      "version": "Phoenix 6 (2026)"
+    }
+  ]
+}

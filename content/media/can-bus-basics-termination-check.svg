@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="720" height="360" fill="#ffffff"/>
+  <text x="360" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Termination check (robot powered OFF)</text>
+  <line x1="80" y1="120" x2="640" y2="120" stroke="#ca8a04" stroke-width="5"/>
+  <line x1="80" y1="190" x2="640" y2="190" stroke="#16a34a" stroke-width="5"/>
+  <text x="170" y="110" text-anchor="middle" font-size="13" fill="#334155">CAN H</text>
+  <text x="170" y="212" text-anchor="middle" font-size="13" fill="#334155">CAN L</text>
+  <g stroke="#334155" stroke-width="2">
+    <rect x="30" y="70" width="100" height="170" rx="4" fill="#e0f2fe"/>
+    <rect x="210" y="80" width="90" height="150" rx="4" fill="#f8fafc"/>
+    <rect x="420" y="80" width="90" height="150" rx="4" fill="#f8fafc"/>
+    <rect x="590" y="70" width="100" height="170" rx="4" fill="#fef9c3"/>
+  </g>
+  <g font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">
+    <text x="80" y="92">roboRIO</text>
+    <text x="255" y="102">Motor</text>
+    <text x="255" y="120" font-size="15">controller</text>
+    <text x="465" y="102">Motor</text>
+    <text x="465" y="120" font-size="15">controller</text>
+    <text x="640" y="92">PDH</text>
+  </g>
+  <g fill="#ffffff" stroke="#b91c1c" stroke-width="2">
+    <rect x="68" y="135" width="24" height="40"/>
+    <rect x="628" y="135" width="24" height="40"/>
+  </g>
+  <g stroke="#b91c1c" stroke-width="2">
+    <line x1="80" y1="120" x2="80" y2="135"/>
+    <line x1="80" y1="175" x2="80" y2="190"/>
+    <line x1="640" y1="120" x2="640" y2="135"/>
+    <line x1="640" y1="175" x2="640" y2="190"/>
+  </g>
+  <g font-size="13" fill="#b91c1c" text-anchor="middle">
+    <text x="80" y="215">120 Ω</text>
+    <text x="80" y="231">built in</text>
+    <text x="640" y="215">120 Ω</text>
+    <text x="640" y="231">TERM ON</text>
+  </g>
+  <rect x="290" y="265" width="140" height="60" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="360" y="292" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">≈ 60 Ω</text>
+  <text x="360" y="314" text-anchor="middle" font-size="12" fill="#334155">multimeter H to L</text>
+  <g stroke="#475569" stroke-width="2" stroke-dasharray="5 4" fill="none">
+    <path d="M345,265 L345,120"/>
+    <path d="M375,265 L375,190"/>
+  </g>
+  <text x="360" y="348" text-anchor="middle" font-size="13" fill="#475569">Two 120 Ω in parallel = 60 Ω. About 120 Ω means one end is missing.</text>
+  <circle cx="345" cy="120" r="5" fill="#0f172a"/>
+  <circle cx="375" cy="190" r="5" fill="#0f172a"/>
+</svg>

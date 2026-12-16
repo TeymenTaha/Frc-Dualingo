@@ -1,0 +1,660 @@
+{
+  "slug": "can-bus-basics",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/can-wiring-basics.html",
+      "title": "CAN Wiring Basics – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/can-devices/can-addressing.html",
+      "title": "FRC CAN Device Specifications (CAN addressing) – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/troubleshooting/canbus-troubleshooting.html",
+      "title": "CAN Bus Troubleshooting – CTR Electronics Phoenix 6 documentation",
+      "accessed": "2026-12-16",
+      "version": "Phoenix 6 (2026)"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/control-interfaces",
+      "title": "SPARK MAX Control Interfaces – REV Robotics documentation",
+      "accessed": "2026-12-16",
+      "version": "SPARK MAX (2026)"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/gs/make-it-spin",
+      "title": "SPARK MAX Getting Started: Make it Spin – REV Robotics documentation",
+      "accessed": "2026-12-16",
+      "version": "SPARK MAX, REV Hardware Client (2026)"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, sections 8.6 Power Distribution and 8.7 Control, Command & Signals System",
+      "accessed": "2026-12-16",
+      "version": "2026 season (REBUILT), manual version TU22"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "You already know the [[concept:can-bus|CAN bus]] wiring: yellow CAN H, green CAN L, a daisy chain from the roboRIO to the PDH and [[concept:can-termination|120 Ω termination]] at both ends. This lesson is about getting many devices to work **on the same pair of wires**.\n\nEvery device on the bus hears every message, so each one needs an address: its [[concept:can-id|CAN ID]]. In WPILib's CAN specification a message carries the manufacturer, the device type and a device number, and devices should ship with **ID 0**. REV says each device on the bus must get a **unique** CAN ID, assigned with the REV Hardware Client, and recommends labelling each device with its ID. CTRE's Phoenix Tuner X reports when several devices of the same model share an ID.\n\nIn code, the CAN ID is the number you pass when you create a vendor motor controller object, so the ID on the device and the ID in code must match.\n\nTwo 2026 rules to know: R716 forbids any device that interferes with, alters or blocks CAN communication between the roboRIO and the devices on the bus, and R717 allows extra CAN buses through a CTRE CANivore USB-to-CAN adapter.",
+        "tr": "[[concept:can-bus|CAN bus]] kablolamasını zaten biliyorsun: sarı CAN H, yeşil CAN L, roboRIO'dan PDH'ye giden bir zincir ve iki uçta [[concept:can-termination|120 Ω sonlandırma]]. Bu ders, birçok cihazın **aynı kablo çifti üzerinde** nasıl çalıştırılacağıyla ilgili.\n\nHattaki her cihaz her mesajı duyar; bu yüzden her birinin bir adresi olmalıdır: [[concept:can-id|CAN ID]]. WPILib'in CAN belirtiminde bir mesaj üreticiyi, cihaz türünü ve cihaz numarasını taşır; cihazlar fabrikadan **ID 0** ile gelmelidir. REV, hattaki her cihaza REV Hardware Client ile **benzersiz** bir CAN ID verilmesi gerektiğini söyler ve her cihazın üzerine ID'sinin etiketlenmesini önerir. CTRE'nin Phoenix Tuner X aracı, aynı modelden birden fazla cihaz aynı ID'yi paylaştığında bunu bildirir.\n\nKodda CAN ID, bir üretici motor sürücü nesnesi oluştururken verdiğin sayıdır; bu yüzden cihazdaki ID ile koddaki ID aynı olmalıdır.\n\nBilmen gereken iki 2026 kuralı: R716, roboRIO ile hattaki cihazlar arasındaki CAN iletişimini bozan, değiştiren veya engelleyen her cihazı yasaklar; R717 ise CTRE CANivore USB-CAN adaptörüyle ek CAN bus hatları eklemeye izin verir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "new-controllers-id",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "You add two brand-new SPARK MAX controllers to the robot's CAN bus. What must you do before using them in code?",
+          "tr": "Robotun CAN bus hattına iki yeni SPARK MAX sürücü ekliyorsun. Kodda kullanmadan önce ne yapmalısın?"
+        },
+        "explanation": {
+          "en": "New devices ship with ID 0, so two new SPARK MAX controllers would share the same address. REV requires a unique CAN ID for each device before its parameters can even be changed; then the IDs in code must match.",
+          "tr": "Yeni cihazlar ID 0 ile gelir; yani iki yeni SPARK MAX aynı adresi paylaşır. REV, parametreleri değiştirilebilmeden önce bile her cihaza benzersiz bir CAN ID verilmesini ister; sonra koddaki ID'ler bunlarla eşleşmelidir."
+        },
+        "options": [
+          {
+            "id": "unique",
+            "text": {
+              "en": "Give each one its own unused CAN ID and use those IDs in code",
+              "tr": "Her birine kullanılmayan ayrı bir CAN ID ver ve kodda bu ID'leri kullan"
+            }
+          },
+          {
+            "id": "auto",
+            "text": {
+              "en": "Nothing: the roboRIO assigns IDs automatically at startup",
+              "tr": "Hiçbir şey: roboRIO açılışta ID'leri otomatik atar"
+            },
+            "feedback": {
+              "en": "IDs are stored in each device and set by you, for example with the REV Hardware Client. New devices all start at ID 0.",
+              "tr": "ID'ler her cihazda saklanır ve sen ayarlarsın; örneğin REV Hardware Client ile. Yeni cihazların hepsi ID 0 ile başlar."
+            }
+          },
+          {
+            "id": "order",
+            "text": {
+              "en": "Nothing: the position in the daisy chain sets the ID",
+              "tr": "Hiçbir şey: zincirdeki sıra ID'yi belirler"
+            },
+            "feedback": {
+              "en": "The bus is shared; position in the chain does not give a device an address.",
+              "tr": "Hat ortaktır; zincirdeki konum bir cihaza adres vermez."
+            }
+          },
+          {
+            "id": "same",
+            "text": {
+              "en": "Give both the same ID so they always spin together",
+              "tr": "Hep birlikte dönsünler diye ikisine de aynı ID'yi ver"
+            },
+            "feedback": {
+              "en": "Duplicate IDs make the devices impossible to address separately. Making motors work together is done in code, not by sharing an ID.",
+              "tr": "Aynı ID cihazların ayrı ayrı adreslenmesini imkânsız kılar. Motorları birlikte çalıştırmak ID paylaşarak değil, kodla yapılır."
+            }
+          }
+        ],
+        "correct": [
+          "unique"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "bench-chain",
+        "type": "wiring",
+        "prompt": {
+          "en": "On the bench you test two new motor controllers without a PDH. Wire a valid CAN bus: roboRIO → controller A → controller B → a plug-in 120 Ω terminator.",
+          "tr": "Masa başında iki yeni motor sürücüyü PDH olmadan test ediyorsun. Geçerli bir CAN bus kur: roboRIO → sürücü A → sürücü B → takılabilir 120 Ω sonlandırıcı."
+        },
+        "explanation": {
+          "en": "The roboRIO terminates one end with its built-in 120 Ω resistor. Since there is no PDH, a separate 120 Ω resistor across CAN H and CAN L terminates the other end (CTRE notes a short harness with one resistor is enough for bench testing). In between, every device is entered and exited, H to H and L to L.",
+          "tr": "roboRIO, dahili 120 Ω direnciyle bir ucu sonlandırır. PDH olmadığı için diğer ucu CAN H ile CAN L arasına bağlanan ayrı bir 120 Ω direnç sonlandırır (CTRE, masa başı testi için tek dirençli kısa bir kablonun yeterli olduğunu belirtir). Aradaki her cihaza girilip çıkılır; H'den H'ye, L'den L'ye."
+        },
+        "hint": {
+          "en": "The resistor goes at the far end of the chain, after the last device.",
+          "tr": "Direnç, son cihazdan sonra zincirin en uzak ucuna gelir."
+        },
+        "board": {
+          "width": 680,
+          "height": 250,
+          "description": {
+            "en": "roboRIO, motor controller A, motor controller B and a 120 ohm terminator, each with CAN H and CAN L ports, not yet wired",
+            "tr": "Her birinde CAN H ve CAN L portları olan roboRIO, motor sürücü A, motor sürücü B ve 120 ohm sonlandırıcı; henüz bağlanmamış"
+          },
+          "elements": [
+            {
+              "kind": "text",
+              "x": 340,
+              "y": 225,
+              "text": {
+                "en": "yellow = CAN H, green = CAN L",
+                "tr": "sarı = CAN H, yeşil = CAN L"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "muted"
+            }
+          ]
+        },
+        "components": [
+          {
+            "id": "rio",
+            "label": {
+              "en": "roboRIO",
+              "tr": "roboRIO"
+            },
+            "x": 15,
+            "y": 70,
+            "width": 120,
+            "height": 110,
+            "ports": [
+              {
+                "id": "h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "right",
+                "offset": 0.35,
+                "tone": "yellow"
+              },
+              {
+                "id": "l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "right",
+                "offset": 0.65,
+                "tone": "green"
+              }
+            ]
+          },
+          {
+            "id": "ca",
+            "label": {
+              "en": "Controller A",
+              "tr": "Sürücü A"
+            },
+            "x": 185,
+            "y": 70,
+            "width": 120,
+            "height": 110,
+            "ports": [
+              {
+                "id": "in-h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "left",
+                "offset": 0.35,
+                "tone": "yellow"
+              },
+              {
+                "id": "in-l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "left",
+                "offset": 0.65,
+                "tone": "green"
+              },
+              {
+                "id": "out-h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "right",
+                "offset": 0.35,
+                "tone": "yellow"
+              },
+              {
+                "id": "out-l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "right",
+                "offset": 0.65,
+                "tone": "green"
+              }
+            ]
+          },
+          {
+            "id": "cb",
+            "label": {
+              "en": "Controller B",
+              "tr": "Sürücü B"
+            },
+            "x": 355,
+            "y": 70,
+            "width": 120,
+            "height": 110,
+            "ports": [
+              {
+                "id": "in-h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "left",
+                "offset": 0.35,
+                "tone": "yellow"
+              },
+              {
+                "id": "in-l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "left",
+                "offset": 0.65,
+                "tone": "green"
+              },
+              {
+                "id": "out-h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "right",
+                "offset": 0.35,
+                "tone": "yellow"
+              },
+              {
+                "id": "out-l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "right",
+                "offset": 0.65,
+                "tone": "green"
+              }
+            ]
+          },
+          {
+            "id": "term",
+            "label": {
+              "en": "120 Ω",
+              "tr": "120 Ω"
+            },
+            "x": 545,
+            "y": 70,
+            "width": 110,
+            "height": 110,
+            "tone": "accent",
+            "ports": [
+              {
+                "id": "h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "left",
+                "offset": 0.35,
+                "tone": "yellow"
+              },
+              {
+                "id": "l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "left",
+                "offset": 0.65,
+                "tone": "green"
+              }
+            ]
+          }
+        ],
+        "connections": [
+          [
+            "rio.h",
+            "ca.in-h"
+          ],
+          [
+            "rio.l",
+            "ca.in-l"
+          ],
+          [
+            "ca.out-h",
+            "cb.in-h"
+          ],
+          [
+            "ca.out-l",
+            "cb.in-l"
+          ],
+          [
+            "cb.out-h",
+            "term.h"
+          ],
+          [
+            "cb.out-l",
+            "term.l"
+          ]
+        ],
+        "wrongConnections": [
+          {
+            "between": [
+              "rio.h",
+              "term.h"
+            ],
+            "feedback": {
+              "en": "The terminator belongs at the far end of the chain, after the last device, not straight at the roboRIO.",
+              "tr": "Sonlandırıcı zincirin uzak ucuna, son cihazdan sonra gelir; doğrudan roboRIO'ya değil."
+            }
+          },
+          {
+            "between": [
+              "ca.out-h",
+              "cb.in-l"
+            ],
+            "feedback": {
+              "en": "Yellow goes to yellow and green to green. CTRE calls flipped H/L wires a common failure during bring-up.",
+              "tr": "Sarı sarıya, yeşil yeşile gider. CTRE, H/L kablolarının ters bağlanmasını ilk kurulumda sık görülen bir hata olarak belirtir."
+            }
+          },
+          {
+            "between": [
+              "ca.out-l",
+              "cb.in-h"
+            ],
+            "feedback": {
+              "en": "Yellow goes to yellow and green to green. CTRE calls flipped H/L wires a common failure during bring-up.",
+              "tr": "Sarı sarıya, yeşil yeşile gider. CTRE, H/L kablolarının ters bağlanmasını ilk kurulumda sık görülen bir hata olarak belirtir."
+            }
+          },
+          {
+            "between": [
+              "ca.out-h",
+              "term.h"
+            ],
+            "feedback": {
+              "en": "Skipping controller B leaves it off the bus and puts the end of the chain in the wrong place.",
+              "tr": "Sürücü B'yi atlamak onu hattın dışında bırakır ve zincirin sonunu yanlış yere koyar."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Checking termination with a multimeter**\n\nCTRE's troubleshooting guide gives a quick test: with the robot **powered off**, measure the resistance between CAN H and CAN L. The two 120 Ω terminators sit across the same pair of wires, so they act as resistors in parallel: 120 × 120 / (120 + 120) = **60 Ω**. If you read about **120 Ω**, one termination is missing, for example the PDH TERM switch is off or the PDH is not connected.\n\nFor intermittent faults, CTRE says bad crimps are the most common cause: tug-test each crimped wire, and jostle the CAN wiring section by section. If a device's LED blips red while you move a section, there is a loose contact there.",
+        "tr": "**Sonlandırmayı multimetreyle kontrol etmek**\n\nCTRE'nin sorun giderme rehberi hızlı bir test verir: robot **kapalıyken** CAN H ile CAN L arasındaki direnci ölç. İki 120 Ω sonlandırıcı aynı kablo çiftine bağlı olduğu için paralel dirençler gibi davranır: 120 × 120 / (120 + 120) = **60 Ω**. Yaklaşık **120 Ω** okursan sonlandırmalardan biri eksiktir; örneğin PDH'nin TERM anahtarı kapalıdır veya PDH bağlı değildir.\n\nArada bir ortaya çıkan arızalar için CTRE, en sık nedenin kötü sıkılmış (crimp) uçlar olduğunu söyler: her sıkılmış kabloyu tek tek çekerek test et ve CAN kablolarını bölüm bölüm oynat. Bir bölümü oynatırken bir cihazın LED'i kırmızı yanıp sönüyorsa orada gevşek bir temas vardır."
+      },
+      "image": {
+        "file": "can-bus-basics-termination-check.svg",
+        "alt": {
+          "en": "A CAN chain from the roboRIO through two motor controllers to the PDH, with a 120 ohm resistor at each end between CAN H and CAN L. A multimeter across CAN H and CAN L, robot powered off, reads 60 ohms because the two resistors are in parallel; 120 ohms would mean one end is missing.",
+          "tr": "roboRIO'dan iki motor sürücüden geçerek PDH'ye giden bir CAN zinciri; her uçta CAN H ile CAN L arasında 120 ohm direnç var. Robot kapalıyken CAN H ile CAN L arasına bağlanan multimetre 60 ohm okur, çünkü iki direnç paraleldir; 120 ohm bir ucun eksik olduğunu gösterir."
+        },
+        "credit": "Drawn for FRC Learn",
+        "caption": {
+          "en": "Two 120 Ω terminators in parallel read about 60 Ω (power off).",
+          "tr": "Paralel bağlı iki 120 Ω sonlandırıcı yaklaşık 60 Ω okur (güç kapalıyken)."
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "expected-resistance",
+        "type": "numeric",
+        "prompt": {
+          "en": "The robot is powered off and the CAN bus is correctly terminated at both ends. What resistance should a multimeter read between CAN H and CAN L?",
+          "tr": "Robot kapalı ve CAN bus iki ucunda doğru şekilde sonlandırılmış. Multimetre CAN H ile CAN L arasında hangi direnci okumalıdır?"
+        },
+        "explanation": {
+          "en": "The two 120 Ω terminators are in parallel between the same two wires: 120 × 120 / (120 + 120) = 60 Ω. CTRE's guide gives about 60 Ω as the healthy value.",
+          "tr": "İki 120 Ω sonlandırıcı aynı iki kablo arasında paraleldir: 120 × 120 / (120 + 120) = 60 Ω. CTRE rehberi sağlıklı değer olarak yaklaşık 60 Ω verir."
+        },
+        "hint": {
+          "en": "Both resistors connect CAN H to CAN L. Are they in series or in parallel?",
+          "tr": "İki direnç de CAN H'yi CAN L'ye bağlar. Seri mi, paralel mi?"
+        },
+        "answer": 60,
+        "tolerance": 3,
+        "unit": {
+          "en": "Ω",
+          "tr": "Ω"
+        },
+        "commonMistakes": [
+          {
+            "value": 240,
+            "feedback": {
+              "en": "That would be two resistors in series. Both terminators connect the same two wires, so they are in parallel.",
+              "tr": "Bu, iki direncin seri bağlı olduğu durumdur. İki sonlandırıcı da aynı iki kabloyu bağladığı için paraleldir."
+            }
+          },
+          {
+            "value": 120,
+            "feedback": {
+              "en": "120 Ω is what you measure when one termination is missing. With both in place, the parallel value is lower.",
+              "tr": "120 Ω, sonlandırmalardan biri eksikken ölçtüğün değerdir. İkisi de takılıyken paralel değer daha düşüktür."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "debug-bus",
+        "type": "scenario",
+        "prompt": {
+          "en": "Motor controllers at the end of your chain keep dropping out. With the robot off, you measure 120 Ω between CAN H and CAN L. Find the fault.",
+          "tr": "Zincirinin sonundaki motor sürücüler sürekli bağlantıdan düşüyor. Robot kapalıyken CAN H ile CAN L arasında 120 Ω ölçüyorsun. Arızayı bul."
+        },
+        "explanation": {
+          "en": "120 Ω means only one terminator is present, so first restore the missing end (roboRIO and PDH both connected, PDH TERM on). If red LED blips still appear when the harness is moved, CTRE points to loose contacts such as bad crimps.",
+          "tr": "120 Ω yalnızca bir sonlandırıcının devrede olduğunu gösterir; önce eksik ucu tamamla (roboRIO ve PDH ikisi de bağlı, PDH'de TERM açık). Kablo demeti oynatıldığında kırmızı LED yanıp sönmeleri hâlâ görülüyorsa CTRE gevşek temasları, örneğin kötü crimp'leri işaret eder."
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "What do you check first?",
+              "tr": "İlk olarak neyi kontrol edersin?"
+            },
+            "choices": [
+              {
+                "id": "term",
+                "text": {
+                  "en": "That the roboRIO and PDH are both on the chain and the PDH TERM switch is ON",
+                  "tr": "roboRIO ile PDH'nin ikisinin de zincirde olduğunu ve PDH TERM anahtarının ON olduğunu"
+                },
+                "next": "shake"
+              },
+              {
+                "id": "extra",
+                "text": {
+                  "en": "Add another 120 Ω resistor in the middle of the chain",
+                  "tr": "Zincirin ortasına bir 120 Ω direnç daha ekle"
+                },
+                "next": "fail-extra"
+              },
+              {
+                "id": "swap",
+                "text": {
+                  "en": "Swap yellow and green at the roboRIO",
+                  "tr": "roboRIO'da sarı ve yeşili yer değiştir"
+                },
+                "next": "fail-swap"
+              }
+            ]
+          },
+          {
+            "id": "shake",
+            "text": {
+              "en": "The TERM switch was OFF. Now you read 60 Ω. One controller still blinks red for a moment when you shake one section of the harness. Next step?",
+              "tr": "TERM anahtarı OFF konumdaymış. Şimdi 60 Ω okuyorsun. Kablo demetinin bir bölümünü salladığında bir sürücü hâlâ bir anlığına kırmızı yanıp sönüyor. Sonraki adım?"
+            },
+            "choices": [
+              {
+                "id": "tug",
+                "text": {
+                  "en": "Tug-test the crimps and connectors in that section and redo any loose one",
+                  "tr": "O bölümdeki crimp'leri ve konnektörleri çekerek test et, gevşek olanı yeniden yap"
+                },
+                "next": "ok"
+              },
+              {
+                "id": "firmware",
+                "text": {
+                  "en": "Re-flash that controller's firmware",
+                  "tr": "O sürücünün firmware'ini yeniden yükle"
+                },
+                "next": "fail-firmware"
+              }
+            ]
+          },
+          {
+            "id": "fail-extra",
+            "outcome": "failure",
+            "text": {
+              "en": "Termination belongs only at the two ends. A resistor in the middle does not fix the missing end; the bus is still terminated in the wrong places.",
+              "tr": "Sonlandırma yalnızca iki uca konur. Ortaya eklenen direnç eksik ucu düzeltmez; hat hâlâ yanlış yerlerden sonlandırılmış olur."
+            }
+          },
+          {
+            "id": "fail-swap",
+            "outcome": "failure",
+            "text": {
+              "en": "Yellow must stay on CAN H and green on CAN L everywhere. Swapping them at one device breaks communication instead of fixing the termination.",
+              "tr": "Sarı her yerde CAN H'de, yeşil CAN L'de kalmalıdır. Bir cihazda yer değiştirmek sonlandırmayı düzeltmez, iletişimi bozar."
+            }
+          },
+          {
+            "id": "fail-firmware",
+            "outcome": "failure",
+            "text": {
+              "en": "A fault that appears only when the wiring moves is a wiring problem. CTRE calls red blips while jostling the harness a sure sign of loose contact points.",
+              "tr": "Yalnızca kablolar oynadığında ortaya çıkan arıza bir kablolama sorunudur. CTRE, demet oynatılırken görülen kırmızı yanıp sönmeleri gevşek temasın kesin işareti olarak tanımlar."
+            }
+          },
+          {
+            "id": "ok",
+            "outcome": "success",
+            "text": {
+              "en": "Fixed: both ends are terminated (60 Ω) and the loose crimp is redone. CTRE names bad crimps as the most common cause of intermittent CAN problems.",
+              "tr": "Çözüldü: iki uç da sonlandırılmış (60 Ω) ve gevşek crimp yeniden yapılmış. CTRE, kötü crimp'leri arada bir ortaya çıkan CAN sorunlarının en sık nedeni olarak gösterir."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "symptom-cause",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each CAN symptom with its most likely cause.",
+          "tr": "Her CAN belirtisini en olası nedeniyle eşleştir."
+        },
+        "explanation": {
+          "en": "Phoenix Tuner X flags devices of the same model with the same ID; about 120 Ω (power off) means a missing terminator; red blips while jostling the wiring mean a loose contact; a device that never shows up needs its power and CAN connection checked.",
+          "tr": "Phoenix Tuner X aynı modelden aynı ID'ye sahip cihazları işaretler; yaklaşık 120 Ω (güç kapalı) eksik sonlandırıcı demektir; kablolar oynatılırken kırmızı yanıp sönme gevşek temas demektir; hiç görünmeyen bir cihazın gücü ve CAN bağlantısı kontrol edilmelidir."
+        },
+        "pairs": [
+          {
+            "id": "dup",
+            "left": {
+              "en": "Tuner X shows two devices of the same model with an error on the card",
+              "tr": "Tuner X aynı modelden iki cihazı kartında hatayla gösteriyor"
+            },
+            "right": {
+              "en": "Duplicate CAN ID",
+              "tr": "Aynı CAN ID"
+            }
+          },
+          {
+            "id": "term",
+            "left": {
+              "en": "About 120 Ω between CAN H and CAN L, power off",
+              "tr": "Güç kapalıyken CAN H ile CAN L arasında yaklaşık 120 Ω"
+            },
+            "right": {
+              "en": "Missing termination at one end",
+              "tr": "Bir uçta eksik sonlandırma"
+            }
+          },
+          {
+            "id": "crimp",
+            "left": {
+              "en": "Red LED blips when one section of wiring is moved",
+              "tr": "Kabloların bir bölümü oynatılınca kırmızı LED yanıp sönmesi"
+            },
+            "right": {
+              "en": "Loose crimp or contact",
+              "tr": "Gevşek crimp veya temas"
+            }
+          },
+          {
+            "id": "missing",
+            "left": {
+              "en": "A device never appears in the vendor tool",
+              "tr": "Bir cihaz üretici aracında hiç görünmüyor"
+            },
+            "right": {
+              "en": "No power or no CAN connection to that device",
+              "tr": "O cihaza güç veya CAN bağlantısı gelmiyor"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "bring-up-order",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put these steps for bringing up a new CAN bus in order, following CTRE's \"build it incrementally\" advice.",
+          "tr": "CTRE'nin \"adım adım kur\" önerisine göre yeni bir CAN bus'ı devreye alma adımlarını sırala."
+        },
+        "explanation": {
+          "en": "Start with the smallest terminated bus, check termination with the power off, then power on and confirm the device appears, give it a unique ID (REV requires this before other settings), and only then add the next device. Problems show up one device at a time.",
+          "tr": "Sonlandırılmış en küçük hatla başla, termination'ı güç kapalıyken kontrol et, sonra gücü aç ve cihazın göründüğünü doğrula, ona benzersiz bir ID ver (REV diğer ayarlardan önce bunu ister) ve ancak ondan sonra sıradaki cihazı ekle. Böylece sorunlar her seferinde tek bir cihazda ortaya çıkar."
+        },
+        "items": [
+          {
+            "en": "Wire roboRIO → one device → PDH, terminated at both ends",
+            "tr": "roboRIO → tek cihaz → PDH olarak bağla, iki ucu sonlandır"
+          },
+          {
+            "en": "With power off, check for about 60 Ω between CAN H and CAN L",
+            "tr": "Güç kapalıyken CAN H ile CAN L arasında yaklaşık 60 Ω olduğunu kontrol et"
+          },
+          {
+            "en": "Power on and confirm the device appears in the vendor tool",
+            "tr": "Gücü aç ve cihazın üretici aracında göründüğünü doğrula"
+          },
+          {
+            "en": "Give it a unique CAN ID and label the device",
+            "tr": "Ona benzersiz bir CAN ID ver ve cihazı etiketle"
+          },
+          {
+            "en": "Add the next device and repeat the checks",
+            "tr": "Sıradaki cihazı ekle ve kontrolleri tekrarla"
+          }
+        ]
+      }
+    }
+  ]
+}

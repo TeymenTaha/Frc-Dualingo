@@ -1,0 +1,64 @@
+{
+  "slug": "robot-radio",
+  "track": "electronics",
+  "title": {
+    "en": "Robot radio (VH-109)",
+    "tr": "Robot radyosu (VH-109)"
+  },
+  "summary": {
+    "en": "The wireless bridge that links the roboRIO to the field network. In the 2026 rules it must be a Vivid-Hosting VH-109 (OM5P at events in China).",
+    "tr": "roboRIO'yu saha ağına bağlayan kablosuz köprü. 2026 kurallarında Vivid-Hosting VH-109 olmalıdır (Çin'deki etkinliklerde OM5P)."
+  },
+  "detail": {
+    "en": "The VH-109 uses Wi-Fi 6E, so its main link runs in the 6 GHz band, which is less crowded than 2.4 GHz. It has four Ethernet ports; the roboRIO connects to the port labelled **RIO** (R703, v1.5 radios).\n\nPower (R616, R617): from the PD through passive PoE into the RIO port and/or into the 12 V input terminals, on a non-switched output with a **10 A** fuse or breaker that feeds nothing else. R708 requires its diagnostic lights to be visible to field staff. At competition it is configured by a provided computer; at home you configure it through its web page. Its address on the robot network is 10.TE.AM.1.",
+    "tr": "VH-109 Wi-Fi 6E kullanır; ana bağlantısı 2.4 GHz'e göre daha az kalabalık olan 6 GHz bandında çalışır. Dört Ethernet portu vardır; roboRIO **RIO** etiketli porta bağlanır (R703, v1.5 radyolar).\n\nGüç (R616, R617): PD'den, RIO portuna pasif PoE ile ve/veya 12 V giriş terminallerine; başka hiçbir şeyi beslemeyen, **10 A** eriyen sigorta veya sigortalı, anahtarlanmayan bir çıkıştan. R708, teşhis ışıklarının saha görevlilerince görülebilmesini ister. Yarışmada sağlanan bir bilgisayarla, evde ise web sayfası üzerinden yapılandırılır. Robot ağındaki adresi 10.TE.AM.1'dir."
+  },
+  "usage": {
+    "en": "Mount it high, open and away from motors, with the lights visible. Power it through both PoE and the 12 V terminals for redundancy, as WPILib suggests, and strain-relieve its cables.",
+    "tr": "Yüksek, açık ve motorlardan uzak bir yere, ışıkları görünecek şekilde monte et. WPILib'in önerdiği gibi yedeklilik için hem PoE hem 12 V terminallerinden besle ve kablolarının gerilimini al."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Team 2468's robot radio has the address 10.24.68.1.",
+        "tr": "2468 numaralı takımın robot radyosunun adresi 10.24.68.1'dir."
+      }
+    }
+  ],
+  "related": [
+    "roborio",
+    "power-distribution-hub"
+  ],
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, sections 8.6 Power Distribution and 8.7 Control, Command & Signals System",
+      "accessed": "2026-12-16",
+      "version": "2026 season (REBUILT), manual version TU22"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/controls-overviews/control-system-hardware.html",
+      "title": "Hardware Component Overview – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-3/radio-programming.html",
+      "title": "Programming your Radio – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026, VH-109)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/networking/networking-introduction/networking-basics.html",
+      "title": "Networking Basics – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/wiring-best-practices.html",
+      "title": "Wiring Best Practices – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026)"
+    }
+  ]
+}

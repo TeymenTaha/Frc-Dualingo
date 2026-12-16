@@ -1,0 +1,47 @@
+{
+  "slug": "branch-circuit-breaker",
+  "track": "electronics",
+  "title": {
+    "en": "Branch circuit breaker",
+    "tr": "Dal devresi sigortası"
+  },
+  "summary": {
+    "en": "The breaker or fuse in the power distribution device that protects one circuit and its wire. In the 2026 rules a motor controller gets at most 40 A, one controller per breaker.",
+    "tr": "Güç dağıtım cihazında tek bir devreyi ve kablosunu koruyan sigorta veya eriyen sigorta. 2026 kurallarında motor sürücü en fazla 40 A alır ve her sigortaya tek sürücü bağlanır."
+  },
+  "detail": {
+    "en": "Every branch circuit is powered from one protected output pair of the PD and protected by exactly one breaker or fuse there (R610, R621, 2026 manual). Table 8-3 sets the largest value per load, for example **up to 40 A for one motor controller**, up to 20 A for a compressor-driving PCM/PH.\n\nR619 limits PD breakers to Snap Action VB3/AT2 and MX5 series or REV/CTRE ATO auto-resetting breakers, **40 A or lower**. WPILib notes that the ratings are for continuous current; short peaks can be considerably higher.\n\nThe breaker also protects the **wire**, so Table 8-4 (R622) ties each breaker size to a minimum wire: 31–40 A needs 12 AWG, 21–30 A needs 14 AWG and 6–20 A needs 18 AWG.",
+    "tr": "Her dal devresi PD'nin tek bir korumalı çıkış çiftinden beslenir ve oradaki tam olarak bir sigorta veya eriyen sigortayla korunur (R610, R621, 2026 kılavuzu). Tablo 8-3 her yük için en büyük değeri belirler; örneğin **tek bir motor sürücü için en fazla 40 A**, kompresör çalıştıran bir PCM/PH için en fazla 20 A.\n\nR619, PD sigortalarını Snap Action VB3/AT2 ve MX5 serisi ya da REV/CTRE ATO kendiliğinden resetlenen sigortalarla, **40 A veya daha düşük** değerlerle sınırlar. WPILib, değerlerin sürekli akım için olduğunu, kısa tepe akımların çok daha yüksek olabileceğini belirtir.\n\nSigorta **kabloyu** da korur; bu yüzden Tablo 8-4 (R622) her sigorta değerini en ince kabloya bağlar: 31–40 A için 12 AWG, 21–30 A için 14 AWG, 6–20 A için 18 AWG."
+  },
+  "usage": {
+    "en": "When you add a mechanism, pick the breaker from Table 8-3, then choose wire at least as thick as Table 8-4 requires for that breaker. If a breaker trips often, fix the cause or upgrade the wire together with the breaker; never put a bigger breaker on a thin wire.",
+    "tr": "Bir mekanizma eklediğinde sigortayı Tablo 8-3'ten seç, sonra o sigorta için Tablo 8-4'ün istediği kadar kalın veya daha kalın kablo kullan. Sigorta sık atıyorsa nedenini çöz ya da kabloyu sigortayla birlikte büyüt; ince kabloya asla daha büyük sigorta takma."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A drive motor controller on a 40 A breaker with 12 AWG wire: legal. The same breaker with 14 AWG wire: too thin.",
+        "tr": "40 A sigortada 12 AWG kabloyla bir sürüş motor sürücüsü: kurala uygun. Aynı sigortada 14 AWG kablo: fazla ince."
+      }
+    }
+  ],
+  "related": [
+    "main-breaker",
+    "wire-gauge",
+    "power-distribution-hub"
+  ],
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, sections 8.6 Power Distribution and 8.7 Control, Command & Signals System",
+      "accessed": "2026-12-16",
+      "version": "2026 season (REBUILT), manual version TU22"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/controls-overviews/control-system-hardware.html",
+      "title": "Hardware Component Overview – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026)"
+    }
+  ]
+}

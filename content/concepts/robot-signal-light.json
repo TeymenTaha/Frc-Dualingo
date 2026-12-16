@@ -1,0 +1,45 @@
+{
+  "slug": "robot-signal-light",
+  "track": "electronics",
+  "title": {
+    "en": "Robot Signal Light (RSL)",
+    "tr": "Robot Signal Light (RSL)"
+  },
+  "summary": {
+    "en": "The required safety light driven by the roboRIO: it flashes while the robot is enabled and stays solid while it is disabled.",
+    "tr": "roboRIO'nun sürdüğü zorunlu güvenlik lambası: robot etkinken yanıp söner, devre dışıyken sabit yanar."
+  },
+  "detail": {
+    "en": "R709 (2026) requires 1 or 2 RSLs (P/N 855PB-B12ME522 and/or am-3583), connected to the roboRIO's **RSL** terminals and mounted so that one is easily visible from 36 in (91.44 cm) away on at least one side of the robot. The 855PB-B12ME522 needs a jumper between its La and Lb terminals for solid-light operation.\n\nWPILib describes the light as directly controlled by the roboRIO: it **flashes when enabled** and stays **solid while disabled**.",
+    "tr": "R709 (2026), roboRIO'nun **RSL** terminallerine bağlı ve robotun en az bir yanından 36 inç (91,44 cm) uzaktan kolayca görülebilecek şekilde monte edilmiş 1 veya 2 RSL (P/N 855PB-B12ME522 ve/veya am-3583) ister. 855PB-B12ME522, sabit yanma için La ve Lb terminalleri arasında bir köprü kablosu gerektirir.\n\nWPILib, lambanın doğrudan roboRIO tarafından kontrol edildiğini anlatır: robot **etkinken yanıp söner**, **devre dışıyken sabit yanar**."
+  },
+  "usage": {
+    "en": "Before walking up to a robot, look at the RSL: flashing means it is enabled and can move at any moment.",
+    "tr": "Bir robota yaklaşmadan önce RSL'ye bak: yanıp sönüyorsa robot etkindir ve her an hareket edebilir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "The robot sits still on the field but its RSL is flashing: it is enabled, so stay clear.",
+        "tr": "Robot sahada hareketsiz duruyor ama RSL'si yanıp sönüyor: etkin durumda, uzak dur."
+      }
+    }
+  ],
+  "related": [
+    "roborio"
+  ],
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, sections 8.6 Power Distribution and 8.7 Control, Command & Signals System",
+      "accessed": "2026-12-16",
+      "version": "2026 season (REBUILT), manual version TU22"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/controls-overviews/control-system-hardware.html",
+      "title": "Hardware Component Overview – WPILib documentation",
+      "accessed": "2026-12-16",
+      "version": "WPILib docs, stable (2026)"
+    }
+  ]
+}
