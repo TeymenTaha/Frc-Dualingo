@@ -10,3 +10,6 @@ coverage/
 apps/api/src/generated/
 test-results/
 playwright-report/
+
+deploy/backups/*
+!deploy/backups/.gitkeep

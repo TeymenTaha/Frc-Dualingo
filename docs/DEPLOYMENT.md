@@ -2,19 +2,132 @@
 
 The platform ships as **one Docker image**: the API also serves the built web app, so the web app
 and `/api` share one origin and the session cookie (`SameSite=Lax`, `Secure` in production) works
-without CORS. The image runs anywhere that runs containers; it only needs PostgreSQL and HTTPS in
-front of it.
+without CORS. The supported setup is **one server with Docker Compose** (`deploy/`):
 
-## Requirements
+| Service | Image | Role |
+|---|---|---|
+| `caddy` | `caddy:2` | The only public service (ports 80/443). Gets and renews the HTTPS certificate, redirects HTTP to HTTPS, proxies to the app. |
+| `app` | built from `Dockerfile` | On start: applies migrations, imports `content/`, serves the API and the web app. |
+| `db` | `postgres:17` | Data in the `db-data` volume; not reachable from outside the server. |
+| `backup` | `postgres:17` | A `pg_dump` every night into `deploy/backups/`, kept 14 days. |
 
-- A container runtime (Docker, a VPS, or a platform that deploys Dockerfiles such as Railway, Render or Fly.io).
-- PostgreSQL 15 or newer (managed or self-hosted). The image does not include a database.
-- HTTPS termination in front of the container (the platform's load balancer, Caddy, nginx, ...).
-  In production the session cookie is `Secure`, so **sign-in does not work over plain HTTP**.
-- **One instance.** Rate limits are kept in memory per process; running several replicas would
-  multiply them. A shared store is needed before scaling out.
+CI rehearses exactly this stack on every push (job "Production stack rehearsal"): build, start, HTTPS,
+HTTP redirect, security headers, closed database and app ports, sign-up and sign-in over HTTPS, a
+backup and its restore into an empty database.
 
-## Environment variables
+Requirements and limits:
+
+- HTTPS is mandatory: in production the session cookie is `Secure`, so sign-in does not work over plain HTTP.
+- **One app instance.** Rate limits are kept in memory per process; a shared store is needed before scaling out.
+- Passwords cannot be reset by e-mail yet; an admin helps users who are locked out.
+
+## 1. Server and domain
+
+- A VPS with **Ubuntu 24.04 LTS, at least 2 GB RAM and 20 GB disk** (the image is built on the server;
+  1 vCPU is enough for a few hundred users).
+- A domain or subdomain, e.g. `learn.example.org`. At the DNS provider, add an **A record** (and an
+  AAAA record if the server has IPv6) pointing to the server's address. Wait until
+  `dig +short learn.example.org` returns that address: Caddy needs it to obtain the certificate.
+
+## 2. Prepare the server
+
+Sign in with SSH as a user with `sudo` (SSH keys, password login disabled), then:
+
+```bash
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y unattended-upgrades git
+sudo ufw allow OpenSSH
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw allow 443/udp
+sudo ufw enable
+```
+
+Install Docker Engine with the Compose plugin following the official guide:
+<https://docs.docker.com/engine/install/ubuntu/>, then let your user run Docker:
+`sudo usermod -aG docker $USER` and sign in again.
+
+Docker-published ports bypass `ufw`; in this stack only Caddy publishes ports (80/443), the app and
+the database stay on the internal network.
+
+## 3. Configure and start
+
+```bash
+git clone <repository-url> frc-learn
+cd frc-learn/deploy
+cp .env.example .env
+chmod 600 .env
+```
+
+Edit `deploy/.env`: set `DOMAIN` to your domain and `POSTGRES_PASSWORD` to the output of
+`openssl rand -hex 24`. This file holds the only secret; it is ignored by git and never copied into
+the image. Then:
+
+```bash
+docker compose up -d --build
+docker compose ps
+curl https://learn.example.org/api/health
+```
+
+The first build takes several minutes. `/api/health` answers `{"status":"ok"}` only when the database
+is reachable (otherwise 503).
+
+## 4. First admin
+
+Register your own account in the browser, then:
+
+```bash
+docker compose exec app node src/scripts/admin.ts grant <username>
+```
+
+Further admins can be appointed in the admin area (Users).
+
+## 5. Monitoring
+
+- Containers restart automatically (`restart: unless-stopped`), also after a server reboot. The app
+  has a Docker health check (`docker compose ps` shows `healthy`).
+- Add an external uptime monitor (e.g. UptimeRobot, Better Stack or Healthchecks.io, free tiers) for
+  `https://<domain>/api/health` every 5 minutes with e-mail alerts. It catches the app, database,
+  certificate and server being down.
+- Logs: `docker compose logs -f app` (JSON lines; rotated at 5 × 10 MB per service).
+- Disk space: `df -h` and `docker system df` now and then; `docker image prune` removes old images after updates.
+
+## 6. Backups
+
+The `backup` service writes `deploy/backups/frc-<date>.dump` every night at 03:00 (`TZ`, default
+Europe/Istanbul) and deletes dumps older than 14 days (`BACKUP_HOUR`, `BACKUP_KEEP_DAYS`).
+
+- **Copy the backups off the server**: a backup on the same disk does not survive losing the server.
+  For example, from another computer, daily: `rsync -a <user>@<server>:frc-learn/deploy/backups/ ~/frc-backups/`.
+- Take one now: `docker compose exec backup sh /usr/local/bin/backup.sh once`.
+- Backups contain personal data (e-mail addresses, password hashes): store copies encrypted or in a private place.
+
+### Restore
+
+```bash
+cd frc-learn/deploy
+docker compose stop app
+docker compose exec -T db dropdb -U frc frc
+docker compose exec -T db createdb -U frc frc
+docker compose exec -T db pg_restore -U frc --no-owner -d frc < backups/frc-2026-12-16-0300.dump
+docker compose start app
+```
+
+Test a restore occasionally (CI does it on every push, but your own copies deserve a check too).
+
+## 7. Updates
+
+```bash
+cd frc-learn
+sh deploy/update.sh
+```
+
+The script backs up the database, pulls the latest commit, rebuilds and restarts the app (migrations
+and content import run on start) and waits until it is healthy. Content changes are released the
+same way. Migrations only go forward: to roll back, check out the previous commit, restore the backup
+taken by the update, and run `docker compose up -d --build`.
+
+## Environment variables (reference)
 
 | Variable | Required | Default in the image | Purpose |
 |---|---|---|---|
@@ -25,71 +138,15 @@ front of it.
 | `SESSION_TTL_DAYS` | no | `30` | Session lifetime. |
 | `NODE_ENV`, `API_HOST`, `API_PORT`, `WEB_DIST_DIR` | no | `production`, `0.0.0.0`, `3000`, built web app | Set by the image; normally left alone. |
 
-## Build and run
+In the Compose stack these are set by `deploy/compose.yaml`; only `deploy/.env` needs editing.
+`TRUST_PROXY` is Caddy's fixed internal address, so per-IP rate limits see the real client address.
 
-```bash
-docker build -t frc-learn .
-docker run -d --name frc-learn -p 3000:3000 \
-  -e DATABASE_URL='postgresql://…' \
-  -e WEB_ORIGIN='https://learn.example.org' \
-  -e TRUST_PROXY='1' \
-  frc-learn
-```
+## Other hosts
 
-On every start the container:
-
-1. applies pending database migrations (`prisma migrate deploy`),
-2. synchronises the learning content from `content/` (content removed from the files is archived, never deleted),
-3. starts the server on port 3000. `GET /api/health` reports readiness; the image has a Docker `HEALTHCHECK`.
-
-CI (`.github/workflows/ci.yml`) builds the image on every push and checks exactly this start-up,
-the web app, the API and the security headers.
-
-## First admin
-
-The first admin is appointed from the command line inside the running container:
-
-```bash
-docker exec frc-learn node src/scripts/admin.ts grant <username>
-```
-
-Further admins can be appointed in the admin area (Users).
-
-## Releasing an update
-
-1. **Back up the database first** (below). Migrations only go forward; a rollback means restoring the backup.
-2. Build and start the new image; it migrates and imports content on start.
-3. Check `/api/health` and sign in once.
-
-## Backups
-
-Take a nightly dump and keep several days, stored away from the database server:
-
-```bash
-pg_dump --format=custom --no-owner "$DATABASE_URL" > "frc-$(date +%F).dump"
-```
-
-Restore into an empty database:
-
-```bash
-pg_restore --no-owner --dbname "$DATABASE_URL" frc-2026-12-16.dump
-```
-
-Managed PostgreSQL services usually offer automatic backups and point-in-time recovery; enable them
-as well. Test a restore occasionally — an untested backup is not a backup.
-
-## Example: a single VPS with Caddy
-
-Caddy obtains and renews the HTTPS certificate automatically. `Caddyfile`:
-
-```
-learn.example.org {
-  reverse_proxy 127.0.0.1:3000
-}
-```
-
-Run the container with `-p 127.0.0.1:3000:3000` (only Caddy can reach it) and `TRUST_PROXY=127.0.0.1`.
-PostgreSQL can run on the same machine (bound to localhost) or as a managed service.
+The image also runs on platforms that deploy Dockerfiles (Railway, Render, Fly.io) with managed
+PostgreSQL: set the variables above, put HTTPS in front, run one instance and enable the platform's
+database backups. The first admin is appointed with `node src/scripts/admin.ts grant <username>` in
+the container's shell.
 
 ## Security notes
 

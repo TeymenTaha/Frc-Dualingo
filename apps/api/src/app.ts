@@ -62,7 +62,7 @@ export function buildApp({
   app.register(
     async (api) => {
       registerRequestRateLimit(api, requestRateLimits);
-      api.register(healthRoutes);
+      api.register(healthRoutes(prisma));
       api.register(authRoutes({ prisma, session, secureCookies, rateLimits: authRateLimits, requireAuth }));
       api.register(trackRoutes(prisma));
       api.register(userRoutes(prisma, requireAuth));

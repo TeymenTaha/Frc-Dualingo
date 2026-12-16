@@ -88,44 +88,56 @@ jobs:
           path: test-results/
           retention-days: 7
 
-  docker:
-    name: Docker image smoke test
+  deploy:
+    name: Production stack rehearsal (Docker Compose, HTTPS, backup and restore)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    services:
-      postgres:
-        image: postgres:17
-        env:
-          POSTGRES_USER: frc
-          POSTGRES_PASSWORD: ci_only_password
-          POSTGRES_DB: frc_ci
-        ports: ['5432:5432']
-        options: >-
-          --health-cmd "pg_isready -U frc" --health-interval 5s --health-timeout 5s --health-retries 10
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: deploy
     steps:
       - uses: actions/checkout@v5
-      - run: docker build -t frc-learn:ci .
-      - name: Start the container (migrations, content import, server)
+      - name: Configure the stack for localhost (Caddy uses its internal CA for localhost)
+        run: printf 'DOMAIN=localhost\nPOSTGRES_PASSWORD=%s\n' "$(openssl rand -hex 24)" > .env
+      - run: docker compose config --quiet
+      - name: Build and start (migrations, content import, server, HTTPS)
         run: |
-          docker run -d --name app --network host \
-            -e DATABASE_URL=postgresql://frc:ci_only_password@localhost:5432/frc_ci \
-            -e WEB_ORIGIN=http://localhost:3000 \
-            frc-learn:ci
-          for attempt in $(seq 1 30); do
-            curl -fsS http://localhost:3000/api/health && exit 0
-            sleep 2
+          docker compose up -d --build
+          for attempt in $(seq 1 60); do
+            curl -fsSk https://localhost/api/health && exit 0
+            sleep 3
           done
-          docker logs app
+          docker compose ps
           exit 1
-      - name: Check the web app, the API and the security headers
+      - name: Check the web app, security headers, HTTP redirect and the database-backed health check
         run: |
           set -euo pipefail
-          curl -fsS http://localhost:3000/learn | grep -q '<div id="root">'
-          curl -fsS http://localhost:3000/api/tracks | grep -q '"software"'
-          headers=$(curl -fsSI http://localhost:3000/)
+          curl -fsSk https://localhost/learn | grep -q '<div id="root">'
+          curl -fsSk https://localhost/api/tracks | grep -q '"software"'
+          headers=$(curl -fsSkI https://localhost/)
           echo "$headers"
           echo "$headers" | grep -qi "^content-security-policy: default-src 'self'"
           echo "$headers" | grep -qi '^strict-transport-security: max-age=31536000'
-      - name: Container logs
+          curl -fsS -o /dev/null -w '%{http_code} %{redirect_url}\n' http://localhost/ | grep -q '^308 https://localhost/'
+          # The database and app ports are not published on the host.
+          ! curl -fsS --max-time 3 http://localhost:3000/api/health
+          ! (exec 3<>/dev/tcp/127.0.0.1/5432) 2>/dev/null
+      - name: Sign up and sign in over HTTPS (Secure session cookie)
+        run: |
+          set -euo pipefail
+          curl -fsSk -c jar -H 'Origin: https://localhost' -H 'Content-Type: application/json' \
+            -d '{"email":"ci@example.test","username":"ci_user","password":"ci-only-password-123","timezone":"Europe/Istanbul","locale":"en"}' \
+            https://localhost/api/auth/register > /dev/null
+          awk '$4 == "TRUE" { secure = 1 } END { exit !secure }' jar
+          curl -fsSk -b jar https://localhost/api/me | grep -q '"ci_user"'
+      - name: Back up and restore into an empty database
+        run: |
+          set -euo pipefail
+          docker compose exec -T backup sh /usr/local/bin/backup.sh once
+          dump=$(ls backups/frc-*.dump | head -1)
+          docker compose exec -T db createdb -U frc frc_restore
+          docker compose exec -T db pg_restore -U frc --no-owner -d frc_restore < "$dump"
+          docker compose exec -T db psql -U frc -d frc_restore -Atc "SELECT username FROM users" | grep -qx ci_user
+      - name: Logs
         if: always()
-        run: docker logs app
+        run: docker compose logs --no-color

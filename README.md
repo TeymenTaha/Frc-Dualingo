@@ -49,9 +49,10 @@ The integration test database (`frc_learn_test`) is created and migrated automat
 
 ## Deployment and CI
 
-Production runs as one Docker image (the API serves the built web app): see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
-for environment variables, the first admin, updates and backups. GitHub Actions (`.github/workflows/ci.yml`) runs
-typecheck, lint, unit tests, the content check, integration tests, Playwright E2E and a Docker smoke test on every push.
+Production runs on one server with Docker Compose (`deploy/`: the app image, PostgreSQL, Caddy for HTTPS and nightly
+backups): see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the step-by-step server setup, the first admin, monitoring,
+backups, restore and updates. GitHub Actions (`.github/workflows/ci.yml`) runs typecheck, lint, unit tests, the content
+check, integration tests, Playwright E2E and a rehearsal of the whole production stack on every push.
 
 ## Workspaces
 

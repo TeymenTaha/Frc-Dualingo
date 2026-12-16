@@ -1,0 +1,6 @@
+# Caddy obtains and renews the HTTPS certificate for $DOMAIN automatically (Let's Encrypt)
+# and redirects HTTP to HTTPS. The app sets its own security headers (CSP, HSTS, ...).
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy app:3000
+}
