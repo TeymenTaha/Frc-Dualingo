@@ -1,0 +1,61 @@
+{
+  "slug": "super-keyword",
+  "track": "software",
+  "title": {
+    "en": "`super`",
+    "tr": "`super`"
+  },
+  "summary": {
+    "en": "`super(...)` calls a superclass constructor; `super.method()` calls the superclass version of an overridden method.",
+    "tr": "`super(...)` bir üst sınıf constructor'ını çağırır; `super.method()` yeniden tanımlanmış bir metodun üst sınıftaki sürümünü çağırır."
+  },
+  "detail": {
+    "en": "In a subclass constructor, `super(arguments)` runs the matching superclass constructor. In Java 17 (the version WPILib 2026 projects use) it must be the first statement of the constructor. If you do not write it, the compiler inserts `super()` (no arguments), which is a compile-time error when the superclass has no no-argument constructor.\n\nInside an overriding method, `super.status()` runs the parent's `status()` so you can extend it instead of copying it.",
+    "tr": "Alt sınıf constructor'ında `super(argümanlar)`, eşleşen üst sınıf constructor'ını çalıştırır. Java 17'de (WPILib 2026 projelerinin kullandığı sürüm) constructor'ın ilk ifadesi olmak zorundadır. Yazmazsan derleyici `super()` (argümansız) ekler; üst sınıfın parametresiz constructor'ı yoksa bu bir derleme hatasıdır.\n\nYeniden tanımlanan bir metodun içinde `super.status()`, üst sınıfın `status()` metodunu çalıştırır; böylece onu kopyalamak yerine genişletebilirsin."
+  },
+  "usage": {
+    "en": "Subclasses pass their configuration up with `super(...)` (for example a mechanism name), and overriding methods call `super.` when they add to the parent behavior rather than replace it.",
+    "tr": "Alt sınıflar ayarlarını `super(...)` ile üst sınıfa iletir (örneğin bir mekanizma adı); yeniden tanımlanan metotlar ise üst sınıfın davranışını değiştirmek yerine ona ekleme yaptıklarında `super.` çağırır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Both uses of `super` in one subclass.",
+        "tr": "Bir alt sınıfta `super`'ün iki kullanımı."
+      },
+      "code": "public Roller() {\n    super(\"Roller\");\n}\n\n@Override\npublic String status() {\n    return super.status() + \", rollers ready\";\n}"
+    }
+  ],
+  "related": [
+    "inheritance",
+    "constructor",
+    "method-overriding",
+    "this-keyword"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/IandI/super.html",
+      "title": "Using the Keyword super – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html",
+      "title": "Inheritance – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/2024/docs/yearly-overview/yearly-changelog.html",
+      "title": "New for 2024 – WPILib docs (\"Projects now default to supporting Java 17 features\")",
+      "version": "WPILib 2024",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/latest/docs/yearly-overview/yearly-changelog.html",
+      "title": "New for 2027 – WPILib docs (\"Use Java 25\")",
+      "version": "WPILib 2027 (latest docs)",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

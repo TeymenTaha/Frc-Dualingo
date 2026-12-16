@@ -1,0 +1,49 @@
+{
+  "slug": "field",
+  "track": "software",
+  "title": {
+    "en": "Field",
+    "tr": "Field (alan)"
+  },
+  "summary": {
+    "en": "A variable declared inside a class but outside any method; it stores part of an object's state.",
+    "tr": "Bir sınıfın içinde ama herhangi bir metodun dışında tanımlanan değişken; nesnenin durumunun bir parçasını saklar."
+  },
+  "detail": {
+    "en": "Each object has its own copy of every (non-static) field. A field that is not given a value gets a **default**: `0` for `int`, `0.0` for `double`, `false` for `boolean` and `null` for object types such as `String`.\n\nLocal variables inside a method are different: they get no default, and reading one before assigning it is a compile-time error.",
+    "tr": "Her nesnenin, her (static olmayan) field'ın kendine ait bir kopyası vardır. Değer verilmeyen bir field **varsayılan değer** alır: `int` için `0`, `double` için `0.0`, `boolean` için `false`, `String` gibi nesne tipleri için `null`.\n\nMetot içindeki yerel değişkenler farklıdır: varsayılan değer almazlar ve değer verilmeden okunmaları derleme hatasıdır."
+  },
+  "usage": {
+    "en": "Fields hold what a mechanism must remember between method calls: a target speed, whether it is enabled, the motor objects it uses. They are usually `private` so only the class itself can change them.",
+    "tr": "Field'lar, bir mekanizmanın metot çağrıları arasında hatırlaması gerekenleri tutar: hedef hız, açık olup olmadığı, kullandığı motor nesneleri. Genellikle `private` yapılırlar; böylece onları yalnızca sınıfın kendisi değiştirebilir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Two fields; `enabled` starts as `false` by default.",
+        "tr": "İki field; `enabled` varsayılan olarak `false` ile başlar."
+      },
+      "code": "public class Shooter {\n    private double targetRpm = 3000.0;\n    private boolean enabled;\n}"
+    }
+  ],
+  "related": [
+    "class",
+    "variable",
+    "access-modifier",
+    "null-reference"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/classes.html",
+      "title": "Classes – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html",
+      "title": "Primitive Data Types (Default Values) – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

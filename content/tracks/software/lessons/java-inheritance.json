@@ -1,0 +1,409 @@
+{
+  "slug": "java-inheritance",
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html",
+      "title": "Inheritance – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/IandI/super.html",
+      "title": "Using the Keyword super – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/IandI/override.html",
+      "title": "Overriding and Hiding Methods – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html",
+      "title": "Polymorphism – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/constructors.html",
+      "title": "Providing Constructors for Your Classes – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html",
+      "title": "Primitive Data Types (Default Values) – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/subsystems.html",
+      "title": "Subsystems – WPILib docs",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/2024/docs/yearly-overview/yearly-changelog.html",
+      "title": "New for 2024 – WPILib docs (\"Projects now default to supporting Java 17 features\")",
+      "version": "WPILib 2024",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/latest/docs/yearly-overview/yearly-changelog.html",
+      "title": "New for 2027 – WPILib docs (\"Use Java 25\")",
+      "version": "WPILib 2027 (latest docs)",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Different mechanisms often share code: every mechanism has a name and can report its status. With [[concept:inheritance|inheritance]] you write that code once in a **superclass** and reuse it in **subclasses** declared with `extends`.\n\n- `Arm extends Mechanism` gets the `public` and `protected` members of `Mechanism`, so `arm.getName()` works without writing it again.\n- `private` members are **not** inherited: `Arm` cannot touch `name` directly, but it can use the inherited `getName()`.\n- Constructors are not inherited either.\n- A class has exactly **one** direct superclass. A class without `extends` implicitly extends `Object`.\n\nIn the next stage you will see that WPILib robot code is built on this idea: your mechanism classes extend a WPILib base class.",
+        "tr": "Farklı mekanizmalar çoğu zaman ortak kod paylaşır: her mekanizmanın bir adı vardır ve durumunu bildirebilir. [[concept:inheritance|Kalıtım (inheritance)]] ile bu kodu bir kez **üst sınıfta (superclass)** yazar, `extends` ile tanımlanan **alt sınıflarda (subclass)** yeniden kullanırsın.\n\n- `Arm extends Mechanism`, `Mechanism`'ın `public` ve `protected` üyelerini alır; bu yüzden `arm.getName()` yeniden yazmadan çalışır.\n- `private` üyeler kalıtımla **geçmez**: `Arm`, `name`'e doğrudan dokunamaz ama devraldığı `getName()`'i kullanabilir.\n- Constructor'lar da kalıtımla geçmez.\n- Bir sınıfın tam olarak **bir** doğrudan üst sınıfı vardır. `extends` yazılmayan bir sınıf örtük olarak `Object`'i genişletir.\n\nBir sonraki aşamada WPILib robot kodunun bu fikir üzerine kurulduğunu göreceksin: mekanizma sınıfların bir WPILib temel sınıfını genişletir."
+      },
+      "code": "// Mechanism.java\npublic class Mechanism {\n    private String name;\n\n    public Mechanism(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public String status() {\n        return name + \" ready\";\n    }\n}\n\n// Arm.java\npublic class Arm extends Mechanism {\n    private double angleDegrees;\n\n    public Arm() {\n        super(\"Arm\");\n    }\n\n    public void setAngle(double angleDegrees) {\n        this.angleDegrees = angleDegrees;\n    }\n}",
+      "image": {
+        "file": "java-inheritance-tree.svg",
+        "alt": {
+          "en": "Class tree. Object is at the top. Mechanism, with the private field name and the methods getName() and status(), extends Object implicitly (dashed arrow). Arm and Roller both point to Mechanism with arrows labelled extends. Arm adds the field angleDegrees and the method setAngle(double), and both Arm and Roller mark status() with @Override because they replace the inherited version.",
+          "tr": "Sınıf ağacı. En üstte Object var. private name field'ına ve getName() ile status() metotlarına sahip Mechanism, Object'i örtük olarak genişletiyor (kesik ok). Arm ve Roller, extends etiketli oklarla Mechanism'ı gösteriyor. Arm, angleDegrees field'ını ve setAngle(double) metodunu ekliyor; Arm ve Roller, devraldıkları sürümün yerine geçtikleri için status() metodunu @Override ile işaretliyor."
+        },
+        "caption": {
+          "en": "Arm and Roller extend Mechanism; every class ultimately extends Object.",
+          "tr": "Arm ve Roller, Mechanism'ı genişletir; her sınıf en sonunda Object'i genişletir."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "extends-words",
+        "type": "fill-blanks",
+        "prompt": {
+          "en": "Complete the sentence about `class Arm extends Mechanism`.",
+          "tr": "`class Arm extends Mechanism` ile ilgili cümleyi tamamla."
+        },
+        "explanation": {
+          "en": "The class after `extends` is the superclass (`Mechanism`); the class being declared is the subclass (`Arm`). `implements` is a different keyword, used with interfaces.",
+          "tr": "`extends`'ten sonra gelen sınıf üst sınıftır (`Mechanism`); tanımlanan sınıf ise alt sınıftır (`Arm`). `implements` farklı bir anahtar kelimedir ve interface'lerle kullanılır."
+        },
+        "text": {
+          "en": "`Arm` is declared with the keyword {{kw}}, so `Mechanism` is the {{parent}} and `Arm` is the {{child}}.",
+          "tr": "`Arm`, {{kw}} anahtar kelimesiyle tanımlanmış; bu yüzden `Mechanism` {{parent}}, `Arm` ise {{child}} olur."
+        },
+        "bank": [
+          {
+            "id": "extends",
+            "text": {
+              "en": "`extends`",
+              "tr": "`extends`"
+            }
+          },
+          {
+            "id": "implements",
+            "text": {
+              "en": "`implements`",
+              "tr": "`implements`"
+            }
+          },
+          {
+            "id": "superclass",
+            "text": {
+              "en": "superclass",
+              "tr": "üst sınıf (superclass)"
+            }
+          },
+          {
+            "id": "subclass",
+            "text": {
+              "en": "subclass",
+              "tr": "alt sınıf (subclass)"
+            }
+          },
+          {
+            "id": "object",
+            "text": {
+              "en": "object",
+              "tr": "nesne"
+            }
+          }
+        ],
+        "blanks": {
+          "kw": [
+            "extends"
+          ],
+          "parent": [
+            "superclass"
+          ],
+          "child": [
+            "subclass"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "private-inherited-tf",
+        "type": "true-false",
+        "prompt": {
+          "en": "Inside `Arm`, a method can read the `private` field `name` of `Mechanism` directly, because `Arm` extends `Mechanism`.",
+          "tr": "`Arm`, `Mechanism`'ı genişlettiği için `Arm` içindeki bir metot, `Mechanism`'ın `private` field'ı olan `name`'i doğrudan okuyabilir."
+        },
+        "explanation": {
+          "en": "A subclass does not inherit `private` members. `Arm` must use the inherited public method `getName()` instead; that is exactly why such methods exist.",
+          "tr": "Alt sınıf `private` üyeleri devralmaz. `Arm` bunun yerine devraldığı public `getName()` metodunu kullanmalıdır; bu tür metotlar tam da bu yüzden vardır."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "A subclass constructor sets up the superclass part with [[concept:super-keyword|`super(...)`]]. In Java 17 this call must be the first statement of the constructor. If you leave it out, the compiler inserts `super()` with no arguments, which fails to compile when the superclass has no no-argument constructor.\n\nA subclass can also replace an inherited method: this is [[concept:method-overriding|overriding]]. The new method has the same name, parameters and return type. Put `@Override` above it so the compiler reports an error if it does not really override anything (for example after a typo). Inside it, `super.status()` calls the parent's version, so you can extend it instead of copying it.",
+        "tr": "Alt sınıfın constructor'ı, üst sınıf kısmını [[concept:super-keyword|`super(...)`]] ile hazırlar. Java 17'de bu çağrı constructor'ın ilk ifadesi olmak zorundadır. Yazmazsan derleyici argümansız `super()` ekler; üst sınıfın parametresiz constructor'ı yoksa kod derlenmez.\n\nAlt sınıf devraldığı bir metodun yerine de geçebilir: buna [[concept:method-overriding|overriding (yeniden tanımlama)]] denir. Yeni metodun adı, parametreleri ve dönüş tipi aynıdır. Üstüne `@Override` yaz; böylece metot aslında hiçbir şeyi yeniden tanımlamıyorsa (örneğin bir yazım hatasından sonra) derleyici hata verir. Metodun içinde `super.status()` üst sınıfın sürümünü çağırır; böylece onu kopyalamak yerine genişletebilirsin."
+      },
+      "code": "@Override\npublic String status() {\n    return super.status() + \", angle \" + angleDegrees;\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "complete-roller",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Complete `Roller`: pass its name to `Mechanism` and override `status()` so it adds to the parent's text.",
+          "tr": "`Roller` sınıfını tamamla: adını `Mechanism`'a ilet ve `status()`'u, üst sınıfın metnine ekleme yapacak şekilde yeniden tanımla."
+        },
+        "explanation": {
+          "en": "`super(\"Roller\")` runs the `Mechanism(String name)` constructor. `@Override` asks the compiler to check that `status()` really overrides a superclass method. `super.status()` returns \"Roller ready\", and the override appends \", rollers ready\".",
+          "tr": "`super(\"Roller\")`, `Mechanism(String name)` constructor'ını çalıştırır. `@Override`, derleyiciden `status()` metodunun gerçekten bir üst sınıf metodunu yeniden tanımladığını kontrol etmesini ister. `super.status()` \"Roller ready\" döndürür ve yeniden tanımlanan metot sonuna \", rollers ready\" ekler."
+        },
+        "hint": {
+          "en": "The same keyword reaches the parent's constructor and the parent's method.",
+          "tr": "Aynı anahtar kelime hem üst sınıfın constructor'ına hem de metoduna ulaşır."
+        },
+        "code": "public class Roller extends Mechanism {\n    public Roller() {\n        {{call}}(\"Roller\");\n    }\n\n    {{annotation}}\n    public String status() {\n        return {{parent}}.status() + \", rollers ready\";\n    }\n}",
+        "bank": [
+          "super",
+          "super",
+          "this",
+          "Mechanism",
+          "@Override",
+          "extends"
+        ],
+        "blanks": {
+          "call": [
+            "super"
+          ],
+          "annotation": [
+            "@Override"
+          ],
+          "parent": [
+            "super"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "missing-ctor",
+        "type": "error-detection",
+        "prompt": {
+          "en": "`Mechanism` has only one constructor, `Mechanism(String name)`. This subclass does not compile. Find the faulty line.",
+          "tr": "`Mechanism`'ın yalnızca bir constructor'ı var: `Mechanism(String name)`. Bu alt sınıf derlenmiyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "`super()` asks for a no-argument `Mechanism` constructor, which does not exist. The call must match a real constructor: `super(\"Wrist\");`.",
+          "tr": "`super()`, argümansız bir `Mechanism` constructor'ı ister; böyle bir constructor yok. Çağrı gerçek bir constructor ile eşleşmelidir: `super(\"Wrist\");`."
+        },
+        "hint": {
+          "en": "Compare the call with the constructors that `Mechanism` actually has.",
+          "tr": "Çağrıyı, `Mechanism`'ın gerçekten sahip olduğu constructor'larla karşılaştır."
+        },
+        "code": "public class Wrist extends Mechanism {\n    private double angle;\n\n    public Wrist() {\n        super();\n        angle = 0.0;\n    }\n}",
+        "errorLines": [
+          5
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "no-match",
+              "text": {
+                "en": "`Mechanism` has no constructor without parameters, so `super()` matches nothing",
+                "tr": "`Mechanism`'ın parametresiz constructor'ı yok; bu yüzden `super()` hiçbir şeyle eşleşmiyor"
+              }
+            },
+            {
+              "id": "order",
+              "text": {
+                "en": "`super()` must come after the fields are set",
+                "tr": "`super()`, field'lara değer verildikten sonra gelmeli"
+              },
+              "feedback": {
+                "en": "The opposite: in Java 17 the `super(...)` call must be the first statement in the constructor.",
+                "tr": "Tam tersi: Java 17'de `super(...)` çağrısı constructor'ın ilk ifadesi olmalıdır."
+              }
+            },
+            {
+              "id": "by-name",
+              "text": {
+                "en": "The parent constructor must be called as `Mechanism(\"Wrist\")`",
+                "tr": "Üst sınıf constructor'ı `Mechanism(\"Wrist\")` diye çağrılmalı"
+              },
+              "feedback": {
+                "en": "A superclass constructor is called with `super(...)`, never by the class name.",
+                "tr": "Üst sınıf constructor'ı sınıf adıyla değil, her zaman `super(...)` ile çağrılır."
+              }
+            },
+            {
+              "id": "delete",
+              "text": {
+                "en": "The line can simply be deleted",
+                "tr": "Satır basitçe silinebilir"
+              },
+              "feedback": {
+                "en": "Without an explicit call the compiler inserts `super()` anyway, and the same error remains.",
+                "tr": "Açık bir çağrı olmazsa derleyici yine `super()` ekler ve aynı hata kalır."
+              }
+            }
+          ],
+          "correct": "no-match"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "override-output",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "What does this print?",
+          "tr": "Bu kod ne yazdırır?"
+        },
+        "explanation": {
+          "en": "`m` is a plain `Mechanism`, so it uses the original `status()`: \"Climber ready\". `arm` uses the overriding version, which starts with `super.status()` (\"Arm ready\") and appends the angle. A `double` 45.0 is printed as `45.0`.",
+          "tr": "`m` sıradan bir `Mechanism`; bu yüzden orijinal `status()`'u kullanır: \"Climber ready\". `arm` ise yeniden tanımlanan sürümü kullanır; bu sürüm `super.status()` (\"Arm ready\") ile başlar ve açıyı ekler. `double` 45.0 değeri `45.0` olarak yazdırılır."
+        },
+        "code": "class Mechanism {\n    private String name;\n\n    Mechanism(String name) {\n        this.name = name;\n    }\n\n    String status() {\n        return name + \" ready\";\n    }\n}\n\nclass Arm extends Mechanism {\n    private double angleDegrees;\n\n    Arm() {\n        super(\"Arm\");\n    }\n\n    void setAngle(double angleDegrees) {\n        this.angleDegrees = angleDegrees;\n    }\n\n    @Override\n    String status() {\n        return super.status() + \", angle \" + angleDegrees;\n    }\n}\n\n// in main:\nMechanism m = new Mechanism(\"Climber\");\nArm arm = new Arm();\narm.setAngle(45.0);\nSystem.out.println(m.status());\nSystem.out.println(arm.status());",
+        "options": [
+          {
+            "id": "correct",
+            "output": "Climber ready\nArm ready, angle 45.0"
+          },
+          {
+            "id": "no-super",
+            "output": "Climber ready\n, angle 45.0",
+            "feedback": {
+              "en": "`super.status()` runs the parent's method, which returns \"Arm ready\" because the name was passed with `super(\"Arm\")`.",
+              "tr": "`super.status()` üst sınıfın metodunu çalıştırır; ad `super(\"Arm\")` ile iletildiği için bu metot \"Arm ready\" döndürür."
+            }
+          },
+          {
+            "id": "parent-only",
+            "output": "Climber ready\nArm ready",
+            "feedback": {
+              "en": "`Arm` overrides `status()`, so `arm.status()` runs `Arm`'s version, which adds the angle.",
+              "tr": "`Arm`, `status()`'u yeniden tanımlar; bu yüzden `arm.status()` açıyı ekleyen `Arm` sürümünü çalıştırır."
+            }
+          },
+          {
+            "id": "both-angle",
+            "output": "Climber ready, angle 45.0\nArm ready, angle 45.0",
+            "feedback": {
+              "en": "`m` is a `Mechanism` object, not an `Arm`; the override only applies to `Arm` objects.",
+              "tr": "`m` bir `Arm` değil, bir `Mechanism` nesnesidir; yeniden tanımlanan metot yalnızca `Arm` nesnelerinde geçerlidir."
+            }
+          }
+        ],
+        "correct": "correct"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "dynamic-dispatch",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "Same `Mechanism` and `Arm` classes as before. Type exactly what this prints.",
+          "tr": "`Mechanism` ve `Arm` sınıfları öncekiyle aynı. Bu kodun yazdırdığını aynen yaz."
+        },
+        "explanation": {
+          "en": "The variable's type is `Mechanism`, but the object is an `Arm`. Java runs the method of the **object**, so `Arm`'s `status()` is used. `angleDegrees` was never set, so the field has its default value `0.0`.",
+          "tr": "Değişkenin tipi `Mechanism` ama nesne bir `Arm`. Java **nesnenin** metodunu çalıştırır; bu yüzden `Arm`'ın `status()` metodu kullanılır. `angleDegrees` hiç ayarlanmadığı için field varsayılan değeri olan `0.0`'ı taşır."
+        },
+        "hint": {
+          "en": "Which object does `new` create here? And what is a `double` field before anyone sets it?",
+          "tr": "Burada `new` hangi nesneyi oluşturuyor? Peki bir `double` field'ın, kimse ayarlamadan önceki değeri nedir?"
+        },
+        "code": "Mechanism m = new Arm();\nSystem.out.println(m.status());",
+        "accepted": [
+          "Arm ready, angle 0.0"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "shared-code-design",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "`Shooter` and `Intake` both need a name and the same `status()` reporting. Which design fits Java best?",
+          "tr": "`Shooter` ve `Intake` sınıflarının ikisinin de bir ada ve aynı `status()` raporlamasına ihtiyacı var. Java'ya en uygun tasarım hangisi?"
+        },
+        "explanation": {
+          "en": "Both are kinds of mechanism, so the shared code belongs in a `Mechanism` superclass that both extend. Each can still override `status()` if it needs to add details.",
+          "tr": "İkisi de birer mekanizma türü; bu yüzden ortak kod, ikisinin de genişlettiği bir `Mechanism` üst sınıfına aittir. Her biri ayrıntı eklemesi gerekirse yine de `status()`'u yeniden tanımlayabilir."
+        },
+        "options": [
+          {
+            "id": "superclass",
+            "text": {
+              "en": "Put the shared code in `Mechanism` and write `Shooter extends Mechanism` and `Intake extends Mechanism`",
+              "tr": "Ortak kodu `Mechanism`'a koy ve `Shooter extends Mechanism` ile `Intake extends Mechanism` yaz"
+            }
+          },
+          {
+            "id": "copy",
+            "text": {
+              "en": "Copy the name field and `status()` into both classes",
+              "tr": "name field'ını ve `status()`'u iki sınıfa da kopyala"
+            },
+            "feedback": {
+              "en": "Copied code drifts apart: a fix in one class is easily forgotten in the other.",
+              "tr": "Kopyalanan kod zamanla ayrışır: bir sınıftaki düzeltme diğerinde kolayca unutulur."
+            }
+          },
+          {
+            "id": "chain",
+            "text": {
+              "en": "Write `Intake extends Shooter` so `Intake` reuses `Shooter`'s code",
+              "tr": "`Intake`, `Shooter`'ın kodunu kullansın diye `Intake extends Shooter` yaz"
+            },
+            "feedback": {
+              "en": "An intake is not a kind of shooter. It would also inherit every shooter method, which makes no sense for an intake.",
+              "tr": "Intake bir shooter türü değildir. Üstelik tüm shooter metotlarını da devralır; bu bir intake için anlamsızdır."
+            }
+          },
+          {
+            "id": "two-parents",
+            "text": {
+              "en": "Make each class extend both `Mechanism` and another base class with `extends Mechanism, Base`",
+              "tr": "Her sınıfın `extends Mechanism, Base` ile hem `Mechanism`'ı hem başka bir temel sınıfı genişletmesini sağla"
+            },
+            "feedback": {
+              "en": "Java has single inheritance: a class can extend only one class.",
+              "tr": "Java'da tekli kalıtım vardır: bir sınıf yalnızca bir sınıfı genişletebilir."
+            }
+          }
+        ],
+        "correct": [
+          "superclass"
+        ]
+      }
+    }
+  ]
+}

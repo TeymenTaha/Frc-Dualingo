@@ -1,0 +1,356 @@
+{
+  "slug": "java-objects",
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/objectcreation.html",
+      "title": "Creating Objects – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/usingobject.html",
+      "title": "Using Objects – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/specs/jls/se17/html/jls-4.html",
+      "title": "The Java Language Specification, Chapter 4: Types, Values, and Variables (4.3.1 Objects)",
+      "version": "Java SE 17",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html",
+      "title": "The Java Language Specification, Chapter 15: Expressions (15.21.3 Reference Equality Operators)",
+      "version": "Java SE 17",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/NullPointerException.html",
+      "title": "NullPointerException – Java SE 17 API",
+      "version": "Java SE 17",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html",
+      "title": "Primitive Data Types (Default Values) – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A class is only a blueprint. An [[concept:object|object]] is one concrete instance of it, created with `new`:\n\n- `new Motor(1)` reserves memory for a new object, runs the constructor and gives back a **reference** to the object.\n- Every object has **its own copy** of the fields, so two motors can have different speeds.\n- Outside the class you use an object with dot notation: `left.setSpeed(0.5)`.\n\nThe `Motor` class below is plain Java written for this lesson; it is not a real motor controller API.",
+        "tr": "Sınıf yalnızca bir şablondur. [[concept:object|Nesne (object)]] ise onun `new` ile oluşturulan somut bir örneğidir:\n\n- `new Motor(1)` yeni bir nesne için bellek ayırır, constructor'ı çalıştırır ve nesneye bir **referans** döndürür.\n- Her nesnenin field'ların **kendine ait bir kopyası** vardır; bu yüzden iki motorun hızı farklı olabilir.\n- Sınıfın dışında bir nesneyi nokta gösterimiyle kullanırsın: `left.setSpeed(0.5)`.\n\nAşağıdaki `Motor` sınıfı bu ders için yazılmış düz Java'dır; gerçek bir motor sürücüsü API'si değildir."
+      },
+      "code": "public class Motor {\n    private int id;\n    private double speed;\n\n    public Motor(int id) {\n        this.id = id;\n    }\n\n    public void setSpeed(double speed) {\n        this.speed = speed;\n    }\n\n    public double getSpeed() {\n        return speed;\n    }\n}",
+      "image": {
+        "file": "java-objects-class-vs-objects.svg",
+        "alt": {
+          "en": "One class Motor, drawn as a dashed blueprint with the fields int id and double speed. Two arrows labelled new Motor(1) and new Motor(2) lead to two separate Motor objects: the first has id 1 and speed 0.5 and is referenced by the variable left, the second has id 2 and speed -0.5 and is referenced by the variable right. Each object keeps its own field values.",
+          "tr": "Kesik çizgili bir şablon olarak çizilmiş, int id ve double speed field'larına sahip tek bir Motor sınıfı. new Motor(1) ve new Motor(2) etiketli iki ok, iki ayrı Motor nesnesine gidiyor: birincisinin id'si 1, hızı 0.5 ve onu left değişkeni gösteriyor; ikincisinin id'si 2, hızı -0.5 ve onu right değişkeni gösteriyor. Her nesne kendi field değerlerini tutuyor."
+        },
+        "caption": {
+          "en": "One class, two objects: each object has its own fields.",
+          "tr": "Bir sınıf, iki nesne: her nesnenin kendi field'ları var."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "create-and-call",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Create a `Motor` object with ID 1 and set its speed to 0.5.",
+          "tr": "ID'si 1 olan bir `Motor` nesnesi oluştur ve hızını 0.5 yap."
+        },
+        "explanation": {
+          "en": "`new` creates the object and calls the constructor with the argument `1`. A method is called on an object with a dot: `leftMotor.setSpeed(0.5)`.",
+          "tr": "`new` nesneyi oluşturur ve constructor'ı `1` argümanıyla çağırır. Bir nesnenin metodu nokta ile çağrılır: `leftMotor.setSpeed(0.5)`."
+        },
+        "hint": {
+          "en": "Which keyword creates an object?",
+          "tr": "Hangi anahtar kelime nesne oluşturur?"
+        },
+        "code": "Motor leftMotor = {{create}} Motor(1);\nleftMotor{{dot}}setSpeed(0.5);",
+        "bank": [
+          "new",
+          "class",
+          "this",
+          ".",
+          "->",
+          "::"
+        ],
+        "blanks": {
+          "create": [
+            "new"
+          ],
+          "dot": [
+            "."
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "separate-objects",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "What does this print?",
+          "tr": "Bu kod ne yazdırır?"
+        },
+        "explanation": {
+          "en": "`left` and `right` refer to two different objects, each with its own `speed` field. Setting `right` to -0.5 does not touch `left`, which stays 0.5.",
+          "tr": "`left` ve `right` iki farklı nesneyi gösterir; her birinin kendi `speed` field'ı vardır. `right`'ı -0.5 yapmak `left`'e dokunmaz; o 0.5 olarak kalır."
+        },
+        "code": "Motor left = new Motor(1);\nMotor right = new Motor(2);\nleft.setSpeed(0.5);\nright.setSpeed(-0.5);\nSystem.out.println(left.getSpeed());",
+        "options": [
+          {
+            "id": "half",
+            "output": "0.5"
+          },
+          {
+            "id": "minus-half",
+            "output": "-0.5",
+            "feedback": {
+              "en": "Fields are not shared between objects: changing `right` does not change `left`.",
+              "tr": "Field'lar nesneler arasında paylaşılmaz: `right`'ı değiştirmek `left`'i değiştirmez."
+            }
+          },
+          {
+            "id": "zero",
+            "output": "0.0",
+            "feedback": {
+              "en": "`left.setSpeed(0.5)` already stored 0.5 in `left`'s own field.",
+              "tr": "`left.setSpeed(0.5)`, 0.5'i zaten `left`'in kendi field'ına yazdı."
+            }
+          }
+        ],
+        "correct": "half"
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "A variable of a class type does not hold the object itself, only a **reference** to it. So `Motor b = a;` copies the reference, not the object: `a` and `b` now point to the **same** motor, and a change made through `b` is visible through `a`. (Primitive variables such as `int` are different: copying one copies the value.)\n\nFor references, `==` asks \"is this the same object?\", not \"do they contain the same values?\".",
+        "tr": "Sınıf tipindeki bir değişken nesnenin kendisini değil, yalnızca ona bir **referansı** tutar. Bu yüzden `Motor b = a;` nesneyi değil referansı kopyalar: `a` ve `b` artık **aynı** motoru gösterir ve `b` üzerinden yapılan değişiklik `a` üzerinden de görünür. (`int` gibi primitive değişkenler farklıdır: birini kopyalamak değeri kopyalar.)\n\nReferanslarda `==`, \"aynı değerleri mi içeriyorlar?\" diye değil, \"bu aynı nesne mi?\" diye sorar."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "shared-reference",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "Type exactly what this prints.",
+          "tr": "Bu kodun yazdırdığını aynen yaz."
+        },
+        "explanation": {
+          "en": "`Motor b = a;` copies the reference, so `a` and `b` refer to one object. `b.setSpeed(0.8)` changes that object, and `a.getSpeed()` reads the same field: 0.8. A `double` prints with a decimal point.",
+          "tr": "`Motor b = a;` referansı kopyalar; yani `a` ve `b` tek bir nesneyi gösterir. `b.setSpeed(0.8)` o nesneyi değiştirir ve `a.getSpeed()` aynı field'ı okur: 0.8. `double` değerler ondalık noktayla yazdırılır."
+        },
+        "hint": {
+          "en": "How many times is `new` used here?",
+          "tr": "Burada `new` kaç kez kullanılıyor?"
+        },
+        "code": "Motor a = new Motor(1);\nMotor b = a;\nb.setSpeed(0.8);\nSystem.out.println(a.getSpeed());",
+        "accepted": [
+          "0.8"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "reference-equality",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "What does this print?",
+          "tr": "Bu kod ne yazdırır?"
+        },
+        "explanation": {
+          "en": "`x` and `y` were created by two separate `new` expressions, so they are two different objects even though both have ID 3: `x == y` is `false`. `z` holds a copy of `x`'s reference, so `x == z` is `true`.",
+          "tr": "`x` ve `y` iki ayrı `new` ifadesiyle oluşturuldu; ikisinin de ID'si 3 olsa bile iki farklı nesnedir: `x == y` sonucu `false` olur. `z`, `x`'in referansının bir kopyasını tutar; bu yüzden `x == z` sonucu `true` olur."
+        },
+        "code": "Motor x = new Motor(3);\nMotor y = new Motor(3);\nMotor z = x;\nSystem.out.println(x == y);\nSystem.out.println(x == z);",
+        "options": [
+          {
+            "id": "false-true",
+            "output": "false\ntrue"
+          },
+          {
+            "id": "true-true",
+            "output": "true\ntrue",
+            "feedback": {
+              "en": "`==` on references does not compare field values. `x` and `y` are two different objects.",
+              "tr": "Referanslarda `==` field değerlerini karşılaştırmaz. `x` ve `y` iki farklı nesnedir."
+            }
+          },
+          {
+            "id": "true-false",
+            "output": "true\nfalse",
+            "feedback": {
+              "en": "`z = x` makes `z` refer to the very same object as `x`, so `x == z` is true.",
+              "tr": "`z = x`, `z`'nin `x` ile tamamen aynı nesneyi göstermesini sağlar; bu yüzden `x == z` doğrudur."
+            }
+          },
+          {
+            "id": "false-false",
+            "output": "false\nfalse",
+            "feedback": {
+              "en": "`Motor z = x;` copies the reference, not the object, so `x` and `z` are the same object.",
+              "tr": "`Motor z = x;` nesneyi değil referansı kopyalar; yani `x` ve `z` aynı nesnedir."
+            }
+          }
+        ],
+        "correct": "false-true"
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Declaring a variable never creates an object; only `new` does. A field of a class type that is never assigned holds [[concept:null-reference|`null`]], the reference to no object. The code compiles, but calling a method through it throws a `NullPointerException` when that line runs.\n\n(A **local** variable is stricter: reading one that was never assigned does not even compile.)",
+        "tr": "Bir değişkeni tanımlamak asla nesne oluşturmaz; bunu yalnızca `new` yapar. Sınıf tipinde olup hiç atama yapılmamış bir field, hiçbir nesneyi göstermeyen [[concept:null-reference|`null`]] referansını tutar. Kod derlenir; ama onun üzerinden bir metot çağırmak, o satır çalıştığında `NullPointerException` fırlatır.\n\n(**Yerel** değişkenler daha katıdır: hiç değer verilmemiş birini okumak derlenmez bile.)"
+      },
+      "code": "private Motor leftMotor;   // declared, but no object: null"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "declare-not-create-tf",
+        "type": "true-false",
+        "prompt": {
+          "en": "The field declaration `private Motor intakeMotor;` creates a `Motor` object with default values.",
+          "tr": "`private Motor intakeMotor;` field tanımı, varsayılan değerlere sahip bir `Motor` nesnesi oluşturur."
+        },
+        "explanation": {
+          "en": "It only declares a variable that can hold a reference. As a field it starts as `null`; an object exists only after `new Motor(...)` is assigned to it.",
+          "tr": "Bu yalnızca bir referans tutabilen değişkeni tanımlar. Field olarak `null` ile başlar; bir nesne ancak ona `new Motor(...)` atandıktan sonra var olur."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "null-motor",
+        "type": "error-detection",
+        "prompt": {
+          "en": "Calling `stop()` crashes the program with a `NullPointerException`. Which line throws it?",
+          "tr": "`stop()` çağrıldığında program `NullPointerException` ile çöküyor. Bu hatayı hangi satır fırlatıyor?"
+        },
+        "explanation": {
+          "en": "`leftMotor` is declared on line 2 but never given an object, so it is `null`. Line 6 calls a method through `null`, which throws. The fix belongs where the field is set up: `private Motor leftMotor = new Motor(1);` (or assign it in a constructor).",
+          "tr": "`leftMotor` 2. satırda tanımlanmış ama ona hiç nesne verilmemiş; bu yüzden `null`. 6. satır `null` üzerinden metot çağırıyor ve hata fırlatılıyor. Düzeltme field'ın hazırlandığı yerde yapılır: `private Motor leftMotor = new Motor(1);` (ya da bir constructor'da atanır)."
+        },
+        "hint": {
+          "en": "Which field was never given an object with `new`?",
+          "tr": "Hangi field'a hiç `new` ile nesne verilmemiş?"
+        },
+        "code": "public class Drivetrain {\n    private Motor leftMotor;\n    private Motor rightMotor = new Motor(2);\n\n    public void stop() {\n        leftMotor.setSpeed(0.0);\n        rightMotor.setSpeed(0.0);\n    }\n}",
+        "errorLines": [
+          6
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "null",
+              "text": {
+                "en": "`leftMotor` is `null` because no object was ever created for it",
+                "tr": "`leftMotor` `null`, çünkü onun için hiç nesne oluşturulmadı"
+              }
+            },
+            {
+              "id": "zero",
+              "text": {
+                "en": "`setSpeed` cannot accept `0.0`",
+                "tr": "`setSpeed`, `0.0` değerini kabul edemez"
+              },
+              "feedback": {
+                "en": "`0.0` is a normal `double`; the same call on `rightMotor` in line 7 works fine.",
+                "tr": "`0.0` sıradan bir `double`'dır; 7. satırdaki çağrı sorunsuz çalışırdı."
+              }
+            },
+            {
+              "id": "private",
+              "text": {
+                "en": "`stop()` cannot use `private` fields",
+                "tr": "`stop()`, `private` field'ları kullanamaz"
+              },
+              "feedback": {
+                "en": "`stop()` is inside `Drivetrain`, so it may use the class's private fields.",
+                "tr": "`stop()`, `Drivetrain`'in içinde; bu yüzden sınıfın private field'larını kullanabilir."
+              }
+            }
+          ],
+          "correct": "null"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "two-shooter-wheels",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A shooter has a top and a bottom flywheel. They work the same way but need different target speeds. How should you model them?",
+          "tr": "Bir shooter'ın üst ve alt olmak üzere iki volanı (flywheel) var. Aynı şekilde çalışıyorlar ama farklı hedef hızlara ihtiyaçları var. Bunları nasıl modellemelisin?"
+        },
+        "explanation": {
+          "en": "Both wheels share the same fields and behavior, so one class is enough. Two objects created with different constructor arguments each keep their own target speed.",
+          "tr": "İki volan da aynı field'lara ve davranışa sahip; bu yüzden tek bir sınıf yeterli. Farklı constructor argümanlarıyla oluşturulan iki nesnenin her biri kendi hedef hızını tutar."
+        },
+        "options": [
+          {
+            "id": "two-objects",
+            "text": {
+              "en": "One `Flywheel` class and two objects: `new Flywheel(3000.0)` and `new Flywheel(2500.0)`",
+              "tr": "Bir `Flywheel` sınıfı ve iki nesne: `new Flywheel(3000.0)` ve `new Flywheel(2500.0)`"
+            }
+          },
+          {
+            "id": "two-classes",
+            "text": {
+              "en": "Two copied classes, `TopFlywheel` and `BottomFlywheel`",
+              "tr": "Kopyalanmış iki sınıf: `TopFlywheel` ve `BottomFlywheel`"
+            },
+            "feedback": {
+              "en": "Copying a class duplicates code: every fix must then be made twice. Different values belong in different objects, not different classes.",
+              "tr": "Sınıfı kopyalamak kodu çoğaltır: her düzeltmenin iki kez yapılması gerekir. Farklı değerler farklı sınıflara değil, farklı nesnelere aittir."
+            }
+          },
+          {
+            "id": "one-object",
+            "text": {
+              "en": "One object whose target speed is switched back and forth for each wheel",
+              "tr": "Hedef hızı her volan için ileri geri değiştirilen tek bir nesne"
+            },
+            "feedback": {
+              "en": "One object has one set of fields, so it cannot remember two different speeds at the same time.",
+              "tr": "Bir nesnenin tek bir field takımı vardır; aynı anda iki farklı hızı hatırlayamaz."
+            }
+          },
+          {
+            "id": "same-ref",
+            "text": {
+              "en": "`Flywheel top = new Flywheel(3000.0);` and then `Flywheel bottom = top;`",
+              "tr": "`Flywheel top = new Flywheel(3000.0);` ve ardından `Flywheel bottom = top;`"
+            },
+            "feedback": {
+              "en": "`bottom = top` copies the reference: both names point to one object, so changing one wheel's speed changes the other.",
+              "tr": "`bottom = top` referansı kopyalar: iki isim tek bir nesneyi gösterir; bir volanın hızını değiştirmek diğerini de değiştirir."
+            }
+          }
+        ],
+        "correct": [
+          "two-objects"
+        ]
+      }
+    }
+  ]
+}

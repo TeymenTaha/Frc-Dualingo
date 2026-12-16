@@ -1,0 +1,49 @@
+{
+  "slug": "inheritance",
+  "track": "software",
+  "title": {
+    "en": "Inheritance",
+    "tr": "Kalıtım (inheritance)"
+  },
+  "summary": {
+    "en": "A subclass declared with `extends` reuses the fields and methods of its superclass and can add or change behavior.",
+    "tr": "`extends` ile tanımlanan alt sınıf (subclass), üst sınıfının (superclass) field ve metotlarını yeniden kullanır; davranış ekleyebilir ya da değiştirebilir."
+  },
+  "detail": {
+    "en": "`class Arm extends Mechanism` makes `Arm` a subclass of `Mechanism`. It inherits the `public` and `protected` members (and package-private ones in the same package). It does **not** inherit `private` members, but it can use them through inherited public or protected methods. Constructors are not inherited.\n\nJava has **single inheritance**: a class has exactly one direct superclass. A class without `extends` implicitly extends `Object`.",
+    "tr": "`class Arm extends Mechanism`, `Arm`'ı `Mechanism`'ın alt sınıfı yapar. Alt sınıf `public` ve `protected` üyeleri (aynı paketteyse package-private olanları da) devralır. `private` üyeleri **devralmaz**; ama devraldığı public ya da protected metotlar üzerinden onları kullanabilir. Constructor'lar kalıtımla geçmez.\n\nJava'da **tekli kalıtım** vardır: bir sınıfın tam olarak bir doğrudan üst sınıfı olur. `extends` yazılmayan bir sınıf örtük olarak `Object`'i genişletir."
+  },
+  "usage": {
+    "en": "Use inheritance when the subclass really \"is a\" kind of the superclass. In WPILib command-based code (taught in the next stage), your mechanism classes extend a WPILib base class, so this pattern appears in every robot project.",
+    "tr": "Kalıtımı, alt sınıf gerçekten üst sınıfın bir türü olduğunda (\"is a\" ilişkisi) kullan. WPILib command-based kodunda (bir sonraki aşamada anlatılıyor) mekanizma sınıfların bir WPILib temel sınıfını genişletir; bu yüzden bu kalıp her robot projesinde karşına çıkar."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "`Arm` reuses `getName()` from `Mechanism` and adds its own field and method.",
+        "tr": "`Arm`, `Mechanism`'daki `getName()`'i yeniden kullanır ve kendi field'ını ve metodunu ekler."
+      },
+      "code": "public class Arm extends Mechanism {\n    private double angleDegrees;\n\n    public Arm() {\n        super(\"Arm\");\n    }\n\n    public void setAngle(double angleDegrees) {\n        this.angleDegrees = angleDegrees;\n    }\n}"
+    }
+  ],
+  "related": [
+    "class",
+    "super-keyword",
+    "method-overriding",
+    "access-modifier"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html",
+      "title": "Inheritance – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/subsystems.html",
+      "title": "Subsystems – WPILib docs",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

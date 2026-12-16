@@ -1,0 +1,43 @@
+{
+  "slug": "access-modifier",
+  "track": "software",
+  "title": {
+    "en": "Access modifier",
+    "tr": "Erişim belirleyici (access modifier)"
+  },
+  "summary": {
+    "en": "`public`, `protected`, `private` or no modifier: decides which other code may use a class member.",
+    "tr": "`public`, `protected`, `private` ya da belirleyici yok: bir sınıf üyesini hangi kodun kullanabileceğine karar verir."
+  },
+  "detail": {
+    "en": "- `private`: only inside the same class.\n- no modifier (package-private): the same class and the same package.\n- `protected`: also subclasses, even in other packages.\n- `public`: everywhere.\n\nThe Java Tutorials advise using the most restrictive level that makes sense, `private` unless there is a good reason, and avoiding `public` fields except for constants.",
+    "tr": "- `private`: yalnızca aynı sınıfın içinde.\n- belirleyici yok (package-private): aynı sınıf ve aynı paket.\n- `protected`: ayrıca başka paketlerdeki alt sınıflar da.\n- `public`: her yerde.\n\nJava Tutorials, anlamlı olan en kısıtlayıcı seviyenin, iyi bir neden yoksa `private`'ın kullanılmasını ve sabitler dışında `public` field'lardan kaçınılmasını önerir."
+  },
+  "usage": {
+    "en": "Keeping a mechanism's fields `private` and changing them only through methods means invalid values can be checked in one place, and other classes cannot put the mechanism into a strange state.",
+    "tr": "Bir mekanizmanın field'larını `private` tutup yalnızca metotlarla değiştirmek, geçersiz değerlerin tek bir yerde kontrol edilmesini sağlar; başka sınıflar mekanizmayı tuhaf bir duruma sokamaz."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A private field with a public method that guards it.",
+        "tr": "Private bir field ve onu koruyan public bir metot."
+      },
+      "code": "private double speed;\n\npublic void setSpeed(double speed) {\n    if (speed > 1.0) {\n        speed = 1.0;\n    }\n    this.speed = speed;\n}"
+    }
+  ],
+  "related": [
+    "field",
+    "method",
+    "class",
+    "inheritance"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html",
+      "title": "Controlling Access to Members of a Class – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

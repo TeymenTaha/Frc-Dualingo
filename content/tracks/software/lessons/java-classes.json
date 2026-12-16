@@ -1,0 +1,356 @@
+{
+  "slug": "java-classes",
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/classes.html",
+      "title": "Classes – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html",
+      "title": "Defining Methods – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/constructors.html",
+      "title": "Providing Constructors for Your Classes – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/thiskey.html",
+      "title": "Using the this Keyword – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html",
+      "title": "Controlling Access to Members of a Class – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html",
+      "title": "Primitive Data Types (Default Values) – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/2024/docs/yearly-overview/yearly-changelog.html",
+      "title": "New for 2024 – WPILib docs (\"Projects now default to supporting Java 17 features\")",
+      "version": "WPILib 2024",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/latest/docs/yearly-overview/yearly-changelog.html",
+      "title": "New for 2027 – WPILib docs (\"Use Java 25\")",
+      "version": "WPILib 2027 (latest docs)",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A [[concept:class|class]] is a blueprint: it groups the data and the behavior of one idea, such as a shooter, under one name. A class body can contain three kinds of members:\n\n- [[concept:field|Fields]]: variables that store the state, such as `targetRpm`.\n- [[concept:constructor|A constructor]]: code that runs once when a new object is created and gives the fields their starting values.\n- [[concept:method|Methods]]: the actions and questions of the class, such as `enable()` and `getTargetRpm()`.\n\nClass names use UpperCamelCase (`Shooter`); field and method names use lowerCamelCase. WPILib robot projects use Java 17 (the 2027 season moves to Java 25); everything in this stage works the same way in both.",
+        "tr": "[[concept:class|Sınıf (class)]] bir şablondur: bir fikrin, örneğin bir shooter'ın, verisini ve davranışını tek bir isim altında toplar. Sınıf gövdesinde üç tür üye bulunabilir:\n\n- [[concept:field|Field'lar]]: durumu saklayan değişkenler, örneğin `targetRpm`.\n- [[concept:constructor|Constructor]]: yeni bir nesne oluşturulurken bir kez çalışan ve field'lara başlangıç değerlerini veren kod.\n- [[concept:method|Metotlar]]: sınıfın eylemleri ve ona sorulabilecek sorular, örneğin `enable()` ve `getTargetRpm()`.\n\nSınıf isimleri UpperCamelCase (`Shooter`), field ve metot isimleri lowerCamelCase yazılır. WPILib robot projeleri Java 17 kullanır (2027 sezonunda Java 25'e geçiliyor); bu aşamadaki her şey iki sürümde de aynı şekilde çalışır."
+      },
+      "code": "public class Shooter {\n    private double targetRpm;\n    private boolean enabled;\n\n    public Shooter(double targetRpm) {\n        this.targetRpm = targetRpm;\n        this.enabled = false;\n    }\n\n    public void enable() {\n        enabled = true;\n    }\n\n    public double getTargetRpm() {\n        return targetRpm;\n    }\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "class-parts",
+        "type": "fill-blanks",
+        "prompt": {
+          "en": "Complete the sentence about the parts of a class.",
+          "tr": "Sınıfın parçalarıyla ilgili cümleyi tamamla."
+        },
+        "explanation": {
+          "en": "Fields store state, methods define behavior, and the constructor runs once to set up each new object.",
+          "tr": "Field'lar durumu saklar, metotlar davranışı tanımlar, constructor ise her yeni nesneyi hazırlamak için bir kez çalışır."
+        },
+        "hint": {
+          "en": "Which member runs only when a new object is made?",
+          "tr": "Hangi üye yalnızca yeni bir nesne yapılırken çalışır?"
+        },
+        "text": {
+          "en": "In `Shooter`, `targetRpm` is a {{state}}, `enable()` is a {{behavior}}, and `Shooter(double targetRpm)` is the {{setup}}.",
+          "tr": "`Shooter` sınıfında `targetRpm` bir {{state}} örneği, `enable()` bir {{behavior}} örneği, `Shooter(double targetRpm)` ise bir {{setup}} örneğidir."
+        },
+        "bank": [
+          {
+            "id": "field",
+            "text": {
+              "en": "field",
+              "tr": "field"
+            }
+          },
+          {
+            "id": "method",
+            "text": {
+              "en": "method",
+              "tr": "metot"
+            }
+          },
+          {
+            "id": "constructor",
+            "text": {
+              "en": "constructor",
+              "tr": "constructor"
+            }
+          },
+          {
+            "id": "object",
+            "text": {
+              "en": "object",
+              "tr": "nesne"
+            }
+          }
+        ],
+        "blanks": {
+          "state": [
+            "field"
+          ],
+          "behavior": [
+            "method"
+          ],
+          "setup": [
+            "constructor"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "A method declaration has a **return type**, a name, parameters in parentheses and a body. `void` means it returns nothing; any other return type means the method must `return` a value of that type.\n\nA constructor looks like a method, but it has the **same name as the class** and **no return type, not even `void`**. It runs when `new` creates an object. If a class declares no constructor, the compiler adds a no-argument default constructor.",
+        "tr": "Metot tanımında bir **dönüş tipi**, bir isim, parantez içinde parametreler ve bir gövde bulunur. `void`, hiçbir şey döndürmediği anlamına gelir; başka bir dönüş tipi varsa metot o tipte bir değeri `return` ile döndürmek zorundadır.\n\nConstructor bir metoda benzer; ama **sınıfla aynı adı** taşır ve **dönüş tipi yoktur, `void` bile yazılmaz**. `new` bir nesne oluşturduğunda çalışır. Bir sınıf hiç constructor tanımlamazsa derleyici parametresiz bir varsayılan constructor ekler."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "constructor-void-tf",
+        "type": "true-false",
+        "prompt": {
+          "en": "A constructor must be declared with `void` because it does not return anything.",
+          "tr": "Constructor hiçbir şey döndürmediği için `void` ile tanımlanmak zorundadır."
+        },
+        "explanation": {
+          "en": "A constructor has no return type at all. If you write `public void Shooter(...)`, Java treats it as an ordinary method that happens to have the class name, and it does not run on `new`.",
+          "tr": "Constructor'ın hiç dönüş tipi yoktur. `public void Shooter(...)` yazarsan Java onu, adı sınıfla aynı olan sıradan bir metot olarak görür ve `new` ile çalışmaz."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "complete-intake",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Complete the `Intake` class: a constructor that stores the speed and a method that returns it.",
+          "tr": "`Intake` sınıfını tamamla: hızı saklayan bir constructor ve onu döndüren bir metot."
+        },
+        "explanation": {
+          "en": "A class starts with `class`. The constructor uses the class name `Intake`. `this.speed` is the field, `speed` alone is the parameter. `getSpeed()` returns a `double`, so its return type is `double`, not `void`.",
+          "tr": "Sınıf `class` ile başlar. Constructor, sınıfın adı olan `Intake`'i kullanır. `this.speed` field'dır, yalın `speed` ise parametredir. `getSpeed()` bir `double` döndürür; bu yüzden dönüş tipi `void` değil `double`'dır."
+        },
+        "hint": {
+          "en": "A constructor's name is not a free choice.",
+          "tr": "Constructor'ın adı serbestçe seçilmez."
+        },
+        "code": "public {{kw}} Intake {\n    private double speed;\n\n    public {{ctor}}(double speed) {\n        {{self}}.speed = speed;\n    }\n\n    public {{ret}} getSpeed() {\n        return speed;\n    }\n}",
+        "bank": [
+          "class",
+          "object",
+          "Intake",
+          "intake",
+          "this",
+          "new",
+          "double",
+          "void"
+        ],
+        "blanks": {
+          "kw": [
+            "class"
+          ],
+          "ctor": [
+            "Intake"
+          ],
+          "self": [
+            "this"
+          ],
+          "ret": [
+            "double"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Inside a constructor or method, [[concept:this-keyword|`this`]] means the current object. When a parameter has the same name as a field, the parameter **hides** the field: `speed` is the parameter, `this.speed` is the field.\n\n[[concept:access-modifier|Access modifiers]] decide who may use a member: `private` (only this class), no modifier (same package), `protected` (also subclasses) and `public` (everyone). The Java Tutorials recommend `private` unless you have a good reason, and no `public` fields except constants. Other classes then change the state only through methods, which can check the values.",
+        "tr": "Bir constructor ya da metodun içinde [[concept:this-keyword|`this`]], o anki nesne demektir. Bir parametre bir field ile aynı adı taşıyorsa parametre field'ı **gizler**: `speed` parametredir, `this.speed` ise field'dır.\n\n[[concept:access-modifier|Erişim belirleyiciler]] bir üyeyi kimin kullanabileceğine karar verir: `private` (yalnızca bu sınıf), belirleyici yok (aynı paket), `protected` (alt sınıflar da) ve `public` (herkes). Java Tutorials, iyi bir neden yoksa `private` kullanılmasını ve sabitler dışında `public` field olmamasını önerir. Böylece diğer sınıflar durumu yalnızca değerleri kontrol edebilen metotlar üzerinden değiştirir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "order-clamp",
+        "type": "code-ordering",
+        "prompt": {
+          "en": "Order the lines of a method that limits a requested speed to the `maxSpeed` field.",
+          "tr": "İstenen hızı `maxSpeed` field'ı ile sınırlayan metodun satırlarını sırala."
+        },
+        "explanation": {
+          "en": "The method header comes first. If the request is too high, the method returns `maxSpeed` right away; otherwise execution reaches the last `return speed;`. Every `{` is closed by a `}` at the same indentation.",
+          "tr": "Önce metodun başlığı gelir. İstek çok yüksekse metot hemen `maxSpeed` döndürür; değilse çalışma son `return speed;` satırına ulaşır. Her `{`, aynı girintideki bir `}` ile kapanır."
+        },
+        "hint": {
+          "en": "Use the indentation to see which lines are inside the `if`.",
+          "tr": "Hangi satırların `if` içinde olduğunu girintilerden anla."
+        },
+        "lines": [
+          "public double clampSpeed(double speed) {",
+          "    if (speed > maxSpeed) {",
+          "        return maxSpeed;",
+          "    }",
+          "    return speed;",
+          "}"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "shadowed-field",
+        "type": "error-detection",
+        "prompt": {
+          "en": "This class compiles, but `getMaxHeight()` always returns `0.0`. Find the faulty line.",
+          "tr": "Bu sınıf derleniyor ama `getMaxHeight()` her zaman `0.0` döndürüyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "Inside the constructor, `maxHeight` means the parameter, which hides the field. `maxHeight = maxHeight;` assigns the parameter to itself, so the field keeps its default `0.0`. Write `this.maxHeight = maxHeight;`.",
+          "tr": "Constructor'ın içinde `maxHeight`, field'ı gizleyen parametre demektir. `maxHeight = maxHeight;` parametreyi kendisine atar; field varsayılan değeri olan `0.0`'da kalır. Doğrusu `this.maxHeight = maxHeight;`."
+        },
+        "hint": {
+          "en": "Inside the constructor, which `maxHeight` does each side of `=` mean?",
+          "tr": "Constructor'ın içinde `=` işaretinin iki yanındaki `maxHeight` hangisini ifade ediyor?"
+        },
+        "code": "public class Elevator {\n    private double maxHeight;\n\n    public Elevator(double maxHeight) {\n        maxHeight = maxHeight;\n    }\n\n    public double getMaxHeight() {\n        return maxHeight;\n    }\n}",
+        "errorLines": [
+          5
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "shadow",
+              "text": {
+                "en": "The parameter hides the field, so the field is never assigned; `this.` is missing",
+                "tr": "Parametre field'ı gizliyor, bu yüzden field'a hiç atama yapılmıyor; `this.` eksik"
+              }
+            },
+            {
+              "id": "private",
+              "text": {
+                "en": "A `private` field cannot be changed in the constructor",
+                "tr": "`private` bir field constructor'da değiştirilemez"
+              },
+              "feedback": {
+                "en": "`private` only stops other classes. Code inside `Elevator`, including its constructor, can change the field.",
+                "tr": "`private` yalnızca diğer sınıfları engeller. `Elevator` içindeki kod, constructor'ı da dahil, field'ı değiştirebilir."
+              }
+            },
+            {
+              "id": "void",
+              "text": {
+                "en": "The constructor needs the return type `void`",
+                "tr": "Constructor'ın dönüş tipi `void` olmalı"
+              },
+              "feedback": {
+                "en": "Constructors have no return type. With `void` it would become a normal method and would not run on `new`.",
+                "tr": "Constructor'ların dönüş tipi yoktur. `void` yazılırsa sıradan bir metot olur ve `new` ile çalışmaz."
+              }
+            },
+            {
+              "id": "return",
+              "text": {
+                "en": "`getMaxHeight()` should return `this.maxHeight`",
+                "tr": "`getMaxHeight()`, `this.maxHeight` döndürmeli"
+              },
+              "feedback": {
+                "en": "In `getMaxHeight()` there is no parameter called `maxHeight`, so `maxHeight` already means the field. The value is lost earlier.",
+                "tr": "`getMaxHeight()` içinde `maxHeight` adlı bir parametre yok; yani `maxHeight` zaten field'ı ifade ediyor. Değer daha önce kayboluyor."
+              }
+            }
+          ],
+          "correct": "shadow"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "private-design",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Why is `targetRpm` in `Shooter` declared `private` and changed only through methods?",
+          "tr": "`Shooter` sınıfındaki `targetRpm` neden `private` tanımlanıp yalnızca metotlarla değiştiriliyor?"
+        },
+        "explanation": {
+          "en": "Keeping fields `private` means every change goes through the class's own methods, where values can be checked, and the class can change how it stores data without breaking other code. This is the advice of the Java Tutorials.",
+          "tr": "Field'ları `private` tutmak, her değişikliğin değerlerin kontrol edilebildiği sınıf metotlarından geçmesini sağlar; sınıf, veriyi nasıl sakladığını diğer kodu bozmadan değiştirebilir. Java Tutorials'ın önerisi de budur."
+        },
+        "options": [
+          {
+            "id": "control",
+            "text": {
+              "en": "So other classes cannot set it to an invalid value directly; changes go through code the class controls",
+              "tr": "Diğer sınıflar onu doğrudan geçersiz bir değere ayarlayamasın; değişiklikler sınıfın kontrol ettiği koddan geçsin diye"
+            }
+          },
+          {
+            "id": "speed",
+            "text": {
+              "en": "Because `private` fields make the program run faster",
+              "tr": "`private` field'lar programı daha hızlı çalıştırdığı için"
+            },
+            "feedback": {
+              "en": "Access modifiers are about who may use a member, not about speed.",
+              "tr": "Erişim belirleyiciler hızla değil, bir üyeyi kimin kullanabileceğiyle ilgilidir."
+            }
+          },
+          {
+            "id": "required",
+            "text": {
+              "en": "Because Java does not compile `public` fields",
+              "tr": "Java `public` field'ları derlemediği için"
+            },
+            "feedback": {
+              "en": "`public` fields compile; they are just discouraged except for constants.",
+              "tr": "`public` field'lar derlenir; yalnızca sabitler dışında önerilmez."
+            }
+          },
+          {
+            "id": "hidden",
+            "text": {
+              "en": "So that even the methods of `Shooter` cannot read it",
+              "tr": "`Shooter`'ın kendi metotları bile onu okuyamasın diye"
+            },
+            "feedback": {
+              "en": "`private` members are fully usable inside their own class; only other classes are blocked.",
+              "tr": "`private` üyeler kendi sınıflarının içinde tamamen kullanılabilir; yalnızca diğer sınıflar engellenir."
+            }
+          }
+        ],
+        "correct": [
+          "control"
+        ]
+      }
+    }
+  ]
+}

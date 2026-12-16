@@ -1,0 +1,43 @@
+{
+  "slug": "class",
+  "track": "software",
+  "title": {
+    "en": "Class",
+    "tr": "Sınıf (class)"
+  },
+  "summary": {
+    "en": "A blueprint that groups data (fields) and behavior (methods) under one name, such as `Shooter` or `Drivetrain`.",
+    "tr": "Veriyi (field) ve davranışı (method) tek bir isim altında toplayan şablon; `Shooter` ya da `Drivetrain` gibi."
+  },
+  "detail": {
+    "en": "A class declaration starts with `class` and a name, followed by a body in braces. The body can contain **fields** (the state of each object), **constructors** (which set up a new object) and **methods** (what the object can do).\n\nA class is only a description. The actual things that exist while the program runs are **objects** created from it with `new`.",
+    "tr": "Sınıf tanımı `class` anahtar kelimesi ve bir isimle başlar, ardından süslü parantez içinde gövdesi gelir. Gövdede **field**'lar (her nesnenin durumu), **constructor**'lar (yeni nesneyi hazırlar) ve **method**'lar (nesnenin yapabildikleri) bulunabilir.\n\nSınıf yalnızca bir tariftir. Program çalışırken gerçekten var olan şeyler, ondan `new` ile oluşturulan **nesneler**dir."
+  },
+  "usage": {
+    "en": "Robot code is organized into classes: one class per mechanism or idea keeps related data and behavior together. Class names use UpperCamelCase (`Shooter`, `Drivetrain`).",
+    "tr": "Robot kodu sınıflara bölünür: her mekanizma ya da fikir için bir sınıf, ilgili veriyi ve davranışı bir arada tutar. Sınıf isimleri UpperCamelCase yazılır (`Shooter`, `Drivetrain`)."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A class with one field, a constructor and a method.",
+        "tr": "Bir field, bir constructor ve bir method içeren sınıf."
+      },
+      "code": "public class Shooter {\n    private double targetRpm;\n\n    public Shooter(double targetRpm) {\n        this.targetRpm = targetRpm;\n    }\n\n    public double getTargetRpm() {\n        return targetRpm;\n    }\n}"
+    }
+  ],
+  "related": [
+    "object",
+    "field",
+    "method",
+    "constructor"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/classes.html",
+      "title": "Classes – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

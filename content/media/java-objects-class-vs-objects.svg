@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" font-family="Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="700" height="300" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <!-- class (blueprint) -->
+  <rect x="20" y="90" width="170" height="120" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="105" y="118" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e3a8a">class Motor</text>
+  <line x1="30" y1="130" x2="180" y2="130" stroke="#1d4ed8" stroke-width="1"/>
+  <text x="38" y="156" font-size="15" font-family="Courier New, monospace" fill="#1e293b">int id</text>
+  <text x="38" y="180" font-size="15" font-family="Courier New, monospace" fill="#1e293b">double speed</text>
+  <!-- arrows: new -->
+  <line x1="190" y1="130" x2="398" y2="68" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="190" y1="170" x2="398" y2="232" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="270" y="82" text-anchor="middle" font-size="15" font-family="Courier New, monospace" fill="#334155">new Motor(1)</text>
+  <text x="270" y="232" text-anchor="middle" font-size="15" font-family="Courier New, monospace" fill="#334155">new Motor(2)</text>
+  <!-- object 1 -->
+  <rect x="400" y="20" width="160" height="96" rx="4" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+  <text x="480" y="44" text-anchor="middle" font-size="16" font-weight="bold" fill="#065f46">Motor</text>
+  <line x1="410" y1="54" x2="550" y2="54" stroke="#047857" stroke-width="1"/>
+  <text x="416" y="78" font-size="15" font-family="Courier New, monospace" fill="#1e293b">id = 1</text>
+  <text x="416" y="102" font-size="15" font-family="Courier New, monospace" fill="#1e293b">speed = 0.5</text>
+  <!-- object 2 -->
+  <rect x="400" y="184" width="160" height="96" rx="4" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+  <text x="480" y="208" text-anchor="middle" font-size="16" font-weight="bold" fill="#065f46">Motor</text>
+  <line x1="410" y1="218" x2="550" y2="218" stroke="#047857" stroke-width="1"/>
+  <text x="416" y="242" font-size="15" font-family="Courier New, monospace" fill="#1e293b">id = 2</text>
+  <text x="416" y="266" font-size="15" font-family="Courier New, monospace" fill="#1e293b">speed = -0.5</text>
+  <!-- reference variables -->
+  <text x="688" y="72" text-anchor="end" font-size="15" font-family="Courier New, monospace" font-weight="bold" fill="#7c2d12">left</text>
+  <line x1="636" y1="66" x2="564" y2="66" stroke="#7c2d12" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="688" y="236" text-anchor="end" font-size="15" font-family="Courier New, monospace" font-weight="bold" fill="#7c2d12">right</text>
+  <line x1="636" y1="230" x2="564" y2="230" stroke="#7c2d12" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

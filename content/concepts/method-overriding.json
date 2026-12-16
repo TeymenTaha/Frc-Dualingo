@@ -1,0 +1,54 @@
+{
+  "slug": "method-overriding",
+  "track": "software",
+  "title": {
+    "en": "Method overriding",
+    "tr": "Metodu yeniden tanımlama (overriding)"
+  },
+  "summary": {
+    "en": "A subclass replaces an inherited instance method by declaring one with the same name, parameters and return type.",
+    "tr": "Alt sınıf, aynı isim, parametreler ve dönüş tipiyle bir metot tanımlayarak devraldığı bir nesne metodunun yerine geçer."
+  },
+  "detail": {
+    "en": "Put `@Override` above the method: if it does not actually override a superclass method (a typo or a different parameter list), the compiler reports an error instead of silently creating a new method.\n\nThe overriding method may allow more access but not less (a `public` method cannot become `private`). Java calls the version that belongs to the **object**, not to the variable's type: `Mechanism m = new Arm(); m.status();` runs `Arm`'s `status()`.",
+    "tr": "Metodun üstüne `@Override` yaz: metot aslında bir üst sınıf metodunu yeniden tanımlamıyorsa (yazım hatası ya da farklı parametre listesi), derleyici sessizce yeni bir metot oluşturmak yerine hata verir.\n\nYeniden tanımlayan metot daha fazla erişime izin verebilir ama daha azına izin veremez (`public` bir metot `private` olamaz). Java, değişkenin tipine değil **nesneye** ait sürümü çağırır: `Mechanism m = new Arm(); m.status();`, `Arm`'ın `status()` metodunu çalıştırır."
+  },
+  "usage": {
+    "en": "In WPILib (next stage) you override methods of WPILib base classes to plug your own code into the robot program, always with `@Override`.",
+    "tr": "WPILib'de (bir sonraki aşama) kendi kodunu robot programına bağlamak için WPILib temel sınıflarının metotlarını, her zaman `@Override` ile, yeniden tanımlarsın."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "`Arm` overrides `status()` and reuses the parent version with `super`.",
+        "tr": "`Arm`, `status()`'u yeniden tanımlar ve üst sınıf sürümünü `super` ile kullanır."
+      },
+      "code": "@Override\npublic String status() {\n    return super.status() + \", angle \" + angleDegrees;\n}"
+    }
+  ],
+  "related": [
+    "inheritance",
+    "super-keyword",
+    "method"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/IandI/override.html",
+      "title": "Overriding and Hiding Methods – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html",
+      "title": "Polymorphism – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/subsystems.html",
+      "title": "Subsystems – WPILib docs",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "constructor",
+  "track": "software",
+  "title": {
+    "en": "Constructor",
+    "tr": "Constructor (yapıcı)"
+  },
+  "summary": {
+    "en": "Special code that runs when `new` creates an object; it has the same name as the class and no return type.",
+    "tr": "`new` bir nesne oluşturduğunda çalışan özel kod; sınıfla aynı adı taşır ve dönüş tipi yoktur."
+  },
+  "detail": {
+    "en": "A constructor looks like a method, but it uses the class name and has **no return type, not even `void`**. Its job is to give the new object's fields their starting values, often from parameters.\n\nIf a class declares no constructor at all, the compiler adds a no-argument **default constructor**. Constructors are not inherited; a subclass constructor calls a superclass constructor with `super(...)`.",
+    "tr": "Constructor bir metoda benzer; ama sınıfın adını kullanır ve **dönüş tipi yoktur, `void` bile yazılmaz**. Görevi, yeni nesnenin field'larına başlangıç değerlerini, çoğu zaman parametrelerden, vermektir.\n\nBir sınıf hiç constructor tanımlamazsa derleyici parametresiz bir **varsayılan constructor** ekler. Constructor'lar kalıtımla aktarılmaz; alt sınıfın constructor'ı üst sınıfınkini `super(...)` ile çağırır."
+  },
+  "usage": {
+    "en": "Mechanism classes take their configuration in the constructor (for example a CAN ID or a target speed), so every object is ready to use as soon as it is created.",
+    "tr": "Mekanizma sınıfları ayarlarını constructor'da alır (örneğin bir CAN ID ya da hedef hız); böylece her nesne oluşturulduğu anda kullanıma hazır olur."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A constructor that copies its parameter into a field.",
+        "tr": "Parametresini bir field'a kopyalayan constructor."
+      },
+      "code": "public Shooter(double targetRpm) {\n    this.targetRpm = targetRpm;\n}\n\n// usage\nShooter shooter = new Shooter(3000.0);"
+    }
+  ],
+  "related": [
+    "class",
+    "object",
+    "this-keyword",
+    "super-keyword"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/constructors.html",
+      "title": "Providing Constructors for Your Classes – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/objectcreation.html",
+      "title": "Creating Objects – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

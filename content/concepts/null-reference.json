@@ -1,0 +1,60 @@
+{
+  "slug": "null-reference",
+  "track": "software",
+  "title": {
+    "en": "`null` reference",
+    "tr": "`null` referansı"
+  },
+  "summary": {
+    "en": "`null` is the special reference value that refers to no object; using it like an object throws a `NullPointerException`.",
+    "tr": "`null`, hiçbir nesneyi göstermeyen özel referans değeridir; onu bir nesne gibi kullanmak `NullPointerException` fırlatır."
+  },
+  "detail": {
+    "en": "A field of a class type that was never assigned holds `null` by default. The code still compiles, but calling a method or reading a field through it (`leftMotor.setSpeed(0.0)`) throws a `NullPointerException` at runtime.\n\nYou can also drop a reference on purpose by assigning `null`. Declaring a variable never creates an object; only `new` does.",
+    "tr": "Hiç atama yapılmamış sınıf tipindeki bir field varsayılan olarak `null` tutar. Kod yine derlenir; ama onun üzerinden bir metot çağırmak ya da bir field okumak (`leftMotor.setSpeed(0.0)`) çalışma anında `NullPointerException` fırlatır.\n\nBir referansı bilerek `null` atayarak da bırakabilirsin. Bir değişkeni tanımlamak asla nesne oluşturmaz; bunu yalnızca `new` yapar."
+  },
+  "usage": {
+    "en": "A forgotten `new` for a motor or sensor object is a common reason robot code crashes as soon as it starts. Create every object a class needs in its declaration or constructor.",
+    "tr": "Bir motor ya da sensör nesnesi için unutulan `new`, robot kodunun açılır açılmaz çökmesinin yaygın nedenlerindendir. Bir sınıfın ihtiyaç duyduğu her nesneyi tanımında ya da constructor'ında oluştur."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "`leftMotor` was declared but never created, so it is `null`.",
+        "tr": "`leftMotor` tanımlanmış ama hiç oluşturulmamış; bu yüzden `null`."
+      },
+      "code": "private Motor leftMotor;               // null\nprivate Motor rightMotor = new Motor(2);\n\nleftMotor.setSpeed(0.0);  // NullPointerException"
+    }
+  ],
+  "related": [
+    "object",
+    "field",
+    "constructor"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/specs/jls/se17/html/jls-4.html",
+      "title": "The Java Language Specification, Chapter 4: Types, Values, and Variables (4.3.1 Objects)",
+      "version": "Java SE 17",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/NullPointerException.html",
+      "title": "NullPointerException – Java SE 17 API",
+      "version": "Java SE 17",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/objectcreation.html",
+      "title": "Creating Objects – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html",
+      "title": "Primitive Data Types (Default Values) – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

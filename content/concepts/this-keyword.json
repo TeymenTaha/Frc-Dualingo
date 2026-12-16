@@ -1,0 +1,42 @@
+{
+  "slug": "this-keyword",
+  "track": "software",
+  "title": {
+    "en": "`this`",
+    "tr": "`this`"
+  },
+  "summary": {
+    "en": "Inside a constructor or instance method, `this` refers to the current object.",
+    "tr": "Bir constructor ya da nesne metodu içinde `this`, o anki nesneyi gösterir."
+  },
+  "detail": {
+    "en": "The most common use is when a parameter has the same name as a field. The parameter **shadows** the field, so a plain `speed` means the parameter, and `this.speed` means the field.\n\nWriting `speed = speed;` assigns the parameter to itself: it compiles, but the field never changes.",
+    "tr": "En yaygın kullanımı, bir parametrenin bir field ile aynı adı taşıdığı durumdur. Parametre field'ı **gölgeler (shadowing)**; yani yalın `speed` parametreyi, `this.speed` ise field'ı ifade eder.\n\n`speed = speed;` yazmak parametreyi kendisine atar: kod derlenir ama field hiç değişmez."
+  },
+  "usage": {
+    "en": "Constructors and setters in robot code very often use the same name for parameter and field, so `this.` appears everywhere. Forgetting it is a classic bug that leaves a field at its default value.",
+    "tr": "Robot kodundaki constructor ve setter'larda parametre ile field çoğu zaman aynı adı taşır; bu yüzden `this.` her yerde karşına çıkar. Onu unutmak, bir field'ı varsayılan değerinde bırakan klasik bir hatadır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "`this.maxHeight` is the field, `maxHeight` is the parameter.",
+        "tr": "`this.maxHeight` field'dır, `maxHeight` parametredir."
+      },
+      "code": "public Elevator(double maxHeight) {\n    this.maxHeight = maxHeight;\n}"
+    }
+  ],
+  "related": [
+    "field",
+    "constructor",
+    "super-keyword"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/thiskey.html",
+      "title": "Using the this Keyword – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

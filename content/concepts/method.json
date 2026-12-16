@@ -1,0 +1,55 @@
+{
+  "slug": "method",
+  "track": "software",
+  "title": {
+    "en": "Method",
+    "tr": "Metot (method)"
+  },
+  "summary": {
+    "en": "A named block of code inside a class that defines a behavior; it can take parameters and return a value.",
+    "tr": "Sınıfın içinde bir davranışı tanımlayan isimli kod bloğu; parametre alabilir ve değer döndürebilir."
+  },
+  "detail": {
+    "en": "A method declaration has a return type, a name, a parameter list in parentheses and a body. `void` means the method returns nothing; otherwise it must end with `return` and a value of the declared type.\n\nCode outside the class calls a method with dot notation: `shooter.enable()`. Inside the class, other members can be used by their simple names.",
+    "tr": "Metot tanımında bir dönüş tipi, bir isim, parantez içinde parametre listesi ve bir gövde bulunur. `void`, metodun hiçbir şey döndürmediği anlamına gelir; aksi hâlde `return` ile tanımlanan tipte bir değer döndürmesi gerekir.\n\nSınıfın dışındaki kod bir metodu nokta gösterimiyle çağırır: `shooter.enable()`. Sınıfın içinde diğer üyeler doğrudan isimleriyle kullanılabilir."
+  },
+  "usage": {
+    "en": "Methods are the actions of a mechanism (`enable()`, `stop()`) and the questions you can ask it (`getTargetRpm()`, `isEnabled()`). Method names are verbs in lowerCamelCase.",
+    "tr": "Metotlar bir mekanizmanın eylemleri (`enable()`, `stop()`) ve ona sorulabilecek sorulardır (`getTargetRpm()`, `isEnabled()`). Metot isimleri lowerCamelCase yazılan fiillerdir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A `void` method and a method that returns a `double`.",
+        "tr": "`void` bir metot ve `double` döndüren bir metot."
+      },
+      "code": "public void enable() {\n    enabled = true;\n}\n\npublic double getTargetRpm() {\n    return targetRpm;\n}"
+    }
+  ],
+  "related": [
+    "class",
+    "field",
+    "object",
+    "method-overriding"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html",
+      "title": "Defining Methods – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/classes.html",
+      "title": "Classes – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/usingobject.html",
+      "title": "Using Objects – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

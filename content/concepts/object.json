@@ -1,0 +1,55 @@
+{
+  "slug": "object",
+  "track": "software",
+  "title": {
+    "en": "Object",
+    "tr": "Nesne (object)"
+  },
+  "summary": {
+    "en": "One concrete instance of a class, created with `new`. Every object has its own copy of the class's fields.",
+    "tr": "Bir sınıfın `new` ile oluşturulmuş somut bir örneği (instance). Her nesnenin, sınıfın field'larının kendine ait bir kopyası vardır."
+  },
+  "detail": {
+    "en": "`new Motor(1)` allocates memory for a new object, runs the constructor and returns a **reference** to the object. A variable of a class type stores that reference, not the object itself.\n\nSo `Motor b = a;` does not copy the object: `a` and `b` now refer to the **same** object, and a change made through `b` is visible through `a`. For references, `==` checks whether both sides refer to the same object.",
+    "tr": "`new Motor(1)` yeni bir nesne için bellek ayırır, constructor'ı çalıştırır ve nesneye bir **referans** döndürür. Sınıf tipindeki bir değişken nesnenin kendisini değil, bu referansı saklar.\n\nBu yüzden `Motor b = a;` nesneyi kopyalamaz: `a` ve `b` artık **aynı** nesneyi gösterir ve `b` üzerinden yapılan bir değişiklik `a` üzerinden de görünür. Referanslarda `==`, iki tarafın aynı nesneyi gösterip göstermediğini kontrol eder."
+  },
+  "usage": {
+    "en": "A robot usually has several objects of the same class, such as a left and a right drive motor. Each one keeps its own state, so one class definition serves every copy of a mechanism.",
+    "tr": "Bir robotta genellikle aynı sınıftan birkaç nesne olur; örneğin sol ve sağ sürüş motoru. Her biri kendi durumunu tutar; böylece tek bir sınıf tanımı mekanizmanın tüm kopyalarına hizmet eder."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Two objects of the same class, each with its own field values.",
+        "tr": "Aynı sınıftan, her biri kendi field değerlerine sahip iki nesne."
+      },
+      "code": "Motor left = new Motor(1);\nMotor right = new Motor(2);\nleft.setSpeed(0.5);\nright.setSpeed(-0.5);"
+    }
+  ],
+  "related": [
+    "class",
+    "constructor",
+    "null-reference",
+    "method"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/objectcreation.html",
+      "title": "Creating Objects – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/usingobject.html",
+      "title": "Using Objects – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/specs/jls/se17/html/jls-4.html",
+      "title": "The Java Language Specification, Chapter 4: Types, Values, and Variables (4.3.1 Objects)",
+      "version": "Java SE 17",
+      "accessed": "2026-12-16"
+    }
+  ]
+}
