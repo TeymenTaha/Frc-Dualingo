@@ -1,7 +1,7 @@
 import type { ExerciseAnswer, LessonBlockDto } from '@frc/shared';
 import { useState } from 'react';
-import { CodeBlock } from '../../components/content/CodeBlock.tsx';
 import { Markdown } from '../../components/content/Markdown.tsx';
+import { TextBlockView } from '../../components/content/TextBlockView.tsx';
 import { useLocalized } from '../../i18n/useLocalized.ts';
 import { useTranslation } from '../../i18n/useTranslation.ts';
 import { ExerciseRenderer } from '../exercises/ExerciseRenderer.tsx';
@@ -23,8 +23,7 @@ export function LessonStep({ block, checked, onAnswerChange }: LessonStepProps) 
   if (block.kind === 'text') {
     return (
       <article className={styles.step}>
-        <Markdown source={localized(block.body)} />
-        {block.code && <CodeBlock code={block.code} />}
+        <TextBlockView block={block} text={localized} />
       </article>
     );
   }

@@ -22,7 +22,8 @@ import {
   type RequestRateLimits,
 } from './plugins/requestRateLimit.ts';
 import { registerSecurityHeaders } from './plugins/securityHeaders.ts';
-import { registerWebApp } from './plugins/webApp.ts';
+import { registerMedia, registerWebApp } from './plugins/webApp.ts';
+import { DEFAULT_CONTENT_DIR } from './modules/content/contentDir.ts';
 
 export interface AppDependencies {
   env: Env;
@@ -75,6 +76,7 @@ export function buildApp({
     { prefix: '/api' },
   );
 
+  registerMedia(app, env.CONTENT_DIR ?? DEFAULT_CONTENT_DIR);
   if (env.WEB_DIST_DIR) registerWebApp(app, env.WEB_DIST_DIR);
 
   return app;

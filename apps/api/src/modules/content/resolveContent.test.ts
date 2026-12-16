@@ -113,3 +113,25 @@ describe('concepts', () => {
     );
   });
 });
+
+describe('lesson images', () => {
+  function withImage(file: string): ContentBundle {
+    const bundle = contentFixture();
+    const intro = bundle.tracks[0]?.lessons[0]?.blocks[0];
+    if (intro?.kind !== 'text') throw new Error('fixture changed');
+    intro.image = { file, alt: { en: 'A battery', tr: 'Bir akü' }, credit: 'Drawn for FRC Learn' };
+    return bundle;
+  }
+
+  it('accepts images that exist in media/ and keeps their versions', () => {
+    const bundle = withImage('battery.svg');
+    bundle.media.set('battery.svg', 'abc123');
+    expect(resolveContent(bundle).media.get('battery.svg')).toBe('abc123');
+  });
+
+  it('reports images missing from media/', () => {
+    expect(problemsOf(withImage('missing.svg'))).toContain(
+      'Lesson "b-1" shows image "missing.svg" but media/ has no such file',
+    );
+  });
+});

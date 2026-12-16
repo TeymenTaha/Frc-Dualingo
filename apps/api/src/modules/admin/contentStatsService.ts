@@ -11,7 +11,7 @@ import type {
 import { Prisma } from '../../generated/prisma/client.ts';
 import type { Db } from '../../lib/db.ts';
 import { AppError } from '../../lib/errors.ts';
-import { storedLessonBodySchema } from '../content/storedLesson.ts';
+import { storedLessonBodySchema, toTextBlockDto } from '../content/storedLesson.ts';
 
 const text = (value: Prisma.JsonValue) => value as unknown as LocalizedText;
 
@@ -134,7 +134,7 @@ export async function getLessonReview(db: Db, slug: string): Promise<AdminLesson
   const body = lesson.body === null ? [] : storedLessonBodySchema.parse(lesson.body);
 
   const blocks = body.flatMap((block): AdminLessonBlockDto[] => {
-    if (block.kind === 'text') return [{ kind: 'text', body: block.body, code: block.code ?? null }];
+    if (block.kind === 'text') return [toTextBlockDto(block)];
     const exercise = exercises.get(block.key);
     if (!exercise) return [];
     const data = exercise.data as { prompt: LocalizedText; explanation: LocalizedText };

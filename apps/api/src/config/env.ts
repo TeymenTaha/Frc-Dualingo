@@ -13,6 +13,8 @@ const envSchema = z.object({
   SESSION_TTL_DAYS: z.coerce.number().int().min(1).max(365).default(30),
   /** Built web app (apps/web/dist) to serve from the API's origin; unset in development (Vite serves it). */
   WEB_DIST_DIR: z.string().min(1).optional(),
+  /** Content folder; its media/ files are served under /media/. Defaults to the repository's content/. */
+  CONTENT_DIR: z.string().min(1).optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;

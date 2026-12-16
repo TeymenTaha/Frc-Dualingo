@@ -1,7 +1,7 @@
 import type { AdminExerciseStatsDto, AdminLessonDto, Locale } from '@frc/shared';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { CodeBlock } from '../../components/content/CodeBlock.tsx';
+import { TextBlockView } from '../../components/content/TextBlockView.tsx';
 import { InlineMarkdown, Markdown } from '../../components/content/Markdown.tsx';
 import { LoadError } from '../../components/ui/LoadError.tsx';
 import { Section } from '../../components/ui/Section.tsx';
@@ -83,10 +83,7 @@ function LessonReview({ lesson }: { lesson: AdminLessonDto }) {
         {lesson.blocks.map((block, index) => (
           <li key={index} className={lessonStyles.block}>
             {block.kind === 'text' ? (
-              <>
-                <Markdown source={text(block.body)} />
-                {block.code && <CodeBlock code={block.code} />}
-              </>
+              <TextBlockView block={block} text={text} />
             ) : (
               <ExerciseReview exercise={block.exercise} text={text} />
             )}

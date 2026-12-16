@@ -4,15 +4,13 @@
  *   node src/scripts/content.ts import   validate and synchronize content/ into DATABASE_URL
  * CONTENT_DIR overrides the content root (default: <repo>/content).
  */
-import { fileURLToPath } from 'node:url';
 import { loadEnv } from '../config/env.ts';
 import { createPrismaClient } from '../lib/db.ts';
 import { ContentValidationError } from '../modules/content/contentBundle.ts';
+import { DEFAULT_CONTENT_DIR } from '../modules/content/contentDir.ts';
 import { importContent } from '../modules/content/importContent.ts';
 import { loadContent } from '../modules/content/loadContent.ts';
 import { resolveContent } from '../modules/content/resolveContent.ts';
-
-const DEFAULT_CONTENT_DIR = fileURLToPath(new URL('../../../../content/', import.meta.url));
 
 async function main(command: string | undefined): Promise<void> {
   if (command !== 'check' && command !== 'import') {
@@ -21,7 +19,9 @@ async function main(command: string | undefined): Promise<void> {
   const root = process.env['CONTENT_DIR'] ?? DEFAULT_CONTENT_DIR;
   const content = resolveContent(await loadContent(root));
   const lessons = content.paths.flatMap((path) => path.stages).flatMap((stage) => stage.lessons).length;
-  const exercises = content.lessonFiles.flatMap((file) => file.blocks.filter((block) => block.kind === 'exercise')).length;
+  const exercises = content.lessonFiles.flatMap((file) =>
+    file.blocks.filter((block) => block.kind === 'exercise'),
+  ).length;
   console.log(
     `Content OK: ${content.tracks.length} tracks, ${content.paths.length} paths, ${lessons} lessons ` +
       `(${content.lessonFiles.length} with content, ${exercises} exercises), ${content.concepts.length} concepts.`,

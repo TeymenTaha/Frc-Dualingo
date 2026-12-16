@@ -198,9 +198,22 @@ export interface PathDetailDto extends PathSummaryDto {
   stages: StageDto[];
 }
 
-export type LessonBlockDto =
-  | { kind: 'text'; body: LocalizedText; code: string | null }
-  | { kind: 'exercise'; exercise: ExerciseView };
+/** A content image; `src` is versioned by the file's hash, so it can be cached for good. */
+export interface ContentImageDto {
+  src: string;
+  alt: LocalizedText;
+  caption: LocalizedText | null;
+}
+
+/** A teaching block, as played and as reviewed in the admin area. */
+export interface TextBlockDto {
+  kind: 'text';
+  body: LocalizedText;
+  code: string | null;
+  image: ContentImageDto | null;
+}
+
+export type LessonBlockDto = TextBlockDto | { kind: 'exercise'; exercise: ExerciseView };
 
 /** A started lesson run: teaching blocks and exercise views (no solutions). */
 export interface LessonPlayDto {
@@ -502,9 +515,7 @@ export interface AdminExerciseStatsDto {
   firstTryCorrectRate: number | null;
 }
 
-export type AdminLessonBlockDto =
-  | { kind: 'text'; body: LocalizedText; code: string | null }
-  | { kind: 'exercise'; exercise: AdminExerciseStatsDto };
+export type AdminLessonBlockDto = TextBlockDto | { kind: 'exercise'; exercise: AdminExerciseStatsDto };
 
 export interface AdminLessonDto {
   slug: string;

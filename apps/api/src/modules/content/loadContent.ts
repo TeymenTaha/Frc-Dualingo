@@ -1,8 +1,16 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
-import { conceptFileSchema, lessonFileSchema, pathFileSchema, trackFileSchema, type ConceptFile, type LessonFile } from '@frc/shared';
+import {
+  conceptFileSchema,
+  lessonFileSchema,
+  pathFileSchema,
+  trackFileSchema,
+  type ConceptFile,
+  type LessonFile,
+} from '@frc/shared';
 import type { z } from 'zod';
 import { ContentValidationError, type ContentBundle } from './contentBundle.ts';
+import { loadMedia } from './media.ts';
 
 async function readJson<Schema extends z.ZodType>(
   file: string,
@@ -30,7 +38,7 @@ async function readJson<Schema extends z.ZodType>(
 
 /**
  * Reads `<root>/tracks/<track>/track.json`, `<root>/tracks/<track>/paths/*.json`
- * `<root>/tracks/<track>/lessons/*.json` and `<root>/concepts/*.json`.
+ * `<root>/tracks/<track>/lessons/*.json`, `<root>/concepts/*.json` and `<root>/media/*`.
  * Per-file schema errors are collected and thrown together.
  */
 export async function loadContent(root: string): Promise<ContentBundle> {
@@ -80,6 +88,8 @@ export async function loadContent(root: string): Promise<ContentBundle> {
     if (concept) concepts.push(concept);
   }
 
+  const media = await loadMedia(root, problems);
+
   if (problems.length > 0) throw new ContentValidationError(problems);
-  return { tracks, concepts };
+  return { tracks, concepts, media };
 }

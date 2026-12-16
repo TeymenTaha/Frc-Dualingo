@@ -54,6 +54,8 @@
   --color-bg: #f6f7f9;
   --color-surface: #ffffff;
   --color-surface-muted: #eef0f4;
+  /* Content drawings are made for a light background, in both themes. */
+  --color-media-surface: #ffffff;
   --color-border: #dde1e8;
   --color-border-strong: #c3c9d4;
   --color-text: #0f1729;
@@ -110,6 +112,7 @@
     --color-bg: #0c111d;
     --color-surface: #141b2b;
     --color-surface-muted: #1b2436;
+    --color-media-surface: #eef0f4;
     --color-border: #263045;
     --color-border-strong: #36425c;
     --color-text: #e8ecf3;

@@ -16,7 +16,7 @@ import {
 import type { Prisma } from '../../generated/prisma/client.ts';
 import type { Db } from '../../lib/db.ts';
 import { AppError } from '../../lib/errors.ts';
-import { storedLessonBodySchema } from '../content/storedLesson.ts';
+import { storedLessonBodySchema, toTextBlockDto } from '../content/storedLesson.ts';
 import { assertTrackSelected, getLessonStatus } from '../learning/learnService.ts';
 import { getStreak, recordLessonActivity, unlockAchievements } from '../gamification/gamificationService.ts';
 import { grantXp } from '../xp/xpService.ts';
@@ -50,7 +50,7 @@ export async function startAttempt(db: Db, userId: string, lessonSlug: string): 
   const ctx = { seed: attempt.id };
   const byKey = new Map(exercises.map((exercise) => [exercise.key, exercise]));
   const blocks = storedLessonBodySchema.parse(lesson.body).flatMap((block): LessonBlockDto[] => {
-    if (block.kind === 'text') return [{ kind: 'text', body: block.body, code: block.code ?? null }];
+    if (block.kind === 'text') return [toTextBlockDto(block)];
     const exercise = byKey.get(block.key);
     return exercise ? [{ kind: 'exercise', exercise: toExerciseView(parseExercise(exercise.data), ctx) }] : [];
   });

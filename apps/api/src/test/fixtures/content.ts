@@ -93,6 +93,7 @@ export function contentFixture(): ContentBundle {
       { file: { slug: 'pr', sortOrder: 4, name: text('PR', 'PR'), description: text('Talk'), paths: [] }, paths: [], lessons: [] },
     ],
     concepts: [conceptFixture('variable', ['integer']), conceptFixture('integer', ['variable'])],
+    media: new Map(),
   };
 }
 

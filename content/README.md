@@ -9,6 +9,7 @@ tracks/<track>/track.json         track metadata and ordered path slugs
 tracks/<track>/paths/<path>.json  path with stages and lesson outlines
 tracks/<track>/lessons/<lesson>.json  lesson body: sources, text blocks and exercises
 concepts/<concept>.json           knowledge card shared by every lesson that mentions it
+media/<file>.svg                  images shown under text blocks (also .png, .jpg, .webp)
 ```
 
 Rules (enforced by the importer):
@@ -30,5 +31,11 @@ Rules (enforced by the importer):
   concept slugs. Lessons reference them as `[[concept:slug|text]]` **only in text blocks** (exercise
   options are buttons); the text may contain `code` but not bold. Unknown slugs are rejected. The
   first lesson in curriculum order that references a concept is shown as where it was introduced.
+- Images: a text block may have `image: { file, alt: {en, tr}, caption?: {en, tr}, credit }`. The file
+  must exist in `media/` (lowercase-hyphenated name, at most 512 KiB). SVGs must be plain drawings:
+  no scripts, event handlers, `foreignObject`, entities, embedded images or links/`url()` to anything
+  outside the file. Draw for a light background (images sit on a light panel in both themes), use
+  real text (not outlined paths) at a readable size, and keep labels short; the alt text must describe
+  what the drawing teaches, not just name it. `credit` records who made it and its licence.
 - Lessons without a content file are shown as "in preparation" and block progress past them.
 - Removing an item archives it instead of deleting it, so user progress is preserved.

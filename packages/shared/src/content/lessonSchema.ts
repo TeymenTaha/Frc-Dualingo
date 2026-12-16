@@ -14,6 +14,21 @@ export const contentSourceSchema = z
   })
   .strict();
 
+/** File types allowed in `content/media/`. */
+export const MEDIA_FILE_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*\.(svg|png|jpg|webp)$/;
+export const MEDIA_MAX_BYTES = 512 * 1024;
+
+/** An image from `content/media/`, shown under a text block. Alt text is required in both locales. */
+export const contentImageSchema = z
+  .object({
+    file: z.string().regex(MEDIA_FILE_PATTERN, 'Use a lowercase-hyphenated .svg, .png, .jpg or .webp file name'),
+    alt: localizedTextSchema,
+    caption: localizedTextSchema.optional(),
+    /** Who made the image and under which licence, e.g. "Drawn for FRC Learn (CC BY 4.0)". */
+    credit: z.string().min(1).max(200),
+  })
+  .strict();
+
 /** Teaching text: a small markdown subset (paragraphs, lists, **bold**, `code`, fenced code). */
 export const textBlockSchema = z
   .object({
@@ -21,6 +36,7 @@ export const textBlockSchema = z
     body: localizedTextSchema,
     /** Code shown under the text; shared by both locales. */
     code: z.string().min(1).max(4000).optional(),
+    image: contentImageSchema.optional(),
   })
   .strict();
 
@@ -46,6 +62,7 @@ export const lessonFileSchema = z
 
 export type ContentSource = z.infer<typeof contentSourceSchema>;
 export type TextBlock = z.infer<typeof textBlockSchema>;
+export type ContentImage = z.infer<typeof contentImageSchema>;
 export type LessonFile = z.infer<typeof lessonFileSchema>;
 
 /** Body of `POST /api/attempts/:attemptId/answers`; the answer shape is checked per exercise type. */

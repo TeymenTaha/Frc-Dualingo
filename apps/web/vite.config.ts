@@ -9,6 +9,7 @@ export default defineConfig({
       // Same-origin API in development so session cookies work without CORS.
       // The E2E run points this at its own API server.
       '/api': process.env['API_PROXY_TARGET'] ?? 'http://127.0.0.1:3000',
+      '/media': process.env['API_PROXY_TARGET'] ?? 'http://127.0.0.1:3000',
     },
   },
   build: {

@@ -5,6 +5,8 @@ export interface ContentBundle {
   /** `lessons`: lesson bodies; lessons without a file are outline-only (not playable yet). */
   tracks: { file: TrackFile; paths: PathFile[]; lessons: LessonFile[] }[];
   concepts: ConceptFile[];
+  /** `content/media/` files: name → content hash. */
+  media: Map<string, string>;
 }
 
 /** A path with its prerequisites resolved to explicit path slugs. */
@@ -21,6 +23,7 @@ export interface ResolvedContent {
   concepts: ConceptFile[];
   /** Concept slugs referenced by each lesson's text blocks, in order of first appearance. */
   lessonConcepts: Map<string, string[]>;
+  media: Map<string, string>;
 }
 
 export class ContentValidationError extends Error {

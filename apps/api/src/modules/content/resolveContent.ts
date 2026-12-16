@@ -1,5 +1,10 @@
 import { findConceptReferences, type LessonFile } from '@frc/shared';
-import { ContentValidationError, type ContentBundle, type ResolvedContent, type ResolvedPath } from './contentBundle.ts';
+import {
+  ContentValidationError,
+  type ContentBundle,
+  type ResolvedContent,
+  type ResolvedPath,
+} from './contentBundle.ts';
 
 function findDuplicates(values: readonly string[]): string[] {
   const seen = new Set<string>();
@@ -46,11 +51,14 @@ function findCycle(paths: readonly ResolvedPath[]): string[] | null {
 function resolveConcepts(bundle: ContentBundle, lessonFiles: LessonFile[], problems: string[]): Map<string, string[]> {
   const trackSlugs = new Set(bundle.tracks.map((track) => track.file.slug));
   const conceptSlugs = new Set(bundle.concepts.map((concept) => concept.slug));
-  for (const slug of findDuplicates(bundle.concepts.map((concept) => concept.slug))) problems.push(`Duplicate concept slug "${slug}"`);
+  for (const slug of findDuplicates(bundle.concepts.map((concept) => concept.slug)))
+    problems.push(`Duplicate concept slug "${slug}"`);
   for (const concept of bundle.concepts) {
-    if (!trackSlugs.has(concept.track)) problems.push(`Concept "${concept.slug}" belongs to unknown track "${concept.track}"`);
+    if (!trackSlugs.has(concept.track))
+      problems.push(`Concept "${concept.slug}" belongs to unknown track "${concept.track}"`);
     for (const related of concept.related) {
-      if (!conceptSlugs.has(related)) problems.push(`Concept "${concept.slug}" is related to unknown concept "${related}"`);
+      if (!conceptSlugs.has(related))
+        problems.push(`Concept "${concept.slug}" is related to unknown concept "${related}"`);
     }
   }
 
@@ -85,7 +93,9 @@ export function resolveContent(bundle: ContentBundle): ResolvedContent {
 
   const paths: ResolvedPath[] = [];
   for (const { file: track, paths: pathFiles, lessons: lessonFiles } of bundle.tracks) {
-    const outlined = new Set(pathFiles.flatMap((path) => path.stages.flatMap((stage) => stage.lessons.map((lesson) => lesson.slug))));
+    const outlined = new Set(
+      pathFiles.flatMap((path) => path.stages.flatMap((stage) => stage.lessons.map((lesson) => lesson.slug))),
+    );
     for (const lesson of lessonFiles) {
       if (!outlined.has(lesson.slug)) {
         problems.push(`Lesson file "${lesson.slug}" is not outlined in any path of track "${track.slug}"`);
@@ -117,7 +127,8 @@ export function resolveContent(bundle: ContentBundle): ResolvedContent {
   const lessons = stages.flatMap((stage) => stage.lessons);
   for (const slug of findDuplicates(paths.map((path) => path.slug))) problems.push(`Duplicate path slug "${slug}"`);
   for (const slug of findDuplicates(stages.map((stage) => stage.slug))) problems.push(`Duplicate stage slug "${slug}"`);
-  for (const slug of findDuplicates(lessons.map((lesson) => lesson.slug))) problems.push(`Duplicate lesson slug "${slug}"`);
+  for (const slug of findDuplicates(lessons.map((lesson) => lesson.slug)))
+    problems.push(`Duplicate lesson slug "${slug}"`);
 
   const pathSlugs = new Set(paths.map((path) => path.slug));
   for (const path of paths) {
@@ -134,7 +145,14 @@ export function resolveContent(bundle: ContentBundle): ResolvedContent {
 
   const lessonFiles = bundle.tracks.flatMap((track) => track.lessons);
   const lessonConcepts = resolveConcepts(bundle, lessonFiles, problems);
+  for (const lesson of lessonFiles) {
+    for (const block of lesson.blocks) {
+      if (block.kind === 'text' && block.image && !bundle.media.has(block.image.file)) {
+        problems.push(`Lesson "${lesson.slug}" shows image "${block.image.file}" but media/ has no such file`);
+      }
+    }
+  }
 
   if (problems.length > 0) throw new ContentValidationError(problems);
-  return { tracks, paths, lessonFiles, concepts: bundle.concepts, lessonConcepts };
+  return { tracks, paths, lessonFiles, concepts: bundle.concepts, lessonConcepts, media: bundle.media };
 }

@@ -35,7 +35,11 @@ describe('importContent', () => {
       include: { exercises: { orderBy: { sortOrder: 'asc' } } },
     });
     expect(lesson.body).toEqual([
-      { kind: 'text', body: { en: 'Intro to [[concept:variable|variables]]', tr: 'Intro to [[concept:variable|variables]] (tr)' }, code: 'int x = 1;' },
+      {
+        kind: 'text',
+        body: { en: 'Intro to [[concept:variable|variables]]', tr: 'Intro to [[concept:variable|variables]] (tr)' },
+        code: 'int x = 1;',
+      },
       { kind: 'exercise', key: 'pick' },
       { kind: 'exercise', key: 'judge' },
       { kind: 'exercise', key: 'order' },
@@ -85,5 +89,26 @@ describe('importContent', () => {
     const restored = await ctx.prisma.lesson.findUniqueOrThrow({ where: { slug: 'b-2' } });
     expect(restored.archivedAt).toBeNull();
     expect(restored.id).toBe(lesson.id);
+  });
+
+  it('stores lesson images with versioned URLs', async () => {
+    const bundle = contentFixture();
+    const intro = bundle.tracks[0]?.lessons[0]?.blocks[0];
+    if (intro?.kind !== 'text') throw new Error('fixture changed');
+    intro.image = {
+      file: 'battery.svg',
+      alt: { en: 'A battery', tr: 'Bir akü' },
+      caption: { en: '12 V', tr: '12 V' },
+      credit: 'Drawn for FRC Learn',
+    };
+    bundle.media.set('battery.svg', 'abc123');
+    await importContent(ctx.prisma, resolveContent(bundle));
+    const lesson = await ctx.prisma.lesson.findUniqueOrThrow({ where: { slug: 'b-1' } });
+    expect((lesson.body as { image?: unknown }[])[0]?.image).toEqual({
+      src: '/media/battery.svg?v=abc123',
+      alt: { en: 'A battery', tr: 'Bir akü' },
+      caption: { en: '12 V', tr: '12 V' },
+    });
+    await importContent(ctx.prisma, resolveContent(contentFixture()));
   });
 });

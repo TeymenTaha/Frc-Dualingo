@@ -2,12 +2,17 @@ import { Prisma } from '../../generated/prisma/client.ts';
 import type { PrismaClient } from '../../lib/db.ts';
 import type { Exercise, LessonFile } from '@frc/shared';
 import type { ResolvedContent } from './contentBundle.ts';
+import { mediaUrl } from './media.ts';
 import type { StoredLessonBlock } from './storedLesson.ts';
 
-function lessonBody(file: LessonFile): StoredLessonBlock[] {
+/** Text blocks as authored, with image files resolved to versioned URLs; exercises by key. */
+function lessonBody(file: LessonFile, media: ReadonlyMap<string, string>): StoredLessonBlock[] {
   return file.blocks.map((block): StoredLessonBlock => {
     if (block.kind === 'exercise') return { kind: 'exercise', key: block.exercise.key };
-    return block.code === undefined ? { kind: 'text', body: block.body } : { kind: 'text', body: block.body, code: block.code };
+    const { image, ...text } = block;
+    if (!image) return text;
+    const src = mediaUrl(image.file, media.get(image.file) ?? '');
+    return { ...text, image: { src, alt: image.alt, ...(image.caption ? { caption: image.caption } : {}) } };
   });
 }
 
@@ -97,7 +102,7 @@ export async function importContent(prisma: PrismaClient, content: ResolvedConte
               description: lesson.description,
               sortOrder: lessonIndex + 1,
               archivedAt: null,
-              body: file ? lessonBody(file) : Prisma.DbNull,
+              body: file ? lessonBody(file, content.media) : Prisma.DbNull,
               sources: file ? file.sources : Prisma.DbNull,
             };
             const lessonRow = await tx.lesson.upsert({
@@ -111,7 +116,12 @@ export async function importContent(prisma: PrismaClient, content: ResolvedConte
 
             const exercises = file ? exercisesOf(file) : [];
             for (const [exerciseIndex, exercise] of exercises.entries()) {
-              const exerciseData = { type: exercise.type, data: exercise, sortOrder: exerciseIndex + 1, archivedAt: null };
+              const exerciseData = {
+                type: exercise.type,
+                data: exercise,
+                sortOrder: exerciseIndex + 1,
+                archivedAt: null,
+              };
               await tx.exercise.upsert({
                 where: { lessonId_key: { lessonId: lessonRow.id, key: exercise.key } },
                 create: { lessonId: lessonRow.id, key: exercise.key, ...exerciseData },
@@ -121,7 +131,11 @@ export async function importContent(prisma: PrismaClient, content: ResolvedConte
             exerciseCount += exercises.length;
             archivedExercises += (
               await tx.exercise.updateMany({
-                where: { lessonId: lessonRow.id, key: { notIn: exercises.map((exercise) => exercise.key) }, archivedAt: null },
+                where: {
+                  lessonId: lessonRow.id,
+                  key: { notIn: exercises.map((exercise) => exercise.key) },
+                  archivedAt: null,
+                },
                 data: { archivedAt: new Date() },
               })
             ).count;
@@ -184,7 +198,9 @@ export async function importContent(prisma: PrismaClient, content: ResolvedConte
       await tx.lessonConcept.createMany({
         data: [...content.lessonConcepts].flatMap(([lessonSlug, slugs]) => {
           const lessonId = lessonIds.get(lessonSlug);
-          return lessonId ? slugs.map((slug, index) => ({ lessonId, conceptId: conceptId(slug), sortOrder: index + 1 })) : [];
+          return lessonId
+            ? slugs.map((slug, index) => ({ lessonId, conceptId: conceptId(slug), sortOrder: index + 1 }))
+            : [];
         }),
       });
 
@@ -197,7 +213,10 @@ export async function importContent(prisma: PrismaClient, content: ResolvedConte
           })
         ).count,
         stages: (
-          await tx.stage.updateMany({ where: { slug: { notIn: stageSlugs }, archivedAt: null }, data: { archivedAt: now } })
+          await tx.stage.updateMany({
+            where: { slug: { notIn: stageSlugs }, archivedAt: null },
+            data: { archivedAt: now },
+          })
         ).count,
         lessons: (
           await tx.lesson.updateMany({
