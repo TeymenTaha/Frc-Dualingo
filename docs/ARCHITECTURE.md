@@ -146,4 +146,5 @@ Achievement(criteria JSONB), UserAchievement, Notification
 | 8 ✅ | In-app notifications, password change, time zone, account deletion, notification preferences, Playwright E2E with axe accessibility scans (desktop, mobile, dark) |
 | 9 ✅ | Admin area: roles (CLI for the first admin), user suspension and sign-out, audit log, platform overview, content statistics and lesson review, team and region management |
 | 10 ✅ | Production readiness: security headers, API-wide rate limits, single Docker image serving web and API, GitHub Actions CI, deployment and backup guide |
+| 11 ✅ | Images in lesson content (`content/media/`), all 33 outlined lessons written (215 exercises, 89 concepts, 16 drawings); mentor checklist in `docs/CONTENT_REVIEW.md` |
 | Later | Java sandbox, content editing (CMS), regional leaderboards, password reset by e-mail |
