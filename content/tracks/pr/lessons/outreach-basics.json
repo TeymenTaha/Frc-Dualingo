@@ -1,0 +1,415 @@
+{
+  "slug": "outreach-basics",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/about/vision-and-mission",
+      "title": "FIRST Vision and Mission (Core Values, Gracious Professionalism)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/awards",
+      "title": "Awards – FIRST Robotics Competition",
+      "version": "Accessed 2026 (2027 season)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/submitted-awards",
+      "title": "Submitted Awards – FIRST Robotics Competition",
+      "version": "2027 season",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/team-management-resources",
+      "title": "Team Management Resources – FIRST Robotics Competition",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/tca-outreach-worksheet.pdf",
+      "title": "Outreach Plan Worksheet (The Compass Alliance)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/community-engagement-worksheet.pdf",
+      "title": "Community Engagement Worksheet",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/resource/ypp/ypp-guice_best-practices-for-online-communication-platforms-and-digital-interaction.pdf",
+      "title": "FIRST Youth Protection Program – Appendix D: Best Practices for Online Communication Platforms and Digital Interaction",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "**[[concept:outreach|Outreach]]** means sharing STEM and FIRST with people outside your team. FIRST resources give examples such as robot demonstrations and STEM activities at a library, town fairs, holiday parades and STEM camps.\n\nWhy it matters:\n\n- FIRST's mission is to give young people skills, confidence and resilience, and one of its Core Values is **Impact**: \"We apply what we learn to improve our world.\"\n- The **[[concept:first-impact-award|FIRST Impact Award]]**, the most prestigious award at FIRST, honors the team that best represents a model for other teams, judged on **measurable impact** on participants, school and community. Accomplishments of the **last 3 years** get special emphasis (2027 season description).\n- FIRST's Fundraising Guide adds a practical reason: when local businesses already know your team from community events, it is easier to approach them for sponsorship later.",
+        "tr": "**[[concept:outreach|Outreach]]**, STEM'i ve FIRST'ü takımın dışındaki insanlarla paylaşmaktır. FIRST kaynakları kütüphanede robot gösterileri ve STEM etkinlikleri, şehir şenlikleri, bayram kortejleri ve STEM kampları gibi örnekler verir.\n\nNeden önemli:\n\n- FIRST'ün misyonu gençlere beceri, özgüven ve dayanıklılık kazandırmaktır; temel değerlerinden biri de **Impact**'tir (etki): \"Öğrendiklerimizi dünyamızı iyileştirmek için kullanırız.\"\n- FIRST'ün en prestijli ödülü olan **[[concept:first-impact-award|FIRST Impact Award]]**, diğer takımlara en iyi örnek olan takımı onurlandırır ve katılımcılar, okul ve topluluk üzerindeki **ölçülebilir etkiye** bakar. **Son 3 yıldaki** başarılar özellikle önemlidir (2027 sezonu tanımı).\n- FIRST'ün Fundraising Guide'ı pratik bir neden daha ekler: yerel işletmeler takımı topluluk etkinliklerinden zaten tanıyorsa, daha sonra sponsorluk için onlara gitmek kolaylaşır."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "what-is-outreach",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which of these activities is outreach?",
+          "tr": "Aşağıdakilerden hangisi bir outreach etkinliğidir?"
+        },
+        "explanation": {
+          "en": "Outreach reaches people outside the team. A library demo with a hands-on activity shares STEM with the community; the other activities are useful, but they stay inside the team.",
+          "tr": "Outreach takım dışındaki insanlara ulaşır. Uygulamalı etkinlik içeren bir kütüphane gösterisi STEM'i toplulukla paylaşır; diğer etkinlikler faydalı olsa da takımın içinde kalır."
+        },
+        "hint": {
+          "en": "Who is the audience in each activity?",
+          "tr": "Her etkinlikte hedef kitle kim?"
+        },
+        "options": [
+          {
+            "id": "library",
+            "text": {
+              "en": "A robot demo with a simple hands-on activity for children at the local library",
+              "tr": "Yerel kütüphanede çocuklar için basit bir uygulamalı etkinlikle birlikte robot gösterisi"
+            }
+          },
+          {
+            "id": "tuning",
+            "text": {
+              "en": "An extra Saturday in the workshop to tune the robot's autonomous routine",
+              "tr": "Robotun otonom rutinini ayarlamak için atölyede fazladan bir cumartesi"
+            },
+            "feedback": {
+              "en": "Valuable work, but no one outside the team is reached.",
+              "tr": "Değerli bir çalışma ama takım dışından kimseye ulaşılmıyor."
+            }
+          },
+          {
+            "id": "training",
+            "text": {
+              "en": "A CAD training session for new team members",
+              "tr": "Yeni takım üyeleri için CAD eğitimi"
+            },
+            "feedback": {
+              "en": "Training members is important, but it is internal team development, not outreach to the community.",
+              "tr": "Üyeleri eğitmek önemlidir ama bu takım içi gelişimdir, toplulukla yapılan bir outreach değildir."
+            }
+          },
+          {
+            "id": "tools",
+            "text": {
+              "en": "Ordering new hand tools for the workshop",
+              "tr": "Atölye için yeni el aletleri sipariş etmek"
+            },
+            "feedback": {
+              "en": "This is team logistics; it does not share STEM with anyone.",
+              "tr": "Bu takımın lojistiğidir; STEM'i kimseyle paylaşmaz."
+            }
+          }
+        ],
+        "correct": [
+          "library"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "impact-not-wins",
+        "type": "true-false",
+        "prompt": {
+          "en": "The FIRST Impact Award is mainly given for how many matches the team's robot wins.",
+          "tr": "FIRST Impact Award esas olarak takımın robotunun kaç maç kazandığına göre verilir."
+        },
+        "explanation": {
+          "en": "False. FIRST describes it as honoring the team that best represents a model for other teams, through measurable impact on participants, school and community. It is about more than robots.",
+          "tr": "Yanlış. FIRST bu ödülü, katılımcılar, okul ve topluluk üzerindeki ölçülebilir etkisiyle diğer takımlara en iyi örnek olan takımı onurlandıran bir ödül olarak tanımlar. Ödül robottan fazlasıyla ilgilidir."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Planning an outreach event**\n\nThe Outreach Plan Worksheet and the Community Engagement Worksheet linked from FIRST's Team Management Resources walk a team through the same questions:\n\n1. What do we want to share, and what does our community need?\n2. Which opportunity is accessible for the people we want to reach (near a school, near public transport)?\n3. Who organizes it, and how do we contact them professionally?\n4. How do we advertise it?\n5. How do we collect feedback and keep the event going in future years?\n\nTwo habits make outreach count:\n\n- **Record data**: number of events, attendees and volunteer hours. The Fundraising Guide recommends tracking these, and the Impact Award looks for measurable impact.\n- **Protect participants**: FIRST's Youth Protection Program guidance says to obtain appropriate consent before posting photos or videos of youth participants.",
+        "tr": "**Bir outreach etkinliği planlamak**\n\nFIRST'ün Team Management Resources sayfasında bağlantısı verilen Outreach Plan Worksheet ve Community Engagement Worksheet, takımı aynı sorulardan geçirir:\n\n1. Neyi paylaşmak istiyoruz ve çevremizin neye ihtiyacı var?\n2. Ulaşmak istediğimiz kişiler için hangi fırsat erişilebilir (bir okula ya da toplu taşımaya yakın mı)?\n3. Etkinliği kim düzenliyor ve onlarla profesyonelce nasıl iletişim kurarız?\n4. Etkinliği nasıl duyururuz?\n5. Geri bildirimi nasıl toplarız ve etkinliği sonraki yıllarda nasıl sürdürürüz?\n\nİki alışkanlık outreach'i değerli kılar:\n\n- **Veri kaydet**: etkinlik sayısı, katılımcı sayısı ve gönüllü saatleri. Fundraising Guide bunları takip etmeyi önerir; Impact Award da ölçülebilir etkiye bakar.\n- **Katılımcıları koru**: FIRST'ün Youth Protection Program rehberi, genç katılımcıların fotoğraf veya videolarını paylaşmadan önce uygun onay alınmasını söyler."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "plan-order",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the steps of planning an outreach event in order.",
+          "tr": "Bir outreach etkinliğini planlama adımlarını sıraya koy."
+        },
+        "explanation": {
+          "en": "You first decide what to share and what the community needs, then pick an accessible opportunity, agree with the organizers, and only then advertise. Attendance is recorded during the event, and feedback afterwards improves the next one.",
+          "tr": "Önce neyi paylaşacağına ve çevrenin neye ihtiyacı olduğuna karar verirsin, sonra erişilebilir bir fırsat seçer, organizatörlerle anlaşırsın ve ancak ondan sonra duyuru yaparsın. Katılım etkinlik sırasında kaydedilir; sonrasında toplanan geri bildirim bir sonrakini iyileştirir."
+        },
+        "hint": {
+          "en": "You cannot advertise an event that the organizers have not agreed to yet.",
+          "tr": "Organizatörlerin henüz kabul etmediği bir etkinliği duyuramazsın."
+        },
+        "items": [
+          {
+            "en": "Decide what to share and what the community needs",
+            "tr": "Neyi paylaşacağına ve çevrenin neye ihtiyacı olduğuna karar ver"
+          },
+          {
+            "en": "Find an opportunity that is accessible for your audience",
+            "tr": "Hedef kitlen için erişilebilir bir fırsat bul"
+          },
+          {
+            "en": "Contact the organizers and agree on the details",
+            "tr": "Organizatörlerle iletişime geç ve ayrıntılarda anlaş"
+          },
+          {
+            "en": "Advertise the event",
+            "tr": "Etkinliği duyur"
+          },
+          {
+            "en": "Run the event and record the number of attendees",
+            "tr": "Etkinliği yürüt ve katılımcı sayısını kaydet"
+          },
+          {
+            "en": "Collect feedback and improve the next event",
+            "tr": "Geri bildirim topla ve bir sonraki etkinliği iyileştir"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "core-values",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each outreach moment to the FIRST Core Value it shows best.",
+          "tr": "Her outreach anını en iyi yansıttığı FIRST temel değeriyle eşleştir."
+        },
+        "explanation": {
+          "en": "FIRST defines its Core Values as: Discovery (we explore new skills and ideas), Innovation (we use creativity and persistence to solve problems), Impact (we apply what we learn to improve our world), Inclusion (we respect each other and embrace our differences), Teamwork (we are stronger when we work together) and Fun.",
+          "tr": "FIRST temel değerlerini şöyle tanımlar: Discovery (yeni beceri ve fikirleri keşfederiz), Innovation (sorunları yaratıcılık ve azimle çözeriz), Impact (öğrendiklerimizi dünyamızı iyileştirmek için kullanırız), Inclusion (birbirimize saygı duyar, farklılıklarımızı kucaklarız), Teamwork (birlikte çalıştığımızda daha güçlüyüz) ve Fun (yaptığımız işten keyif alır, onu kutlarız)."
+        },
+        "pairs": [
+          {
+            "id": "impact",
+            "left": {
+              "en": "The team runs a free workshop so local children can use what members learned",
+              "tr": "Takım, üyelerin öğrendiklerini yerel çocuklara aktarmak için ücretsiz bir atölye düzenliyor"
+            },
+            "right": {
+              "en": "Impact",
+              "tr": "Impact (etki)"
+            }
+          },
+          {
+            "id": "inclusion",
+            "left": {
+              "en": "The workshop is held in a wheelchair-accessible room and every child gets a turn",
+              "tr": "Atölye tekerlekli sandalyeyle erişilebilen bir salonda yapılıyor ve her çocuk sıra alıyor"
+            },
+            "right": {
+              "en": "Inclusion",
+              "tr": "Inclusion (kapsayıcılık)"
+            }
+          },
+          {
+            "id": "teamwork",
+            "left": {
+              "en": "Software, mechanical and PR members share the demo duties",
+              "tr": "Yazılım, mekanik ve PR üyeleri gösteri görevlerini paylaşıyor"
+            },
+            "right": {
+              "en": "Teamwork",
+              "tr": "Teamwork (takım çalışması)"
+            }
+          },
+          {
+            "id": "discovery",
+            "left": {
+              "en": "Children try programming a robot for the first time",
+              "tr": "Çocuklar ilk kez bir robot programlamayı deniyor"
+            },
+            "right": {
+              "en": "Discovery",
+              "tr": "Discovery (keşif)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "photo-consent",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your team is running a robot demo at the district library. Children are trying the robot and a teammate wants to share the moment online.",
+          "tr": "Takımın ilçe kütüphanesinde robot gösterisi yapıyor. Çocuklar robotu deniyor ve bir takım arkadaşın bu anı internette paylaşmak istiyor."
+        },
+        "explanation": {
+          "en": "FIRST's Youth Protection Program guidance says to obtain appropriate consent before posting photos or videos of youth participants. Recording attendance and feedback turns a nice afternoon into measurable impact that the team can report.",
+          "tr": "FIRST'ün Youth Protection Program rehberi, genç katılımcıların fotoğraf veya videolarını paylaşmadan önce uygun onay alınmasını söyler. Katılım ve geri bildirimi kaydetmek de güzel bir öğleden sonrayı takımın raporlayabileceği ölçülebilir bir etkiye dönüştürür."
+        },
+        "hint": {
+          "en": "Whose permission matters when the photo shows other people's children?",
+          "tr": "Fotoğrafta başkalarının çocukları varsa kimin izni önemlidir?"
+        },
+        "start": "photo",
+        "nodes": [
+          {
+            "id": "photo",
+            "text": {
+              "en": "Your teammate has taken photos where the children's faces are clearly visible. What do you do?",
+              "tr": "Takım arkadaşın çocukların yüzlerinin açıkça göründüğü fotoğraflar çekti. Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "post-now",
+                "text": {
+                  "en": "Post them right away while the event is still going on",
+                  "tr": "Etkinlik devam ederken hemen paylaş"
+                },
+                "next": "posted"
+              },
+              {
+                "id": "consent",
+                "text": {
+                  "en": "Post only photos for which you have the appropriate consent, for example as arranged with the organizer and parents",
+                  "tr": "Yalnızca uygun onayın alındığı fotoğrafları paylaş; örneğin organizatör ve velilerle kararlaştırıldığı şekilde"
+                },
+                "next": "after"
+              }
+            ]
+          },
+          {
+            "id": "posted",
+            "text": {
+              "en": "A parent complains that their child's photo was shared without asking. FIRST's Youth Protection guidance asks for appropriate consent before posting photos or videos of youth participants; the team has to remove the post and apologize.",
+              "tr": "Bir veli, çocuğunun fotoğrafının izinsiz paylaşıldığından şikâyet ediyor. FIRST'ün Youth Protection rehberi genç katılımcıların fotoğraf veya videolarını paylaşmadan önce uygun onay alınmasını ister; takım paylaşımı kaldırmak ve özür dilemek zorunda kalır."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "after",
+            "text": {
+              "en": "The event ends. What do you do before packing up?",
+              "tr": "Etkinlik bitti. Toplanmadan önce ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "record",
+                "text": {
+                  "en": "Write down the number of attendees and volunteer hours, and ask the librarian for feedback",
+                  "tr": "Katılımcı sayısını ve gönüllü saatlerini not et, kütüphane görevlisinden geri bildirim iste"
+                },
+                "next": "recorded"
+              },
+              {
+                "id": "nothing",
+                "text": {
+                  "en": "Nothing; everyone saw that it went well",
+                  "tr": "Hiçbir şey; herkes iyi geçtiğini gördü"
+                },
+                "next": "lost"
+              }
+            ]
+          },
+          {
+            "id": "recorded",
+            "text": {
+              "en": "Months later, the team can show exactly how many people it reached and what it improved. This is the kind of measurable impact the FIRST Impact Award looks for, and the librarian is happy to host you again.",
+              "tr": "Aylar sonra takım kaç kişiye ulaştığını ve neyi geliştirdiğini tam olarak gösterebiliyor. FIRST Impact Award'un aradığı ölçülebilir etki tam olarak budur; kütüphane görevlisi de sizi yeniden ağırlamaktan memnun."
+            },
+            "outcome": "success"
+          },
+          {
+            "id": "lost",
+            "text": {
+              "en": "When the team writes its season summary, nobody remembers how many people came. Without data the event cannot be shown as measurable impact, and there is no feedback to improve the next one.",
+              "tr": "Takım sezon özetini yazarken kimse kaç kişinin geldiğini hatırlamıyor. Veri olmadan etkinlik ölçülebilir etki olarak gösterilemez ve bir sonrakini geliştirecek geri bildirim de yok."
+            },
+            "outcome": "failure"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "impact-statement",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your team is preparing a FIRST Impact Award submission. Which outreach statement fits the award's description best? (Numbers are examples.)",
+          "tr": "Takımın bir FIRST Impact Award başvurusu hazırlıyor. Hangi outreach ifadesi ödülün tanımına en iyi uyar? (Sayılar örnektir.)"
+        },
+        "explanation": {
+          "en": "The award looks for measurable impact on participants, school and community, with special emphasis on the last 3 years. A recent program with numbers that continues on its own shows exactly that.",
+          "tr": "Ödül katılımcılar, okul ve topluluk üzerindeki ölçülebilir etkiye bakar ve son 3 yıla özel önem verir. Sayılarla anlatılan, yakın tarihli ve kendi kendine devam eden bir program tam olarak bunu gösterir."
+        },
+        "hint": {
+          "en": "Look for something recent, measurable and lasting.",
+          "tr": "Yakın tarihli, ölçülebilir ve kalıcı olanı ara."
+        },
+        "options": [
+          {
+            "id": "club",
+            "text": {
+              "en": "\"Over the last two seasons we started a weekly robotics club at a middle school; 30 students joined and teachers now run it.\"",
+              "tr": "\"Son iki sezonda bir ortaokulda haftalık robotik kulübü kurduk; 30 öğrenci katıldı ve kulübü artık öğretmenler yürütüyor.\""
+            }
+          },
+          {
+            "id": "vague",
+            "text": {
+              "en": "\"We did a lot of outreach and everyone loved it.\"",
+              "tr": "\"Çok fazla outreach yaptık ve herkes çok sevdi.\""
+            },
+            "feedback": {
+              "en": "There is nothing to measure here: how many people, where, with what result?",
+              "tr": "Burada ölçülebilecek hiçbir şey yok: kaç kişi, nerede, hangi sonuçla?"
+            }
+          },
+          {
+            "id": "old",
+            "text": {
+              "en": "\"Ten years ago our team won two regional events.\"",
+              "tr": "\"On yıl önce takımımız iki regional etkinlik kazandı.\""
+            },
+            "feedback": {
+              "en": "This is about robot results, and from long ago; the award emphasizes recent community impact.",
+              "tr": "Bu robot başarısıyla ilgili ve çok eski; ödül yakın tarihli topluluk etkisine önem verir."
+            }
+          },
+          {
+            "id": "future",
+            "text": {
+              "en": "\"Next year we plan to organize a big STEM festival.\"",
+              "tr": "\"Gelecek yıl büyük bir STEM festivali düzenlemeyi planlıyoruz.\""
+            },
+            "feedback": {
+              "en": "Plans are not yet impact; judges look at what the team has done.",
+              "tr": "Planlar henüz etki değildir; hakemler takımın yaptıklarına bakar."
+            }
+          }
+        ],
+        "correct": [
+          "club"
+        ]
+      }
+    }
+  ]
+}

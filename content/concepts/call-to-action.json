@@ -1,0 +1,40 @@
+{
+  "slug": "call-to-action",
+  "track": "pr",
+  "title": {
+    "en": "Call to action",
+    "tr": "Harekete geçirme çağrısı (call to action)"
+  },
+  "summary": {
+    "en": "The part of a message that says exactly what you are asking the reader to do, such as a specific donation, a service or a meeting.",
+    "tr": "Bir mesajın, okuyucudan tam olarak ne istediğini söyleyen kısmı: belirli bir bağış, bir hizmet veya bir görüşme gibi."
+  },
+  "detail": {
+    "en": "FIRST's Fundraising Guide describes a team story in five parts: hook, problem, solution, brag and **call to action**. The call to action gives specifics (money, a service, an introduction, volunteering) while leaving room for the reader to offer something else if they cannot meet that request.\n\nA message without a clear ask leaves the reader guessing, and a guessing reader usually does nothing.",
+    "tr": "FIRST'ün Fundraising Guide'ı takım hikâyesini beş bölümde anlatır: dikkat çekme (hook), sorun, çözüm, başarılar (brag) ve **harekete geçirme çağrısı**. Bu çağrı somut bir istek içerir (para, bir hizmet, bir tanıştırma, gönüllülük) ama okuyucu bu isteği karşılayamazsa başka bir şey önerebilmesi için de alan bırakır.\n\nNet bir istek içermeyen mesaj okuyucuyu tahmin etmeye zorlar; tahmin etmek zorunda kalan okuyucu da genellikle hiçbir şey yapmaz."
+  },
+  "usage": {
+    "en": "General communication practice: put the ask early in a sponsorship email, because the Fundraising Guide notes that most emails are not read past the first paragraph.",
+    "tr": "Genel iletişim pratiği: sponsorluk e-postasında isteği erken yaz; çünkü Fundraising Guide çoğu e-postanın ilk paragraftan ötesinin okunmadığını belirtir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "\"Would your print shop be willing to print our team banners this season, or charge for materials only? Anything you can do would help.\"",
+        "tr": "\"Matbaanız bu sezon takım pankartlarımızı basabilir veya yalnızca malzeme bedeli alabilir mi? Yapabileceğiniz her katkı bize çok yardımcı olur.\""
+      }
+    }
+  ],
+  "related": [
+    "sponsor-packet",
+    "gracious-professionalism"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

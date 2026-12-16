@@ -1,0 +1,47 @@
+{
+  "slug": "first-impact-award",
+  "track": "pr",
+  "title": {
+    "en": "FIRST Impact Award",
+    "tr": "FIRST Impact Award"
+  },
+  "summary": {
+    "en": "The most prestigious award at FIRST. It honors the team that best represents a model for other teams to emulate.",
+    "tr": "FIRST'ün en prestijli ödülü. Diğer takımlara en iyi örnek olan takımı onurlandırır."
+  },
+  "detail": {
+    "en": "According to FIRST's award description (2027 season), the award goes to the team judged to best exemplify the true meaning of FIRST through **measurable impact** on participants, school and the community, with emphasis on promoting science and technology through FIRST programs. Recent accomplishments, within the **last 3 years**, receive special emphasis.\n\nThe award is about more than the robot: it is judged from a submission (written materials and a presentation to judges). Formats, character limits and deadlines change by season, so always read the current Submitted Awards page.",
+    "tr": "FIRST'ün ödül tanımına göre (2027 sezonu) ödül, katılımcılar, okul ve topluluk üzerinde **ölçülebilir etki** yoluyla FIRST'ün gerçek anlamını en iyi temsil ettiği değerlendirilen takıma verilir; FIRST programları aracılığıyla bilim ve teknolojinin yaygınlaştırılmasına vurgu yapılır. **Son 3 yıldaki** başarılar özellikle önemlidir.\n\nÖdül robottan fazlasıyla ilgilidir: takımın başvurusuna (yazılı materyaller ve hakemlere sunum) göre değerlendirilir. Biçim, karakter sınırları ve son tarihler sezona göre değişir; bu yüzden her zaman güncel Submitted Awards sayfasını oku."
+  },
+  "usage": {
+    "en": "Teams that plan to apply keep a running record of their outreach, with numbers and dates, all season long instead of reconstructing it in the week before the deadline.",
+    "tr": "Başvurmayı planlayan takımlar outreach kayıtlarını, sayılar ve tarihlerle birlikte, sezon boyunca düzenli tutar; son tarihten önceki hafta geriye dönük toparlamaya çalışmaz."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Weak: \"We did a lot of outreach.\" Stronger: \"In the last two seasons we started a weekly robotics club at a middle school; 30 students joined and it now runs with its own teachers.\" (Example numbers are illustrative.)",
+        "tr": "Zayıf: \"Çok outreach yaptık.\" Daha güçlü: \"Son iki sezonda bir ortaokulda haftalık robotik kulübü kurduk; 30 öğrenci katıldı ve kulüp artık kendi öğretmenleriyle devam ediyor.\" (Sayılar örnek amaçlıdır.)"
+      }
+    }
+  ],
+  "related": [
+    "outreach",
+    "gracious-professionalism",
+    "imagery-award"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/awards",
+      "title": "Awards – FIRST Robotics Competition",
+      "version": "Accessed 2026 (2027 season)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/submitted-awards",
+      "title": "Submitted Awards – FIRST Robotics Competition",
+      "version": "2027 season",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

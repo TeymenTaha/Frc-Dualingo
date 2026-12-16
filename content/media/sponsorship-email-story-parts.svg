@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" width="800" height="220" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="800" height="220" fill="#ffffff"/>
+  <text x="400" y="30" font-size="18" font-weight="bold" fill="#1f2937" text-anchor="middle">Team story / Takım hikâyesi</text>
+  <g stroke="#475569" stroke-width="2" fill="#f1f5f9">
+    <rect x="15" y="60" width="130" height="110" rx="4"/>
+    <rect x="170" y="60" width="130" height="110" rx="4"/>
+    <rect x="325" y="60" width="130" height="110" rx="4"/>
+    <rect x="480" y="60" width="130" height="110" rx="4"/>
+    <rect x="635" y="60" width="150" height="110" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  </g>
+  <g stroke="#475569" stroke-width="2" fill="none">
+    <path d="M147 115 L166 115 M160 109 L166 115 L160 121"/>
+    <path d="M302 115 L321 115 M315 109 L321 115 L315 121"/>
+    <path d="M457 115 L476 115 M470 109 L476 115 L470 121"/>
+    <path d="M612 115 L631 115 M625 109 L631 115 L625 121"/>
+  </g>
+  <g font-size="16" font-weight="bold" fill="#111827" text-anchor="middle">
+    <text x="80" y="88">1. Hook</text>
+    <text x="235" y="88">2. Problem</text>
+    <text x="390" y="88">3. Solution</text>
+    <text x="545" y="88">4. Brag</text>
+    <text x="710" y="88">5. Call to action</text>
+  </g>
+  <g font-size="13" fill="#374151" text-anchor="middle">
+    <text x="80" y="108">Dikkat çekme</text>
+    <text x="80" y="135">make a</text>
+    <text x="80" y="152">connection</text>
+    <text x="235" y="108">Sorun</text>
+    <text x="235" y="135">what you</text>
+    <text x="235" y="152">address</text>
+    <text x="390" y="108">Çözüm</text>
+    <text x="390" y="135">how your</text>
+    <text x="390" y="152">team helps</text>
+    <text x="545" y="108">Başarılar</text>
+    <text x="545" y="135">proven</text>
+    <text x="545" y="152">impact</text>
+    <text x="710" y="108">Harekete geçirme</text>
+    <text x="710" y="135">what exactly</text>
+    <text x="710" y="152">you ask for</text>
+  </g>
+  <text x="400" y="200" font-size="13" fill="#4b5563" text-anchor="middle">Short enough to tell in 2–3 minutes / 2–3 dakikada anlatılabilecek kadar kısa</text>
+</svg>

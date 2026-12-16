@@ -1,0 +1,432 @@
+{
+  "slug": "finding-sponsors",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/sponsor-relations.pdf",
+      "title": "How To: Sponsor Relations (The Compass Alliance, with FIRST)",
+      "version": "Rev. 1.0, Dec. 2018",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/team-management-resources",
+      "title": "Team Management Resources – FIRST Robotics Competition",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "FIRST's Fundraising Guide (Rev. July 2026) says the secret of successful fundraising is **preparation**. Before contacting anyone, know:\n\n- **What you need**: a budget that separates must-have from nice-to-have expenses.\n- **Your story**: what the team does, what makes it unique and how support would help, short enough to tell in 2–3 minutes.\n- **Your [[concept:sponsor-packet|sponsor packet]]**: a short document written for people with no prior knowledge of FIRST. Avoid insider language; a term like \"FIRST Impact Award\" means nothing to an outsider unless you explain it.\n\nAlso remember: sponsorships and grants generally do **not** renew automatically. You must ask again each season.",
+        "tr": "FIRST'ün Fundraising Guide'ı (Rev. Temmuz 2026) başarılı bir kaynak bulmanın sırrının **hazırlık** olduğunu söyler. Kimseyle iletişime geçmeden önce şunları bil:\n\n- **Neye ihtiyacın var**: zorunlu giderleri \"olsa iyi olur\" giderlerinden ayıran bir bütçe.\n- **Hikâyen**: takımın ne yaptığı, onu neyin farklı kıldığı ve desteğin nasıl fark yaratacağı; 2–3 dakikada anlatılabilecek kadar kısa.\n- **[[concept:sponsor-packet|Sponsor dosyan]]**: FIRST'ü hiç bilmeyen kişiler için yazılmış kısa bir belge. İç jargondan kaçın; \"FIRST Impact Award\" gibi bir terim açıklanmadıkça dışarıdan biri için hiçbir anlam taşımaz.\n\nŞunu da unutma: sponsorluklar ve hibeler genellikle kendiliğinden **yenilenmez**. Her sezon yeniden istemen gerekir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "auto-renew",
+        "type": "true-false",
+        "prompt": {
+          "en": "A company that sponsored your team this season will normally continue automatically next season.",
+          "tr": "Bu sezon takımına sponsor olan bir şirket, normalde gelecek sezon da kendiliğinden devam eder."
+        },
+        "explanation": {
+          "en": "False. FIRST's Fundraising Guide notes that sponsorships and grants generally do not renew automatically; you must ask again every season. Keeping in touch during the year makes that second \"yes\" easier.",
+          "tr": "Yanlış. FIRST'ün Fundraising Guide'ı sponsorlukların ve hibelerin genellikle kendiliğinden yenilenmediğini belirtir; her sezon yeniden istemen gerekir. Yıl boyunca iletişimde kalmak ikinci \"evet\"i kolaylaştırır."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Where to look**\n\nThe Fundraising Guide calls **personal connections** one of the most reliable ways to find sponsors:\n\n- **Employers** of parents, grandparents, mentors and students. Some companies have community or sponsorship funds that an employee can request, and some match employee donations.\n- **Local businesses** that already sponsor other local groups, such as youth sports teams or school events. Local branches of larger companies may also have funds for local teams. With limited time, prioritize technical industries (manufacturing, engineering, software).\n- **Business networks** such as the local chamber of commerce, and **local media**.\n\nMoney is not the only kind of help. An **[[concept:in-kind-donation|in-kind donation]]** is goods or services instead of money: laser cutting or water jetting, screen printing for shirts, shop supplies, leftover stock, team meals. A small business may find this easier than giving cash.",
+        "tr": "**Nereye bakmalı**\n\nFundraising Guide, sponsor bulmanın en güvenilir yollarından birinin **kişisel bağlantılar** olduğunu söyler:\n\n- Velilerin, büyükanne ve büyükbabaların, mentorların ve öğrencilerin **çalıştığı şirketler**. Bazı şirketlerin, bir çalışanın talep edebileceği topluluk veya sponsorluk bütçeleri vardır; bazıları da çalışanlarının yaptığı bağışları eşler.\n- Yerel spor takımları veya okul etkinlikleri gibi başka yerel gruplara zaten sponsor olan **yerel işletmeler**. Büyük şirketlerin yerel şubelerinin de yerel takımlar için bütçesi olabilir. Zamanın kısıtlıysa teknik sektörlere (imalat, mühendislik, yazılım) öncelik ver.\n- Yerel ticaret odası gibi **iş ağları** ve **yerel medya**.\n\nTek destek türü para değildir. **[[concept:in-kind-donation|Ayni bağış]]**, para yerine ürün veya hizmettir: lazer kesim ya da su jeti, tişört baskısı, atölye malzemesi, artan stok malzeme, takım yemekleri. Küçük bir işletme için bu, nakit vermekten daha kolay olabilir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "reliable-source",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "According to FIRST's Fundraising Guide, which approach is one of the most reliable ways to find sponsors?",
+          "tr": "FIRST'ün Fundraising Guide'ına göre sponsor bulmanın en güvenilir yollarından biri hangisidir?"
+        },
+        "explanation": {
+          "en": "The guide recommends leveraging every personal connection you can identify, such as the employers of parents, mentors and students. People who know the team are more likely to open the door.",
+          "tr": "Rehber, belirleyebildiğin her kişisel bağlantıyı kullanmayı önerir; örneğin velilerin, mentorların ve öğrencilerin çalıştığı şirketler. Takımı tanıyan insanların kapıyı açma ihtimali daha yüksektir."
+        },
+        "hint": {
+          "en": "Think about who already knows someone on the team.",
+          "tr": "Takımdan birini zaten tanıyan kimler olabilir, düşün."
+        },
+        "options": [
+          {
+            "id": "network",
+            "text": {
+              "en": "Make a list of the employers of parents, mentors and students, and start there",
+              "tr": "Velilerin, mentorların ve öğrencilerin çalıştığı şirketlerin listesini çıkarıp oradan başlamak"
+            }
+          },
+          {
+            "id": "mass",
+            "text": {
+              "en": "Send the same email to as many large companies in the country as possible",
+              "tr": "Aynı e-postayı ülkedeki mümkün olduğunca çok büyük şirkete göndermek"
+            },
+            "feedback": {
+              "en": "Cold mass emails have a low response rate; the guide puts personal connections first.",
+              "tr": "Toplu ve tanışıklık olmadan atılan e-postaların yanıt oranı düşüktür; rehber kişisel bağlantıları öne koyar."
+            }
+          },
+          {
+            "id": "wait",
+            "text": {
+              "en": "Wait until companies see the robot at a competition and contact you",
+              "tr": "Şirketlerin robotu bir yarışmada görüp sizinle iletişime geçmesini beklemek"
+            },
+            "feedback": {
+              "en": "Some may, but the guide's advice is to ask directly for what the team needs.",
+              "tr": "Bazıları geçebilir ama rehberin tavsiyesi, takımın ihtiyacını doğrudan istemektir."
+            }
+          },
+          {
+            "id": "famous",
+            "text": {
+              "en": "Contact only the most famous technology companies",
+              "tr": "Yalnızca en ünlü teknoloji şirketleriyle iletişime geçmek"
+            },
+            "feedback": {
+              "en": "Famous companies receive many requests; local and connected businesses are often more reachable.",
+              "tr": "Ünlü şirketler çok sayıda talep alır; yerel ve bağlantınız olan işletmelere ulaşmak çoğu zaman daha kolaydır."
+            }
+          }
+        ],
+        "correct": [
+          "network"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "in-kind-match",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each team need to a business that could cover it with an in-kind donation.",
+          "tr": "Her takım ihtiyacını, onu ayni bağışla karşılayabilecek işletmeyle eşleştir."
+        },
+        "explanation": {
+          "en": "In-kind sponsors give what they already make or do. The Fundraising Guide lists screen printing for apparel, laser cutting or water jetting for parts, team meals from restaurants and bookkeeping services as common examples.",
+          "tr": "Ayni bağış yapan sponsorlar zaten ürettikleri veya yaptıkları şeyi verir. Fundraising Guide, kıyafet için serigrafi baskıyı, parçalar için lazer kesim veya su jetini, restoranlardan takım yemeklerini ve muhasebe hizmetlerini yaygın örnekler olarak sayar."
+        },
+        "pairs": [
+          {
+            "id": "shirts",
+            "left": {
+              "en": "Team shirts for the event",
+              "tr": "Etkinlik için takım tişörtleri"
+            },
+            "right": {
+              "en": "Screen printing shop",
+              "tr": "Serigrafi baskı atölyesi"
+            }
+          },
+          {
+            "id": "plates",
+            "left": {
+              "en": "Custom aluminum plates for the robot",
+              "tr": "Robot için özel alüminyum plakalar"
+            },
+            "right": {
+              "en": "Laser cutting / water jet workshop",
+              "tr": "Lazer kesim / su jeti atölyesi"
+            }
+          },
+          {
+            "id": "meals",
+            "left": {
+              "en": "Lunch for the team on competition days",
+              "tr": "Yarışma günlerinde takımın öğle yemeği"
+            },
+            "right": {
+              "en": "Local restaurant",
+              "tr": "Yerel restoran"
+            }
+          },
+          {
+            "id": "books",
+            "left": {
+              "en": "Keeping track of donations and expenses",
+              "tr": "Bağışların ve giderlerin kaydını tutmak"
+            },
+            "right": {
+              "en": "Accounting office",
+              "tr": "Muhasebe bürosu"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Organize the search**\n\nThe Fundraising Guide recommends a shared spreadsheet with columns for company name, contact info, priority, what to ask for, dates and methods of contact, and outcome. Example priorities from the guide: previous sponsors, parent and mentor employers, needed in-kind products or services, and local technology companies. Avoid sending duplicate requests to the same business in one season.\n\n**Decide what you offer.** Sponsors want to know what they receive. Most teams use **[[concept:sponsorship-tiers|sponsorship tiers]]**: each level adds more valuable benefits, such as logos on the website, shirts or robot, thank-you cards, robot demos at the sponsor's facility. Reserve the most appealing benefits (such as the name on the robot) for higher tiers, and **only promise what the team can really deliver**.\n\n**Expect many \"no\"s.** For companies with no previous contact with the team, the guide gives a typical positive response rate of about **2–5%**; it is likely higher among parent and mentor employers and previous sponsors.",
+        "tr": "**Aramayı düzenle**\n\nFundraising Guide; şirket adı, iletişim bilgisi, öncelik, ne isteneceği, iletişim tarihleri ve yöntemleri ile sonuç sütunlarını içeren ortak bir tablo önerir. Rehberdeki örnek öncelikler: önceki sponsorlar, velilerin ve mentorların çalıştığı şirketler, ihtiyaç duyulan ayni ürün veya hizmetler ve yerel teknoloji şirketleri. Aynı işletmeye aynı sezonda iki kez talep göndermekten kaçın.\n\n**Ne sunacağına karar ver.** Sponsorlar ne alacaklarını bilmek ister. Çoğu takım **[[concept:sponsorship-tiers|sponsorluk seviyeleri]]** kullanır: her seviye daha değerli ayrıcalıklar ekler; web sitesinde, tişörtlerde veya robotta logo, teşekkür kartları, sponsorun tesisinde robot gösterisi gibi. En cazip ayrıcalıkları (robotta isim gibi) üst seviyelere ayır ve **yalnızca takımın gerçekten yerine getirebileceklerini vaat et**.\n\n**Çok sayıda \"hayır\" bekle.** Takımla daha önce hiç teması olmamış şirketler için rehber, tipik olumlu yanıt oranını yaklaşık **%2–5** olarak verir; bu oran velilerin ve mentorların şirketlerinde ve önceki sponsorlarda muhtemelen daha yüksektir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "priorities",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your team has little time this month. Which contacts fit the priorities suggested in the Fundraising Guide? Select all that apply.",
+          "tr": "Takımının bu ay çok az vakti var. Fundraising Guide'da önerilen önceliklere hangi kişiler/kurumlar uyar? Uyanların hepsini seç."
+        },
+        "explanation": {
+          "en": "The guide's example priorities are previous sponsors, parent and mentor employers, needed in-kind services and local technology companies. Contacting a business that already declined this season is a duplicate request, and an unrelated business with no connection is a low priority when time is short.",
+          "tr": "Rehberdeki örnek öncelikler önceki sponsorlar, velilerin ve mentorların çalıştığı şirketler, ihtiyaç duyulan ayni hizmetler ve yerel teknoloji şirketleridir. Bu sezon zaten \"hayır\" demiş bir işletmeye yeniden yazmak tekrar eden bir taleptir; hiçbir bağlantınız olmayan ilgisiz bir işletme de zaman kısıtlıyken düşük önceliklidir."
+        },
+        "hint": {
+          "en": "Three options match; look for an existing relationship or a technical fit.",
+          "tr": "Üç seçenek uyuyor; mevcut bir ilişki veya teknik bir uyum ara."
+        },
+        "options": [
+          {
+            "id": "previous",
+            "text": {
+              "en": "The machine shop that sponsored the team last season",
+              "tr": "Geçen sezon takıma sponsor olan talaşlı imalat atölyesi"
+            }
+          },
+          {
+            "id": "mentor",
+            "text": {
+              "en": "The engineering company where one of your mentors works",
+              "tr": "Mentorlarından birinin çalıştığı mühendislik şirketi"
+            }
+          },
+          {
+            "id": "local-tech",
+            "text": {
+              "en": "A local software company in your town",
+              "tr": "Şehrindeki yerel bir yazılım şirketi"
+            }
+          },
+          {
+            "id": "declined",
+            "text": {
+              "en": "A company that declined your request two weeks ago",
+              "tr": "İki hafta önce talebini geri çeviren bir şirket"
+            },
+            "feedback": {
+              "en": "The guide says to avoid duplicate requests to the same business in a season; save the contact for next season instead.",
+              "tr": "Rehber aynı sezonda aynı işletmeye tekrar talep göndermemeyi söyler; bunun yerine iletişim bilgisini gelecek sezon için sakla."
+            }
+          },
+          {
+            "id": "unrelated",
+            "text": {
+              "en": "A beauty salon in another city with no connection to the team",
+              "tr": "Başka bir şehirde, takımla hiçbir bağlantısı olmayan bir güzellik salonu"
+            },
+            "feedback": {
+              "en": "With limited time, the guide suggests prioritizing technical industries and existing connections.",
+              "tr": "Zaman kısıtlıyken rehber teknik sektörlere ve mevcut bağlantılara öncelik vermeyi önerir."
+            }
+          }
+        ],
+        "correct": [
+          "previous",
+          "mentor",
+          "local-tech"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "design-tiers",
+        "type": "scenario",
+        "prompt": {
+          "en": "You are drafting the team's sponsorship tiers for the sponsor packet.",
+          "tr": "Sponsor dosyası için takımın sponsorluk seviyelerini hazırlıyorsun."
+        },
+        "explanation": {
+          "en": "FIRST's Fundraising Guide: add more valuable benefits at each tier, reserve the most appealing ones (such as the name on the robot) for higher tiers, and only promise what the team can truly deliver.",
+          "tr": "FIRST'ün Fundraising Guide'ı: her seviyeye daha değerli ayrıcalıklar ekle, en cazip olanları (robotta isim gibi) üst seviyelere ayır ve yalnızca takımın gerçekten yerine getirebileceği şeyleri vaat et."
+        },
+        "hint": {
+          "en": "Robot space is limited, and every promise has to be kept at the end of the season.",
+          "tr": "Robotta yer sınırlıdır ve her söz sezon sonunda tutulmak zorundadır."
+        },
+        "start": "lowest",
+        "nodes": [
+          {
+            "id": "lowest",
+            "text": {
+              "en": "What do you offer at the lowest tier?",
+              "tr": "En alt seviyede ne sunarsın?"
+            },
+            "choices": [
+              {
+                "id": "thanks",
+                "text": {
+                  "en": "A thank-you card and the sponsor's logo on the team website",
+                  "tr": "Bir teşekkür kartı ve sponsorun logosunun takım web sitesinde yer alması"
+                },
+                "next": "highest"
+              },
+              {
+                "id": "robot-all",
+                "text": {
+                  "en": "A large logo on the robot for every sponsor",
+                  "tr": "Her sponsor için robotun üzerinde büyük bir logo"
+                },
+                "next": "crowded"
+              },
+              {
+                "id": "gift",
+                "text": {
+                  "en": "A custom life-size robot replica for every sponsor",
+                  "tr": "Her sponsora özel, gerçek boyutta bir robot maketi"
+                },
+                "next": "broken"
+              }
+            ]
+          },
+          {
+            "id": "crowded",
+            "text": {
+              "en": "Thirty small sponsors sign up and there is no room on the robot for thirty large logos. The guide recommends reserving the most appealing benefits, such as the name on the robot, for higher tiers.",
+              "tr": "Otuz küçük sponsor katılıyor ve robotun üzerinde otuz büyük logoya yer yok. Rehber, robotta isim gibi en cazip ayrıcalıkları üst seviyelere ayırmayı önerir."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "broken",
+            "text": {
+              "en": "At the end of the season the team has no budget or time to build the replicas, and sponsors feel misled. The guide warns: only promise what the team can truly deliver.",
+              "tr": "Sezon sonunda takımın maketleri yapacak ne bütçesi ne de zamanı var; sponsorlar kandırıldığını düşünüyor. Rehber uyarır: yalnızca takımın gerçekten yerine getirebileceği şeyleri vaat et."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "highest",
+            "text": {
+              "en": "What do you add at the highest tier?",
+              "tr": "En üst seviyeye ne eklersin?"
+            },
+            "choices": [
+              {
+                "id": "more",
+                "text": {
+                  "en": "Everything from lower tiers plus the sponsor's name on the robot and a robot demo at their facility",
+                  "tr": "Alt seviyelerdeki her şey, buna ek olarak robotta sponsorun adı ve tesisinde bir robot gösterisi"
+                },
+                "next": "good"
+              },
+              {
+                "id": "same",
+                "text": {
+                  "en": "The same benefits as the lowest tier, so everything is fair",
+                  "tr": "Her şey adil olsun diye en alt seviyeyle aynı ayrıcalıklar"
+                },
+                "next": "flat"
+              }
+            ]
+          },
+          {
+            "id": "good",
+            "text": {
+              "en": "Each tier now gives a clear reason to support more, and every benefit is something the team can deliver. The tiers also show the team's gratitude, which is how the guide describes their purpose.",
+              "tr": "Artık her seviye daha fazla destek vermek için net bir neden sunuyor ve her ayrıcalık takımın yerine getirebileceği bir şey. Seviyeler aynı zamanda takımın minnettarlığını da gösteriyor; rehber de amaçlarını böyle tanımlar."
+            },
+            "outcome": "success"
+          },
+          {
+            "id": "flat",
+            "text": {
+              "en": "A company that could give more sees no difference between the levels and chooses the lowest one. The guide recommends adding more valuable benefits at each tier.",
+              "tr": "Daha fazlasını verebilecek bir şirket seviyeler arasında fark göremiyor ve en düşüğünü seçiyor. Rehber her seviyeye daha değerli ayrıcalıklar eklemeyi önerir."
+            },
+            "outcome": "failure"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "response-rate",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "You sent a first email to 40 local companies that had never been in contact with your team. One said yes. What is the best conclusion?",
+          "tr": "Takımınla daha önce hiç teması olmamış 40 yerel şirkete ilk e-postanı gönderdin. Biri \"evet\" dedi. En doğru çıkarım hangisi?"
+        },
+        "explanation": {
+          "en": "1 out of 40 is 2.5%, inside the 2–5% positive response rate the Fundraising Guide describes for companies that have not approached the team before. Record every outcome, keep the contacts for future seasons, and put more effort into warmer leads such as parent and mentor employers.",
+          "tr": "40'ta 1, %2,5 eder; bu, Fundraising Guide'ın takımla daha önce temas kurmamış şirketler için verdiği %2–5 olumlu yanıt aralığının içindedir. Her sonucu kaydet, iletişim bilgilerini gelecek sezonlar için sakla ve veli ile mentor şirketleri gibi daha \"sıcak\" bağlantılara daha çok emek ver."
+        },
+        "hint": {
+          "en": "Work out the percentage and compare it with the guide's typical rate.",
+          "tr": "Yüzdeyi hesapla ve rehberdeki tipik oranla karşılaştır."
+        },
+        "options": [
+          {
+            "id": "normal",
+            "text": {
+              "en": "This is within the typical range; record the outcomes and also focus on personal connections",
+              "tr": "Bu tipik aralığın içinde; sonuçları kaydet ve kişisel bağlantılara da odaklan"
+            }
+          },
+          {
+            "id": "give-up",
+            "text": {
+              "en": "Sponsorship does not work for our team; stop looking",
+              "tr": "Sponsorluk bizim takım için işe yaramıyor; aramayı bırak"
+            },
+            "feedback": {
+              "en": "A 2.5% rate is normal for cold contacts according to the guide; one yes can still be worth the effort.",
+              "tr": "Rehbere göre tanışıklık olmadan yapılan temaslarda %2,5 normaldir; tek bir \"evet\" bile emeğe değebilir."
+            }
+          },
+          {
+            "id": "resend",
+            "text": {
+              "en": "Send the same email again tomorrow to the 39 others",
+              "tr": "Aynı e-postayı yarın diğer 39 şirkete tekrar gönder"
+            },
+            "feedback": {
+              "en": "Repeating the same request immediately is pushy; a polite follow-up after some time is different from resending to everyone at once.",
+              "tr": "Aynı isteği hemen tekrarlamak ısrarcı görünür; bir süre sonra yapılan kibar bir hatırlatma, herkese aynı anda yeniden göndermekten farklıdır."
+            }
+          },
+          {
+            "id": "failed",
+            "text": {
+              "en": "Our email must be terrible; one yes means it failed",
+              "tr": "E-postamız berbat olmalı; tek bir evet başarısızlık demek"
+            },
+            "feedback": {
+              "en": "The result matches the expected rate, so it is not proof that the email failed, although asking others to review it is always useful.",
+              "tr": "Sonuç beklenen oranla uyumlu; yani e-postanın başarısız olduğunu kanıtlamaz. Yine de başkalarına okutmak her zaman faydalıdır."
+            }
+          }
+        ],
+        "correct": [
+          "normal"
+        ]
+      }
+    }
+  ]
+}

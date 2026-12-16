@@ -1,0 +1,53 @@
+{
+  "slug": "outreach",
+  "track": "pr",
+  "title": {
+    "en": "Outreach",
+    "tr": "Outreach"
+  },
+  "summary": {
+    "en": "Activities in which a team shares STEM and FIRST with people outside the team, such as robot demos, workshops and community events.",
+    "tr": "Bir takımın STEM'i ve FIRST'ü takım dışındaki insanlarla paylaştığı etkinlikler: robot gösterileri, atölyeler, topluluk etkinlikleri gibi."
+  },
+  "detail": {
+    "en": "Outreach turns what the team learns into something useful for the community. Typical examples in FIRST resources are robot demonstrations and STEM activities at a library, town fairs and STEM camps.\n\nGood outreach is planned: the team picks a focus, finds an opportunity that is accessible to the people it wants to reach, contacts the organizers, advertises, runs the event, and collects feedback so the next event is better.",
+    "tr": "Outreach, takımın öğrendiklerini topluluk için faydalı bir şeye dönüştürür. FIRST kaynaklarındaki tipik örnekler kütüphanede robot gösterisi ve STEM etkinlikleri, şehir şenlikleri ve STEM kamplarıdır.\n\nİyi bir outreach planlıdır: takım bir odak seçer, ulaşmak istediği kişilerin kolayca gelebileceği bir fırsat bulur, organizatörlerle iletişime geçer, duyuru yapar, etkinliği yürütür ve bir sonrakini daha iyi yapmak için geri bildirim toplar."
+  },
+  "usage": {
+    "en": "Record every event: date, place, number of attendees and volunteer hours. This data is needed for the FIRST Impact Award submission and helps when you approach sponsors, because local businesses may already know the team from its events.",
+    "tr": "Her etkinliği kaydet: tarih, yer, katılımcı sayısı ve gönüllü saatleri. Bu veriler FIRST Impact Award başvurusu için gerekir ve sponsorlara giderken işe yarar; çünkü yerel işletmeler takımı etkinliklerinden zaten tanıyor olabilir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A Saturday robot demo at the district library, with a short hands-on activity for children and a sign-in sheet that counts attendees.",
+        "tr": "İlçe kütüphanesinde cumartesi günü yapılan bir robot gösterisi; çocuklar için kısa bir uygulamalı etkinlik ve katılımcı sayısını tutan bir kayıt listesi."
+      }
+    }
+  ],
+  "related": [
+    "first-impact-award",
+    "gracious-professionalism",
+    "team-brand"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/tca-outreach-worksheet.pdf",
+      "title": "Outreach Plan Worksheet (The Compass Alliance)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://www.firstinspires.org/about/vision-and-mission",
+      "title": "FIRST Vision and Mission (Core Values, Gracious Professionalism)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

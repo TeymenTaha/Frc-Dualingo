@@ -1,0 +1,47 @@
+{
+  "slug": "sponsorship-tiers",
+  "track": "pr",
+  "title": {
+    "en": "Sponsorship tiers",
+    "tr": "Sponsorluk seviyeleri"
+  },
+  "summary": {
+    "en": "Levels of support, each with its own recognition benefits; higher levels receive more or more valuable benefits.",
+    "tr": "Her birinin kendi teşekkür ve görünürlük ayrıcalıkları olan destek seviyeleri; üst seviyeler daha fazla veya daha değerli ayrıcalık alır."
+  },
+  "detail": {
+    "en": "Tiers show sponsors what they receive and also express the team's gratitude. FIRST's Fundraising Guide (Rev. July 2026) suggests 3–5 tiers; an older Compass Alliance guide (2018) recommends no more than three. Both agree on the key rule: **only promise benefits the team can really deliver**.\n\nCommon benefits: sponsor logos and shout-outs on social media, the website, team apparel and the robot; thank-you cards; robot demos at the sponsor's facility; a tour at a competition. Reserve the most appealing or most work-intensive benefits (such as the name on the robot) for higher tiers.",
+    "tr": "Seviyeler sponsorlara ne alacaklarını gösterir ve aynı zamanda takımın minnettarlığını ifade eder. FIRST'ün Fundraising Guide'ı (Rev. Temmuz 2026) 3–5 seviye önerir; Compass Alliance'ın daha eski bir rehberi (2018) en fazla üç seviye önerir. İkisi de temel kuralda birleşir: **yalnızca takımın gerçekten yerine getirebileceği ayrıcalıkları vaat et**.\n\nYaygın ayrıcalıklar: sosyal medyada, web sitesinde, takım kıyafetlerinde ve robotta sponsor logosu ve teşekkür paylaşımları; teşekkür kartları; sponsorun tesisinde robot gösterisi; bir yarışmada tur. En cazip veya en çok emek isteyen ayrıcalıkları (örneğin robotta isim) üst seviyelere ayır."
+  },
+  "usage": {
+    "en": "Put the tier table in the sponsor packet, and track in a shared sheet which benefits each sponsor has received so nothing is forgotten at the end of the season.",
+    "tr": "Seviye tablosunu sponsor dosyasına koy ve her sponsorun hangi ayrıcalıkları aldığını ortak bir tabloda takip et; böylece sezon sonunda hiçbir şey unutulmaz."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Lowest tier: thank-you card and logo on the website. Middle tier: adds logo on team shirts. Highest tier: adds name on the robot and a robot demo at the sponsor's office.",
+        "tr": "En alt seviye: teşekkür kartı ve web sitesinde logo. Orta seviye: buna ek olarak takım tişörtlerinde logo. En üst seviye: buna ek olarak robotta isim ve sponsorun ofisinde robot gösterisi."
+      }
+    }
+  ],
+  "related": [
+    "sponsor-packet",
+    "in-kind-donation",
+    "team-brand"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/sponsor-relations.pdf",
+      "title": "How To: Sponsor Relations (The Compass Alliance, with FIRST)",
+      "version": "Rev. 1.0, Dec. 2018",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

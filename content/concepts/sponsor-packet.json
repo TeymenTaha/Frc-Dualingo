@@ -1,0 +1,48 @@
+{
+  "slug": "sponsor-packet",
+  "track": "pr",
+  "title": {
+    "en": "Sponsor packet",
+    "tr": "Sponsor dosyası"
+  },
+  "summary": {
+    "en": "A short document that introduces the team to potential sponsors: who you are, why you need support, how they can help and what they receive.",
+    "tr": "Takımı potansiyel sponsorlara tanıtan kısa bir belge: kim olduğunuz, neden desteğe ihtiyaç duyduğunuz, nasıl yardım edebilecekleri ve karşılığında ne alacakları."
+  },
+  "detail": {
+    "en": "FIRST's resources recommend writing it for readers with **no prior knowledge of FIRST**. It typically contains: team name, number and the schools or towns it serves; mission and goals; why the team is asking for support; a breakdown of expenses; types of support (money, in-kind, mentorship); sponsorship tiers and benefits; and clear instructions for donating.\n\nAvoid insider language: the Fundraising Guide notes that a term like \"FIRST Impact Award\" means nothing to someone outside FIRST unless you explain it.",
+    "tr": "FIRST kaynakları bu dosyanın **FIRST'ü hiç bilmeyen okuyucular** için yazılmasını önerir. Genellikle şunları içerir: takım adı, numarası ve hizmet ettiği okullar veya şehirler; misyon ve hedefler; takımın neden destek istediği; giderlerin dökümü; destek türleri (para, ayni bağış, mentorluk); sponsorluk seviyeleri ve ayrıcalıklar; bağışın nasıl yapılacağına dair net bilgiler.\n\nİç jargondan kaçın: Fundraising Guide, \"FIRST Impact Award\" gibi bir terimin açıklanmadıkça FIRST dışındaki biri için hiçbir anlam taşımadığını belirtir."
+  },
+  "usage": {
+    "en": "Export it as a PDF and attach it to the first email instead of copying its contents into the message. Ask someone outside FIRST to read it before sending.",
+    "tr": "PDF olarak dışa aktar ve içeriğini e-postaya kopyalamak yerine ilk e-postaya ek olarak koy. Göndermeden önce FIRST dışından birine okut."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A four-page PDF: team photo and short story, what FRC is in two sentences, the season budget, three sponsorship tiers and a contact person.",
+        "tr": "Dört sayfalık bir PDF: takım fotoğrafı ve kısa hikâye, iki cümlede FRC'nin ne olduğu, sezon bütçesi, üç sponsorluk seviyesi ve bir iletişim kişisi."
+      }
+    }
+  ],
+  "related": [
+    "sponsorship-tiers",
+    "in-kind-donation",
+    "call-to-action",
+    "team-brand"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/sponsor-relations.pdf",
+      "title": "How To: Sponsor Relations (The Compass Alliance, with FIRST)",
+      "version": "Rev. 1.0, Dec. 2018",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

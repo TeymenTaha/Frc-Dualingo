@@ -1,0 +1,46 @@
+{
+  "slug": "in-kind-donation",
+  "track": "pr",
+  "title": {
+    "en": "In-kind donation",
+    "tr": "Ayni bağış (in-kind)"
+  },
+  "summary": {
+    "en": "Support given as goods or services instead of money, for example laser cutting, screen printing or team meals.",
+    "tr": "Para yerine ürün veya hizmet olarak verilen destek; örneğin lazer kesim, tişört baskısı veya takım yemekleri."
+  },
+  "detail": {
+    "en": "Some companies find it easier to donate what they make or do than to free up cash. FIRST's Fundraising Guide lists common in-kind donations: screen printing for apparel; laser cutting, water jetting or sheet metal services; hand tools and shop supplies; leftover stock such as tubing and sheet metal; team meals; lodging discounts; and bookkeeping services.",
+    "tr": "Bazı şirketler için nakit ayırmak yerine ürettiği ürünü veya verdiği hizmeti bağışlamak daha kolaydır. FIRST'ün Fundraising Guide'ı yaygın ayni bağışları sıralar: kıyafet için serigrafi baskı; lazer kesim, su jeti veya sac metal hizmetleri; el aletleri ve atölye malzemeleri; boru, sac gibi artan stok malzemeler; takım yemekleri; konaklama indirimleri ve muhasebe hizmetleri."
+  },
+  "usage": {
+    "en": "While making the budget, mark which expenses could be covered in kind. Then approach businesses whose products or services match those needs and say clearly that in-kind help is as valuable as money.",
+    "tr": "Bütçeyi hazırlarken hangi giderlerin ayni bağışla karşılanabileceğini işaretle. Sonra ürün veya hizmetleri bu ihtiyaçlara uyan işletmelere git ve ayni desteğin para kadar değerli olduğunu açıkça belirt."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A local print shop prints the team's banners for the cost of materials only, leaving the team's cash for robot parts.",
+        "tr": "Yerel bir matbaa takımın pankartlarını yalnızca malzeme maliyetine basıyor; takımın nakdi robot parçalarına kalıyor."
+      }
+    }
+  ],
+  "related": [
+    "sponsorship-tiers",
+    "sponsor-packet"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/sponsor-relations.pdf",
+      "title": "How To: Sponsor Relations (The Compass Alliance, with FIRST)",
+      "version": "Rev. 1.0, Dec. 2018",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

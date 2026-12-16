@@ -1,0 +1,53 @@
+{
+  "slug": "gracious-professionalism",
+  "track": "pr",
+  "title": {
+    "en": "Gracious Professionalism",
+    "tr": "Gracious Professionalism"
+  },
+  "summary": {
+    "en": "A FIRST ethos: a way of doing things that encourages high-quality work, emphasizes the value of others and respects individuals and the community.",
+    "tr": "FIRST'ün temel anlayışı: yüksek kaliteli işi teşvik eden, başkalarının değerini öne çıkaran, bireylere ve topluluğa saygı gösteren bir çalışma biçimi."
+  },
+  "detail": {
+    "en": "The term was coined by Dr. Woodie Flowers. In FIRST, participants compete intensely while treating each other with respect and empathy. FIRST also gives a Gracious Professionalism® Award at FRC events.\n\nIt applies outside the field too. FIRST's Fundraising Guide says it applies to sponsor outreach campaigns: take a \"no\" with grace and reply with a polite thank you.",
+    "tr": "Terim Dr. Woodie Flowers tarafından ortaya atılmıştır. FIRST'te katılımcılar tüm güçleriyle yarışırken birbirlerine saygı ve empatiyle davranır. FIRST, FRC etkinliklerinde bir Gracious Professionalism® Award da verir.\n\nBu anlayış sahanın dışında da geçerlidir. FIRST'ün Fundraising Guide'ı bunun sponsor arama çalışmaları için de geçerli olduğunu söyler: bir \"hayır\" yanıtını nezaketle karşıla ve kibar bir teşekkürle cevap ver."
+  },
+  "usage": {
+    "en": "In PR work: answer every reply politely, never criticize a company in public for declining, credit other teams who helped you, and keep the same respectful tone in emails, social media and at events.",
+    "tr": "PR çalışmalarında: her yanıta kibarca cevap ver, destek vermeyen bir şirketi asla herkesin önünde eleştirme, sana yardım eden diğer takımlara hakkını ver ve e-postada, sosyal medyada ve etkinliklerde aynı saygılı tonu koru."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A company declines your sponsorship request. You reply: \"Thank you for your time. May we keep you updated about our season?\" and note the answer in the team's sponsor list.",
+        "tr": "Bir şirket sponsorluk talebini geri çeviriyor. Cevabın: \"Zaman ayırdığınız için teşekkür ederiz. Sezonumuzla ilgili sizi bilgilendirmeye devam edebilir miyiz?\" Ardından yanıtı takımın sponsor listesine not ediyorsun."
+      }
+    }
+  ],
+  "related": [
+    "outreach",
+    "first-impact-award",
+    "call-to-action"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/about/vision-and-mission",
+      "title": "FIRST Vision and Mission (Core Values, Gracious Professionalism)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/awards",
+      "title": "Awards – FIRST Robotics Competition",
+      "version": "Accessed 2026 (2027 season)",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

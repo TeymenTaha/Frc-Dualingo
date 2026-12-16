@@ -1,0 +1,443 @@
+{
+  "slug": "sponsorship-email",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/sponsor-relations.pdf",
+      "title": "How To: Sponsor Relations (The Compass Alliance, with FIRST)",
+      "version": "Rev. 1.0, Dec. 2018",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://www.firstinspires.org/about/vision-and-mission",
+      "title": "FIRST Vision and Mission (Core Values, Gracious Professionalism)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/resource/ypp/ypp-guice_best-practices-for-online-communication-platforms-and-digital-interaction.pdf",
+      "title": "FIRST Youth Protection Program – Appendix D: Best Practices for Online Communication Platforms and Digital Interaction",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A first sponsorship email has one job: get a busy person interested enough to open your [[concept:sponsor-packet|sponsor packet]] or reply. FIRST's Fundraising Guide gives a key fact: **most emails are not read past the first paragraph**, so put the high-level information first.\n\nThe guide describes a team story in five parts: **hook, problem, solution, brag** and **[[concept:call-to-action|call to action]]**. In an email the story is short: who you are, why you are writing to this company, what exactly you are asking for, and what the sponsor receives.\n\nA template email in the Compass Alliance's \"How To: Sponsor Relations\" (2018, shared by FIRST) follows this order:\n\n1. Greeting with the person's name\n2. Your name, team and school\n3. One or two sentences on what FIRST Robotics Competition is\n4. Why you are contacting this company\n5. The ask, with the sponsor packet attached as a PDF\n6. Thanks and an offer to talk\n7. Signature: name, team and role",
+        "tr": "İlk sponsorluk e-postasının tek bir görevi vardır: yoğun bir kişinin [[concept:sponsor-packet|sponsor dosyanı]] açacak ya da cevap yazacak kadar ilgisini çekmek. FIRST'ün Fundraising Guide'ı önemli bir bilgi verir: **çoğu e-postanın ilk paragraftan ötesi okunmaz**; bu yüzden en önemli bilgiyi en başa koy.\n\nRehber, takım hikâyesini beş bölümde anlatır: **dikkat çekme (hook), sorun, çözüm, başarılar (brag)** ve **[[concept:call-to-action|harekete geçirme çağrısı]]**. E-postada bu hikâye kısadır: kim olduğun, neden özellikle bu şirkete yazdığın, tam olarak ne istediğin ve sponsorun karşılığında ne alacağı.\n\nCompass Alliance'ın \"How To: Sponsor Relations\" rehberindeki (2018, FIRST tarafından paylaşılıyor) örnek e-posta şu sırayı izler:\n\n1. Kişinin adıyla hitap\n2. Adın, takımın ve okulun\n3. FIRST Robotics Competition'ın ne olduğuna dair bir iki cümle\n4. Neden bu şirketle iletişime geçtiğin\n5. İsteğin; sponsor dosyası PDF olarak ekte\n6. Teşekkür ve görüşme önerisi\n7. İmza: ad, takım ve görev"
+      },
+      "image": {
+        "file": "sponsorship-email-story-parts.svg",
+        "alt": {
+          "en": "Five boxes in a row connected by arrows: Hook (make a connection), Problem (what you address), Solution (how your team helps), Brag (proven impact) and Call to action (what you ask for). The last box is highlighted to show that the message must end with a clear request.",
+          "tr": "Oklarla birbirine bağlı, yan yana beş kutu: Dikkat çekme (bağ kur), Sorun (neyi ele alıyorsun), Çözüm (takımın nasıl yardım ediyor), Başarılar (kanıtlanmış etki) ve Harekete geçirme çağrısı (ne istiyorsun). Son kutu vurgulanmış; mesajın net bir istekle bitmesi gerektiğini gösteriyor."
+        },
+        "caption": {
+          "en": "The five parts of a team story described in FIRST's Fundraising Guide.",
+          "tr": "FIRST'ün Fundraising Guide'ında anlatılan takım hikâyesinin beş bölümü."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "first-paragraph",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "What belongs in the first paragraph of a first sponsorship email?",
+          "tr": "İlk sponsorluk e-postasının ilk paragrafında ne olmalı?"
+        },
+        "explanation": {
+          "en": "Most emails are not read past the first paragraph, so it must say who you are and why you are writing. Long histories and statistics belong in the attached packet or in a follow-up conversation once the company shows interest.",
+          "tr": "Çoğu e-postanın ilk paragraftan ötesi okunmaz; bu yüzden ilk paragraf kim olduğunu ve neden yazdığını söylemelidir. Uzun geçmiş bilgileri ve istatistikler ekteki dosyaya veya şirket ilgi gösterdikten sonraki görüşmeye aittir."
+        },
+        "options": [
+          {
+            "id": "who-why",
+            "text": {
+              "en": "Who you are, which team you represent and why you are writing to them",
+              "tr": "Kim olduğun, hangi takımı temsil ettiğin ve onlara neden yazdığın"
+            }
+          },
+          {
+            "id": "history",
+            "text": {
+              "en": "The full history of the team since it was founded",
+              "tr": "Takımın kuruluşundan bu yana tüm geçmişi"
+            },
+            "feedback": {
+              "en": "A long history buries the point; the guide says most readers stop after the first paragraph.",
+              "tr": "Uzun bir geçmiş asıl konuyu gölgeler; rehbere göre çoğu okuyucu ilk paragraftan sonra okumayı bırakır."
+            }
+          },
+          {
+            "id": "stats",
+            "text": {
+              "en": "A list of every statistic and award the team has",
+              "tr": "Takımın tüm istatistiklerinin ve ödüllerinin listesi"
+            },
+            "feedback": {
+              "en": "The guide advises against reciting statistics in an initial contact; keep the data for follow-up conversations.",
+              "tr": "Rehber ilk temasta istatistik sıralamamayı önerir; verileri sonraki görüşmeler için sakla."
+            }
+          },
+          {
+            "id": "budget",
+            "text": {
+              "en": "The detailed budget table",
+              "tr": "Ayrıntılı bütçe tablosu"
+            },
+            "feedback": {
+              "en": "The expense breakdown belongs in the sponsor packet, which you attach.",
+              "tr": "Gider dökümü ekte gönderdiğin sponsor dosyasına aittir."
+            }
+          }
+        ],
+        "correct": [
+          "who-why"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "email-order",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the parts of a first sponsorship email in order.",
+          "tr": "İlk sponsorluk e-postasının bölümlerini sıraya koy."
+        },
+        "explanation": {
+          "en": "This is the order of the template email in \"How To: Sponsor Relations\": greet the person, introduce yourself, explain FRC briefly for an outsider, say why this company, make the ask with the packet attached, thank them and offer to talk, then sign with your name, team and role.",
+          "tr": "Bu, \"How To: Sponsor Relations\" rehberindeki örnek e-postanın sırasıdır: kişiye hitap et, kendini tanıt, FRC'yi dışarıdan biri için kısaca açıkla, neden bu şirket olduğunu söyle, dosyayı ekleyerek isteğini belirt, teşekkür et ve görüşme öner, son olarak adın, takımın ve görevinle imzala."
+        },
+        "hint": {
+          "en": "The reader must know who you are before why you are asking.",
+          "tr": "Okuyucu, neden istediğini öğrenmeden önce kim olduğunu bilmelidir."
+        },
+        "items": [
+          {
+            "en": "Dear Ms. Yılmaz,",
+            "tr": "Sayın Ayşe Yılmaz,"
+          },
+          {
+            "en": "My name is [name], and I am a student on [team] at [school].",
+            "tr": "Ben [ad], [okul] bünyesindeki [takım] takımının öğrencisiyim."
+          },
+          {
+            "en": "We compete in FIRST Robotics Competition, where high school students build and program robots for a new game every year.",
+            "tr": "Lise öğrencilerinin her yıl yeni bir oyun için robot tasarlayıp programladığı FIRST Robotics Competition'da yarışıyoruz."
+          },
+          {
+            "en": "We are contacting you because your workshop does laser cutting, which our robot needs.",
+            "tr": "Atölyenizde lazer kesim yapıldığı ve robotumuzun buna ihtiyacı olduğu için size yazıyoruz."
+          },
+          {
+            "en": "Could you support us with laser-cut parts this season? Our sponsor packet is attached.",
+            "tr": "Bu sezon lazer kesim parçalarla bize destek olabilir misiniz? Sponsor dosyamız ektedir."
+          },
+          {
+            "en": "Thank you for your time; I would be happy to talk by phone or in person.",
+            "tr": "Zaman ayırdığınız için teşekkür ederiz; telefonla veya yüz yüze görüşmekten memnuniyet duyarım."
+          },
+          {
+            "en": "Best regards, [name], PR lead, [team]",
+            "tr": "Saygılarımla, [ad], PR sorumlusu, [takım]"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "jargon",
+        "type": "true-false",
+        "prompt": {
+          "en": "\"We were Impact finalists at our regional\" is enough to impress a company manager who has never heard of FIRST.",
+          "tr": "\"Regional'da Impact finalisti olduk\" cümlesi, FIRST'ü hiç duymamış bir şirket yöneticisini etkilemeye yeter."
+        },
+        "explanation": {
+          "en": "False. FIRST's Fundraising Guide warns against insider language: \"FIRST Impact Award\" is meaningless to anyone without the context of what that award means. Explain achievements in plain words or ask someone outside FIRST to review your text.",
+          "tr": "Yanlış. FIRST'ün Fundraising Guide'ı iç jargona karşı uyarır: \"FIRST Impact Award\", ödülün ne anlama geldiğini bilmeyen biri için anlamsızdır. Başarılarını sade bir dille açıkla veya metnini FIRST dışından birine okut."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "draft-review",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A teammate wrote this draft from the address robotkral2009@example.com:\n\n\"Hi, we are team 0000, we got 2nd in EPA in our district and our swerve is really good. Can you help us? Thanks.\"\n\nWhich problems does it have? Select all that apply.",
+          "tr": "Bir takım arkadaşın şu taslağı robotkral2009@example.com adresinden yazdı:\n\n\"Merhaba, biz 0000 numaralı takımız, bölgemizde EPA'da 2. olduk ve swerve'ümüz çok iyi. Bize yardım edebilir misiniz? Teşekkürler.\"\n\nHangi sorunları var? Uyanların hepsini seç."
+        },
+        "explanation": {
+          "en": "The ask is vague (help with what?), the terms \"EPA\" and \"swerve\" mean nothing to an outsider, and it comes from a personal nickname address instead of a team account, which the Fundraising Guide recommends. Being short is not a problem; the guide asks for short emails.",
+          "tr": "İstek belirsiz (ne konuda yardım?), \"EPA\" ve \"swerve\" gibi terimler dışarıdan biri için anlamsız ve e-posta, Fundraising Guide'ın önerdiği takım hesabı yerine kişisel bir takma ad adresinden gönderilmiş. Kısa olması sorun değil; rehber kısa e-postalar ister."
+        },
+        "hint": {
+          "en": "Read it as a company manager who has never seen a robotics competition.",
+          "tr": "Hiç robotik yarışması görmemiş bir şirket yöneticisi gibi oku."
+        },
+        "options": [
+          {
+            "id": "vague-ask",
+            "text": {
+              "en": "There is no specific request",
+              "tr": "Somut bir istek yok"
+            }
+          },
+          {
+            "id": "jargon",
+            "text": {
+              "en": "It uses insider terms the reader will not understand",
+              "tr": "Okuyucunun anlamayacağı iç jargon kullanıyor"
+            }
+          },
+          {
+            "id": "address",
+            "text": {
+              "en": "It is sent from a personal nickname address instead of a team account",
+              "tr": "Takım hesabı yerine kişisel bir takma ad adresinden gönderilmiş"
+            }
+          },
+          {
+            "id": "too-short",
+            "text": {
+              "en": "It is too short; a first email should be at least a full page",
+              "tr": "Çok kısa; ilk e-posta en az bir tam sayfa olmalı"
+            },
+            "feedback": {
+              "en": "The guides ask for short, to-the-point emails; the problem is what is missing, not the length.",
+              "tr": "Rehberler kısa ve öz e-postalar ister; sorun uzunluk değil, eksik olan bilgilerdir."
+            }
+          },
+          {
+            "id": "thanks",
+            "text": {
+              "en": "It thanks the reader",
+              "tr": "Okuyucuya teşekkür ediyor"
+            },
+            "feedback": {
+              "en": "Thanking the reader is good practice and part of the template.",
+              "tr": "Okuyucuya teşekkür etmek iyi bir pratiktir ve örnek e-postanın bir parçasıdır."
+            }
+          }
+        ],
+        "correct": [
+          "vague-ask",
+          "jargon",
+          "address"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**After you press send**\n\n- **No reply?** The Sponsor Relations guide suggests a polite follow-up email, since they might have missed it, and possibly a short phone call. After a call, send a short email summarizing the next steps.\n- **\"No\"?** [[concept:gracious-professionalism|Gracious Professionalism]] applies here too: the Fundraising Guide says to take a \"no\" with grace and reply with a polite \"thank you for your time\". Record the outcome and keep the contact for a future season.\n- **\"Yes\"?** Be ready with the next steps, thank them, and keep them informed during the season about what their support made possible.\n\nOne more rule from FIRST's Youth Protection guidance: do not present yourself as speaking on behalf of FIRST. You write for your team.\n\nTimings such as \"wait a week before following up\" are general communication practice, not FIRST rules.",
+        "tr": "**Gönder tuşuna bastıktan sonra**\n\n- **Cevap gelmedi mi?** Sponsor Relations rehberi, e-postayı gözden kaçırmış olabilecekleri için kibar bir hatırlatma e-postası ve gerekirse kısa bir telefon görüşmesi önerir. Görüşmeden sonra sonraki adımları özetleyen kısa bir e-posta gönder.\n- **\"Hayır\" mı dediler?** [[concept:gracious-professionalism|Gracious Professionalism]] burada da geçerlidir: Fundraising Guide, bir \"hayır\" yanıtını nezaketle karşılamayı ve kibar bir \"zaman ayırdığınız için teşekkür ederiz\" ile cevap vermeyi söyler. Sonucu kaydet ve iletişim bilgisini gelecek bir sezon için sakla.\n- **\"Evet\" mi dediler?** Sonraki adımlarla hazır ol, teşekkür et ve sezon boyunca desteklerinin neyi mümkün kıldığını onlarla paylaş.\n\nFIRST'ün Youth Protection rehberinden bir kural daha: kendini FIRST adına konuşuyormuş gibi tanıtma. Sen takımın adına yazıyorsun.\n\n\"Hatırlatmadan önce bir hafta bekle\" gibi süreler FIRST kuralı değil, genel iletişim pratiğidir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "no-reply",
+        "type": "scenario",
+        "prompt": {
+          "en": "You emailed a local engineering company eight working days ago and have heard nothing.",
+          "tr": "Sekiz iş günü önce yerel bir mühendislik şirketine e-posta gönderdin ve hiç cevap gelmedi."
+        },
+        "explanation": {
+          "en": "A polite follow-up is recommended because the first email may simply have been missed. A \"no\" is answered with grace and recorded, as the Fundraising Guide describes; public complaints or pressure damage the team's reputation with every business that sees them.",
+          "tr": "Kibar bir hatırlatma önerilir; çünkü ilk e-posta basitçe gözden kaçmış olabilir. Fundraising Guide'ın anlattığı gibi bir \"hayır\" nezaketle karşılanır ve kaydedilir; herkesin önünde şikâyet etmek veya baskı yapmak, bunu gören her işletmenin gözünde takımın itibarını zedeler."
+        },
+        "hint": {
+          "en": "Assume the person is busy, not rude.",
+          "tr": "Karşındakinin kaba değil, yoğun olduğunu varsay."
+        },
+        "start": "silence",
+        "nodes": [
+          {
+            "id": "silence",
+            "text": {
+              "en": "What do you do?",
+              "tr": "Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "follow-up",
+                "text": {
+                  "en": "Send a short, polite follow-up from the team account, referring to your first email",
+                  "tr": "Takım hesabından, ilk e-postana atıfta bulunan kısa ve kibar bir hatırlatma gönder"
+                },
+                "next": "reply"
+              },
+              {
+                "id": "complain",
+                "text": {
+                  "en": "Post on the team's social media that the company ignores students",
+                  "tr": "Takımın sosyal medyasında şirketin öğrencileri görmezden geldiğini paylaş"
+                },
+                "next": "public"
+              },
+              {
+                "id": "demand",
+                "text": {
+                  "en": "Write: \"Why haven't you answered? We need an answer today.\"",
+                  "tr": "\"Neden cevap vermediniz? Bugün cevap bekliyoruz.\" diye yaz"
+                },
+                "next": "pressure"
+              }
+            ]
+          },
+          {
+            "id": "public",
+            "text": {
+              "en": "Other local businesses see the post. The team now looks hostile to potential sponsors, the opposite of Gracious Professionalism.",
+              "tr": "Diğer yerel işletmeler paylaşımı görüyor. Takım artık potansiyel sponsorlara düşmanca görünüyor; bu, Gracious Professionalism'in tam tersi."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "pressure",
+            "text": {
+              "en": "The manager finds the tone rude and forwards it internally as an example of what not to support. Professional means polite and gracious, as the Sponsor Relations guide says.",
+              "tr": "Yönetici tonu kaba buluyor ve e-postayı şirket içinde desteklenmemesi gerekenlere örnek olarak iletiyor. Sponsor Relations rehberinin dediği gibi profesyonel olmak kibar ve nazik olmak demektir."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "reply",
+            "text": {
+              "en": "The manager replies: \"Sorry, our budget for this year is already allocated. We can't support you this season.\" How do you answer?",
+              "tr": "Yönetici cevap veriyor: \"Kusura bakmayın, bu yılki bütçemiz zaten dağıtıldı. Bu sezon destek olamıyoruz.\" Nasıl cevap verirsin?"
+            },
+            "choices": [
+              {
+                "id": "grace",
+                "text": {
+                  "en": "Thank them for their time, ask if you may keep them updated, and note the answer in the sponsor sheet",
+                  "tr": "Zaman ayırdıkları için teşekkür et, onları bilgilendirmeye devam edip edemeyeceğini sor ve yanıtı sponsor tablosuna not et"
+                },
+                "next": "kept"
+              },
+              {
+                "id": "argue",
+                "text": {
+                  "en": "Explain again why they should reconsider and re-attach the packet",
+                  "tr": "Neden yeniden düşünmeleri gerektiğini tekrar anlat ve dosyayı yeniden ekle"
+                },
+                "next": "pushy"
+              },
+              {
+                "id": "ignore",
+                "text": {
+                  "en": "Do not reply; there is nothing to gain",
+                  "tr": "Cevap verme; kazanılacak bir şey yok"
+                },
+                "next": "silent"
+              }
+            ]
+          },
+          {
+            "id": "kept",
+            "text": {
+              "en": "The manager appreciates the reply and agrees to receive season updates. Next season the company already knows the team, and the contact is in your sheet with the right timing.",
+              "tr": "Yönetici cevabından memnun kalıyor ve sezon güncellemelerini almayı kabul ediyor. Gelecek sezon şirket takımı zaten tanıyor ve iletişim bilgisi doğru zamanlamayla tablonda duruyor."
+            },
+            "outcome": "success"
+          },
+          {
+            "id": "pushy",
+            "text": {
+              "en": "The company already said its budget is allocated; pushing makes a future \"yes\" less likely. The guide says to take a \"no\" with grace.",
+              "tr": "Şirket bütçesinin dağıtıldığını zaten söyledi; ısrar etmek gelecekteki bir \"evet\"i zorlaştırır. Rehber \"hayır\"ı nezaketle karşılamayı söyler."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "silent",
+            "text": {
+              "en": "The conversation simply ends and the relationship is lost. A short, polite thank-you is what the Fundraising Guide recommends after a \"no\", and it keeps the door open.",
+              "tr": "Konuşma öylece bitiyor ve ilişki kayboluyor. Fundraising Guide bir \"hayır\"dan sonra kısa ve kibar bir teşekkür önerir; bu kapıyı açık tutar."
+            },
+            "outcome": "failure"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "after-yes",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A workshop agrees to laser-cut your robot plates this season. Which plan best follows FIRST's sponsorship resources?",
+          "tr": "Bir atölye bu sezon robot plakalarınızı lazerle kesmeyi kabul etti. Hangi plan FIRST'ün sponsorluk kaynaklarına en iyi uyar?"
+        },
+        "explanation": {
+          "en": "The Fundraising Guide says to be ready with next steps, keep track of what each sponsor gives, and communicate the impact of their support during the year (updates, invitations, thank-you notes). Keeping a sponsor is easier than finding a new one every season.",
+          "tr": "Fundraising Guide, sonraki adımlarla hazır olmayı, her sponsorun ne verdiğini kaydetmeyi ve yıl boyunca desteklerinin etkisini onlarla paylaşmayı (güncellemeler, davetler, teşekkür notları) söyler. Bir sponsoru korumak, her sezon yenisini bulmaktan daha kolaydır."
+        },
+        "hint": {
+          "en": "The guide says sponsors want to feel like real partners.",
+          "tr": "Rehber, sponsorların kendilerini gerçek bir ortak gibi hissetmek istediğini söyler."
+        },
+        "options": [
+          {
+            "id": "partner",
+            "text": {
+              "en": "Send the part files and deadline, record the donation, then share updates and photos of the parts on the robot and invite them to an event",
+              "tr": "Parça dosyalarını ve teslim tarihini gönder, bağışı kaydet; ardından parçaların robottaki fotoğraflarıyla güncellemeler paylaş ve onları bir etkinliğe davet et"
+            }
+          },
+          {
+            "id": "next-year",
+            "text": {
+              "en": "Thank them once now and contact them again next season when you need parts",
+              "tr": "Şimdi bir kez teşekkür et ve gelecek sezon parçaya ihtiyacın olunca yeniden yaz"
+            },
+            "feedback": {
+              "en": "The guide recommends staying in touch throughout the year; it is easier for a sponsor to say yes again after a year of updates.",
+              "tr": "Rehber yıl boyunca iletişimde kalmayı önerir; bir yıl boyunca bilgilendirilen bir sponsorun yeniden \"evet\" demesi daha kolaydır."
+            }
+          },
+          {
+            "id": "extra-ask",
+            "text": {
+              "en": "Immediately ask them to also cover travel costs while they are positive",
+              "tr": "Olumluyken hemen seyahat masraflarını da karşılamalarını iste"
+            },
+            "feedback": {
+              "en": "Asking for more before delivering on the first agreement can sour a new relationship; first show what their support made possible.",
+              "tr": "İlk anlaşmanın karşılığını vermeden daha fazlasını istemek yeni bir ilişkiyi bozabilir; önce desteklerinin neyi mümkün kıldığını göster."
+            }
+          },
+          {
+            "id": "social-only",
+            "text": {
+              "en": "Post one thank-you on social media and consider the sponsorship complete",
+              "tr": "Sosyal medyada bir teşekkür paylaş ve sponsorluğu tamamlanmış say"
+            },
+            "feedback": {
+              "en": "A shout-out is a common benefit, but the guide also asks you to track contributions and communicate their impact.",
+              "tr": "Paylaşım yaygın bir ayrıcalıktır ama rehber katkıları kaydetmeyi ve etkilerini sponsorla paylaşmayı da ister."
+            }
+          }
+        ],
+        "correct": [
+          "partner"
+        ]
+      }
+    }
+  ]
+}
