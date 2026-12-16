@@ -1,0 +1,455 @@
+{
+  "slug": "chains-and-belts",
+  "sources": [
+    {
+      "url": "https://frcdesign.org/learning-course/stage1/1b/chain/",
+      "title": "Chain and Sprocket Basics – FRCDesign.org Learning Course (community reference)",
+      "accessed": "2026-12-16",
+      "version": "Accessed 2026"
+    },
+    {
+      "url": "https://frcdesign.org/learning-course/stage1/1b/belts/",
+      "title": "Belt and Pulley Basics – FRCDesign.org Learning Course (community reference)",
+      "accessed": "2026-12-16",
+      "version": "Accessed 2026"
+    },
+    {
+      "url": "https://docs.wcproducts.com/frc-build-system/belts-chain-and-gears/sprockets-and-chain",
+      "title": "Sprockets & Chain – WCP documentation",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.wcproducts.com/frc-build-system/belts-chain-and-gears/belts-and-pulleys",
+      "title": "Belts & Pulleys – WCP documentation",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/building-techniques/constraining-motion",
+      "title": "Constraining Motion – REV ION Build System documentation",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Gears must touch, so they cannot carry motion far. **[[concept:roller-chain|Roller chain]]** with sprockets, or a **[[concept:timing-belt|timing belt]]** with pulleys, carries it across a gap.\n\n- **Chain** is named by its **pitch**, the distance from one pin to the next. FRC uses **#25** (0.25\" pitch) and **#35** (0.375\" pitch). #25 is the most common because it is strong and light; WCP suggests #35 for drivetrains with 6\" or larger wheels and for wrists and arms.\n- **Timing belts** have teeth with a pitch too: **HTD 5 mm** and **GT2 3 mm**, usually 9 mm or 15 mm wide. A belt's length is pitch × number of teeth.\n\nThe **[[concept:gear-ratio|ratio]]** math is the same as for gears: driven teeth ÷ driving teeth. Unlike two meshed gears, both sprockets (or both pulleys) turn in the **same direction**.",
+        "tr": "Dişliler birbirine değmek zorundadır, bu yüzden hareketi uzağa taşıyamaz. Dişli çarklarla (sprocket) **[[concept:roller-chain|makaralı zincir]]** ya da kasnaklarla (pulley) **[[concept:timing-belt|triger kayışı (timing belt)]]** hareketi bir boşluk boyunca taşır.\n\n- **Zincir**, bir pimden diğerine olan mesafe olan **adımıyla (pitch)** adlandırılır. FRC'de **#25** (0,25\" adım) ve **#35** (0,375\" adım) kullanılır. #25 güçlü ve hafif olduğu için en yaygın olanıdır; WCP, 6\" ya da daha büyük tekerlekli sürüş sistemleri ve bilek/kol mekanizmaları için #35 önerir.\n- **Triger kayışlarının** dişlerinin de bir adımı vardır: **HTD 5 mm** ve **GT2 3 mm**; genişlik genellikle 9 mm ya da 15 mm'dir. Bir kayışın uzunluğu adım × diş sayısıdır.\n\n**[[concept:gear-ratio|Oran]]** hesabı dişlilerle aynıdır: tahrik edilen diş ÷ tahrik eden diş. Birbirine geçmiş iki dişlinin aksine, iki sprocket (ya da iki kasnak) **aynı yönde** döner."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pitch-match",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each chain or belt to its pitch.",
+          "tr": "Her zinciri ya da kayışı adımıyla eşleştir."
+        },
+        "explanation": {
+          "en": "#25 chain: 0.25\". #35 chain: 0.375\". HTD belt: 5 mm. GT2 belt: 3 mm. Parts only mesh with the same pitch and profile.",
+          "tr": "#25 zincir: 0,25\". #35 zincir: 0,375\". HTD kayış: 5 mm. GT2 kayış: 3 mm. Parçalar yalnızca aynı adım ve profille birbirine geçer."
+        },
+        "pairs": [
+          {
+            "id": "c25",
+            "left": {
+              "en": "#25 chain",
+              "tr": "#25 zincir"
+            },
+            "right": {
+              "en": "0.25\"",
+              "tr": "0,25\""
+            }
+          },
+          {
+            "id": "c35",
+            "left": {
+              "en": "#35 chain",
+              "tr": "#35 zincir"
+            },
+            "right": {
+              "en": "0.375\"",
+              "tr": "0,375\""
+            }
+          },
+          {
+            "id": "htd",
+            "left": {
+              "en": "HTD belt",
+              "tr": "HTD kayış"
+            },
+            "right": {
+              "en": "5 mm",
+              "tr": "5 mm"
+            }
+          },
+          {
+            "id": "gt2",
+            "left": {
+              "en": "GT2 belt",
+              "tr": "GT2 kayış"
+            },
+            "right": {
+              "en": "3 mm",
+              "tr": "3 mm"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "belt-length",
+        "type": "numeric",
+        "prompt": {
+          "en": "How long is a 120-tooth HTD belt?",
+          "tr": "120 dişli bir HTD kayış ne kadar uzundur?"
+        },
+        "hint": {
+          "en": "Pitch length = pitch × number of teeth. What is the HTD pitch?",
+          "tr": "Adım uzunluğu = adım × diş sayısı. HTD'nin adımı nedir?"
+        },
+        "explanation": {
+          "en": "HTD has a 5 mm pitch: 5 mm × 120 = 600 mm.",
+          "tr": "HTD'nin adımı 5 mm'dir: 5 mm × 120 = 600 mm."
+        },
+        "answer": 600,
+        "tolerance": 0.5,
+        "unit": {
+          "en": "mm",
+          "tr": "mm"
+        },
+        "commonMistakes": [
+          {
+            "value": 360,
+            "feedback": {
+              "en": "3 mm is the GT2 pitch. HTD uses 5 mm.",
+              "tr": "3 mm GT2'nin adımıdır. HTD 5 mm kullanır."
+            }
+          },
+          {
+            "value": 24,
+            "feedback": {
+              "en": "You divided. Multiply the pitch by the number of teeth.",
+              "tr": "Böldün. Adımı diş sayısıyla çarp."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "sprocket-speed",
+        "type": "numeric",
+        "prompt": {
+          "en": "A gearbox output turns a 16T sprocket at 600 rpm. Chain connects it to a 32T sprocket on a wheel. How fast does the wheel turn?",
+          "tr": "Bir şanzıman çıkışı 16T bir sprocket'ı 600 dev/dk ile döndürüyor. Zincir bunu bir tekerlekteki 32T sprocket'a bağlıyor. Tekerlek ne hızla döner?"
+        },
+        "hint": {
+          "en": "Which sprocket is driven? Is this a reduction or an increase?",
+          "tr": "Hangi sprocket tahrik ediliyor? Bu bir redüksiyon mu, hız artışı mı?"
+        },
+        "explanation": {
+          "en": "Ratio = 32 ÷ 16 = 2:1, a reduction. 600 rpm ÷ 2 = 300 rpm, in the same direction as the driving sprocket.",
+          "tr": "Oran = 32 ÷ 16 = 2:1, bir redüksiyon. 600 dev/dk ÷ 2 = 300 dev/dk; tahrik eden sprocket ile aynı yönde."
+        },
+        "answer": 300,
+        "tolerance": 1,
+        "unit": {
+          "en": "rpm",
+          "tr": "dev/dk"
+        },
+        "commonMistakes": [
+          {
+            "value": 1200,
+            "feedback": {
+              "en": "The larger sprocket is the driven one, so the wheel turns slower, not faster.",
+              "tr": "Büyük sprocket tahrik edilendir; tekerlek daha hızlı değil, daha yavaş döner."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Tension.** Chain stretches with use. WCP lists what goes wrong:\n\n- Too loose: the chain can skip teeth or come off, wears unevenly and adds backlash.\n- Too tight: extra stress and friction on the chain, sprockets, bearings and shafts; lower efficiency and shorter life.\n\nWays to tension chain: an **inline tensioner** (for example a turnbuckle that replaces a link) or an **idler** sprocket pressing on the chain from inside or outside the loop. An idler does **not** change the ratio. WCP suggests a center distance of about 30–50 × the chain pitch and no more than 80 × pitch.\n\nTiming belts are lighter and more efficient than chain. Set up at the right center distance, they need no tension adjustment afterwards (WCP). WCP recommends GT2 for low loads such as first stages and HTD for medium loads such as intakes and drivetrains, because its deep teeth handle high reversing loads.",
+        "tr": "**Gerginlik.** Zincir kullandıkça uzar. WCP, ters gidebilecekleri sıralar:\n\n- Çok gevşek: zincir diş atlayabilir ya da çıkabilir, düzensiz aşınır ve boşluk (backlash) ekler.\n- Çok gergin: zincire, sprocket'lara, rulmanlara ve millere ek yük ve sürtünme; daha düşük verim ve daha kısa ömür.\n\nZinciri germe yolları: **hat içi gergi** (örneğin bir baklanın yerine geçen gergi/turnbuckle) ya da zincire döngünün içinden veya dışından bastıran bir **avara (idler)** sprocket. Avara oranı **değiştirmez**. WCP, merkezler arası mesafenin zincir adımının yaklaşık 30–50 katı olmasını ve 80 katını geçmemesini önerir.\n\nTriger kayışları zincirden hafif ve daha verimlidir. Doğru merkezler arası mesafeyle kurulduklarında sonradan gerginlik ayarı gerektirmezler (WCP). WCP, ilk kademe gibi düşük yükler için GT2'yi, intake ve sürüş sistemi gibi orta yükler için ise derin dişleri yüksek yön değiştiren yükleri taşıyabildiği için HTD'yi önerir."
+      },
+      "image": {
+        "file": "chains-and-belts-idler.svg",
+        "alt": {
+          "en": "Chain drive seen from the side: a small driving sprocket (1) turning counter-clockwise pulls the top strand tight (3) and drives a large sprocket (2). The bottom strand (5) is the slack side, and an idler sprocket (4) presses on it from outside the loop to take up the slack.",
+          "tr": "Yandan görülen zincir aktarımı: saat yönünün tersine dönen küçük tahrik sprocket'ı (1) üst kolu (3) gerer ve büyük sprocket'ı (2) sürer. Alt kol (5) gevşek taraftır; döngünün dışından bastıran bir avara sprocket (4) gevşekliği alır."
+        },
+        "caption": {
+          "en": "1 driving sprocket · 2 driven sprocket · 3 tight side · 4 idler · 5 slack side",
+          "tr": "1 tahrik eden sprocket · 2 tahrik edilen sprocket · 3 gergin taraf · 4 avara · 5 gevşek taraf"
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "skipping-chain",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your drivetrain chain makes a loud clunk and jumps a tooth every time the robot pushes hard. What is the most likely cause?",
+          "tr": "Sürüş sisteminin zinciri, robot her sert ittiğinde yüksek bir tok ses çıkarıp bir diş atlıyor. En olası neden nedir?"
+        },
+        "explanation": {
+          "en": "An under-tensioned chain can skip teeth under load, which WCP lists as the first sign of a loose chain. Add tension with an inline tensioner or an idler, and check for stretch.",
+          "tr": "Yeterince gerilmemiş zincir yük altında diş atlayabilir; WCP bunu gevşek zincirin ilk belirtisi olarak sıralar. Hat içi gergi ya da avara ile gerginlik ekle ve zincirdeki uzamayı kontrol et."
+        },
+        "options": [
+          {
+            "id": "loose",
+            "text": {
+              "en": "The chain is too loose",
+              "tr": "Zincir çok gevşek"
+            }
+          },
+          {
+            "id": "tight",
+            "text": {
+              "en": "The chain is too tight",
+              "tr": "Zincir çok gergin"
+            },
+            "feedback": {
+              "en": "Too much tension causes friction and wear, but a tight chain stays on the teeth.",
+              "tr": "Fazla gerginlik sürtünme ve aşınma yapar; ama gergin zincir dişlerin üzerinde kalır."
+            }
+          },
+          {
+            "id": "ratio",
+            "text": {
+              "en": "The sprocket ratio is too high",
+              "tr": "Sprocket oranı çok yüksek"
+            },
+            "feedback": {
+              "en": "The ratio changes speed and torque; it does not make a chain jump teeth.",
+              "tr": "Oran hızı ve torku değiştirir; zincirin diş atlamasına yol açmaz."
+            }
+          }
+        ],
+        "correct": [
+          "loose"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "idler-sprocket",
+        "type": "true-false",
+        "prompt": {
+          "en": "Adding an idler sprocket to take up chain slack changes the speed of the driven sprocket.",
+          "tr": "Zincir gevşekliğini almak için bir avara sprocket eklemek, tahrik edilen sprocket'ın hızını değiştirir."
+        },
+        "hint": {
+          "en": "Which sprockets set the ratio?",
+          "tr": "Oranı hangi sprocket'lar belirler?"
+        },
+        "explanation": {
+          "en": "False. The ratio is set by the driving and driven sprockets only; WCP notes that adding an idler does not change it. The idler only adds wrap and removes slack.",
+          "tr": "Yanlış. Oranı yalnızca tahrik eden ve tahrik edilen sprocket'lar belirler; WCP avara eklemenin oranı değiştirmediğini belirtir. Avara yalnızca sarımı artırır ve gevşekliği alır."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "max-center",
+        "type": "numeric",
+        "prompt": {
+          "en": "WCP says a chain's center-to-center distance should not exceed 80 × its pitch. What is that maximum for #25 chain?",
+          "tr": "WCP, bir zincirin merkezler arası mesafesinin adımının 80 katını geçmemesi gerektiğini söyler. #25 zincir için bu üst sınır nedir?"
+        },
+        "hint": {
+          "en": "Start from the #25 pitch in inches.",
+          "tr": "#25'in inç cinsinden adımından başla."
+        },
+        "explanation": {
+          "en": "#25 has a 0.25\" pitch: 80 × 0.25\" = 20\". For best results WCP suggests 30–50 × pitch, which is 7.5\"–12.5\" for #25.",
+          "tr": "#25'in adımı 0,25\"tir: 80 × 0,25\" = 20\". En iyi sonuç için WCP 30–50 kat önerir; bu #25 için 7,5\"–12,5\" eder."
+        },
+        "answer": 20,
+        "tolerance": 0.1,
+        "unit": {
+          "en": "in",
+          "tr": "in"
+        },
+        "commonMistakes": [
+          {
+            "value": 30,
+            "feedback": {
+              "en": "0.375\" is the #35 pitch. #25 has a 0.25\" pitch.",
+              "tr": "0,375\" #35'in adımıdır. #25'in adımı 0,25\"tir."
+            }
+          },
+          {
+            "value": 12.5,
+            "feedback": {
+              "en": "That is 50 × pitch, the upper end of the recommended range. The question asks for the 80 × pitch limit.",
+              "tr": "Bu, önerilen aralığın üst ucu olan 50 kattır. Soru 80 katlık sınırı soruyor."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "derailing-chain",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your intake's #25 chain keeps coming off the sprocket, even though its tension feels right. Find the cause.",
+          "tr": "Intake'inin #25 zinciri, gerginliği doğru görünmesine rağmen sürekli sprocket'tan çıkıyor. Nedeni bul."
+        },
+        "explanation": {
+          "en": "REV: gears and sprockets must stay aligned, and misaligned sprockets can make the chain run off. Spacers and shaft collars hold sprockets in line. Extra tension does not fix misalignment and adds stress.",
+          "tr": "REV: dişliler ve sprocket'lar hizalı kalmalıdır; hizasız sprocket'lar zincirin çıkmasına neden olabilir. Ara parçalar (spacer) ve mil bilezikleri (shaft collar) sprocket'ları hizada tutar. Fazla gerginlik hizasızlığı düzeltmez, yükü artırır."
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "What do you check first?",
+              "tr": "İlk neyi kontrol edersin?"
+            },
+            "choices": [
+              {
+                "id": "align",
+                "text": {
+                  "en": "Hold a straightedge across both sprocket faces to check they line up",
+                  "tr": "İki sprocket'ın yüzeylerine bir cetvel dayayıp aynı hizada olup olmadıklarını kontrol ederim"
+                },
+                "next": "misaligned"
+              },
+              {
+                "id": "tighten",
+                "text": {
+                  "en": "Tighten the chain as much as possible",
+                  "tr": "Zinciri olabildiğince gererim"
+                },
+                "next": "tight-end"
+              },
+              {
+                "id": "bigger",
+                "text": {
+                  "en": "Swap to #35 chain",
+                  "tr": "#35 zincire geçerim"
+                },
+                "next": "bigger-end"
+              }
+            ]
+          },
+          {
+            "id": "misaligned",
+            "text": {
+              "en": "One sprocket has slid along its hex shaft and sits a few millimeters out of line. What do you do?",
+              "tr": "Sprocket'lardan biri hex mili boyunca kaymış ve birkaç milimetre hizadan çıkmış. Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "space",
+                "text": {
+                  "en": "Line it up and hold it in place with spacers and a shaft collar",
+                  "tr": "Hizaya getirip ara parçalar ve bir mil bileziğiyle sabitlerim"
+                },
+                "next": "fixed-end"
+              },
+              {
+                "id": "tension",
+                "text": {
+                  "en": "Leave it and add an inline tensioner",
+                  "tr": "Olduğu gibi bırakıp hat içi gergi eklerim"
+                },
+                "next": "tension-end"
+              }
+            ]
+          },
+          {
+            "id": "tight-end",
+            "outcome": "failure",
+            "text": {
+              "en": "The chain still walks off sideways, and now the bearings and shafts carry extra load. Tension was not the problem.",
+              "tr": "Zincir yine yana kayıp çıkıyor; üstelik artık rulmanlar ve miller ek yük taşıyor. Sorun gerginlik değildi."
+            }
+          },
+          {
+            "id": "bigger-end",
+            "outcome": "failure",
+            "text": {
+              "en": "The intake gets heavier and needs new sprockets, but the misalignment is still there, so the chain keeps coming off.",
+              "tr": "Intake ağırlaşıyor ve yeni sprocket'lar gerekiyor; ama hizasızlık hâlâ duruyor, zincir çıkmaya devam ediyor."
+            }
+          },
+          {
+            "id": "tension-end",
+            "outcome": "failure",
+            "text": {
+              "en": "More tension does not pull the sprockets into line. The chain still runs off at an angle.",
+              "tr": "Daha fazla gerginlik sprocket'ları hizaya çekmez. Zincir yine açılı şekilde çıkıyor."
+            }
+          },
+          {
+            "id": "fixed-end",
+            "outcome": "success",
+            "text": {
+              "en": "With both sprockets in one plane and the sprocket held so it cannot slide, the chain runs straight and stays on.",
+              "tr": "İki sprocket aynı düzlemde ve sprocket kayamayacak şekilde sabitlenince zincir düz çalışıyor ve yerinde kalıyor."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "install-tensioner",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the steps for installing an inline chain tensioner (such as a turnbuckle) in order.",
+          "tr": "Hat içi bir zincir gergisini (örneğin turnbuckle) takma adımlarını sıraya koy."
+        },
+        "hint": {
+          "en": "You need to open the chain before anything can go into it.",
+          "tr": "Zincire bir şey takmadan önce onu açman gerekir."
+        },
+        "explanation": {
+          "en": "WCP's method: partially push out a pin with a chain breaker, fit the tensioner, then press the pin back. Then adjust until the chain is firmly engaged but not over-tight, and turn the mechanism by hand to check that it runs smoothly.",
+          "tr": "WCP'nin yöntemi: zincir kırıcıyla bir pimi kısmen dışarı it, gergiyi yerleştir, sonra pimi geri bastır. Ardından zincir sprocket'lara sıkıca oturana ama aşırı gerilmeyene kadar ayarla ve mekanizmayı elle çevirerek düzgün çalıştığını kontrol et."
+        },
+        "items": [
+          {
+            "en": "Push a pin partly out with a chain breaker",
+            "tr": "Zincir kırıcıyla bir pimi kısmen dışarı it"
+          },
+          {
+            "en": "Fit the tensioner onto the open link",
+            "tr": "Gergiyi açılan baklaya yerleştir"
+          },
+          {
+            "en": "Press the pin back in with the chain breaker",
+            "tr": "Pimi zincir kırıcıyla geri bastır"
+          },
+          {
+            "en": "Adjust the tensioner until the chain is firm but not over-tight",
+            "tr": "Zincir sıkı ama aşırı gergin olmayana kadar gergiyi ayarla"
+          },
+          {
+            "en": "Turn the mechanism by hand to check it runs smoothly",
+            "tr": "Mekanizmayı elle çevirip düzgün çalıştığını kontrol et"
+          }
+        ]
+      }
+    }
+  ]
+}

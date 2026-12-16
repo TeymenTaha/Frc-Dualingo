@@ -1,0 +1,45 @@
+{
+  "slug": "bearing",
+  "track": "mechanical",
+  "title": {
+    "en": "Bearing",
+    "tr": "Rulman"
+  },
+  "summary": {
+    "en": "A part that lets a shaft spin in a plate, or a part spin on a shaft, with low friction; FRC mostly uses flanged ball bearings.",
+    "tr": "Milin bir plakada ya da bir parçanın mil üzerinde az sürtünmeyle dönmesini sağlayan parça; FRC'de çoğunlukla flanşlı bilyalı rulman kullanılır."
+  },
+  "detail": {
+    "en": "Flanged ball bearings are the most common: the flange locates the bearing in the plate. Standard (no flange) and needle bearings fit where space is tight; X-contact bearings handle thrust loads in swerve modules and turrets. Bushings (bronze or acetal) are a cheaper, smaller option for slow, high-torque pivots.\n\nA shaft needs two supports, ideally with the load captured between them. More than two can overconstrain the shaft so it binds.",
+    "tr": "En yaygını flanşlı bilyalı rulmandır: flanş rulmanı plakada konumlandırır. Standart (flanşsız) ve iğneli rulmanlar dar yerlere sığar; X-contact rulmanlar swerve modülleri ve tarelerde eksenel yükleri taşır. Burçlar (bronz ya da asetal), yavaş ve yüksek torklu pivotlar için daha ucuz ve küçük bir seçenektir.\n\nBir mil iki destek ister; ideali yükün aralarında kalmasıdır. İkiden fazlası mili aşırı kısıtlayıp sıkıştırabilir."
+  },
+  "usage": {
+    "en": "Point the flanges of a bearing pair inward, toward each other. Bearings in polycarbonate need bolted retainers. Vendor tolerances vary, so a shaft from one vendor may not fit another vendor's bearing.",
+    "tr": "Bir rulman çiftinin flanşlarını içe, birbirine doğru çevir. Polikarbonattaki rulmanlar cıvatalı tutucular ister. Üretici toleransları farklıdır; bir üreticinin mili başka bir üreticinin rulmanına uymayabilir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A 1/2\" hex shaft in two flanged hex bearings, one in each side plate, with a gear between them.",
+        "tr": "Her yan plakada birer tane olmak üzere iki flanşlı hex rulmanda dönen 1/2\" hex mil; dişli ikisinin arasında."
+      }
+    }
+  ],
+  "related": [
+    "hex-shaft",
+    "shaft-collar"
+  ],
+  "sources": [
+    {
+      "url": "https://frcdesign.org/design-handbook/power-transmission/motion-components/",
+      "title": "Motion Components – FRCDesign.org Design Handbook (community reference)",
+      "accessed": "2026-12-16",
+      "version": "Accessed 2026"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/building-techniques/supporting-motion",
+      "title": "Supporting Motion – REV ION Build System documentation",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

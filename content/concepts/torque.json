@@ -1,0 +1,45 @@
+{
+  "slug": "torque",
+  "track": "mechanical",
+  "title": {
+    "en": "Torque",
+    "tr": "Tork"
+  },
+  "summary": {
+    "en": "Rotational force, measured in newton-meters (N·m); a gear reduction multiplies it while dividing speed.",
+    "tr": "Dönme kuvveti; newton-metre (N·m) ile ölçülür. Dişli redüksiyonu hızı bölerken torku çarpar."
+  },
+  "detail": {
+    "en": "Torque is how hard something twists. Through gears, torque and speed trade against each other: a 4:1 reduction gives 4 times the torque at 1/4 of the speed, ignoring friction losses.\n\nA motor's stall torque is the torque at zero speed; its free speed is the speed with no load.",
+    "tr": "Tork, bir şeyin ne kadar güçlü döndürüldüğüdür. Dişlilerden geçerken tork ve hız birbirinin karşılığında değişir: 4:1'lik redüksiyon, sürtünme kayıpları yok sayılırsa 4 kat tork ve 1/4 hız verir.\n\nMotorun durma (stall) torku sıfır hızdaki torkudur; serbest hızı ise yüksüz hızıdır."
+  },
+  "usage": {
+    "en": "Arms and climbers need high torque, so they use large reductions; adding motors is another way to get more torque.",
+    "tr": "Kollar ve tırmanma mekanizmaları yüksek tork ister, bu yüzden büyük redüksiyon kullanır; daha fazla motor eklemek de tork artırmanın bir yoludur."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "NEO stall torque 2.6 N·m (REV, NEO V1.1) through 5:1 → about 13 N·m, minus friction losses.",
+        "tr": "NEO durma torku 2,6 N·m (REV, NEO V1.1), 5:1'den geçince → yaklaşık 13 N·m, eksi sürtünme kayıpları."
+      }
+    }
+  ],
+  "related": [
+    "gear-ratio"
+  ],
+  "sources": [
+    {
+      "url": "https://frcdesign.org/learning-course/stage1/1b/torque-speed/",
+      "title": "Torque and Speed – FRCDesign.org Learning Course (community reference)",
+      "accessed": "2026-12-16",
+      "version": "Accessed 2026"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/neo-v1.1",
+      "title": "NEO V1.1 – REV Robotics documentation",
+      "accessed": "2026-12-16",
+      "version": "NEO V1.1"
+    }
+  ]
+}

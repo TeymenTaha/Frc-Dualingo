@@ -1,0 +1,51 @@
+{
+  "slug": "caliper",
+  "track": "mechanical",
+  "title": {
+    "en": "Caliper",
+    "tr": "Kumpas (caliper)"
+  },
+  "summary": {
+    "en": "A precise measuring tool with sliding jaws that measures outside, inside, depth and step sizes.",
+    "tr": "Kayan çeneleriyle dış, iç, derinlik ve kademe ölçüsü alan hassas ölçüm aleti."
+  },
+  "detail": {
+    "en": "A caliper has a fixed jaw on a long beam and a sliding jaw. The large lower jaws measure outside sizes, the small upper jaws measure inside a hole, a rod at the end measures depth, and the back edges measure steps.\n\nVernier, dial and digital calipers all work this way; digital ones show the reading on a display and can switch between inches and millimeters. Most decent calipers are accurate to about ±0.001\".\n\nAlways close the jaws and check for zero first: a zero error adds the same offset to every reading.",
+    "tr": "Kumpasın uzun bir cetvel üzerinde sabit bir çenesi ve kayan bir çenesi vardır. Büyük alt çeneler dış ölçüyü, küçük üst çeneler deliğin içini, uçtaki çubuk derinliği, arka kenarlar ise kademeleri ölçer.\n\nVernierli, saatli ve dijital kumpaslar aynı şekilde çalışır; dijital olanlar okumayı ekranda gösterir ve inç ile milimetre arasında geçiş yapabilir. İyi kumpasların çoğu yaklaşık ±0,001\" doğrulukla ölçer.\n\nHer zaman önce çeneleri kapatıp sıfırı kontrol et: sıfır hatası her okumaya aynı farkı ekler."
+  },
+  "usage": {
+    "en": "FRC teams use calipers to check shaft and hex sizes, plate thickness, hole sizes for bearings, and the fit between a 3D printed part and its shaft.",
+    "tr": "FRC takımları kumpası mil ve hex ölçülerini, plaka kalınlığını, rulman deliklerini ve 3D baskı bir parçanın mile uyumunu kontrol etmek için kullanır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Measuring a hex shaft across its flats: 12.70 mm = 0.500\", a 1/2\" hex shaft.",
+        "tr": "Bir hex mili karşılıklı düz yüzeyleri arasından ölçmek: 12,70 mm = 0,500\", yani 1/2\" hex mil."
+      }
+    },
+    {
+      "text": {
+        "en": "Comparative measurement: zero the caliper on one part, then measure the other to read the difference directly.",
+        "tr": "Karşılaştırmalı ölçüm: kumpası bir parçada sıfırla, sonra diğerini ölçerek farkı doğrudan oku."
+      }
+    }
+  ],
+  "related": [
+    "hex-shaft",
+    "bearing"
+  ],
+  "sources": [
+    {
+      "url": "https://uk.rs-online.com/web/content/discovery/ideas-and-advice/calipers-guide",
+      "title": "Calipers guide – RS Components",
+      "accessed": "2026-12-16",
+      "version": "Published 11 Jan 2023"
+    },
+    {
+      "url": "https://makezine.com/article/digital-fabrication/3d-printing-workshop/how-to-use-your-digital-calipers-7-tips/",
+      "title": "How to Use Your Digital Calipers: 7 Tips – Make:",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

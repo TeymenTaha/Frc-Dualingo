@@ -1,0 +1,565 @@
+{
+  "slug": "shafts-and-bearings",
+  "sources": [
+    {
+      "url": "https://frcdesign.org/learning-course/stage1/1b/shafts-bearings/",
+      "title": "Shafts and Bearings – FRCDesign.org Learning Course (community reference)",
+      "accessed": "2026-12-16",
+      "version": "Accessed 2026"
+    },
+    {
+      "url": "https://frcdesign.org/design-handbook/power-transmission/motion-components/",
+      "title": "Motion Components – FRCDesign.org Design Handbook (community reference)",
+      "accessed": "2026-12-16",
+      "version": "Accessed 2026"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/building-techniques/supporting-motion",
+      "title": "Supporting Motion – REV ION Build System documentation",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/building-techniques/constraining-motion",
+      "title": "Constraining Motion – REV ION Build System documentation",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A shaft carries rotation along its axis. Most FRC shafts are **[[concept:hex-shaft|hex shafts]]**, usually 1/2\" or 3/8\", measured **flat to flat**. The hex shape turns gears, sprockets and pulleys with no key or set screw. Other profiles:\n\n- **Rounded hex**: hex with heavily chamfered corners; it can use round bearings.\n- **MAXSpline / SplineXL** (REV / WCP): like hex but with a larger outside diameter, for high torque.\n- **Round**: needs a key or notch to transmit torque; very useful for **dead axles** (axles that stay still while parts spin on them). A shaft that spins and carries torque is a **live axle**.\n\nFRCDesign notes most hex shafts are 7075 aluminum; steel is for small diameters that need high torque, because it is heavier.",
+        "tr": "Mil, dönmeyi kendi ekseni boyunca taşır. FRC millerinin çoğu, genellikle 1/2\" ya da 3/8\" olan ve **karşılıklı düz yüzeyler arasından** ölçülen **[[concept:hex-shaft|hex millerdir]]**. Altıgen şekil; dişlileri, sprocket'ları ve kasnakları kama ya da set vidası olmadan döndürür. Diğer profiller:\n\n- **Yuvarlatılmış hex (rounded hex)**: köşeleri belirgin şekilde pahlanmış hex; yuvarlak rulmanlarla kullanılabilir.\n- **MAXSpline / SplineXL** (REV / WCP): hex'e benzer ama dış çapı daha büyüktür; yüksek tork içindir.\n- **Yuvarlak**: tork aktarmak için kama ya da kanal gerekir; parçaların üzerinde döndüğü sabit **ölü millerde (dead axle)** çok işe yarar. Dönen ve tork taşıyan mile **canlı mil (live axle)** denir.\n\nFRCDesign'a göre hex millerin çoğu 7075 alüminyumdur; çelik daha ağır olduğu için yüksek tork gereken küçük çaplara bırakılır."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "hex-size",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "On a 1/2\" hex shaft, what measures 1/2\"?",
+          "tr": "1/2\" hex milde 1/2\" olan ölçü hangisidir?"
+        },
+        "hint": {
+          "en": "Think about where you would put the caliper jaws.",
+          "tr": "Kumpasın çenelerini nereye koyacağını düşün."
+        },
+        "explanation": {
+          "en": "Hex shaft sizes are measured flat to flat, across two opposite flat faces. The corner-to-corner size is larger.",
+          "tr": "Hex mil ölçüleri karşılıklı iki düz yüzey arasından (flat to flat) alınır. Köşeden köşeye ölçü daha büyüktür."
+        },
+        "options": [
+          {
+            "id": "flats",
+            "text": {
+              "en": "The distance between two opposite flat faces",
+              "tr": "Karşılıklı iki düz yüzey arasındaki mesafe"
+            }
+          },
+          {
+            "id": "corners",
+            "text": {
+              "en": "The distance between two opposite corners",
+              "tr": "Karşılıklı iki köşe arasındaki mesafe"
+            },
+            "feedback": {
+              "en": "Corner to corner is larger than the nominal size; hex is measured across the flats.",
+              "tr": "Köşeden köşeye ölçü nominal ölçüden büyüktür; hex düz yüzeyler arasından ölçülür."
+            }
+          },
+          {
+            "id": "face",
+            "text": {
+              "en": "The width of one flat face",
+              "tr": "Tek bir düz yüzeyin genişliği"
+            },
+            "feedback": {
+              "en": "One face is much narrower than the shaft size.",
+              "tr": "Tek bir yüzey mil ölçüsünden çok daha dardır."
+            }
+          }
+        ],
+        "correct": [
+          "flats"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "profiles",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each shaft profile to its description.",
+          "tr": "Her mil profilini açıklamasıyla eşleştir."
+        },
+        "explanation": {
+          "en": "Hex drives parts with no extra hardware. Rounded hex has chamfered corners and can use round bearings. MAXSpline/SplineXL is hex-like with a larger diameter for high torque. Round needs a key or notch and suits dead axles.",
+          "tr": "Hex, parçaları ek donanım olmadan döndürür. Yuvarlatılmış hex'in köşeleri pahlıdır ve yuvarlak rulman kullanabilir. MAXSpline/SplineXL, hex'e benzer ama yüksek tork için daha büyük çaplıdır. Yuvarlak mil kama ya da kanal ister ve ölü millere uygundur."
+        },
+        "pairs": [
+          {
+            "id": "hex",
+            "left": {
+              "en": "Hex",
+              "tr": "Hex"
+            },
+            "right": {
+              "en": "Turns parts with no key or set screw",
+              "tr": "Parçaları kama ya da set vidası olmadan döndürür"
+            }
+          },
+          {
+            "id": "rounded",
+            "left": {
+              "en": "Rounded hex",
+              "tr": "Yuvarlatılmış hex"
+            },
+            "right": {
+              "en": "Chamfered corners; can use round bearings",
+              "tr": "Pahlı köşeler; yuvarlak rulman kullanabilir"
+            }
+          },
+          {
+            "id": "spline",
+            "left": {
+              "en": "MAXSpline / SplineXL",
+              "tr": "MAXSpline / SplineXL"
+            },
+            "right": {
+              "en": "Hex-like, larger diameter, high torque",
+              "tr": "Hex'e benzer, büyük çaplı, yüksek tork"
+            }
+          },
+          {
+            "id": "round",
+            "left": {
+              "en": "Round",
+              "tr": "Yuvarlak"
+            },
+            "right": {
+              "en": "Needs a key or notch; good for dead axles",
+              "tr": "Kama ya da kanal ister; ölü millere uygun"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**[[concept:bearing|Bearings]]** let a shaft spin in a plate with little friction, or let a part spin freely on a shaft. **Flanged ball bearings** are the most common: the flange stops the bearing from pushing through the plate. FRCDesign suggests pointing the flanges **inward**, toward each other. **Bushings** (bronze or acetal) are smaller and cheaper, for slow, high-torque pivots.\n\nREV: a shaft should be supported at **two points**. With one, it pivots under load. Best is to **capture** the load (gear, sprocket, wheel) between the two supports; next best is to keep it close to them. A third bearing adds little and can **overconstrain** the shaft so it binds.",
+        "tr": "**[[concept:bearing|Rulmanlar]]**, milin bir plaka içinde az sürtünmeyle dönmesini ya da bir parçanın mil üzerinde serbestçe dönmesini sağlar. En yaygın olanı **flanşlı bilyalı rulmandır**: flanş, rulmanın plakadan geçip gitmesini engeller. FRCDesign, flanşların **içe**, birbirine doğru bakmasını önerir. **Burçlar (bushing)** (bronz ya da asetal) daha küçük ve ucuzdur; yavaş, yüksek torklu pivotlar içindir.\n\nREV: bir mil **iki noktadan** desteklenmelidir. Tek destekle yük altında döner (pivot yapar). En iyisi yükü (dişli, sprocket, tekerlek) iki desteğin **arasına almaktır**; ikinci en iyi seçenek yükü desteklere yakın tutmaktır. Üçüncü rulman az fayda sağlar ve mili **aşırı kısıtlayarak (overconstrain)** sıkışmasına yol açabilir."
+      },
+      "image": {
+        "file": "shafts-and-bearings-support.svg",
+        "alt": {
+          "en": "Three ways to support a shaft carrying a gear. A: two bearings in two plates with the gear between them (captured, recommended). B: two bearings close together with the gear far out on the end (acceptable but weaker). C: one bearing only (not recommended; the shaft can pivot).",
+          "tr": "Dişli taşıyan bir mili desteklemenin üç yolu. A: iki plakada iki rulman, dişli aralarında (yük arada, önerilen). B: birbirine yakın iki rulman, dişli uçta ve uzakta (kabul edilebilir ama daha zayıf). C: yalnızca tek rulman (önerilmez; mil dönebilir)."
+        },
+        "caption": {
+          "en": "A captured · B far from the supports · C one support",
+          "tr": "A yük arada · B yük desteklerden uzak · C tek destek"
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "second-bearing",
+        "type": "hotspot",
+        "prompt": {
+          "en": "This shaft has one bearing in a plate and carries a gear. Tap where the second plate and bearing should go.",
+          "tr": "Bu milin bir plakada bir rulmanı var ve bir dişli taşıyor. İkinci plaka ve rulmanın nereye gitmesi gerektiğine dokun."
+        },
+        "hint": {
+          "en": "Where would the gear's load be shared best by both supports?",
+          "tr": "Dişlinin yükü iki destek arasında en iyi nerede paylaşılır?"
+        },
+        "explanation": {
+          "en": "Put the second support on the other side of the gear, so the gear is captured between the two bearings. REV recommends this layout; supports on one side leave the load hanging out, and the shaft bends more.",
+          "tr": "İkinci desteği dişlinin diğer tarafına koy; böylece dişli iki rulmanın arasında kalır. REV bu düzeni önerir; desteklerin tek tarafta olması yükü dışarıda bırakır ve mil daha çok eğilir."
+        },
+        "diagram": {
+          "width": 480,
+          "height": 220,
+          "description": {
+            "en": "A horizontal shaft through one plate with a bearing. A gear sits on the shaft to the right of the plate. Three dashed outlines show possible places for a second plate: far left, just right of the first plate, and to the right of the gear.",
+            "tr": "Bir rulmanlı plakadan geçen yatay bir mil. Mil üzerinde plakanın sağında bir dişli var. Üç kesikli çerçeve ikinci plaka için olası yerleri gösteriyor: en solda, ilk plakanın hemen sağında ve dişlinin sağında."
+          },
+          "elements": [
+            {
+              "kind": "rect",
+              "x": 30,
+              "y": 104,
+              "width": 420,
+              "height": 12,
+              "tone": "metal",
+              "fill": "solid"
+            },
+            {
+              "kind": "rect",
+              "x": 100,
+              "y": 40,
+              "width": 14,
+              "height": 140,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 96,
+              "y": 98,
+              "width": 22,
+              "height": 24,
+              "tone": "warning",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 252,
+              "y": 60,
+              "width": 16,
+              "height": 100,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 40,
+              "y": 40,
+              "width": 14,
+              "height": 140,
+              "tone": "muted",
+              "fill": "outline",
+              "dashed": true
+            },
+            {
+              "kind": "rect",
+              "x": 150,
+              "y": 40,
+              "width": 14,
+              "height": 140,
+              "tone": "muted",
+              "fill": "outline",
+              "dashed": true
+            },
+            {
+              "kind": "rect",
+              "x": 380,
+              "y": 40,
+              "width": 14,
+              "height": 140,
+              "tone": "muted",
+              "fill": "outline",
+              "dashed": true
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "right",
+            "area": {
+              "kind": "rect",
+              "x": 370,
+              "y": 30,
+              "width": 34,
+              "height": 160
+            }
+          },
+          {
+            "id": "near",
+            "area": {
+              "kind": "rect",
+              "x": 140,
+              "y": 30,
+              "width": 34,
+              "height": 160
+            },
+            "feedback": {
+              "en": "Both supports would be on the same side of the gear, leaving the load far from them.",
+              "tr": "İki destek de dişlinin aynı tarafında kalır; yük desteklerden uzakta olur."
+            }
+          },
+          {
+            "id": "left",
+            "area": {
+              "kind": "rect",
+              "x": 30,
+              "y": 30,
+              "width": 34,
+              "height": 160
+            },
+            "feedback": {
+              "en": "This puts both supports on the same side, with the gear even further out.",
+              "tr": "Bu iki desteği aynı tarafa koyar ve dişli daha da dışarıda kalır."
+            }
+          }
+        ],
+        "correct": [
+          "right"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "more-bearings",
+        "type": "true-false",
+        "prompt": {
+          "en": "Supporting a shaft with more bearings always makes the mechanism better.",
+          "tr": "Bir mili daha fazla rulmanla desteklemek mekanizmayı her zaman daha iyi yapar."
+        },
+        "explanation": {
+          "en": "False. REV: two well-placed supports are enough. Each extra bearing adds a constraint, and if the holes are not perfectly in line, an overconstrained shaft binds and is hard to turn.",
+          "tr": "Yanlış. REV: iyi yerleştirilmiş iki destek yeterlidir. Her ek rulman bir kısıt ekler; delikler tam hizalı değilse aşırı kısıtlanmış mil sıkışır ve zor döner."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "bushing-pivot",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "An arm pivots slowly on a dead axle under high torque, and there is very little room. What does FRCDesign suggest for the pivot?",
+          "tr": "Bir kol, ölü bir mil üzerinde yüksek torkla yavaşça dönüyor ve yer çok dar. FRCDesign pivot için ne önerir?"
+        },
+        "explanation": {
+          "en": "Bushings suit high-torque, low-speed uses such as dead-axle pivots, and they are smaller and lighter than bearings. For faster rotation, bearings are preferred because they have less friction.",
+          "tr": "Burçlar ölü mil pivotları gibi yüksek torklu, düşük hızlı kullanımlara uygundur; rulmanlardan küçük ve hafiftir. Daha hızlı dönmede sürtünmesi daha az olduğu için rulman tercih edilir."
+        },
+        "options": [
+          {
+            "id": "bushing",
+            "text": {
+              "en": "A flanged bushing (bronze or acetal)",
+              "tr": "Flanşlı bir burç (bronz ya da asetal)"
+            }
+          },
+          {
+            "id": "xcontact",
+            "text": {
+              "en": "A large X-contact bearing",
+              "tr": "Büyük bir X-contact rulman"
+            },
+            "feedback": {
+              "en": "X-contact bearings are large and are used for thrust loads in swerve modules and turrets; they do not fit a tight space.",
+              "tr": "X-contact rulmanlar büyüktür ve swerve modülleri ile tarelerde eksenel yükler için kullanılır; dar bir alana sığmaz."
+            }
+          },
+          {
+            "id": "none",
+            "text": {
+              "en": "Nothing; let the axle rub on the aluminum plate",
+              "tr": "Hiçbir şey; mil alüminyum plakaya sürtünsün"
+            },
+            "feedback": {
+              "en": "Bare aluminum wears and adds friction. A self-lubricating bushing is the low-cost choice.",
+              "tr": "Çıplak alüminyum aşınır ve sürtünme ekler. Kendinden yağlamalı burç düşük maliyetli seçenektir."
+            }
+          }
+        ],
+        "correct": [
+          "bushing"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "A shaft also has to be stopped from **sliding** along its axis, and parts on it must stay in line.\n\n- **Bolt and washer** in a tapped (threaded) shaft end: FRCDesign calls this typically best practice; it takes no extra space but needs a hollow shaft. Use [[concept:threadlocker|threadlocker]] on the bolt, but never near [[concept:polycarbonate|polycarbonate]].\n- **[[concept:shaft-collar|Shaft collars]]**: quick and easy, good for prototypes, but generally not best practice.\n- **Retaining rings**: sit in a machined groove; need a lathe.\n- **Spacers**: fill the gaps between parts so gears and sprockets stay aligned.",
+        "tr": "Milin kendi ekseni boyunca **kayması** da engellenmeli ve üzerindeki parçalar hizada kalmalıdır.\n\n- Kılavuz çekilmiş (dişli) mil ucuna **cıvata ve pul**: FRCDesign bunu genellikle en iyi uygulama olarak görür; ek yer kaplamaz ama içi boş mil gerektirir. Cıvatada [[concept:threadlocker|diş sabitleyici]] kullan, ama asla [[concept:polycarbonate|polikarbonata]] yakın yerde değil.\n- **[[concept:shaft-collar|Mil bilezikleri (shaft collar)]]**: hızlı ve kolaydır, prototipler için iyidir; ama genellikle en iyi uygulama değildir.\n- **Segmanlar (retaining ring)**: işlenmiş bir kanala oturur; torna gerektirir.\n- **Ara parçalar (spacer)**: parçalar arasındaki boşlukları doldurur, böylece dişliler ve sprocket'lar hizada kalır."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "assembly-order",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the steps for assembling a hex shaft with a gear between two plates in order.",
+          "tr": "İki plaka arasında dişli taşıyan bir hex mili monte etme adımlarını sıraya koy."
+        },
+        "hint": {
+          "en": "Parts between the plates must go on before the shaft reaches the second plate.",
+          "tr": "Plakalar arasındaki parçalar, mil ikinci plakaya ulaşmadan takılmalıdır."
+        },
+        "explanation": {
+          "en": "Bearings go in the plates first (flanges facing each other). The shaft then passes through the first bearing, picks up the spacers and gear in order, and goes through the second bearing. Only then can you retain the ends and check by hand that nothing binds.",
+          "tr": "Önce rulmanlar plakalara takılır (flanşlar birbirine bakacak şekilde). Sonra mil ilk rulmandan geçer, ara parçaları ve dişliyi sırayla alır ve ikinci rulmandan geçer. Ancak bundan sonra uçlar sabitlenir ve hiçbir şeyin sıkışmadığı elle kontrol edilir."
+        },
+        "items": [
+          {
+            "en": "Fit flanged bearings in both plates, flanges facing each other",
+            "tr": "Flanşlı rulmanları iki plakaya, flanşlar birbirine bakacak şekilde tak"
+          },
+          {
+            "en": "Slide the shaft through the first bearing",
+            "tr": "Mili ilk rulmandan geçir"
+          },
+          {
+            "en": "Slide on the spacers and the gear in order",
+            "tr": "Ara parçaları ve dişliyi sırayla mile geçir"
+          },
+          {
+            "en": "Push the shaft through the second bearing",
+            "tr": "Mili ikinci rulmandan geçir"
+          },
+          {
+            "en": "Retain both ends (bolt and washer, or shaft collars)",
+            "tr": "İki ucu sabitle (cıvata ve pul ya da mil bilezikleri)"
+          },
+          {
+            "en": "Turn the shaft by hand to check it spins freely",
+            "tr": "Serbestçe döndüğünü kontrol etmek için mili elle çevir"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "binding-shaft",
+        "type": "scenario",
+        "prompt": {
+          "en": "A new shaft passes through bearings in three plates and is very hard to turn by hand. Find and fix the problem.",
+          "tr": "Yeni bir mil üç plakadaki rulmanlardan geçiyor ve elle çevirmesi çok zor. Sorunu bul ve düzelt."
+        },
+        "explanation": {
+          "en": "Three bearings that are not perfectly in line overconstrain the shaft, and REV warns that overconstrained mechanisms bind. Two bearings that capture the load are enough; removing the misaligned one frees the shaft.",
+          "tr": "Tam hizalı olmayan üç rulman mili aşırı kısıtlar; REV, aşırı kısıtlanmış mekanizmaların sıkıştığı konusunda uyarır. Yükü arasına alan iki rulman yeterlidir; hizasız olanı çıkarmak mili serbest bırakır."
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "What do you check first?",
+              "tr": "İlk neyi kontrol edersin?"
+            },
+            "choices": [
+              {
+                "id": "align",
+                "text": {
+                  "en": "Take the shaft out and check whether the three bearing holes line up",
+                  "tr": "Mili çıkarıp üç rulman deliğinin aynı hizada olup olmadığını kontrol ederim"
+                },
+                "next": "found"
+              },
+              {
+                "id": "fourth",
+                "text": {
+                  "en": "Add a fourth bearing for more support",
+                  "tr": "Daha fazla destek için dördüncü bir rulman eklerim"
+                },
+                "next": "fourth-end"
+              }
+            ]
+          },
+          {
+            "id": "found",
+            "text": {
+              "en": "The middle plate's hole is slightly out of line with the other two. The gear sits between the outer plates. What do you do?",
+              "tr": "Ortadaki plakanın deliği diğer ikisiyle tam hizalı değil. Dişli dış plakaların arasında. Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "remove",
+                "text": {
+                  "en": "Remove the middle bearing so the two outer bearings capture the gear",
+                  "tr": "Ortadaki rulmanı çıkarırım; böylece iki dış rulman dişliyi arasına alır"
+                },
+                "next": "fixed-end"
+              },
+              {
+                "id": "force",
+                "text": {
+                  "en": "Leave it and let the motor force it to turn",
+                  "tr": "Olduğu gibi bırakır, motorun zorla döndürmesine izin veririm"
+                },
+                "next": "force-end"
+              }
+            ]
+          },
+          {
+            "id": "fourth-end",
+            "outcome": "failure",
+            "text": {
+              "en": "Another bearing adds another constraint. The shaft binds even more.",
+              "tr": "Bir rulman daha, bir kısıt daha demek. Mil daha da çok sıkışıyor."
+            }
+          },
+          {
+            "id": "force-end",
+            "outcome": "failure",
+            "text": {
+              "en": "The motor fights the binding all match, drawing extra current and wearing the bearings and shaft.",
+              "tr": "Motor maç boyunca sıkışmayla savaşıyor; fazladan akım çekiyor, rulmanları ve mili aşındırıyor."
+            }
+          },
+          {
+            "id": "fixed-end",
+            "outcome": "success",
+            "text": {
+              "en": "With two supports capturing the gear, the shaft is properly supported without being overconstrained, and it spins freely.",
+              "tr": "Dişliyi arasına alan iki destekle mil aşırı kısıtlanmadan doğru şekilde destekleniyor ve serbestçe dönüyor."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "retention-choice",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "For a competition robot, how does FRCDesign suggest retaining a hollow hex shaft when there is no room to spare?",
+          "tr": "Bir yarışma robotunda, hiç boş yer yokken içi boş bir hex mili sabitlemek için FRCDesign ne önerir?"
+        },
+        "explanation": {
+          "en": "A bolt and washer in the tapped shaft end is typically best practice: it takes no extra space. Shaft collars work but are mainly for prototypes, and retaining rings need a machined groove.",
+          "tr": "Kılavuz çekilmiş mil ucuna cıvata ve pul genellikle en iyi uygulamadır: ek yer kaplamaz. Mil bilezikleri işe yarar ama daha çok prototipler içindir; segmanlar ise işlenmiş bir kanal ister."
+        },
+        "options": [
+          {
+            "id": "bolt",
+            "text": {
+              "en": "Tap the shaft ends and bolt a washer on each end",
+              "tr": "Mil uçlarına kılavuz çekip her uca pul ile cıvata takmak"
+            }
+          },
+          {
+            "id": "collars",
+            "text": {
+              "en": "Shaft collars on both ends",
+              "tr": "İki uca mil bileziği"
+            },
+            "feedback": {
+              "en": "Collars are quick and fine for prototypes, but they take space and FRCDesign does not call them best practice.",
+              "tr": "Bilezikler hızlıdır ve prototipler için uygundur; ama yer kaplar ve FRCDesign bunları en iyi uygulama saymaz."
+            }
+          },
+          {
+            "id": "glue",
+            "text": {
+              "en": "Glue the shaft into the bearings",
+              "tr": "Mili rulmanlara yapıştırmak"
+            },
+            "feedback": {
+              "en": "Glue would stop the bearing from doing its job and makes the shaft impossible to service.",
+              "tr": "Yapıştırıcı rulmanın işini yapmasını engeller ve mile bakım yapmayı imkânsız hâle getirir."
+            }
+          }
+        ],
+        "correct": [
+          "bolt"
+        ]
+      }
+    }
+  ]
+}

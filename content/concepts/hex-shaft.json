@@ -1,0 +1,47 @@
+{
+  "slug": "hex-shaft",
+  "track": "mechanical",
+  "title": {
+    "en": "Hex shaft",
+    "tr": "Hex mil"
+  },
+  "summary": {
+    "en": "A six-sided shaft, usually 1/2\" or 3/8\" measured flat to flat, that turns gears, sprockets and pulleys without keys or set screws.",
+    "tr": "Genellikle karşılıklı düz yüzeyler arasından 1/2\" ya da 3/8\" ölçülen, dişli, sprocket ve kasnakları kama ya da set vidası olmadan döndüren altı köşeli mil."
+  },
+  "detail": {
+    "en": "Parts with a matching hex bore slide on and are driven by the flats. Rounded hex has heavily chamfered corners and can run in round bearings. MAXSpline (REV) and SplineXL (WCP) are hex-like profiles with a larger outside diameter for higher torque.\n\nMost hex shafts are 7075 aluminum; steel is used for small diameters that need high torque.",
+    "tr": "Eşleşen hex delikli parçalar mile kayarak geçer ve düz yüzeylerle döndürülür. Yuvarlatılmış hex'in köşeleri belirgin şekilde pahlanmıştır ve yuvarlak rulmanlarda dönebilir. MAXSpline (REV) ve SplineXL (WCP), daha yüksek tork için dış çapı daha büyük, hex'e benzer profillerdir.\n\nHex millerin çoğu 7075 alüminyumdur; çelik yüksek tork gereken küçük çaplarda kullanılır."
+  },
+  "usage": {
+    "en": "Gearbox outputs, intake rollers and sprocket shafts on FRC robots are often 1/2\" hex. Leave 0.005\"–0.010\" of room for 3D printed parts that slide onto a shaft.",
+    "tr": "FRC robotlarında şanzıman çıkışları, intake silindirleri ve sprocket milleri çoğunlukla 1/2\" hex'tir. Mile kayarak geçen 3D baskı parçalar için 0,005\"–0,010\" boşluk bırak."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A caliper across the flats reads 12.70 mm = 0.500\": a 1/2\" hex shaft.",
+        "tr": "Kumpas düz yüzeyler arasında 12,70 mm = 0,500\" gösteriyor: 1/2\" hex mil."
+      }
+    }
+  ],
+  "related": [
+    "bearing",
+    "shaft-collar",
+    "caliper"
+  ],
+  "sources": [
+    {
+      "url": "https://frcdesign.org/learning-course/stage1/1b/shafts-bearings/",
+      "title": "Shafts and Bearings – FRCDesign.org Learning Course (community reference)",
+      "accessed": "2026-12-16",
+      "version": "Accessed 2026"
+    },
+    {
+      "url": "https://frcdesign.org/design-handbook/power-transmission/motion-components/",
+      "title": "Motion Components – FRCDesign.org Design Handbook (community reference)",
+      "accessed": "2026-12-16",
+      "version": "Accessed 2026"
+    }
+  ]
+}

@@ -1,0 +1,542 @@
+{
+  "slug": "measuring-tools",
+  "sources": [
+    {
+      "url": "https://uk.rs-online.com/web/content/discovery/ideas-and-advice/calipers-guide",
+      "title": "Calipers guide – RS Components",
+      "accessed": "2026-12-16",
+      "version": "Published 11 Jan 2023"
+    },
+    {
+      "url": "https://makezine.com/article/digital-fabrication/3d-printing-workshop/how-to-use-your-digital-calipers-7-tips/",
+      "title": "How to Use Your Digital Calipers: 7 Tips – Make:",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://makezine.com/article/workshop/5-cool-things-you-may-not-know-about-your-tape-measure",
+      "title": "5 Cool Things You May Not Know About Your Tape Measure – Make:",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors",
+      "title": "U.S. Survey Foot: Revised Unit Conversion Factors – NIST",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/neo-v1.1",
+      "title": "NEO V1.1 – REV Robotics documentation",
+      "accessed": "2026-12-16",
+      "version": "NEO V1.1"
+    },
+    {
+      "url": "https://frcdesign.org/design-handbook/power-transmission/motion-components/",
+      "title": "Motion Components – FRCDesign.org Design Handbook (community reference)",
+      "accessed": "2026-12-16",
+      "version": "Accessed 2026"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A part cut from a wrong measurement is scrap, so measuring is the first step of every build. Pick the tool by the size and precision you need:\n\n- **Tape measure**: long lengths, such as marking a 4 ft tube for cutting.\n- **[[concept:caliper|Caliper]]**: small, precise sizes such as shaft widths, plate thickness and hole sizes. Make: says most decent calipers are accurate to about ±0.001\" (about 0.025 mm).\n\nA caliper has four ways to measure: **outside** (the large lower jaws close on the part), **inside** (the small upper jaws open inside a hole), **depth** (the rod that slides out of the end) and **step** (the back edges of the jaws, between two levels).",
+        "tr": "Yanlış ölçüyle kesilen parça hurdadır; bu yüzden ölçmek her üretimin ilk adımıdır. Aleti, ihtiyacın olan boyuta ve hassasiyete göre seç:\n\n- **Şerit metre**: uzun boylar, örneğin 4 ft'lik bir profili kesmek için işaretlemek.\n- **[[concept:caliper|Kumpas (caliper)]]**: mil genişliği, plaka kalınlığı ve delik çapı gibi küçük ve hassas ölçüler. Make: dergisine göre iyi kumpasların çoğu yaklaşık ±0,001\" (yaklaşık 0,025 mm) doğrulukla ölçer.\n\nKumpasla dört şekilde ölçüm yapılır: **dış ölçü** (büyük alt çeneler parçayı sıkıştırır), **iç ölçü** (küçük üst çeneler deliğin içinde açılır), **derinlik** (uçtan kayarak çıkan çubuk) ve **kademe** (iki seviye arasında, çenelerin arka kenarları)."
+      },
+      "image": {
+        "file": "measuring-tools-caliper-parts.svg",
+        "alt": {
+          "en": "Digital caliper with five numbered parts: 1 the large lower jaws for outside sizes, 2 the small upper jaws for inside sizes, 3 the depth rod at the end of the beam, 4 the thumb wheel that moves the slider, 5 the display with the zero button.",
+          "tr": "Beş numaralı parçası gösterilen dijital kumpas: 1 dış ölçü için büyük alt çeneler, 2 iç ölçü için küçük üst çeneler, 3 cetvelin ucundaki derinlik çubuğu, 4 sürgüyü hareket ettiren başparmak tekerleği, 5 sıfırlama düğmeli ekran."
+        },
+        "caption": {
+          "en": "1 outside jaws · 2 inside jaws · 3 depth rod · 4 thumb wheel · 5 display and zero button",
+          "tr": "1 dış ölçü çeneleri · 2 iç ölçü çeneleri · 3 derinlik çubuğu · 4 başparmak tekerleği · 5 ekran ve sıfırlama düğmesi"
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pick-tool",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each measuring job to the right tool or caliper feature.",
+          "tr": "Her ölçüm işini doğru alet ya da kumpas özelliğiyle eşleştir."
+        },
+        "explanation": {
+          "en": "Long lengths go to the tape measure. On a caliper, the large lower jaws measure outside sizes, the small upper jaws measure inside a hole, and the rod at the end measures depth.",
+          "tr": "Uzun boylar şerit metreyle ölçülür. Kumpasta büyük alt çeneler dış ölçüyü, küçük üst çeneler deliğin içini, uçtaki çubuk ise derinliği ölçer."
+        },
+        "pairs": [
+          {
+            "id": "tube",
+            "left": {
+              "en": "Length of a 4 ft tube before cutting",
+              "tr": "Kesmeden önce 4 ft'lik bir profilin boyu"
+            },
+            "right": {
+              "en": "Tape measure",
+              "tr": "Şerit metre"
+            }
+          },
+          {
+            "id": "plate",
+            "left": {
+              "en": "Thickness of a polycarbonate plate",
+              "tr": "Polikarbonat bir plakanın kalınlığı"
+            },
+            "right": {
+              "en": "Caliper outside jaws",
+              "tr": "Kumpasın dış ölçü çeneleri"
+            }
+          },
+          {
+            "id": "hole",
+            "left": {
+              "en": "Diameter of a hole drilled for a bearing",
+              "tr": "Rulman için açılmış deliğin çapı"
+            },
+            "right": {
+              "en": "Caliper inside jaws",
+              "tr": "Kumpasın iç ölçü çeneleri"
+            }
+          },
+          {
+            "id": "depth",
+            "left": {
+              "en": "How deep a tapped hole goes",
+              "tr": "Kılavuz çekilmiş bir deliğin derinliği"
+            },
+            "right": {
+              "en": "Caliper depth rod",
+              "tr": "Kumpasın derinlik çubuğu"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "inside-jaws",
+        "type": "hotspot",
+        "prompt": {
+          "en": "You need the diameter of a hole drilled for a bearing. Tap the part of the caliper you measure it with.",
+          "tr": "Rulman için açılmış bir deliğin çapını ölçmen gerekiyor. Kumpasın bunu ölçtüğün kısmına dokun."
+        },
+        "hint": {
+          "en": "The part must fit inside the hole and push outward against its walls.",
+          "tr": "Bu kısım deliğin içine girmeli ve duvarlarına dışarı doğru bastırmalı."
+        },
+        "explanation": {
+          "en": "The small upper jaws go into the hole; you open them until they touch the walls. The large lower jaws close on the outside of a part.",
+          "tr": "Küçük üst çeneler deliğe girer; duvarlara değene kadar açarsın. Büyük alt çeneler ise parçanın dışını sıkıştırır."
+        },
+        "diagram": {
+          "width": 660,
+          "height": 250,
+          "description": {
+            "en": "A caliper drawn without labels: a long beam with a sliding body, small jaws on top, large jaws below, a round wheel under the body, a display on the body and a thin rod sticking out of the right end of the beam.",
+            "tr": "Etiketsiz çizilmiş bir kumpas: kayan gövdeli uzun bir cetvel, üstte küçük çeneler, altta büyük çeneler, gövdenin altında yuvarlak bir tekerlek, gövdede bir ekran ve cetvelin sağ ucundan çıkan ince bir çubuk."
+          },
+          "elements": [
+            {
+              "kind": "rect",
+              "x": 40,
+              "y": 70,
+              "width": 560,
+              "height": 30,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 40,
+              "y": 100,
+              "width": 34,
+              "height": 120,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 58,
+              "y": 22,
+              "width": 14,
+              "height": 48,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 200,
+              "y": 58,
+              "width": 130,
+              "height": 56,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 200,
+              "y": 114,
+              "width": 34,
+              "height": 106,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 200,
+              "y": 22,
+              "width": 14,
+              "height": 36,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 244,
+              "y": 66,
+              "width": 74,
+              "height": 28,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 281,
+              "y": 86,
+              "text": {
+                "en": "0.00",
+                "tr": "0,00"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "circle",
+              "cx": 300,
+              "cy": 128,
+              "r": 11,
+              "tone": "muted",
+              "fill": "solid"
+            },
+            {
+              "kind": "rect",
+              "x": 600,
+              "y": 82,
+              "width": 50,
+              "height": 6,
+              "tone": "metal",
+              "fill": "solid"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "inside",
+            "area": {
+              "kind": "rect",
+              "x": 50,
+              "y": 14,
+              "width": 172,
+              "height": 40
+            }
+          },
+          {
+            "id": "outside",
+            "area": {
+              "kind": "rect",
+              "x": 36,
+              "y": 104,
+              "width": 204,
+              "height": 120
+            },
+            "feedback": {
+              "en": "The large lower jaws close around a part, so they measure outside sizes.",
+              "tr": "Büyük alt çeneler parçayı dıştan sarar; dış ölçüleri ölçer."
+            }
+          },
+          {
+            "id": "depth",
+            "area": {
+              "kind": "rect",
+              "x": 598,
+              "y": 72,
+              "width": 56,
+              "height": 26
+            },
+            "feedback": {
+              "en": "The rod at the end measures depth, not hole diameter.",
+              "tr": "Uçtaki çubuk derinliği ölçer, delik çapını değil."
+            }
+          },
+          {
+            "id": "wheel",
+            "area": {
+              "kind": "circle",
+              "cx": 300,
+              "cy": 128,
+              "r": 15
+            },
+            "feedback": {
+              "en": "The thumb wheel only moves the slider.",
+              "tr": "Başparmak tekerleği yalnızca sürgüyü hareket ettirir."
+            }
+          },
+          {
+            "id": "display",
+            "area": {
+              "kind": "rect",
+              "x": 240,
+              "y": 62,
+              "width": 82,
+              "height": 36
+            },
+            "feedback": {
+              "en": "The display shows the reading, but it does not touch the part.",
+              "tr": "Ekran okumayı gösterir ama parçaya değmez."
+            }
+          }
+        ],
+        "correct": [
+          "inside"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Zero first.** Close the jaws, wipe them clean and check that the display reads zero; if not, press the zero button. A caliper that is not zeroed adds the same error to every measurement (a zero error).\n\n**Hold it square.** Keep the jaws straight across the part, not tilted, or the reading comes out too big.\n\n**Units.** FRC hardware mixes inch and metric sizes: hex shafts are 1/2\" or 3/8\", while the NEO motor (REV, NEO V1.1) has an 8 mm shaft. Digital calipers switch units with a button. The conversion is exact: 1 in = 25.4 mm (the international foot is exactly 0.3048 m).",
+        "tr": "**Önce sıfırla.** Çeneleri kapat, temizle ve ekranın sıfır gösterdiğini kontrol et; göstermiyorsa sıfırlama düğmesine bas. Sıfırlanmamış kumpas her ölçüme aynı hatayı ekler (sıfır hatası).\n\n**Dik tut.** Çeneleri parçaya dik tut, eğme; yoksa okuma olduğundan büyük çıkar.\n\n**Birimler.** FRC donanımında inç ve metrik ölçüler bir aradadır: hex miller 1/2\" ya da 3/8\"tir, NEO motorun (REV, NEO V1.1) mili ise 8 mm'dir. Dijital kumpaslarda birim bir düğmeyle değişir. Dönüşüm tamdır: 1 in = 25,4 mm (uluslararası foot tam olarak 0,3048 m'dir)."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "zero-first",
+        "type": "true-false",
+        "prompt": {
+          "en": "If a closed caliper reads 0.003\", every measurement you take with it will be off by about 0.003\" until you zero it.",
+          "tr": "Kapalıyken 0,003\" gösteren bir kumpasla aldığın her ölçüm, sıfırlayana kadar yaklaşık 0,003\" hatalı olur."
+        },
+        "explanation": {
+          "en": "This is a zero error: the same offset is added to every reading. Close the jaws, clean them and press zero before measuring.",
+          "tr": "Buna sıfır hatası denir: her okumaya aynı fark eklenir. Ölçmeden önce çeneleri kapat, temizle ve sıfırla."
+        },
+        "answer": true
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "mm-to-inch",
+        "type": "numeric",
+        "prompt": {
+          "en": "Your caliper is set to millimeters and reads 12.70 mm across the flats of a hex shaft. What is that in inches?",
+          "tr": "Kumpasın milimetrede ve bir hex milin karşılıklı düz yüzeyleri arasında 12,70 mm gösteriyor. Bu kaç inçtir?"
+        },
+        "hint": {
+          "en": "One inch is exactly 25.4 mm. Should the number in inches be bigger or smaller?",
+          "tr": "Bir inç tam olarak 25,4 mm'dir. İnç cinsinden sayı daha büyük mü olmalı, daha küçük mü?"
+        },
+        "explanation": {
+          "en": "12.70 mm ÷ 25.4 mm/in = 0.500 in. This is a 1/2\" hex shaft, one of the two common FRC hex sizes.",
+          "tr": "12,70 mm ÷ 25,4 mm/in = 0,500 in. Bu, FRC'deki iki yaygın hex ölçüsünden biri olan 1/2\" hex mildir."
+        },
+        "answer": 0.5,
+        "tolerance": 0.005,
+        "unit": {
+          "en": "in",
+          "tr": "in"
+        },
+        "commonMistakes": [
+          {
+            "value": 322.58,
+            "feedback": {
+              "en": "You multiplied by 25.4. Going from millimeters to inches, divide by 25.4.",
+              "tr": "25,4 ile çarptın. Milimetreden inçe geçerken 25,4'e bölmelisin."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "tape-hook",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "The metal hook at the end of your tape measure slides back and forth a little. What does that mean?",
+          "tr": "Şerit metrenin ucundaki metal kanca biraz ileri geri oynuyor. Bu ne anlama gelir?"
+        },
+        "explanation": {
+          "en": "The play is on purpose. The hook moves by its own thickness (about 1/16\"): it slides out when you hook an edge and pushes in when you press it against a surface, so both readings start at true zero. A bent hook breaks this, so treat it gently.",
+          "tr": "Bu boşluk bilerek bırakılmıştır. Kanca kendi kalınlığı (yaklaşık 1/16\") kadar hareket eder: bir kenara takınca dışarı kayar, bir yüzeye bastırınca içeri girer; böylece iki ölçüm de gerçek sıfırdan başlar. Eğilmiş bir kanca bu düzeni bozar, o yüzden ona özen göster."
+        },
+        "options": [
+          {
+            "id": "true-zero",
+            "text": {
+              "en": "It is designed to move by its own thickness, so hooked and pushed measurements both start at zero",
+              "tr": "Kendi kalınlığı kadar hareket edecek şekilde tasarlanmıştır; takarak ve bastırarak yapılan ölçümler sıfırdan başlar"
+            }
+          },
+          {
+            "id": "broken",
+            "text": {
+              "en": "The rivets are worn and the tape should be replaced",
+              "tr": "Perçinler aşınmıştır, şerit metre değiştirilmelidir"
+            },
+            "feedback": {
+              "en": "The loose rivets are intentional; replacing the tape will not remove the play.",
+              "tr": "Gevşek perçinler bilerek yapılmıştır; şeridi değiştirmek bu boşluğu ortadan kaldırmaz."
+            }
+          },
+          {
+            "id": "always-add",
+            "text": {
+              "en": "You should always add 1/16\" to every reading",
+              "tr": "Her okumaya her zaman 1/16\" eklemelisin"
+            },
+            "feedback": {
+              "en": "The moving hook already makes that correction for you.",
+              "tr": "Hareketli kanca bu düzeltmeyi senin yerine zaten yapar."
+            }
+          }
+        ],
+        "correct": [
+          "true-zero"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "print-clearance",
+        "type": "numeric",
+        "prompt": {
+          "en": "FRCDesign suggests 0.005\"–0.010\" of room for a 3D printed part to slide onto an axle. Your printed spacer's hex hole measures 0.507\" across the flats (inside jaws), and the shaft measures 0.500\" (outside jaws). How much room is there?",
+          "tr": "FRCDesign, 3D yazıcıyla basılan bir parçanın mile kayarak geçmesi için 0,005\"–0,010\" boşluk önerir. Basılmış ara parçanın (spacer) hex deliği karşılıklı düz yüzeyler arasında 0,507\" ölçülüyor (iç çeneler), mil ise 0,500\" (dış çeneler). Ne kadar boşluk var?"
+        },
+        "hint": {
+          "en": "Room is the hole size minus the shaft size.",
+          "tr": "Boşluk, delik ölçüsünden mil ölçüsünün çıkarılmasıyla bulunur."
+        },
+        "explanation": {
+          "en": "0.507\" − 0.500\" = 0.007\", which is inside the suggested 0.005\"–0.010\", so the spacer should slide on. Measuring both parts with the same zeroed caliper keeps the comparison fair.",
+          "tr": "0,507\" − 0,500\" = 0,007\"; bu önerilen 0,005\"–0,010\" aralığında, yani ara parça mile geçmelidir. İki parçayı aynı, sıfırlanmış kumpasla ölçmek karşılaştırmayı güvenilir kılar."
+        },
+        "answer": 0.007,
+        "tolerance": 0.0005,
+        "unit": {
+          "en": "in",
+          "tr": "in"
+        },
+        "commonMistakes": [
+          {
+            "value": 1.007,
+            "feedback": {
+              "en": "You added the two sizes. Room is the difference between them.",
+              "tr": "İki ölçüyü topladın. Boşluk, ikisi arasındaki farktır."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "bearing-fit",
+        "type": "scenario",
+        "prompt": {
+          "en": "A flanged bearing will not go into the hole you drilled for it. Work out why.",
+          "tr": "Flanşlı bir rulman, onun için açtığın deliğe girmiyor. Nedenini bul."
+        },
+        "explanation": {
+          "en": "Measure before you force anything: measure the hole with the inside jaws and the bearing with the outside jaws, on a caliper that reads zero when closed. A zero error makes every number wrong in the same direction.",
+          "tr": "Bir şeyi zorlamadan önce ölç: deliği iç çenelerle, rulmanı dış çenelerle, kapalıyken sıfır gösteren bir kumpasla ölç. Sıfır hatası her sayıyı aynı yönde yanlış yapar."
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "The bearing stops at the edge of the hole. What do you do first?",
+              "tr": "Rulman deliğin ağzında takılıyor. İlk ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "measure",
+                "text": {
+                  "en": "Measure the hole and the bearing with the caliper",
+                  "tr": "Deliği ve rulmanı kumpasla ölçerim"
+                },
+                "next": "zero-check"
+              },
+              {
+                "id": "hammer",
+                "text": {
+                  "en": "Hammer the bearing in",
+                  "tr": "Rulmanı çekiçle çakarım"
+                },
+                "next": "hammer-end"
+              }
+            ]
+          },
+          {
+            "id": "zero-check",
+            "text": {
+              "en": "Before measuring, you close the jaws: the display reads −0.004\". What now?",
+              "tr": "Ölçmeden önce çeneleri kapatıyorsun: ekran −0,004\" gösteriyor. Şimdi ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "zero",
+                "text": {
+                  "en": "Clean the jaws, press zero, then measure both parts",
+                  "tr": "Çeneleri temizler, sıfırlar, sonra iki parçayı da ölçerim"
+                },
+                "next": "zero-end"
+              },
+              {
+                "id": "ignore",
+                "text": {
+                  "en": "Measure anyway; 0.004\" is tiny",
+                  "tr": "Yine de ölçerim; 0,004\" çok küçük"
+                },
+                "next": "ignore-end"
+              }
+            ]
+          },
+          {
+            "id": "hammer-end",
+            "outcome": "failure",
+            "text": {
+              "en": "The bearing goes in crooked and the plate edge deforms. You still do not know whether the hole or the bearing was the problem.",
+              "tr": "Rulman eğri giriyor ve plakanın kenarı şekil değiştiriyor. Sorunun delikte mi rulmanda mı olduğunu hâlâ bilmiyorsun."
+            }
+          },
+          {
+            "id": "ignore-end",
+            "outcome": "failure",
+            "text": {
+              "en": "Every reading is 0.004\" off in the same direction, which is about as big as the fit you are checking. The numbers cannot tell you whether the hole is too small.",
+              "tr": "Her okuma aynı yönde 0,004\" hatalı; bu da kontrol ettiğin geçme payı kadar büyük. Sayılar deliğin küçük olup olmadığını söyleyemez."
+            }
+          },
+          {
+            "id": "zero-end",
+            "outcome": "success",
+            "text": {
+              "en": "With a true zero, the inside jaws show the hole is smaller than the bearing's outside size. You open the hole to the right size, and the bearing seats flat.",
+              "tr": "Doğru sıfırla, iç çeneler deliğin rulmanın dış ölçüsünden küçük olduğunu gösteriyor. Deliği doğru ölçüye büyütüyorsun ve rulman düz şekilde yerine oturuyor."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

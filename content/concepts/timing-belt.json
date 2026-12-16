@@ -1,0 +1,45 @@
+{
+  "slug": "timing-belt",
+  "track": "mechanical",
+  "title": {
+    "en": "Timing belt",
+    "tr": "Triger kayışı (timing belt)"
+  },
+  "summary": {
+    "en": "A toothed belt that runs on matching pulleys without slipping; lighter and more efficient than chain.",
+    "tr": "Eşleşen kasnaklar üzerinde kaymadan çalışan dişli kayış; zincirden hafif ve daha verimlidir."
+  },
+  "detail": {
+    "en": "The belt's teeth mesh with the pulley teeth, so the ratio is exact: driven teeth ÷ driving teeth. Both pulleys turn the same way.\n\nFRC uses HTD (5 mm pitch) and GT2 (3 mm pitch), usually 9 mm or 15 mm wide. Belt length = pitch × teeth, so an 80T HTD belt is 400 mm long. At the correct center distance, a timing belt needs no tension adjustment afterwards.",
+    "tr": "Kayışın dişleri kasnak dişlerine geçer; bu yüzden oran tamdır: tahrik edilen diş ÷ tahrik eden diş. İki kasnak aynı yönde döner.\n\nFRC'de HTD (5 mm adım) ve GT2 (3 mm adım) kullanılır; genişlik genellikle 9 mm ya da 15 mm'dir. Kayış uzunluğu = adım × diş sayısı; 80T HTD kayış 400 mm'dir. Doğru merkezler arası mesafede triger kayışı sonradan gerginlik ayarı istemez."
+  },
+  "usage": {
+    "en": "WCP recommends GT2 for low-load uses such as first-stage reductions and motor-to-flywheel drives, and HTD for intakes, conveyors and drivetrains.",
+    "tr": "WCP, ilk kademe redüksiyonları ve motordan volana aktarım gibi düşük yüklü işler için GT2'yi, intake, konveyör ve sürüş sistemleri için HTD'yi önerir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A 120T HTD belt is 5 mm × 120 = 600 mm long.",
+        "tr": "120T HTD kayış 5 mm × 120 = 600 mm uzunluğundadır."
+      }
+    }
+  ],
+  "related": [
+    "roller-chain",
+    "gear-ratio"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wcproducts.com/frc-build-system/belts-chain-and-gears/belts-and-pulleys",
+      "title": "Belts & Pulleys – WCP documentation",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://frcdesign.org/learning-course/stage1/1b/belts/",
+      "title": "Belt and Pulley Basics – FRCDesign.org Learning Course (community reference)",
+      "accessed": "2026-12-16",
+      "version": "Accessed 2026"
+    }
+  ]
+}

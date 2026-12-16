@@ -1,0 +1,516 @@
+{
+  "slug": "gear-ratios",
+  "sources": [
+    {
+      "url": "https://frcdesign.org/learning-course/stage1/1b/gears/",
+      "title": "Gear Basics – FRCDesign.org Learning Course (community reference)",
+      "accessed": "2026-12-16",
+      "version": "Accessed 2026"
+    },
+    {
+      "url": "https://frcdesign.org/learning-course/stage1/1b/torque-speed/",
+      "title": "Torque and Speed – FRCDesign.org Learning Course (community reference)",
+      "accessed": "2026-12-16",
+      "version": "Accessed 2026"
+    },
+    {
+      "url": "https://frcdesign.org/learning-course/stage1/1b/exercise2/",
+      "title": "Exercise 2: Two Stage Gearbox – FRCDesign.org Learning Course (community reference)",
+      "accessed": "2026-12-16",
+      "version": "Accessed 2026"
+    },
+    {
+      "url": "https://docs.wcproducts.com/frc-build-system/belts-chain-and-gears/gears",
+      "title": "Gears – WCP documentation",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/motion/gears/advanced-gears",
+      "title": "Advanced Gears – REV ION Build System documentation",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/neo-v1.1",
+      "title": "NEO V1.1 – REV Robotics documentation",
+      "accessed": "2026-12-16",
+      "version": "NEO V1.1"
+    },
+    {
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "title": "Brushless Motors (Kraken X60 motor performance) – WCP documentation",
+      "accessed": "2026-12-16",
+      "version": "Kraken X60, trapezoidal commutation"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A **[[concept:gear-ratio|gear ratio]]** compares the teeth on the **driven** (output) gear to the teeth on the **driving** (input) gear: ratio = driven ÷ driving. A 12-tooth (12T) pinion driving an 84T gear gives 84:12 = **7:1**.\n\nA 7:1 reduction makes the output turn 7 times slower and multiplies **[[concept:torque|torque]]** by 7, ignoring friction losses. Torque and speed always trade against each other.\n\nTwo meshed gears spin in **opposite directions**.\n\nFRCDesign gives typical ranges: arms often need about 30:1 to 200:1, while shooters and intakes run near motor speed. A ratio below 1 (a larger gear driving a smaller one, an \"upduction\") adds speed and loses torque; upductions rarely go past 1:2.",
+        "tr": "**[[concept:gear-ratio|Dişli oranı]]**, **tahrik edilen** (çıkış) dişlinin diş sayısını **tahrik eden** (giriş) dişlinin diş sayısıyla karşılaştırır: oran = tahrik edilen ÷ tahrik eden. 84 dişli (84T) bir dişliyi süren 12T bir pinyon 84:12 = **7:1** oranı verir.\n\n7:1'lik bir redüksiyon çıkışı 7 kat yavaşlatır ve sürtünme kayıplarını saymazsak **[[concept:torque|torku]]** 7 ile çarpar. Tork ve hız her zaman birbirinin karşılığında değişir.\n\nBirbirine geçmiş iki dişli **ters yönlerde** döner.\n\nFRCDesign tipik aralıklar verir: kollar çoğunlukla yaklaşık 30:1 ile 200:1 arası redüksiyon ister; shooter ve intake'ler ise motor hızına yakın çalışır. 1'den küçük bir oran (büyük dişlinin küçüğü sürdüğü \"upduction\") hız kazandırır, tork kaybettirir; upduction'lar nadiren 1:2'yi geçer."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "simple-ratio",
+        "type": "numeric",
+        "prompt": {
+          "en": "A 12T motor pinion drives a 60T gear. What is the gear ratio? (Enter X for X:1.)",
+          "tr": "12T bir motor pinyonu 60T bir dişliyi sürüyor. Dişli oranı nedir? (X:1 için X gir.)"
+        },
+        "hint": {
+          "en": "Driven teeth divided by driving teeth.",
+          "tr": "Tahrik edilen dişin tahrik eden dişe bölümü."
+        },
+        "explanation": {
+          "en": "60 ÷ 12 = 5, so the ratio is 5:1: a reduction. The output turns 5 times slower than the motor.",
+          "tr": "60 ÷ 12 = 5, yani oran 5:1'dir: bir redüksiyon. Çıkış, motordan 5 kat yavaş döner."
+        },
+        "answer": 5,
+        "tolerance": 0.01,
+        "unit": {
+          "en": ":1",
+          "tr": ":1"
+        },
+        "commonMistakes": [
+          {
+            "value": 0.2,
+            "feedback": {
+              "en": "You divided driving by driven. The ratio is driven ÷ driving (60 ÷ 12).",
+              "tr": "Tahrik edeni tahrik edilene böldün. Oran tahrik edilen ÷ tahrik edendir (60 ÷ 12)."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "neo-output-speed",
+        "type": "numeric",
+        "prompt": {
+          "en": "A NEO (REV, NEO V1.1) has a free speed of 5676 rpm. Through a 5:1 reduction, what is the output free speed?",
+          "tr": "Bir NEO'nun (REV, NEO V1.1) serbest hızı 5676 dev/dk'dır. 5:1'lik bir redüksiyondan sonra çıkışın serbest hızı nedir?"
+        },
+        "hint": {
+          "en": "A reduction makes the output slower.",
+          "tr": "Redüksiyon çıkışı yavaşlatır."
+        },
+        "explanation": {
+          "en": "5676 rpm ÷ 5 = 1135.2 rpm. Free speed is the no-load speed, so the real speed under load will be lower.",
+          "tr": "5676 dev/dk ÷ 5 = 1135,2 dev/dk. Serbest hız yüksüz hızdır; yük altında gerçek hız daha düşük olur."
+        },
+        "answer": 1135.2,
+        "tolerance": 1,
+        "unit": {
+          "en": "rpm",
+          "tr": "dev/dk"
+        },
+        "commonMistakes": [
+          {
+            "value": 28380,
+            "feedback": {
+              "en": "You multiplied. A 5:1 reduction divides speed by 5.",
+              "tr": "Çarptın. 5:1'lik redüksiyon hızı 5'e böler."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "neo-output-torque",
+        "type": "numeric",
+        "prompt": {
+          "en": "The NEO's stall torque is 2.6 N·m (REV, NEO V1.1). Ignoring friction, what stall torque comes out of the same 5:1 reduction?",
+          "tr": "NEO'nun durma (stall) torku 2,6 N·m'dir (REV, NEO V1.1). Sürtünmeyi yok sayarsak aynı 5:1 redüksiyonun çıkışındaki durma torku nedir?"
+        },
+        "hint": {
+          "en": "Torque goes the opposite way to speed.",
+          "tr": "Tork, hızın tersi yönde değişir."
+        },
+        "explanation": {
+          "en": "2.6 N·m × 5 = 13 N·m. Speed dropped by 5, so torque is multiplied by 5. Real gearboxes lose some torque to friction, so the measured value will be a little lower.",
+          "tr": "2,6 N·m × 5 = 13 N·m. Hız 5 kat düştü, tork 5 ile çarpılır. Gerçek şanzımanlar sürtünmeyle biraz tork kaybeder; ölçülen değer biraz daha düşük olur."
+        },
+        "answer": 13,
+        "tolerance": 0.1,
+        "unit": {
+          "en": "N·m",
+          "tr": "N·m"
+        },
+        "commonMistakes": [
+          {
+            "value": 0.52,
+            "feedback": {
+              "en": "You divided. A reduction lowers speed but raises torque.",
+              "tr": "Böldün. Redüksiyon hızı düşürür ama torku artırır."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "One gear pair rarely gives a big enough reduction, so gearboxes use several **stages**. Each stage's output gear shares a shaft with the next stage's small gear. REV: multiply the stage ratios to get the total. For example 60:30 then 90:15 gives 2 × 6 = **12:1**.\n\nAn **idler** gear sits between two gears without driving its own output. It does **not** change the ratio (only the first and last gear count), but it reverses the direction. Count the gears in a line: an odd number of gears turns the last one the same way as the first; an even number turns it the opposite way.",
+        "tr": "Tek dişli çifti nadiren yeterli redüksiyon verir; bu yüzden şanzımanlar birkaç **kademe** kullanır. Her kademenin çıkış dişlisi, sonraki kademenin küçük dişlisiyle aynı mili paylaşır. REV: toplam oranı bulmak için kademe oranlarını çarp. Örneğin önce 60:30, sonra 90:15, 2 × 6 = **12:1** verir.\n\n**Ara dişli (idler)** iki dişlinin arasında durur ve kendi çıkışını sürmez. Oranı **değiştirmez** (yalnızca ilk ve son dişli sayılır), ama yönü ters çevirir. Sıradaki dişlileri say: tek sayıda dişlide son dişli ilkle aynı yöne, çift sayıda dişlide ters yöne döner."
+      },
+      "image": {
+        "file": "gear-ratios-two-stage.svg",
+        "alt": {
+          "en": "Two-stage gearbox: a 12T motor pinion drives a 50T gear; a 20T gear on the same shaft as that 50T drives a second 50T gear on the output. The total is (50 ÷ 12) × (50 ÷ 20), about 10.4:1.",
+          "tr": "İki kademeli şanzıman: 12T motor pinyonu 50T bir dişliyi sürer; bu 50T ile aynı mildeki 20T dişli, çıkıştaki ikinci 50T dişliyi sürer. Toplam (50 ÷ 12) × (50 ÷ 20), yaklaşık 10,4:1."
+        },
+        "caption": {
+          "en": "The 50T and 20T in the middle share one shaft; the ratios of the two stages multiply.",
+          "tr": "Ortadaki 50T ve 20T aynı mili paylaşır; iki kademenin oranları çarpılır."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "gear-direction",
+        "type": "hotspot",
+        "prompt": {
+          "en": "Five gears mesh in a row. The motor turns the first gear clockwise. Tap every gear that also turns clockwise.",
+          "tr": "Beş dişli sıra hâlinde birbirine geçmiş. Motor ilk dişliyi saat yönünde döndürüyor. Saat yönünde dönen diğer tüm dişlilere dokun."
+        },
+        "hint": {
+          "en": "Each mesh flips the direction.",
+          "tr": "Her temas noktası yönü ters çevirir."
+        },
+        "explanation": {
+          "en": "Directions alternate: gear 1 clockwise, gear 2 counter-clockwise, gear 3 clockwise, gear 4 counter-clockwise, gear 5 clockwise. Gears 2, 3 and 4 are idlers: they flip direction but the ratio is set by gears 1 and 5.",
+          "tr": "Yönler sırayla değişir: 1. dişli saat yönünde, 2. saat yönünün tersine, 3. saat yönünde, 4. saat yönünün tersine, 5. saat yönünde. 2, 3 ve 4 ara dişlidir: yönü çevirirler, ama oranı 1. ve 5. dişli belirler."
+        },
+        "diagram": {
+          "width": 540,
+          "height": 210,
+          "description": {
+            "en": "Five equal gears in a horizontal row, each touching the next. The left gear is marked motor and has a clockwise arrow above it.",
+            "tr": "Yatay bir sırada, her biri bir sonrakine değen beş eşit dişli. Soldaki dişli motor olarak işaretli ve üzerinde saat yönünde bir ok var."
+          },
+          "elements": [
+            {
+              "kind": "circle",
+              "cx": 70,
+              "cy": 110,
+              "r": 48,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 70,
+              "cy": 110,
+              "r": 5,
+              "tone": "black",
+              "fill": "solid"
+            },
+            {
+              "kind": "circle",
+              "cx": 170,
+              "cy": 110,
+              "r": 48,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 170,
+              "cy": 110,
+              "r": 5,
+              "tone": "black",
+              "fill": "solid"
+            },
+            {
+              "kind": "circle",
+              "cx": 270,
+              "cy": 110,
+              "r": 48,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 270,
+              "cy": 110,
+              "r": 5,
+              "tone": "black",
+              "fill": "solid"
+            },
+            {
+              "kind": "circle",
+              "cx": 370,
+              "cy": 110,
+              "r": 48,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 370,
+              "cy": 110,
+              "r": 5,
+              "tone": "black",
+              "fill": "solid"
+            },
+            {
+              "kind": "circle",
+              "cx": 470,
+              "cy": 110,
+              "r": 48,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 470,
+              "cy": 110,
+              "r": 5,
+              "tone": "black",
+              "fill": "solid"
+            },
+            {
+              "kind": "path",
+              "d": "M 40 50 A 60 60 0 0 1 100 50",
+              "tone": "success",
+              "fill": "outline"
+            },
+            {
+              "kind": "line",
+              "x1": 96,
+              "y1": 48,
+              "x2": 104,
+              "y2": 54,
+              "tone": "success",
+              "width": 3,
+              "arrow": true
+            },
+            {
+              "kind": "text",
+              "x": 70,
+              "y": 190,
+              "text": {
+                "en": "motor",
+                "tr": "motor"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "g2",
+            "area": {
+              "kind": "circle",
+              "cx": 170,
+              "cy": 110,
+              "r": 46
+            },
+            "feedback": {
+              "en": "Neighbouring gears turn opposite ways, so this gear turns counter-clockwise.",
+              "tr": "Komşu dişliler ters yönde döner; bu dişli saat yönünün tersine döner."
+            }
+          },
+          {
+            "id": "g3",
+            "area": {
+              "kind": "circle",
+              "cx": 270,
+              "cy": 110,
+              "r": 46
+            }
+          },
+          {
+            "id": "g4",
+            "area": {
+              "kind": "circle",
+              "cx": 370,
+              "cy": 110,
+              "r": 46
+            },
+            "feedback": {
+              "en": "Neighbouring gears turn opposite ways, so this gear turns counter-clockwise.",
+              "tr": "Komşu dişliler ters yönde döner; bu dişli saat yönünün tersine döner."
+            }
+          },
+          {
+            "id": "g5",
+            "area": {
+              "kind": "circle",
+              "cx": 470,
+              "cy": 110,
+              "r": 46
+            }
+          }
+        ],
+        "correct": [
+          "g3",
+          "g5"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "idler-ratio",
+        "type": "true-false",
+        "prompt": {
+          "en": "Putting a 45T idler gear between a 15T pinion and a 72T output gear changes the ratio from 72:15 to 72:45.",
+          "tr": "15T bir pinyon ile 72T çıkış dişlisi arasına 45T bir ara dişli koymak oranı 72:15'ten 72:45'e çevirir."
+        },
+        "hint": {
+          "en": "Which gears decide the ratio when there is an idler in the middle?",
+          "tr": "Ortada ara dişli varken oranı hangi dişliler belirler?"
+        },
+        "explanation": {
+          "en": "False. REV's example: the ratio stays 72:15 (4.8:1) because only the first and last gears set it. The idler only reverses the output direction.",
+          "tr": "Yanlış. REV'in örneğinde oran 72:15 (4,8:1) olarak kalır; çünkü oranı yalnızca ilk ve son dişli belirler. Ara dişli yalnızca çıkış yönünü ters çevirir."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "two-stage-ratio",
+        "type": "numeric",
+        "prompt": {
+          "en": "Use the two-stage gearbox in the picture above: 12T drives 50T, then a 20T on the same shaft drives another 50T. What is the total ratio? (Enter X for X:1.)",
+          "tr": "Yukarıdaki resimdeki iki kademeli şanzımanı kullan: 12T, 50T'yi sürer; sonra aynı mildeki 20T başka bir 50T'yi sürer. Toplam oran nedir? (X:1 için X gir.)"
+        },
+        "hint": {
+          "en": "Find each stage's ratio first, then combine them the way REV describes.",
+          "tr": "Önce her kademenin oranını bul, sonra REV'in anlattığı şekilde birleştir."
+        },
+        "explanation": {
+          "en": "Stage 1: 50 ÷ 12 ≈ 4.167. Stage 2: 50 ÷ 20 = 2.5. Total: 4.167 × 2.5 ≈ 10.42:1. Stage ratios multiply; they do not add.",
+          "tr": "1. kademe: 50 ÷ 12 ≈ 4,167. 2. kademe: 50 ÷ 20 = 2,5. Toplam: 4,167 × 2,5 ≈ 10,42:1. Kademe oranları çarpılır, toplanmaz."
+        },
+        "answer": 10.42,
+        "tolerance": 0.05,
+        "unit": {
+          "en": ":1",
+          "tr": ":1"
+        },
+        "commonMistakes": [
+          {
+            "value": 6.67,
+            "feedback": {
+              "en": "You added the stage ratios (4.17 + 2.5). Stages multiply.",
+              "tr": "Kademe oranlarını topladın (4,17 + 2,5). Kademeler çarpılır."
+            }
+          },
+          {
+            "value": 0.096,
+            "feedback": {
+              "en": "You inverted the ratio. Use driven ÷ driving for each stage.",
+              "tr": "Oranı ters çevirdin. Her kademede tahrik edilen ÷ tahrik eden kullan."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "kraken-compound",
+        "type": "numeric",
+        "prompt": {
+          "en": "A Kraken X60 has a free speed of 6000 rpm (WCP, trapezoidal commutation). Its gearbox: a 15T pinion drives a 45T gear, then a 15T gear on that shaft drives a 60T output gear. What is the output free speed?",
+          "tr": "Bir Kraken X60'ın serbest hızı 6000 dev/dk'dır (WCP, trapezoidal komütasyon). Şanzımanı: 15T pinyon 45T dişliyi sürer, sonra aynı mildeki 15T dişli 60T çıkış dişlisini sürer. Çıkışın serbest hızı nedir?"
+        },
+        "hint": {
+          "en": "Find the total ratio first, then apply it to the motor speed.",
+          "tr": "Önce toplam oranı bul, sonra motor hızına uygula."
+        },
+        "explanation": {
+          "en": "Ratio: (45 ÷ 15) × (60 ÷ 15) = 3 × 4 = 12:1. Output free speed: 6000 rpm ÷ 12 = 500 rpm.",
+          "tr": "Oran: (45 ÷ 15) × (60 ÷ 15) = 3 × 4 = 12:1. Çıkış serbest hızı: 6000 dev/dk ÷ 12 = 500 dev/dk."
+        },
+        "answer": 500,
+        "tolerance": 2,
+        "unit": {
+          "en": "rpm",
+          "tr": "dev/dk"
+        },
+        "commonMistakes": [
+          {
+            "value": 857.14,
+            "feedback": {
+              "en": "You added the stages (3 + 4 = 7). The ratios multiply to 12:1.",
+              "tr": "Kademeleri topladın (3 + 4 = 7). Oranlar çarpılarak 12:1 olur."
+            }
+          },
+          {
+            "value": 72000,
+            "feedback": {
+              "en": "You multiplied the speed by the ratio. A reduction divides speed.",
+              "tr": "Hızı oranla çarptın. Redüksiyon hızı böler."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "compound-direction",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "In that same Kraken gearbox (15T→45T, then 15T→60T), which way does the output turn compared to the motor?",
+          "tr": "Aynı Kraken şanzımanında (15T→45T, sonra 15T→60T) çıkış motora göre hangi yönde döner?"
+        },
+        "hint": {
+          "en": "Count the meshes, not the gears. Gears on the same shaft turn together.",
+          "tr": "Dişlileri değil, temas noktalarını say. Aynı mildeki dişliler birlikte döner."
+        },
+        "explanation": {
+          "en": "There are two meshes. The first reverses the direction; the 45T and the second 15T share a shaft, so they turn the same way; the second mesh reverses again. Two reversals bring the output back to the motor's direction.",
+          "tr": "İki temas noktası var. İlki yönü ters çevirir; 45T ile ikinci 15T aynı mili paylaştığı için aynı yönde döner; ikinci temas yönü yeniden çevirir. İki ters çevirme, çıkışı motorun yönüne geri getirir."
+        },
+        "options": [
+          {
+            "id": "same",
+            "text": {
+              "en": "The same direction as the motor",
+              "tr": "Motorla aynı yönde"
+            }
+          },
+          {
+            "id": "opposite",
+            "text": {
+              "en": "The opposite direction",
+              "tr": "Ters yönde"
+            },
+            "feedback": {
+              "en": "That would be true for a single mesh. Here there are two meshes, and each one reverses the direction.",
+              "tr": "Bu tek bir temas için doğru olurdu. Burada iki temas var ve her biri yönü ters çevirir."
+            }
+          },
+          {
+            "id": "depends",
+            "text": {
+              "en": "It depends on the gear ratio",
+              "tr": "Dişli oranına bağlıdır"
+            },
+            "feedback": {
+              "en": "Direction depends only on the number of meshes, not on tooth counts.",
+              "tr": "Yön, diş sayılarına değil yalnızca temas sayısına bağlıdır."
+            }
+          }
+        ],
+        "correct": [
+          "same"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "slug": "gear-ratio",
+  "track": "mechanical",
+  "title": {
+    "en": "Gear ratio",
+    "tr": "Dişli oranı"
+  },
+  "summary": {
+    "en": "Driven teeth ÷ driving teeth: how many times the input turns for one turn of the output.",
+    "tr": "Tahrik edilen diş ÷ tahrik eden diş: çıkış bir tur atarken girişin kaç tur attığı."
+  },
+  "detail": {
+    "en": "For one pair, ratio = driven teeth ÷ driving teeth. A 12T gear driving an 84T gear is 84:12 = 7:1: the output turns 7 times slower and, ignoring losses, with 7 times the torque.\n\nIn a multi-stage gearbox the stage ratios multiply. Idler gears do not change the ratio; only the first and last gear count. The same math works for sprockets and pulleys.",
+    "tr": "Bir çift için oran = tahrik edilen diş ÷ tahrik eden diş. 84T bir dişliyi süren 12T dişli 84:12 = 7:1'dir: çıkış 7 kat yavaş ve kayıplar yok sayılırsa 7 kat torkla döner.\n\nÇok kademeli şanzımanlarda kademe oranları çarpılır. Ara dişliler oranı değiştirmez; yalnızca ilk ve son dişli sayılır. Aynı hesap dişli çark (sprocket) ve kasnaklar için de geçerlidir."
+  },
+  "usage": {
+    "en": "FRC teams pick ratios from motor free speed and the speed or torque the mechanism needs: high reductions (about 30:1 to 200:1) for arms, little or no reduction for shooters and intakes.",
+    "tr": "FRC takımları oranı motorun serbest hızına ve mekanizmanın ihtiyaç duyduğu hıza ya da torka göre seçer: kollar için yüksek redüksiyon (yaklaşık 30:1 ile 200:1), shooter ve intake'ler için az ya da hiç redüksiyon."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "NEO (5676 rpm free) through 5:1 → about 1135 rpm at the output.",
+        "tr": "NEO (5676 dev/dk serbest) 5:1'den geçince → çıkışta yaklaşık 1135 dev/dk."
+      }
+    },
+    {
+      "text": {
+        "en": "Two stages, 60:30 and 90:15 → 2 × 6 = 12:1.",
+        "tr": "İki kademe, 60:30 ve 90:15 → 2 × 6 = 12:1."
+      }
+    }
+  ],
+  "related": [
+    "torque",
+    "roller-chain",
+    "timing-belt"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wcproducts.com/frc-build-system/belts-chain-and-gears/gears",
+      "title": "Gears – WCP documentation",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/motion/gears/advanced-gears",
+      "title": "Advanced Gears – REV ION Build System documentation",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://frcdesign.org/learning-course/stage1/1b/gears/",
+      "title": "Gear Basics – FRCDesign.org Learning Course (community reference)",
+      "accessed": "2026-12-16",
+      "version": "Accessed 2026"
+    }
+  ]
+}

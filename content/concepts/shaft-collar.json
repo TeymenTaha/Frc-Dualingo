@@ -1,0 +1,46 @@
+{
+  "slug": "shaft-collar",
+  "track": "mechanical",
+  "title": {
+    "en": "Shaft collar",
+    "tr": "Mil bileziği (shaft collar)"
+  },
+  "summary": {
+    "en": "A clamp ring that grips a shaft to stop it sliding or to hold parts in place along it.",
+    "tr": "Mili kavrayarak kaymasını önleyen ya da üzerindeki parçaları yerinde tutan sıkma bileziği."
+  },
+  "detail": {
+    "en": "A collar clamps onto the shaft next to a bearing or part. It is quick to add and move, which makes it popular on prototypes, and it is mostly used with hex and MAXSpline shafts. Spacers fill the remaining gaps so parts stay aligned.\n\nFor final robots, FRCDesign prefers a bolt and washer in a tapped shaft end, which takes no extra space.",
+    "tr": "Bilezik, bir rulmanın ya da parçanın yanında mile sıkıştırılır. Takması ve yerini değiştirmesi hızlıdır; bu yüzden prototiplerde yaygındır ve çoğunlukla hex ve MAXSpline millerle kullanılır. Kalan boşlukları ara parçalar (spacer) doldurur, böylece parçalar hizada kalır.\n\nSon robotlarda FRCDesign, ek yer kaplamayan, kılavuz çekilmiş mil ucuna cıvata ve pulu tercih eder."
+  },
+  "usage": {
+    "en": "Use collars with spacers to keep sprockets and gears aligned; a sprocket that slides out of line can throw its chain.",
+    "tr": "Sprocket ve dişlileri hizada tutmak için bilezikleri ara parçalarla birlikte kullan; hizadan kayan bir sprocket zincirini düşürebilir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A prototype intake roller held in place with a shaft collar on each end.",
+        "tr": "Her ucunda bir mil bileziğiyle yerinde tutulan prototip intake silindiri."
+      }
+    }
+  ],
+  "related": [
+    "hex-shaft",
+    "bearing",
+    "roller-chain"
+  ],
+  "sources": [
+    {
+      "url": "https://frcdesign.org/design-handbook/power-transmission/motion-components/",
+      "title": "Motion Components – FRCDesign.org Design Handbook (community reference)",
+      "accessed": "2026-12-16",
+      "version": "Accessed 2026"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/building-techniques/constraining-motion",
+      "title": "Constraining Motion – REV ION Build System documentation",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

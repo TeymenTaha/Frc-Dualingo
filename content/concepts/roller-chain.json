@@ -1,0 +1,45 @@
+{
+  "slug": "roller-chain",
+  "track": "mechanical",
+  "title": {
+    "en": "Roller chain and sprockets",
+    "tr": "Makaralı zincir ve sprocket"
+  },
+  "summary": {
+    "en": "A chain of linked rollers running on toothed sprockets that carries rotation between shafts that are far apart; FRC mainly uses #25 and #35.",
+    "tr": "Dişli çarklar (sprocket) üzerinde çalışan, birbirine bağlı makaralardan oluşan zincir; birbirinden uzak miller arasında dönme aktarır. FRC'de çoğunlukla #25 ve #35 kullanılır."
+  },
+  "detail": {
+    "en": "Chain size is named by pitch, the distance between pins: #25 is 0.25\" and #35 is 0.375\". Both sprockets turn the same way, and the ratio is driven teeth ÷ driving teeth.\n\nChain stretches with use. Too loose and it skips teeth or comes off; too tight and it loads bearings and shafts. Inline tensioners and idler sprockets take up slack without changing the ratio.",
+    "tr": "Zincir boyutu, pimler arası mesafe olan adımla adlandırılır: #25 0,25\", #35 0,375\"tir. İki sprocket aynı yönde döner; oran tahrik edilen diş ÷ tahrik eden diştir.\n\nZincir kullandıkça uzar. Çok gevşekse diş atlar ya da çıkar; çok gerginse rulmanlara ve millere yük bindirir. Hat içi gergiler ve avara sprocket'lar oranı değiştirmeden gevşekliği alır."
+  },
+  "usage": {
+    "en": "WCP recommends #25 for intakes, conveyors and turrets, and #35 for drivetrains with 6\" or larger wheels and for wrists and arms. Keep center distance around 30–50 × pitch.",
+    "tr": "WCP, intake, konveyör ve tareler için #25, 6\" ve üzeri tekerlekli sürüş sistemleri ile bilek ve kollar için #35 önerir. Merkezler arası mesafeyi adımın yaklaşık 30–50 katında tut."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A 16T sprocket at 600 rpm driving a 32T sprocket → 300 rpm, same direction.",
+        "tr": "600 dev/dk'daki 16T sprocket, 32T sprocket'ı sürer → 300 dev/dk, aynı yönde."
+      }
+    }
+  ],
+  "related": [
+    "gear-ratio",
+    "timing-belt"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wcproducts.com/frc-build-system/belts-chain-and-gears/sprockets-and-chain",
+      "title": "Sprockets & Chain – WCP documentation",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://frcdesign.org/learning-course/stage1/1b/chain/",
+      "title": "Chain and Sprocket Basics – FRCDesign.org Learning Course (community reference)",
+      "accessed": "2026-12-16",
+      "version": "Accessed 2026"
+    }
+  ]
+}
