@@ -47,6 +47,12 @@ The integration test database (`frc_learn_test`) is created and migrated automat
 | `npm run admin:grant --workspace=@frc/api -- <username>` | Give a user the admin role (`admin:revoke` removes it) |
 | `npm run db:migrate --workspace=@frc/api` | Create/apply a migration after editing `prisma/schema.prisma` |
 
+## Deployment and CI
+
+Production runs as one Docker image (the API serves the built web app): see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+for environment variables, the first admin, updates and backups. GitHub Actions (`.github/workflows/ci.yml`) runs
+typecheck, lint, unit tests, the content check, integration tests, Playwright E2E and a Docker smoke test on every push.
+
 ## Workspaces
 
 - `apps/web` – React + Vite frontend

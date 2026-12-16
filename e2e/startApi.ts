@@ -34,7 +34,13 @@ const env = loadEnv({
 });
 const prisma = createPrismaClient(databaseUrl);
 // Every test registers fresh users from one address; lift only that limit.
-const app = buildApp({ env, prisma, authRateLimits: { ...DEFAULT_AUTH_RATE_LIMITS, registerPerHour: 1000 } });
+const app = buildApp({
+  env,
+  prisma,
+  authRateLimits: { ...DEFAULT_AUTH_RATE_LIMITS, registerPerHour: 1000 },
+  // All browsers of the run share one IP.
+  requestRateLimits: { perIpPerMinute: 100_000, perSessionPerMinute: 100_000 },
+});
 app.addHook('onClose', () => prisma.$disconnect());
 await app.listen({ host: env.API_HOST, port: env.API_PORT });
 

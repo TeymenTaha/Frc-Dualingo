@@ -16,16 +16,30 @@ import { userRoutes } from './modules/users/routes.ts';
 import { createRequireAuth, registerAuthentication } from './plugins/authentication.ts';
 import { registerErrorHandling } from './plugins/errorHandler.ts';
 import { registerOriginCheck } from './plugins/originCheck.ts';
+import {
+  DEFAULT_REQUEST_RATE_LIMITS,
+  registerRequestRateLimit,
+  type RequestRateLimits,
+} from './plugins/requestRateLimit.ts';
+import { registerSecurityHeaders } from './plugins/securityHeaders.ts';
+import { registerWebApp } from './plugins/webApp.ts';
 
 export interface AppDependencies {
   env: Env;
   prisma: PrismaClient;
   /** Overridable so tests can create many accounts from one IP. */
   authRateLimits?: AuthRateLimits;
+  /** Overridable so E2E runs (many users from one IP) are not throttled. */
+  requestRateLimits?: RequestRateLimits;
 }
 
 /** Builds the Fastify application without starting it, so tests can use `app.inject`. */
-export function buildApp({ env, prisma, authRateLimits = DEFAULT_AUTH_RATE_LIMITS }: AppDependencies): FastifyInstance {
+export function buildApp({
+  env,
+  prisma,
+  authRateLimits = DEFAULT_AUTH_RATE_LIMITS,
+  requestRateLimits = DEFAULT_REQUEST_RATE_LIMITS,
+}: AppDependencies): FastifyInstance {
   const app = Fastify({
     logger: { level: env.LOG_LEVEL },
     // Locally the API sits behind the Vite dev proxy; in production set TRUST_PROXY to the load balancer.
@@ -37,13 +51,15 @@ export function buildApp({ env, prisma, authRateLimits = DEFAULT_AUTH_RATE_LIMIT
   const session = { ttlDays: env.SESSION_TTL_DAYS };
   const requireAuth = createRequireAuth(prisma, { ...session, secureCookies });
 
-  registerErrorHandling(app);
+  registerErrorHandling(app, { webApp: env.WEB_DIST_DIR !== undefined });
+  registerSecurityHeaders(app, { hsts: secureCookies });
   registerOriginCheck(app, env.WEB_ORIGIN);
   registerAuthentication(app);
   app.register(cookie);
 
   app.register(
     async (api) => {
+      registerRequestRateLimit(api, requestRateLimits);
       api.register(healthRoutes);
       api.register(authRoutes({ prisma, session, secureCookies, rateLimits: authRateLimits, requireAuth }));
       api.register(trackRoutes(prisma));
@@ -58,6 +74,8 @@ export function buildApp({ env, prisma, authRateLimits = DEFAULT_AUTH_RATE_LIMIT
     },
     { prefix: '/api' },
   );
+
+  if (env.WEB_DIST_DIR) registerWebApp(app, env.WEB_DIST_DIR);
 
   return app;
 }
