@@ -1,0 +1,44 @@
+{
+  "slug": "wheel-circumference",
+  "track": "mechanical",
+  "title": {
+    "en": "Wheel circumference",
+    "tr": "Teker çevresi"
+  },
+  "summary": {
+    "en": "The distance a wheel rolls in one turn: π × diameter.",
+    "tr": "Bir tekerin bir turda yuvarlandığı mesafe: π × çap."
+  },
+  "detail": {
+    "en": "If a wheel does not slip, one turn moves the robot one circumference: C = π × d. A 4\" wheel rolls π × 4 ≈ 12.57\" per turn; a 3\" wheel rolls ≈ 9.42\".\n\nMultiply wheel rpm by the circumference to get distance per minute, then divide by 60 for distance per second. Keep the units together: inches per minute, inches per second, then ÷ 12 for feet or × 0.0254 for meters.",
+    "tr": "Teker kaymıyorsa bir tur robotu bir çevre kadar ilerletir: Ç = π × d. 4\" bir teker turda π × 4 ≈ 12,57\" yuvarlanır; 3\" bir teker ≈ 9,42\".\n\nDakikadaki yolu bulmak için teker dev/dk değerini çevreyle çarp, saniyedeki yol için 60'a böl. Birimleri birlikte taşı: inç/dakika, inç/saniye, sonra feet için ÷ 12, metre için × 0,0254."
+  },
+  "usage": {
+    "en": "Used in drive speed estimates and in converting wheel rotations to distance (for example odometry). Tread wear makes the real diameter a little smaller than the nominal one.",
+    "tr": "Sürüş hızı tahminlerinde ve teker turlarını mesafeye çevirirken (örneğin odometri) kullanılır. Tread aşındıkça gerçek çap nominal çaptan biraz küçülür."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "3\" MAXSwerve wheel: π × 0.0762 m ≈ 0.239 m per turn.",
+        "tr": "3\" MAXSwerve tekeri: π × 0,0762 m ≈ turda 0,239 m."
+      }
+    }
+  ],
+  "related": [
+    "free-speed",
+    "gear-ratio"
+  ],
+  "sources": [
+    {
+      "url": "https://www.revrobotics.com/rev-21-3005/",
+      "title": "3in MAXSwerve Module (REV-21-3005) – REV Robotics product page",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.revrobotics.com/rev-25-3267/",
+      "title": "Drivetrain Kit - West Coast (REV-25-3267) – REV Robotics product page",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

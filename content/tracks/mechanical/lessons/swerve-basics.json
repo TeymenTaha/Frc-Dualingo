@@ -1,0 +1,557 @@
+{
+  "slug": "swerve-basics",
+  "sources": [
+    {
+      "url": "https://frcdesign.org/learning-course/stage1/1d/project-overview/",
+      "title": "Project Overview (swerve drivebase) – FRCDesign.org Learning Course (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/lms/frc-guided-experience/m2/l1-chassis-drivetrains-pdf.pdf?hsLang=en",
+      "title": "Robot Chassis and Drivetrain – FIRST Robotics Competition Guided Experience (FIRST)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.revrobotics.com/frc-kickoff-concepts/2023/drivetrains",
+      "title": "Drivetrains – REV FRC Kickoff Concepts",
+      "version": "2023 kickoff concepts page",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/motion/maxswerve",
+      "title": "MAXSwerve – REV ION Build System documentation",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.revrobotics.com/rev-21-3005/",
+      "title": "3in MAXSwerve Module (REV-21-3005) – REV Robotics product page",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/motion/maxswerve/programming-maxswerve",
+      "title": "Programming your MAXSwerve Drivetrain – REV documentation",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wcproducts.com/welcome/gearboxes/wcp-swerve-x2s",
+      "title": "WCP Swerve X2S – WCP documentation",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "In a **swerve drive** every wheel can point in any direction. REV: the robot can move in any direction because the drive wheels pivot without changing the orientation of the drivetrain.\n\nFRCDesign (community reference): a swerve drivebase is made of four **[[concept:swerve-module|swerve modules]]**, and each module has two motors: one **drives** the wheel and one **steers** it (the steering axis is often called the azimuth). Inside the module, gears set the drive [[concept:gear-ratio|gear ratio]] and turn the wheel.\n\nTo point the wheel, the robot must know the wheel's angle. Swerve modules measure it with an **absolute [[concept:encoder|encoder]]** on the steering axis: unlike a quadrature encoder, which counts from power-on, an absolute encoder reports the actual angle within one turn, so the module knows where it is pointing as soon as the robot turns on. REV's MAXSwerve uses a REV Through Bore Encoder as its absolute turning encoder.",
+        "tr": "**Swerve sürüşte** her teker istenen yöne bakabilir. REV: sürüş tekerleri, sürüş sisteminin baktığı yönü değiştirmeden kendi ekseninde döndüğü için robot her yöne gidebilir.\n\nFRCDesign (topluluk kaynağı): bir swerve şasi dört **[[concept:swerve-module|swerve modülünden]]** oluşur ve her modülde iki motor vardır: biri tekeri **sürer**, diğeri tekeri **yönlendirir** (yönlendirme eksenine çoğu zaman azimuth denir). Modülün içindeki dişliler sürüşün [[concept:gear-ratio|dişli oranını]] belirler ve tekeri döndürür.\n\nTekeri bir yöne çevirmek için robotun tekerin açısını bilmesi gerekir. Swerve modülleri bunu yönlendirme eksenindeki **mutlak (absolute) [[concept:encoder|enkoder]]** ile ölçer: açılıştan itibaren sayan bir quadrature enkoderin aksine, mutlak enkoder bir tur içindeki gerçek açıyı bildirir; böylece modül, robot açıldığı anda nereye baktığını bilir. REV'in MAXSwerve modülü mutlak dönüş enkoderi olarak REV Through Bore Encoder kullanır."
+      },
+      "image": {
+        "file": "drivetrains-layouts-top-view.svg",
+        "alt": {
+          "en": "Top views of three drivetrains, numbered 1 to 3, each with an arrow pointing to the front. Layout 1: four square modules in the corners, each holding a wheel turned at an angle around a pivot point. Layout 2: three wheels outside each side rail, with gearboxes inside the frame, like a West Coast Drive. Layout 3: four wheels inside the corners with diagonal roller lines that form an X shape when seen from above.",
+          "tr": "Üç sürüş sisteminin üstten görünüşü; 1'den 3'e kadar numaralı, her birinde önü gösteren bir ok var. Düzen 1: köşelerde dört kare modül; her birinde bir pivot noktası etrafında açılı duran bir teker. Düzen 2: her yan rayın dışında üçer teker, şasinin içinde şanzımanlar; bir West Coast Drive gibi. Düzen 3: köşelerin içinde dört teker; çapraz makara çizgileri üstten bakınca X şekli oluşturuyor."
+        },
+        "caption": {
+          "en": "Three drivetrain layouts seen from above.",
+          "tr": "Üstten görülen üç sürüş sistemi düzeni."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "identify-swerve",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "In the drawing above, which layout is a swerve drive?",
+          "tr": "Yukarıdaki çizimde hangi düzen swerve sürüştür?"
+        },
+        "hint": {
+          "en": "Look for wheels that can pivot inside a module.",
+          "tr": "Bir modülün içinde kendi ekseninde dönebilen tekerleri ara."
+        },
+        "explanation": {
+          "en": "Layout 1: four corner modules, each with a wheel that is turned at an angle around a pivot. Layout 2 is a West Coast tank drive and layout 3 is mecanum.",
+          "tr": "Düzen 1: köşelerde dört modül; her birinde bir pivot etrafında açılı çevrilmiş bir teker var. Düzen 2 bir West Coast tank sürüş, düzen 3 ise mecanum'dur."
+        },
+        "options": [
+          {
+            "id": "l1",
+            "text": {
+              "en": "Layout 1",
+              "tr": "Düzen 1"
+            }
+          },
+          {
+            "id": "l2",
+            "text": {
+              "en": "Layout 2",
+              "tr": "Düzen 2"
+            },
+            "feedback": {
+              "en": "Those wheels are fixed in two rows: a tank drive cannot point its wheels.",
+              "tr": "Bu tekerler iki sıra hâlinde sabittir: tank sürüş tekerlerini çeviremez."
+            }
+          },
+          {
+            "id": "l3",
+            "text": {
+              "en": "Layout 3",
+              "tr": "Düzen 3"
+            },
+            "feedback": {
+              "en": "Those wheels are fixed too; the diagonal lines are mecanum rollers, not a steering angle.",
+              "tr": "Bu tekerler de sabittir; çapraz çizgiler yönlendirme açısı değil, mecanum makaralarıdır."
+            }
+          }
+        ],
+        "correct": [
+          "l1"
+        ],
+        "fixedOrder": true
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "count-motors",
+        "type": "numeric",
+        "prompt": {
+          "en": "A swerve drivebase has four modules. How many motors does the drivetrain use in total?",
+          "tr": "Bir swerve şasinin dört modülü var. Sürüş sistemi toplam kaç motor kullanır?"
+        },
+        "hint": {
+          "en": "Each module both drives and steers its wheel.",
+          "tr": "Her modül tekerini hem sürer hem yönlendirir."
+        },
+        "explanation": {
+          "en": "4 modules × 2 motors (drive + steering) = 8 motors. FIRST's guide notes that two motors per wheel can drain the battery faster.",
+          "tr": "4 modül × 2 motor (sürüş + yönlendirme) = 8 motor. FIRST'ün rehberi her teker için iki motorun aküyü daha hızlı tüketebileceğini belirtir."
+        },
+        "answer": 8,
+        "tolerance": 0,
+        "unit": {
+          "en": "motors",
+          "tr": "motor"
+        },
+        "commonMistakes": [
+          {
+            "value": 4,
+            "feedback": {
+              "en": "That counts only the drive motors. Each module also has a steering motor.",
+              "tr": "Bu yalnızca sürüş motorlarını sayar. Her modülde bir de yönlendirme motoru vardır."
+            }
+          },
+          {
+            "value": 2,
+            "feedback": {
+              "en": "Two motors is per module; there are four modules.",
+              "tr": "İki motor modül başınadır; dört modül var."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "find-angle-sensor",
+        "type": "hotspot",
+        "prompt": {
+          "en": "Side view of one swerve module. The dashed line is the steering axis. Tap the part that tells the robot which way the wheel is pointing.",
+          "tr": "Bir swerve modülünün yandan görünüşü. Kesikli çizgi yönlendirme eksenidir. Robota tekerin hangi yöne baktığını söyleyen parçaya dokun."
+        },
+        "hint": {
+          "en": "The sensor has to turn with the steering axis.",
+          "tr": "Sensörün yönlendirme ekseniyle birlikte dönmesi gerekir."
+        },
+        "explanation": {
+          "en": "The small part on the steering axis is the absolute encoder. It measures the angle of the axis the wheel pivots around, which is why it sits on that axis, as the Through Bore Encoder does on REV's MAXSwerve.",
+          "tr": "Yönlendirme ekseni üzerindeki küçük parça mutlak enkoderdir. Tekerin etrafında döndüğü eksenin açısını ölçer; bu yüzden, REV MAXSwerve'deki Through Bore Encoder gibi, o eksenin üzerinde durur."
+        },
+        "diagram": {
+          "width": 400,
+          "height": 300,
+          "description": {
+            "en": "Side view of a swerve module: a wheel below a horizontal plate, held by a fork. A dashed vertical line through the wheel marks the steering axis. On top of the plate are a tall block, a shorter block and a small block sitting on the dashed axis.",
+            "tr": "Bir swerve modülünün yandan görünüşü: yatay bir plakanın altında, bir çatalla tutulan teker. Tekerin ortasından geçen dikey kesikli çizgi yönlendirme eksenini gösterir. Plakanın üstünde uzun bir blok, daha kısa bir blok ve kesikli eksen üzerinde duran küçük bir blok var."
+          },
+          "elements": [
+            {
+              "kind": "line",
+              "x1": 20,
+              "y1": 290,
+              "x2": 380,
+              "y2": 290,
+              "tone": "muted",
+              "width": 3
+            },
+            {
+              "kind": "line",
+              "x1": 200,
+              "y1": 60,
+              "x2": 200,
+              "y2": 288,
+              "tone": "muted",
+              "width": 1.5,
+              "dashed": true
+            },
+            {
+              "kind": "rect",
+              "x": 110,
+              "y": 150,
+              "width": 180,
+              "height": 14,
+              "tone": "metal",
+              "fill": "solid"
+            },
+            {
+              "kind": "rect",
+              "x": 168,
+              "y": 164,
+              "width": 10,
+              "height": 86,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 222,
+              "y": 164,
+              "width": 10,
+              "height": 86,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 200,
+              "cy": 252,
+              "r": 36,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 200,
+              "cy": 252,
+              "r": 5,
+              "tone": "black",
+              "fill": "solid"
+            },
+            {
+              "kind": "rect",
+              "x": 120,
+              "y": 40,
+              "width": 40,
+              "height": 110,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 250,
+              "y": 70,
+              "width": 34,
+              "height": 80,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 187,
+              "y": 118,
+              "width": 26,
+              "height": 32,
+              "tone": "success",
+              "fill": "soft"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "motor-a",
+            "area": {
+              "kind": "rect",
+              "x": 116,
+              "y": 36,
+              "width": 48,
+              "height": 118
+            },
+            "feedback": {
+              "en": "That is one of the module's two motors. The angle sensor sits right on the steering axis (the dashed line).",
+              "tr": "Bu, modülün iki motorundan biri. Açı sensörü doğrudan yönlendirme ekseninin (kesikli çizgi) üzerindedir."
+            }
+          },
+          {
+            "id": "motor-b",
+            "area": {
+              "kind": "rect",
+              "x": 246,
+              "y": 66,
+              "width": 42,
+              "height": 88
+            },
+            "feedback": {
+              "en": "That is one of the module's two motors. The angle sensor sits right on the steering axis (the dashed line).",
+              "tr": "Bu, modülün iki motorundan biri. Açı sensörü doğrudan yönlendirme ekseninin (kesikli çizgi) üzerindedir."
+            }
+          },
+          {
+            "id": "sensor",
+            "area": {
+              "kind": "rect",
+              "x": 183,
+              "y": 114,
+              "width": 34,
+              "height": 36
+            }
+          },
+          {
+            "id": "wheel",
+            "area": {
+              "kind": "circle",
+              "cx": 200,
+              "cy": 252,
+              "r": 36
+            },
+            "feedback": {
+              "en": "The wheel touches the floor; it does not measure anything.",
+              "tr": "Teker yere değer; bir şey ölçmez."
+            }
+          }
+        ],
+        "correct": [
+          "sensor"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "why-absolute",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Why do swerve modules use an absolute encoder for the steering angle?",
+          "tr": "Swerve modülleri yönlendirme açısı için neden mutlak enkoder kullanır?"
+        },
+        "hint": {
+          "en": "What does a quadrature (relative) encoder know right after power-on?",
+          "tr": "Bir quadrature (göreli) enkoder açılıştan hemen sonra ne bilir?"
+        },
+        "explanation": {
+          "en": "An absolute encoder reports the real angle within one turn, so each module knows where its wheel points the moment the robot turns on. A relative encoder only counts from power-on, so the wheels would have to start in a known position.",
+          "tr": "Mutlak enkoder bir tur içindeki gerçek açıyı bildirir; böylece her modül, robot açıldığı anda tekerinin nereye baktığını bilir. Göreli enkoder yalnızca açılıştan itibaren sayar; tekerlerin bilinen bir konumda başlaması gerekirdi."
+        },
+        "options": [
+          {
+            "id": "power-on",
+            "text": {
+              "en": "It knows the wheel's angle as soon as the robot turns on",
+              "tr": "Robot açıldığı anda tekerin açısını bilir"
+            }
+          },
+          {
+            "id": "speed",
+            "text": {
+              "en": "It measures the wheel's driving speed more precisely",
+              "tr": "Tekerin sürüş hızını daha hassas ölçer"
+            },
+            "feedback": {
+              "en": "Wheel speed comes from the drive motor side. The absolute encoder measures the steering angle.",
+              "tr": "Teker hızı sürüş motoru tarafından gelir. Mutlak enkoder yönlendirme açısını ölçer."
+            }
+          },
+          {
+            "id": "rule",
+            "text": {
+              "en": "The game manual requires absolute encoders on swerve",
+              "tr": "Oyun kılavuzu swerve'de mutlak enkoderi zorunlu kılar"
+            },
+            "feedback": {
+              "en": "It is a design choice, not a game rule.",
+              "tr": "Bu bir oyun kuralı değil, bir tasarım tercihidir."
+            }
+          },
+          {
+            "id": "distance",
+            "text": {
+              "en": "It counts how far the robot has driven",
+              "tr": "Robotun ne kadar yol gittiğini sayar"
+            },
+            "feedback": {
+              "en": "Distance comes from the drive wheel's rotations. The steering encoder only reports where the wheel points.",
+              "tr": "Mesafe sürüş tekerinin turlarından gelir. Yönlendirme enkoderi yalnızca tekerin nereye baktığını bildirir."
+            }
+          }
+        ],
+        "correct": [
+          "power-on"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Building swerve from scratch is hard, so most teams buy **COTS** (commercial off-the-shelf) modules. Examples from vendor documentation:\n\n- **REV MAXSwerve**: 3\" wheel; steering by a NEO 550 with an UltraPlanetary gearbox; drive by a NEO, NEO Vortex or Falcon 500 (motors sold separately).\n- **WCP Swerve X2S**: Kraken X60 for drive, Kraken X44 for steering.\n- **Swerve Drive Specialties (SDS)**: the FRCDesign course models its swerve drivebase with SDS MK4i modules.\n\nFRCDesign calls swerve the most commonly used competitive drivetrain in FRC, largely thanks to reliable COTS modules. FIRST's guide lists the costs: expensive, complex to assemble, heavier than most tank drives, two motors per wheel (more battery drain), and challenging to code, although code libraries are available. In return it offers excellent maneuverability and speed, with good pushing power.",
+        "tr": "Swerve'ü sıfırdan yapmak zordur; bu yüzden takımların çoğu **COTS** (hazır ticari) modül satın alır. Tedarikçi belgelerinden örnekler:\n\n- **REV MAXSwerve**: 3\" teker; yönlendirme bir NEO 550 ve UltraPlanetary şanzımanla; sürüş bir NEO, NEO Vortex ya da Falcon 500 ile (motorlar ayrı satılır).\n- **WCP Swerve X2S**: sürüş için Kraken X60, yönlendirme için Kraken X44.\n- **Swerve Drive Specialties (SDS)**: FRCDesign kursu swerve şasisini SDS MK4i modülleriyle modeller.\n\nFRCDesign, büyük ölçüde güvenilir COTS modüller sayesinde swerve'ü FRC'de en çok kullanılan rekabetçi sürüş sistemi olarak tanımlar. FIRST'ün rehberi bedelini sıralar: pahalı, montajı karmaşık, çoğu tank sürüşten ağır, her teker için iki motor (daha fazla akü tüketimi) ve kod kütüphaneleri olsa da kodlaması zor. Karşılığında mükemmel çeviklik ve hız, iyi de itme gücü sunar."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "module-parts",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each part of a swerve module with its job.",
+          "tr": "Swerve modülünün her parçasını göreviyle eşleştir."
+        },
+        "hint": {
+          "en": "Two motors, one sensor, one wheel.",
+          "tr": "İki motor, bir sensör, bir teker."
+        },
+        "explanation": {
+          "en": "The drive motor spins the wheel, the steering motor turns the wheel to a new direction, the absolute encoder reports that direction, and the wheel's tread grips the floor.",
+          "tr": "Sürüş motoru tekeri döndürür, yönlendirme motoru tekeri yeni bir yöne çevirir, mutlak enkoder bu yönü bildirir, tekerin dış yüzeyi yere tutunur."
+        },
+        "pairs": [
+          {
+            "id": "drive",
+            "left": {
+              "en": "Drive motor",
+              "tr": "Sürüş motoru"
+            },
+            "right": {
+              "en": "Spins the wheel to move the robot",
+              "tr": "Robotu hareket ettirmek için tekeri döndürür"
+            }
+          },
+          {
+            "id": "steer",
+            "left": {
+              "en": "Steering (azimuth) motor",
+              "tr": "Yönlendirme (azimuth) motoru"
+            },
+            "right": {
+              "en": "Turns the wheel to point in a new direction",
+              "tr": "Tekeri yeni bir yöne çevirir"
+            }
+          },
+          {
+            "id": "encoder",
+            "left": {
+              "en": "Absolute encoder",
+              "tr": "Mutlak enkoder"
+            },
+            "right": {
+              "en": "Reports which way the wheel points",
+              "tr": "Tekerin hangi yöne baktığını bildirir"
+            }
+          },
+          {
+            "id": "wheel",
+            "left": {
+              "en": "Wheel",
+              "tr": "Teker"
+            },
+            "right": {
+              "en": "Grips the floor and transmits the drive force",
+              "tr": "Yere tutunur ve sürüş kuvvetini aktarır"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "swerve-costs",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which of these are weaknesses of swerve listed in FIRST's guide? Select all that apply.",
+          "tr": "Bunlardan hangileri FIRST'ün rehberinde sayılan swerve zayıflıklarıdır? Uygun olanların hepsini seç."
+        },
+        "hint": {
+          "en": "Two of the options are actually strengths of swerve.",
+          "tr": "Seçeneklerden ikisi aslında swerve'ün güçlü yanlarıdır."
+        },
+        "explanation": {
+          "en": "FIRST lists swerve as expensive, complex to assemble and heavier than most tank drives (plus battery drain and harder code). It can strafe, and its pushing power is listed as good, so those two are not weaknesses.",
+          "tr": "FIRST swerve'ü pahalı, montajı karmaşık ve çoğu tank sürüşten ağır olarak sayar (ayrıca akü tüketimi ve daha zor kod). Yana gidebilir ve itme gücü iyi olarak geçer; bu ikisi zayıflık değildir."
+        },
+        "options": [
+          {
+            "id": "cost",
+            "text": {
+              "en": "Expensive",
+              "tr": "Pahalı"
+            }
+          },
+          {
+            "id": "complex",
+            "text": {
+              "en": "Complex to assemble",
+              "tr": "Montajı karmaşık"
+            }
+          },
+          {
+            "id": "heavy",
+            "text": {
+              "en": "Heavier than most tank drives",
+              "tr": "Çoğu tank sürüşten ağır"
+            }
+          },
+          {
+            "id": "no-strafe",
+            "text": {
+              "en": "Cannot drive sideways",
+              "tr": "Yana gidemez"
+            },
+            "feedback": {
+              "en": "Swerve is holonomic: every wheel can point sideways.",
+              "tr": "Swerve holonomiktir: her teker yana bakabilir."
+            }
+          },
+          {
+            "id": "weak-push",
+            "text": {
+              "en": "Weak pushing power, like mecanum",
+              "tr": "Mecanum gibi zayıf itme gücü"
+            },
+            "feedback": {
+              "en": "FIRST lists good pushing power for swerve; the weak-pushing remark is about mecanum and omni drives.",
+              "tr": "FIRST swerve için iyi itme gücü belirtir; zayıf itme notu mecanum ve omni sürüşler içindir."
+            }
+          }
+        ],
+        "correct": [
+          "cost",
+          "complex",
+          "heavy"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "heading-stays",
+        "type": "true-false",
+        "prompt": {
+          "en": "A swerve robot can drive sideways while its front keeps facing the same direction.",
+          "tr": "Bir swerve robot önü hep aynı yöne bakarken yana gidebilir."
+        },
+        "hint": {
+          "en": "The wheels turn, not the chassis.",
+          "tr": "Dönen şasi değil, tekerlerdir."
+        },
+        "explanation": {
+          "en": "True. REV: the drive wheels pivot without changing the orientation of the drivetrain, so all four modules can point sideways while the chassis keeps its heading.",
+          "tr": "Doğru. REV: sürüş tekerleri, sürüş sisteminin yönünü değiştirmeden kendi ekseninde döner; dört modül de yana bakarken şasi yönünü korur."
+        },
+        "answer": true
+      }
+    }
+  ]
+}

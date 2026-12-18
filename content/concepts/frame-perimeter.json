@@ -1,0 +1,52 @@
+{
+  "slug": "frame-perimeter",
+  "track": "mechanical",
+  "title": {
+    "en": "Robot perimeter (frame perimeter)",
+    "tr": "Robot çevresi (frame perimeter)"
+  },
+  "summary": {
+    "en": "The outline of the robot's fixed structure, measured by wrapping a string around it; size limits and bumpers are defined from it.",
+    "tr": "Robotun sabit yapısının dış hattı; etrafına bir ip sarılarak ölçülür. Boyut sınırları ve bumper'lar ona göre tanımlanır."
+  },
+  "detail": {
+    "en": "2026 season (Game Manual TU22): the 2026 manual calls it ROBOT PERIMETER (older material says frame perimeter). R101: it is made of fixed, non-articulated structural elements in the starting configuration, inside the bumper zone; bolt heads and similar protrusions up to 0.25\" do not count. Wrap a string around the outermost parts (excluding bumpers) and pull it taut: the string is the perimeter.\n\nR104: the perimeter may not exceed 110.0\" and the robot may not be taller than 30\" in its starting configuration. R102: nothing may stick out of it in the starting configuration except bumpers and minor protrusions. R105: during the match nothing may extend more than 12\" beyond it, and R106 allows only one side at a time.",
+    "tr": "2026 sezonu (Oyun Kılavuzu TU22): 2026 kılavuzu buna ROBOT PERIMETER der (eski kaynaklar frame perimeter der). R101: başlangıç konfigürasyonunda, bumper bölgesi içinde, sabit ve eklemsiz yapısal parçalardan oluşur; 0,25\"'e kadar cıvata başı gibi çıkıntılar sayılmaz. Bumper'lar hariç en dıştaki parçaların etrafına bir ip sar ve gerdir: ip çevrenin kendisidir.\n\nR104: başlangıç konfigürasyonunda çevre 110,0\"'i, robotun yüksekliği 30\"'u geçemez. R102: başlangıç konfigürasyonunda bumper'lar ve küçük çıkıntılar dışında hiçbir şey bu çevrenin dışına taşamaz. R105: maç sırasında hiçbir parça çevrenin 12\"'den fazla dışına çıkamaz; R106 aynı anda yalnızca bir yana izin verir."
+  },
+  "usage": {
+    "en": "Drivetrain design starts with the perimeter: it sets how big the frame can be and where bumpers mount. Older guides quote other limits (FIRST's guided-experience page says it often cannot exceed 120\"), so always check the current season's manual.",
+    "tr": "Sürüş sistemi tasarımı çevreyle başlar: şasinin ne kadar büyük olabileceğini ve bumper'ların nereye takılacağını o belirler. Eski rehberler farklı sınırlar verir (FIRST'ün guided-experience sayfası çoğunlukla 120\"'i geçemeyeceğini söyler); bu yüzden her zaman o sezonun kılavuzuna bak."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A 27.5\" × 27.5\" square frame has a 110\" perimeter: exactly the 2026 limit.",
+        "tr": "27,5\" × 27,5\" kare bir şasinin çevresi 110\"'tir: tam 2026 sınırı."
+      }
+    },
+    {
+      "text": {
+        "en": "A U-shaped chassis still has a rectangular perimeter: the string spans the gap.",
+        "tr": "U şeklindeki bir şasinin çevresi yine dikdörtgendir: ip boşluğun üzerinden geçer."
+      }
+    }
+  ],
+  "related": [
+    "bumper",
+    "box-tube",
+    "center-of-gravity"
+  ],
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.1 General ROBOT Design (R101–R108)",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/lms/frc-guided-experience/m2/l1-chassis-drivetrains-pdf.pdf?hsLang=en",
+      "title": "Robot Chassis and Drivetrain – FIRST Robotics Competition Guided Experience (FIRST)",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

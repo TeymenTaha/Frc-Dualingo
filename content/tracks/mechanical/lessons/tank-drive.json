@@ -1,0 +1,620 @@
+{
+  "slug": "tank-drive",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/lms/frc-guided-experience/m2/l1-chassis-drivetrains-pdf.pdf?hsLang=en",
+      "title": "Robot Chassis and Drivetrain – FIRST Robotics Competition Guided Experience (FIRST)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/motors/wpi-drive-classes.html",
+      "title": "Using the WPILib Classes to Drive your Robot – WPILib documentation",
+      "version": "WPILib stable docs (2026)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.revrobotics.com/frc-kickoff-concepts/2023/drivetrains",
+      "title": "Drivetrains – REV FRC Kickoff Concepts",
+      "version": "2023 kickoff concepts page",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.revrobotics.com/rev-25-3267/",
+      "title": "Drivetrain Kit - West Coast (REV-25-3267) – REV Robotics product page",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/motion/wheels",
+      "title": "Wheels – REV ION Build System documentation",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.2 ROBOT Safety & Damage Prevention (R201)",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A **tank drive** (also called a differential or skid-steer drive) has two sides of wheels. WPILib: it drives forward and backward with both sides, and **turns by driving the two sides in opposite directions**, which makes the wheels skid sideways. It **cannot move sideways** (strafe).\n\nThe most popular tank layout in FRC is the **[[concept:west-coast-drive|West Coast Drive]]** (WCD). REV describes it as six, eight or ten wheels that are **cantilevered** (they stick out from the frame instead of sitting inside it); one wheel per side is driven directly and the others are linked to it by [[concept:roller-chain|chain]]. Each side's wheels ride on a [[concept:hex-shaft|hex shaft]] supported by [[concept:bearing|bearings]] in the [[concept:box-tube|box tube]] rail.\n\nFIRST's guide lists the strengths of tank drives: simple to build and program, good pushing power and traction, and generally easy to maintain.",
+        "tr": "**Tank sürüşün** (diferansiyel ya da skid-steer sürüş de denir) iki yanında teker sıraları vardır. WPILib: iki yanı birlikte sürerek ileri-geri gider, **iki yanı ters yönlerde sürerek döner**; bu da tekerlerin yana doğru sürtünerek kaymasına yol açar. **Yana doğru gidemez** (strafe yapamaz).\n\nFRC'de en yaygın tank düzeni **[[concept:west-coast-drive|West Coast Drive]]**'dır (WCD). REV onu altı, sekiz ya da on **konsol (cantilever)** tekerli olarak tanımlar: tekerler şasinin içinde değil, dışına taşmış durur; her yanda bir teker doğrudan sürülür, diğerleri ona [[concept:roller-chain|zincirle]] bağlanır. Her yanın tekerleri, [[concept:box-tube|kutu profil]] rayındaki [[concept:bearing|rulmanlarla]] taşınan bir [[concept:hex-shaft|altıgen mil]] üzerinde döner.\n\nFIRST'ün rehberi tank sürüşün güçlü yanlarını sıralar: yapımı ve programlaması basit, itme gücü ve çekişi iyi, bakımı genellikle kolay."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "how-tank-turns",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "How does a tank drive turn in place?",
+          "tr": "Bir tank sürüş olduğu yerde nasıl döner?"
+        },
+        "hint": {
+          "en": "A tank drive has no steering mechanism.",
+          "tr": "Tank sürüşün yönlendirme mekanizması yoktur."
+        },
+        "explanation": {
+          "en": "The left and right sides are driven in opposite directions. The wheels cannot steer, so they skid sideways across the carpet while the robot rotates.",
+          "tr": "Sol ve sağ yanlar ters yönlerde sürülür. Tekerler yön değiştiremediği için robot dönerken halı üzerinde yana doğru kayarlar."
+        },
+        "options": [
+          {
+            "id": "opposite",
+            "text": {
+              "en": "The two sides drive in opposite directions",
+              "tr": "İki yan ters yönlerde sürülür"
+            }
+          },
+          {
+            "id": "steer",
+            "text": {
+              "en": "The front wheels pivot like a car's",
+              "tr": "Ön tekerler bir arabanınki gibi döner"
+            },
+            "feedback": {
+              "en": "That is car (Ackermann) steering. A tank drive's wheels are fixed; only their speeds change.",
+              "tr": "Bu araba (Ackermann) direksiyonudur. Tank sürüşte tekerler sabittir; yalnızca hızları değişir."
+            }
+          },
+          {
+            "id": "strafe",
+            "text": {
+              "en": "It slides sideways first, then drives forward",
+              "tr": "Önce yana kayar, sonra ileri gider"
+            },
+            "feedback": {
+              "en": "WPILib: differential drives are not capable of sideways movement.",
+              "tr": "WPILib: diferansiyel sürüşler yana hareket edemez."
+            }
+          },
+          {
+            "id": "one-side",
+            "text": {
+              "en": "Only one side drives; the other side is braked",
+              "tr": "Yalnızca bir yan sürülür; diğer yan frenlenir"
+            },
+            "feedback": {
+              "en": "That pivots around one side and is slow. Turning in place uses both sides driving in opposite directions.",
+              "tr": "Bu, bir yanın etrafında döndürür ve yavaştır. Yerinde dönüşte iki yan ters yönlerde sürülür."
+            }
+          }
+        ],
+        "correct": [
+          "opposite"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Skidding sideways costs a lot of friction. FIRST's guide warns that skid-steer turning can cause too much friction and brownouts if the drivetrain is not built well, and gives two fixes:\n\n- **Drop center**: the center wheel(s) are slightly lower, about **1/16\"–3/16\"**, so the robot rests on the middle wheels and one end at a time. REV: lowering the middle wheel means not all wheels touch the floor at once, which causes less friction.\n- **[[concept:omni-wheel|Omni wheels]]** at the front and/or back. Their free-spinning rollers let the ends slide sideways.\n\nA plain **[[concept:traction-wheel|traction wheel]]** is the opposite: REV says its main job is to create traction forward and backward. REV's ION West Coast kit combines both: two 6\" traction wheels and four 6\" omni wheels.\n\n2026 season: rule R201 forbids traction devices with surface features that could damage the carpet, such as metal, sandpaper, inflexible studs, cleats or hook-loop fasteners.",
+        "tr": "Yana kayarak dönmek çok sürtünmeye mal olur. FIRST'ün rehberi, sürüş sistemi iyi yapılmazsa skid-steer dönüşün aşırı sürtünmeye ve brownout'a yol açabileceği uyarısını yapar ve iki çözüm verir:\n\n- **Düşük orta teker (drop center)**: ortadaki teker(ler) yaklaşık **1/16\"–3/16\"** daha aşağıdadır; robot bir anda orta tekerlerin ve yalnızca bir ucun üzerinde durur. REV: orta tekeri alçaltmak tüm tekerlerin aynı anda yere değmemesi demektir; bu da sürtünmeyi azaltır.\n- Önde ve/veya arkada **[[concept:omni-wheel|omni teker]]**. Serbest dönen makaraları uçların yana kaymasına izin verir.\n\nDüz bir **[[concept:traction-wheel|traction (çekiş) tekeri]]** bunun tersidir: REV'e göre asıl işi ileri-geri yönde çekiş sağlamaktır. REV'in ION West Coast kiti ikisini birleştirir: iki adet 6\" traction ve dört adet 6\" omni teker.\n\n2026 sezonu: R201 kuralı, halıya zarar verebilecek yüzey özellikleri olan çekiş elemanlarını yasaklar; örneğin metal, zımpara kâğıdı, esnemeyen çiviler, krampon ya da cırt bant."
+      },
+      "image": {
+        "file": "drivetrains-drop-center.svg",
+        "alt": {
+          "en": "Side view of one side of a six-wheel drop-center drivetrain. Wheels 1 and 3 at the ends sit a small distance d higher than wheel 2 in the middle; a dashed line through the bottoms of the end wheels shows the gap. Curved arrows show the robot rocking onto one end or the other. The drop d is about 1/16 to 3/16 of an inch.",
+          "tr": "Altı tekerli, düşük orta tekerli bir sürüş sisteminin bir yanının yandan görünüşü. Uçlardaki 1 ve 3 numaralı tekerler, ortadaki 2 numaralı tekerden küçük bir d mesafesi kadar yukarıda durur; uç tekerlerin altından geçen kesikli çizgi bu farkı gösterir. Kavisli oklar robotun bir ucundan diğerine yaslanarak salınmasını gösterir. d düşüşü yaklaşık 1/16 ile 3/16 inç arasındadır."
+        },
+        "caption": {
+          "en": "Drop center, exaggerated: the robot rests on the middle wheel and one end at a time.",
+          "tr": "Düşük orta teker, abartılı çizim: robot bir anda orta teker ve yalnızca bir uç üzerinde durur."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "drop-center-contact",
+        "type": "true-false",
+        "prompt": {
+          "en": "In a drop-center 6WD, all six wheels press on the floor at the same time.",
+          "tr": "Düşük orta tekerli bir 6WD'de altı tekerin altısı da aynı anda yere basar."
+        },
+        "hint": {
+          "en": "Look at the dashed line in the drawing.",
+          "tr": "Çizimdeki kesikli çizgiye bak."
+        },
+        "explanation": {
+          "en": "False. The middle wheels are lower, so the robot rests on them and on one end at a time. REV: because not all wheels touch the floor at once, there is less friction when turning.",
+          "tr": "Yanlış. Orta tekerler daha aşağıda olduğu için robot bir anda onların ve yalnızca bir ucun üzerinde durur. REV: tüm tekerler aynı anda yere değmediği için dönüşte sürtünme azalır."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "wheel-terms",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each term to what it means.",
+          "tr": "Her terimi anlamıyla eşleştir."
+        },
+        "hint": {
+          "en": "Think about which way each wheel can slide.",
+          "tr": "Her tekerin hangi yöne kayabildiğini düşün."
+        },
+        "explanation": {
+          "en": "Traction wheels grip in every direction; omni rollers let a wheel slide along its axle; a drop center lowers the middle wheels; cantilevered wheels hang outside the rail; skid steering turns by driving the sides against each other.",
+          "tr": "Traction tekerleri her yönde tutunur; omni makaraları tekerin aks yönünde kaymasına izin verir; düşük orta teker ortadaki tekerleri alçaltır; konsol tekerler rayın dışında durur; skid steer, yanları birbirine karşı sürerek döner."
+        },
+        "pairs": [
+          {
+            "id": "traction",
+            "left": {
+              "en": "Traction wheel",
+              "tr": "Traction tekeri"
+            },
+            "right": {
+              "en": "Grips forward and backward and resists sliding sideways",
+              "tr": "İleri-geri tutunur, yana kaymaya direnir"
+            }
+          },
+          {
+            "id": "omni",
+            "left": {
+              "en": "Omni wheel",
+              "tr": "Omni teker"
+            },
+            "right": {
+              "en": "Rollers on the rim let it slide sideways",
+              "tr": "Çevresindeki makaralar yana kaymasına izin verir"
+            }
+          },
+          {
+            "id": "drop",
+            "left": {
+              "en": "Drop center",
+              "tr": "Düşük orta teker"
+            },
+            "right": {
+              "en": "Middle wheels slightly lower than the end wheels",
+              "tr": "Orta tekerler uç tekerlerden biraz daha aşağıda"
+            }
+          },
+          {
+            "id": "cantilever",
+            "left": {
+              "en": "Cantilevered wheel",
+              "tr": "Konsol teker"
+            },
+            "right": {
+              "en": "Mounted outside the frame rail on its shaft",
+              "tr": "Mili üzerinde şasi rayının dışına takılı"
+            }
+          },
+          {
+            "id": "skid",
+            "left": {
+              "en": "Skid steer",
+              "tr": "Skid steer"
+            },
+            "right": {
+              "en": "Turns by driving the two sides in opposite directions",
+              "tr": "İki yanı ters yönlerde sürerek döner"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "place-traction-wheels",
+        "type": "hotspot",
+        "prompt": {
+          "en": "Top view of a six-wheel West Coast Drive. Like REV's kit, it will get 2 traction wheels and 4 omni wheels. Tap the two positions where the traction wheels belong so the robot turns easily.",
+          "tr": "Altı tekerli bir West Coast Drive'ın üstten görünüşü. REV'in kiti gibi 2 traction ve 4 omni teker takılacak. Robotun kolay dönmesi için traction tekerlerin takılacağı iki konuma dokun."
+        },
+        "hint": {
+          "en": "When a tank drive turns, which wheels have to slide sideways the most?",
+          "tr": "Tank sürüş dönerken en çok hangi tekerler yana kaymak zorunda kalır?"
+        },
+        "explanation": {
+          "en": "The traction wheels go in the middle. The robot rotates around its center, so the end wheels have to slide sideways the most; omnis there slide freely (FIRST: omnis at the front and/or back help turning), while the middle traction wheels still give grip for pushing.",
+          "tr": "Traction tekerler ortaya gelir. Robot kendi merkezi etrafında döndüğü için en çok uç tekerler yana kaymak zorundadır; oradaki omniler serbestçe kayar (FIRST: önde ve/veya arkadaki omniler dönüşe yardım eder). Ortadaki traction tekerler ise itme için tutunmayı sağlar."
+        },
+        "diagram": {
+          "width": 400,
+          "height": 300,
+          "description": {
+            "en": "Top view of a rectangular frame with three wheels outside each long side, six wheels in total. An arrow at the top marks the front.",
+            "tr": "Uzun kenarlarının her birinin dışında üçer teker, toplam altı teker olan dikdörtgen bir şasinin üstten görünüşü. Üstteki ok önü gösterir."
+          },
+          "elements": [
+            {
+              "kind": "rect",
+              "x": 120,
+              "y": 40,
+              "width": 160,
+              "height": 240,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 120,
+              "y": 40,
+              "width": 14,
+              "height": 240,
+              "tone": "metal",
+              "fill": "solid"
+            },
+            {
+              "kind": "rect",
+              "x": 266,
+              "y": 40,
+              "width": 14,
+              "height": 240,
+              "tone": "metal",
+              "fill": "solid"
+            },
+            {
+              "kind": "rect",
+              "x": 92,
+              "y": 52,
+              "width": 24,
+              "height": 60,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 284,
+              "y": 52,
+              "width": 24,
+              "height": 60,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 92,
+              "y": 130,
+              "width": 24,
+              "height": 60,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 284,
+              "y": 130,
+              "width": 24,
+              "height": 60,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 92,
+              "y": 208,
+              "width": 24,
+              "height": 60,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 284,
+              "y": 208,
+              "width": 24,
+              "height": 60,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "line",
+              "x1": 200,
+              "y1": 30,
+              "x2": 200,
+              "y2": 8,
+              "tone": "default",
+              "width": 2,
+              "arrow": true
+            },
+            {
+              "kind": "text",
+              "x": 212,
+              "y": 24,
+              "text": {
+                "en": "front",
+                "tr": "ön"
+              },
+              "size": "sm",
+              "anchor": "start"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "l1",
+            "area": {
+              "kind": "rect",
+              "x": 88,
+              "y": 48,
+              "width": 32,
+              "height": 68
+            },
+            "feedback": {
+              "en": "An end wheel. FIRST's guide puts omni wheels at the front and/or back, so these ends can slide sideways while the robot turns.",
+              "tr": "Bu bir uç teker. FIRST'ün rehberi omni tekerleri öne ve/veya arkaya koyar; böylece robot dönerken uçlar yana kayabilir."
+            }
+          },
+          {
+            "id": "r1",
+            "area": {
+              "kind": "rect",
+              "x": 280,
+              "y": 48,
+              "width": 32,
+              "height": 68
+            },
+            "feedback": {
+              "en": "An end wheel. FIRST's guide puts omni wheels at the front and/or back, so these ends can slide sideways while the robot turns.",
+              "tr": "Bu bir uç teker. FIRST'ün rehberi omni tekerleri öne ve/veya arkaya koyar; böylece robot dönerken uçlar yana kayabilir."
+            }
+          },
+          {
+            "id": "l2",
+            "area": {
+              "kind": "rect",
+              "x": 88,
+              "y": 126,
+              "width": 32,
+              "height": 68
+            }
+          },
+          {
+            "id": "r2",
+            "area": {
+              "kind": "rect",
+              "x": 280,
+              "y": 126,
+              "width": 32,
+              "height": 68
+            }
+          },
+          {
+            "id": "l3",
+            "area": {
+              "kind": "rect",
+              "x": 88,
+              "y": 204,
+              "width": 32,
+              "height": 68
+            },
+            "feedback": {
+              "en": "An end wheel. FIRST's guide puts omni wheels at the front and/or back, so these ends can slide sideways while the robot turns.",
+              "tr": "Bu bir uç teker. FIRST'ün rehberi omni tekerleri öne ve/veya arkaya koyar; böylece robot dönerken uçlar yana kayabilir."
+            }
+          },
+          {
+            "id": "r3",
+            "area": {
+              "kind": "rect",
+              "x": 280,
+              "y": 204,
+              "width": 32,
+              "height": 68
+            },
+            "feedback": {
+              "en": "An end wheel. FIRST's guide puts omni wheels at the front and/or back, so these ends can slide sideways while the robot turns.",
+              "tr": "Bu bir uç teker. FIRST'ün rehberi omni tekerleri öne ve/veya arkaya koyar; böylece robot dönerken uçlar yana kayabilir."
+            }
+          }
+        ],
+        "correct": [
+          "l2",
+          "r2"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "tank-strengths",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which of these does FIRST's guide list as strengths of a tank drive? Select all that apply.",
+          "tr": "FIRST'ün rehberi bunlardan hangilerini tank sürüşün güçlü yanları olarak sayar? Uygun olanların hepsini seç."
+        },
+        "hint": {
+          "en": "Three are strengths; two are things a tank drive cannot do well.",
+          "tr": "Üçü güçlü yandır; ikisi tank sürüşün iyi yapamadığı şeylerdir."
+        },
+        "explanation": {
+          "en": "Simple to build and program, good pushing power and traction, and easy maintenance are the listed strengths. The listed weaknesses are that it cannot strafe and that skid-steer turning causes friction.",
+          "tr": "Yapımı ve programlaması basit, itme gücü ve çekişi iyi, bakımı kolay: bunlar sayılan güçlü yanlardır. Sayılan zayıf yanlar ise yana gidememesi ve skid-steer dönüşün sürtünme yaratmasıdır."
+        },
+        "options": [
+          {
+            "id": "simple",
+            "text": {
+              "en": "Simple to build and program",
+              "tr": "Yapımı ve programlaması basit"
+            }
+          },
+          {
+            "id": "push",
+            "text": {
+              "en": "Good pushing power and traction",
+              "tr": "İtme gücü ve çekişi iyi"
+            }
+          },
+          {
+            "id": "maintain",
+            "text": {
+              "en": "Generally easy to maintain",
+              "tr": "Bakımı genellikle kolay"
+            }
+          },
+          {
+            "id": "strafe",
+            "text": {
+              "en": "Can drive straight sideways",
+              "tr": "Doğrudan yana gidebilir"
+            },
+            "feedback": {
+              "en": "A tank drive cannot strafe; that needs a holonomic drive such as mecanum or swerve.",
+              "tr": "Tank sürüş yana gidemez; bunun için mecanum ya da swerve gibi holonomik bir sürüş gerekir."
+            }
+          },
+          {
+            "id": "no-friction",
+            "text": {
+              "en": "Turns with almost no friction",
+              "tr": "Neredeyse hiç sürtünmeden döner"
+            },
+            "feedback": {
+              "en": "The opposite: skid-steer turning scrubs the wheels sideways. Drop center and omnis reduce, but do not remove, that friction.",
+              "tr": "Tam tersi: skid-steer dönüş tekerleri yana sürter. Düşük orta teker ve omniler bu sürtünmeyi azaltır ama yok etmez."
+            }
+          }
+        ],
+        "correct": [
+          "simple",
+          "push",
+          "maintain"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "sticky-turning",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your team's 6WD has six traction wheels, all at the same height. Decide how to fix its turning.",
+          "tr": "Takımınızın 6WD'sinde aynı yükseklikte altı traction teker var. Dönüş sorununu nasıl çözeceğinize karar verin."
+        },
+        "hint": {
+          "en": "Reduce the sideways scrub instead of fighting it.",
+          "tr": "Yana sürtünmeyle savaşmak yerine onu azalt."
+        },
+        "explanation": {
+          "en": "FIRST's guide gives two fixes for skid-steer friction: a drop center of about 1/16\"–3/16\" or omni wheels at the ends. More grip makes scrub worse, and R201 (2026) forbids sandpaper and similar treads.",
+          "tr": "FIRST'ün rehberi skid-steer sürtünmesine iki çözüm verir: yaklaşık 1/16\"–3/16\" düşük orta teker ya da uçlarda omni teker. Daha fazla tutunma sürtünmeyi artırır; ayrıca R201 (2026) zımpara ve benzeri yüzeyleri yasaklar."
+        },
+        "start": "problem",
+        "nodes": [
+          {
+            "id": "problem",
+            "text": {
+              "en": "In testing, the robot shudders and stalls when it turns in place, and the driver station shows brownouts during turns. What do you change?",
+              "tr": "Testte robot yerinde dönerken sarsılıyor ve takılıyor; dönüşlerde Driver Station brownout gösteriyor. Neyi değiştirirsiniz?"
+            },
+            "choices": [
+              {
+                "id": "drop",
+                "text": {
+                  "en": "Lower the middle wheels slightly (drop center)",
+                  "tr": "Orta tekerleri biraz alçaltırız (drop center)"
+                },
+                "next": "how-much"
+              },
+              {
+                "id": "sandpaper",
+                "text": {
+                  "en": "Wrap the treads in sandpaper for more grip",
+                  "tr": "Daha çok tutunsun diye tread'leri zımparayla kaplarız"
+                },
+                "next": "end-sandpaper"
+              },
+              {
+                "id": "omni",
+                "text": {
+                  "en": "Swap the four end wheels for omni wheels",
+                  "tr": "Uçtaki dört tekeri omni tekerle değiştiririz"
+                },
+                "next": "end-omni"
+              }
+            ]
+          },
+          {
+            "id": "how-much",
+            "text": {
+              "en": "How far below the end wheels do you set the middle wheels?",
+              "tr": "Orta tekerleri uç tekerlerden ne kadar aşağıya koyarsınız?"
+            },
+            "choices": [
+              {
+                "id": "small",
+                "text": {
+                  "en": "About 1/16\"–3/16\"",
+                  "tr": "Yaklaşık 1/16\"–3/16\""
+                },
+                "next": "end-small-drop"
+              },
+              {
+                "id": "big",
+                "text": {
+                  "en": "About 1\", so the ends never touch",
+                  "tr": "Yaklaşık 1\", uçlar hiç yere değmesin diye"
+                },
+                "next": "end-big-drop"
+              }
+            ]
+          },
+          {
+            "id": "end-small-drop",
+            "outcome": "success",
+            "text": {
+              "en": "The robot now rests on the middle wheels and one end at a time, so fewer wheels scrub while turning. Turning is smoother and the brownouts stop. This is the range FIRST's guide gives.",
+              "tr": "Robot artık bir anda orta tekerler ve yalnızca bir uç üzerinde duruyor; dönüşte daha az teker sürtünüyor. Dönüş yumuşadı, brownout'lar bitti. Bu, FIRST rehberinin verdiği aralıktır."
+            }
+          },
+          {
+            "id": "end-big-drop",
+            "outcome": "failure",
+            "text": {
+              "en": "The robot balances on its middle wheels and rocks hard onto its ends whenever it accelerates or brakes. A drop center only needs a small difference; FIRST's guide gives about 1/16\"–3/16\".",
+              "tr": "Robot orta tekerleri üzerinde dengede duruyor ve her hızlanma ya da frende sertçe uçlarına yaslanıyor. Düşük orta teker için küçük bir fark yeterlidir; FIRST'ün rehberi yaklaşık 1/16\"–3/16\" verir."
+            }
+          },
+          {
+            "id": "end-sandpaper",
+            "outcome": "failure",
+            "text": {
+              "en": "More grip makes the sideways scrub even harder, and the robot fails inspection: in the 2026 season R201 forbids traction devices with sandpaper or similar surfaces that can damage the carpet.",
+              "tr": "Daha fazla tutunma yana sürtünmeyi daha da zorlaştırır ve robot denetimden geçemez: 2026 sezonunda R201, halıya zarar verebilecek zımpara ve benzeri yüzeyli çekiş elemanlarını yasaklar."
+            }
+          },
+          {
+            "id": "end-omni",
+            "outcome": "success",
+            "text": {
+              "en": "The end wheels now slide sideways on their rollers, so the robot turns with much less friction, while the two middle traction wheels still give grip. FIRST's guide suggests omnis at the front and/or back for exactly this.",
+              "tr": "Uç tekerler artık makaraları üzerinde yana kayıyor; robot çok daha az sürtünmeyle dönüyor, ortadaki iki traction teker ise tutunmayı sürdürüyor. FIRST'ün rehberi önde ve/veya arkada omniyi tam olarak bunun için önerir."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

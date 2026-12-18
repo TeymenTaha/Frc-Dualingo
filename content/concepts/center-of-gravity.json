@@ -1,0 +1,46 @@
+{
+  "slug": "center-of-gravity",
+  "track": "mechanical",
+  "title": {
+    "en": "Center of gravity",
+    "tr": "Ağırlık merkezi"
+  },
+  "summary": {
+    "en": "The average location of a robot's weight. The lower it is and the farther it is from the wheels' tipping edges, the harder the robot is to tip.",
+    "tr": "Robot ağırlığının ortalama konumu. Ne kadar alçakta ve tekerlerin devrilme kenarlarından ne kadar uzakta olursa, robotu devirmek o kadar zorlaşır."
+  },
+  "detail": {
+    "en": "The center of gravity (CG) is the point where the robot's whole weight can be treated as acting. When the robot accelerates, brakes or is hit, an inertial force acts at the CG and tries to roll the robot over its wheels' contact line. The higher the CG and the closer it is to that roll axis, the easier the robot tips.\n\nThe University of Florida design-lab notes list three ways to resist tipping: lower the CG, increase the distance between the CG and the roll axes, and increase the robot's mass.",
+    "tr": "Ağırlık merkezi (AM), robotun tüm ağırlığının etki ettiği kabul edilebilecek noktadır. Robot hızlanırken, fren yaparken ya da bir çarpma aldığında AM'ye bir atalet kuvveti etki eder ve robotu tekerlerin temas çizgisi üzerinden devirmeye çalışır. AM ne kadar yüksekte ve bu devrilme eksenine ne kadar yakınsa robot o kadar kolay devrilir.\n\nFlorida Üniversitesi tasarım laboratuvarı notları devrilmeye karşı üç yol sayar: AM'yi alçaltmak, AM ile devrilme eksenleri arasındaki mesafeyi artırmak ve robotun kütlesini artırmak."
+  },
+  "usage": {
+    "en": "On FRC robots, put heavy parts low: FRCDesign (community reference) notes the 13 lb battery should sit as low as possible, usually on the bellypan. Keep raised mechanisms light and lower elevators and arms before driving fast.",
+    "tr": "FRC robotlarında ağır parçaları aşağı koy: FRCDesign (topluluk kaynağı) 13 lb'lik akünün mümkün olduğunca aşağıda, genellikle bellypan üzerinde durması gerektiğini belirtir. Yükseltilen mekanizmaları hafif tut; hızlı sürmeden önce asansörü ve kolu indir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Elevator up and a hard stop: the CG is high, the braking force tips the robot forward.",
+        "tr": "Asansör yukarıda ve sert fren: AM yüksekte, fren kuvveti robotu öne devirir."
+      }
+    }
+  ],
+  "related": [
+    "frame-perimeter",
+    "bumper",
+    "west-coast-drive"
+  ],
+  "sources": [
+    {
+      "url": "https://web.mae.ufl.edu/designlab/Class%20Projects/Background%20Information/Center%20of%20gravity.htm",
+      "title": "Center of Gravity – EML2322L Mobile Robotic Platforms, University of Florida MAE design lab (engineering reference)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://frcdesign.org/learning-course/stage1/1e/battery-mounting/",
+      "title": "Battery Mounting – FRCDesign.org Learning Course (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

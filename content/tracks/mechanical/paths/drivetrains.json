@@ -1,0 +1,87 @@
+{
+  "slug": "drivetrains",
+  "title": {
+    "en": "Drivetrains",
+    "tr": "Yürüyüş Sistemleri"
+  },
+  "description": {
+    "en": "Tank, mecanum and swerve drives, drive speed, frame and bumper rules.",
+    "tr": "Tank, mecanum ve swerve sürüşler, sürüş hızı, şasi ve bumper kuralları."
+  },
+  "requires": ["mechanical-fundamentals"],
+  "stages": [
+    {
+      "slug": "drivetrain-types",
+      "title": {
+        "en": "Types of Drivetrains",
+        "tr": "Yürüyüş Sistemi Türleri"
+      },
+      "lessons": [
+        {
+          "slug": "tank-drive",
+          "title": {
+            "en": "Tank Drive",
+            "tr": "Tank Sürüş"
+          },
+          "description": {
+            "en": "West Coast Drive, drop center and wheel choice.",
+            "tr": "West Coast Drive, düşük orta teker ve teker seçimi."
+          }
+        },
+        {
+          "slug": "mecanum-and-omni",
+          "title": {
+            "en": "Mecanum and Omni Wheels",
+            "tr": "Mecanum ve Omni Tekerler"
+          },
+          "description": {
+            "en": "Drive sideways with rollers, and what it costs.",
+            "tr": "Makaralarla yana sür ve bunun bedelini öğren."
+          }
+        },
+        {
+          "slug": "swerve-basics",
+          "title": {
+            "en": "Swerve Basics",
+            "tr": "Swerve'e Giriş"
+          },
+          "description": {
+            "en": "Modules that drive and steer every wheel.",
+            "tr": "Her tekeri hem süren hem döndüren modüller."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "drivetrain-design",
+      "title": {
+        "en": "Designing a Drivetrain",
+        "tr": "Yürüyüş Sistemi Tasarımı"
+      },
+      "lessons": [
+        {
+          "slug": "drive-speed",
+          "title": {
+            "en": "Drive Speed",
+            "tr": "Sürüş Hızı"
+          },
+          "description": {
+            "en": "From motor free speed to robot speed.",
+            "tr": "Motorun serbest hızından robotun hızına."
+          }
+        },
+        {
+          "slug": "frame-and-bumpers",
+          "title": {
+            "en": "Frame, Bumpers and Center of Gravity",
+            "tr": "Şasi, Bumper ve Ağırlık Merkezi"
+          },
+          "description": {
+            "en": "Size and bumper rules (2026) and why a low center of gravity matters.",
+            "tr": "Boyut ve bumper kuralları (2026) ve düşük ağırlık merkezinin önemi."
+          }
+        }
+      ]
+    }
+  ]
+}

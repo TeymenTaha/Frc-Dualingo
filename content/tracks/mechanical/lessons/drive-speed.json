@@ -1,0 +1,340 @@
+{
+  "slug": "drive-speed",
+  "sources": [
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/neo-v1.1",
+      "title": "NEO V1.1 – REV Robotics documentation",
+      "version": "NEO V1.1",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/vortex",
+      "title": "NEO Vortex – REV Robotics documentation",
+      "version": "NEO Vortex",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "title": "Brushless Motors (Kraken X60 motor performance) – WCP documentation",
+      "version": "Kraken X60, trapezoidal commutation",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.revrobotics.com/rev-21-3005/",
+      "title": "3in MAXSwerve Module (REV-21-3005) – REV Robotics product page",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A motor's **[[concept:free-speed|free speed]]** is how fast it spins with no load, at the nominal 12 V. Vendors publish it in their specs:\n\n- NEO V1.1: **5676 rpm** (REV)\n- NEO Vortex: **6784 rpm** (REV)\n- Kraken X60: **6000 rpm** with trapezoidal commutation, 5800 rpm with FOC (WCP)\n\nTo find the robot's free speed, follow the motion from the motor to the floor:\n\n1. Divide the motor free speed by the [[concept:gear-ratio|gear ratio]] to get the wheel's rpm.\n2. Multiply by the **[[concept:wheel-circumference|wheel circumference]]**, π × diameter: that is the distance per minute.\n3. Divide by 60 for distance per second, then convert units (÷ 12 for inches → feet, × 0.0254 for inches → meters).\n\nWorked example: a NEO through 8:1 on a 6\" wheel. 5676 ÷ 8 = 709.5 rpm. π × 6\" ≈ 18.85\". 709.5 × 18.85 ≈ 13 374 in/min ÷ 60 ≈ 222.9 in/s ÷ 12 ≈ **18.6 ft/s** (about 5.66 m/s).",
+        "tr": "Bir motorun **[[concept:free-speed|serbest hızı]]**, nominal 12 V'ta yüksüz dönerken ulaştığı hızdır. Tedarikçiler bunu teknik özelliklerde yayımlar:\n\n- NEO V1.1: **5676 dev/dk** (REV)\n- NEO Vortex: **6784 dev/dk** (REV)\n- Kraken X60: trapezoidal komütasyonla **6000 dev/dk**, FOC ile 5800 dev/dk (WCP)\n\nRobotun serbest hızını bulmak için hareketi motordan zemine kadar izle:\n\n1. Motorun serbest hızını [[concept:gear-ratio|dişli oranına]] bölerek tekerin dev/dk değerini bul.\n2. **[[concept:wheel-circumference|Teker çevresiyle]]**, yani π × çap ile çarp: bu dakikada gidilen yoldur.\n3. Saniyedeki yol için 60'a böl, sonra birimi çevir (inç → feet için ÷ 12, inç → metre için × 0,0254).\n\nÇözümlü örnek: 6\" tekerde 8:1 oranla bir NEO. 5676 ÷ 8 = 709,5 dev/dk. π × 6\" ≈ 18,85\". 709,5 × 18,85 ≈ 13 374 inç/dk ÷ 60 ≈ 222,9 inç/s ÷ 12 ≈ **18,6 ft/s** (yaklaşık 5,66 m/s)."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "circumference-4in",
+        "type": "numeric",
+        "prompt": {
+          "en": "What is the circumference of a 4\" wheel?",
+          "tr": "4\" bir tekerin çevresi nedir?"
+        },
+        "hint": {
+          "en": "Circumference = π × diameter.",
+          "tr": "Çevre = π × çap."
+        },
+        "explanation": {
+          "en": "π × 4\" ≈ 12.57\". Every turn of the wheel moves the robot about 12.57\" if the wheel does not slip.",
+          "tr": "π × 4\" ≈ 12,57\". Teker kaymazsa her turda robot yaklaşık 12,57\" ilerler."
+        },
+        "answer": 12.57,
+        "tolerance": 0.05,
+        "unit": {
+          "en": "in",
+          "tr": "inç"
+        },
+        "commonMistakes": [
+          {
+            "value": 25.13,
+            "feedback": {
+              "en": "You used 2 × π × diameter. With the diameter it is just π × d (2 × π × r uses the radius).",
+              "tr": "2 × π × çap kullandın. Çapla formül sadece π × d'dir (2 × π × r yarıçapla kullanılır)."
+            }
+          },
+          {
+            "value": 6.28,
+            "feedback": {
+              "en": "You used π × radius. Use π × diameter (or 2 × π × radius).",
+              "tr": "π × yarıçap kullandın. π × çap (ya da 2 × π × yarıçap) kullan."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "kraken-wheel-rpm",
+        "type": "numeric",
+        "prompt": {
+          "en": "A Kraken X60 (free speed 6000 rpm, WCP, trapezoidal commutation) drives a wheel through a 6:1 gearbox. What is the wheel's free speed?",
+          "tr": "Bir Kraken X60 (serbest hız 6000 dev/dk, WCP, trapezoidal komütasyon) bir tekeri 6:1'lik bir şanzımanla sürüyor. Tekerin serbest hızı nedir?"
+        },
+        "hint": {
+          "en": "A 6:1 reduction makes the output slower.",
+          "tr": "6:1'lik redüksiyon çıkışı yavaşlatır."
+        },
+        "explanation": {
+          "en": "6000 rpm ÷ 6 = 1000 rpm at the wheel.",
+          "tr": "6000 dev/dk ÷ 6 = tekerde 1000 dev/dk."
+        },
+        "answer": 1000,
+        "tolerance": 1,
+        "unit": {
+          "en": "rpm",
+          "tr": "dev/dk"
+        },
+        "commonMistakes": [
+          {
+            "value": 36000,
+            "feedback": {
+              "en": "You multiplied. A reduction divides the speed.",
+              "tr": "Çarptın. Redüksiyon hızı böler."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "kraken-robot-speed",
+        "type": "numeric",
+        "prompt": {
+          "en": "That wheel (1000 rpm free speed) is 4\" in diameter. What is the robot's free speed in feet per second?",
+          "tr": "Bu teker (1000 dev/dk serbest hız) 4\" çapında. Robotun serbest hızı saniyede kaç feet'tir?"
+        },
+        "hint": {
+          "en": "rpm × circumference gives inches per minute. Then ÷ 60 and ÷ 12.",
+          "tr": "dev/dk × çevre, dakikada inç verir. Sonra ÷ 60 ve ÷ 12."
+        },
+        "explanation": {
+          "en": "1000 rpm × 12.566\" = 12 566 in/min. ÷ 60 = 209.4 in/s. ÷ 12 ≈ 17.45 ft/s (about 5.32 m/s).",
+          "tr": "1000 dev/dk × 12,566\" = 12 566 inç/dk. ÷ 60 = 209,4 inç/s. ÷ 12 ≈ 17,45 ft/s (yaklaşık 5,32 m/s)."
+        },
+        "answer": 17.45,
+        "tolerance": 0.15,
+        "unit": {
+          "en": "ft/s",
+          "tr": "ft/s"
+        },
+        "commonMistakes": [
+          {
+            "value": 1047.2,
+            "feedback": {
+              "en": "That is feet per minute. Divide by 60 to get feet per second.",
+              "tr": "Bu dakikada feet. Saniyede feet için 60'a böl."
+            }
+          },
+          {
+            "value": 209.4,
+            "feedback": {
+              "en": "That is inches per second. Divide by 12 to get feet.",
+              "tr": "Bu saniyede inç. Feet için 12'ye böl."
+            }
+          },
+          {
+            "value": 5.56,
+            "feedback": {
+              "en": "You used the diameter instead of the circumference. One turn moves π × 4\", not 4\".",
+              "tr": "Çevre yerine çapı kullandın. Bir tur π × 4\" ilerletir, 4\" değil."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "speed-steps",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the steps for estimating a drivetrain's free speed in order.",
+          "tr": "Bir sürüş sisteminin serbest hızını tahmin etme adımlarını sıraya koy."
+        },
+        "hint": {
+          "en": "Follow the motion from the motor to the floor.",
+          "tr": "Hareketi motordan zemine doğru izle."
+        },
+        "explanation": {
+          "en": "Start from the vendor's motor free speed, divide by the gear ratio for wheel rpm, multiply by π × diameter for distance per minute, divide by 60 for per second, and convert to the unit you want.",
+          "tr": "Tedarikçinin verdiği motor serbest hızından başla, teker dev/dk değeri için dişli oranına böl, dakikadaki yol için π × çap ile çarp, saniye için 60'a böl ve istediğin birime çevir."
+        },
+        "items": [
+          {
+            "en": "Look up the motor free speed on the vendor's spec page",
+            "tr": "Motorun serbest hızını tedarikçinin teknik sayfasından bul"
+          },
+          {
+            "en": "Divide by the gear ratio to get wheel rpm",
+            "tr": "Teker dev/dk değeri için dişli oranına böl"
+          },
+          {
+            "en": "Multiply by the wheel circumference (π × diameter)",
+            "tr": "Teker çevresiyle (π × çap) çarp"
+          },
+          {
+            "en": "Divide by 60 to go from per minute to per second",
+            "tr": "Dakikadan saniyeye geçmek için 60'a böl"
+          },
+          {
+            "en": "Convert to ft/s or m/s",
+            "tr": "ft/s ya da m/s'ye çevir"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "vortex-maxswerve-speed",
+        "type": "numeric",
+        "prompt": {
+          "en": "A swerve module has a 3\" wheel (0.0762 m), like REV's MAXSwerve, driven by a NEO Vortex (free speed 6784 rpm, REV). Assume a drive ratio of 5:1 for this exercise. What is the free speed in meters per second?",
+          "tr": "Bir swerve modülünde REV'in MAXSwerve'ündeki gibi 3\" (0,0762 m) teker var ve bir NEO Vortex (serbest hız 6784 dev/dk, REV) ile sürülüyor. Bu alıştırma için sürüş oranını 5:1 kabul et. Serbest hız saniyede kaç metredir?"
+        },
+        "hint": {
+          "en": "Wheel rpm, then × π × 0.0762 m, then ÷ 60.",
+          "tr": "Teker dev/dk, sonra × π × 0,0762 m, sonra ÷ 60."
+        },
+        "explanation": {
+          "en": "6784 ÷ 5 = 1356.8 rpm. π × 0.0762 m ≈ 0.2394 m per turn. 1356.8 × 0.2394 ≈ 324.8 m/min ÷ 60 ≈ 5.41 m/s (about 17.8 ft/s).",
+          "tr": "6784 ÷ 5 = 1356,8 dev/dk. π × 0,0762 m ≈ turda 0,2394 m. 1356,8 × 0,2394 ≈ 324,8 m/dk ÷ 60 ≈ 5,41 m/s (yaklaşık 17,8 ft/s)."
+        },
+        "answer": 5.41,
+        "tolerance": 0.05,
+        "unit": {
+          "en": "m/s",
+          "tr": "m/s"
+        },
+        "commonMistakes": [
+          {
+            "value": 324.8,
+            "feedback": {
+              "en": "That is meters per minute. Divide by 60.",
+              "tr": "Bu dakikada metre. 60'a böl."
+            }
+          },
+          {
+            "value": 1.72,
+            "feedback": {
+              "en": "You used the diameter instead of the circumference. Multiply by π.",
+              "tr": "Çevre yerine çapı kullandın. π ile çarp."
+            }
+          },
+          {
+            "value": 10.83,
+            "feedback": {
+              "en": "You used 2 × π × diameter. The circumference is π × diameter.",
+              "tr": "2 × π × çap kullandın. Çevre π × çaptır."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Free speed is a **ceiling, not a prediction**. It assumes no load, but a real robot has friction in its gearboxes and wheels, has to accelerate its own weight, and pulls the battery voltage below 12 V under load. Its real top speed is therefore always lower than the calculated free speed, and on a short sprint it may never reach it.\n\nGearing also trades speed for [[concept:torque|torque]]: a smaller reduction or a bigger wheel raises the free speed but lowers the torque at the wheel, so the robot accelerates more slowly and draws more current while pushing. Wheel type (traction or omni) does not change the free speed; only the motor, the ratio and the wheel diameter do.",
+        "tr": "Serbest hız bir **tavandır, tahmin değil**. Yük olmadığını varsayar; oysa gerçek bir robotun şanzımanlarında ve tekerlerinde sürtünme vardır, kendi ağırlığını hızlandırmak zorundadır ve yük altında akü gerilimini 12 V'un altına çeker. Bu yüzden gerçek en yüksek hızı, hesaplanan serbest hızdan her zaman düşüktür; kısa bir atakta ona hiç ulaşamayabilir.\n\nDişli seçimi hızı da [[concept:torque|tork]] karşılığında değiştirir: daha küçük bir redüksiyon ya da daha büyük bir teker serbest hızı artırır ama tekerdeki torku düşürür; robot daha yavaş hızlanır ve iterken daha fazla akım çeker. Teker türü (traction ya da omni) serbest hızı değiştirmez; yalnızca motor, oran ve teker çapı değiştirir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "raise-free-speed",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which change raises a drivetrain's free speed?",
+          "tr": "Hangi değişiklik bir sürüş sisteminin serbest hızını artırır?"
+        },
+        "hint": {
+          "en": "Free speed = motor rpm ÷ ratio × π × diameter.",
+          "tr": "Serbest hız = motor dev/dk ÷ oran × π × çap."
+        },
+        "explanation": {
+          "en": "A bigger wheel rolls farther per turn (π × d), so at the same wheel rpm the robot is faster. A larger reduction lowers wheel rpm, a smaller wheel lowers distance per turn, and the wheel type does not appear in the formula.",
+          "tr": "Daha büyük teker her turda daha çok yol alır (π × d); aynı teker dev/dk değerinde robot daha hızlıdır. Daha büyük redüksiyon teker dev/dk değerini düşürür, daha küçük teker tur başına yolu azaltır, teker türü ise formülde hiç yoktur."
+        },
+        "options": [
+          {
+            "id": "bigger-wheel",
+            "text": {
+              "en": "Going from 4\" to 6\" wheels with the same gearbox",
+              "tr": "Aynı şanzımanla 4\" tekerden 6\" tekere geçmek"
+            }
+          },
+          {
+            "id": "more-reduction",
+            "text": {
+              "en": "Changing the gearbox from 6:1 to 8:1",
+              "tr": "Şanzımanı 6:1'den 8:1'e değiştirmek"
+            },
+            "feedback": {
+              "en": "8:1 is a bigger reduction: the wheel turns slower. It gives more torque, not more speed.",
+              "tr": "8:1 daha büyük bir redüksiyondur: teker daha yavaş döner. Daha fazla hız değil, daha fazla tork verir."
+            }
+          },
+          {
+            "id": "smaller-wheel",
+            "text": {
+              "en": "Going from 4\" to 3\" wheels with the same gearbox",
+              "tr": "Aynı şanzımanla 4\" tekerden 3\" tekere geçmek"
+            },
+            "feedback": {
+              "en": "A smaller wheel rolls less distance per turn, so the robot is slower.",
+              "tr": "Daha küçük teker turda daha az yol alır; robot yavaşlar."
+            }
+          },
+          {
+            "id": "omni",
+            "text": {
+              "en": "Swapping traction wheels for omni wheels of the same size",
+              "tr": "Traction tekerleri aynı çapta omni tekerlerle değiştirmek"
+            },
+            "feedback": {
+              "en": "Same diameter, same ratio, same motor: the free speed does not change. Only the grip changes.",
+              "tr": "Aynı çap, aynı oran, aynı motor: serbest hız değişmez. Yalnızca tutunma değişir."
+            }
+          }
+        ],
+        "correct": [
+          "bigger-wheel"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "free-speed-real",
+        "type": "true-false",
+        "prompt": {
+          "en": "A robot whose calculated free speed is 17.5 ft/s will cross the field at 17.5 ft/s.",
+          "tr": "Hesaplanan serbest hızı 17,5 ft/s olan bir robot sahayı 17,5 ft/s hızla geçer."
+        },
+        "hint": {
+          "en": "What does \"free\" mean in free speed?",
+          "tr": "Serbest hızdaki \"serbest\" ne anlama geliyor?"
+        },
+        "explanation": {
+          "en": "False. Free speed is measured with no load at 12 V. Friction, the robot's weight, acceleration and battery voltage drop keep the real speed lower.",
+          "tr": "Yanlış. Serbest hız 12 V'ta yüksüz ölçülür. Sürtünme, robotun ağırlığı, ivmelenme ve akü gerilimindeki düşüş gerçek hızı daha düşük tutar."
+        },
+        "answer": false
+      }
+    }
+  ]
+}

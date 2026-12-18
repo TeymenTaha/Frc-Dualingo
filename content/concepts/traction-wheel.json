@@ -1,0 +1,63 @@
+{
+  "slug": "traction-wheel",
+  "track": "mechanical",
+  "title": {
+    "en": "Traction wheel",
+    "tr": "Traction (çekiş) tekeri"
+  },
+  "summary": {
+    "en": "A plain wheel with a grippy tread that pushes the robot forward and backward and resists sliding sideways.",
+    "tr": "Robotu ileri-geri iten ve yana kaymaya direnen, tutunan bir dış yüzeyi (tread) olan düz teker."
+  },
+  "detail": {
+    "en": "REV: the main focus of traction wheels is to pull the robot, or create traction, in a forward/backward motion. Because the tread also grips sideways, a tank drive with only traction wheels has to skid them sideways to turn, which costs friction and current.\n\nThe game manual limits what a tread may be made of: in the 2026 season R201 forbids traction devices with surface features that could damage the carpet, such as metal, sandpaper, inflexible studs, cleats or hook-loop fasteners.",
+    "tr": "REV: traction tekerlerinin asıl işi robotu ileri-geri çekmek, yani çekiş (traction) sağlamaktır. Dış yüzey yana doğru da tutunduğu için yalnızca traction tekerli bir tank sürüş dönerken tekerleri yana kaydırmak zorundadır; bu da sürtünmeye ve fazladan akıma mal olur.\n\nOyun kılavuzu tread malzemesini sınırlar: 2026 sezonunda R201, halıya zarar verebilecek yüzey özellikleri olan çekiş elemanlarını yasaklar; örneğin metal, zımpara kâğıdı, esnemeyen çiviler, krampon ya da cırt bant."
+  },
+  "usage": {
+    "en": "Tank drives usually keep traction wheels in the middle of each side and omni wheels at the corners. Swerve modules also use traction-style wheels, because the module steers instead of the wheel sliding.",
+    "tr": "Tank sürüşler genellikle traction tekerleri her yanın ortasında, omni tekerleri köşelerde tutar. Swerve modülleri de traction tarzı teker kullanır, çünkü tekerin kayması yerine modülün kendisi döner."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "REV ION West Coast kit: the two traction wheels sit in the middle, the four omnis at the ends.",
+        "tr": "REV ION West Coast kiti: iki traction teker ortada, dört omni uçlarda durur."
+      }
+    },
+    {
+      "text": {
+        "en": "Gluing sandpaper on a tread for more grip breaks R201 (2026 season).",
+        "tr": "Daha fazla tutunma için tread'e zımpara yapıştırmak R201'i ihlal eder (2026 sezonu)."
+      }
+    }
+  ],
+  "related": [
+    "omni-wheel",
+    "west-coast-drive",
+    "mecanum-wheel",
+    "swerve-module"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.revrobotics.com/ion-build/motion/wheels",
+      "title": "Wheels – REV ION Build System documentation",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.revrobotics.com/rev-25-3267/",
+      "title": "Drivetrain Kit - West Coast (REV-25-3267) – REV Robotics product page",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/lms/frc-guided-experience/m2/l1-chassis-drivetrains-pdf.pdf?hsLang=en",
+      "title": "Robot Chassis and Drivetrain – FIRST Robotics Competition Guided Experience (FIRST)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.2 ROBOT Safety & Damage Prevention (R201)",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

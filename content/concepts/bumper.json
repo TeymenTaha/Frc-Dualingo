@@ -1,0 +1,51 @@
+{
+  "slug": "bumper",
+  "track": "mechanical",
+  "title": {
+    "en": "Bumper",
+    "tr": "Bumper (tampon)"
+  },
+  "summary": {
+    "en": "A required padded assembly around the robot perimeter that protects robots and the field and shows the alliance color and team number.",
+    "tr": "Robotları ve sahayı koruyan, ittifak rengini ve takım numarasını gösteren, robot çevresine takılan zorunlu dolgulu parça."
+  },
+  "detail": {
+    "en": "2026 season (Game Manual TU22, section 8.4):\n- R401: bumpers protect the entire robot perimeter; gaps under 1.25\" are allowed, plus one larger gap if at least 5\" on each side of every corner is covered.\n- R402: foam padding at least 2.25\" deep and 4.5\" tall (e.g. pool noodles), a backing at least 4.5\" tall, a cloth cover and a rigid fastening system (not hook-and-loop, tape or cable ties).\n- R403: no more than 4\" out from the perimeter. R405: padding must fill the bumper zone, 2.5\" to 5.75\" above the floor.\n- R408: robot plus bumpers at most 135 lb. R411/R412: red or blue covers, white team numbers at least 3.75\" tall in at least 3 places.",
+    "tr": "2026 sezonu (Oyun Kılavuzu TU22, bölüm 8.4):\n- R401: bumper'lar robot çevresinin tamamını korur; 1,25\"'ten küçük boşluklara ve her köşenin iki yanında en az 5\" korunuyorsa tek bir büyük boşluğa izin verilir.\n- R402: en az 2,25\" derinlik ve 4,5\" yükseklikte köpük dolgu (ör. havuz makarnası), en az 4,5\" yüksekliğinde bir taşıyıcı (backing), kumaş kaplama ve rijit bir bağlantı sistemi (cırt bant, bant ya da kablo bağı olmaz).\n- R403: çevreden en fazla 4\" dışarı taşar. R405: dolgu, yerden 2,5\" ile 5,75\" arasındaki bumper bölgesini doldurmalıdır.\n- R408: robot ve bumper'lar birlikte en fazla 135 lb. R411/R412: kırmızı ya da mavi kaplama, en az 3 yerde en az 3,75\" yüksekliğinde beyaz takım numarası."
+  },
+  "usage": {
+    "en": "Bumpers are designed together with the frame: the frame height decides whether they land in the bumper zone. Bumper weight is not counted in the 115 lb robot limit (R103) but is counted in the 135 lb limit (R408).",
+    "tr": "Bumper'lar şasiyle birlikte tasarlanır: bumper'ların bumper bölgesine denk gelip gelmeyeceğini şasinin yüksekliği belirler. Bumper ağırlığı 115 lb robot sınırına (R103) sayılmaz, ama 135 lb sınırına (R408) sayılır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Many teams use a plywood backing with pool noodles and a reversible red/blue cover (FIRST guide).",
+        "tr": "Pek çok takım kontrplak taşıyıcı, havuz makarnası ve iki yüzlü kırmızı/mavi kaplama kullanır (FIRST rehberi)."
+      }
+    }
+  ],
+  "related": [
+    "frame-perimeter",
+    "center-of-gravity"
+  ],
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.4 BUMPER Rules (R401–R412)",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.1 General ROBOT Design (R101–R108)",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/lms/frc-guided-experience/m2/l1-chassis-drivetrains-pdf.pdf?hsLang=en",
+      "title": "Robot Chassis and Drivetrain – FIRST Robotics Competition Guided Experience (FIRST)",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

@@ -10,6 +10,7 @@
     "tr": "Mekanizmalar, dişli kutuları, sürüş sistemleri ve tasarım."
   },
   "paths": [
-    "mechanical-fundamentals"
+    "mechanical-fundamentals",
+    "drivetrains"
   ]
 }

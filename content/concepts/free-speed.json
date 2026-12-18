@@ -1,0 +1,53 @@
+{
+  "slug": "free-speed",
+  "track": "mechanical",
+  "title": {
+    "en": "Free speed",
+    "tr": "Serbest hız"
+  },
+  "summary": {
+    "en": "How fast a motor (or a mechanism) turns with no load, at the nominal 12 V. Real speed under load is always lower.",
+    "tr": "Bir motorun (ya da mekanizmanın) yüksüzken, nominal 12 V'ta döndüğü hız. Yük altındaki gerçek hız her zaman daha düşüktür."
+  },
+  "detail": {
+    "en": "Vendors list free speed in their specs, for example NEO V1.1 5676 rpm and NEO Vortex 6784 rpm (REV, 12 V nominal) and Kraken X60 6000 rpm (WCP, trapezoidal commutation; 5800 rpm with FOC).\n\nA drivetrain's free speed follows from it: motor free speed ÷ gear ratio = wheel rpm, and wheel rpm × wheel circumference = distance per minute. Friction, the robot's weight, acceleration and battery voltage drop all keep the robot below this number.",
+    "tr": "Tedarikçiler serbest hızı teknik özelliklerde verir; örneğin NEO V1.1 için 5676 dev/dk ve NEO Vortex için 6784 dev/dk (REV, nominal 12 V), Kraken X60 için 6000 dev/dk (WCP, trapezoidal komütasyon; FOC ile 5800 dev/dk).\n\nSürüş sisteminin serbest hızı buradan çıkar: motor serbest hızı ÷ dişli oranı = teker dev/dk; teker dev/dk × teker çevresi = dakikada gidilen yol. Sürtünme, robotun ağırlığı, ivmelenme ve akü gerilimindeki düşüş robotu bu sayının altında tutar."
+  },
+  "usage": {
+    "en": "Teams use free speed to compare gear ratios when designing a drivetrain, then expect the real top speed to be noticeably lower.",
+    "tr": "Takımlar sürüş sistemi tasarlarken dişli oranlarını karşılaştırmak için serbest hızı kullanır, sonra gerçek en yüksek hızın belirgin şekilde daha düşük olmasını bekler."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Kraken X60 (6000 rpm) through 6:1 → 1000 rpm at a 4\" wheel → about 17.5 ft/s free speed.",
+        "tr": "Kraken X60 (6000 dev/dk) 6:1'den geçince → 4\" tekerde 1000 dev/dk → yaklaşık 17,5 ft/s serbest hız."
+      }
+    }
+  ],
+  "related": [
+    "gear-ratio",
+    "torque",
+    "wheel-circumference"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/neo-v1.1",
+      "title": "NEO V1.1 – REV Robotics documentation",
+      "version": "NEO V1.1",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/vortex",
+      "title": "NEO Vortex – REV Robotics documentation",
+      "version": "NEO Vortex",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "title": "Brushless Motors (Kraken X60 motor performance) – WCP documentation",
+      "version": "Kraken X60, trapezoidal commutation",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

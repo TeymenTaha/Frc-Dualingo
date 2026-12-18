@@ -1,0 +1,65 @@
+{
+  "slug": "west-coast-drive",
+  "track": "mechanical",
+  "title": {
+    "en": "West Coast Drive",
+    "tr": "West Coast Drive (WCD)"
+  },
+  "summary": {
+    "en": "A tank drive whose wheels are cantilevered outside the frame rails, usually six to ten wheels linked by chain or belt.",
+    "tr": "Tekerlekleri şasi raylarının dışına konsol (cantilever) olarak takılan, genellikle altı ila on tekerli, tekerleri zincir ya da kayışla bağlı bir tank sürüş."
+  },
+  "detail": {
+    "en": "A West Coast Drive (WCD) is a differential (tank) drive. REV describes it as six, eight or ten cantilevered wheels: one wheel per side is driven directly and the others are linked to it by chain. FIRST's guide adds that the wheels stick out from the frame instead of being contained inside it.\n\nLike every tank drive it turns by driving the two sides in opposite directions, so the wheels skid sideways while turning. A **drop center** (middle wheels about 1/16\"–3/16\" lower) or omni wheels at the front and back make turning easier.",
+    "tr": "West Coast Drive (WCD) bir diferansiyel (tank) sürüştür. REV onu altı, sekiz ya da on konsol tekerli olarak tanımlar: her yanda bir teker doğrudan sürülür, diğerleri ona zincirle bağlanır. FIRST'ün rehberi tekerlerin şasinin içinde değil, dışına taşmış olarak durduğunu ekler.\n\nHer tank sürüş gibi iki yanı ters yönlerde sürerek döner; bu yüzden dönüşte tekerler yana doğru sürtünerek kayar. **Düşük orta teker (drop center)**, yani orta tekerlerin yaklaşık 1/16\"–3/16\" daha aşağıda olması, ya da önde ve arkada omni teker kullanmak dönüşü kolaylaştırır."
+  },
+  "usage": {
+    "en": "WCD kits are sold by FRC vendors (for example REV's ION West Coast kit with two 6\" traction and four 6\" omni wheels). Teams choose it for simple construction, good pushing power and easy maintenance; it cannot strafe.",
+    "tr": "WCD kitleri FRC tedarikçileri tarafından satılır (örneğin REV'in iki adet 6\" traction ve dört adet 6\" omni tekerli ION West Coast kiti). Takımlar onu basit yapısı, iyi itme gücü ve kolay bakımı için seçer; yana kayarak gidemez (strafe yapamaz)."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "REV ION West Coast kit: six-wheel cantilevered layout with live axles, 2 traction + 4 omni wheels, all 6\".",
+        "tr": "REV ION West Coast kiti: canlı akslı (live axle) altı tekerli konsol düzen, 2 traction + 4 omni teker, hepsi 6\"."
+      }
+    },
+    {
+      "text": {
+        "en": "Turning feels sticky on carpet? Check the drop center or swap the corner wheels for omnis.",
+        "tr": "Halıda dönüş zorlanıyor mu? Düşük orta tekeri kontrol et ya da köşe tekerlerini omniyle değiştir."
+      }
+    }
+  ],
+  "related": [
+    "traction-wheel",
+    "omni-wheel",
+    "roller-chain",
+    "box-tube",
+    "hex-shaft"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.revrobotics.com/frc-kickoff-concepts/2023/drivetrains",
+      "title": "Drivetrains – REV FRC Kickoff Concepts",
+      "version": "2023 kickoff concepts page",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/lms/frc-guided-experience/m2/l1-chassis-drivetrains-pdf.pdf?hsLang=en",
+      "title": "Robot Chassis and Drivetrain – FIRST Robotics Competition Guided Experience (FIRST)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.revrobotics.com/rev-25-3267/",
+      "title": "Drivetrain Kit - West Coast (REV-25-3267) – REV Robotics product page",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/motors/wpi-drive-classes.html",
+      "title": "Using the WPILib Classes to Drive your Robot – WPILib documentation",
+      "version": "WPILib stable docs (2026)",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

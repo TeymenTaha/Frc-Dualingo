@@ -1,0 +1,50 @@
+{
+  "slug": "omni-wheel",
+  "track": "mechanical",
+  "title": {
+    "en": "Omni wheel",
+    "tr": "Omni teker"
+  },
+  "summary": {
+    "en": "A wheel with free-spinning rollers around its rim: it drives forward and backward but slides easily sideways.",
+    "tr": "Çevresinde serbest dönen makaralar olan teker: ileri-geri sürer, ama yana kolayca kayar."
+  },
+  "detail": {
+    "en": "The rollers on an omni wheel spin freely, so the wheel can be pushed along its axle direction with very little resistance. REV notes that omni wheels can be used in drivetrains so robots can move directly sideways.\n\nIn a tank drive, FIRST's guide suggests omni wheels at the front and/or back to help with turning: the end wheels no longer have to scrub sideways. The trade-off is less sideways grip, so the robot is easier to push from the side.",
+    "tr": "Omni tekerin makaraları serbestçe döner; bu yüzden teker, aks yönünde çok az dirençle itilebilir. REV, omni tekerlerin robotların doğrudan yana hareket edebilmesi için sürüş sistemlerinde kullanılabileceğini belirtir.\n\nFIRST'ün rehberi tank sürüşte dönüşü kolaylaştırmak için önde ve/veya arkada omni teker önerir: uçtaki tekerler artık yana sürtünerek kaymak zorunda kalmaz. Bedeli yana tutunmanın azalmasıdır; robot yandan daha kolay itilir."
+  },
+  "usage": {
+    "en": "Common uses: corner wheels of a West Coast Drive, holonomic omni drives, and intakes where game pieces arrive at an angle.",
+    "tr": "Yaygın kullanımlar: West Coast Drive'ın köşe tekerleri, holonomik omni sürüşler ve oyun parçalarının açılı geldiği intake'ler."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A 6WD with omnis at the four corners and traction wheels in the middle turns with less scrub.",
+        "tr": "Dört köşede omni, ortada traction teker olan 6WD daha az sürtünmeyle döner."
+      }
+    }
+  ],
+  "related": [
+    "traction-wheel",
+    "mecanum-wheel",
+    "west-coast-drive"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.revrobotics.com/ion-build/motion/wheels/omni",
+      "title": "Omni Wheels – REV ION Build System documentation",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/lms/frc-guided-experience/m2/l1-chassis-drivetrains-pdf.pdf?hsLang=en",
+      "title": "Robot Chassis and Drivetrain – FIRST Robotics Competition Guided Experience (FIRST)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.revrobotics.com/rev-25-3267/",
+      "title": "Drivetrain Kit - West Coast (REV-25-3267) – REV Robotics product page",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

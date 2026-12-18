@@ -1,0 +1,616 @@
+{
+  "slug": "frame-and-bumpers",
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.1 General ROBOT Design (R101–R108)",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.4 BUMPER Rules (R401–R412)",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/lms/frc-guided-experience/m2/l1-chassis-drivetrains-pdf.pdf?hsLang=en",
+      "title": "Robot Chassis and Drivetrain – FIRST Robotics Competition Guided Experience (FIRST)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://web.mae.ufl.edu/designlab/Class%20Projects/Background%20Information/Center%20of%20gravity.htm",
+      "title": "Center of Gravity – EML2322L Mobile Robotic Platforms, University of Florida MAE design lab (engineering reference)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://frcdesign.org/learning-course/stage1/1e/battery-mounting/",
+      "title": "Battery Mounting – FRCDesign.org Learning Course (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "All rules in this lesson are from the **2026 season** Game Manual (REBUILT, version TU22). Rules change every season: check the new manual after kickoff.\n\nThe frame's outline is the **[[concept:frame-perimeter|robot perimeter]]** (the 2026 manual calls it ROBOT PERIMETER; older guides say frame perimeter). R101: wrap a string around the outermost fixed structure, excluding bumpers, and pull it taut; the string is the perimeter. Bolt heads and similar protrusions up to 0.25\" do not count.\n\n- **R104**: in the starting configuration the perimeter may not be more than **110.0\"**, and the robot may not be taller than **30\"**.\n- **R102**: in the starting configuration nothing may stick out of the perimeter, except bumpers and minor protrusions.\n- **R105**: during the match the robot may not extend more than **12\"** beyond its perimeter, and R106 allows that on only one side at a time.\n- **R103**: the robot may weigh at most **115.0 lb**, not counting bumpers and the battery. **R408**: with bumpers, at most **135.0 lb**.\n\nFIRST's older guided-experience page says the frame perimeter \"often cannot exceed 120\". That is not the 2026 limit; the current manual always wins.",
+        "tr": "Bu dersteki tüm kurallar **2026 sezonu** Oyun Kılavuzu'ndandır (REBUILT, sürüm TU22). Kurallar her sezon değişir: kickoff'tan sonra yeni kılavuzu kontrol et.\n\nŞasinin dış hattı **[[concept:frame-perimeter|robot çevresidir]]** (2026 kılavuzu ROBOT PERIMETER der; eski rehberler frame perimeter der). R101: bumper'lar hariç en dıştaki sabit yapının etrafına bir ip sar ve gerdir; ip çevrenin kendisidir. 0,25\"'e kadar cıvata başı gibi çıkıntılar sayılmaz.\n\n- **R104**: başlangıç konfigürasyonunda çevre **110,0\"**'ten, robotun yüksekliği **30\"**'tan fazla olamaz.\n- **R102**: başlangıç konfigürasyonunda bumper'lar ve küçük çıkıntılar dışında hiçbir şey çevrenin dışına taşamaz.\n- **R105**: maç sırasında robot çevresinin **12\"**'den fazla dışına uzanamaz; R106 buna aynı anda yalnızca bir yanda izin verir.\n- **R103**: bumper'lar ve akü sayılmadan robot en fazla **115,0 lb** olabilir. **R408**: bumper'larla birlikte en fazla **135,0 lb**.\n\nFIRST'ün eski guided-experience sayfası frame perimeter'ın \"çoğunlukla 120\"'i geçemeyeceğini\" söyler. Bu 2026 sınırı değildir; her zaman güncel kılavuz geçerlidir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "perimeter-limit",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A teammate designs a frame with a 118\" perimeter because \"the limit is 120\". Under the 2026 Game Manual, what is the limit?",
+          "tr": "Bir takım arkadaşın \"sınır 120\" diyerek çevresi 118\" olan bir şasi tasarlıyor. 2026 Oyun Kılavuzu'na göre sınır nedir?"
+        },
+        "hint": {
+          "en": "Look for R104 in the text above.",
+          "tr": "Yukarıdaki metinde R104'e bak."
+        },
+        "explanation": {
+          "en": "R104 (2026): at most 110.0\" of robot perimeter in the starting configuration. The 120\" figure comes from an older FIRST guide; a 118\" frame would fail inspection.",
+          "tr": "R104 (2026): başlangıç konfigürasyonunda en fazla 110,0\" robot çevresi. 120\" değeri eski bir FIRST rehberinden gelir; 118\"'lik bir şasi denetimden geçemez."
+        },
+        "options": [
+          {
+            "id": "110",
+            "text": {
+              "en": "110.0\"",
+              "tr": "110,0\""
+            }
+          },
+          {
+            "id": "120",
+            "text": {
+              "en": "120\"",
+              "tr": "120\""
+            },
+            "feedback": {
+              "en": "That number is from an older guide. Always use the current season's manual: R104 (2026) says 110.0\".",
+              "tr": "Bu sayı eski bir rehberden. Her zaman o sezonun kılavuzunu kullan: R104 (2026) 110,0\" der."
+            }
+          },
+          {
+            "id": "115",
+            "text": {
+              "en": "115\"",
+              "tr": "115\""
+            },
+            "feedback": {
+              "en": "115 is the weight limit in pounds (R103), not a length.",
+              "tr": "115, pound cinsinden ağırlık sınırıdır (R103), bir uzunluk değil."
+            }
+          },
+          {
+            "id": "none",
+            "text": {
+              "en": "There is no perimeter limit, only a weight limit",
+              "tr": "Çevre sınırı yoktur, yalnızca ağırlık sınırı vardır"
+            },
+            "feedback": {
+              "en": "R104 sets both a perimeter limit and a 30\" height limit.",
+              "tr": "R104 hem bir çevre sınırı hem de 30\" yükseklik sınırı koyar."
+            }
+          }
+        ],
+        "correct": [
+          "110"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "square-frame-side",
+        "type": "numeric",
+        "prompt": {
+          "en": "You want the largest square frame allowed by R104 (2026). How long can each side be?",
+          "tr": "R104'ün (2026) izin verdiği en büyük kare şasiyi istiyorsun. Her kenar en fazla ne kadar olabilir?"
+        },
+        "hint": {
+          "en": "A square's perimeter is 4 × side.",
+          "tr": "Bir karenin çevresi 4 × kenardır."
+        },
+        "explanation": {
+          "en": "110.0\" ÷ 4 = 27.5\" per side. In practice teams stay a little under the limit to leave room for build tolerances.",
+          "tr": "110,0\" ÷ 4 = kenar başına 27,5\". Pratikte takımlar yapım toleranslarına yer bırakmak için sınırın biraz altında kalır."
+        },
+        "answer": 27.5,
+        "tolerance": 0.05,
+        "unit": {
+          "en": "in",
+          "tr": "inç"
+        },
+        "commonMistakes": [
+          {
+            "value": 55,
+            "feedback": {
+              "en": "You divided by 2. A square has four sides, so divide by 4.",
+              "tr": "2'ye böldün. Karenin dört kenarı var; 4'e böl."
+            }
+          },
+          {
+            "value": 30,
+            "feedback": {
+              "en": "30\" is the height limit in R104, not a side length.",
+              "tr": "30\", R104'teki yükseklik sınırıdır, kenar uzunluğu değil."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "bumper-weight-budget",
+        "type": "numeric",
+        "prompt": {
+          "en": "Your robot weighs 108 lb without bumpers and battery. Under the 2026 rules, how heavy can the bumpers be at most?",
+          "tr": "Robotun bumper'lar ve akü olmadan 108 lb geliyor. 2026 kurallarına göre bumper'lar en fazla ne kadar ağır olabilir?"
+        },
+        "hint": {
+          "en": "Which rule limits robot + bumpers together?",
+          "tr": "Robot ve bumper'ları birlikte hangi kural sınırlar?"
+        },
+        "explanation": {
+          "en": "R408: robot (weighed as in R103, so without the battery) plus bumpers ≤ 135.0 lb. 135 − 108 = 27 lb. The 108 lb robot already meets R103's 115.0 lb limit.",
+          "tr": "R408: robot (R103'teki gibi, yani akü olmadan tartılır) ve bumper'lar ≤ 135,0 lb. 135 − 108 = 27 lb. 108 lb'lik robot R103'ün 115,0 lb sınırını zaten karşılıyor."
+        },
+        "answer": 27,
+        "tolerance": 0.1,
+        "unit": {
+          "en": "lb",
+          "tr": "lb"
+        },
+        "commonMistakes": [
+          {
+            "value": 7,
+            "feedback": {
+              "en": "Bumpers are excluded from the 115 lb limit (R103). Use R408: robot + bumpers ≤ 135 lb.",
+              "tr": "Bumper'lar 115 lb sınırına dahil değildir (R103). R408'i kullan: robot + bumper ≤ 135 lb."
+            }
+          },
+          {
+            "value": 20,
+            "feedback": {
+              "en": "135 − 115 = 20 assumes the robot is at the 115 lb limit. Your robot is 108 lb.",
+              "tr": "135 − 115 = 20, robotun 115 lb sınırında olduğunu varsayar. Senin robotun 108 lb."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**[[concept:bumper|Bumpers]]** are required (2026 section 8.4). Dimensions are measured with a 0.25\" tolerance.\n\n- **R401**: bumpers protect the **entire** perimeter. Gaps under **1.25\"** are allowed. One larger gap is allowed only if at least **5\"** of perimeter on each side of **every corner** is still covered.\n- **R402**: foam padding at least **2.25\"** deep and **4.5\"** tall (pool noodles, backer rod or listed foams), a backing at least 4.5\" tall, a cloth cover and a **rigid** fastening system (not hook-and-loop, tape or cable ties).\n- **R403**: bumpers may not extend more than **4\"** from the perimeter.\n- **R405**: while driving normally, the padding must fill the **bumper zone**, **2.5\" to 5.75\"** above the floor. Bumpers leaving the zone because the robot accidentally tips is not a violation.\n- **R411/R412**: red or blue covers to match the alliance, with white team numbers at least 3.75\" tall in at least 3 places about 90° apart.\n\nBumpers attach to the frame, so the frame height decides whether they land in the bumper zone.",
+        "tr": "**[[concept:bumper|Bumper'lar]]** zorunludur (2026, bölüm 8.4). Ölçüler 0,25\" toleransla ölçülür.\n\n- **R401**: bumper'lar çevrenin **tamamını** korur. **1,25\"**'ten küçük boşluklara izin verilir. Daha büyük tek bir boşluğa ancak **her köşenin** iki yanında en az **5\"** çevre hâlâ korunuyorsa izin verilir.\n- **R402**: en az **2,25\"** derinlik ve **4,5\"** yükseklikte köpük dolgu (havuz makarnası, backer rod ya da listelenen köpükler), en az 4,5\" yüksekliğinde taşıyıcı, kumaş kaplama ve **rijit** bir bağlantı sistemi (cırt bant, bant ya da kablo bağı olmaz).\n- **R403**: bumper'lar çevreden en fazla **4\"** dışarı taşabilir.\n- **R405**: normal sürüşte dolgu, yerden **2,5\" ile 5,75\"** arasındaki **bumper bölgesini** doldurmalıdır. Robot kazara devrildiği için bumper'ların bölgeden çıkması ihlal sayılmaz.\n- **R411/R412**: ittifaka uygun kırmızı ya da mavi kaplama; yaklaşık 90° arayla en az 3 yerde, en az 3,75\" yüksekliğinde beyaz takım numarası.\n\nBumper'lar şasiye takılır; bu yüzden bumper'ların bölgeye denk gelip gelmeyeceğini şasinin yüksekliği belirler."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "bumper-zone",
+        "type": "true-false",
+        "prompt": {
+          "en": "2026 season: while the robot drives normally, its bumper padding must fill the space between 2.5\" and 5.75\" above the floor.",
+          "tr": "2026 sezonu: robot normal sürerken bumper dolgusu yerden 2,5\" ile 5,75\" arasındaki alanı doldurmalıdır."
+        },
+        "hint": {
+          "en": "This space has a name in R405.",
+          "tr": "Bu alanın R405'te bir adı var."
+        },
+        "explanation": {
+          "en": "True. R405 calls it the bumper zone: padding supported by backing must fill it while the robot navigates the field normally.",
+          "tr": "Doğru. R405 buna bumper bölgesi der: robot sahada normal hareket ederken taşıyıcıyla desteklenen dolgu bu bölgeyi doldurmalıdır."
+        },
+        "answer": true
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "illegal-bumper-gap",
+        "type": "hotspot",
+        "prompt": {
+          "en": "Top view of a 28\" × 26\" frame (gray) with bumpers (red). Tap the gap or corner that breaks R401 (2026).",
+          "tr": "28\" × 26\"'lık bir şasinin (gri) bumper'larla (kırmızı) üstten görünüşü. R401'i (2026) ihlal eden boşluğa ya da köşeye dokun."
+        },
+        "hint": {
+          "en": "Small gaps are fine. For the one large gap, check how much bumper is next to the nearest corner.",
+          "tr": "Küçük boşluklar sorun değil. Tek büyük boşluk için en yakın köşenin yanında ne kadar bumper kaldığına bak."
+        },
+        "explanation": {
+          "en": "The 6\" gap on the front side is the only gap over 1.25\". A single large gap is allowed only if at least 5\" on each side of every corner is covered, but here only 2\" of the front side next to the front-left corner is covered.",
+          "tr": "Ön taraftaki 6\"'lık boşluk, 1,25\"'ten büyük olan tek boşluktur. Tek bir büyük boşluğa ancak her köşenin iki yanında en az 5\" korunuyorsa izin verilir; burada sol ön köşenin yanında ön tarafın yalnızca 2\"'i korunuyor."
+        },
+        "diagram": {
+          "width": 420,
+          "height": 380,
+          "description": {
+            "en": "Top view of a rectangular frame surrounded by bumper segments. The front bumper has a 6 inch gap that starts 2 inches from the front-left corner. The left and right bumpers each have a 1 inch gap in the middle. The rear bumper is continuous.",
+            "tr": "Bumper parçalarıyla çevrili dikdörtgen bir şasinin üstten görünüşü. Ön bumper'da sol ön köşeden 2 inç sonra başlayan 6 inçlik bir boşluk var. Sol ve sağ bumper'ların ortasında birer 1 inçlik boşluk var. Arka bumper kesintisiz."
+          },
+          "elements": [
+            {
+              "kind": "rect",
+              "x": 70,
+              "y": 70,
+              "width": 280,
+              "height": 260,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 40,
+              "y": 40,
+              "width": 50,
+              "height": 30,
+              "tone": "red",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 150,
+              "y": 40,
+              "width": 230,
+              "height": 30,
+              "tone": "red",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 40,
+              "y": 70,
+              "width": 30,
+              "height": 125,
+              "tone": "red",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 40,
+              "y": 205,
+              "width": 30,
+              "height": 125,
+              "tone": "red",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 350,
+              "y": 70,
+              "width": 30,
+              "height": 125,
+              "tone": "red",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 350,
+              "y": 205,
+              "width": 30,
+              "height": 125,
+              "tone": "red",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 40,
+              "y": 330,
+              "width": 340,
+              "height": 30,
+              "tone": "red",
+              "fill": "soft"
+            },
+            {
+              "kind": "line",
+              "x1": 210,
+              "y1": 30,
+              "x2": 210,
+              "y2": 6,
+              "width": 2,
+              "arrow": true
+            },
+            {
+              "kind": "text",
+              "x": 222,
+              "y": 22,
+              "text": {
+                "en": "front",
+                "tr": "ön"
+              },
+              "size": "sm",
+              "anchor": "start"
+            },
+            {
+              "kind": "text",
+              "x": 120,
+              "y": 96,
+              "text": {
+                "en": "6\"",
+                "tr": "6\""
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "text",
+              "x": 80,
+              "y": 96,
+              "text": {
+                "en": "2\"",
+                "tr": "2\""
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "text",
+              "x": 96,
+              "y": 204,
+              "text": {
+                "en": "1\"",
+                "tr": "1\""
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "text",
+              "x": 324,
+              "y": 204,
+              "text": {
+                "en": "1\"",
+                "tr": "1\""
+              },
+              "size": "sm",
+              "anchor": "middle"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "gap-front",
+            "area": {
+              "kind": "rect",
+              "x": 88,
+              "y": 36,
+              "width": 64,
+              "height": 38
+            }
+          },
+          {
+            "id": "gap-left",
+            "area": {
+              "kind": "rect",
+              "x": 36,
+              "y": 186,
+              "width": 38,
+              "height": 28
+            },
+            "feedback": {
+              "en": "A 1\" gap is under the 1.25\" allowed by R401, so this one is fine.",
+              "tr": "1\"'lik boşluk R401'in izin verdiği 1,25\"'in altında; bu boşluk sorun değil."
+            }
+          },
+          {
+            "id": "gap-right",
+            "area": {
+              "kind": "rect",
+              "x": 346,
+              "y": 186,
+              "width": 38,
+              "height": 28
+            },
+            "feedback": {
+              "en": "A 1\" gap is under the 1.25\" allowed by R401, so this one is fine.",
+              "tr": "1\"'lik boşluk R401'in izin verdiği 1,25\"'in altında; bu boşluk sorun değil."
+            }
+          },
+          {
+            "id": "corner-rear",
+            "area": {
+              "kind": "rect",
+              "x": 336,
+              "y": 316,
+              "width": 48,
+              "height": 48
+            },
+            "feedback": {
+              "en": "This corner is fully covered: the rear bumper runs past it and the side bumper meets it.",
+              "tr": "Bu köşe tamamen korunuyor: arka bumper köşeyi geçiyor ve yan bumper ona dayanıyor."
+            }
+          }
+        ],
+        "correct": [
+          "gap-front"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "The **[[concept:center-of-gravity|center of gravity]]** (CG) is the average location of the robot's weight. When the robot accelerates, brakes or gets hit, a force acts at the CG and tries to roll the robot over the edge of its wheels. The University of Florida design-lab notes give three ways to resist tipping: **lower the CG**, **increase the distance between the CG and the tipping edges** (a longer or wider wheelbase), and increase the mass.\n\nOn an FRC robot the 13 lb battery is one of the heaviest parts; FRCDesign (community reference) recommends mounting it as low as possible, usually on the bellypan. Raised elevators and arms lift the CG, so keep them light and lower them before driving fast. The 30\" starting height (R104) and 12\" extension (R105) limits do not stop a robot from tipping: that is a design job.",
+        "tr": "**[[concept:center-of-gravity|Ağırlık merkezi]]** (AM), robot ağırlığının ortalama konumudur. Robot hızlanırken, fren yaparken ya da çarpma aldığında AM'ye bir kuvvet etki eder ve robotu tekerlerinin kenarı üzerinden devirmeye çalışır. Florida Üniversitesi tasarım laboratuvarı notları devrilmeye karşı üç yol verir: **AM'yi alçaltmak**, **AM ile devrilme kenarları arasındaki mesafeyi artırmak** (daha uzun ya da daha geniş dingil mesafesi) ve kütleyi artırmak.\n\nBir FRC robotunda 13 lb'lik akü en ağır parçalardan biridir; FRCDesign (topluluk kaynağı) onu mümkün olduğunca aşağıya, genellikle bellypan üzerine takmayı önerir. Kaldırılmış asansör ve kollar AM'yi yükseltir; onları hafif tut ve hızlı sürmeden önce indir. 30\" başlangıç yüksekliği (R104) ve 12\" uzanma (R105) sınırları robotun devrilmesini engellemez: bu tasarımın işidir."
+      },
+      "image": {
+        "file": "drivetrains-center-of-gravity.svg",
+        "alt": {
+          "en": "Side views of two robots on the floor, A and B, with the same wheelbase L. Robot A has its mechanism lowered and its battery low in the frame; its center-of-gravity marker sits low, at height h level with the bumpers, and a dashed line drops from it to the floor between the wheels. Robot B has an elevator raised high with its battery mounted high; its center-of-gravity marker is much higher, and a red arrow at the top shows the forward push felt when the robot brakes.",
+          "tr": "Zeminde duran iki robotun, A ve B'nin, aynı L dingil mesafesiyle yandan görünüşü. A robotunun mekanizması indirilmiş ve aküsü şasinin altında; ağırlık merkezi işareti alçakta, bumper hizasında, h yüksekliğinde duruyor ve ondan zemine tekerlerin arasına kesikli bir çizgi iniyor. B robotunun asansörü yukarı kaldırılmış ve aküsü yükseğe takılmış; ağırlık merkezi işareti çok daha yukarıda ve üstteki kırmızı ok, robot fren yaptığında hissedilen ileri itişi gösteriyor."
+        },
+        "caption": {
+          "en": "Same wheelbase, different center of gravity height: B tips far more easily when it brakes.",
+          "tr": "Aynı dingil mesafesi, farklı ağırlık merkezi yüksekliği: B fren yaptığında çok daha kolay devrilir."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "battery-placement",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Where should the 13 lb battery go to make the robot hardest to tip?",
+          "tr": "Robotun en zor devrilmesi için 13 lb'lik akü nereye takılmalı?"
+        },
+        "hint": {
+          "en": "Heavy parts move the CG toward themselves.",
+          "tr": "Ağır parçalar AM'yi kendilerine doğru çeker."
+        },
+        "explanation": {
+          "en": "Low and near the middle: on the bellypan the battery pulls the CG down and keeps it far from every tipping edge. FRCDesign recommends mounting it as low as possible.",
+          "tr": "Alçakta ve ortaya yakın: bellypan üzerindeki akü AM'yi aşağı çeker ve onu tüm devrilme kenarlarından uzak tutar. FRCDesign onu mümkün olduğunca aşağıya takmayı önerir."
+        },
+        "options": [
+          {
+            "id": "bellypan",
+            "text": {
+              "en": "Low on the bellypan, near the middle of the frame",
+              "tr": "Alçakta, bellypan üzerinde, şasinin ortasına yakın"
+            }
+          },
+          {
+            "id": "carriage",
+            "text": {
+              "en": "On the elevator carriage, as a counterweight",
+              "tr": "Karşı ağırlık olarak asansör arabasının üzerinde"
+            },
+            "feedback": {
+              "en": "That lifts 13 lb with the elevator and raises the CG exactly when the robot is least stable.",
+              "tr": "Bu, 13 lb'yi asansörle birlikte kaldırır ve AM'yi robotun en dengesiz olduğu anda yükseltir."
+            }
+          },
+          {
+            "id": "corner",
+            "text": {
+              "en": "In a front corner, above the bumpers",
+              "tr": "Ön köşede, bumper'ların üstünde"
+            },
+            "feedback": {
+              "en": "A corner moves the CG toward one tipping edge, so the robot tips more easily that way.",
+              "tr": "Köşe, AM'yi bir devrilme kenarına yaklaştırır; robot o yöne daha kolay devrilir."
+            }
+          },
+          {
+            "id": "top",
+            "text": {
+              "en": "On top of the robot, so it is easy to swap",
+              "tr": "Kolay değişsin diye robotun en üstünde"
+            },
+            "feedback": {
+              "en": "Easy access is nice, but a high battery raises the CG and makes tipping more likely.",
+              "tr": "Kolay erişim güzel, ama yüksekteki akü AM'yi yükseltir ve devrilmeyi kolaylaştırır."
+            }
+          }
+        ],
+        "correct": [
+          "bellypan"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "tipping-robot",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your robot looks like robot B in the drawing: it carries game pieces high on an elevator and its battery is mounted high.",
+          "tr": "Robotun çizimdeki B robotuna benziyor: oyun parçalarını asansörde yüksekte taşıyor ve aküsü yükseğe takılı."
+        },
+        "hint": {
+          "en": "Lower the CG and keep it away from the tipping edges.",
+          "tr": "AM'yi alçalt ve devrilme kenarlarından uzak tut."
+        },
+        "explanation": {
+          "en": "A high CG tips easily when the robot brakes. Lowering the elevator before driving fast, mounting the battery low and keeping the wheelbase long all follow the UF notes: lower the CG and keep it far from the roll axes.",
+          "tr": "Yüksek AM, robot fren yaptığında kolay devrilir. Hızlı sürmeden önce asansörü indirmek, aküyü alçağa takmak ve dingil mesafesini uzun tutmak UF notlarına uyar: AM'yi alçalt ve devrilme eksenlerinden uzak tut."
+        },
+        "start": "match",
+        "nodes": [
+          {
+            "id": "match",
+            "text": {
+              "en": "Mid-match, the elevator is fully raised and you must cross the field quickly. What do you do?",
+              "tr": "Maçın ortasında asansör tamamen yukarıda ve sahayı hızla geçmen gerekiyor. Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "full-speed",
+                "text": {
+                  "en": "Drive at full speed and brake hard at the end",
+                  "tr": "Tam hızla sür ve sonunda sert fren yap"
+                },
+                "next": "end-tip"
+              },
+              {
+                "id": "lower",
+                "text": {
+                  "en": "Lower the elevator first, then drive",
+                  "tr": "Önce asansörü indir, sonra sür"
+                },
+                "next": "redesign"
+              }
+            ]
+          },
+          {
+            "id": "redesign",
+            "text": {
+              "en": "You finish the match. For the next version of the robot, what change makes it harder to tip?",
+              "tr": "Maçı bitirdin. Robotun bir sonraki sürümü için hangi değişiklik onu daha zor devrilir yapar?"
+            },
+            "choices": [
+              {
+                "id": "battery-low",
+                "text": {
+                  "en": "Move the battery to the bellypan and lighten the elevator carriage",
+                  "tr": "Aküyü bellypan'e taşı ve asansör arabasını hafiflet"
+                },
+                "next": "end-stable"
+              },
+              {
+                "id": "short-base",
+                "text": {
+                  "en": "Shorten the wheelbase to save weight",
+                  "tr": "Ağırlıktan kazanmak için dingil mesafesini kısalt"
+                },
+                "next": "end-short"
+              }
+            ]
+          },
+          {
+            "id": "end-tip",
+            "outcome": "failure",
+            "text": {
+              "en": "When you brake, the force at the high CG rolls the robot forward over its front wheels and it tips. A high CG needs only a small push to tip.",
+              "tr": "Fren yaptığında yüksekteki AM'ye etki eden kuvvet robotu ön tekerleri üzerinden öne yuvarlar ve robot devrilir. Yüksek AM'nin devrilmesi için küçük bir itiş yeter."
+            }
+          },
+          {
+            "id": "end-stable",
+            "outcome": "success",
+            "text": {
+              "en": "With the heaviest part low and less weight up high, the CG drops and the robot can brake and take hits with the elevator up far more safely.",
+              "tr": "En ağır parça alçakta ve yukarıda daha az ağırlık olunca AM düşer; robot asansör yukarıdayken bile çok daha güvenle fren yapabilir ve darbe alabilir."
+            }
+          },
+          {
+            "id": "end-short",
+            "outcome": "failure",
+            "text": {
+              "en": "A shorter wheelbase brings the tipping edges closer to the CG, so the robot tips even more easily. The UF notes recommend maximizing the distance between the CG and the roll axes.",
+              "tr": "Daha kısa dingil mesafesi devrilme kenarlarını AM'ye yaklaştırır; robot daha da kolay devrilir. UF notları AM ile devrilme eksenleri arasındaki mesafeyi en büyük tutmayı önerir."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,690 @@
+{
+  "slug": "mecanum-and-omni",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/motors/wpi-drive-classes.html",
+      "title": "Using the WPILib Classes to Drive your Robot – WPILib documentation",
+      "version": "WPILib stable docs (2026)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/lms/frc-guided-experience/m2/l1-chassis-drivetrains-pdf.pdf?hsLang=en",
+      "title": "Robot Chassis and Drivetrain – FIRST Robotics Competition Guided Experience (FIRST)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/motion/wheels/omni",
+      "title": "Omni Wheels – REV ION Build System documentation",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/motion/wheels",
+      "title": "Wheels – REV ION Build System documentation",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.revrobotics.com/frc-kickoff-concepts/2023/drivetrains",
+      "title": "Drivetrains – REV FRC Kickoff Concepts",
+      "version": "2023 kickoff concepts page",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A **holonomic** drive can drive in any direction (forward, sideways, diagonally) and spin, without turning first (FIRST guide). Two wheel types make that possible without steering:\n\n- An **[[concept:omni-wheel|omni wheel]]** has free-spinning rollers around its rim. It drives forward and backward like a normal wheel but slides sideways easily; REV notes omni wheels let robots move directly sideways.\n- A **[[concept:mecanum-wheel|mecanum wheel]]** has rollers set at an angle. WPILib: the rollers angle each wheel's driving force at **45°**, and by combining the four wheel speeds and directions the robot can translate in any direction and **rotate at the same time**.\n\nWPILib's rule for mounting mecanum wheels: **viewed from the top, the rollers must form an X**. The front wheels then push forward and inward, the rear wheels forward and outward, and the sideways parts of the forces cancel when you drive straight.",
+        "tr": "**Holonomik** bir sürüş önce dönmeye gerek kalmadan her yöne (ileri, yana, çapraz) gidebilir ve kendi etrafında dönebilir (FIRST rehberi). İki teker türü bunu yönlendirme olmadan mümkün kılar:\n\n- **[[concept:omni-wheel|Omni teker]]**: çevresinde serbest dönen makaralar vardır. Normal bir teker gibi ileri-geri sürer ama yana kolayca kayar; REV, omni tekerlerin robotların doğrudan yana gitmesini sağladığını belirtir.\n- **[[concept:mecanum-wheel|Mecanum teker]]**: makaraları açılı dizilmiştir. WPILib: makaralar her tekerin itme kuvvetini **45°** açıyla yönlendirir; dört tekerin hız ve yönleri birleştirilerek robot her yöne öteleme yapabilir ve **aynı anda dönebilir**.\n\nWPILib'in mecanum montaj kuralı: **üstten bakıldığında makaralar X oluşturmalıdır**. O zaman ön tekerler ileri ve içe, arka tekerler ileri ve dışa iter; düz giderken kuvvetlerin yan bileşenleri birbirini götürür."
+      },
+      "image": {
+        "file": "drivetrains-layouts-top-view.svg",
+        "alt": {
+          "en": "Top views of three drivetrains, numbered 1 to 3, each with an arrow pointing to the front. Layout 1: four square modules in the corners, each holding a wheel turned at an angle around a pivot point. Layout 2: three wheels outside each side rail, with gearboxes inside the frame, like a West Coast Drive. Layout 3: four wheels inside the corners with diagonal roller lines that form an X shape when seen from above.",
+          "tr": "Üç sürüş sisteminin üstten görünüşü; 1'den 3'e kadar numaralı, her birinde önü gösteren bir ok var. Düzen 1: köşelerde dört kare modül; her birinde bir pivot noktası etrafında açılı duran bir teker. Düzen 2: her yan rayın dışında üçer teker, şasinin içinde şanzımanlar; bir West Coast Drive gibi. Düzen 3: köşelerin içinde dört teker; çapraz makara çizgileri üstten bakınca X şekli oluşturuyor."
+        },
+        "caption": {
+          "en": "Three drivetrain layouts seen from above.",
+          "tr": "Üstten görülen üç sürüş sistemi düzeni."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "identify-mecanum",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "In the drawing above, which layout is a mecanum drive?",
+          "tr": "Yukarıdaki çizimde hangi düzen mecanum sürüştür?"
+        },
+        "hint": {
+          "en": "Look for wheels with angled rollers that do not pivot.",
+          "tr": "Açılı makaraları olan ve kendi ekseninde dönmeyen tekerleri ara."
+        },
+        "explanation": {
+          "en": "Layout 3: four fixed wheels whose angled rollers form an X seen from above. Layout 1 has wheels that pivot in modules (swerve) and layout 2 is a six-wheel tank drive with wheels outside the rails (West Coast Drive).",
+          "tr": "Düzen 3: üstten bakınca açılı makaraları X oluşturan dört sabit teker. Düzen 1'deki tekerler modüller içinde kendi ekseninde döner (swerve); düzen 2 ise tekerleri rayların dışında olan altı tekerli bir tank sürüştür (West Coast Drive)."
+        },
+        "options": [
+          {
+            "id": "l1",
+            "text": {
+              "en": "Layout 1",
+              "tr": "Düzen 1"
+            },
+            "feedback": {
+              "en": "Those wheels pivot inside modules: that is swerve. Mecanum wheels are fixed and use angled rollers.",
+              "tr": "Bu tekerler modüllerin içinde kendi ekseninde döner: bu swerve'dür. Mecanum tekerler sabittir ve açılı makara kullanır."
+            }
+          },
+          {
+            "id": "l2",
+            "text": {
+              "en": "Layout 2",
+              "tr": "Düzen 2"
+            },
+            "feedback": {
+              "en": "Six wheels in two rows outside the rails is a West Coast tank drive.",
+              "tr": "Rayların dışında iki sıra hâlinde altı teker bir West Coast tank sürüştür."
+            }
+          },
+          {
+            "id": "l3",
+            "text": {
+              "en": "Layout 3",
+              "tr": "Düzen 3"
+            }
+          }
+        ],
+        "correct": [
+          "l3"
+        ],
+        "fixedOrder": true
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "translate-and-rotate",
+        "type": "true-false",
+        "prompt": {
+          "en": "A mecanum robot can drive sideways and rotate at the same time.",
+          "tr": "Mecanum bir robot aynı anda hem yana gidebilir hem dönebilir."
+        },
+        "hint": {
+          "en": "What does WPILib say about combining the four wheel speeds?",
+          "tr": "WPILib dört teker hızını birleştirmek hakkında ne diyor?"
+        },
+        "explanation": {
+          "en": "True. WPILib: by combining wheel speeds and directions, a mecanum robot can translate in any direction and rotate at the same time. That is what makes it holonomic.",
+          "tr": "Doğru. WPILib: teker hız ve yönleri birleştirilerek mecanum robot her yöne öteleme yapabilir ve aynı anda dönebilir. Onu holonomik yapan da budur."
+        },
+        "answer": true
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "wrong-mecanum-wheel",
+        "type": "hotspot",
+        "prompt": {
+          "en": "Top view of a mecanum drivetrain; the lines show the rollers on top of each wheel. One wheel was put on the wrong corner. Tap it.",
+          "tr": "Bir mecanum sürüş sisteminin üstten görünüşü; çizgiler her tekerin üstündeki makaraları gösteriyor. Bir teker yanlış köşeye takılmış. Ona dokun."
+        },
+        "hint": {
+          "en": "Seen from above, the rollers of all four wheels should form an X.",
+          "tr": "Üstten bakınca dört tekerin makaraları bir X oluşturmalıdır."
+        },
+        "explanation": {
+          "en": "The rear-right wheel is wrong. In an X pattern every wheel's rollers point toward the robot's center, so diagonal wheels (front-left and rear-right) have rollers in the same direction. Here the rear-right rollers match the rear-left wheel instead, so the forces no longer cancel and the robot will not strafe cleanly.",
+          "tr": "Sağ arka teker yanlış. X düzeninde her tekerin makaraları robotun merkezine bakar; bu yüzden çapraz tekerlerin (sol ön ve sağ arka) makaraları aynı yöndedir. Burada sağ arka tekerin makaraları sol arka tekerle aynı yönde; kuvvetler artık birbirini götürmez ve robot düzgün yana gidemez."
+        },
+        "diagram": {
+          "width": 400,
+          "height": 300,
+          "description": {
+            "en": "Top view of a rectangular frame with four wheels in the corners. Each wheel shows diagonal roller lines. An arrow at the top marks the front.",
+            "tr": "Köşelerinde dört teker olan dikdörtgen bir şasinin üstten görünüşü. Her tekerde çapraz makara çizgileri var. Üstteki ok önü gösterir."
+          },
+          "elements": [
+            {
+              "kind": "rect",
+              "x": 100,
+              "y": 40,
+              "width": 200,
+              "height": 240,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 110,
+              "y": 52,
+              "width": 30,
+              "height": 64,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "line",
+              "x1": 114,
+              "y1": 58,
+              "x2": 136,
+              "y2": 69,
+              "tone": "accent",
+              "width": 2
+            },
+            {
+              "kind": "line",
+              "x1": 114,
+              "y1": 69,
+              "x2": 136,
+              "y2": 80,
+              "tone": "accent",
+              "width": 2
+            },
+            {
+              "kind": "line",
+              "x1": 114,
+              "y1": 80,
+              "x2": 136,
+              "y2": 91,
+              "tone": "accent",
+              "width": 2
+            },
+            {
+              "kind": "line",
+              "x1": 114,
+              "y1": 91,
+              "x2": 136,
+              "y2": 102,
+              "tone": "accent",
+              "width": 2
+            },
+            {
+              "kind": "line",
+              "x1": 114,
+              "y1": 102,
+              "x2": 136,
+              "y2": 113,
+              "tone": "accent",
+              "width": 2
+            },
+            {
+              "kind": "rect",
+              "x": 260,
+              "y": 52,
+              "width": 30,
+              "height": 64,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "line",
+              "x1": 264,
+              "y1": 69,
+              "x2": 286,
+              "y2": 58,
+              "tone": "accent",
+              "width": 2
+            },
+            {
+              "kind": "line",
+              "x1": 264,
+              "y1": 80,
+              "x2": 286,
+              "y2": 69,
+              "tone": "accent",
+              "width": 2
+            },
+            {
+              "kind": "line",
+              "x1": 264,
+              "y1": 91,
+              "x2": 286,
+              "y2": 80,
+              "tone": "accent",
+              "width": 2
+            },
+            {
+              "kind": "line",
+              "x1": 264,
+              "y1": 102,
+              "x2": 286,
+              "y2": 91,
+              "tone": "accent",
+              "width": 2
+            },
+            {
+              "kind": "line",
+              "x1": 264,
+              "y1": 113,
+              "x2": 286,
+              "y2": 102,
+              "tone": "accent",
+              "width": 2
+            },
+            {
+              "kind": "rect",
+              "x": 110,
+              "y": 204,
+              "width": 30,
+              "height": 64,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "line",
+              "x1": 114,
+              "y1": 221,
+              "x2": 136,
+              "y2": 210,
+              "tone": "accent",
+              "width": 2
+            },
+            {
+              "kind": "line",
+              "x1": 114,
+              "y1": 232,
+              "x2": 136,
+              "y2": 221,
+              "tone": "accent",
+              "width": 2
+            },
+            {
+              "kind": "line",
+              "x1": 114,
+              "y1": 243,
+              "x2": 136,
+              "y2": 232,
+              "tone": "accent",
+              "width": 2
+            },
+            {
+              "kind": "line",
+              "x1": 114,
+              "y1": 254,
+              "x2": 136,
+              "y2": 243,
+              "tone": "accent",
+              "width": 2
+            },
+            {
+              "kind": "line",
+              "x1": 114,
+              "y1": 265,
+              "x2": 136,
+              "y2": 254,
+              "tone": "accent",
+              "width": 2
+            },
+            {
+              "kind": "rect",
+              "x": 260,
+              "y": 204,
+              "width": 30,
+              "height": 64,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "line",
+              "x1": 264,
+              "y1": 221,
+              "x2": 286,
+              "y2": 210,
+              "tone": "accent",
+              "width": 2
+            },
+            {
+              "kind": "line",
+              "x1": 264,
+              "y1": 232,
+              "x2": 286,
+              "y2": 221,
+              "tone": "accent",
+              "width": 2
+            },
+            {
+              "kind": "line",
+              "x1": 264,
+              "y1": 243,
+              "x2": 286,
+              "y2": 232,
+              "tone": "accent",
+              "width": 2
+            },
+            {
+              "kind": "line",
+              "x1": 264,
+              "y1": 254,
+              "x2": 286,
+              "y2": 243,
+              "tone": "accent",
+              "width": 2
+            },
+            {
+              "kind": "line",
+              "x1": 264,
+              "y1": 265,
+              "x2": 286,
+              "y2": 254,
+              "tone": "accent",
+              "width": 2
+            },
+            {
+              "kind": "line",
+              "x1": 200,
+              "y1": 30,
+              "x2": 200,
+              "y2": 8,
+              "width": 2,
+              "arrow": true
+            },
+            {
+              "kind": "text",
+              "x": 212,
+              "y": 24,
+              "text": {
+                "en": "front",
+                "tr": "ön"
+              },
+              "size": "sm",
+              "anchor": "start"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "fl",
+            "area": {
+              "kind": "rect",
+              "x": 106,
+              "y": 48,
+              "width": 38,
+              "height": 72
+            },
+            "feedback": {
+              "en": "This wheel's rollers point toward the center of the robot, as part of the X.",
+              "tr": "Bu tekerin makaraları robotun merkezine doğru bakıyor; X'in bir parçası."
+            }
+          },
+          {
+            "id": "fr",
+            "area": {
+              "kind": "rect",
+              "x": 256,
+              "y": 48,
+              "width": 38,
+              "height": 72
+            },
+            "feedback": {
+              "en": "This wheel's rollers point toward the center of the robot, as part of the X.",
+              "tr": "Bu tekerin makaraları robotun merkezine doğru bakıyor; X'in bir parçası."
+            }
+          },
+          {
+            "id": "rl",
+            "area": {
+              "kind": "rect",
+              "x": 106,
+              "y": 200,
+              "width": 38,
+              "height": 72
+            },
+            "feedback": {
+              "en": "This wheel's rollers point toward the center of the robot, as part of the X.",
+              "tr": "Bu tekerin makaraları robotun merkezine doğru bakıyor; X'in bir parçası."
+            }
+          },
+          {
+            "id": "rr",
+            "area": {
+              "kind": "rect",
+              "x": 256,
+              "y": 200,
+              "width": 38,
+              "height": 72
+            }
+          }
+        ],
+        "correct": [
+          "rr"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Every drivetrain trades something. FIRST's guide: mecanum and omni drives are **maneuverable, but lack pushing power** compared to tank and swerve drives. The 45° rollers are the reason: when the robot drives straight, part of each wheel's force is cancelled by the wheel on the other side instead of pushing forward, and the free-spinning rollers let a defender push the robot sideways.\n\nA mecanum drive still uses one motor per wheel and fixed axles, so it is mechanically simpler than swerve, which needs two motors per wheel. Teams choose it when lining up sideways matters more than winning pushing matches.",
+        "tr": "Her sürüş sistemi bir şeyden ödün verir. FIRST'ün rehberi: mecanum ve omni sürüşler **çeviktir ama tank ve swerve sürüşlere göre itme gücü zayıftır**. Sebebi 45° makaralardır: robot düz giderken her tekerin kuvvetinin bir kısmı ileri itmek yerine karşı taraftaki tekerinkiyle birbirini götürür; serbest dönen makaralar da rakibin robotu yandan itmesini kolaylaştırır.\n\nMecanum sürüş yine de her tekerde bir motor ve sabit akslar kullanır; bu yüzden her teker için iki motor gereken swerve'den mekanik olarak daha basittir. Takımlar, yana hizalanmanın itme mücadelesini kazanmaktan daha önemli olduğu durumlarda onu seçer."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "why-weaker-push",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A mecanum robot loses a pushing match against a tank drive with the same motors. What is the main reason?",
+          "tr": "Mecanum bir robot, aynı motorlara sahip bir tank sürüşe karşı itme mücadelesini kaybediyor. Asıl sebep nedir?"
+        },
+        "hint": {
+          "en": "Think about the direction each wheel pushes.",
+          "tr": "Her tekerin hangi yöne ittiğini düşün."
+        },
+        "explanation": {
+          "en": "Mecanum rollers direct each wheel's force at 45°. Driving straight, the sideways parts cancel between wheels, so only part of the force pushes forward, and the free rollers give little sideways grip. FIRST's guide summarises it as lacking pushing power compared to tank and swerve.",
+          "tr": "Mecanum makaraları her tekerin kuvvetini 45° açıyla yönlendirir. Düz giderken yan bileşenler tekerler arasında birbirini götürür; ileri iten kuvvet yalnızca bir kısımdır ve serbest makaralar yana az tutunur. FIRST'ün rehberi bunu tank ve swerve'e göre zayıf itme gücü diye özetler."
+        },
+        "options": [
+          {
+            "id": "cancel",
+            "text": {
+              "en": "Part of each wheel's force is angled sideways and cancels out",
+              "tr": "Her tekerin kuvvetinin bir kısmı yana açılıdır ve birbirini götürür"
+            }
+          },
+          {
+            "id": "smaller",
+            "text": {
+              "en": "Mecanum wheels are always smaller than tank wheels",
+              "tr": "Mecanum tekerler her zaman tank tekerlerinden küçüktür"
+            },
+            "feedback": {
+              "en": "Wheel size is a design choice; mecanum wheels come in several sizes. The force direction is the real issue.",
+              "tr": "Teker çapı bir tasarım tercihidir; mecanum tekerlerin birçok boyutu vardır. Asıl sorun kuvvetin yönüdür."
+            }
+          },
+          {
+            "id": "software",
+            "text": {
+              "en": "WPILib limits mecanum robots to half power",
+              "tr": "WPILib mecanum robotları yarım güçle sınırlar"
+            },
+            "feedback": {
+              "en": "WPILib does not cap mecanum power. The loss comes from the mechanics of the rollers.",
+              "tr": "WPILib mecanum gücünü sınırlamaz. Kayıp makaraların mekaniğinden gelir."
+            }
+          },
+          {
+            "id": "motors",
+            "text": {
+              "en": "Mecanum drives need two motors per wheel",
+              "tr": "Mecanum sürüşler her teker için iki motor ister"
+            },
+            "feedback": {
+              "en": "That is swerve. Mecanum uses one motor per wheel.",
+              "tr": "Bu swerve'dür. Mecanum her teker için bir motor kullanır."
+            }
+          }
+        ],
+        "correct": [
+          "cancel"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "drivetrain-tradeoffs",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each choice with its trade-off.",
+          "tr": "Her seçimi ödünleşimiyle eşleştir."
+        },
+        "hint": {
+          "en": "Which ones can strafe, and which push hardest?",
+          "tr": "Hangileri yana gidebilir, hangileri en güçlü iter?"
+        },
+        "explanation": {
+          "en": "FIRST's guide: tank has good pushing power but cannot strafe; mecanum is maneuverable but pushes weakly; swerve combines speed, pushing and maneuverability but is expensive and complex. Omnis at the ends of a tank drive ease turning at the cost of sideways grip.",
+          "tr": "FIRST'ün rehberi: tank iyi iter ama yana gidemez; mecanum çeviktir ama zayıf iter; swerve hız, itme ve çevikliği birleştirir ama pahalı ve karmaşıktır. Tank sürüşün uçlarındaki omniler yana tutunma pahasına dönüşü kolaylaştırır."
+        },
+        "pairs": [
+          {
+            "id": "tank",
+            "left": {
+              "en": "Tank drive with traction wheels",
+              "tr": "Traction tekerli tank sürüş"
+            },
+            "right": {
+              "en": "Strong pushing, cannot strafe",
+              "tr": "Güçlü iter, yana gidemez"
+            }
+          },
+          {
+            "id": "mecanum",
+            "left": {
+              "en": "Mecanum drive",
+              "tr": "Mecanum sürüş"
+            },
+            "right": {
+              "en": "Strafes with one motor per wheel, weaker pushing",
+              "tr": "Her tekerde bir motorla yana gider, daha zayıf iter"
+            }
+          },
+          {
+            "id": "swerve",
+            "left": {
+              "en": "Swerve drive",
+              "tr": "Swerve sürüş"
+            },
+            "right": {
+              "en": "Strafes and pushes well, but expensive and complex",
+              "tr": "Yana gider ve iyi iter, ama pahalı ve karmaşık"
+            }
+          },
+          {
+            "id": "omni-ends",
+            "left": {
+              "en": "Omni wheels at the ends of a tank drive",
+              "tr": "Tank sürüşün uçlarında omni teker"
+            },
+            "right": {
+              "en": "Easier turning, less sideways grip",
+              "tr": "Daha kolay döner, yana daha az tutunur"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "choose-mecanum",
+        "type": "scenario",
+        "prompt": {
+          "en": "A team with a small budget and standard single-motor gearboxes wants a robot that can line up sideways at a scoring station. Little defense is expected.",
+          "tr": "Bütçesi küçük, standart tek motorlu şanzımanları olan bir takım, bir skor istasyonunda yana doğru hizalanabilen bir robot istiyor. Fazla savunma beklenmiyor."
+        },
+        "hint": {
+          "en": "First pick a drivetrain that can strafe; then mount it correctly.",
+          "tr": "Önce yana gidebilen bir sürüş sistemi seç; sonra onu doğru monte et."
+        },
+        "explanation": {
+          "en": "Sideways movement needs a holonomic drive, and mecanum does it with one motor per wheel. It only works if the rollers form an X when viewed from the top (WPILib).",
+          "tr": "Yana hareket için holonomik bir sürüş gerekir; mecanum bunu her tekerde bir motorla yapar. Ancak makaralar üstten bakınca X oluşturuyorsa çalışır (WPILib)."
+        },
+        "start": "pick",
+        "nodes": [
+          {
+            "id": "pick",
+            "text": {
+              "en": "Which drivetrain do you build?",
+              "tr": "Hangi sürüş sistemini yaparsınız?"
+            },
+            "choices": [
+              {
+                "id": "tank",
+                "text": {
+                  "en": "A six-wheel tank drive with traction wheels",
+                  "tr": "Traction tekerli, altı tekerli bir tank sürüş"
+                },
+                "next": "end-tank"
+              },
+              {
+                "id": "mecanum",
+                "text": {
+                  "en": "A four-wheel mecanum drive",
+                  "tr": "Dört tekerli bir mecanum sürüş"
+                },
+                "next": "mount"
+              }
+            ]
+          },
+          {
+            "id": "mount",
+            "text": {
+              "en": "The four mecanum wheels arrive. How do you check that they are on the right corners?",
+              "tr": "Dört mecanum teker geldi. Doğru köşelere takıldıklarını nasıl kontrol edersiniz?"
+            },
+            "choices": [
+              {
+                "id": "x",
+                "text": {
+                  "en": "From above, the rollers form an X",
+                  "tr": "Üstten bakınca makaralar X oluşturuyor"
+                },
+                "next": "end-x"
+              },
+              {
+                "id": "diamond",
+                "text": {
+                  "en": "From above, the rollers form a diamond",
+                  "tr": "Üstten bakınca makaralar baklava (elmas) şekli oluşturuyor"
+                },
+                "next": "end-diamond"
+              }
+            ]
+          },
+          {
+            "id": "end-tank",
+            "outcome": "failure",
+            "text": {
+              "en": "The robot pushes well but cannot line up sideways: WPILib notes differential drives are not capable of sideways movement, so the driver has to turn, drive and turn back every time.",
+              "tr": "Robot iyi itiyor ama yana hizalanamıyor: WPILib diferansiyel sürüşlerin yana hareket edemediğini belirtir; sürücü her seferinde dönüp ilerleyip geri dönmek zorunda kalıyor."
+            }
+          },
+          {
+            "id": "end-x",
+            "outcome": "success",
+            "text": {
+              "en": "The front wheels push forward and inward, the rear wheels forward and outward, and the robot strafes cleanly to the station. It is easier to push around than a tank, but little defense was expected.",
+              "tr": "Ön tekerler ileri ve içe, arka tekerler ileri ve dışa itiyor; robot istasyona düzgünce yana gidiyor. Bir tanka göre daha kolay itiliyor, ama zaten fazla savunma beklenmiyordu."
+            }
+          },
+          {
+            "id": "end-diamond",
+            "outcome": "failure",
+            "text": {
+              "en": "With the wheels swapped, the force components no longer cancel the way the drive code expects, so the robot drifts or rotates instead of strafing. WPILib requires the rollers to form an X when viewed from the top.",
+              "tr": "Tekerler yer değiştirince kuvvet bileşenleri sürüş kodunun beklediği şekilde birbirini götürmez; robot yana gitmek yerine kayıyor ya da dönüyor. WPILib makaraların üstten bakınca X oluşturmasını şart koşar."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

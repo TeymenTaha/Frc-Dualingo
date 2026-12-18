@@ -1,0 +1,74 @@
+{
+  "slug": "swerve-module",
+  "track": "mechanical",
+  "title": {
+    "en": "Swerve module",
+    "tr": "Swerve modülü"
+  },
+  "summary": {
+    "en": "One wheel unit of a swerve drive: a drive motor spins the wheel and a steering motor turns it to point in any direction.",
+    "tr": "Swerve sürüşün bir teker ünitesi: sürüş motoru tekeri döndürür, yönlendirme (steering) motoru tekeri istenen yöne çevirir."
+  },
+  "detail": {
+    "en": "A swerve drivebase is built from four modules (FRCDesign). Each module has two motors: one drives the wheel and one steers it (the steering axis is also called the azimuth). Because the wheels pivot, the robot can move in any direction without changing its heading (REV).\n\nThe steering angle is usually measured with an **absolute encoder** on the steering axis, so the module knows its angle as soon as the robot turns on. REV's MAXSwerve uses a REV Through Bore Encoder as the absolute turning encoder.",
+    "tr": "Bir swerve şasi dört modülden oluşur (FRCDesign). Her modülde iki motor vardır: biri tekeri sürer, diğeri tekeri yönlendirir (yönlendirme eksenine azimuth da denir). Tekerler kendi ekseninde döndüğü için robot, baktığı yönü değiştirmeden her yöne gidebilir (REV).\n\nYönlendirme açısı genellikle yönlendirme eksenine takılan **mutlak (absolute) enkoder** ile ölçülür; böylece modül, robot açıldığı anda açısını bilir. REV'in MAXSwerve modülü mutlak dönüş enkoderi olarak REV Through Bore Encoder kullanır."
+  },
+  "usage": {
+    "en": "Most teams buy COTS modules (REV MAXSwerve, Swerve Drive Specialties, WCP Swerve X2S and others). FIRST's guide lists the cost: expensive, complex to assemble, heavier than most tank drives, and two motors per wheel.",
+    "tr": "Takımların çoğu hazır (COTS) modül satın alır (REV MAXSwerve, Swerve Drive Specialties, WCP Swerve X2S ve diğerleri). FIRST'ün rehberi bedelini sıralar: pahalı, montajı karmaşık, çoğu tank sürüşten ağır ve her teker için iki motor."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "REV MAXSwerve: 3\" wheel, steering by a NEO 550 with an UltraPlanetary gearbox.",
+        "tr": "REV MAXSwerve: 3\" teker, yönlendirme bir NEO 550 ve UltraPlanetary şanzımanla yapılır."
+      }
+    },
+    {
+      "text": {
+        "en": "WCP Swerve X2S: Kraken X60 for drive, Kraken X44 for steering.",
+        "tr": "WCP Swerve X2S: sürüş için Kraken X60, yönlendirme için Kraken X44."
+      }
+    }
+  ],
+  "related": [
+    "encoder",
+    "traction-wheel",
+    "mecanum-wheel",
+    "gear-ratio"
+  ],
+  "sources": [
+    {
+      "url": "https://frcdesign.org/learning-course/stage1/1d/project-overview/",
+      "title": "Project Overview (swerve drivebase) – FRCDesign.org Learning Course (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.revrobotics.com/frc-kickoff-concepts/2023/drivetrains",
+      "title": "Drivetrains – REV FRC Kickoff Concepts",
+      "version": "2023 kickoff concepts page",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/motion/maxswerve",
+      "title": "MAXSwerve – REV ION Build System documentation",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/motion/maxswerve/programming-maxswerve",
+      "title": "Programming your MAXSwerve Drivetrain – REV documentation",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wcproducts.com/welcome/gearboxes/wcp-swerve-x2s",
+      "title": "WCP Swerve X2S – WCP documentation",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/lms/frc-guided-experience/m2/l1-chassis-drivetrains-pdf.pdf?hsLang=en",
+      "title": "Robot Chassis and Drivetrain – FIRST Robotics Competition Guided Experience (FIRST)",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

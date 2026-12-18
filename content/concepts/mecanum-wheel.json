@@ -1,0 +1,46 @@
+{
+  "slug": "mecanum-wheel",
+  "track": "mechanical",
+  "title": {
+    "en": "Mecanum wheel",
+    "tr": "Mecanum teker"
+  },
+  "summary": {
+    "en": "A wheel with rollers set at 45°, so four of them can drive a robot in any direction and turn it at the same time.",
+    "tr": "Makaraları 45° açıyla dizilmiş teker; dört tanesi robotu her yöne sürebilir ve aynı anda döndürebilir."
+  },
+  "detail": {
+    "en": "WPILib: mecanum rollers angle each wheel's driving force at 45°. By combining the speeds and directions of the four wheels, the robot can translate in any direction and rotate at the same time (a holonomic drive).\n\nThe wheels must be mounted so that, **viewed from the top, the rollers form an X**. Then the front wheels push forward and inward and the rear wheels push forward and outward, and the unwanted force components cancel. Because part of each wheel's force is cancelled, FIRST's guide notes mecanum is maneuverable but lacks pushing power compared to tank and swerve drives.",
+    "tr": "WPILib: mecanum makaraları her tekerin itme kuvvetini 45° açıyla yönlendirir. Dört tekerin hızlarını ve yönlerini birleştirerek robot her yöne öteleme yapabilir ve aynı anda dönebilir (holonomik sürüş).\n\nTekerler, **üstten bakıldığında makaralar X oluşturacak şekilde** takılmalıdır. Böylece ön tekerler ileri ve içe, arka tekerler ileri ve dışa iter; istenmeyen kuvvet bileşenleri birbirini götürür. Her tekerin kuvvetinin bir kısmı birbirini götürdüğü için FIRST'ün rehberi mecanum'un çevik olduğunu, ama tank ve swerve'e göre itme gücünün zayıf olduğunu belirtir."
+  },
+  "usage": {
+    "en": "Teams pick mecanum when they want to strafe with one motor per wheel and simpler mechanics than swerve, and accept weaker pushing. WPILib provides a MecanumDrive class for it.",
+    "tr": "Takımlar her tekere bir motorla, swerve'den daha basit bir mekanikle yana gitmek istediklerinde mecanum seçer ve daha zayıf itme gücünü kabul eder. WPILib bunun için MecanumDrive sınıfı sunar."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Rollers form a diamond instead of an X when seen from above? The wheels are swapped, and the robot will not strafe correctly.",
+        "tr": "Üstten bakınca makaralar X yerine baklava (elmas) şekli mi yapıyor? Tekerler yer değiştirmiş; robot doğru şekilde yana gidemez."
+      }
+    }
+  ],
+  "related": [
+    "omni-wheel",
+    "traction-wheel",
+    "swerve-module"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/motors/wpi-drive-classes.html",
+      "title": "Using the WPILib Classes to Drive your Robot – WPILib documentation",
+      "version": "WPILib stable docs (2026)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/lms/frc-guided-experience/m2/l1-chassis-drivetrains-pdf.pdf?hsLang=en",
+      "title": "Robot Chassis and Drivetrain – FIRST Robotics Competition Guided Experience (FIRST)",
+      "accessed": "2026-12-18"
+    }
+  ]
+}
