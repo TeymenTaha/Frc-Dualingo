@@ -145,8 +145,10 @@ export interface LeaderboardDto {
   me: LeaderboardEntryDto | null;
   /** Ranked users in total. */
   total: number;
-  /** False on the team board when the user has no team. */
-  available: boolean;
+  /** Why the board cannot be shown: team and regional boards need a team, regional boards its region. */
+  unavailable: 'no-team' | 'no-region' | null;
+  /** The region of a regional board. */
+  region: { code: string; name: string } | null;
 }
 
 /** Unlock state computed by the server from the user's completions. */

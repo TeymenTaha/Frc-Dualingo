@@ -22,7 +22,7 @@ function pick<T extends string>(options: readonly T[], value: string | null, fal
   return options.find((option) => option === value) ?? fallback;
 }
 
-/** Leaderboard: /leaderboard?scope=friends|team|global&week=current|previous */
+/** Leaderboard: /leaderboard?scope=friends|team|region|country|global&week=current|previous */
 export function LeaderboardPage() {
   const { t } = useTranslation();
   const me = useCurrentUser();
@@ -71,11 +71,18 @@ function Board({ board }: { board: LeaderboardDto }) {
   const lastDay = new Date(new Date(board.endsAt).getTime() - 1);
   const period = t('social.period', { start: range.format(new Date(board.startsAt)), end: range.format(lastDay) });
 
-  if (!board.available) {
+  if (board.unavailable === 'no-team') {
     return (
       <div className={styles.empty}>
         <p>{t('social.noTeam')}</p>
         <Link to="/settings">{t('social.setTeam')}</Link>
+      </div>
+    );
+  }
+  if (board.unavailable === 'no-region') {
+    return (
+      <div className={styles.empty}>
+        <p>{t('social.noRegion')}</p>
       </div>
     );
   }
@@ -84,6 +91,7 @@ function Board({ board }: { board: LeaderboardDto }) {
       <header className={styles.boardHeader}>
         <h2 id="board-title" className={styles.boardTitle}>
           {t(`social.scope.${board.scope}`)}
+          {board.region && ` · ${board.region.name}`}
         </h2>
         <p className={styles.muted}>
           {period} · {board.week === 'current' ? t('social.resetsMonday') : t('social.finalResults')}

@@ -86,7 +86,7 @@ async function previousWeekRank(
   const board = await getLeaderboard(db, userId, scope, 'previous', now);
   const mine = board.me ?? board.entries.find((entry) => entry.isMe);
   // A board of one is not a result worth announcing.
-  if (!board.available || !mine || board.total < 2) return null;
+  if (board.unavailable || !mine || board.total < 2) return null;
   return { rank: mine.rank, total: board.total };
 }
 

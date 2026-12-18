@@ -16,7 +16,8 @@ export const userSearchQuerySchema = z.object({
     .regex(/^[a-z0-9_]{2,20}$/, { error: 'SEARCH_INVALID' }),
 });
 
-export const LEADERBOARD_SCOPES = ['friends', 'team', 'global'] as const;
+/** `region`: the user's team's region (e.g. a province); `country`: its top-level region. Both include sub-regions. */
+export const LEADERBOARD_SCOPES = ['friends', 'team', 'region', 'country', 'global'] as const;
 export type LeaderboardScope = (typeof LEADERBOARD_SCOPES)[number];
 
 export const LEADERBOARD_WEEKS = ['current', 'previous'] as const;

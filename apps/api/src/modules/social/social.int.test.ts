@@ -161,7 +161,7 @@ describe('GET /api/leaderboards', () => {
       [1, 'linus', 30, false],
       [3, 'ada', 10, true],
     ]);
-    expect(current).toMatchObject({ total: 3, me: null, available: true, week: 'current' });
+    expect(current).toMatchObject({ total: 3, me: null, unavailable: null, region: null, week: 'current' });
     expect(current.startsAt).toBe(leaderboardWeek(new Date()).start.toISOString());
 
     const previous = await board(ada, 'scope=global&week=previous');
@@ -180,7 +180,40 @@ describe('GET /api/leaderboards', () => {
     await giveXp('grace', 20);
     await giveXp('linus', 50);
     expect((await board(ada, 'scope=team')).entries.map((e) => e.username)).toEqual(['grace', 'ada']);
-    expect(await board(solo, 'scope=team')).toMatchObject({ available: false, entries: [] });
+    expect(await board(solo, 'scope=team')).toMatchObject({ unavailable: 'no-team', entries: [] });
+  });
+
+  it("ranks the region and the country of the user's team, sub-regions included", async () => {
+    const tr = await ctx.prisma.region.create({ data: { code: 'TR', name: 'Türkiye' } });
+    const istanbul = await ctx.prisma.region.create({ data: { code: 'TR-34', name: 'İstanbul', parentId: tr.id } });
+    const ankara = await ctx.prisma.region.create({ data: { code: 'TR-06', name: 'Ankara', parentId: tr.id } });
+    const de = await ctx.prisma.region.create({ data: { code: 'DE', name: 'Deutschland' } });
+    const ada = await user('ada', 6228);
+    await user('grace', 6229);
+    await user('linus', 6230);
+    const hans = await user('hans', 7000);
+    const solo = await user('solo');
+    const noRegion = await user('nora', 8000);
+    await ctx.prisma.team.update({ where: { frcNumber: 6228 }, data: { regionId: istanbul.id } });
+    await ctx.prisma.team.update({ where: { frcNumber: 6229 }, data: { regionId: istanbul.id } });
+    await ctx.prisma.team.update({ where: { frcNumber: 6230 }, data: { regionId: ankara.id } });
+    await ctx.prisma.team.update({ where: { frcNumber: 7000 }, data: { regionId: de.id } });
+    for (const name of ['ada', 'grace', 'linus', 'hans']) await giveXp(name, 10);
+
+    const region = await board(ada, 'scope=region');
+    expect(region.entries.map((e) => e.username).sort()).toEqual(['ada', 'grace']);
+    expect(region.region).toEqual({ code: 'TR-34', name: 'İstanbul' });
+    const country = await board(ada, 'scope=country');
+    expect(country.entries.map((e) => e.username).sort()).toEqual(['ada', 'grace', 'linus']);
+    expect(country.region).toEqual({ code: 'TR', name: 'Türkiye' });
+    // A team placed directly in a country: its region and country boards are the same.
+    for (const scope of ['region', 'country']) {
+      const own = await board(hans, `scope=${scope}`);
+      expect(own.entries.map((e) => e.username)).toEqual(['hans']);
+      expect(own.region).toEqual({ code: 'DE', name: 'Deutschland' });
+    }
+    expect(await board(solo, 'scope=region')).toMatchObject({ unavailable: 'no-team', entries: [] });
+    expect(await board(noRegion, 'scope=country')).toMatchObject({ unavailable: 'no-region', entries: [] });
   });
 
   it('lists every friend, even without XP, on the friends board', async () => {
@@ -222,7 +255,7 @@ describe('GET /api/leaderboards', () => {
 
   it('validates the query', async () => {
     const ada = await user('ada');
-    expect((await request(ada, 'GET', '/api/leaderboards?scope=region')).json().error.fields).toEqual({
+    expect((await request(ada, 'GET', '/api/leaderboards?scope=planet')).json().error.fields).toEqual({
       scope: 'SCOPE_INVALID',
     });
   });

@@ -23,26 +23,56 @@ interface RankedRow {
   total: number;
 }
 
+type BoardScope =
+  | { filter: Prisma.Sql; region: LeaderboardDto['region'] }
+  | { unavailable: NonNullable<LeaderboardDto['unavailable']> };
+
+/** The top-level ancestor of a region (regions form a tree without cycles, see teamAdminService). */
+async function rootRegion(db: Db, regionId: string) {
+  let region = await db.region.findUniqueOrThrow({ where: { id: regionId } });
+  while (region.parentId) region = await db.region.findUniqueOrThrow({ where: { id: region.parentId } });
+  return region;
+}
+
 /**
  * Who takes part in a board. The signed-in user always sees themself. Friends boards list every
- * friend (friends chose each other); team and global boards list only users who earned XP this
- * week and did not opt out of leaderboards. Suspended users are never listed.
+ * friend (friends chose each other); team, regional and global boards list only users who earned
+ * XP this week and did not opt out of leaderboards. Suspended users are never listed. Regional
+ * boards cover the user's team's region (or its top-level region) with all sub-regions.
  */
-async function scopeFilter(db: Db, userId: string, scope: LeaderboardScope): Promise<Prisma.Sql | null> {
+async function boardScope(db: Db, userId: string, scope: LeaderboardScope): Promise<BoardScope> {
   const listed = Prisma.sql`(u.id = ${userId}::uuid OR (u."showOnLeaderboards" AND u."suspendedAt" IS NULL AND COALESCE(totals.xp, 0) > 0))`;
-  switch (scope) {
-    case 'friends': {
-      const ids = [userId, ...(await friendIds(db, userId))];
-      return Prisma.sql`u.id IN (${Prisma.join(ids.map((id) => Prisma.sql`${id}::uuid`))}) AND u."suspendedAt" IS NULL`;
-    }
-    case 'team': {
-      const me = await db.user.findUniqueOrThrow({ where: { id: userId }, select: { teamId: true } });
-      if (!me.teamId) return null;
-      return Prisma.sql`u."teamId" = ${me.teamId}::uuid AND ${listed}`;
-    }
-    case 'global':
-      return listed;
+  if (scope === 'friends') {
+    const ids = [userId, ...(await friendIds(db, userId))];
+    const filter = Prisma.sql`u.id IN (${Prisma.join(ids.map((id) => Prisma.sql`${id}::uuid`))}) AND u."suspendedAt" IS NULL`;
+    return { filter, region: null };
   }
+  if (scope === 'global') return { filter: listed, region: null };
+
+  const me = await db.user.findUniqueOrThrow({
+    where: { id: userId },
+    select: { teamId: true, team: { select: { regionId: true } } },
+  });
+  if (!me.teamId) return { unavailable: 'no-team' };
+  if (scope === 'team') return { filter: Prisma.sql`u."teamId" = ${me.teamId}::uuid AND ${listed}`, region: null };
+
+  const regionId = me.team?.regionId;
+  if (!regionId) return { unavailable: 'no-region' };
+  const region =
+    scope === 'country'
+      ? await rootRegion(db, regionId)
+      : await db.region.findUniqueOrThrow({ where: { id: regionId } });
+  const filter = Prisma.sql`u."teamId" IN (
+    SELECT tm.id FROM teams tm WHERE tm."regionId" IN (
+      WITH RECURSIVE subtree AS (
+        SELECT r.id FROM regions r WHERE r.id = ${region.id}::uuid
+        UNION ALL
+        SELECT r.id FROM regions r JOIN subtree ON r."parentId" = subtree.id
+      )
+      SELECT id FROM subtree
+    )
+  ) AND ${listed}`;
+  return { filter, region: { code: region.code, name: region.name } };
 }
 
 export async function getLeaderboard(
@@ -54,8 +84,10 @@ export async function getLeaderboard(
 ): Promise<LeaderboardDto> {
   const { start, end } = leaderboardWeek(now, week === 'previous' ? -1 : 0);
   const base = { scope, week, startsAt: start.toISOString(), endsAt: end.toISOString() };
-  const filter = await scopeFilter(db, userId, scope);
-  if (!filter) return { ...base, entries: [], me: null, total: 0, available: false };
+  const board = await boardScope(db, userId, scope);
+  if ('unavailable' in board)
+    return { ...base, entries: [], me: null, total: 0, unavailable: board.unavailable, region: null };
+  const { filter } = board;
 
   const rows = await db.$queryRaw<RankedRow[]>`
     WITH totals AS (
@@ -97,6 +129,7 @@ export async function getLeaderboard(
     entries: top.map(toEntry),
     me: mine ? toEntry(mine) : null,
     total: rows[0]?.total ?? 0,
-    available: true,
+    unavailable: null,
+    region: board.region,
   };
 }

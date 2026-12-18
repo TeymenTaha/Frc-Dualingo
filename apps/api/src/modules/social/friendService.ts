@@ -100,7 +100,12 @@ export async function sendFriendRequest(
     if (isUniqueViolation(error)) throw new AppError('FRIEND_REQUEST_EXISTS', 'Request already exists');
     throw error;
   }
-  await notify(db, { userId: targetId, type: 'friend_request', dedupeKey: `friend-request:${userId}`, actorId: userId });
+  await notify(db, {
+    userId: targetId,
+    type: 'friend_request',
+    dedupeKey: `friend-request:${userId}`,
+    actorId: userId,
+  });
   return { relation: 'outgoing' };
 }
 
