@@ -1,0 +1,62 @@
+{
+  "slug": "field-relative-drive",
+  "track": "software",
+  "title": {
+    "en": "Field-relative driving",
+    "tr": "Sahaya göre sürüş"
+  },
+  "summary": {
+    "en": "Driving where stick directions refer to the field, not to the robot, so \"forward\" always means away from the driver.",
+    "tr": "Çubuk yönlerinin robota değil sahaya göre olduğu sürüş; böylece \"ileri\" her zaman sürücüden uzağa demektir."
+  },
+  "detail": {
+    "en": "In robot-relative driving, pushing the stick forward moves the robot toward its own front. In field-relative (field-oriented) driving, the requested speeds are along the field axes, and the code rotates them by the robot's heading before kinematics:\n\n`ChassisSpeeds.fromFieldRelativeSpeeds(vx, vy, omega, robotAngle)`\n\nThe rotation speed omega is the same in both frames. It needs an accurate heading from the gyro and is mostly used on holonomic drivetrains (swerve, mecanum) that can move sideways.",
+    "tr": "Robota göre sürüşte çubuğu ileri itmek robotu kendi önüne doğru götürür. Sahaya göre (field-oriented) sürüşte istenen hızlar saha eksenleri boyuncadır; kod bunları kinematikten önce robotun yönüyle döndürür:\n\n`ChassisSpeeds.fromFieldRelativeSpeeds(vx, vy, omega, robotAngle)`\n\nDönüş hızı omega iki çerçevede de aynıdır. Gyro'dan doğru bir yön gerektirir ve çoğunlukla yana gidebilen holonomik sürüşlerde (swerve, mecanum) kullanılır."
+  },
+  "usage": {
+    "en": "Swerve teams usually drive field-relative in teleop. Zero the heading at a known orientation, and with the always blue origin invert the inputs on the red alliance.",
+    "tr": "Swerve takımları teleop'ta genelde sahaya göre sürer. Yönü bilinen bir duruşta sıfırla; always blue origin kullanıyorsan kırmızı ittifakta girişleri ters çevir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Field-relative request converted with the current heading (example from the WPILib docs).",
+        "tr": "Sahaya göre isteğin mevcut yönle dönüştürülmesi (WPILib dokümanından örnek)."
+      },
+      "code": "ChassisSpeeds speeds = ChassisSpeeds.fromFieldRelativeSpeeds(\n    2.0, 2.0, Math.PI / 2.0, Rotation2d.fromDegrees(45.0));\nSwerveModuleState[] states = kinematics.toSwerveModuleStates(speeds);"
+    }
+  ],
+  "related": [
+    "chassis-speeds",
+    "kinematics",
+    "robot-heading",
+    "gyroscope",
+    "field-coordinate-system"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/kinematics-and-odometry/intro-and-chassis-speeds.html",
+      "title": "Introduction to Kinematics and The ChassisSpeeds Class",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/kinematics-and-odometry/swerve-drive-kinematics.html",
+      "title": "Swerve Drive Kinematics",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/basic-programming/coordinate-system.html",
+      "title": "Coordinate System",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/kinematics/ChassisSpeeds.html",
+      "title": "ChassisSpeeds (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "slug": "kinematics",
+  "track": "software",
+  "title": {
+    "en": "Drive kinematics",
+    "tr": "Sürüş kinematiği"
+  },
+  "summary": {
+    "en": "The math that converts between how the whole robot moves and how each wheel or module must move.",
+    "tr": "Robotun bütün olarak hareketi ile her tekerleğin ya da modülün hareketi arasında dönüşüm yapan matematik."
+  },
+  "detail": {
+    "en": "WPILib's kinematics classes (WPILib 2026) work in two directions:\n\n- **Inverse kinematics**: `ChassisSpeeds` → wheel speeds (`DifferentialDriveKinematics.toWheelSpeeds`) or swerve module states (`SwerveDriveKinematics.toSwerveModuleStates`).\n- **Forward kinematics**: measured wheel speeds → `ChassisSpeeds` (`toChassisSpeeds`).\n\nA differential drive needs only the track width; a swerve drive needs each module's position relative to the robot center (+x forward, +y left, meters). For a differential drive: left = vx − (W/2)·ω and right = vx + (W/2)·ω.",
+    "tr": "WPILib'in kinematik sınıfları (WPILib 2026) iki yönde çalışır:\n\n- **Ters kinematik**: `ChassisSpeeds` → tekerlek hızları (`DifferentialDriveKinematics.toWheelSpeeds`) ya da swerve modül durumları (`SwerveDriveKinematics.toSwerveModuleStates`).\n- **İleri kinematik**: ölçülen tekerlek hızları → `ChassisSpeeds` (`toChassisSpeeds`).\n\nDiferansiyel sürüş yalnızca track width'e ihtiyaç duyar; swerve sürüş her modülün robot merkezine göre konumunu ister (+x ileri, +y sol, metre). Diferansiyel sürüş için: sol = vx − (W/2)·ω ve sağ = vx + (W/2)·ω."
+  },
+  "usage": {
+    "en": "Drive code and trajectory followers produce a `ChassisSpeeds`, and kinematics turns it into per-wheel targets. Odometry uses forward kinematics internally. Module order in a swerve kinematics object must match everywhere it is used.",
+    "tr": "Sürüş kodu ve trajectory takipçileri bir `ChassisSpeeds` üretir; kinematik bunu tekerlek başına hedeflere çevirir. Odometri içeride ileri kinematiği kullanır. Swerve kinematik nesnesindeki modül sırası kullanıldığı her yerde aynı olmalıdır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Inverse kinematics for a differential drive with a 27-inch track width (example from the WPILib docs).",
+        "tr": "27 inçlik track width'e sahip bir diferansiyel sürüş için ters kinematik (WPILib dokümanından örnek)."
+      },
+      "code": "DifferentialDriveKinematics kinematics =\n    new DifferentialDriveKinematics(Units.inchesToMeters(27.0));\nvar wheelSpeeds = kinematics.toWheelSpeeds(new ChassisSpeeds(2.0, 0, 1.0));\ndouble left = wheelSpeeds.leftMetersPerSecond;"
+    }
+  ],
+  "related": [
+    "chassis-speeds",
+    "odometry",
+    "field-relative-drive",
+    "trajectory"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/kinematics-and-odometry/intro-and-chassis-speeds.html",
+      "title": "Introduction to Kinematics and The ChassisSpeeds Class",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/kinematics-and-odometry/differential-drive-kinematics.html",
+      "title": "Differential Drive Kinematics",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/kinematics-and-odometry/swerve-drive-kinematics.html",
+      "title": "Swerve Drive Kinematics",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/kinematics/DifferentialDriveKinematics.html",
+      "title": "DifferentialDriveKinematics (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

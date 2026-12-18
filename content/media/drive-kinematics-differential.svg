@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="600" height="360" fill="#ffffff"/>
+  <defs>
+    <marker id="dkd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0f172a"/>
+    </marker>
+    <marker id="dkd-arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#15803d"/>
+    </marker>
+    <marker id="dkd-arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="200" y="90" width="200" height="200" rx="4" fill="#e0f2fe" stroke="#334155" stroke-width="2"/>
+  <rect x="180" y="150" width="24" height="80" rx="3" fill="#334155"/>
+  <rect x="396" y="150" width="24" height="80" rx="3" fill="#334155"/>
+  <g stroke="#0f172a" stroke-width="3" fill="none" marker-end="url(#dkd-arrow)">
+    <line x1="192" y1="150" x2="192" y2="80"/>
+    <line x1="408" y1="150" x2="408" y2="40"/>
+    <line x1="250" y1="200" x2="250" y2="110"/>
+  </g>
+  <g font-size="20" font-weight="bold" fill="#0f172a">
+    <text x="130" y="95">vL</text>
+    <text x="425" y="60">vR</text>
+    <text x="212" y="125">vx</text>
+  </g>
+  <path d="M 340 210 A 40 40 0 1 0 300 250" fill="none" stroke="#15803d" stroke-width="3" marker-end="url(#dkd-arrow-green)"/>
+  <text x="350" y="255" font-size="22" font-weight="bold" fill="#15803d">ω</text>
+  <circle cx="300" cy="210" r="5" fill="#0f172a"/>
+  <line x1="192" y1="320" x2="408" y2="320" stroke="#475569" stroke-width="2" marker-start="url(#dkd-arrow-gray)" marker-end="url(#dkd-arrow-gray)"/>
+  <line x1="192" y1="235" x2="192" y2="330" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="408" y1="235" x2="408" y2="330" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="300" y="312" text-anchor="middle" font-size="18" font-weight="bold" fill="#334155">W</text>
+  <g font-size="16" fill="#0f172a">
+    <text x="440" y="150">vL = vx − (W/2)·ω</text>
+    <text x="440" y="175">vR = vx + (W/2)·ω</text>
+  </g>
+</svg>

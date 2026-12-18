@@ -1,0 +1,97 @@
+{
+  "slug": "autonomous-programming",
+  "title": {
+    "en": "Autonomous Programming",
+    "tr": "Otonom Programlama"
+  },
+  "description": {
+    "en": "Track the robot's position on the field and build autonomous routines that drive it.",
+    "tr": "Robotun sahadaki konumunu takip et ve onu süren otonom rutinler kur."
+  },
+  "requires": [
+    "robot-control"
+  ],
+  "stages": [
+    {
+      "slug": "robot-pose",
+      "title": {
+        "en": "Knowing Where the Robot Is",
+        "tr": "Robot Nerede?"
+      },
+      "description": {
+        "en": "Field coordinates, odometry and drivetrain kinematics in WPILib.",
+        "tr": "WPILib'de saha koordinatları, odometri ve sürüş kinematiği."
+      },
+      "lessons": [
+        {
+          "slug": "field-coordinates",
+          "title": {
+            "en": "Field Coordinates",
+            "tr": "Saha Koordinatları"
+          },
+          "description": {
+            "en": "Describe positions and headings with Pose2d.",
+            "tr": "Konum ve yönü Pose2d ile ifade et."
+          }
+        },
+        {
+          "slug": "differential-odometry",
+          "title": {
+            "en": "Differential Drive Odometry",
+            "tr": "Diferansiyel Sürüşte Odometri"
+          },
+          "description": {
+            "en": "Combine encoders and a gyro into a field pose.",
+            "tr": "Encoder'ları ve gyro'yu birleştirip sahadaki konumu bul."
+          }
+        },
+        {
+          "slug": "drive-kinematics",
+          "title": {
+            "en": "Drive Kinematics",
+            "tr": "Sürüş Kinematiği"
+          },
+          "description": {
+            "en": "Convert between robot speeds and wheel speeds.",
+            "tr": "Robot hızları ile tekerlek hızları arasında dönüşüm yap."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "autonomous-routines",
+      "title": {
+        "en": "Autonomous Routines",
+        "tr": "Otonom Rutinler"
+      },
+      "description": {
+        "en": "Compose commands into routines and follow trajectories.",
+        "tr": "Command'ları rutinlere dönüştür ve trajectory takip et."
+      },
+      "lessons": [
+        {
+          "slug": "autonomous-commands",
+          "title": {
+            "en": "Autonomous with Commands",
+            "tr": "Command'larla Otonom"
+          },
+          "description": {
+            "en": "Build, choose and start an autonomous routine.",
+            "tr": "Otonom rutini kur, seç ve başlat."
+          }
+        },
+        {
+          "slug": "trajectory-following",
+          "title": {
+            "en": "Following Trajectories",
+            "tr": "Trajectory Takibi"
+          },
+          "description": {
+            "en": "Generate a trajectory and follow it with a controller.",
+            "tr": "Bir trajectory oluştur ve kontrolcüyle takip et."
+          }
+        }
+      ]
+    }
+  ]
+}

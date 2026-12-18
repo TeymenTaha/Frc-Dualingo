@@ -1,0 +1,57 @@
+{
+  "slug": "trajectory",
+  "track": "software",
+  "title": {
+    "en": "Trajectory",
+    "tr": "Trajectory (yörünge)"
+  },
+  "summary": {
+    "en": "A path across the field with timing: for every moment it gives the pose, velocity and acceleration the robot should have.",
+    "tr": "Zamanlaması olan bir saha rotası: her an için robotun sahip olması gereken pose'u, hızı ve ivmeyi verir."
+  },
+  "detail": {
+    "en": "In WPILib 2026 `TrajectoryGenerator.generateTrajectory(...)` builds a `Trajectory` from waypoints and a `TrajectoryConfig` (max velocity in m/s and max acceleration in m/s², plus optional constraints such as `setKinematics`). The result is a list of `Trajectory.State`s with time, pose, velocity, acceleration and curvature; `sample(t)` interpolates the state at time t.\n\nA controller (`LTVUnicycleController` for differential drives, `HolonomicDriveController` for swerve) compares the sampled reference with the odometry pose and outputs corrected `ChassisSpeeds`. Generating takes about 10–25 ms, so do it at startup.",
+    "tr": "WPILib 2026'da `TrajectoryGenerator.generateTrajectory(...)`, waypoint'lerden ve bir `TrajectoryConfig`'ten (m/s cinsinden maksimum hız, m/s² cinsinden maksimum ivme ve `setKinematics` gibi isteğe bağlı kısıtlar) bir `Trajectory` üretir. Sonuç; zaman, pose, hız, ivme ve eğrilik içeren `Trajectory.State`'lerden oluşan bir listedir; `sample(t)`, t anındaki durumu ara değerlemeyle bulur.\n\nBir kontrolcü (diferansiyel sürüş için `LTVUnicycleController`, swerve için `HolonomicDriveController`), örneklenen referansı odometri pose'uyla karşılaştırır ve düzeltilmiş `ChassisSpeeds` üretir. Üretmek yaklaşık 10–25 ms sürer; bu yüzden açılışta yapılmalıdır."
+  },
+  "usage": {
+    "en": "Used in autonomous to drive smooth, repeatable paths. Many teams create paths in third-party tools such as PathPlanner or Choreo, which have their own libraries and docs; the underlying ideas are the same.",
+    "tr": "Otonomda düzgün ve tekrarlanabilir rotalar sürmek için kullanılır. Birçok takım rotalarını, kendi kütüphaneleri ve dokümanları olan PathPlanner ya da Choreo gibi üçüncü parti araçlarla oluşturur; temel fikirler aynıdır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Sampling the reference 3.4 s into the trajectory and computing corrected speeds (from the WPILib LTV docs).",
+        "tr": "Trajectory'nin 3,4. saniyesindeki referansı örnekleme ve düzeltilmiş hızları hesaplama (WPILib LTV dokümanından)."
+      },
+      "code": "Trajectory.State reference = trajectory.sample(3.4);\nChassisSpeeds adjustedSpeeds = controller.calculate(currentRobotPose, reference);"
+    }
+  ],
+  "related": [
+    "pose2d",
+    "odometry",
+    "kinematics",
+    "chassis-speeds",
+    "pid-controller",
+    "feedforward"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/trajectories/trajectory-generation.html",
+      "title": "Trajectory Generation",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/trajectories/ltv.html",
+      "title": "LTV Unicycle Controller",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/trajectory/Trajectory.State.html",
+      "title": "Trajectory.State (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

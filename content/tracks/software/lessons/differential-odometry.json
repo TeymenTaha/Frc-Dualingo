@@ -1,0 +1,376 @@
+{
+  "slug": "differential-odometry",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/kinematics-and-odometry/differential-drive-odometry.html",
+      "title": "Differential Drive Odometry",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/kinematics/DifferentialDriveOdometry.html",
+      "title": "DifferentialDriveOdometry (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/kinematics-and-odometry/swerve-drive-odometry.html",
+      "title": "Swerve Drive Odometry",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/state-space/state-space-pose-estimators.html",
+      "title": "Pose Estimators",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/ADXRS450_Gyro.html",
+      "title": "ADXRS450_Gyro (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "[[concept:odometry|Odometry]] estimates the robot's [[concept:pose2d|pose]] on the field from its own sensors. WPILib's `DifferentialDriveOdometry` (WPILib 2026) combines three inputs every loop:\n\n- the heading from a [[concept:gyroscope|gyro]], as a `Rotation2d` that is **counterclockwise positive**;\n- the distance driven by the left and right wheels from the [[concept:encoder|encoders]], in **meters**, both **increasing when the robot drives forward**;\n- a starting pose given once, in the constructor.\n\nCall `update(...)` once per loop, usually in the drive [[concept:subsystem|subsystem]]'s `periodic()`. `getPoseMeters()` returns the latest estimate without updating it.",
+        "tr": "[[concept:odometry|Odometri]], robotun sahadaki [[concept:pose2d|pose]]'unu (konum + yön) kendi sensörlerinden tahmin eder. WPILib'in `DifferentialDriveOdometry` sınıfı (WPILib 2026) her döngüde üç girdiyi birleştirir:\n\n- [[concept:gyroscope|gyro]]'dan gelen yön; **saat yönünün tersine pozitif** bir `Rotation2d` olarak;\n- sol ve sağ tekerleklerin gittiği mesafe, [[concept:encoder|encoder]]'lardan **metre** cinsinden; robot **ileri gittiğinde ikisi de artmalı**;\n- yapıcıda bir kez verilen başlangıç pose'u.\n\n`update(...)` her döngüde bir kez çağrılır; genelde sürüş [[concept:subsystem|subsystem]]'inin `periodic()` metodunda. `getPoseMeters()`, güncelleme yapmadan son tahmini döndürür."
+      },
+      "code": "// WPILib 2026 – inside DriveSubsystem (m_gyro and the encoders are declared above)\nprivate final DifferentialDriveOdometry m_odometry =\n    new DifferentialDriveOdometry(\n        m_gyro.getRotation2d(),\n        m_leftEncoder.getDistance(),\n        m_rightEncoder.getDistance(),\n        new Pose2d(1.0, 2.0, Rotation2d.kZero));\n\n@Override\npublic void periodic() {\n    m_odometry.update(\n        m_gyro.getRotation2d(),\n        m_leftEncoder.getDistance(),\n        m_rightEncoder.getDistance());\n}\n\npublic Pose2d getPose() {\n    return m_odometry.getPoseMeters();\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "odometry-update-code",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Complete the drive subsystem's `periodic()` so the odometry is updated every loop.",
+          "tr": "Odometri her döngüde güncellensin diye sürüş subsystem'inin `periodic()` metodunu tamamla."
+        },
+        "explanation": {
+          "en": "`update` takes the gyro heading as a counterclockwise-positive `Rotation2d` (`getRotation2d()`), then the left and right distances in meters (`getDistance()`, not the rate). `getPoseMeters()` reads the result.",
+          "tr": "`update`, gyro yönünü saat yönünün tersine pozitif bir `Rotation2d` olarak (`getRotation2d()`), ardından sol ve sağ mesafeleri metre cinsinden (`getDistance()`; hız değil) alır. Sonuç `getPoseMeters()` ile okunur."
+        },
+        "hint": {
+          "en": "Odometry needs distances, not speeds.",
+          "tr": "Odometri hız değil, mesafe ister."
+        },
+        "code": "@Override\npublic void periodic() {\n    m_odometry.{{method}}(\n        m_gyro.{{heading}}(),\n        m_leftEncoder.{{dist}}(),\n        m_rightEncoder.getDistance());\n    m_field.setRobotPose(m_odometry.{{pose}}());\n}",
+        "bank": [
+          "update",
+          "resetPosition",
+          "getRotation2d",
+          "getRate",
+          "getDistance",
+          "getPoseMeters",
+          "getAngle"
+        ],
+        "blanks": {
+          "method": [
+            "update"
+          ],
+          "heading": [
+            "getRotation2d"
+          ],
+          "dist": [
+            "getDistance"
+          ],
+          "pose": [
+            "getPoseMeters"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "straight-drive-pose",
+        "type": "numeric",
+        "prompt": {
+          "en": "Odometry starts at x = 1.0 m, y = 2.0 m, heading 90°. The robot drives straight forward: both encoders increase by 1.5 m and the gyro stays at 90°. What is the new **y** coordinate?",
+          "tr": "Odometri x = 1,0 m, y = 2,0 m, yön 90° ile başlıyor. Robot dümdüz ileri gidiyor: iki encoder da 1,5 m artıyor ve gyro 90°'de kalıyor. Yeni **y** koordinatı nedir?"
+        },
+        "explanation": {
+          "en": "90° points along +Y, so driving forward 1.5 m moves the robot along +Y: y = 2.0 + 1.5 = 3.5 m, and x stays 1.0 m.",
+          "tr": "90° +Y yönünü gösterir; bu yüzden 1,5 m ileri gitmek robotu +Y boyunca taşır: y = 2,0 + 1,5 = 3,5 m, x ise 1,0 m'de kalır."
+        },
+        "hint": {
+          "en": "Which axis does a heading of 90° point along?",
+          "tr": "90°'lik yön hangi ekseni gösterir?"
+        },
+        "answer": 3.5,
+        "tolerance": 0.01,
+        "unit": {
+          "en": "m",
+          "tr": "m"
+        },
+        "commonMistakes": [
+          {
+            "value": 2,
+            "feedback": {
+              "en": "At 90° the robot faces +Y, so forward motion changes y, not x.",
+              "tr": "90°'de robot +Y'ye bakar; ileri hareket x'i değil, y'yi değiştirir."
+            }
+          },
+          {
+            "value": 0.5,
+            "feedback": {
+              "en": "Counterclockwise positive: 90° is +Y, not −Y.",
+              "tr": "Saat yönünün tersi pozitiftir: 90° −Y değil, +Y'dir."
+            }
+          },
+          {
+            "value": 5,
+            "feedback": {
+              "en": "Both encoders measure the same 1.5 m of travel; they are not added together.",
+              "tr": "İki encoder da aynı 1,5 m'lik yolu ölçer; birbirine eklenmezler."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "clockwise-gyro",
+        "type": "error-detection",
+        "prompt": {
+          "en": "The robot uses an `ADXRS450_Gyro`. When the robot turns left, the pose on the dashboard turns right. Find the faulty line.",
+          "tr": "Robot bir `ADXRS450_Gyro` kullanıyor. Robot sola döndüğünde dashboard'daki pose sağa dönüyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "`ADXRS450_Gyro.getAngle()` is clockwise positive, but odometry expects counterclockwise positive. Line 2 turns the clockwise angle straight into a `Rotation2d`, so every turn is mirrored. Use `m_gyro.getRotation2d()`, which is counterclockwise positive.",
+          "tr": "`ADXRS450_Gyro.getAngle()` saat yönünde pozitiftir, ama odometri saat yönünün tersine pozitif bekler. 2. satır saat yönündeki açıyı doğrudan `Rotation2d`'ye çeviriyor; bu yüzden her dönüş ayna görüntüsü gibi ters çıkıyor. Saat yönünün tersine pozitif olan `m_gyro.getRotation2d()` kullanılmalı."
+        },
+        "hint": {
+          "en": "Compare the sign conventions of `getAngle()` and WPILib's coordinate system.",
+          "tr": "`getAngle()` ile WPILib koordinat sisteminin işaret kurallarını karşılaştır."
+        },
+        "code": "public void periodic() {\n    Rotation2d heading = Rotation2d.fromDegrees(m_gyro.getAngle());\n    m_odometry.update(\n        heading,\n        m_leftEncoder.getDistance(),\n        m_rightEncoder.getDistance());\n}",
+        "errorLines": [
+          2
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "sign",
+              "text": {
+                "en": "`getAngle()` is clockwise positive; odometry needs counterclockwise positive",
+                "tr": "`getAngle()` saat yönünde pozitif; odometri saat yönünün tersine pozitif ister"
+              }
+            },
+            {
+              "id": "radians",
+              "text": {
+                "en": "`getAngle()` is already in radians",
+                "tr": "`getAngle()` zaten radyan cinsinden"
+              },
+              "feedback": {
+                "en": "The ADXRS450 returns degrees, so `fromDegrees` is the right unit. The problem is the direction.",
+                "tr": "ADXRS450 derece döndürür; `fromDegrees` doğru birimdir. Sorun yönde."
+              }
+            },
+            {
+              "id": "swap",
+              "text": {
+                "en": "Left and right encoders are swapped",
+                "tr": "Sol ve sağ encoder yer değiştirmiş"
+              },
+              "feedback": {
+                "en": "The order matches `update(gyroAngle, left, right)`. Swapped encoders would also cause trouble, but the gyro sign is what mirrors the turn here.",
+                "tr": "Sıra `update(gyroAngle, left, right)` ile uyumlu. Yer değiştirmiş encoder'lar da sorun yaratırdı, ama burada dönüşü ters gösteren gyro işaretidir."
+              }
+            }
+          ],
+          "correct": "sign"
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "At the start of autonomous you usually **reset the pose** to where the robot really stands:\n\n`resetPosition(gyroAngle, leftDistance, rightDistance, newPose)`\n\nPass the **current** gyro and encoder readings. The Javadoc says WPILib offsets the gyro angle for you, so you do not need to zero the gyro yourself. The WPILib docs add: if you reset the gyro or the encoders at any point, you must call `resetPosition` with the new readings. The class Javadoc also asks you to zero the encoders before using the class.",
+        "tr": "Otonomun başında genelde **pose sıfırlanır**, yani robotun gerçekte durduğu yere ayarlanır:\n\n`resetPosition(gyroAngle, leftDistance, rightDistance, newPose)`\n\n**O anki** gyro ve encoder okumalarını ver. Javadoc'a göre WPILib gyro açısını senin yerine ofsetler; yani gyro'yu kendin sıfırlamana gerek yoktur. WPILib dokümanı şunu da ekler: gyro'yu ya da encoder'ları herhangi bir anda sıfırlarsan, `resetPosition`'ı yeni okumalarla çağırmalısın. Sınıfın Javadoc'u ayrıca sınıfı kullanmadan önce encoder'ları sıfırlamanı ister."
+      },
+      "code": "// WPILib 2026\npublic void resetPose(Pose2d pose) {\n    m_odometry.resetPosition(\n        m_gyro.getRotation2d(),\n        m_leftEncoder.getDistance(),\n        m_rightEncoder.getDistance(),\n        pose);\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "reset-encoders-scenario",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your autonomous starts with the robot placed at a known spot on the field.",
+          "tr": "Otonomunuz, robot sahada bilinen bir noktaya yerleştirilmiş olarak başlıyor."
+        },
+        "explanation": {
+          "en": "Odometry stores the last encoder and gyro readings it saw. If the sensors are zeroed without telling it, the next `update` sees a large jump. WPILib's docs: after resetting the gyro or encoders, call `resetPosition` with the new readings and the new pose.",
+          "tr": "Odometri gördüğü son encoder ve gyro okumalarını saklar. Sensörler ona haber verilmeden sıfırlanırsa, bir sonraki `update` büyük bir sıçrama görür. WPILib dokümanı: gyro'yu ya da encoder'ları sıfırladıktan sonra `resetPosition`'ı yeni okumalar ve yeni pose ile çağır."
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "During testing the robot was pushed around, and the encoders now read 4.2 m. At the start of autonomous you call `m_leftEncoder.reset()` and `m_rightEncoder.reset()`. What else do you do?",
+              "tr": "Testler sırasında robot ileri geri itildi ve encoder'lar şu an 4,2 m gösteriyor. Otonomun başında `m_leftEncoder.reset()` ve `m_rightEncoder.reset()` çağırıyorsun. Başka ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "reset-position",
+                "text": {
+                  "en": "Call `resetPosition` with the gyro, both distances (now 0) and the starting pose",
+                  "tr": "`resetPosition`'ı gyro, iki mesafe (artık 0) ve başlangıç pose'u ile çağır"
+                },
+                "next": "which-pose"
+              },
+              {
+                "id": "nothing",
+                "text": {
+                  "en": "Nothing; odometry will notice the encoders were reset",
+                  "tr": "Hiçbir şey; odometri encoder'ların sıfırlandığını fark eder"
+                },
+                "next": "jump"
+              }
+            ]
+          },
+          {
+            "id": "which-pose",
+            "text": {
+              "en": "Which pose do you pass?",
+              "tr": "Hangi pose'u verirsin?"
+            },
+            "choices": [
+              {
+                "id": "real-start",
+                "text": {
+                  "en": "The pose where the robot actually starts on the field",
+                  "tr": "Robotun sahada gerçekten başladığı pose"
+                },
+                "next": "good"
+              },
+              {
+                "id": "zero-pose",
+                "text": {
+                  "en": "`new Pose2d()` (the origin), to keep it simple",
+                  "tr": "Basit olsun diye `new Pose2d()` (orijin)"
+                },
+                "next": "wrong-origin"
+              }
+            ]
+          },
+          {
+            "id": "jump",
+            "outcome": "failure",
+            "text": {
+              "en": "On the next `update`, odometry sees the distances fall from 4.2 m to 0 m and believes the robot drove 4.2 m backward. The pose jumps and the path is followed from the wrong place.",
+              "tr": "Bir sonraki `update`'te odometri mesafelerin 4,2 m'den 0 m'ye düştüğünü görür ve robotun 4,2 m geri gittiğini sanır. Pose sıçrar ve rota yanlış yerden takip edilir."
+            }
+          },
+          {
+            "id": "wrong-origin",
+            "outcome": "failure",
+            "text": {
+              "en": "The robot is not standing at the origin corner, so every field-relative target is off by the distance between the two. Odometry only tracks changes from the pose you give it.",
+              "tr": "Robot orijin köşesinde durmuyor; bu yüzden sahaya göre verilen her hedef aradaki mesafe kadar kayar. Odometri yalnızca verdiğin pose'a göre değişimleri takip eder."
+            }
+          },
+          {
+            "id": "good",
+            "outcome": "success",
+            "text": {
+              "en": "Odometry now starts from the real field pose with matching sensor readings, so later updates only add the motion that actually happens.",
+              "tr": "Odometri artık gerçek saha pose'undan ve uyumlu sensör okumalarıyla başlar; sonraki güncellemeler yalnızca gerçekten olan hareketi ekler."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Odometry is **dead reckoning**: it only adds up measured motion, so errors pile up. The WPILib docs warn that the estimate drifts over time and that contact with other robots makes it worse; they also note it is usually accurate enough during autonomous.\n\nWhy? (general robotics, not WPILib-specific) Encoders measure how far the **wheels turn**, not how far the robot really moves. When wheels slip during hard acceleration, or the robot is shoved sideways while its wheels barely turn, the encoders and reality disagree, and that error stays in the pose.\n\nWPILib's **pose estimators** combine odometry with occasional field-relative measurements, such as a camera seeing AprilTags, to correct the drift.",
+        "tr": "Odometri bir **dead reckoning** (ölü hesap) yöntemidir: yalnızca ölçülen hareketleri toplar, bu yüzden hatalar birikir. WPILib dokümanı tahminin zamanla kaydığını (drift) ve diğer robotlarla temasın bunu kötüleştirdiğini belirtir; otonom süresince genelde yeterince doğru olduğunu da ekler.\n\nNeden? (genel robotik bilgisi, WPILib'e özel değil) Encoder'lar robotun gerçekte ne kadar ilerlediğini değil, **tekerleklerin ne kadar döndüğünü** ölçer. Sert hızlanmada tekerlekler patinaj yaptığında ya da robot tekerlekleri neredeyse dönmeden yana doğru itildiğinde encoder'lar ile gerçek uyuşmaz ve bu hata pose'da kalır.\n\nWPILib'in **pose estimator** sınıfları, odometriyi ara sıra gelen sahaya göre ölçümlerle (örneğin AprilTag gören bir kamerayla) birleştirerek bu kaymayı düzeltir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "why-drift",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "In teleop a defender pushes your differential-drive robot sideways by about half a meter. Its wheels hardly turn. What happens to the odometry pose?",
+          "tr": "Teleop sırasında bir savunma robotu sizin diferansiyel sürüşlü robotunuzu yaklaşık yarım metre yana itiyor. Tekerlekler neredeyse hiç dönmüyor. Odometri pose'una ne olur?"
+        },
+        "explanation": {
+          "en": "Odometry only knows what the encoders and gyro measure. A sideways shove barely turns the wheels, so the pose does not move with the robot and keeps that error until something corrects it (for example a vision measurement through a pose estimator).",
+          "tr": "Odometri yalnızca encoder'ların ve gyro'nun ölçtüğünü bilir. Yana itme tekerlekleri neredeyse döndürmez; bu yüzden pose robotla birlikte hareket etmez ve bir şey düzeltene kadar (örneğin pose estimator üzerinden bir görüntü ölçümü) bu hatayı taşır."
+        },
+        "options": [
+          {
+            "id": "stays",
+            "text": {
+              "en": "It stays roughly where it was, so it is now about 0.5 m wrong",
+              "tr": "Aşağı yukarı olduğu yerde kalır; artık yaklaşık 0,5 m hatalıdır"
+            }
+          },
+          {
+            "id": "follows",
+            "text": {
+              "en": "It moves with the robot, because the gyro measures the push",
+              "tr": "Robotla birlikte hareket eder, çünkü gyro itmeyi ölçer"
+            },
+            "feedback": {
+              "en": "The gyro measures rotation, not sideways movement.",
+              "tr": "Gyro yana kaymayı değil, dönüşü ölçer."
+            }
+          },
+          {
+            "id": "resets",
+            "text": {
+              "en": "Odometry detects the collision and resets itself",
+              "tr": "Odometri çarpışmayı algılar ve kendini sıfırlar"
+            },
+            "feedback": {
+              "en": "`DifferentialDriveOdometry` has no collision detection; it only integrates sensor readings.",
+              "tr": "`DifferentialDriveOdometry` çarpışma algılamaz; yalnızca sensör okumalarını toplar."
+            }
+          },
+          {
+            "id": "fixed-later",
+            "text": {
+              "en": "The error disappears by itself after a few seconds",
+              "tr": "Hata birkaç saniye sonra kendiliğinden kaybolur"
+            },
+            "feedback": {
+              "en": "Odometry errors accumulate; they do not fade away on their own.",
+              "tr": "Odometri hataları birikir; kendiliğinden kaybolmaz."
+            }
+          }
+        ],
+        "correct": [
+          "stays"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "inches-distance",
+        "type": "true-false",
+        "prompt": {
+          "en": "In Java, it is fine to pass encoder distances in inches to `DifferentialDriveOdometry` as long as the starting pose is also in inches.",
+          "tr": "Java'da, başlangıç pose'u da inç cinsinden olduğu sürece `DifferentialDriveOdometry`'ye encoder mesafelerini inç olarak vermek sorun değildir."
+        },
+        "explanation": {
+          "en": "The WPILib docs say the distances must be in meters in Java, and the API names them `leftDistanceMeters`/`rightDistanceMeters`. Other classes (trajectories, kinematics, Field2d) also expect meters, so mixed units cause errors later.",
+          "tr": "WPILib dokümanı Java'da mesafelerin metre olması gerektiğini söyler; API de bunlara `leftDistanceMeters`/`rightDistanceMeters` der. Diğer sınıflar (trajectory, kinematik, Field2d) da metre bekler; karışık birimler sonra hatalara yol açar."
+        },
+        "answer": false
+      }
+    }
+  ]
+}

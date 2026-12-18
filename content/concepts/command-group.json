@@ -1,0 +1,56 @@
+{
+  "slug": "command-group",
+  "track": "software",
+  "title": {
+    "en": "Command composition",
+    "tr": "Command composition (command grubu)"
+  },
+  "summary": {
+    "en": "A command built from other commands that run in sequence, in parallel, as a race or with a deadline.",
+    "tr": "Başka command'ların sıralı, paralel, yarış ya da deadline olarak çalıştığı, onlardan oluşturulmuş bir command."
+  },
+  "detail": {
+    "en": "WPILib 2026 builds compositions with factories in `Commands` or decorators on `Command`:\n\n- `sequence` / `andThen`: one after another; ends with the last.\n- `parallel` / `alongWith`: together; ends when all have ended.\n- `race` / `raceWith`: together; ends when any ends, interrupting the rest.\n- `deadline` / `deadlineFor`: ends when the first (deadline) command ends. `deadlineWith` is deprecated since 2025.\n- `withTimeout(seconds)` and `until(condition)` add an end condition.\n\nA composition requires all subsystems its members require. A command that is already part of a composition cannot be scheduled on its own or added to another composition; WPILib throws an exception.",
+    "tr": "WPILib 2026, composition'ları `Commands` içindeki factory'lerle ya da `Command` üzerindeki decorator'larla kurar:\n\n- `sequence` / `andThen`: birbiri ardına; sonuncusuyla biter.\n- `parallel` / `alongWith`: birlikte; hepsi bitince biter.\n- `race` / `raceWith`: birlikte; herhangi biri bitince biter, diğerlerini keser.\n- `deadline` / `deadlineFor`: ilk (deadline) command bitince biter. `deadlineWith` 2025'ten beri deprecated.\n- `withTimeout(seconds)` ve `until(condition)` bir bitiş koşulu ekler.\n\nBir composition, üyelerinin gerektirdiği bütün subsystem'leri gerektirir. Zaten bir composition'ın parçası olan command tek başına zamanlanamaz ya da başka bir composition'a eklenemez; WPILib exception fırlatır."
+  },
+  "usage": {
+    "en": "Autonomous routines are compositions. Write subsystem factory methods that return a new command on every call, so each routine gets its own instances.",
+    "tr": "Otonom rutinler birer composition'dır. Her çağrıda yeni bir command döndüren subsystem factory metotları yaz; böylece her rutin kendi örneklerini alır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Drive while intaking; the intake stops when the drive ends.",
+        "tr": "Intake çalışırken sür; sürüş bitince intake durur."
+      },
+      "code": "Command step = Commands.deadline(\n    m_drive.driveDistanceCommand(2.0),\n    m_intake.intakeCommand());"
+    }
+  ],
+  "related": [
+    "command",
+    "command-scheduler",
+    "command-requirements",
+    "auto-chooser",
+    "subsystem"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/command-compositions.html",
+      "title": "Command Compositions",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Commands.html",
+      "title": "Commands (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Command.html",
+      "title": "Command (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

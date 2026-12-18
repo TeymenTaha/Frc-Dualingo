@@ -1,0 +1,405 @@
+{
+  "slug": "drive-kinematics",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/kinematics-and-odometry/intro-and-chassis-speeds.html",
+      "title": "Introduction to Kinematics and The ChassisSpeeds Class",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/kinematics-and-odometry/differential-drive-kinematics.html",
+      "title": "Differential Drive Kinematics",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/kinematics-and-odometry/swerve-drive-kinematics.html",
+      "title": "Swerve Drive Kinematics",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/kinematics/ChassisSpeeds.html",
+      "title": "ChassisSpeeds (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/kinematics/DifferentialDriveKinematics.html",
+      "title": "DifferentialDriveKinematics (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpimath/src/main/java/edu/wpi/first/math/kinematics/DifferentialDriveKinematics.java",
+      "title": "DifferentialDriveKinematics.java (allwpilib source, toWheelSpeeds/toChassisSpeeds formulas)",
+      "version": "WPILib v2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/basic-programming/coordinate-system.html",
+      "title": "Coordinate System",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "WPILib describes how the whole robot should move with one object: [[concept:chassis-speeds|`ChassisSpeeds`]] (WPILib 2026). It has three parts, all **robot-relative** by default:\n\n- `vxMetersPerSecond`: forward speed (forward is positive);\n- `vyMetersPerSecond`: sideways speed (**left** is positive);\n- `omegaRadiansPerSecond`: turning speed, **counterclockwise** positive.\n\nA differential (tank) drive cannot move sideways, so its `vy` is always 0. Swerve and mecanum drives can use all three.",
+        "tr": "WPILib, robotun bütün olarak nasıl hareket etmesi gerektiğini tek bir nesneyle anlatır: [[concept:chassis-speeds|`ChassisSpeeds`]] (WPILib 2026). Üç parçası vardır ve varsayılan olarak hepsi **robota göre**dir (robot-relative):\n\n- `vxMetersPerSecond`: ileri hız (ileri pozitif);\n- `vyMetersPerSecond`: yana hız (**sol** pozitif);\n- `omegaRadiansPerSecond`: dönüş hızı, **saat yönünün tersi** pozitif.\n\nDiferansiyel (tank) sürüş yana gidemez; bu yüzden `vy` değeri her zaman 0'dır. Swerve ve mecanum sürüşler üçünü de kullanabilir."
+      },
+      "code": "// WPILib 2026 (example from the WPILib docs)\n// 3 m/s forward, 2 m/s to the right, half a turn per second counterclockwise\nvar speeds = new ChassisSpeeds(3.0, -2.0, Math.PI);"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "read-chassis-speeds",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "What motion does `new ChassisSpeeds(1.5, 0.0, -1.0)` describe?",
+          "tr": "`new ChassisSpeeds(1.5, 0.0, -1.0)` nasıl bir hareketi tarif eder?"
+        },
+        "explanation": {
+          "en": "The arguments are vx (m/s, forward), vy (m/s, left) and omega (rad/s, counterclockwise). So 1.5 m/s forward, no sideways motion, and −1.0 rad/s, i.e. turning clockwise (to the right).",
+          "tr": "Argümanlar sırasıyla vx (m/s, ileri), vy (m/s, sol) ve omega'dır (rad/s, saat yönünün tersi). Yani 1,5 m/s ileri, yana hareket yok ve −1,0 rad/s, yani saat yönünde (sağa) dönüş."
+        },
+        "code": "ChassisSpeeds speeds = new ChassisSpeeds(1.5, 0.0, -1.0);",
+        "options": [
+          {
+            "id": "forward-right",
+            "text": {
+              "en": "1.5 m/s forward while turning right (clockwise) at 1 rad/s",
+              "tr": "1 rad/s ile sağa (saat yönünde) dönerken 1,5 m/s ileri"
+            }
+          },
+          {
+            "id": "forward-left",
+            "text": {
+              "en": "1.5 m/s forward while turning left at 1 rad/s",
+              "tr": "1 rad/s ile sola dönerken 1,5 m/s ileri"
+            },
+            "feedback": {
+              "en": "Counterclockwise (left) is positive, so −1.0 rad/s turns right.",
+              "tr": "Saat yönünün tersi (sol) pozitiftir; −1,0 rad/s sağa döndürür."
+            }
+          },
+          {
+            "id": "sideways",
+            "text": {
+              "en": "1.5 m/s to the left and 1 m/s backward",
+              "tr": "1,5 m/s sola ve 1 m/s geri"
+            },
+            "feedback": {
+              "en": "The order is (vx, vy, omega): the third value is a rotation speed, not a linear speed.",
+              "tr": "Sıra (vx, vy, omega) şeklindedir: üçüncü değer doğrusal değil, dönüş hızıdır."
+            }
+          },
+          {
+            "id": "degrees",
+            "text": {
+              "en": "1.5 m/s forward while turning 1° per second to the right",
+              "tr": "Saniyede 1° sağa dönerken 1,5 m/s ileri"
+            },
+            "feedback": {
+              "en": "omega is in radians per second. 1 rad/s is about 57°/s.",
+              "tr": "omega saniyede radyan cinsindendir. 1 rad/s yaklaşık 57°/s'dir."
+            }
+          }
+        ],
+        "correct": [
+          "forward-right"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "[[concept:kinematics|Kinematics]] converts between the robot's motion and each wheel's motion. For a differential drive, `DifferentialDriveKinematics` is built from the **track width** (distance between the left and right wheels, in meters):\n\n- `toWheelSpeeds(chassisSpeeds)` (inverse kinematics): what speed each side needs.\n- `toChassisSpeeds(wheelSpeeds)` (forward kinematics): how the robot moves for measured wheel speeds.\n\nThe WPILib source uses these formulas (W = track width):\n\n- left = vx − (W/2)·ω, right = vx + (W/2)·ω\n- vx = (left + right) / 2, ω = (right − left) / W\n\nThe Javadoc notes that the track width that works best, found by testing, can be larger than the measured one because of wheel scrub.",
+        "tr": "[[concept:kinematics|Kinematik]], robotun hareketi ile her tekerleğin hareketi arasında dönüşüm yapar. Diferansiyel sürüş için `DifferentialDriveKinematics`, **track width** (sol ve sağ tekerlekler arası mesafe, metre) ile oluşturulur:\n\n- `toWheelSpeeds(chassisSpeeds)` (ters kinematik): her tarafın hangi hıza ihtiyacı olduğunu verir.\n- `toChassisSpeeds(wheelSpeeds)` (ileri kinematik): ölçülen tekerlek hızlarıyla robotun nasıl hareket ettiğini verir.\n\nWPILib kaynak kodu şu formülleri kullanır (W = track width):\n\n- sol = vx − (W/2)·ω, sağ = vx + (W/2)·ω\n- vx = (sol + sağ) / 2, ω = (sağ − sol) / W\n\nJavadoc, testle bulunan en iyi track width değerinin tekerlek sürtünmesi (scrub) yüzünden ölçülenden büyük çıkabileceğini belirtir."
+      },
+      "image": {
+        "file": "drive-kinematics-differential.svg",
+        "alt": {
+          "en": "Top view of a differential drive robot with one wheel on each side. The right wheel's speed arrow vR is longer than the left wheel's arrow vL, the centre moves forward with speed vx, and a counterclockwise arrow ω shows the robot turning left. The distance W between the wheels is marked, with the formulas vL = vx − (W/2)·ω and vR = vx + (W/2)·ω.",
+          "tr": "Her iki yanında birer tekerlek olan diferansiyel sürüşlü bir robotun üstten görünüşü. Sağ tekerleğin hız oku vR, sol tekerleğin oku vL'den uzun; merkez vx hızıyla ileri gidiyor ve saat yönünün tersine bir ω oku robotun sola döndüğünü gösteriyor. Tekerlekler arası W mesafesi işaretli; yanında vL = vx − (W/2)·ω ve vR = vx + (W/2)·ω formülleri var."
+        },
+        "caption": {
+          "en": "When the right side is faster than the left, the robot turns counterclockwise (left).",
+          "tr": "Sağ taraf soldan hızlıysa robot saat yönünün tersine (sola) döner."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "right-wheel-speed",
+        "type": "numeric",
+        "prompt": {
+          "en": "`DifferentialDriveKinematics` has a track width of 0.6 m. You call `toWheelSpeeds(new ChassisSpeeds(2.0, 0.0, 1.0))`. What is `rightMetersPerSecond`?",
+          "tr": "`DifferentialDriveKinematics` için track width 0,6 m. `toWheelSpeeds(new ChassisSpeeds(2.0, 0.0, 1.0))` çağırıyorsun. `rightMetersPerSecond` kaçtır?"
+        },
+        "explanation": {
+          "en": "right = vx + (W/2)·ω = 2.0 + (0.6/2)·1.0 = 2.0 + 0.3 = 2.3 m/s. The left side gets 2.0 − 0.3 = 1.7 m/s, so the robot curves to the left (counterclockwise).",
+          "tr": "sağ = vx + (W/2)·ω = 2,0 + (0,6/2)·1,0 = 2,0 + 0,3 = 2,3 m/s. Sol taraf 2,0 − 0,3 = 1,7 m/s alır; böylece robot sola (saat yönünün tersine) kıvrılır."
+        },
+        "hint": {
+          "en": "Each side is half the track width away from the center.",
+          "tr": "Her taraf merkezden track width'in yarısı kadar uzaktadır."
+        },
+        "answer": 2.3,
+        "tolerance": 0.01,
+        "unit": {
+          "en": "m/s",
+          "tr": "m/s"
+        },
+        "commonMistakes": [
+          {
+            "value": 1.7,
+            "feedback": {
+              "en": "That is the left side. Turning counterclockwise needs the right side to go faster.",
+              "tr": "Bu sol taraf. Saat yönünün tersine dönmek için sağ tarafın daha hızlı gitmesi gerekir."
+            }
+          },
+          {
+            "value": 2.6,
+            "feedback": {
+              "en": "Use half the track width (0.3 m), not the full 0.6 m.",
+              "tr": "Track width'in tamamını (0,6 m) değil, yarısını (0,3 m) kullan."
+            }
+          },
+          {
+            "value": 2,
+            "feedback": {
+              "en": "With ω = 1.0 rad/s the two sides cannot go at the same speed.",
+              "tr": "ω = 1,0 rad/s iken iki taraf aynı hızda gidemez."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "forward-kinematics-output",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "What does this print? (WPILib 2026)",
+          "tr": "Bu kod ne yazdırır? (WPILib 2026)"
+        },
+        "explanation": {
+          "en": "Forward kinematics: vx = (2.0 + 3.0) / 2 = 2.5 m/s and ω = (3.0 − 2.0) / 0.5 = 2.0 rad/s. The right side is faster, so ω is positive (counterclockwise).",
+          "tr": "İleri kinematik: vx = (2,0 + 3,0) / 2 = 2,5 m/s ve ω = (3,0 − 2,0) / 0,5 = 2,0 rad/s. Sağ taraf daha hızlı olduğu için ω pozitiftir (saat yönünün tersi)."
+        },
+        "code": "var kinematics = new DifferentialDriveKinematics(0.5); // track width in meters\nvar wheels = new DifferentialDriveWheelSpeeds(2.0, 3.0); // left, right (m/s)\nChassisSpeeds speeds = kinematics.toChassisSpeeds(wheels);\nSystem.out.println(speeds.vxMetersPerSecond);\nSystem.out.println(speeds.omegaRadiansPerSecond);",
+        "options": [
+          {
+            "id": "correct",
+            "output": "2.5\n2.0"
+          },
+          {
+            "id": "half",
+            "output": "2.5\n1.0",
+            "feedback": {
+              "en": "ω divides the speed difference by the full track width: 1.0 / 0.5 = 2.0.",
+              "tr": "ω, hız farkını track width'in tamamına böler: 1,0 / 0,5 = 2,0."
+            }
+          },
+          {
+            "id": "negative",
+            "output": "2.5\n-2.0",
+            "feedback": {
+              "en": "ω = (right − left) / W. The right side is faster, so the robot turns counterclockwise, which is positive.",
+              "tr": "ω = (sağ − sol) / W. Sağ taraf daha hızlı; robot saat yönünün tersine döner ve bu pozitiftir."
+            }
+          },
+          {
+            "id": "sum",
+            "output": "5.0\n2.0",
+            "feedback": {
+              "en": "vx is the average of the two sides, not their sum.",
+              "tr": "vx iki tarafın toplamı değil, ortalamasıdır."
+            }
+          }
+        ],
+        "correct": "correct"
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Drivers usually prefer [[concept:field-relative-drive|field-relative driving]] on a swerve: pushing the stick away from them moves the robot away from them, whichever way the robot faces. Kinematics needs **robot-relative** speeds, so you convert first with the robot's heading:\n\n`ChassisSpeeds.fromFieldRelativeSpeeds(vx, vy, omega, robotAngle)`\n\nFor swerve, `SwerveDriveKinematics` is built from each module's position relative to the robot center (a `Translation2d`, +x forward, +y left, meters). `toSwerveModuleStates(speeds)` returns one `SwerveModuleState` (wheel speed and module angle) per module, **in the same order** as the constructor. The module math itself is a topic for later.",
+        "tr": "Sürücüler swerve'de genelde [[concept:field-relative-drive|sahaya göre (field-relative) sürüşü]] tercih eder: çubuğu kendilerinden uzağa ittiklerinde robot, hangi yöne bakarsa baksın, onlardan uzağa gider. Kinematik ise **robota göre** hız ister; bu yüzden önce robotun yönüyle dönüşüm yapılır:\n\n`ChassisSpeeds.fromFieldRelativeSpeeds(vx, vy, omega, robotAngle)`\n\nSwerve için `SwerveDriveKinematics`, her modülün robot merkezine göre konumuyla (bir `Translation2d`; +x ileri, +y sol, metre) oluşturulur. `toSwerveModuleStates(speeds)`, her modül için bir `SwerveModuleState` (tekerlek hızı ve modül açısı) döndürür; sıra, yapıcıdaki sırayla **aynıdır**. Modül matematiğinin kendisi ileride ele alınacak."
+      },
+      "code": "// WPILib 2026 (example from the WPILib docs)\n// Field-relative: 2 m/s toward the opponent's wall, 2 m/s toward the left boundary,\n// a quarter turn per second counterclockwise; the robot currently faces 45 degrees.\nChassisSpeeds speeds = ChassisSpeeds.fromFieldRelativeSpeeds(\n    2.0, 2.0, Math.PI / 2.0, Rotation2d.fromDegrees(45.0));\nSwerveModuleState[] moduleStates = kinematics.toSwerveModuleStates(speeds);"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "field-to-robot",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A swerve robot faces 90° (along field +Y). The driver asks for 2 m/s along field **+X**, no rotation. What robot-relative speeds does `fromFieldRelativeSpeeds` return (approximately)?",
+          "tr": "Bir swerve robot 90°'ye (sahanın +Y yönüne) bakıyor. Sürücü sahanın **+X** yönünde 2 m/s istiyor, dönüş yok. `fromFieldRelativeSpeeds` robota göre hangi hızları döndürür (yaklaşık)?"
+        },
+        "explanation": {
+          "en": "Facing +Y, the robot's right side points toward field +X. So it must move to its own right: vx ≈ 0, vy = −2 m/s (left is positive, so right is negative). The conversion rotates the field vector by minus the robot angle.",
+          "tr": "+Y'ye bakan robotun sağ tarafı sahanın +X yönünü gösterir. Yani robot kendi sağına gitmelidir: vx ≈ 0, vy = −2 m/s (sol pozitif olduğu için sağ negatiftir). Dönüşüm, saha vektörünü robot açısının eksiğiyle döndürür."
+        },
+        "hint": {
+          "en": "Stand facing +Y. Which of your sides points toward +X?",
+          "tr": "+Y'ye bakarak dur. Hangi tarafın +X'i gösteriyor?"
+        },
+        "options": [
+          {
+            "id": "right",
+            "text": {
+              "en": "vx ≈ 0, vy = −2 m/s (sideways to the robot's right)",
+              "tr": "vx ≈ 0, vy = −2 m/s (robotun sağına doğru yana)"
+            }
+          },
+          {
+            "id": "left",
+            "text": {
+              "en": "vx ≈ 0, vy = +2 m/s (sideways to the robot's left)",
+              "tr": "vx ≈ 0, vy = +2 m/s (robotun soluna doğru yana)"
+            },
+            "feedback": {
+              "en": "Facing +Y, the robot's left points toward field −X, the opposite of what the driver wants.",
+              "tr": "+Y'ye bakarken robotun solu sahanın −X yönünü gösterir; sürücünün istediğinin tersi."
+            }
+          },
+          {
+            "id": "forward",
+            "text": {
+              "en": "vx = 2 m/s, vy = 0 (straight ahead)",
+              "tr": "vx = 2 m/s, vy = 0 (dümdüz ileri)"
+            },
+            "feedback": {
+              "en": "That would be correct only if the robot faced 0°. Forward for the robot is +Y on the field here.",
+              "tr": "Bu yalnızca robot 0°'ye baksaydı doğru olurdu. Burada robotun ilerisi sahada +Y'dir."
+            }
+          },
+          {
+            "id": "turn",
+            "text": {
+              "en": "vx = 2 m/s and omega = −π/2 rad/s, so it turns toward +X first",
+              "tr": "vx = 2 m/s ve omega = −π/2 rad/s; önce +X'e doğru döner"
+            },
+            "feedback": {
+              "en": "The conversion only rotates the translation; omega stays what the driver asked for (0).",
+              "tr": "Dönüşüm yalnızca öteleme hızını döndürür; omega sürücünün istediği değerde (0) kalır."
+            }
+          }
+        ],
+        "correct": [
+          "right"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "swerve-field-code",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Complete the field-relative swerve drive method.",
+          "tr": "Sahaya göre swerve sürüş metodunu tamamla."
+        },
+        "explanation": {
+          "en": "Field-relative speeds are converted to robot-relative with the gyro heading (`fromFieldRelativeSpeeds`, counterclockwise-positive `getRotation2d()`). Then inverse kinematics (`toSwerveModuleStates`) gives one state per module, in the order the modules were passed to the constructor.",
+          "tr": "Sahaya göre hızlar gyro yönüyle (`fromFieldRelativeSpeeds`, saat yönünün tersine pozitif `getRotation2d()`) robota göre hızlara çevrilir. Sonra ters kinematik (`toSwerveModuleStates`) her modül için bir durum verir; sıra, modüllerin yapıcıya verildiği sıradır."
+        },
+        "hint": {
+          "en": "First field → robot, then robot → modules.",
+          "tr": "Önce saha → robot, sonra robot → modüller."
+        },
+        "code": "public void driveFieldRelative(double vx, double vy, double omega) {\n    ChassisSpeeds robotSpeeds =\n        ChassisSpeeds.{{convert}}(vx, vy, omega, m_gyro.{{heading}}());\n    SwerveModuleState[] states = m_kinematics.{{inverse}}(robotSpeeds);\n    m_frontLeft.setDesiredState(states[0]);\n    m_frontRight.setDesiredState(states[1]);\n    m_backLeft.setDesiredState(states[2]);\n    m_backRight.setDesiredState(states[3]);\n}",
+        "bank": [
+          "fromFieldRelativeSpeeds",
+          "fromRobotRelativeSpeeds",
+          "getRotation2d",
+          "getRate",
+          "toSwerveModuleStates",
+          "toChassisSpeeds",
+          "toWheelSpeeds"
+        ],
+        "blanks": {
+          "convert": [
+            "fromFieldRelativeSpeeds"
+          ],
+          "heading": [
+            "getRotation2d"
+          ],
+          "inverse": [
+            "toSwerveModuleStates"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "kinematics-directions",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each WPILib call to what it converts.",
+          "tr": "Her WPILib çağrısını neyi neye dönüştürdüğüyle eşleştir."
+        },
+        "explanation": {
+          "en": "`toWheelSpeeds` and `toSwerveModuleStates` are inverse kinematics (robot motion → wheels). `toChassisSpeeds` is forward kinematics (wheels → robot motion). `fromFieldRelativeSpeeds` does not involve wheels: it turns field-relative speeds into robot-relative ones.",
+          "tr": "`toWheelSpeeds` ve `toSwerveModuleStates` ters kinematiktir (robot hareketi → tekerlekler). `toChassisSpeeds` ileri kinematiktir (tekerlekler → robot hareketi). `fromFieldRelativeSpeeds` tekerleklerle ilgilenmez: sahaya göre hızları robota göre hızlara çevirir."
+        },
+        "pairs": [
+          {
+            "id": "wheel",
+            "left": {
+              "en": "`DifferentialDriveKinematics.toWheelSpeeds`",
+              "tr": "`DifferentialDriveKinematics.toWheelSpeeds`"
+            },
+            "right": {
+              "en": "Robot speeds → left/right wheel speeds",
+              "tr": "Robot hızları → sol/sağ tekerlek hızları"
+            }
+          },
+          {
+            "id": "chassis",
+            "left": {
+              "en": "`DifferentialDriveKinematics.toChassisSpeeds`",
+              "tr": "`DifferentialDriveKinematics.toChassisSpeeds`"
+            },
+            "right": {
+              "en": "Measured wheel speeds → robot speeds",
+              "tr": "Ölçülen tekerlek hızları → robot hızları"
+            }
+          },
+          {
+            "id": "swerve",
+            "left": {
+              "en": "`SwerveDriveKinematics.toSwerveModuleStates`",
+              "tr": "`SwerveDriveKinematics.toSwerveModuleStates`"
+            },
+            "right": {
+              "en": "Robot speeds → a speed and angle for each module",
+              "tr": "Robot hızları → her modül için bir hız ve açı"
+            }
+          },
+          {
+            "id": "field",
+            "left": {
+              "en": "`ChassisSpeeds.fromFieldRelativeSpeeds`",
+              "tr": "`ChassisSpeeds.fromFieldRelativeSpeeds`"
+            },
+            "right": {
+              "en": "Field-relative speeds → robot-relative speeds",
+              "tr": "Sahaya göre hızlar → robota göre hızlar"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

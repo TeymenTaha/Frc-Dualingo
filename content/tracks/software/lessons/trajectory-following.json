@@ -1,0 +1,387 @@
+{
+  "slug": "trajectory-following",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/trajectories/trajectory-generation.html",
+      "title": "Trajectory Generation",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/trajectories/constraints.html",
+      "title": "Trajectory Constraints",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/trajectories/ltv.html",
+      "title": "LTV Unicycle Controller",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/trajectory/TrajectoryConfig.html",
+      "title": "TrajectoryConfig (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/trajectory/TrajectoryGenerator.html",
+      "title": "TrajectoryGenerator (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/trajectory/Trajectory.State.html",
+      "title": "Trajectory.State (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/controller/LTVUnicycleController.html",
+      "title": "LTVUnicycleController (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/controller/RamseteController.html",
+      "title": "RamseteController (WPILib Java API, constructors deprecated since 2025)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/Timer.html",
+      "title": "Timer (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://pathplanner.dev/home.html",
+      "title": "PathPlanner Docs (third-party tool, not part of WPILib)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://choreo.autos/",
+      "title": "Choreo Documentation (third-party tool, not part of WPILib)",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A [[concept:trajectory|trajectory]] is a smooth path across the field **plus timing**: for every moment it says where the robot should be and how fast it should go. In WPILib 2026 a `Trajectory` is a list of `Trajectory.State`s, each with `timeSeconds`, `poseMeters`, `velocityMetersPerSecond`, `accelerationMetersPerSecondSq` and `curvatureRadPerMeter`.\n\n`TrajectoryGenerator.generateTrajectory(...)` builds one from waypoints and a `TrajectoryConfig`:\n\n- `new TrajectoryConfig(maxVelocity, maxAcceleration)` in m/s and m/s²;\n- `setKinematics(...)` adds a constraint so no wheel goes faster than the max velocity in turns;\n- `setReversed(true)` drives the path backward.\n\nThe docs measure about 10–25 ms per trajectory, so generate them **once at startup**, not when autonomous begins.",
+        "tr": "[[concept:trajectory|Trajectory]], sahada düzgün bir yol **artı zamanlamadır**: her an için robotun nerede olması ve ne hızla gitmesi gerektiğini söyler. WPILib 2026'da bir `Trajectory`, `Trajectory.State`'lerden oluşan bir listedir; her birinde `timeSeconds`, `poseMeters`, `velocityMetersPerSecond`, `accelerationMetersPerSecondSq` ve `curvatureRadPerMeter` vardır.\n\n`TrajectoryGenerator.generateTrajectory(...)`, waypoint'lerden ve bir `TrajectoryConfig`'ten trajectory üretir:\n\n- `new TrajectoryConfig(maxVelocity, maxAcceleration)`, m/s ve m/s² cinsinden;\n- `setKinematics(...)` virajlarda hiçbir tekerleğin maksimum hızı aşmaması için bir kısıt ekler;\n- `setReversed(true)` yolu geri geri sürdürür.\n\nDoküman bir trajectory üretmenin yaklaşık 10–25 ms sürdüğünü söyler; bu yüzden trajectory'ler otonom başlarken değil, **açılışta bir kez** üretilmelidir."
+      },
+      "code": "// WPILib 2026 – generated once, e.g. in the RobotContainer constructor\nTrajectoryConfig config = new TrajectoryConfig(3.0, 2.0) // m/s, m/s^2\n    .setKinematics(m_kinematics);\n\nTrajectory trajectory = TrajectoryGenerator.generateTrajectory(\n    new Pose2d(1.0, 1.0, Rotation2d.kZero),              // start\n    List.of(new Translation2d(3.0, 2.0)),                // interior waypoint\n    new Pose2d(5.0, 1.0, Rotation2d.kZero),              // end\n    config);"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "state-contents",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which of these does a WPILib `Trajectory.State` contain? Select all that apply.",
+          "tr": "Bir WPILib `Trajectory.State` bunlardan hangilerini içerir? Uyanların hepsini seç."
+        },
+        "explanation": {
+          "en": "A state holds time since the start, the pose, velocity, acceleration and curvature. It describes the robot's motion only; motor voltages and controller gains belong to the code that follows the trajectory.",
+          "tr": "Bir state; başlangıçtan beri geçen süreyi, pose'u, hızı, ivmeyi ve eğriliği tutar. Yalnızca robotun hareketini tarif eder; motor voltajları ve kontrolcü kazançları trajectory'yi takip eden koda aittir."
+        },
+        "options": [
+          {
+            "id": "time",
+            "text": {
+              "en": "Time since the start of the trajectory",
+              "tr": "Trajectory başından beri geçen süre"
+            }
+          },
+          {
+            "id": "pose",
+            "text": {
+              "en": "The pose the robot should have",
+              "tr": "Robotun olması gereken pose"
+            }
+          },
+          {
+            "id": "velocity",
+            "text": {
+              "en": "The velocity at that point",
+              "tr": "O noktadaki hız"
+            }
+          },
+          {
+            "id": "voltage",
+            "text": {
+              "en": "The motor voltage to apply",
+              "tr": "Uygulanacak motor voltajı"
+            },
+            "feedback": {
+              "en": "Voltages come from your controllers and feedforward, not from the trajectory.",
+              "tr": "Voltajlar trajectory'den değil, senin kontrolcülerinden ve feedforward'dan gelir."
+            }
+          },
+          {
+            "id": "gains",
+            "text": {
+              "en": "The PID gains to use",
+              "tr": "Kullanılacak PID kazançları"
+            },
+            "feedback": {
+              "en": "Gains are tuned for your robot and set on the controller, not stored in the trajectory.",
+              "tr": "Kazançlar robotuna göre ayarlanır ve kontrolcüye verilir; trajectory'de saklanmaz."
+            }
+          }
+        ],
+        "correct": [
+          "time",
+          "pose",
+          "velocity"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "straight-line-time",
+        "type": "numeric",
+        "prompt": {
+          "en": "A straight 4.0 m trajectory starts and ends at rest. `TrajectoryConfig(2.0, 2.0)` limits it to 2.0 m/s and 2.0 m/s². With no other constraints the speed profile is a trapezoid (accelerate, cruise, decelerate). About how long does it take?",
+          "tr": "Düz, 4,0 m'lik bir trajectory durarak başlayıp durarak bitiyor. `TrajectoryConfig(2.0, 2.0)` onu 2,0 m/s ve 2,0 m/s² ile sınırlıyor. Başka kısıt yokken hız profili bir yamuktur (hızlan, sabit git, yavaşla). Yaklaşık kaç saniye sürer?"
+        },
+        "explanation": {
+          "en": "Accelerating to 2.0 m/s at 2.0 m/s² takes 1.0 s and covers ½·2·1² = 1.0 m. Decelerating takes the same 1.0 s and 1.0 m. The remaining 2.0 m at 2.0 m/s take 1.0 s. Total: 1 + 1 + 1 = 3.0 s.",
+          "tr": "2,0 m/s²'yle 2,0 m/s'ye çıkmak 1,0 s sürer ve ½·2·1² = 1,0 m yol alır. Yavaşlamak da 1,0 s ve 1,0 m'dir. Kalan 2,0 m, 2,0 m/s'de 1,0 s sürer. Toplam: 1 + 1 + 1 = 3,0 s."
+        },
+        "hint": {
+          "en": "Split it into three parts: speeding up, cruising and slowing down.",
+          "tr": "Üç parçaya böl: hızlanma, sabit hız ve yavaşlama."
+        },
+        "answer": 3,
+        "tolerance": 0.05,
+        "unit": {
+          "en": "s",
+          "tr": "s"
+        },
+        "commonMistakes": [
+          {
+            "value": 2,
+            "feedback": {
+              "en": "That assumes the robot is at 2.0 m/s the whole time. It has to speed up and slow down too.",
+              "tr": "Bu, robotun baştan sona 2,0 m/s'de olduğunu varsayar. Hızlanması ve yavaşlaması da gerekir."
+            }
+          },
+          {
+            "value": 4,
+            "feedback": {
+              "en": "Accelerating and decelerating each take 1.0 s but also cover 1.0 m each, so the cruise is only 2.0 m (1.0 s).",
+              "tr": "Hızlanma ve yavaşlama 1,0'er s sürer ama 1,0'er m de yol alır; bu yüzden sabit hız kısmı yalnızca 2,0 m'dir (1,0 s)."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "generate-code",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Complete the code that builds a trajectory at startup, limited to 3.0 m/s and 2.0 m/s² and respecting the drivetrain's kinematics.",
+          "tr": "Açılışta 3,0 m/s ve 2,0 m/s² ile sınırlı, sürüş sisteminin kinematiğine uyan bir trajectory üreten kodu tamamla."
+        },
+        "explanation": {
+          "en": "`TrajectoryConfig(maxVelocity, maxAcceleration)` takes velocity first. `setKinematics` adds the wheel-speed constraint, and `TrajectoryGenerator.generateTrajectory(start, interiorWaypoints, end, config)` builds the clamped cubic trajectory.",
+          "tr": "`TrajectoryConfig(maxVelocity, maxAcceleration)` önce hızı alır. `setKinematics` tekerlek hızı kısıtını ekler; `TrajectoryGenerator.generateTrajectory(start, interiorWaypoints, end, config)` de clamped cubic trajectory'yi üretir."
+        },
+        "hint": {
+          "en": "Velocity comes before acceleration.",
+          "tr": "Hız, ivmeden önce gelir."
+        },
+        "code": "TrajectoryConfig config = new TrajectoryConfig({{maxv}}, {{maxa}})\n    .{{kin}}(m_kinematics);\n\nm_trajectory = TrajectoryGenerator.{{gen}}(\n    new Pose2d(0.0, 0.0, Rotation2d.kZero),\n    List.of(new Translation2d(1.5, 0.5)),\n    new Pose2d(3.0, 1.0, Rotation2d.kZero),\n    config);",
+        "bank": [
+          "3.0",
+          "2.0",
+          "setKinematics",
+          "setReversed",
+          "generateTrajectory",
+          "sample",
+          "toWheelSpeeds"
+        ],
+        "blanks": {
+          "maxv": [
+            "3.0"
+          ],
+          "maxa": [
+            "2.0"
+          ],
+          "kin": [
+            "setKinematics"
+          ],
+          "gen": [
+            "generateTrajectory"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Following a trajectory means, every loop:\n\n1. read the time since the trajectory started (a WPILib `Timer`);\n2. `trajectory.sample(t)` gives the reference state for that moment;\n3. a controller compares the reference with the robot's pose from [[concept:odometry|odometry]] and returns corrected `ChassisSpeeds`;\n4. [[concept:kinematics|kinematics]] turns those into wheel speeds, which each side reaches with velocity control (a [[concept:pid-controller|PID controller]] plus [[concept:feedforward|feedforward]]).\n\nFor a differential drive, the WPILib docs use the `LTVUnicycleController` and say it has replaced RAMSETE because it is easier to tune; the `RamseteController` constructors are deprecated since 2025, for removal. Swerve drives use the `HolonomicDriveController`. Before starting, reset odometry to `trajectory.getInitialPose()` so that the robot and the path agree on where it starts.",
+        "tr": "Bir trajectory'yi takip etmek, her döngüde şunları yapmaktır:\n\n1. trajectory başladığından beri geçen süreyi oku (WPILib `Timer`);\n2. `trajectory.sample(t)` o anın referans durumunu verir;\n3. bir kontrolcü, referansı [[concept:odometry|odometri]]'den gelen robot pose'uyla karşılaştırır ve düzeltilmiş `ChassisSpeeds` döndürür;\n4. [[concept:kinematics|kinematik]] bunu tekerlek hızlarına çevirir; her taraf bu hıza hız kontrolüyle ([[concept:pid-controller|PID kontrolcü]] artı [[concept:feedforward|feedforward]]) ulaşır.\n\nDiferansiyel sürüş için WPILib dokümanı `LTVUnicycleController`'ı kullanır ve ayarı daha kolay olduğu için RAMSETE'nin yerini aldığını söyler; `RamseteController` yapıcıları 2025'ten beri deprecated ve kaldırılacak. Swerve sürüşler `HolonomicDriveController` kullanır. Başlamadan önce odometriyi `trajectory.getInitialPose()`'a sıfırla ki robot ve rota başlangıç noktasında anlaşsın."
+      },
+      "code": "// WPILib 2026 – inside a trajectory-following command (differential drive)\nprivate final LTVUnicycleController m_controller = new LTVUnicycleController(0.02);\nprivate final Timer m_timer = new Timer();\n\n@Override\npublic void initialize() {\n    m_drive.resetPose(m_trajectory.getInitialPose());\n    m_timer.restart();\n}\n\n@Override\npublic void execute() {\n    Trajectory.State reference = m_trajectory.sample(m_timer.get());\n    ChassisSpeeds speeds = m_controller.calculate(m_drive.getPose(), reference);\n    m_drive.setWheelSpeeds(m_kinematics.toWheelSpeeds(speeds));\n}\n\n@Override\npublic boolean isFinished() {\n    return m_timer.hasElapsed(m_trajectory.getTotalTimeSeconds());\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "follow-loop-order",
+        "type": "code-ordering",
+        "prompt": {
+          "en": "Put one loop of trajectory following in order (inside `execute()`).",
+          "tr": "Trajectory takibinin bir döngüsünü sıraya koy (`execute()` içinde)."
+        },
+        "explanation": {
+          "en": "Each line needs the result of the line before: elapsed time → reference state → corrected chassis speeds → wheel speeds → command the drivetrain.",
+          "tr": "Her satır bir önceki satırın sonucuna ihtiyaç duyar: geçen süre → referans durum → düzeltilmiş chassis hızları → tekerlek hızları → sürüş sistemine komut."
+        },
+        "lines": [
+          "double t = m_timer.get();",
+          "Trajectory.State reference = m_trajectory.sample(t);",
+          "ChassisSpeeds speeds = m_controller.calculate(m_drive.getPose(), reference);",
+          "DifferentialDriveWheelSpeeds wheels = m_kinematics.toWheelSpeeds(speeds);",
+          "m_drive.setWheelSpeeds(wheels);"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "fpga-time",
+        "type": "error-detection",
+        "prompt": {
+          "en": "In autonomous the robot ignores the path: it immediately tries to drive to the end pose. Find the faulty line.",
+          "tr": "Otonomda robot rotayı umursamıyor: hemen bitiş pose'una gitmeye çalışıyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "`Timer.getFPGATimestamp()` is the time since the FPGA started, which can be minutes by the time autonomous begins. `sample` clamps a time past the end to the last state, so the reference is the end pose from the first loop. Sample with time since the trajectory started (`m_timer.get()` after `m_timer.restart()`).",
+          "tr": "`Timer.getFPGATimestamp()`, FPGA çalışmaya başladığından beri geçen süredir; otonom başladığında bu dakikalar olabilir. `sample`, bitişten sonraki bir zamanı son duruma sabitler; bu yüzden ilk döngüden itibaren referans bitiş pose'u olur. Trajectory başladığından beri geçen süreyle örnekle (`m_timer.restart()` sonrası `m_timer.get()`)."
+        },
+        "hint": {
+          "en": "What time does `sample` expect?",
+          "tr": "`sample` hangi zamanı bekler?"
+        },
+        "code": "@Override\npublic void execute() {\n    double t = Timer.getFPGATimestamp();\n    Trajectory.State reference = m_trajectory.sample(t);\n    ChassisSpeeds speeds = m_controller.calculate(m_drive.getPose(), reference);\n    m_drive.setWheelSpeeds(m_kinematics.toWheelSpeeds(speeds));\n}",
+        "errorLines": [
+          3
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "absolute-time",
+              "text": {
+                "en": "It uses time since the robot started, not time since the trajectory started",
+                "tr": "Trajectory başlangıcından değil, robotun açılışından beri geçen süreyi kullanıyor"
+              }
+            },
+            {
+              "id": "units",
+              "text": {
+                "en": "`getFPGATimestamp()` returns milliseconds",
+                "tr": "`getFPGATimestamp()` milisaniye döndürür"
+              },
+              "feedback": {
+                "en": "It returns seconds. The problem is where the time is measured from.",
+                "tr": "Saniye döndürür. Sorun, zamanın nereden itibaren ölçüldüğü."
+              }
+            },
+            {
+              "id": "pose-order",
+              "text": {
+                "en": "`calculate` takes the reference first and the pose second",
+                "tr": "`calculate` önce referansı, sonra pose'u alır"
+              },
+              "feedback": {
+                "en": "The signature is `calculate(Pose2d currentPose, Trajectory.State desiredState)`, so line 5 is correct.",
+                "tr": "İmza `calculate(Pose2d currentPose, Trajectory.State desiredState)` şeklindedir; 5. satır doğru."
+              }
+            }
+          ],
+          "correct": "absolute-time"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "where-to-generate",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your autonomous follows three trajectories. Where should they be generated?",
+          "tr": "Otonomunuz üç trajectory takip ediyor. Bunlar nerede üretilmeli?"
+        },
+        "explanation": {
+          "en": "The WPILib docs measure about 10–25 ms per trajectory and recommend generating them at startup. Three of them in `autonomousInit()` could take 30–75 ms, several 20 ms loops, and delay the start of autonomous.",
+          "tr": "WPILib dokümanı trajectory başına yaklaşık 10–25 ms ölçer ve açılışta üretmeyi önerir. Üçünü `autonomousInit()` içinde üretmek 30–75 ms, yani birkaç 20 ms'lik döngü sürebilir ve otonomun başlamasını geciktirir."
+        },
+        "options": [
+          {
+            "id": "startup",
+            "text": {
+              "en": "Once at startup, e.g. in the `RobotContainer` constructor",
+              "tr": "Açılışta bir kez, örneğin `RobotContainer` yapıcısında"
+            }
+          },
+          {
+            "id": "auto-init",
+            "text": {
+              "en": "In `autonomousInit()`, so they are fresh",
+              "tr": "Taze olsunlar diye `autonomousInit()` içinde"
+            },
+            "feedback": {
+              "en": "Generation takes 10–25 ms each, which delays the start of autonomous when every second counts.",
+              "tr": "Her biri 10–25 ms sürer; her saniyenin önemli olduğu otonomun başlangıcını geciktirir."
+            }
+          },
+          {
+            "id": "execute",
+            "text": {
+              "en": "In the following command's `execute()`, every loop",
+              "tr": "Takip command'ının `execute()` metodunda, her döngüde"
+            },
+            "feedback": {
+              "en": "That regenerates the same path 50 times a second and would overrun the 20 ms loop.",
+              "tr": "Bu aynı rotayı saniyede 50 kez yeniden üretir ve 20 ms'lik döngüyü aşar."
+            }
+          }
+        ],
+        "correct": [
+          "startup"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Many FRC teams draw their paths in **third-party tools** instead of typing waypoints: **PathPlanner** (made by FRC team 3015) and **Choreo** (which plans time-optimal paths for swerve and differential drives). They are not part of WPILib: they come with their own vendor libraries, documentation (pathplanner.dev, choreo.autos) and release versions, so check their docs for the version that matches your WPILib season. Both use WPILib's always blue origin. The ideas from this lesson — poses, odometry, kinematics and timed references — are what they build on.",
+        "tr": "Birçok FRC takımı waypoint'leri elle yazmak yerine rotalarını **üçüncü parti araçlarla** çizer: **PathPlanner** (FRC takımı 3015 tarafından geliştirildi) ve **Choreo** (swerve ve diferansiyel sürüşler için zamana göre en hızlı rotaları planlar). Bunlar WPILib'in parçası değildir: kendi vendor kütüphaneleri, dokümanları (pathplanner.dev, choreo.autos) ve sürümleri vardır; bu yüzden WPILib sezonuna uyan sürüm için kendi dokümanlarına bak. İkisi de WPILib'in always blue origin düzenini kullanır. Bu dersteki fikirler — pose'lar, odometri, kinematik ve zamanlı referanslar — onların da temelidir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "third-party-tools",
+        "type": "true-false",
+        "prompt": {
+          "en": "PathPlanner and Choreo are part of WPILib, so their APIs are documented on docs.wpilib.org.",
+          "tr": "PathPlanner ve Choreo WPILib'in parçasıdır; bu yüzden API'leri docs.wpilib.org'da anlatılır."
+        },
+        "explanation": {
+          "en": "They are third-party tools with their own vendor libraries and documentation (pathplanner.dev and choreo.autos). WPILib's own trajectory classes are `TrajectoryGenerator`, `Trajectory` and controllers such as `LTVUnicycleController`.",
+          "tr": "Bunlar kendi vendor kütüphaneleri ve dokümanları (pathplanner.dev ve choreo.autos) olan üçüncü parti araçlardır. WPILib'in kendi trajectory sınıfları `TrajectoryGenerator`, `Trajectory` ve `LTVUnicycleController` gibi kontrolcülerdir."
+        },
+        "answer": false
+      }
+    }
+  ]
+}

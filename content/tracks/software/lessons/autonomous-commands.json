@@ -1,0 +1,397 @@
+{
+  "slug": "autonomous-commands",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/command-compositions.html",
+      "title": "Command Compositions",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Commands.html",
+      "title": "Commands (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Command.html",
+      "title": "Command (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/dashboards/smartdashboard/choosing-an-autonomous-program-from-smartdashboard.html",
+      "title": "Choosing an Autonomous Program",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/smartdashboard/SendableChooser.html",
+      "title": "SendableChooser (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/templates/commandbased/Robot.java",
+      "title": "Command Robot template – Robot.java",
+      "version": "WPILib v2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "An autonomous routine is just a [[concept:command|command]] made of smaller commands. WPILib calls these [[concept:command-group|command compositions]] (WPILib 2026, factories in the `Commands` class, decorators on `Command`):\n\n- **Sequence**: `Commands.sequence(a, b, c)` or `a.andThen(b)`. Runs one after another; ends when the last one ends.\n- **Parallel**: `Commands.parallel(a, b)` or `a.alongWith(b)`. Ends when **all** members have ended.\n- **Race**: `Commands.race(a, b)` or `a.raceWith(b)`. Ends when **any** member ends; the others are interrupted.\n- **Deadline**: `Commands.deadline(main, others...)` or `main.deadlineFor(others...)`. Ends when the **first (deadline)** command ends. (`deadlineWith` is deprecated since 2025.)\n- `withTimeout(seconds)` interrupts a command after a time; `until(condition)` interrupts it when a condition becomes true.\n\nA composition requires every subsystem its members require.",
+        "tr": "Otonom rutin, küçük command'lardan oluşan bir [[concept:command|command]]'dır. WPILib bunlara [[concept:command-group|command composition]] der (WPILib 2026; factory'ler `Commands` sınıfında, decorator'lar `Command` üzerinde):\n\n- **Sequence (sıralı)**: `Commands.sequence(a, b, c)` ya da `a.andThen(b)`. Birbiri ardına çalışır; sonuncusu bitince biter.\n- **Parallel (paralel)**: `Commands.parallel(a, b)` ya da `a.alongWith(b)`. **Hepsi** bitince biter.\n- **Race (yarış)**: `Commands.race(a, b)` ya da `a.raceWith(b)`. **Herhangi biri** bitince biter; diğerleri kesilir (interrupt).\n- **Deadline (son tarih)**: `Commands.deadline(main, others...)` ya da `main.deadlineFor(others...)`. **İlk (deadline)** command bitince biter. (`deadlineWith` 2025'ten beri deprecated.)\n- `withTimeout(seconds)` bir command'ı belli bir süre sonra keser; `until(condition)` bir koşul doğru olduğunda keser.\n\nBir composition, üyelerinin gerektirdiği tüm subsystem'leri gerektirir."
+      },
+      "code": "// WPILib 2026 – in RobotContainer. shootCommand(), driveDistanceCommand() and\n// intakeCommand() are the team's own factory methods; each call returns a NEW command.\npublic Command twoPieceAuto() {\n    return Commands.sequence(\n        m_shooter.shootCommand(),\n        Commands.deadline(\n            m_drive.driveDistanceCommand(2.0),\n            m_intake.intakeCommand()),\n        m_drive.driveDistanceCommand(-2.0),\n        m_shooter.shootCommand());\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "intake-while-driving",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "In autonomous the robot should drive 2 m and run the intake **while it drives**. The intake command never finishes on its own. The intake must stop as soon as the drive finishes. Which composition fits?",
+          "tr": "Otonomda robot 2 m gitmeli ve **giderken** intake'i çalıştırmalı. Intake command'ı kendiliğinden hiç bitmiyor. Sürüş biter bitmez intake durmalı. Hangi composition uygun?"
+        },
+        "explanation": {
+          "en": "A deadline group ends when its deadline (the first command) ends and interrupts the rest. With the drive as the deadline, the intake runs exactly as long as the drive.",
+          "tr": "Deadline grubu, deadline (ilk) command bittiğinde biter ve diğerlerini keser. Sürüş deadline olunca intake tam olarak sürüş kadar çalışır."
+        },
+        "options": [
+          {
+            "id": "deadline",
+            "text": {
+              "en": "`Commands.deadline(drive, intake)`",
+              "tr": "`Commands.deadline(drive, intake)`"
+            }
+          },
+          {
+            "id": "parallel",
+            "text": {
+              "en": "`Commands.parallel(drive, intake)`",
+              "tr": "`Commands.parallel(drive, intake)`"
+            },
+            "feedback": {
+              "en": "A parallel group waits for all members. The intake never ends, so the group never ends and the rest of the routine never runs.",
+              "tr": "Parallel grup bütün üyeleri bekler. Intake hiç bitmediği için grup da bitmez ve rutinin kalanı hiç çalışmaz."
+            }
+          },
+          {
+            "id": "sequence",
+            "text": {
+              "en": "`Commands.sequence(drive, intake)`",
+              "tr": "`Commands.sequence(drive, intake)`"
+            },
+            "feedback": {
+              "en": "A sequence runs the intake only after driving, and since it never ends, the routine gets stuck there.",
+              "tr": "Sequence intake'i ancak sürüşten sonra çalıştırır; intake hiç bitmediği için rutin orada takılır."
+            }
+          },
+          {
+            "id": "deadline-swapped",
+            "text": {
+              "en": "`Commands.deadline(intake, drive)`",
+              "tr": "`Commands.deadline(intake, drive)`"
+            },
+            "feedback": {
+              "en": "The first argument is the deadline. Here the never-ending intake is the deadline, so the group never ends.",
+              "tr": "İlk argüman deadline'dır. Burada hiç bitmeyen intake deadline olmuş; grup hiç bitmez."
+            }
+          }
+        ],
+        "correct": [
+          "deadline"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "routine-duration",
+        "type": "numeric",
+        "prompt": {
+          "en": "How many seconds does this routine take? Ignore the 20 ms loop timing.\n\n```\nCommands.sequence(\n    Commands.waitSeconds(1.0),\n    Commands.race(Commands.waitSeconds(2.0), Commands.waitSeconds(5.0)),\n    Commands.deadline(Commands.waitSeconds(1.5), Commands.waitSeconds(4.0)),\n    Commands.parallel(Commands.waitSeconds(0.5), Commands.waitSeconds(1.0)));\n```",
+          "tr": "Bu rutin kaç saniye sürer? 20 ms'lik döngü süresini yok say.\n\n```\nCommands.sequence(\n    Commands.waitSeconds(1.0),\n    Commands.race(Commands.waitSeconds(2.0), Commands.waitSeconds(5.0)),\n    Commands.deadline(Commands.waitSeconds(1.5), Commands.waitSeconds(4.0)),\n    Commands.parallel(Commands.waitSeconds(0.5), Commands.waitSeconds(1.0)));\n```"
+        },
+        "explanation": {
+          "en": "Sequence: 1.0 s, then the race ends with its first member (2.0 s), then the deadline ends with its deadline (1.5 s), then the parallel group waits for its longest member (1.0 s). 1.0 + 2.0 + 1.5 + 1.0 = 5.5 s.",
+          "tr": "Sequence: önce 1,0 s; sonra race ilk biten üyesiyle biter (2,0 s); sonra deadline, deadline command'ıyla biter (1,5 s); sonra parallel grup en uzun üyesini bekler (1,0 s). 1,0 + 2,0 + 1,5 + 1,0 = 5,5 s."
+        },
+        "hint": {
+          "en": "Work out each group's end rule separately, then add them.",
+          "tr": "Her grubun bitiş kuralını ayrı ayrı bul, sonra topla."
+        },
+        "answer": 5.5,
+        "tolerance": 0.05,
+        "unit": {
+          "en": "s",
+          "tr": "s"
+        },
+        "commonMistakes": [
+          {
+            "value": 11,
+            "feedback": {
+              "en": "A race ends with its first member and a deadline group with its deadline; they do not wait for the longest command.",
+              "tr": "Race ilk biten üyesiyle, deadline grubu da deadline command'ıyla biter; en uzun command'ı beklemezler."
+            }
+          },
+          {
+            "value": 8,
+            "feedback": {
+              "en": "The deadline group ends when its first command (1.5 s) ends, not after 4.0 s.",
+              "tr": "Deadline grubu 4,0 s sonra değil, ilk command'ı (1,5 s) bitince biter."
+            }
+          },
+          {
+            "value": 5,
+            "feedback": {
+              "en": "A parallel group waits for all members, so it takes 1.0 s, not 0.5 s.",
+              "tr": "Parallel grup bütün üyeleri bekler; 0,5 s değil, 1,0 s sürer."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "order-the-routine",
+        "type": "code-ordering",
+        "prompt": {
+          "en": "Put the routine in order: first shoot the preloaded game piece, then drive 2 m while intaking (the intake stops when the drive ends), then turn to 180°, then shoot again.",
+          "tr": "Rutini sıraya koy: önce önceden yüklenmiş oyun parçasını at, sonra intake çalışırken 2 m git (sürüş bitince intake dursun), sonra 180°'ye dön, sonra tekrar at."
+        },
+        "explanation": {
+          "en": "`Commands.sequence` runs its arguments in the order written, so the lines follow the plan. The drive-with-intake step is a deadline group with the drive as the deadline, and the closing parenthesis belongs after the last command.",
+          "tr": "`Commands.sequence` argümanlarını yazıldığı sırayla çalıştırır; bu yüzden satırlar plana uyar. Intake'li sürüş adımı, sürüşün deadline olduğu bir deadline grubudur; kapanış parantezi son command'dan sonra gelir."
+        },
+        "lines": [
+          "return Commands.sequence(",
+          "    m_shooter.shootCommand(),",
+          "    Commands.deadline(m_drive.driveDistanceCommand(2.0), m_intake.intakeCommand()),",
+          "    m_drive.turnToAngleCommand(180.0),",
+          "    m_shooter.shootCommand());"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "To pick a routine before the match, WPILib's docs use an [[concept:auto-chooser|autonomous chooser]]: a `SendableChooser<Command>` created in [[concept:robot-container|`RobotContainer`]] and published to the dashboard.\n\n- `setDefaultOption(name, command)` is used when nobody chooses; `addOption(name, command)` adds the others.\n- `SmartDashboard.putData(chooser)` shows it on the dashboard.\n- `getAutonomousCommand()` returns `chooser.getSelected()`.\n\nIn the 2026 Command Robot template, [[concept:timed-robot|`Robot`]]'s `autonomousInit()` hands that command to the [[concept:command-scheduler|`CommandScheduler`]], and `teleopInit()` cancels it so teleop starts clean. `Command.schedule()` is deprecated since 2025; the template calls `CommandScheduler.getInstance().schedule(...)`.",
+        "tr": "Maçtan önce rutin seçmek için WPILib dokümanı bir [[concept:auto-chooser|otonom seçici]] kullanır: [[concept:robot-container|`RobotContainer`]]'da oluşturulup dashboard'a gönderilen bir `SendableChooser<Command>`.\n\n- `setDefaultOption(name, command)` kimse seçim yapmazsa kullanılır; `addOption(name, command)` diğerlerini ekler.\n- `SmartDashboard.putData(chooser)` onu dashboard'da gösterir.\n- `getAutonomousCommand()`, `chooser.getSelected()` döndürür.\n\n2026 Command Robot şablonunda [[concept:timed-robot|`Robot`]] sınıfının `autonomousInit()` metodu bu command'ı [[concept:command-scheduler|`CommandScheduler`]]'a verir; `teleopInit()` ise teleop temiz başlasın diye onu iptal eder. `Command.schedule()` 2025'ten beri deprecated; şablon `CommandScheduler.getInstance().schedule(...)` çağırır."
+      },
+      "code": "// WPILib 2026 – Robot.java (Command Robot template)\n@Override\npublic void autonomousInit() {\n    m_autonomousCommand = m_robotContainer.getAutonomousCommand();\n    if (m_autonomousCommand != null) {\n        CommandScheduler.getInstance().schedule(m_autonomousCommand);\n    }\n}\n\n@Override\npublic void teleopInit() {\n    if (m_autonomousCommand != null) {\n        m_autonomousCommand.cancel();\n    }\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "chooser-code",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Complete the autonomous chooser in `RobotContainer`. \"Leave Zone\" should be used if nobody picks anything.",
+          "tr": "`RobotContainer`'daki otonom seçiciyi tamamla. Kimse seçim yapmazsa \"Leave Zone\" kullanılmalı."
+        },
+        "explanation": {
+          "en": "`setDefaultOption` marks the routine used when nothing is chosen, `addOption` adds others, `SmartDashboard.putData` publishes the chooser, and `getSelected()` returns the chosen command.",
+          "tr": "`setDefaultOption` hiçbir şey seçilmediğinde kullanılacak rutini belirler, `addOption` diğerlerini ekler, `SmartDashboard.putData` seçiciyi yayınlar ve `getSelected()` seçilen command'ı döndürür."
+        },
+        "hint": {
+          "en": "Only one option can be the default.",
+          "tr": "Yalnızca bir seçenek varsayılan olabilir."
+        },
+        "code": "private final SendableChooser<Command> m_chooser = new SendableChooser<>();\n\npublic RobotContainer() {\n    m_chooser.{{def}}(\"Leave Zone\", leaveZoneAuto());\n    m_chooser.{{add}}(\"Two Piece\", twoPieceAuto());\n    SmartDashboard.{{publish}}(m_chooser);\n}\n\npublic Command getAutonomousCommand() {\n    return m_chooser.{{get}}();\n}",
+        "bank": [
+          "setDefaultOption",
+          "addOption",
+          "putData",
+          "putString",
+          "getSelected",
+          "schedule",
+          "onChange"
+        ],
+        "blanks": {
+          "def": [
+            "setDefaultOption"
+          ],
+          "add": [
+            "addOption"
+          ],
+          "publish": [
+            "putData"
+          ],
+          "get": [
+            "getSelected"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "reused-command",
+        "type": "error-detection",
+        "prompt": {
+          "en": "The robot code crashes with an exception as soon as `RobotContainer` is created. Find the faulty line.",
+          "tr": "Robot kodu, `RobotContainer` oluşturulur oluşturulmaz bir exception ile çöküyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "The same `shoot` object is already a member of `leaveAuto` (line 2). WPILib docs: a command that is part of a composition cannot be passed to a second composition; doing so throws an exception. Call the factory again (`m_shooter.shootCommand()`) for each routine.",
+          "tr": "Aynı `shoot` nesnesi zaten `leaveAuto`'nun üyesi (2. satır). WPILib dokümanı: bir composition'ın parçası olan command ikinci bir composition'a verilemez; verilirse exception fırlatılır. Her rutin için factory'yi yeniden çağır (`m_shooter.shootCommand()`)."
+        },
+        "hint": {
+          "en": "Look at where `shoot` is used.",
+          "tr": "`shoot`'un nerelerde kullanıldığına bak."
+        },
+        "code": "Command shoot = m_shooter.shootCommand();\nCommand leaveAuto = Commands.sequence(shoot, m_drive.driveDistanceCommand(2.0));\nCommand stayAuto = Commands.sequence(shoot, Commands.waitSeconds(1.0));\nm_chooser.setDefaultOption(\"Leave\", leaveAuto);\nm_chooser.addOption(\"Stay\", stayAuto);",
+        "errorLines": [
+          3
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "reuse",
+              "text": {
+                "en": "A command already in one composition is put into a second one",
+                "tr": "Zaten bir composition'da olan command ikinci bir composition'a konuyor"
+              }
+            },
+            {
+              "id": "wait",
+              "text": {
+                "en": "`Commands.waitSeconds` cannot be used in a sequence",
+                "tr": "`Commands.waitSeconds` bir sequence içinde kullanılamaz"
+              },
+              "feedback": {
+                "en": "`waitSeconds` is a normal command and works in any composition.",
+                "tr": "`waitSeconds` normal bir command'dır ve her composition'da çalışır."
+              }
+            },
+            {
+              "id": "two-defaults",
+              "text": {
+                "en": "A chooser needs every option added with `setDefaultOption`",
+                "tr": "Seçicideki her seçenek `setDefaultOption` ile eklenmeli"
+              },
+              "feedback": {
+                "en": "Only one option is the default; the rest use `addOption`.",
+                "tr": "Yalnızca bir seçenek varsayılandır; diğerleri `addOption` ile eklenir."
+              }
+            }
+          ],
+          "correct": "reuse"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "stuck-auto",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your autonomous is `Commands.sequence(driveForward, shoot)`. `driveForward` was made with `m_drive.run(...)`, which never finishes on its own.",
+          "tr": "Otonomunuz `Commands.sequence(driveForward, shoot)`. `driveForward`, kendiliğinden hiç bitmeyen `m_drive.run(...)` ile oluşturulmuş."
+        },
+        "explanation": {
+          "en": "A sequence only moves on when the current command ends, so a never-ending command needs an end condition such as `withTimeout` or `until`. The template's `teleopInit()` cancels the autonomous command; without it, the routine keeps its drive requirement and the driver's default drive command cannot run.",
+          "tr": "Sequence, ancak mevcut command bittiğinde sonrakine geçer; bu yüzden hiç bitmeyen bir command'a `withTimeout` ya da `until` gibi bir bitiş koşulu gerekir. Şablondaki `teleopInit()` otonom command'ı iptal eder; bu olmadan rutin sürüş subsystem'ini tutmaya devam eder ve sürücünün varsayılan sürüş command'ı çalışamaz."
+        },
+        "start": "never-shoots",
+        "nodes": [
+          {
+            "id": "never-shoots",
+            "text": {
+              "en": "In practice the robot drives forward until it hits the wall and never shoots. What do you change?",
+              "tr": "Antrenmanda robot duvara çarpana kadar ileri gidiyor ve hiç atış yapmıyor. Neyi değiştirirsin?"
+            },
+            "choices": [
+              {
+                "id": "timeout",
+                "text": {
+                  "en": "Use `driveForward.withTimeout(1.5)` in the sequence",
+                  "tr": "Sequence içinde `driveForward.withTimeout(1.5)` kullan"
+                },
+                "next": "teleop"
+              },
+              {
+                "id": "parallel",
+                "text": {
+                  "en": "Change the sequence to `Commands.parallel(driveForward, shoot)`",
+                  "tr": "Sequence'ı `Commands.parallel(driveForward, shoot)` yap"
+                },
+                "next": "shoots-early"
+              },
+              {
+                "id": "faster",
+                "text": {
+                  "en": "Make the drive faster so it gets there sooner",
+                  "tr": "Oraya daha erken varsın diye sürüşü hızlandır"
+                },
+                "next": "still-stuck"
+              }
+            ]
+          },
+          {
+            "id": "teleop",
+            "text": {
+              "en": "Auto now works. A teammate wants to delete the `cancel()` call in `teleopInit()` to \"keep things simple\". What do you say?",
+              "tr": "Otonom artık çalışıyor. Bir takım arkadaşın \"basit olsun\" diye `teleopInit()` içindeki `cancel()` çağrısını silmek istiyor. Ne dersin?"
+            },
+            "choices": [
+              {
+                "id": "keep-cancel",
+                "text": {
+                  "en": "Keep it, so the routine stops when teleop starts",
+                  "tr": "Kalsın; teleop başlayınca rutin dursun"
+                },
+                "next": "clean-teleop"
+              },
+              {
+                "id": "remove-cancel",
+                "text": {
+                  "en": "Remove it; the scheduler stops autonomous commands anyway",
+                  "tr": "Sil; scheduler otonom command'larını zaten durdurur"
+                },
+                "next": "driver-locked"
+              }
+            ]
+          },
+          {
+            "id": "shoots-early",
+            "outcome": "failure",
+            "text": {
+              "en": "The robot shoots at the start instead of after driving, and the parallel group still never ends because `driveForward` never ends.",
+              "tr": "Robot sürüşten sonra değil, en başta atış yapar; parallel grup da `driveForward` hiç bitmediği için yine bitmez."
+            }
+          },
+          {
+            "id": "still-stuck",
+            "outcome": "failure",
+            "text": {
+              "en": "Speed does not matter: `driveForward` still never ends, so the sequence never reaches `shoot`.",
+              "tr": "Hızın önemi yok: `driveForward` yine bitmez; sequence hiçbir zaman `shoot`'a geçmez."
+            }
+          },
+          {
+            "id": "driver-locked",
+            "outcome": "failure",
+            "text": {
+              "en": "If teleop starts before the routine ends, it keeps running and keeps the drive subsystem, so the driver's default drive command cannot control the robot until it finishes.",
+              "tr": "Teleop rutin bitmeden başlarsa rutin çalışmaya devam eder ve sürüş subsystem'ini tutar; rutin bitene kadar sürücünün varsayılan sürüş command'ı robotu kontrol edemez."
+            }
+          },
+          {
+            "id": "clean-teleop",
+            "outcome": "success",
+            "text": {
+              "en": "The routine drives for 1.5 s, shoots, and is cancelled when teleop starts, so the driver gets control immediately. This matches the WPILib Command Robot template.",
+              "tr": "Rutin 1,5 s sürer, atış yapar ve teleop başlayınca iptal edilir; sürücü kontrolü hemen alır. Bu, WPILib Command Robot şablonuyla uyumludur."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "slug": "pose2d",
+  "track": "software",
+  "title": {
+    "en": "Pose2d",
+    "tr": "Pose2d"
+  },
+  "summary": {
+    "en": "A WPILib class that stores a position (x, y) and a heading together: where the robot is and which way it faces.",
+    "tr": "Bir konumu (x, y) ve yönü birlikte saklayan WPILib sınıfı: robotun nerede olduğu ve hangi yöne baktığı."
+  },
+  "detail": {
+    "en": "`Pose2d` (package `edu.wpi.first.math.geometry`, WPILib 2026) combines a `Translation2d` (x and y in meters) and a `Rotation2d` (an angle, counterclockwise positive).\n\n- `new Pose2d(x, y, rotation)` or `new Pose2d(translation, rotation)`.\n- `getX()`, `getY()`, `getTranslation()`, `getRotation()` read it back.\n- `new Rotation2d(value)` takes radians; `Rotation2d.fromDegrees(...)` takes degrees.\n\nPoses are immutable: methods such as `plus` or `relativeTo` return a new pose.",
+    "tr": "`Pose2d` (`edu.wpi.first.math.geometry` paketi, WPILib 2026), bir `Translation2d`'yi (metre cinsinden x ve y) ve bir `Rotation2d`'yi (saat yönünün tersine pozitif bir açı) birleştirir.\n\n- `new Pose2d(x, y, rotation)` ya da `new Pose2d(translation, rotation)`.\n- `getX()`, `getY()`, `getTranslation()`, `getRotation()` değerleri geri okur.\n- `new Rotation2d(value)` radyan alır; `Rotation2d.fromDegrees(...)` derece alır.\n\nPose'lar değiştirilemez (immutable): `plus` ya da `relativeTo` gibi metotlar yeni bir pose döndürür."
+  },
+  "usage": {
+    "en": "Odometry returns the robot's pose, autonomous starting positions are poses, and trajectories are built from poses. Showing the pose on a Field2d widget is the quickest way to see whether odometry is right.",
+    "tr": "Odometri robotun pose'unu döndürür, otonom başlangıç konumları birer pose'dur ve trajectory'ler pose'lardan oluşturulur. Pose'u bir Field2d widget'ında göstermek, odometrinin doğru olup olmadığını görmenin en hızlı yoludur."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A starting pose 2 m along x and 1.5 m along y, facing +Y.",
+        "tr": "x boyunca 2 m, y boyunca 1,5 m'de, +Y'ye bakan bir başlangıç pose'u."
+      },
+      "code": "Pose2d start = new Pose2d(2.0, 1.5, Rotation2d.fromDegrees(90.0));\ndouble headingDeg = start.getRotation().getDegrees(); // 90.0"
+    }
+  ],
+  "related": [
+    "field-coordinate-system",
+    "robot-heading",
+    "odometry",
+    "trajectory"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/geometry/pose.html",
+      "title": "Coordinate Systems and Poses",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/geometry/Pose2d.html",
+      "title": "Pose2d (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/geometry/Rotation2d.html",
+      "title": "Rotation2d (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

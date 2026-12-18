@@ -1,0 +1,49 @@
+{
+  "slug": "field-coordinate-system",
+  "track": "software",
+  "title": {
+    "en": "Field coordinate system",
+    "tr": "Saha koordinat sistemi"
+  },
+  "summary": {
+    "en": "The fixed x/y axes and origin WPILib uses to describe positions on the field, in meters.",
+    "tr": "WPILib'in sahadaki konumları metre cinsinden tarif etmek için kullandığı sabit x/y eksenleri ve orijin."
+  },
+  "detail": {
+    "en": "WPILib uses a right-handed convention (the docs call it NWU): +X forward, +Y to the left of +X, +Z up, and rotation counterclockwise positive (0° along +X, 90° along +Y).\n\nOn the field there are two common choices of origin:\n\n- **Always blue origin**: the origin stays on the blue alliance wall and +X points away from it, whichever alliance you are on. WPILib's AprilTag layouts, Field2d, PathPlanner and Choreo use it.\n- **Origin follows your alliance**: +X always points away from your own alliance wall.\n\nLengths are in meters; angles are radians internally.",
+    "tr": "WPILib sağ el kuralına uyan bir düzen kullanır (dokümanda NWU): +X ileri, +Y +X'in solu, +Z yukarı; dönüş saat yönünün tersine pozitif (0° +X boyunca, 90° +Y boyunca).\n\nSahada iki yaygın orijin seçimi vardır:\n\n- **Always blue origin**: Hangi ittifakta olursan ol, orijin mavi ittifak duvarında kalır ve +X ondan uzağa bakar. WPILib'in AprilTag yerleşimleri, Field2d, PathPlanner ve Choreo bunu kullanır.\n- **Origin follows your alliance**: +X her zaman kendi ittifak duvarından uzağa bakar.\n\nUzunluklar metre; açılar içeride radyan cinsindendir."
+  },
+  "usage": {
+    "en": "Agree on one convention for the whole team before writing autonomous code. With the always blue origin, a red-alliance robot drives toward decreasing x, and field-oriented driver inputs are inverted on red. Read the alliance with `DriverStation.getAlliance()` (an `Optional`) and check it repeatedly.",
+    "tr": "Otonom kod yazmadan önce bütün takım tek bir düzende anlaşmalı. Always blue origin'de kırmızı ittifaktaki robot x'in azaldığı yöne sürer ve sahaya göre sürücü girişleri kırmızıda ters çevrilir. İttifakı `DriverStation.getAlliance()` ile (bir `Optional`) oku ve tekrar tekrar kontrol et."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Inverting field-oriented driver inputs on the red alliance (always blue origin), as the WPILib docs describe.",
+        "tr": "Kırmızı ittifakta sahaya göre sürücü girişlerini ters çevirme (always blue origin), WPILib dokümanında anlatıldığı gibi."
+      },
+      "code": "var alliance = DriverStation.getAlliance();\nif (alliance.isPresent() && alliance.get() == DriverStation.Alliance.Red) {\n    xSpeed = -xSpeed;\n    ySpeed = -ySpeed;\n}"
+    }
+  ],
+  "related": [
+    "pose2d",
+    "robot-heading",
+    "field-relative-drive",
+    "odometry"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/basic-programming/coordinate-system.html",
+      "title": "Coordinate System",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/apriltag/AprilTagFieldLayout.OriginPosition.html",
+      "title": "AprilTagFieldLayout.OriginPosition (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

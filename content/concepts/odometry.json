@@ -1,0 +1,56 @@
+{
+  "slug": "odometry",
+  "track": "software",
+  "title": {
+    "en": "Odometry",
+    "tr": "Odometri"
+  },
+  "summary": {
+    "en": "Estimating the robot's pose on the field by adding up its own encoder and gyro measurements.",
+    "tr": "Robotun sahadaki pose'unu kendi encoder ve gyro ölçümlerini toplayarak tahmin etme."
+  },
+  "detail": {
+    "en": "WPILib has odometry classes for differential, swerve and mecanum drives (WPILib 2026). They start from a known pose and, every loop, use the change in wheel distances and the gyro heading to update the estimate.\n\nBecause it only integrates measurements, odometry **drifts**: wheel slip, collisions and sensor errors add up and are never removed. The WPILib docs note it is usually accurate enough during autonomous. Pose estimators combine odometry with field-relative vision measurements to correct the drift.",
+    "tr": "WPILib'de diferansiyel, swerve ve mecanum sürüşler için odometri sınıfları vardır (WPILib 2026). Bilinen bir pose'dan başlarlar ve her döngüde tekerlek mesafelerindeki değişimi ve gyro yönünü kullanarak tahmini günceller.\n\nYalnızca ölçümleri topladığı için odometri **kayar (drift)**: tekerlek patinajı, çarpışmalar ve sensör hataları birikir ve hiç silinmez. WPILib dokümanı otonom süresince genelde yeterince doğru olduğunu belirtir. Pose estimator'lar, kaymayı düzeltmek için odometriyi sahaya göre görüntü ölçümleriyle birleştirir."
+  },
+  "usage": {
+    "en": "Update odometry in the drive subsystem's `periodic()`, reset it to the known starting pose at the beginning of autonomous, and pass encoder distances in meters with a counterclockwise-positive gyro angle.",
+    "tr": "Odometriyi sürüş subsystem'inin `periodic()` metodunda güncelle, otonomun başında bilinen başlangıç pose'una sıfırla ve encoder mesafelerini metre, gyro açısını saat yönünün tersine pozitif olarak ver."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Updating differential drive odometry every loop (WPILib 2026).",
+        "tr": "Diferansiyel sürüş odometrisini her döngüde güncelleme (WPILib 2026)."
+      },
+      "code": "@Override\npublic void periodic() {\n    m_odometry.update(\n        m_gyro.getRotation2d(),\n        m_leftEncoder.getDistance(),\n        m_rightEncoder.getDistance());\n}"
+    }
+  ],
+  "related": [
+    "pose2d",
+    "encoder",
+    "gyroscope",
+    "kinematics",
+    "robot-heading"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/kinematics-and-odometry/differential-drive-odometry.html",
+      "title": "Differential Drive Odometry",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/kinematics/DifferentialDriveOdometry.html",
+      "title": "DifferentialDriveOdometry (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/state-space/state-space-pose-estimators.html",
+      "title": "Pose Estimators",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

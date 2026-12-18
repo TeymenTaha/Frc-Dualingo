@@ -1,0 +1,48 @@
+{
+  "slug": "chassis-speeds",
+  "track": "software",
+  "title": {
+    "en": "ChassisSpeeds",
+    "tr": "ChassisSpeeds"
+  },
+  "summary": {
+    "en": "A WPILib object describing how the whole robot should move: forward speed, sideways speed and turning speed.",
+    "tr": "Robotun bütün olarak nasıl hareket etmesi gerektiğini tarif eden WPILib nesnesi: ileri hız, yana hız ve dönüş hızı."
+  },
+  "detail": {
+    "en": "`ChassisSpeeds` (WPILib 2026) has three fields:\n\n- `vxMetersPerSecond`: forward positive;\n- `vyMetersPerSecond`: left positive;\n- `omegaRadiansPerSecond`: counterclockwise positive.\n\nThe values are robot-relative. `ChassisSpeeds.fromFieldRelativeSpeeds(vx, vy, omega, robotAngle)` converts field-relative speeds into robot-relative ones. A differential drive always has `vy` = 0 because it cannot move sideways.",
+    "tr": "`ChassisSpeeds` (WPILib 2026) üç alana sahiptir:\n\n- `vxMetersPerSecond`: ileri pozitif;\n- `vyMetersPerSecond`: sol pozitif;\n- `omegaRadiansPerSecond`: saat yönünün tersi pozitif.\n\nDeğerler robota göredir. `ChassisSpeeds.fromFieldRelativeSpeeds(vx, vy, omega, robotAngle)` sahaya göre hızları robota göre hızlara çevirir. Diferansiyel sürüşte `vy` her zaman 0'dır, çünkü robot yana gidemez."
+  },
+  "usage": {
+    "en": "It is the common language between joystick code, trajectory controllers and kinematics: whatever produces motion creates a `ChassisSpeeds`, and the drivetrain turns it into wheel targets.",
+    "tr": "Joystick kodu, trajectory kontrolcüleri ve kinematik arasındaki ortak dildir: hareket üreten her şey bir `ChassisSpeeds` oluşturur, sürüş sistemi de onu tekerlek hedeflerine çevirir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "3 m/s forward, 2 m/s to the right, half a turn per second counterclockwise (example from the WPILib docs).",
+        "tr": "3 m/s ileri, 2 m/s sağa, saniyede yarım tur saat yönünün tersine (WPILib dokümanından örnek)."
+      },
+      "code": "var speeds = new ChassisSpeeds(3.0, -2.0, Math.PI);"
+    }
+  ],
+  "related": [
+    "kinematics",
+    "field-relative-drive",
+    "pose2d"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/kinematics-and-odometry/intro-and-chassis-speeds.html",
+      "title": "Introduction to Kinematics and The ChassisSpeeds Class",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/kinematics/ChassisSpeeds.html",
+      "title": "ChassisSpeeds (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

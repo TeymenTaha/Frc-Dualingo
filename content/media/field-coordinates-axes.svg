@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="640" height="380" fill="#ffffff"/>
+  <defs>
+    <marker id="fca-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0f172a"/>
+    </marker>
+    <marker id="fca-arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#15803d"/>
+    </marker>
+  </defs>
+  <rect x="80" y="40" width="480" height="260" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <rect x="70" y="40" width="10" height="260" fill="#2563eb"/>
+  <rect x="560" y="40" width="10" height="260" fill="#dc2626"/>
+  <g stroke="#0f172a" stroke-width="3" fill="none">
+    <line x1="80" y1="300" x2="230" y2="300" marker-end="url(#fca-arrow)"/>
+    <line x1="80" y1="300" x2="80" y2="160" marker-end="url(#fca-arrow)"/>
+  </g>
+  <circle cx="80" cy="300" r="6" fill="#0f172a"/>
+  <g font-size="20" font-weight="bold" fill="#0f172a">
+    <text x="240" y="307">+X</text>
+    <text x="90" y="160">+Y</text>
+  </g>
+  <text x="40" y="335" font-size="16" fill="#0f172a">(0, 0)</text>
+  <g transform="translate(400,170)">
+    <rect x="-30" y="-24" width="60" height="48" rx="3" fill="#e0f2fe" stroke="#334155" stroke-width="2"/>
+    <line x1="0" y1="0" x2="0" y2="-45" stroke="#0f172a" stroke-width="3" marker-end="url(#fca-arrow)"/>
+    <path d="M 62 0 A 62 62 0 0 0 21 -58" fill="none" stroke="#15803d" stroke-width="3" marker-end="url(#fca-arrow-green)"/>
+    <text x="58" y="-44" font-size="18" font-weight="bold" fill="#15803d">θ+</text>
+    <text x="-60" y="52" font-size="16" fill="#0f172a">θ = 90°</text>
+  </g>
+  <g font-size="15" fill="#334155">
+    <text x="300" y="330" text-anchor="middle">x (m)</text>
+    <text x="20" y="175">y (m)</text>
+  </g>
+  <line x1="290" y1="350" x2="510" y2="350" stroke="#334155" stroke-width="2" marker-end="url(#fca-arrow)"/>
+  <rect x="270" y="343" width="14" height="14" fill="#2563eb"/>
+  <rect x="520" y="343" width="14" height="14" fill="#dc2626"/>
+</svg>

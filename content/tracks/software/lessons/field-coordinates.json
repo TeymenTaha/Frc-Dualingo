@@ -1,0 +1,434 @@
+{
+  "slug": "field-coordinates",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/basic-programming/coordinate-system.html",
+      "title": "Coordinate System",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/geometry/pose.html",
+      "title": "Coordinate Systems and Poses (Translation, Rotation, and Pose)",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/geometry/Pose2d.html",
+      "title": "Pose2d (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/geometry/Rotation2d.html",
+      "title": "Rotation2d (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/geometry/Translation2d.html",
+      "title": "Translation2d (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/apriltag/AprilTagFieldLayout.OriginPosition.html",
+      "title": "AprilTagFieldLayout.OriginPosition (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/DriverStation.html",
+      "title": "DriverStation (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "To drive on its own, the robot must know **where it is**. [[concept:wpilib|WPILib]] describes positions in a [[concept:field-coordinate-system|field coordinate system]]: a fixed origin on the field and two axes.\n\nWPILib uses the same right-handed convention for the robot and the field (the docs call it NWU):\n\n- **+X** points forward. On the field, with the usual \"always blue origin\", +X points away from the blue alliance wall.\n- **+Y** points to the left of +X.\n- **Rotation is counterclockwise positive.** 0° points along +X and 90° along +Y.\n\nLengths are in **meters** and angles in radians (degrees are available through helper methods).",
+        "tr": "Robotun kendi başına sürebilmesi için **nerede olduğunu** bilmesi gerekir. [[concept:wpilib|WPILib]], konumları bir [[concept:field-coordinate-system|saha koordinat sistemi]] ile ifade eder: sahada sabit bir başlangıç noktası (orijin) ve iki eksen.\n\nWPILib robot ve saha için aynı sağ el kuralına uyan düzeni kullanır (dokümanda NWU diye geçer):\n\n- **+X** ileriyi gösterir. Sahada, yaygın \"always blue origin\" düzeninde +X mavi ittifak duvarından uzağa doğrudur.\n- **+Y**, +X'in soluna doğrudur.\n- **Dönüş saat yönünün tersine pozitiftir.** 0° +X yönünü, 90° +Y yönünü gösterir.\n\nUzunluklar **metre**, açılar radyan cinsindendir (dereceyle çalışmak için yardımcı metotlar vardır)."
+      },
+      "image": {
+        "file": "field-coordinates-axes.svg",
+        "alt": {
+          "en": "Top view of a field with the blue alliance wall on the left and the red wall on the right. The origin (0, 0) is in the bottom-left corner, on the blue wall. The +X arrow points right, away from the blue wall, and the +Y arrow points up. A robot faces up, labelled θ = 90°, and a curved arrow shows that counterclockwise rotation is positive.",
+          "tr": "Sahanın üstten görünüşü: solda mavi ittifak duvarı, sağda kırmızı duvar. Orijin (0, 0) sol alt köşede, mavi duvarın üzerinde. +X oku sağa, mavi duvardan uzağa; +Y oku yukarı bakıyor. Yukarı bakan bir robot θ = 90° olarak işaretlenmiş; kavisli bir ok saat yönünün tersine dönüşün pozitif olduğunu gösteriyor."
+        },
+        "caption": {
+          "en": "Always blue origin: +X away from the blue wall, +Y to the left of +X, counterclockwise positive.",
+          "tr": "Always blue origin: +X mavi duvardan uzağa, +Y +X'in soluna, saat yönünün tersi pozitif."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "axis-directions",
+        "type": "fill-blanks",
+        "prompt": {
+          "en": "Complete the WPILib field conventions (always blue origin).",
+          "tr": "WPILib saha kurallarını tamamla (always blue origin)."
+        },
+        "explanation": {
+          "en": "WPILib's coordinate system docs: +X points away from the blue alliance wall, +Y is to the left of +X, and positive rotation is counterclockwise, so 90° points along +Y.",
+          "tr": "WPILib koordinat sistemi dokümanına göre +X mavi ittifak duvarından uzağa bakar, +Y +X'in solundadır ve pozitif dönüş saat yönünün tersidir; bu yüzden 90° +Y yönünü gösterir."
+        },
+        "text": {
+          "en": "+X points {{x}}. +Y points {{y}}. Positive rotation is {{rot}}.",
+          "tr": "+X {{x}} bakar. +Y {{y}} bakar. Pozitif dönüş {{rot}}."
+        },
+        "bank": [
+          {
+            "id": "away-blue",
+            "text": {
+              "en": "away from the blue alliance wall",
+              "tr": "mavi ittifak duvarından uzağa"
+            }
+          },
+          {
+            "id": "toward-blue",
+            "text": {
+              "en": "toward the blue alliance wall",
+              "tr": "mavi ittifak duvarına doğru"
+            }
+          },
+          {
+            "id": "left",
+            "text": {
+              "en": "to the left of +X",
+              "tr": "+X'in soluna"
+            }
+          },
+          {
+            "id": "right",
+            "text": {
+              "en": "to the right of +X",
+              "tr": "+X'in sağına"
+            }
+          },
+          {
+            "id": "ccw",
+            "text": {
+              "en": "counterclockwise",
+              "tr": "saat yönünün tersidir"
+            }
+          },
+          {
+            "id": "cw",
+            "text": {
+              "en": "clockwise",
+              "tr": "saat yönüdür"
+            }
+          }
+        ],
+        "blanks": {
+          "x": [
+            "away-blue"
+          ],
+          "y": [
+            "left"
+          ],
+          "rot": [
+            "ccw"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "WPILib 2026 has three small classes for this (package `edu.wpi.first.math.geometry`):\n\n- `Translation2d`: a point or vector (x, y), in meters.\n- `Rotation2d`: an angle. The constructor `new Rotation2d(value)` takes **radians**; use `Rotation2d.fromDegrees(...)` for degrees.\n- [[concept:pose2d|`Pose2d`]]: a translation **plus** a rotation, i.e. where the robot is and which way it faces (its [[concept:robot-heading|heading]]).\n\nTwo details from the Javadoc: a `Rotation2d` is not wrapped when you create it (400° stays 400°), but the result of `plus()` is bounded between −π and π.",
+        "tr": "WPILib 2026'da bunun için üç küçük sınıf vardır (`edu.wpi.first.math.geometry` paketi):\n\n- `Translation2d`: bir nokta ya da vektör (x, y), metre cinsinden.\n- `Rotation2d`: bir açı. `new Rotation2d(value)` yapıcısı **radyan** alır; derece için `Rotation2d.fromDegrees(...)` kullan.\n- [[concept:pose2d|`Pose2d`]]: bir translation **artı** bir rotation; yani robotun nerede olduğu ve hangi yöne baktığı ([[concept:robot-heading|heading]]).\n\nJavadoc'tan iki ayrıntı: `Rotation2d` oluşturulurken sarılmaz (400° 400° olarak kalır), ama `plus()` sonucunun −π ile π arasında olduğu garanti edilir."
+      },
+      "code": "// WPILib 2026\nTranslation2d corner = new Translation2d(2.0, 1.5);          // meters\nRotation2d facingLeft = Rotation2d.fromDegrees(90.0);        // +Y direction\nPose2d start = new Pose2d(corner, facingLeft);\n\ndouble x = start.getX();                                     // 2.0\ndouble heading = start.getRotation().getDegrees();           // 90.0"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "geometry-classes",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each WPILib class or call to what it represents.",
+          "tr": "Her WPILib sınıfını ya da çağrısını temsil ettiği şeyle eşleştir."
+        },
+        "explanation": {
+          "en": "`Translation2d` is a position (x, y), `Rotation2d` is an angle, `Pose2d` combines the two, and `new Rotation2d(double)` interprets its argument as radians.",
+          "tr": "`Translation2d` bir konumdur (x, y), `Rotation2d` bir açıdır, `Pose2d` ikisini birleştirir; `new Rotation2d(double)` ise argümanını radyan olarak yorumlar."
+        },
+        "pairs": [
+          {
+            "id": "translation",
+            "left": {
+              "en": "`Translation2d`",
+              "tr": "`Translation2d`"
+            },
+            "right": {
+              "en": "A position (x, y) in meters",
+              "tr": "Metre cinsinden bir konum (x, y)"
+            }
+          },
+          {
+            "id": "rotation",
+            "left": {
+              "en": "`Rotation2d`",
+              "tr": "`Rotation2d`"
+            },
+            "right": {
+              "en": "An angle, counterclockwise positive",
+              "tr": "Saat yönünün tersi pozitif olan bir açı"
+            }
+          },
+          {
+            "id": "pose",
+            "left": {
+              "en": "`Pose2d`",
+              "tr": "`Pose2d`"
+            },
+            "right": {
+              "en": "Position and heading together",
+              "tr": "Konum ve yön bir arada"
+            }
+          },
+          {
+            "id": "radians",
+            "left": {
+              "en": "`new Rotation2d(1.0)`",
+              "tr": "`new Rotation2d(1.0)`"
+            },
+            "right": {
+              "en": "An angle of 1 radian (about 57°)",
+              "tr": "1 radyanlık açı (yaklaşık 57°)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "degrees-as-radians",
+        "type": "error-detection",
+        "prompt": {
+          "en": "The robot should start at (2.0 m, 3.0 m) facing +Y (90°). On the dashboard its heading is wrong. Find the faulty line.",
+          "tr": "Robot (2,0 m, 3,0 m) noktasında +Y'ye (90°) bakarak başlamalı. Dashboard'da yönü yanlış görünüyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "`new Rotation2d(double)` takes radians, so line 2 creates 90 rad (about 5157°), which points in a different direction. Use `Rotation2d.fromDegrees(90.0)` or `new Rotation2d(Math.PI / 2)`.",
+          "tr": "`new Rotation2d(double)` radyan alır; bu yüzden 2. satır 90 radyan (yaklaşık 5157°) oluşturur ve bu bambaşka bir yönü gösterir. `Rotation2d.fromDegrees(90.0)` ya da `new Rotation2d(Math.PI / 2)` kullan."
+        },
+        "hint": {
+          "en": "Which unit does the `Rotation2d` constructor expect?",
+          "tr": "`Rotation2d` yapıcısı hangi birimi bekler?"
+        },
+        "code": "Translation2d position = new Translation2d(2.0, 3.0);\nRotation2d heading = new Rotation2d(90.0);\nPose2d startPose = new Pose2d(position, heading);\nodometryPose = startPose;",
+        "errorLines": [
+          2
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "radians",
+              "text": {
+                "en": "The constructor takes radians, not degrees",
+                "tr": "Yapıcı derece değil, radyan alır"
+              }
+            },
+            {
+              "id": "order",
+              "text": {
+                "en": "x and y are swapped in the translation",
+                "tr": "Translation'da x ile y yer değiştirmiş"
+              },
+              "feedback": {
+                "en": "`Translation2d(x, y)` takes x first, and (2.0, 3.0) is what was asked for.",
+                "tr": "`Translation2d(x, y)` önce x'i alır; istenen de (2,0, 3,0) zaten."
+              }
+            },
+            {
+              "id": "cw",
+              "text": {
+                "en": "90° points to the right, so it should be −90°",
+                "tr": "90° sağı gösterir, bu yüzden −90° olmalı"
+              },
+              "feedback": {
+                "en": "WPILib angles are counterclockwise positive: 90° is along +Y, to the left of +X.",
+                "tr": "WPILib açıları saat yönünün tersine pozitiftir: 90°, +X'in solundaki +Y yönüdür."
+              }
+            }
+          ],
+          "correct": "radians"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "geometry-output",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "What does this print? (WPILib 2026)",
+          "tr": "Bu kod ne yazdırır? (WPILib 2026)"
+        },
+        "explanation": {
+          "en": "The distance from (1, 1) to (4, 5) is √(3² + 4²) = 5.0 m. 170° + 30° = 200°, and `plus()` bounds the result between −180° and 180°, so 200° becomes −160°. `Math.round` returns a `long`, which prints without a decimal point.",
+          "tr": "(1, 1) ile (4, 5) arasındaki mesafe √(3² + 4²) = 5,0 m'dir. 170° + 30° = 200°; `plus()` sonucu −180° ile 180° arasına getirir, böylece 200° −160° olur. `Math.round` bir `long` döndürür, bu yüzden ondalık nokta olmadan yazdırılır."
+        },
+        "hint": {
+          "en": "200° and −160° point the same way.",
+          "tr": "200° ile −160° aynı yönü gösterir."
+        },
+        "code": "Translation2d a = new Translation2d(1.0, 1.0);\nTranslation2d b = new Translation2d(4.0, 5.0);\nSystem.out.println(a.getDistance(b));\n\nRotation2d sum = Rotation2d.fromDegrees(170.0).plus(Rotation2d.fromDegrees(30.0));\nSystem.out.println(Math.round(sum.getDegrees()));",
+        "options": [
+          {
+            "id": "correct",
+            "output": "5.0\n-160"
+          },
+          {
+            "id": "nowrap",
+            "output": "5.0\n200",
+            "feedback": {
+              "en": "`Rotation2d.plus()` returns a result bounded between −π and π (−180°…180°).",
+              "tr": "`Rotation2d.plus()` sonucu −π ile π (−180°…180°) arasında döndürür."
+            }
+          },
+          {
+            "id": "manhattan",
+            "output": "7.0\n-160",
+            "feedback": {
+              "en": "`getDistance` is the straight-line (Pythagorean) distance, not |dx| + |dy|.",
+              "tr": "`getDistance` düz çizgi (Pisagor) mesafesidir, |dx| + |dy| değil."
+            }
+          },
+          {
+            "id": "wrong-wrap",
+            "output": "5.0\n160",
+            "feedback": {
+              "en": "160° points a different way from 200°. Subtract 360°: 200° − 360° = −160°.",
+              "tr": "160°, 200°'den farklı bir yönü gösterir. 360° çıkar: 200° − 360° = −160°."
+            }
+          }
+        ],
+        "correct": "correct"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "heading-radians",
+        "type": "numeric",
+        "prompt": {
+          "en": "A pose was made with `Rotation2d.fromDegrees(90.0)`. What does `getRotation().getRadians()` return? Give three decimal places.",
+          "tr": "Bir pose `Rotation2d.fromDegrees(90.0)` ile oluşturuldu. `getRotation().getRadians()` ne döndürür? Üç ondalık basamakla yaz."
+        },
+        "explanation": {
+          "en": "90° = π/2 rad ≈ 1.571 rad. WPILib stores angles in radians and converts to degrees only when you ask.",
+          "tr": "90° = π/2 rad ≈ 1,571 rad. WPILib açıları radyan olarak saklar ve yalnızca istediğinde dereceye çevirir."
+        },
+        "answer": 1.5708,
+        "tolerance": 0.002,
+        "unit": {
+          "en": "rad",
+          "tr": "rad"
+        },
+        "commonMistakes": [
+          {
+            "value": 90,
+            "feedback": {
+              "en": "`getRadians()` returns radians; 90 is the value in degrees.",
+              "tr": "`getRadians()` radyan döndürür; 90 derece cinsinden değerdir."
+            }
+          },
+          {
+            "value": 3.1416,
+            "feedback": {
+              "en": "π rad is 180°. 90° is half of that.",
+              "tr": "π rad 180°'dir. 90° bunun yarısıdır."
+            }
+          },
+          {
+            "value": 6.2832,
+            "feedback": {
+              "en": "2π rad is a full turn (360°).",
+              "tr": "2π rad tam bir turdur (360°)."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Where is the origin? WPILib's coordinate system docs describe two choices:\n\n- **Always blue origin** (the docs recommend it when you use AprilTags; Field2d, PathPlanner and Choreo use it): the origin stays on the blue alliance wall for both alliances. WPILib's AprilTag layout calls this corner \"blue alliance wall, right side\". A red robot therefore starts at a large x and drives toward **decreasing** x. For field-oriented driving on red, the docs invert the driver's x and y inputs.\n- **Origin follows your alliance**: +X always points away from **your** wall. This is simpler in some years, but you must convert poses before showing them on Field2d.\n\nThe alliance comes from `DriverStation.getAlliance()`, which returns an `Optional` (it can be empty before the Driver Station or FMS reports it). The docs advise checking it repeatedly, not only once at startup.",
+        "tr": "Orijin nerede? WPILib koordinat sistemi dokümanı iki seçenek anlatır:\n\n- **Always blue origin** (AprilTag kullanıyorsan doküman bunu önerir; Field2d, PathPlanner ve Choreo bunu kullanır): Orijin iki ittifak için de mavi ittifak duvarında kalır. WPILib'in AprilTag yerleşimi bu köşeye \"mavi ittifak duvarı, sağ taraf\" der. Bu yüzden kırmızı ittifaktaki bir robot büyük bir x değerinde başlar ve x'in **azaldığı** yöne sürer. Kırmızı ittifakta sahaya göre (field-oriented) sürüş için doküman, sürücünün x ve y girişlerini ters çevirir.\n- **Origin follows your alliance**: +X her zaman **kendi** duvarından uzağa bakar. Bazı yıllarda daha basittir, ama pose'ları Field2d'de göstermeden önce dönüştürmen gerekir.\n\nİttifak bilgisi `DriverStation.getAlliance()` ile alınır; bu metot bir `Optional` döndürür (Driver Station ya da FMS bildirmeden önce boş olabilir). Doküman bunu yalnızca açılışta bir kez değil, tekrar tekrar kontrol etmeyi önerir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "red-alliance-direction",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your team uses the always blue origin. In autonomous on the **red** alliance, your robot drives from its own alliance wall toward the middle of the field. What happens to its x coordinate?",
+          "tr": "Takımın always blue origin kullanıyor. Otonomda **kırmızı** ittifaktasınız; robot kendi ittifak duvarından sahanın ortasına doğru sürüyor. Robotun x koordinatına ne olur?"
+        },
+        "explanation": {
+          "en": "With the always blue origin, +X points away from the blue wall, toward the red wall. A red robot leaving its own wall moves toward the blue side, so x decreases.",
+          "tr": "Always blue origin'de +X mavi duvardan uzağa, yani kırmızı duvara doğru bakar. Kendi duvarından ayrılan kırmızı robot mavi tarafa doğru gider; bu yüzden x azalır."
+        },
+        "hint": {
+          "en": "The origin does not move when you are red.",
+          "tr": "Kırmızı olduğunuzda orijin yer değiştirmez."
+        },
+        "options": [
+          {
+            "id": "decreases",
+            "text": {
+              "en": "It decreases",
+              "tr": "Azalır"
+            }
+          },
+          {
+            "id": "increases",
+            "text": {
+              "en": "It increases",
+              "tr": "Artar"
+            },
+            "feedback": {
+              "en": "That is true with the \"origin follows your alliance\" convention, not with the always blue origin.",
+              "tr": "Bu, always blue origin'de değil, \"origin follows your alliance\" düzeninde doğrudur."
+            }
+          },
+          {
+            "id": "y-changes",
+            "text": {
+              "en": "x stays the same; only y changes",
+              "tr": "x aynı kalır; yalnızca y değişir"
+            },
+            "feedback": {
+              "en": "Driving between the alliance walls is motion along the X axis.",
+              "tr": "İttifak duvarları arasında sürmek X ekseni boyunca harekettir."
+            }
+          },
+          {
+            "id": "negative",
+            "text": {
+              "en": "It becomes negative",
+              "tr": "Negatif olur"
+            },
+            "feedback": {
+              "en": "The red side has large positive x values; the robot's x shrinks but stays on the field, so it stays positive.",
+              "tr": "Kırmızı tarafta x değerleri büyük ve pozitiftir; robotun x'i küçülür ama saha içinde kaldığı için pozitif kalır."
+            }
+          }
+        ],
+        "correct": [
+          "decreases"
+        ]
+      }
+    }
+  ]
+}

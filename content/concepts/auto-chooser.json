@@ -1,0 +1,55 @@
+{
+  "slug": "auto-chooser",
+  "track": "software",
+  "title": {
+    "en": "Autonomous chooser",
+    "tr": "Otonom seçici"
+  },
+  "summary": {
+    "en": "A dashboard drop-down, usually a SendableChooser<Command>, that lets the drive team pick the autonomous routine before a match.",
+    "tr": "Sürüş ekibinin maçtan önce otonom rutini seçmesini sağlayan dashboard açılır listesi; genelde bir SendableChooser<Command>."
+  },
+  "detail": {
+    "en": "In WPILib 2026 a `SendableChooser<Command>` holds named options:\n\n- `setDefaultOption(name, command)`: used when nobody picks anything;\n- `addOption(name, command)`: further choices;\n- `SmartDashboard.putData(chooser)`: publishes it to the dashboard;\n- `getSelected()`: returns the chosen command.\n\nIn the Command Robot template, `RobotContainer.getAutonomousCommand()` returns the selection and `Robot.autonomousInit()` schedules it with `CommandScheduler.getInstance().schedule(...)`.",
+    "tr": "WPILib 2026'da bir `SendableChooser<Command>` adlandırılmış seçenekleri tutar:\n\n- `setDefaultOption(name, command)`: kimse seçim yapmazsa kullanılır;\n- `addOption(name, command)`: diğer seçenekler;\n- `SmartDashboard.putData(chooser)`: seçiciyi dashboard'a gönderir;\n- `getSelected()`: seçilen command'ı döndürür.\n\nCommand Robot şablonunda `RobotContainer.getAutonomousCommand()` seçimi döndürür, `Robot.autonomousInit()` de onu `CommandScheduler.getInstance().schedule(...)` ile zamanlar."
+  },
+  "usage": {
+    "en": "Make the safest routine (for example just leaving the starting area) the default, give options clear names, and check the selection on the dashboard before every match.",
+    "tr": "En güvenli rutini (örneğin yalnızca başlangıç alanından çıkmayı) varsayılan yap, seçeneklere açık isimler ver ve her maçtan önce seçimi dashboard'da kontrol et."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Setting up the chooser in `RobotContainer`.",
+        "tr": "Seçiciyi `RobotContainer`'da kurmak."
+      },
+      "code": "m_chooser.setDefaultOption(\"Simple Auto\", m_simpleAuto);\nm_chooser.addOption(\"Complex Auto\", m_complexAuto);\nSmartDashboard.putData(m_chooser);"
+    }
+  ],
+  "related": [
+    "robot-container",
+    "command",
+    "command-group",
+    "timed-robot"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/dashboards/smartdashboard/choosing-an-autonomous-program-from-smartdashboard.html",
+      "title": "Choosing an Autonomous Program",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/smartdashboard/SendableChooser.html",
+      "title": "SendableChooser (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/templates/commandbased/Robot.java",
+      "title": "Command Robot template – Robot.java",
+      "version": "WPILib v2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

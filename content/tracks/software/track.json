@@ -11,6 +11,7 @@
   },
   "paths": [
     "java-fundamentals",
-    "robot-control"
+    "robot-control",
+    "autonomous-programming"
   ]
 }
