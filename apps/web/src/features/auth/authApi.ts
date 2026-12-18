@@ -1,4 +1,12 @@
-import type { ChangePasswordInput, DeleteAccountInput, LoginInput, MeDto, RegisterInput } from '@frc/shared';
+import type {
+  ChangePasswordInput,
+  ConfirmPasswordResetInput,
+  DeleteAccountInput,
+  LoginInput,
+  MeDto,
+  RegisterInput,
+  RequestPasswordResetInput,
+} from '@frc/shared';
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { ApiError, apiRequest } from '../../lib/apiClient.ts';
 
@@ -64,5 +72,18 @@ export function useDeleteAccount() {
   return useMutation({
     mutationFn: (input: DeleteAccountInput) => apiRequest<undefined>('DELETE', '/me', input),
     onSuccess: () => forgetSession(queryClient),
+  });
+}
+
+/** Asks for a reset link; the server answers the same whether or not the address has an account. */
+export function useRequestPasswordReset() {
+  return useMutation({
+    mutationFn: (input: RequestPasswordResetInput) => apiRequest<undefined>('POST', '/auth/password-reset', input),
+  });
+}
+
+export function useConfirmPasswordReset() {
+  return useMutation({
+    mutationFn: (input: ConfirmPasswordResetInput) => apiRequest<undefined>('POST', '/auth/password-reset/confirm', input),
   });
 }

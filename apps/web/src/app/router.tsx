@@ -1,7 +1,9 @@
 import { createBrowserRouter } from 'react-router';
 import { AppShell } from '../components/layout/AppShell.tsx';
 import { AuthLayout } from '../features/auth/AuthLayout.tsx';
+import { ForgotPasswordPage } from '../features/auth/ForgotPasswordPage.tsx';
 import { LoginPage } from '../features/auth/LoginPage.tsx';
+import { ResetPasswordPage } from '../features/auth/ResetPasswordPage.tsx';
 import { RegisterPage } from '../features/auth/RegisterPage.tsx';
 import { RequireAuth, RequireGuest } from '../features/auth/RouteGuards.tsx';
 import { LearnPage } from '../features/learn/LearnPage.tsx';
@@ -21,6 +23,8 @@ export const router = createBrowserRouter([
         children: [
           { path: 'login', element: <LoginPage /> },
           { path: 'register', element: <RegisterPage /> },
+          { path: 'forgot-password', element: <ForgotPasswordPage /> },
+          { path: 'reset-password', element: <ResetPasswordPage /> },
         ],
       },
     ],

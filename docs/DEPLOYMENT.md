@@ -19,7 +19,7 @@ Requirements and limits:
 
 - HTTPS is mandatory: in production the session cookie is `Secure`, so sign-in does not work over plain HTTP.
 - **One app instance.** Rate limits are kept in memory per process; a shared store is needed before scaling out.
-- Passwords cannot be reset by e-mail yet; an admin helps users who are locked out.
+- Password reset by e-mail needs an SMTP account (step 5); without it, an admin helps users who are locked out.
 
 ## 1. Server and domain
 
@@ -82,7 +82,20 @@ docker compose exec app node src/scripts/admin.ts grant <username>
 
 Further admins can be appointed in the admin area (Users).
 
-## 5. Monitoring
+## 5. Password reset e-mails (optional)
+
+Users can reset a forgotten password with a one-time link (valid for 30 minutes) sent by e-mail.
+The feature is off until SMTP is configured; the sign-in page then tells users to ask an admin.
+
+1. Create an account with an e-mail provider that offers SMTP (e.g. Brevo, Resend, Mailgun, or your
+   domain's mail host) and verify your domain there (SPF/DKIM DNS records, as the provider explains),
+   so the e-mails are not marked as spam.
+2. Fill `SMTP_HOST`, `SMTP_PORT` (587 with STARTTLS or 465 with TLS), `SMTP_USER`, `SMTP_PASSWORD`
+   and `SMTP_FROM` (e.g. `FRC Learn <no-reply@learn.example.org>`) in `deploy/.env`.
+3. `docker compose up -d` and try "Forgot password?" on the sign-in page with your own account.
+   Failed sends are logged (`docker compose logs app | grep "password reset"`).
+
+## 6. Monitoring
 
 - Containers restart automatically (`restart: unless-stopped`), also after a server reboot. The app
   has a Docker health check (`docker compose ps` shows `healthy`).
@@ -92,7 +105,7 @@ Further admins can be appointed in the admin area (Users).
 - Logs: `docker compose logs -f app` (JSON lines; rotated at 5 × 10 MB per service).
 - Disk space: `df -h` and `docker system df` now and then; `docker image prune` removes old images after updates.
 
-## 6. Backups
+## 7. Backups
 
 The `backup` service writes `deploy/backups/frc-<date>.dump` every night at 03:00 (`TZ`, default
 Europe/Istanbul) and deletes dumps older than 14 days (`BACKUP_HOUR`, `BACKUP_KEEP_DAYS`).
@@ -115,7 +128,7 @@ docker compose start app
 
 Test a restore occasionally (CI does it on every push, but your own copies deserve a check too).
 
-## 7. Updates
+## 8. Updates
 
 ```bash
 cd frc-learn
@@ -136,6 +149,7 @@ taken by the update, and run `docker compose up -d --build`.
 | `TRUST_PROXY` | behind a proxy | `loopback` | Which proxies may set `X-Forwarded-For` (used for per-IP rate limits). Use the proxy's address or CIDR, e.g. `10.0.0.0/8`, or `1` for one hop. Wrong values let clients forge their IP or put everyone behind one IP. |
 | `LOG_LEVEL` | no | `info` | `fatal` … `trace`, or `silent`. Logs are JSON on stdout. |
 | `SESSION_TTL_DAYS` | no | `30` | Session lifetime. |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | for password reset | port `587` | SMTP server for password reset e-mails. Off while `SMTP_HOST` is unset (in development the e-mail is written to the log instead). `SMTP_FROM` is required with `SMTP_HOST`. |
 | `NODE_ENV`, `API_HOST`, `API_PORT`, `WEB_DIST_DIR` | no | `production`, `0.0.0.0`, `3000`, built web app | Set by the image; normally left alone. |
 
 In the Compose stack these are set by `deploy/compose.yaml`; only `deploy/.env` needs editing.

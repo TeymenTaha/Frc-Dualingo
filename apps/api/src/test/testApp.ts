@@ -2,12 +2,15 @@ import type { FastifyInstance, LightMyRequestResponse } from 'fastify';
 import { buildApp } from '../app.ts';
 import { loadEnv } from '../config/env.ts';
 import { createPrismaClient, type PrismaClient } from '../lib/db.ts';
+import type { MailMessage } from '../lib/mailer.ts';
 import { SESSION_COOKIE } from '../modules/auth/cookies.ts';
 import { DEFAULT_AUTH_RATE_LIMITS } from '../modules/auth/routes.ts';
 
 export interface TestContext {
   app: FastifyInstance;
   prisma: PrismaClient;
+  /** E-mails the app sent, oldest first; cleared by `reset`. */
+  sentMail: MailMessage[];
   /** Removes all user-generated rows; content (tracks, paths, lessons) is kept. */
   reset: () => Promise<void>;
   close: () => Promise<void>;
@@ -20,13 +23,23 @@ export function createTestContext(): TestContext {
   const prisma = createPrismaClient(databaseUrl);
   // Registration is limited per IP and every test request comes from the same address;
   // the login limit keeps its production value so its test exercises the real setting.
-  const app = buildApp({ env, prisma, authRateLimits: { ...DEFAULT_AUTH_RATE_LIMITS, registerPerHour: 1000 } });
+  const sentMail: MailMessage[] = [];
+  const app = buildApp({
+    env,
+    prisma,
+    authRateLimits: { ...DEFAULT_AUTH_RATE_LIMITS, registerPerHour: 1000 },
+    mailer: { send: async (message) => void sentMail.push(message) },
+  });
 
   return {
     app,
     prisma,
+    sentMail,
     reset: async () => {
-      await prisma.$executeRawUnsafe('TRUNCATE TABLE admin_audit_entries, notifications, practice_answers, practice_sessions, exercise_reviews, friendships, user_achievements, user_daily_activity, user_concepts, xp_transactions, user_stats, exercise_answers, lesson_attempts, lesson_completions, sessions, user_tracks, users, teams, regions CASCADE');
+      sentMail.length = 0;
+      await prisma.$executeRawUnsafe(
+        'TRUNCATE TABLE admin_audit_entries, password_reset_tokens, notifications, practice_answers, practice_sessions, exercise_reviews, friendships, user_achievements, user_daily_activity, user_concepts, xp_transactions, user_stats, exercise_answers, lesson_attempts, lesson_completions, sessions, user_tracks, users, teams, regions CASCADE',
+      );
     },
     close: async () => {
       await app.close();

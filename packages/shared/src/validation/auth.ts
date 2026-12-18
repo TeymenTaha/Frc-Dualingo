@@ -1,7 +1,6 @@
 import { z } from 'zod';
 import { emailSchema, localeSchema, passwordSchema, timezoneSchema, usernameSchema } from './fields.ts';
 
-
 /**
  * An existing password being confirmed (login, password change, account deletion). Length rules
  * are not re-checked so policy changes never lock out existing users.
@@ -37,3 +36,18 @@ export type ChangePasswordInput = z.input<typeof changePasswordInputSchema>;
 export const deleteAccountInputSchema = z.object({ password: currentPasswordSchema });
 
 export type DeleteAccountInput = z.input<typeof deleteAccountInputSchema>;
+
+export const requestPasswordResetInputSchema = z.object({ email: emailSchema });
+
+export type RequestPasswordResetInput = z.input<typeof requestPasswordResetInputSchema>;
+
+/** The token from the e-mailed link: 32 random bytes, base64url-encoded. */
+export const PASSWORD_RESET_TOKEN_PATTERN = /^[A-Za-z0-9_-]{43}$/;
+
+export const confirmPasswordResetInputSchema = z.object({
+  // A malformed token is reported like an unknown one (RESET_TOKEN_INVALID) by the server.
+  token: z.string({ error: 'REQUIRED' }).max(128),
+  newPassword: passwordSchema,
+});
+
+export type ConfirmPasswordResetInput = z.input<typeof confirmPasswordResetInputSchema>;

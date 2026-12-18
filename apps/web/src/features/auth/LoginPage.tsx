@@ -37,6 +37,9 @@ export function LoginPage() {
         <h1 className={styles.title}>{t('auth.login.title')}</h1>
         <p className={styles.subtitle}>{t('auth.login.subtitle')}</p>
       </div>
+      {searchParams.get('reset') === 'done' && formError === null && (
+        <Alert tone="success">{t('auth.reset.done')}</Alert>
+      )}
       {formError !== null && <Alert tone="error">{errorMessage(formError)}</Alert>}
       <TextField
         label={t('auth.fields.email')}
@@ -64,11 +67,15 @@ export function LoginPage() {
         error={fieldMessage(fieldErrors['password'])}
         required
       />
+      <p className={styles.forgot}>
+        <Link to="/forgot-password">{t('auth.login.forgot')}</Link>
+      </p>
       <Button type="submit" fullWidth loading={login.isPending}>
         {login.isPending ? t('auth.login.submitting') : t('auth.login.submit')}
       </Button>
       <p className={styles.switch}>
-        {t('auth.login.switchPrompt')} <Link to={{ pathname: '/register', search: searchParams.toString() }}>{t('auth.login.switchLink')}</Link>
+        {t('auth.login.switchPrompt')}{' '}
+        <Link to={{ pathname: '/register', search: searchParams.toString() }}>{t('auth.login.switchLink')}</Link>
       </p>
     </form>
   );

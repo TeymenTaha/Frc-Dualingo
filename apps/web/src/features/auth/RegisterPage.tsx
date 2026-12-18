@@ -96,7 +96,8 @@ export function RegisterPage() {
         {register.isPending ? t('auth.register.submitting') : t('auth.register.submit')}
       </Button>
       <p className={styles.switch}>
-        {t('auth.register.switchPrompt')} <Link to={{ pathname: '/login', search: searchParams.toString() }}>{t('auth.register.switchLink')}</Link>
+        {t('auth.register.switchPrompt')}{' '}
+        <Link to={{ pathname: '/login', search: searchParams.toString() }}>{t('auth.register.switchLink')}</Link>
       </p>
     </form>
   );

@@ -45,35 +45,36 @@ enum UserRole {
 }
 
 model User {
-  id                     String              @id @default(uuid(7)) @db.Uuid
+  id                     String               @id @default(uuid(7)) @db.Uuid
   /// Stored lowercase.
-  email                  String              @unique
+  email                  String               @unique
   /// Stored lowercase; the only public identity.
-  username               String              @unique
+  username               String               @unique
   /// Private; shown only to the user themself.
   displayName            String?
   passwordHash           String
   avatarUrl              String?
-  locale                 String              @default("en")
+  locale                 String               @default("en")
   /// IANA time zone, used for streak day boundaries.
-  timezone               String              @default("UTC")
-  dailyGoalXp            Int                 @default(20)
+  timezone               String               @default("UTC")
+  dailyGoalXp            Int                  @default(20)
   /// When false the user is hidden from team and global leaderboards (friends still see them).
-  showOnLeaderboards     Boolean             @default(true)
+  showOnLeaderboards     Boolean              @default(true)
   /// Notification types the user turned off; nothing of these types is created for them.
-  mutedNotifications     NotificationType[]  @default([])
-  role                   UserRole            @default(USER)
+  mutedNotifications     NotificationType[]   @default([])
+  role                   UserRole             @default(USER)
   /// Suspended users cannot sign in and are hidden from search and leaderboards.
   suspendedAt            DateTime?
-  teamId                 String?             @db.Uuid
-  team                   Team?               @relation(fields: [teamId], references: [id], onDelete: SetNull)
+  teamId                 String?              @db.Uuid
+  team                   Team?                @relation(fields: [teamId], references: [id], onDelete: SetNull)
   /// Must reference one of the user's selected tracks (validated in the service layer).
-  activeTrackId          String?             @db.Uuid
-  activeTrack            Track?              @relation("ActiveTrack", fields: [activeTrackId], references: [id], onDelete: SetNull)
+  activeTrackId          String?              @db.Uuid
+  activeTrack            Track?               @relation("ActiveTrack", fields: [activeTrackId], references: [id], onDelete: SetNull)
   onboardingCompletedAt  DateTime?
-  createdAt              DateTime            @default(now())
-  updatedAt              DateTime            @updatedAt
+  createdAt              DateTime             @default(now())
+  updatedAt              DateTime             @updatedAt
   sessions               Session[]
+  passwordResetTokens    PasswordResetToken[]
   tracks                 UserTrack[]
   lessonCompletions      LessonCompletion[]
   lessonAttempts         LessonAttempt[]
@@ -83,10 +84,10 @@ model User {
   concepts               UserConcept[]
   dailyActivity          UserDailyActivity[]
   achievements           UserAchievement[]
-  friendRequestsSent     Friendship[]        @relation("FriendRequestsSent")
-  friendRequestsReceived Friendship[]        @relation("FriendRequestsReceived")
-  notifications          Notification[]      @relation("NotificationRecipient")
-  notificationsCaused    Notification[]      @relation("NotificationActor")
+  friendRequestsSent     Friendship[]         @relation("FriendRequestsSent")
+  friendRequestsReceived Friendship[]         @relation("FriendRequestsReceived")
+  notifications          Notification[]       @relation("NotificationRecipient")
+  notificationsCaused    Notification[]       @relation("NotificationActor")
   stats                  UserStats?
   adminActions           AdminAuditEntry[]
 
@@ -548,4 +549,18 @@ model PracticeAnswer {
 
   @@index([sessionId])
   @@map("practice_answers")
+}
+
+/// A one-time password reset link sent by e-mail. Only the token's SHA-256 hash is stored.
+model PasswordResetToken {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  userId    String    @db.Uuid
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@map("password_reset_tokens")
 }
