@@ -88,3 +88,13 @@ export const regionInputSchema = z.object({
 });
 
 export type RegionInput = z.input<typeof regionInputSchema>;
+
+/** Body of `POST /api/admin/content/editor/export`; the lesson itself is checked like a content file. */
+export const lessonExportInputSchema = z
+  .object({
+    track: z.string().max(60).regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, { error: 'ID_INVALID' }),
+    lesson: z.unknown(),
+  })
+  .strict();
+
+export type LessonExportInput = z.infer<typeof lessonExportInputSchema>;

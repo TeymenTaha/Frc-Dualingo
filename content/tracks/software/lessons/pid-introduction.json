@@ -70,7 +70,7 @@
           "en": "Find the error first; its sign tells the direction.",
           "tr": "Önce hatayı bul; işareti yönü söyler."
         },
-        "answer": 2.0,
+        "answer": 2,
         "tolerance": 0.01,
         "unit": {
           "en": "V",
@@ -78,21 +78,21 @@
         },
         "commonMistakes": [
           {
-            "value": -2.0,
+            "value": -2,
             "feedback": {
               "en": "Error is setpoint − measurement, not measurement − setpoint. A negative output would drive away from the target.",
               "tr": "Hata ölçüm − setpoint değil, setpoint − ölçümdür. Negatif çıkış mekanizmayı hedeften uzaklaştırırdı."
             }
           },
           {
-            "value": 6.0,
+            "value": 6,
             "feedback": {
               "en": "P acts on the error, not on the setpoint itself.",
               "tr": "P, setpoint'in kendisine değil, hataya etki eder."
             }
           },
           {
-            "value": 4.0,
+            "value": 4,
             "feedback": {
               "en": "P acts on the error, not on the measurement.",
               "tr": "P, ölçüme değil, hataya etki eder."

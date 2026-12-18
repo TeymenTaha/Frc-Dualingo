@@ -116,6 +116,20 @@ export const router = createBrowserRouter([
                   })),
               },
               {
+                path: 'content/editor/new',
+                lazy: () =>
+                  import('../features/admin/editor/LessonEditorPage.tsx').then((module) => ({
+                    Component: module.LessonEditorPage,
+                  })),
+              },
+              {
+                path: 'content/editor/:slug',
+                lazy: () =>
+                  import('../features/admin/editor/LessonEditorPage.tsx').then((module) => ({
+                    Component: module.LessonEditorPage,
+                  })),
+              },
+              {
                 path: 'teams',
                 lazy: () =>
                   import('../features/admin/AdminTeamsPage.tsx').then((module) => ({

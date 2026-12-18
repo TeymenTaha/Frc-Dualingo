@@ -16,10 +16,16 @@ export interface TestContext {
   close: () => Promise<void>;
 }
 
-export function createTestContext(): TestContext {
+/** `contentDir` points the app at another content folder (default: the repository's content/). */
+export function createTestContext(options: { contentDir?: string } = {}): TestContext {
   const databaseUrl = process.env['TEST_DATABASE_URL'];
   if (!databaseUrl) throw new Error('TEST_DATABASE_URL is not set');
-  const env = loadEnv({ NODE_ENV: 'test', LOG_LEVEL: 'silent', DATABASE_URL: databaseUrl });
+  const env = loadEnv({
+    NODE_ENV: 'test',
+    LOG_LEVEL: 'silent',
+    DATABASE_URL: databaseUrl,
+    ...(options.contentDir ? { CONTENT_DIR: options.contentDir } : {}),
+  });
   const prisma = createPrismaClient(databaseUrl);
   // Registration is limited per IP and every test request comes from the same address;
   // the login limit keeps its production value so its test exercises the real setting.

@@ -50,6 +50,7 @@ function LessonReview({ lesson }: { lesson: AdminLessonDto }) {
         <h2 className={styles.rowTitle}>
           {text(lesson.title)} <ContentBadges archived={lesson.archived} />
         </h2>
+        <Link to={`/admin/content/editor/${lesson.slug}`}>{t('admin.editor.edit')}</Link>
         <p>{text(lesson.description)}</p>
         <dl className={styles.facts}>
           <div>

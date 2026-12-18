@@ -36,8 +36,19 @@ const shapeStyle = {
 const PATH_DATA = /^[MmLlHhVvCcSsQqTtAaZz0-9.,\s-]+$/;
 
 export const diagramElementSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('rect'), x: coordinateSchema, y: coordinateSchema, width: sizeSchema, height: sizeSchema, ...shapeStyle }).strict(),
-  z.object({ kind: z.literal('circle'), cx: coordinateSchema, cy: coordinateSchema, r: sizeSchema, ...shapeStyle }).strict(),
+  z
+    .object({
+      kind: z.literal('rect'),
+      x: coordinateSchema,
+      y: coordinateSchema,
+      width: sizeSchema,
+      height: sizeSchema,
+      ...shapeStyle,
+    })
+    .strict(),
+  z
+    .object({ kind: z.literal('circle'), cx: coordinateSchema, cy: coordinateSchema, r: sizeSchema, ...shapeStyle })
+    .strict(),
   z
     .object({
       kind: z.literal('line'),
@@ -51,7 +62,13 @@ export const diagramElementSchema = z.discriminatedUnion('kind', [
       arrow: z.boolean().optional(),
     })
     .strict(),
-  z.object({ kind: z.literal('path'), d: z.string().min(1).max(2000).regex(PATH_DATA, 'Invalid path data'), ...shapeStyle }).strict(),
+  z
+    .object({
+      kind: z.literal('path'),
+      d: z.string().min(1).max(2000).regex(PATH_DATA, 'Invalid path data'),
+      ...shapeStyle,
+    })
+    .strict(),
   z
     .object({
       kind: z.literal('text'),
@@ -80,7 +97,15 @@ export type Diagram = z.infer<typeof diagramSchema>;
 
 /** Rectangle or circle in diagram units, used for clickable regions. */
 export const diagramAreaSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('rect'), x: coordinateSchema, y: coordinateSchema, width: sizeSchema, height: sizeSchema }).strict(),
+  z
+    .object({
+      kind: z.literal('rect'),
+      x: coordinateSchema,
+      y: coordinateSchema,
+      width: sizeSchema,
+      height: sizeSchema,
+    })
+    .strict(),
   z.object({ kind: z.literal('circle'), cx: coordinateSchema, cy: coordinateSchema, r: sizeSchema }).strict(),
 ]);
 export type DiagramArea = z.infer<typeof diagramAreaSchema>;

@@ -25,7 +25,10 @@ export function AdminContentPage() {
 
   return (
     <>
-      <p className={styles.muted}>{t('admin.content.readOnly')}</p>
+      <div className={styles.actions}>
+        <p className={styles.muted}>{t('admin.content.readOnly')}</p>
+        <Link to="/admin/content/editor/new">+ {t('admin.editor.newLesson')}</Link>
+      </div>
       <SegmentedControl
         label={t('tracks.selectLabel')}
         options={tracks.map((entry) => ({ value: entry.slug, label: localized(entry.name) }))}

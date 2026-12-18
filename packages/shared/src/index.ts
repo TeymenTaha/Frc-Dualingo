@@ -10,6 +10,7 @@ export * from './content/schemas.ts';
 export * from './content/lessonSchema.ts';
 export * from './content/diagramSchema.ts';
 export * from './content/conceptSchema.ts';
+export * from './content/lessonChecks.ts';
 export * from './exercises/index.ts';
 export * from './gamification/xpRules.ts';
 export * from './gamification/streak.ts';

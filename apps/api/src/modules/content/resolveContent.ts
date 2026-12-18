@@ -1,4 +1,4 @@
-import { findConceptReferences, type LessonFile } from '@frc/shared';
+import { lessonReferenceProblems, type LessonFile } from '@frc/shared';
 import {
   ContentValidationError,
   type ContentBundle,
@@ -44,9 +44,8 @@ function findCycle(paths: readonly ResolvedPath[]): string[] | null {
 }
 
 /**
- * Checks concept files against tracks and each other, and collects the concepts each lesson
- * references. References are only allowed in text blocks (exercise options are buttons, where a
- * nested concept link would not be usable).
+ * Checks concept files against tracks and each other, checks each lesson's references
+ * (lessonReferenceProblems) and collects the concepts each lesson references.
  */
 function resolveConcepts(bundle: ContentBundle, lessonFiles: LessonFile[], problems: string[]): Map<string, string[]> {
   const trackSlugs = new Set(bundle.tracks.map((track) => track.file.slug));
@@ -63,17 +62,11 @@ function resolveConcepts(bundle: ContentBundle, lessonFiles: LessonFile[], probl
   }
 
   const lessonConcepts = new Map<string, string[]>();
+  const known = { conceptSlugs, mediaFiles: new Set(bundle.media.keys()) };
   for (const lesson of lessonFiles) {
-    const textBlocks = lesson.blocks.flatMap((block) => (block.kind === 'text' ? [block.body.en, block.body.tr] : []));
-    const references = findConceptReferences(textBlocks.join('\n'));
-    for (const slug of references) {
-      if (!conceptSlugs.has(slug)) problems.push(`Lesson "${lesson.slug}" references unknown concept "${slug}"`);
-    }
-    const exerciseText = JSON.stringify(lesson.blocks.filter((block) => block.kind === 'exercise'));
-    if (findConceptReferences(exerciseText).length > 0) {
-      problems.push(`Lesson "${lesson.slug}": concept references are only allowed in text blocks`);
-    }
-    lessonConcepts.set(lesson.slug, references);
+    const checked = lessonReferenceProblems(lesson, known);
+    problems.push(...checked.problems);
+    lessonConcepts.set(lesson.slug, checked.conceptSlugs);
   }
   return lessonConcepts;
 }
@@ -145,13 +138,6 @@ export function resolveContent(bundle: ContentBundle): ResolvedContent {
 
   const lessonFiles = bundle.tracks.flatMap((track) => track.lessons);
   const lessonConcepts = resolveConcepts(bundle, lessonFiles, problems);
-  for (const lesson of lessonFiles) {
-    for (const block of lesson.blocks) {
-      if (block.kind === 'text' && block.image && !bundle.media.has(block.image.file)) {
-        problems.push(`Lesson "${lesson.slug}" shows image "${block.image.file}" but media/ has no such file`);
-      }
-    }
-  }
 
   if (problems.length > 0) throw new ContentValidationError(problems);
   return { tracks, paths, lessonFiles, concepts: bundle.concepts, lessonConcepts, media: bundle.media };

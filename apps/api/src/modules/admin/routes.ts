@@ -2,6 +2,7 @@ import {
   adminTeamListQuerySchema,
   adminUserListQuerySchema,
   idParamSchema,
+  lessonExportInputSchema,
   regionInputSchema,
   slugParamSchema,
   updateRoleInputSchema,
@@ -22,13 +23,14 @@ import {
 import { listAuditEntries } from './auditLog.ts';
 import { getContentOverview, getLessonReview } from './contentStatsService.ts';
 import { getOverview } from './overviewService.ts';
+import { exportLesson, getEditorContext, getLessonSource } from './lessonEditorService.ts';
 import { createRequireAdmin } from './requireAdmin.ts';
 import { createRegion, deleteRegion, listRegions, listTeams, updateRegion, updateTeam } from './teamAdminService.ts';
 
 const AUDIT_PAGE = 100;
 
 /** Everything under /admin requires a signed-in user with the admin role. */
-export function adminRoutes(prisma: PrismaClient, requireAuth: RequireAuth): FastifyPluginAsync {
+export function adminRoutes(prisma: PrismaClient, requireAuth: RequireAuth, contentDir: string): FastifyPluginAsync {
   return async (app) => {
     app.addHook('preHandler', requireAuth);
     app.addHook('preHandler', createRequireAdmin(prisma));
@@ -61,6 +63,16 @@ export function adminRoutes(prisma: PrismaClient, requireAuth: RequireAuth): Fas
 
     app.get('/admin/content/lessons/:slug', async (request) =>
       getLessonReview(prisma, parseInput(slugParamSchema, request.params).slug),
+    );
+
+    app.get('/admin/content/editor', async () => getEditorContext(prisma, contentDir));
+
+    app.get('/admin/content/editor/lessons/:slug', async (request) =>
+      getLessonSource(prisma, contentDir, parseInput(slugParamSchema, request.params).slug),
+    );
+
+    app.post('/admin/content/editor/export', async (request) =>
+      exportLesson(prisma, contentDir, parseInput(lessonExportInputSchema, request.body)),
     );
 
     app.get('/admin/teams', async (request) => listTeams(prisma, parseInput(adminTeamListQuerySchema, request.query)));

@@ -56,6 +56,7 @@ export function buildApp({
   const secureCookies = env.NODE_ENV === 'production';
   const session = { ttlDays: env.SESSION_TTL_DAYS };
   const requireAuth = createRequireAuth(prisma, { ...session, secureCookies });
+  const contentDir = env.CONTENT_DIR ?? DEFAULT_CONTENT_DIR;
   const appMailer = mailer === undefined ? createMailer(env, app.log) : mailer;
 
   registerErrorHandling(app, { webApp: env.WEB_DIST_DIR !== undefined });
@@ -88,12 +89,12 @@ export function buildApp({
       api.register(gamificationRoutes(prisma, requireAuth));
       api.register(socialRoutes(prisma, requireAuth));
       api.register(notificationRoutes(prisma, requireAuth));
-      api.register(adminRoutes(prisma, requireAuth));
+      api.register(adminRoutes(prisma, requireAuth, contentDir));
     },
     { prefix: '/api' },
   );
 
-  registerMedia(app, env.CONTENT_DIR ?? DEFAULT_CONTENT_DIR);
+  registerMedia(app, contentDir);
   if (env.WEB_DIST_DIR) registerWebApp(app, env.WEB_DIST_DIR);
 
   return app;

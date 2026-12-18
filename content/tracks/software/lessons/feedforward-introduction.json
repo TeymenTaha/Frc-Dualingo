@@ -132,7 +132,7 @@
         },
         "commonMistakes": [
           {
-            "value": 3.0,
+            "value": 3,
             "feedback": {
               "en": "You left out kS. It is added whenever the mechanism moves.",
               "tr": "kS'yi unuttun. Mekanizma hareket ettiği sürece eklenir."

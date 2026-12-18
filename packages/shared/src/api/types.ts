@@ -573,6 +573,27 @@ export interface AdminLessonDto {
   sources: ContentSource[];
 }
 
+/** What the lesson editor can reference: tracks, concepts (from the last import) and media files. */
+export interface AdminEditorContextDto {
+  tracks: { slug: string; name: LocalizedText }[];
+  concepts: { slug: string; title: LocalizedText }[];
+  media: { file: string; url: string }[];
+}
+
+/** A lesson file as stored under content/, unparsed (null when it is not valid JSON). */
+export interface AdminLessonSourceDto {
+  slug: string;
+  track: string;
+  file: unknown;
+}
+
+/** Result of checking a lesson draft; `path` and `text` are set only when there are no problems. */
+export interface AdminLessonExportDto {
+  problems: string[];
+  path: string | null;
+  text: string | null;
+}
+
 export interface AdminRegionRefDto {
   id: string;
   code: string;

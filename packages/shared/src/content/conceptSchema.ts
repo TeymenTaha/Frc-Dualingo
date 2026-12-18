@@ -53,7 +53,11 @@ export const conceptFileSchema = z
     for (const locale of ['tr', 'en'] as const) {
       for (const field of ['summary', 'detail', 'usage'] as const) {
         if (findConceptReferences(concept[field][locale]).length > 0) {
-          ctx.addIssue({ code: 'custom', path: [field, locale], message: 'Use "related" instead of concept references' });
+          ctx.addIssue({
+            code: 'custom',
+            path: [field, locale],
+            message: 'Use "related" instead of concept references',
+          });
         }
       }
     }
