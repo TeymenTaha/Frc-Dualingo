@@ -1,0 +1,54 @@
+{
+  "slug": "executive-summary",
+  "track": "pr",
+  "title": {
+    "en": "Executive summary",
+    "tr": "Yönetici özeti (executive summary)"
+  },
+  "summary": {
+    "en": "A short summary of the most important facts, written so a busy reader such as a judge or sponsor gets the key points first.",
+    "tr": "Hakem veya sponsor gibi zamanı kısıtlı bir okuyucunun önce ana noktaları görmesi için yazılmış, en önemli bilgilerin kısa özeti."
+  },
+  "detail": {
+    "en": "In earlier seasons, the FIRST Impact Award submission included short executive summary questions next to a longer essay. For the 2027 season FIRST removed them: its August 2026 announcement says the executive summary questions are removed entirely, because they were too short to answer fully and teams often repeated the same information in the essay. The 2027 submission is three essays instead.\n\nThe idea is still useful outside that form. FIRST's Best Practices for judged awards suggests a one-page summary for judges covering key machine or team attributes, with key outreach statistics and the team's branding. Sponsor updates and packets benefit from the same habit: the most important, measurable points first, details after.\n\nAlways check the current season's Submitted Awards page; the format can change again.",
+    "tr": "Önceki sezonlarda FIRST Impact Award başvurusunda uzun bir yazının yanında kısa yönetici özeti (executive summary) soruları vardı. FIRST bunları 2027 sezonu için kaldırdı: Ağustos 2026 duyurusu, sorular tam yanıtlanamayacak kadar kısa olduğu ve takımlar aynı bilgileri yazıda tekrarladığı için yönetici özeti sorularının tamamen kaldırıldığını söyler. 2027 başvurusu bunun yerine üç yazıdan oluşur.\n\nFikir bu formun dışında hâlâ işe yarar. FIRST'ün jüri ödülleri için Best Practices belgesi, hakemler için robotun veya takımın önemli özelliklerini, önemli outreach istatistiklerini ve takım markasını içeren tek sayfalık bir özet önerir. Sponsor güncellemeleri ve paketleri de aynı alışkanlıktan yararlanır: önce en önemli ve ölçülebilir noktalar, sonra ayrıntılar.\n\nHer zaman güncel sezonun Submitted Awards sayfasını kontrol et; biçim yeniden değişebilir."
+  },
+  "usage": {
+    "en": "The team prepares a one-page handout for pit judges: team number and name, robot photo, three key facts about the robot and three about outreach, each with a number.",
+    "tr": "Takım pit hakemleri için tek sayfalık bir broşür hazırlar: takım numarası ve adı, robot fotoğrafı, robotla ilgili üç ve outreach ile ilgili üç önemli bilgi; her biri bir sayıyla."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "\"Outreach in 2026: 12 demos, 1,150 people reached (organizers' counts), 2 FIRST LEGO League teams mentored weekly.\" The details and proof are in the documentation, not on the summary page. (Illustrative.)",
+        "tr": "\"2026 outreach: 12 gösteri, 1.150 kişiye erişim (organizatör sayımları), haftalık mentorluk yapılan 2 FIRST LEGO League takımı.\" Ayrıntılar ve kanıtlar özet sayfasında değil, belgelerde. (Örnektir.)"
+      }
+    }
+  ],
+  "related": [
+    "first-impact-award",
+    "impact-evidence",
+    "judges-interview",
+    "sponsor-packet"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/community-blog/2026-first-impact-award-refresh",
+      "title": "FIRST Impact Award Refresh (FIRST community blog)",
+      "version": "Published Aug. 28, 2026; applies to the 2027 season",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/submitted-awards",
+      "title": "Submitted Awards – FIRST Robotics Competition",
+      "version": "2027 season",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/best-practices-for-teams.pdf",
+      "title": "Best Practices for FIRST Robotics Competition Judged Awards",
+      "version": "Rev. Feb 2026",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

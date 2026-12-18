@@ -1,0 +1,54 @@
+{
+  "slug": "judges-interview",
+  "track": "pr",
+  "title": {
+    "en": "Judges' interview",
+    "tr": "Hakem mülakatı"
+  },
+  "summary": {
+    "en": "A conversation in which FIRST judges ask students about their robot or team to decide awards; some are informal pit visits, others are scheduled presentations.",
+    "tr": "FIRST hakemlerinin ödüllere karar vermek için öğrencilere robotları veya takımları hakkında soru sorduğu görüşme; bazıları pit alanında yapılan kısa ziyaretler, bazıları ise önceden planlanmış sunumlardır."
+  },
+  "detail": {
+    "en": "There are two kinds (2027 season documents):\n\n- **Pit interviews** for judged awards: judges visit teams in the pits during the official competition, usually in groups of 2 or 3, and may come back for a second interview. Judges talk to the students, not to the mentors, so every member should be able to explain the robot and the team.\n- **Scheduled interviews** for submitted awards. The FIRST Impact Award interview lasts 12 minutes: up to 7 minutes of presentation (including setup) and the rest for judges' questions. No more than 3 pre-college students present; one adult mentor may watch silently but may not help or record. A translator or interpreter may join and adds up to 5 minutes.\n\nInterviews are normally in English; at some events, including those in Türkiye, teams typically may interview in their native language.",
+    "tr": "İki türü vardır (2027 sezonu belgeleri):\n\n- **Pit mülakatları** (jüri ödülleri için): hakemler resmî yarışma sırasında, genellikle 2 veya 3 kişilik gruplar hâlinde takımları pit alanında ziyaret eder ve ikinci bir görüşme için geri gelebilir. Hakemler mentorlarla değil öğrencilerle konuşur; bu yüzden her üye robotu ve takımı anlatabilmelidir.\n- **Planlı mülakatlar** (başvurulu ödüller için). FIRST Impact Award mülakatı 12 dakika sürer: kurulum dâhil en fazla 7 dakika sunum, kalan süre hakem soruları. En fazla 3 lise (üniversite öncesi) öğrencisi sunum yapar; bir yetişkin mentor sessizce izleyebilir ama yardım edemez ve kayıt alamaz. Bir çevirmen veya işaret dili tercümanı katılabilir; süre en fazla 5 dakika uzar.\n\nMülakatlar normalde İngilizcedir; Türkiye'dekiler dâhil bazı etkinliklerde takımlar genellikle kendi dillerinde mülakat yapabilir."
+  },
+  "usage": {
+    "en": "Teams practise answering short questions with a specific, recent example and a number, keep someone in the pit who can talk to judges (or a sign saying where the team is), and make sure every member knows which awards the team is aiming for.",
+    "tr": "Takımlar kısa sorulara yakın tarihli, somut bir örnek ve bir sayıyla yanıt vermeyi çalışır; pit alanında hakemlerle konuşabilecek birini bırakır (ya da takımın nerede olduğunu söyleyen bir tabela koyar) ve her üyenin takımın hangi ödülleri hedeflediğini bilmesini sağlar."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Judge: \"How do you pass knowledge to new members?\" Strong answer: \"Since last season, seniors run six Saturday workshops in the fall; 14 of 16 new members finished them and four now lead subteams.\" (Illustrative.)",
+        "tr": "Hakem: \"Bilgiyi yeni üyelere nasıl aktarıyorsunuz?\" Güçlü yanıt: \"Geçen sezondan beri son sınıflar sonbaharda altı cumartesi atölyesi yürütüyor; 16 yeni üyenin 14'ü tamamladı ve dördü şu anda alt takım yönetiyor.\" (Örnektir.)"
+      }
+    }
+  ],
+  "related": [
+    "first-impact-award",
+    "engineering-inspiration-award",
+    "executive-summary",
+    "gracious-professionalism"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/judge-manual.pdf",
+      "title": "2027 FIRST Robotics Competition Judge Manual",
+      "version": "2027 season, Version 2 (12/2/2026)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/best-practices-for-teams.pdf",
+      "title": "Best Practices for FIRST Robotics Competition Judged Awards",
+      "version": "Rev. Feb 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/inside-look-at-judging-process.pdf",
+      "title": "An Inside Look at the Judging Process – FIRST Robotics Competition",
+      "version": "Rev. Feb 2026",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

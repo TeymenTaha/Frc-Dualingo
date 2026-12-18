@@ -1,0 +1,47 @@
+{
+  "slug": "engagement-metrics",
+  "track": "pr",
+  "title": {
+    "en": "Engagement metrics",
+    "tr": "Etkileşim ölçümleri"
+  },
+  "summary": {
+    "en": "Numbers that show how people actually interacted with your content, such as likes, comments, shares and link clicks, as opposed to how many people might have seen it.",
+    "tr": "İçeriğinin kaç kişiye ulaşmış olabileceğini değil, insanların içerikle gerçekte nasıl etkileşime girdiğini gösteren sayılar: beğeni, yorum, paylaşım, bağlantı tıklaması gibi."
+  },
+  "detail": {
+    "en": "Social media analytics usually show several numbers: followers, impressions or views, and engagement (likes, comments, shares, saves, clicks). FIRST's social media guidance for teams says to use your analytics to see whether you are reaching your goals and to adjust posting frequency or timing if numbers are low.\n\nFor the FIRST Impact Award, FIRST's Definitions (2027 season) give a stricter rule for counting social media Reach: not every post is seen by followers, so a post to 1,000 followers with 500 who engaged with it has Reached 500 people. The same document asks teams not to embellish numbers and to estimate on the low end when in doubt.\n\nThe names of the metrics differ between platforms; the idea is the same.",
+    "tr": "Sosyal medya analizleri genellikle birkaç sayı gösterir: takipçi, gösterim veya izlenme ve etkileşim (beğeni, yorum, paylaşım, kaydetme, tıklama). FIRST'ün takımlar için sosyal medya rehberi, hedeflerine ulaşıp ulaşmadığını görmek için analizleri kullanmanı ve sayılar düşükse paylaşım sıklığını veya saatini değiştirmeni önerir.\n\nFIRST Impact Award için FIRST'ün tanımlar belgesi (2027 sezonu) sosyal medya erişimini (Reach) saymak için daha sıkı bir kural verir: her gönderiyi tüm takipçiler görmez; bu yüzden 1.000 takipçiye gönderilen ve 500 kişinin etkileşime girdiği bir gönderi 500 kişiye ulaşmış sayılır. Aynı belge takımlardan sayıları abartmamalarını ve emin olmadıklarında düşük tarafta tahmin etmelerini ister.\n\nÖlçümlerin adları platformdan platforma değişir; fikir aynıdır."
+  },
+  "usage": {
+    "en": "Once a month the PR subteam writes down followers and engagement per post type, compares them with the goals in the content calendar, and reports engaged people (not total followers) in sponsor updates and award documentation.",
+    "tr": "PR alt takımı ayda bir takipçi sayısını ve gönderi türüne göre etkileşimi not eder, bunları içerik takvimindeki hedeflerle karşılaştırır ve sponsor güncellemelerinde ve ödül belgelerinde toplam takipçiyi değil etkileşime giren kişi sayısını raporlar."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A robot reveal video is posted to 2,400 followers; 600 people like, comment on or share it. Using FIRST's Impact Award definition, the post Reached 600 people, not 2,400. (Numbers are illustrative.)",
+        "tr": "Bir robot tanıtım videosu 2.400 takipçiye paylaşılıyor; 600 kişi beğeniyor, yorum yapıyor veya paylaşıyor. FIRST'ün Impact Award tanımına göre gönderi 2.400 değil 600 kişiye ulaşmıştır. (Sayılar örnektir.)"
+      }
+    }
+  ],
+  "related": [
+    "content-calendar",
+    "impact-evidence",
+    "first-impact-award"
+  ],
+  "sources": [
+    {
+      "url": "https://firstinspires.org/sites/default/files/uploads/resource_library/ftc/Guide%20-%20Team%20Social%20Media%20and%20Website.pdf",
+      "title": "Social Media and Website Guidelines (FIRST Tech Challenge)",
+      "version": "Last updated June 25, 2024",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/fia-definitions.pdf",
+      "title": "FIRST Impact Award Definitions",
+      "version": "Rev. Aug. 2026 (2027 season)",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

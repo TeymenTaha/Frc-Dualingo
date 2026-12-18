@@ -1,0 +1,54 @@
+{
+  "slug": "engineering-inspiration-award",
+  "track": "pr",
+  "title": {
+    "en": "Engineering Inspiration Award",
+    "tr": "Engineering Inspiration Award"
+  },
+  "summary": {
+    "en": "A FIRST Robotics Competition award that celebrates outstanding success in advancing respect and appreciation for engineering within a team's school or organization and community.",
+    "tr": "Bir takımın okulunda veya kurumunda ve çevresinde mühendisliğe duyulan saygıyı ve takdiri artırmadaki üstün başarısını ödüllendiren FIRST Robotics Competition ödülü."
+  },
+  "detail": {
+    "en": "Engineering Inspiration (EI) is a judged award: there is no essay; judges learn about the team in pit interviews. According to the Award Workbook (Rev. Oct 2026), a team must be able to describe, with emphasis on the most recent year and with performance indicators that show measurable success:\n\n- how inventively and widely it recruits students to engineering or other STEM fields,\n- how extensive and effective its community outreach is,\n- its commitment to science and technology education in the team, school and community,\n- how it achieves the FIRST mission and communicates it at and away from competitions,\n- that its efforts are ongoing, not only during build and competition season.\n\nEI is one of the three Cultural Awards (with the FIRST Impact Award and Rookie All-Star). A team can win it only once at the same level of competition, and it can qualify a team for the next level; check the current season's eligibility pages for details.",
+    "tr": "Engineering Inspiration (EI) bir jüri ödülüdür: yazılı başvuru yoktur, hakemler takımı pit mülakatlarında tanır. Award Workbook'a (Rev. Ekim 2026) göre takım, son yıla ağırlık vererek ve ölçülebilir başarıyı gösteren göstergelerle şunları anlatabilmelidir:\n\n- öğrencileri mühendisliğe veya diğer STEM alanlarına ne kadar yaygın ve yaratıcı biçimde kazandırdığı,\n- topluluk outreach çalışmalarının kapsamı ve etkinliği,\n- takımda, okulda ve toplulukta bilim ve teknoloji eğitimine bağlılığı,\n- FIRST misyonunu nasıl gerçekleştirdiği ve bunu yarışmada ve yarışma dışında nasıl anlattığı,\n- çalışmalarının yalnızca yapım ve yarışma sezonunda değil, sürekli olduğu.\n\nEI, FIRST Impact Award ve Rookie All-Star ile birlikte üç Cultural Award'dan biridir. Bir takım bu ödülü aynı yarışma seviyesinde yalnızca bir kez kazanabilir ve ödül takımı bir üst seviyeye taşıyabilir; ayrıntılar için güncel sezonun uygunluk sayfalarına bak."
+  },
+  "usage": {
+    "en": "Teams aiming for EI make sure every member can give two or three recent, measurable examples (students recruited, workshops run, people reached) and explain why the team does them.",
+    "tr": "EI'yi hedefleyen takımlar, her üyenin iki üç yakın tarihli ve ölçülebilir örnek (kazandırılan öğrenciler, düzenlenen atölyeler, ulaşılan kişiler) verebildiğinden ve takımın bunları neden yaptığını açıklayabildiğinden emin olur."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "\"This year we ran a year-round after-school club at two middle schools; 40 students took part and 9 of them joined our team.\" Recent, measurable and ongoing. (Illustrative.)",
+        "tr": "\"Bu yıl iki ortaokulda yıl boyu süren bir okul sonrası kulüp yürüttük; 40 öğrenci katıldı ve 9'u takımımıza katıldı.\" Yakın tarihli, ölçülebilir ve sürekli. (Örnektir.)"
+      }
+    }
+  ],
+  "related": [
+    "first-impact-award",
+    "judges-interview",
+    "outreach",
+    "imagery-award"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/award-workbook.pdf",
+      "title": "FIRST Robotics Competition Award Workbook",
+      "version": "Rev. Oct 2026 (2027 season)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/judge-manual.pdf",
+      "title": "2027 FIRST Robotics Competition Judge Manual",
+      "version": "2027 season, Version 2 (12/2/2026)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/awards",
+      "title": "Awards – FIRST Robotics Competition",
+      "version": "2027 season",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

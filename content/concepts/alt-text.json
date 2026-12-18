@@ -1,0 +1,39 @@
+{
+  "slug": "alt-text",
+  "track": "pr",
+  "title": {
+    "en": "Alt text",
+    "tr": "Alternatif metin (alt text)"
+  },
+  "summary": {
+    "en": "A short text alternative that conveys what an image means, for people who use screen readers or cannot load the image.",
+    "tr": "Ekran okuyucu kullanan ya da görseli yükleyemeyen kişiler için görselin ne anlattığını aktaran kısa metin."
+  },
+  "detail": {
+    "en": "The W3C Web Accessibility Initiative says a text alternative should convey the meaning or content that the image displays, not necessarily describe every pixel. Most informative images need a short phrase or sentence; an image that carries important information needs more detail. Purely decorative images can have an empty alternative.\n\nMost social media platforms and website builders have an alt text field for uploaded images. A caption is different: everyone sees it, while alt text is read by assistive technology.\n\nThis is general accessibility practice, not a FIRST rule.",
+    "tr": "W3C Web Erişilebilirlik Girişimi (WAI), metin alternatifinin görselin gösterdiği anlamı veya içeriği aktarması gerektiğini söyler; her pikseli tarif etmesi gerekmez. Bilgi veren görsellerin çoğu için kısa bir ifade veya cümle yeterlidir; önemli bilgi taşıyan bir görsel daha fazla ayrıntı ister. Tamamen süs amaçlı görsellerin alternatif metni boş bırakılabilir.\n\nSosyal medya platformlarının ve web sitesi araçlarının çoğunda yüklenen görseller için bir alt text alanı vardır. Açıklama (caption) farklıdır: onu herkes görür, alt text ise yardımcı teknolojiler tarafından okunur.\n\nBu bir FIRST kuralı değil, genel erişilebilirlik pratiğidir."
+  },
+  "usage": {
+    "en": "Whoever posts a photo writes alt text that says what matters in it: who is doing what, and any text or numbers in the image that the post relies on.",
+    "tr": "Fotoğrafı paylaşan kişi, fotoğrafta önemli olanı söyleyen bir alt text yazar: kim ne yapıyor ve gönderinin dayandığı yazı veya sayılar neler."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Weak: \"image.jpg\" or \"photo of robot\". Better: \"Two students lift the team's robot onto the field cart before its first match.\"",
+        "tr": "Zayıf: \"resim.jpg\" ya da \"robot fotoğrafı\". Daha iyi: \"İki öğrenci ilk maçtan önce takımın robotunu saha arabasına kaldırıyor.\""
+      }
+    }
+  ],
+  "related": [
+    "photo-consent",
+    "team-brand"
+  ],
+  "sources": [
+    {
+      "url": "https://www.w3.org/WAI/tutorials/images/informative/",
+      "title": "Images Tutorial: Informative Images (W3C Web Accessibility Initiative)",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

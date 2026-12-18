@@ -1,0 +1,378 @@
+{
+  "slug": "collecting-evidence",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/fia-definitions.pdf",
+      "title": "FIRST Impact Award Definitions",
+      "version": "Rev. Aug. 2026 (2027 season)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/fia-documentation-form.pdf",
+      "title": "FIRST Impact Award Documentation Form",
+      "version": "Rev. Oct 2025",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/judge-manual.pdf",
+      "title": "2027 FIRST Robotics Competition Judge Manual",
+      "version": "2027 season, Version 2 (12/2/2026)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/best-practices-for-teams.pdf",
+      "title": "Best Practices for FIRST Robotics Competition Judged Awards",
+      "version": "Rev. Feb 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/events/pg-team-media.pdf",
+      "title": "Team Media Best Practices – FIRST Robotics Competition",
+      "version": "Rev. Aug. 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/fia-judging-guidelines.pdf",
+      "title": "Judging the FIRST Impact Award (FIA Judging Guidelines)",
+      "version": "Rev. Sep. 2026 (2027 season)",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Why keep records?**\n\nThe **[[concept:first-impact-award|FIRST Impact Award]]** looks for measurable impact, and the 2027 Judge Manual strongly recommends measurable data in the essays. It also reminds teams that judges may look to verify claims. FIRST's Best Practices for judged awards says to gather photos and statistics that quantify your team's impact, and the Team Media Best Practices note that without good records, past successes are easily forgotten.\n\nThat is why every **[[concept:outreach|outreach]]** activity needs **[[concept:impact-evidence|impact evidence]]** recorded at the time, not reconstructed months later. A useful log entry has:\n\n- the **date** and **place**,\n- **what** the team did and for **whom**,\n- **numbers**: people reached, team members involved, hours,\n- **proof**: a letter or email from the organizer, attendance counts, screenshots, photos (with consent), thank-you notes or short quotes from participants,\n- which **official definition** it meets, if you plan to use it for the Impact Award.",
+        "tr": "**Neden kayıt tutmalı?**\n\n**[[concept:first-impact-award|FIRST Impact Award]]** ölçülebilir etki arar; 2027 Judge Manual da yazılarda ölçülebilir veri kullanılmasını güçlü biçimde önerir. Ayrıca takımlara hakemlerin iddiaları doğrulamak isteyebileceğini hatırlatır. FIRST'ün jüri ödülleri için Best Practices belgesi takımının etkisini sayılarla gösteren fotoğraf ve istatistikler toplamanı söyler; Team Media Best Practices de iyi kayıtlar olmadan geçmiş başarıların kolayca unutulduğunu belirtir.\n\nBu yüzden her **[[concept:outreach|outreach]]** etkinliğinin **[[concept:impact-evidence|etki kanıtı]]** aylar sonra geriye dönük toparlanmamalı, o anda kaydedilmelidir. İşe yarar bir kayıt satırında şunlar bulunur:\n\n- **tarih** ve **yer**,\n- takımın **ne** yaptığı ve **kimin için** yaptığı,\n- **sayılar**: ulaşılan kişiler, katılan takım üyeleri, saatler,\n- **kanıt**: organizatörden mektup veya e-posta, katılım sayıları, ekran görüntüleri, fotoğraflar (onaylı), teşekkür notları veya katılımcılardan kısa alıntılar,\n- Impact Award için kullanmayı planlıyorsan hangi **resmî tanımı** karşıladığı."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "complete-entry",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which outreach log entry will still be useful when the team writes its award essays a year later?",
+          "tr": "Takım ödül yazılarını bir yıl sonra yazarken hangi outreach kayıt satırı hâlâ işe yarar olacak?"
+        },
+        "explanation": {
+          "en": "Only the complete entry has a date, place, activity, audience, counted numbers with their source and proof that someone else can check. The others are missing the numbers, the date or the evidence.",
+          "tr": "Yalnızca tam kayıt satırında tarih, yer, etkinlik, hedef kitle, kaynağı belirtilmiş sayılar ve başkasının kontrol edebileceği kanıt var. Diğerlerinde sayılar, tarih ya da kanıt eksik."
+        },
+        "options": [
+          {
+            "id": "complete",
+            "text": {
+              "en": "\"9 Nov, science centre, FIRST LEGO League demo for primary schools. 140 visitors at our stand (centre's count), 7 students + 2 mentors, 4 h. Proof: centre email ID-007, 5 photos (consented).\"",
+              "tr": "\"9 Kasım, bilim merkezi, ilkokullar için FIRST LEGO League gösterisi. Standımıza 140 ziyaretçi (merkezin sayımı), 7 öğrenci + 2 mentor, 4 saat. Kanıt: merkezin e-postası ID-007, 5 fotoğraf (onaylı).\""
+            }
+          },
+          {
+            "id": "feeling",
+            "text": {
+              "en": "\"Science centre demo – went really well, lots of kids!!\"",
+              "tr": "\"Bilim merkezi gösterisi – çok iyi geçti, bir sürü çocuk vardı!!\""
+            },
+            "feedback": {
+              "en": "\"Lots of kids\" cannot be measured or checked, and there is no date.",
+              "tr": "\"Bir sürü çocuk\" ölçülemez ve kontrol edilemez; tarih de yok."
+            }
+          },
+          {
+            "id": "photos-only",
+            "text": {
+              "en": "A folder with 300 unsorted photos called \"outreach stuff\"",
+              "tr": "\"outreach şeyleri\" adında, içinde sıralanmamış 300 fotoğraf olan bir klasör"
+            },
+            "feedback": {
+              "en": "Photos help, but without dates, places and numbers they do not show impact.",
+              "tr": "Fotoğraflar yardımcı olur ama tarih, yer ve sayılar olmadan etkiyi göstermez."
+            }
+          },
+          {
+            "id": "total",
+            "text": {
+              "en": "\"Total people reached this year: about 10,000\"",
+              "tr": "\"Bu yıl ulaşılan toplam kişi: yaklaşık 10.000\""
+            },
+            "feedback": {
+              "en": "A total without a breakdown cannot be checked. FIRST's Definitions say documented breakdowns of Reach are far more compelling than a stated estimate.",
+              "tr": "Dökümü olmayan bir toplam kontrol edilemez. FIRST'ün tanımları, Reach'in belgelenmiş dökümünün tahmini bir toplamdan çok daha ikna edici olduğunu söyler."
+            }
+          }
+        ],
+        "correct": [
+          "complete"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**FIRST's definitions decide what counts (2027 season)**\n\nFIRST publishes official FIRST Impact Award Definitions (Rev. Aug. 2026), and teams are responsible for using these words correctly. Some examples:\n\n- **Started** a team: you helped it form and gave it a foundation (or funded at least 50% of its registration fee), the new team agrees, competes in an official event, and you supported it through its first season.\n- **Mentored** a team: consistent, ongoing communication that helps with FIRST program issues, and the mentored team agrees. Answering a single email, or letting a team use your machines once, is not Mentoring.\n- **Hosted** an event: the team did most of the planning and running and took primary responsibility; providing the most volunteers is not enough.\n- **Reached**: people who actually observed or interacted with the team. If 1,000,000 people attend a fair but 500 see your exhibit, you Reached 500.\n\nThe Definitions encourage proof such as a letter from the team you started or mentored, or from the event organizer, listed on the optional FIRST Impact Award Documentation Form. That form asks for the date, the definition, the type of documentation and a documentation ID for each activity, and only for activities within the past 3 years.",
+        "tr": "**Neyin sayılacağına FIRST'ün tanımları karar verir (2027 sezonu)**\n\nFIRST resmî FIRST Impact Award tanımlarını (Rev. Ağustos 2026) yayımlar ve bu kelimeleri doğru kullanmak takımların sorumluluğundadır. Bazı örnekler:\n\n- Bir takımı **Started** (kurdu): takımın kurulmasına yardım edip bir temel sağladın (ya da kayıt ücretinin en az %50'sini karşıladın), yeni takım bunu kabul ediyor, resmî bir etkinlikte yarışıyor ve ilk sezonu boyunca ona destek oldun.\n- Bir takıma **Mentored** (mentorluk yaptı): FIRST programıyla ilgili konularda yardımcı olan düzenli ve süregelen iletişim; mentorluk alan takım da bunu kabul ediyor. Tek bir e-postayı yanıtlamak ya da bir takımın makinelerinizi bir kez kullanmasına izin vermek Mentoring değildir.\n- Bir etkinliği **Hosted** (düzenledi): planlamanın ve yürütmenin çoğunu takım yaptı ve asıl sorumluluğu üstlendi; en çok gönüllüyü sağlamak yeterli değildir.\n- **Reached** (erişti): takımı gerçekten gören veya takımla etkileşime giren kişiler. Bir fuara 1.000.000 kişi gelip yalnızca 500'ü standını görürse 500 kişiye ulaşmışsındır.\n\nTanımlar; kurduğun veya mentorluk yaptığın takımdan ya da etkinlik organizatöründen bir mektup gibi kanıtları, isteğe bağlı FIRST Impact Award Documentation Form'da listelenmiş olarak sunmayı teşvik eder. Bu form her etkinlik için tarih, tanım, belge türü ve bir belge numarası ister; yalnızca son 3 yıldaki etkinlikleri kapsar."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "claim-evidence",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each claim to the evidence that supports it best.",
+          "tr": "Her iddiayı onu en iyi destekleyen kanıtla eşleştir."
+        },
+        "explanation": {
+          "en": "FIRST's Impact Award Definitions (2027 season) suggest documentation such as a letter from the team that was Started or Mentored, a letter from the organizing body for a Hosted event, organizers' attendance figures for Reach, and usage numbers (downloads, views) for Published Resources, because how much a resource is used matters more than that it exists.",
+          "tr": "FIRST'ün Impact Award tanımları (2027 sezonu), kurulan veya mentorluk yapılan takımdan bir mektup, Hosted bir etkinlik için düzenleyen kurumdan bir mektup, Reach için organizatörlerin katılım sayıları ve Published Resources için kullanım sayıları (indirme, izlenme) gibi belgeler önerir; çünkü bir kaynağın ne kadar kullanıldığı, var olmasından daha önemlidir."
+        },
+        "pairs": [
+          {
+            "id": "mentored",
+            "left": {
+              "en": "\"We Mentored a FIRST LEGO League team all season\"",
+              "tr": "\"Bütün sezon bir FIRST LEGO League takımına mentorluk yaptık\""
+            },
+            "right": {
+              "en": "A letter from that team confirming the regular help",
+              "tr": "O takımdan düzenli yardımı doğrulayan bir mektup"
+            }
+          },
+          {
+            "id": "hosted",
+            "left": {
+              "en": "\"We Hosted a regional off-season event\"",
+              "tr": "\"Bölgesel bir sezon dışı etkinliği düzenledik (Hosted)\""
+            },
+            "right": {
+              "en": "A letter from the organizing body describing the team's role",
+              "tr": "Düzenleyen kurumdan takımın rolünü anlatan bir mektup"
+            }
+          },
+          {
+            "id": "reach",
+            "left": {
+              "en": "\"We Reached 350 people at the city fair\"",
+              "tr": "\"Şehir fuarında 350 kişiye ulaştık\""
+            },
+            "right": {
+              "en": "The organizer's visitor count for the team's stand",
+              "tr": "Organizatörün takım standı için verdiği ziyaretçi sayısı"
+            }
+          },
+          {
+            "id": "resource",
+            "left": {
+              "en": "\"Our wiring guide helps other teams\"",
+              "tr": "\"Kablolama rehberimiz diğer takımlara yardım ediyor\""
+            },
+            "right": {
+              "en": "Download and view statistics for the guide",
+              "tr": "Rehberin indirme ve görüntülenme istatistikleri"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "single-email",
+        "type": "true-false",
+        "prompt": {
+          "en": "A rookie team emailed your team one question about bumpers and you answered it. Under the 2027 FIRST Impact Award Definitions, you may now say your team Mentored them.",
+          "tr": "Çaylak bir takım size bumper'lar hakkında tek bir soru içeren bir e-posta attı ve siz yanıtladınız. 2027 FIRST Impact Award tanımlarına göre artık bu takıma mentorluk yaptığınızı (Mentored) söyleyebilirsiniz."
+        },
+        "explanation": {
+          "en": "False. Mentoring requires consistent, ongoing communication, and the mentored team must agree. FIRST's Definitions list \"answering a single email question\" as an example that does not qualify. Helping is still valuable; just describe it accurately.",
+          "tr": "Yanlış. Mentoring düzenli ve süregelen iletişim gerektirir ve mentorluk alan takımın bunu kabul etmesi gerekir. FIRST'ün tanımları \"tek bir e-posta sorusunu yanıtlamayı\" bu tanıma uymayan bir örnek olarak verir. Yardım etmek yine değerlidir; yalnızca doğru şekilde anlat."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "fair-reach",
+        "type": "numeric",
+        "prompt": {
+          "en": "Your team had a stand at a three-day city festival. The organizers report 45,000 festival visitors in total and give you a letter stating that their volunteers counted 620 visitors at your stand. Under FIRST's Reach definition (2027 season), how many people did the team Reach?",
+          "tr": "Takımın üç günlük bir şehir festivalinde stant açtı. Organizatörler festivale toplam 45.000 ziyaretçi geldiğini bildiriyor ve gönüllülerinin standınızda 620 ziyaretçi saydığını belirten bir mektup veriyor. FIRST'ün Reach tanımına göre (2027 sezonu) takım kaç kişiye ulaştı?"
+        },
+        "explanation": {
+          "en": "Reach counts people who observed or interacted with the team, not everyone at the venue. FIRST's own example: 1,000,000 people attend an event, only 500 see the exhibit, so the team Reached 500. Here the documented count at your stand is 620.",
+          "tr": "Reach, mekândaki herkesi değil takımı gören veya takımla etkileşime giren kişileri sayar. FIRST'ün kendi örneği: bir etkinliğe 1.000.000 kişi geliyor, yalnızca 500'ü standı görüyor; takım 500 kişiye ulaşmış olur. Burada standındaki belgelenmiş sayı 620'dir."
+        },
+        "hint": {
+          "en": "Who actually saw or talked to the team?",
+          "tr": "Takımı gerçekten kim gördü ya da kimle konuştu?"
+        },
+        "answer": 620,
+        "tolerance": 0,
+        "unit": {
+          "en": "people",
+          "tr": "kişi"
+        },
+        "commonMistakes": [
+          {
+            "value": 45000,
+            "feedback": {
+              "en": "That is everyone at the festival. FIRST's Definitions count only the people who saw or interacted with your team's exhibit.",
+              "tr": "Bu festivaldeki herkes. FIRST'ün tanımları yalnızca takımının standını gören veya onunla etkileşime giren kişileri sayar."
+            }
+          },
+          {
+            "value": 1860,
+            "feedback": {
+              "en": "620 is already the total count for the stand over the festival; multiplying it by three days counts the same visitors again.",
+              "tr": "620 zaten festival boyunca stant için yapılan toplam sayım; üç günle çarpmak aynı ziyaretçileri tekrar sayar."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "logging-steps",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the steps of documenting one outreach activity in order.",
+          "tr": "Tek bir outreach etkinliğini belgeleme adımlarını sıraya koy."
+        },
+        "explanation": {
+          "en": "Decide what to measure before the event, count and photograph (with consent) during it, log it while memories are fresh, then ask for confirmation from the organizer, label the proof with a documentation ID and check the log regularly. (General practice that matches the columns of FIRST's Documentation Form.)",
+          "tr": "Etkinlikten önce neyi ölçeceğine karar ver, etkinlik sırasında say ve (onaylı) fotoğrafla, anılar tazeyken kaydet, sonra organizatörden doğrulama iste, kanıtı bir belge numarasıyla etiketle ve kaydı düzenli kontrol et. (FIRST'ün Documentation Form sütunlarıyla uyumlu genel pratik.)"
+        },
+        "hint": {
+          "en": "You cannot count visitors after they have gone home.",
+          "tr": "Ziyaretçiler eve gittikten sonra onları sayamazsın."
+        },
+        "items": [
+          {
+            "en": "Before the event, decide what to count and who counts it",
+            "tr": "Etkinlikten önce neyin sayılacağına ve kimin sayacağına karar ver"
+          },
+          {
+            "en": "During the event, count visitors and take consented photos",
+            "tr": "Etkinlik sırasında ziyaretçileri say ve onaylı fotoğraflar çek"
+          },
+          {
+            "en": "The same day, add a log entry with date, place, numbers and hours",
+            "tr": "Aynı gün tarih, yer, sayılar ve saatlerle bir kayıt satırı ekle"
+          },
+          {
+            "en": "Ask the organizer for a short email or letter confirming the numbers",
+            "tr": "Organizatörden sayıları doğrulayan kısa bir e-posta veya mektup iste"
+          },
+          {
+            "en": "Give the proof a documentation ID and file it with the log",
+            "tr": "Kanıta bir belge numarası ver ve kayıtla birlikte dosyala"
+          },
+          {
+            "en": "Review the whole log each month for gaps",
+            "tr": "Eksikleri görmek için bütün kaydı her ay gözden geçir"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "round-up",
+        "type": "scenario",
+        "prompt": {
+          "en": "Two weeks before the Impact Award deadline, your team is writing the essays. Your log shows 180 people at a school STEM night, counted by the school.",
+          "tr": "Impact Award son tarihine iki hafta var ve takımın yazıları yazıyor. Kaydına göre okulun saydığı bir STEM gecesine 180 kişi katılmış."
+        },
+        "explanation": {
+          "en": "FIRST's Definitions ask teams not to embellish or exaggerate numbers and to estimate on the low end when in doubt, and the Judge Manual reminds teams that judges may look to verify claims. Accurate, documented numbers are more convincing than big ones, and the FIA judging guidelines tell judges to compare impact relative to each team's resources.",
+          "tr": "FIRST'ün tanımları takımlardan sayıları abartmamalarını ve emin olmadıklarında düşük tarafta tahmin etmelerini ister; Judge Manual da hakemlerin iddiaları doğrulamak isteyebileceğini hatırlatır. Doğru ve belgelenmiş sayılar büyük sayılardan daha ikna edicidir; FIA hakem yönergeleri de hakemlere etkiyi her takımın imkânlarına göre karşılaştırmalarını söyler."
+        },
+        "start": "number",
+        "nodes": [
+          {
+            "id": "number",
+            "text": {
+              "en": "A teammate says: \"180 sounds small. Let's write 'nearly 1,000 people', since the whole school heard about it.\" What do you do?",
+              "tr": "Bir takım arkadaşın diyor ki: \"180 küçük görünüyor. Bütün okul duydu, 'yaklaşık 1.000 kişi' yazalım.\" Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "inflate",
+                "text": {
+                  "en": "Agree; judges will not check a school event",
+                  "tr": "Kabul et; hakemler bir okul etkinliğini kontrol etmez"
+                },
+                "next": "caught"
+              },
+              {
+                "id": "accurate",
+                "text": {
+                  "en": "Write 180 attendees (school's count) and explain what the event led to",
+                  "tr": "180 katılımcı (okulun sayımı) yaz ve etkinliğin neye yol açtığını anlat"
+                },
+                "next": "interview"
+              }
+            ]
+          },
+          {
+            "id": "caught",
+            "text": {
+              "en": "In the interview a judge asks how 1,000 people were counted. The presenters cannot explain it, and the school's letter in your documentation says 180. Now the judges doubt your other numbers too. Hearing about an event is not Reach under FIRST's Definitions.",
+              "tr": "Mülakatta bir hakem 1.000 kişinin nasıl sayıldığını soruyor. Sunum yapanlar açıklayamıyor ve belgelerinizdeki okul mektubunda 180 yazıyor. Hakemler artık diğer sayılarınızdan da şüphe ediyor. FIRST'ün tanımlarına göre bir etkinliği duymuş olmak Reach değildir."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "interview",
+            "text": {
+              "en": "A judge asks: \"What happened after the STEM night?\" How do you answer?",
+              "tr": "Bir hakem soruyor: \"STEM gecesinden sonra ne oldu?\" Nasıl yanıt verirsin?"
+            },
+            "choices": [
+              {
+                "id": "follow-up",
+                "text": {
+                  "en": "\"Twelve students signed up for our autumn workshops and four joined the team; the school asked us to repeat it this year.\"",
+                  "tr": "\"On iki öğrenci sonbahar atölyelerimize kaydoldu, dördü takıma katıldı; okul bu yıl etkinliği tekrarlamamızı istedi.\""
+                },
+                "next": "strong"
+              },
+              {
+                "id": "generic",
+                "text": {
+                  "en": "\"Everyone loved it, it was really inspiring.\"",
+                  "tr": "\"Herkes çok sevdi, gerçekten ilham vericiydi.\""
+                },
+                "next": "weak"
+              }
+            ]
+          },
+          {
+            "id": "strong",
+            "text": {
+              "en": "The judges hear a modest but documented number followed by a measurable result and a sustained program. That is the kind of measurable, sustained impact the award describes. (Example numbers are illustrative.)",
+              "tr": "Hakemler mütevazı ama belgelenmiş bir sayı, ardından ölçülebilir bir sonuç ve süregelen bir program duyuyor. Ödülün tarif ettiği ölçülebilir ve sürdürülebilir etki tam olarak budur. (Sayılar örnektir.)"
+            },
+            "outcome": "success"
+          },
+          {
+            "id": "weak",
+            "text": {
+              "en": "The answer is pleasant but gives the judges nothing to measure. FIRST's Best Practices for judged awards says the Impact Award is not simply a list of things you have done: tie each activity to why you did it and what it changed.",
+              "tr": "Yanıt hoş ama hakemlere ölçebilecekleri hiçbir şey vermiyor. FIRST'ün jüri ödülleri için Best Practices belgesi Impact Award'un yalnızca yapılanların bir listesi olmadığını söyler: her etkinliği neden yaptığına ve neyi değiştirdiğine bağla."
+            },
+            "outcome": "failure"
+          }
+        ]
+      }
+    }
+  ]
+}

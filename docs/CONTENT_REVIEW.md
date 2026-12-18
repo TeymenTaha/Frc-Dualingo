@@ -16,6 +16,18 @@ Tick an item (or fix the lesson) once checked; add new items when content is wri
       from 2027 pre-release docs.
 - [ ] `subsystems`: uses `SmartDashboard.putNumber`; the 2027 changelog removes the SmartDashboard and
       Shuffleboard apps.
+- [ ] `autonomous-commands`: the auto chooser uses SmartDashboard (see above); `Command.schedule()` and
+      `deadlineWith` are taught as deprecated since 2025 (Javadoc 2026.2.2) while the Command Compositions page
+      still shows `deadlineWith`. `trajectory-following`: RAMSETE constructors deprecated, LTV recommended.
+- [ ] `frame-and-bumpers`, `tank-drive`, `bumper`, `frame-perimeter`, `traction-wheel`: 2026 robot rules
+      (R101–R105, R201, R401–R412: 115 lb, 135 lb with bumpers, 110″/30″ perimeter, bumper zone 2.5″–5.75″).
+- [ ] `cameras-and-apriltags`: 2026 field only (32 tags, IDs 1–32, 8.125″, R704 7.0 Mbit/s); `limit-switches`,
+      `digital-input`: 2027 Systemcore 3.3 V Smart I/O note is pre-release. `wiring-for-inspection`: rule
+      numbers and wording are 2026 TU22.
+- [ ] `award-submissions`, `executive-summary`: 2027 Impact Award format (executive summaries removed, 3 essays
+      of up to 4,000 characters; 12-minute interview with 7 minutes of presentation, at most 3 students;
+      deadline 11 Feb 2027 15:00 ET; video 1–3 min) from the 2027 Judge Manual, FIA guidelines and a FIRST
+      blog post (28 Aug 2026).
 
 ## Electronics
 
@@ -26,6 +38,17 @@ Tick an item (or fix the lesson) once checked; add new items when content is wri
 - [ ] `robot-radio`: "the radio is configured by a provided computer (Radio Kiosk) at events" combines
       WPILib and Vivid-Hosting pages; only 4-digit team numbers are shown in the 10.TE.AM.x example.
 
+- [ ] `limit-switches`: COM/NO/NC terminal names and "COM to G, NO to S" are general microswitch convention;
+      the S/V/G pin letters are the lesson's labels (roboRIO silkscreen not confirmed). The lesson follows the
+      WPILib hardware page (open reads `true`, NO switch inverted with `!`), unlike the software page's example.
+- [ ] `encoder-hardware`: `new Encoder(0, 1)` defaults to 4X decoding (from memory, not re-fetched); Through
+      Bore wire colours and 2048 cycles are from REV V2 docs (V1 may differ); "Talon FX integrated encoder is
+      read over CAN" generalised from Falcon 500; CANcoder LED meanings paraphrased.
+- [ ] `crimping-and-connectors`: crimp quality criteria come from a Molex industrial handbook (2009), not FRC;
+      ferrule step order is reasonable practice. Anderson Powerpole is not covered.
+- [ ] `wiring-for-inspection`: strain relief and service loops are WPILib best practice, not numbered rules;
+      the main-breaker hotspot positions illustrate R612.
+
 ## Mechanical
 
 - [ ] `measuring-tools`: "most decent calipers are accurate to about ±0.001″" (Make: article, not a spec).
@@ -34,6 +57,16 @@ Tick an item (or fix the lesson) once checked; add new items when content is wri
       bolt and washer in tapped shaft ends, 0.005″–0.010″ clearance for 3D-printed parts, 7075 hex shafts.
 - [ ] `shafts-and-bearings`, `chains-and-belts`: assembly and tensioning step orders are reasonable
       practice, not taken step by step from a source.
+- [ ] `tank-drive`: drop center of 1/16″–3/16″ (FIRST guide); "traction in the middle, omnis at the ends"
+      combines the REV kit with the FIRST guide. The 120″ perimeter in the FIRST guide is outdated and used as
+      the wrong answer in `frame-and-bumpers`.
+- [ ] `mecanum-and-omni`: the X-pattern roller orientation in the drawing and the "wrongly mounted wheel"
+      hotspot are derived from WPILib's "X from the top" rule; check against a real wheel set.
+- [ ] `swerve-basics`: "absolute encoder because the angle must be known at power-on" is reasoned; SDS and
+      AndyMark pages could not be reached, so no specs are cited from them.
+- [ ] `drive-speed`: the 5:1 MAXSwerve ratio is an assumed exercise value; "real speed is lower than free
+      speed" is general engineering. `frame-and-bumpers`: battery 13 lb and low mounting from FRCDesign;
+      tipping explanations from University of Florida course notes.
 
 ## Software
 
@@ -45,6 +78,15 @@ Tick an item (or fix the lesson) once checked; add new items when content is wri
       WPILib turret tuning article.
 - [ ] `commands`: "don't block in `execute()`" and "a binding inside `teleopPeriodic` is created every
       loop" are reasoned from the scheduler docs, not stated there.
+- [ ] `field-coordinates`: "origin at the blue alliance wall, right side" and +Y direction come from the NWU
+      convention plus `AprilTagFieldLayout.OriginPosition`; the 2026 field layout is not discussed.
+- [ ] `differential-odometry`: the Javadoc says to zero encoders before resetting the pose, the docs say to
+      pass the current readings to `resetPosition`; the lesson teaches the docs and mentions the Javadoc.
+      Wheel-slip drift is general robotics knowledge.
+- [ ] `drive-kinematics`: wheel-speed formulas are from allwpilib source v2026.2.2; methods such as
+      `setDesiredState` and `resetPose` in snippets are team code, not WPILib.
+- [ ] `trajectory-following`: the 3.0 s answer assumes an ideal trapezoid profile (±0.05 s); "`sample()`
+      clamps past the end" is from memory of the source. PathPlanner and Choreo are third-party.
 - [ ] Robot control and FRC programming snippets were written against the 2026 Javadoc but not compiled
       (the Java OOP snippets were compiled with `javac --release 17`).
 
@@ -58,6 +100,21 @@ Tick an item (or fix the lesson) once checked; add new items when content is wri
       fits event photography. Core Values matching pairs are the author's illustrations.
 - [ ] The guides are US-centred; Turkish legal and financial details of receiving donations are not
       covered. A native speaker should check the e-mail phrases and the term "ayni bağış".
+
+- [ ] `photos-and-video`, `photo-consent`: Youth Protection wording is quoted; "in Türkiye an identifying
+      photo can be personal data under KVKK" is an interpretation, not legal advice. Music copyright advice
+      and composition tips are general practice. Team Media access rules are recommendations.
+- [ ] `social-media-plan`, `content-calendar`, `writing-posts`: platform advice is from the FIRST Tech
+      Challenge social media guide (2024) applied to FRC; the content calendar is general practice.
+      Decide whether Turkish suffixes such as "FIRST'ün" need guidance (the English possessive breaks the
+      trademark rule).
+- [ ] `collecting-evidence`, `engagement-metrics`: Started/Mentored/Hosted/Reached summaries condensed from
+      FIA Definitions (Rev. Aug 2026); numeric Reach answers (450, 620) apply its examples to new numbers.
+- [ ] `award-submissions`, `judges-interview`, `engineering-inspiration-award`: native-language interviews in
+      Türkiye (Judge Manual list; confirm with the local partner); award summaries condensed from the Award
+      Workbook (Rev. Oct 2026).
+- [ ] A native speaker should check the new Turkish terms: "yönetici özeti", "etki kanıtı", "harekete
+      geçirme çağrısı", "düşük orta teker" (drop center), "konsol teker", "dingil mesafesi".
 
 ## Known limitations
 

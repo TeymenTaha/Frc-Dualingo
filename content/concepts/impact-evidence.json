@@ -1,0 +1,54 @@
+{
+  "slug": "impact-evidence",
+  "track": "pr",
+  "title": {
+    "en": "Impact evidence",
+    "tr": "Etki kanıtı"
+  },
+  "summary": {
+    "en": "Records that show what a team's activities actually achieved: dates, numbers, photos, letters and testimonials that someone else can check.",
+    "tr": "Bir takımın etkinliklerinin gerçekte neyi başardığını gösteren, başkasının da kontrol edebileceği kayıtlar: tarihler, sayılar, fotoğraflar, mektuplar ve görüşler."
+  },
+  "detail": {
+    "en": "FIRST asks for measurable impact. The 2027 Judge Manual strongly recommends including measurable data in FIRST Impact Award essays, and reminds teams that judges may look to verify claims.\n\nThe optional FIRST Impact Award Documentation Form lists each activity with its date, the official definition it meets (for example Started, Mentored, Hosted, Reached), the type of documentation (letter, screenshot, photo, thank-you card) and a documentation ID. It asks only for activities within the past 3 years.\n\nThe Definitions also set limits: a single answered email is not Mentoring, and Reach counts only people who actually observed or interacted with the team. Teams should not embellish numbers and should estimate on the low end when unsure.",
+    "tr": "FIRST ölçülebilir etki ister. 2027 Judge Manual (hakem el kitabı), FIRST Impact Award yazılarına ölçülebilir veri eklenmesini güçlü biçimde önerir ve hakemlerin iddiaları doğrulamak isteyebileceğini hatırlatır.\n\nİsteğe bağlı FIRST Impact Award Documentation Form, her etkinliği tarihi, karşıladığı resmî tanım (örneğin Started, Mentored, Hosted, Reached), belge türü (mektup, ekran görüntüsü, fotoğraf, teşekkür kartı) ve bir belge numarasıyla listeler. Yalnızca son 3 yıldaki etkinlikleri ister.\n\nTanımlar sınırlar da koyar: tek bir e-postayı yanıtlamak Mentoring sayılmaz; Reach (erişim) yalnızca takımı gerçekten gören veya takımla etkileşime giren kişileri sayar. Takımlar sayıları abartmamalı, emin olmadıklarında düşük tarafta tahmin etmelidir."
+  },
+  "usage": {
+    "en": "The team keeps one shared outreach log for the whole season and adds each activity within a few days, together with its proof, so nothing has to be reconstructed before a deadline.",
+    "tr": "Takım bütün sezon için tek bir ortak outreach kaydı tutar ve her etkinliği birkaç gün içinde kanıtıyla birlikte ekler; böylece son tarihten önce hiçbir şeyi geriye dönük toparlamak gerekmez."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Log entry: \"14 March, city library, robot demo and coding table. 85 visitors at our table (librarian's count), 6 students and 1 mentor, 3 hours. Proof: librarian's email ID-012, photos of the table (no identifiable children).\" (Illustrative.)",
+        "tr": "Kayıt satırı: \"14 Mart, şehir kütüphanesi, robot gösterisi ve kodlama masası. Masamıza 85 ziyaretçi (kütüphane görevlisinin sayımı), 6 öğrenci ve 1 mentor, 3 saat. Kanıt: kütüphane görevlisinin e-postası ID-012, masanın fotoğrafları (tanınabilir çocuk yok).\" (Örnektir.)"
+      }
+    }
+  ],
+  "related": [
+    "first-impact-award",
+    "outreach",
+    "engagement-metrics",
+    "executive-summary"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/fia-definitions.pdf",
+      "title": "FIRST Impact Award Definitions",
+      "version": "Rev. Aug. 2026 (2027 season)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/fia-documentation-form.pdf",
+      "title": "FIRST Impact Award Documentation Form",
+      "version": "Rev. Oct 2025",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/judge-manual.pdf",
+      "title": "2027 FIRST Robotics Competition Judge Manual",
+      "version": "2027 season, Version 2 (12/2/2026)",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

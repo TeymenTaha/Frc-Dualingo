@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="720" height="360" fill="#ffffff"/>
+  <!-- Grid: 4 weeks (rows) x 7 days (columns) -->
+  <g font-size="16" font-weight="bold" fill="#374151" text-anchor="middle">
+    <text x="115" y="38">1</text>
+    <text x="195" y="38">2</text>
+    <text x="275" y="38">3</text>
+    <text x="355" y="38">4</text>
+    <text x="435" y="38">5</text>
+    <text x="515" y="38">6</text>
+    <text x="595" y="38">7</text>
+    <text x="45" y="92">1</text>
+    <text x="45" y="162">2</text>
+    <text x="45" y="232">3</text>
+    <text x="45" y="302">4</text>
+  </g>
+  <g stroke="#94a3b8" stroke-width="1.5" fill="#f8fafc">
+    <rect x="75" y="50" width="560" height="280" rx="4"/>
+  </g>
+  <g stroke="#cbd5e1" stroke-width="1.5">
+    <path d="M155 50 V330 M235 50 V330 M315 50 V330 M395 50 V330 M475 50 V330 M555 50 V330"/>
+    <path d="M75 120 H635 M75 190 H635 M75 260 H635"/>
+  </g>
+  <!-- Event weekend highlight: week 3, days 6-7 -->
+  <rect x="477" y="192" width="156" height="66" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5" rx="3"/>
+  <!-- Circles: build updates -->
+  <g fill="#2563eb">
+    <circle cx="115" cy="85" r="13"/>
+    <circle cx="355" cy="85" r="13"/>
+    <circle cx="115" cy="155" r="13"/>
+    <circle cx="355" cy="155" r="13"/>
+    <circle cx="115" cy="225" r="13"/>
+    <circle cx="355" cy="295" r="13"/>
+  </g>
+  <!-- Squares: sponsor thanks -->
+  <g fill="#16a34a">
+    <rect x="182" y="72" width="26" height="26"/>
+    <rect x="102" y="282" width="26" height="26"/>
+  </g>
+  <!-- Triangles: outreach -->
+  <g fill="#ea580c">
+    <path d="M515 70 L530 98 L500 98 Z"/>
+    <path d="M435 280 L450 308 L420 308 Z"/>
+  </g>
+  <!-- Stars: event -->
+  <g fill="#dc2626">
+    <path d="M355 210 L360 220 L371 221 L363 229 L365 240 L355 235 L345 240 L347 229 L339 221 L350 220 Z"/>
+    <path d="M515 210 L520 220 L531 221 L523 229 L525 240 L515 235 L505 240 L507 229 L499 221 L510 220 Z"/>
+    <path d="M595 210 L600 220 L611 221 L603 229 L605 240 L595 235 L585 240 L587 229 L579 221 L590 220 Z"/>
+  </g>
+  <!-- Legend (shapes only; meaning is in the caption) -->
+  <g>
+    <circle cx="672" cy="85" r="11" fill="#2563eb"/>
+    <rect x="661" y="134" width="22" height="22" fill="#16a34a"/>
+    <path d="M672 204 L685 228 L659 228 Z" fill="#ea580c"/>
+    <path d="M672 272 L677 282 L688 283 L680 291 L682 302 L672 297 L662 302 L664 291 L656 283 L667 282 Z" fill="#dc2626"/>
+  </g>
+</svg>

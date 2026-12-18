@@ -1,0 +1,41 @@
+{
+  "slug": "content-calendar",
+  "track": "pr",
+  "title": {
+    "en": "Content calendar",
+    "tr": "İçerik takvimi"
+  },
+  "summary": {
+    "en": "A shared plan that shows what the team will post, where, when and who prepares it.",
+    "tr": "Takımın neyi, nerede, ne zaman paylaşacağını ve hazırlayanın kim olduğunu gösteren ortak plan."
+  },
+  "detail": {
+    "en": "A content calendar is usually a simple table or shared spreadsheet: one row per planned post with the date, platform, topic, owner and status (idea, draft, approved, posted).\n\nFIRST's social media guidance for teams stresses a regular presence: start with what you can keep up, because posting every day for a week and then once a month makes your posts get lost. A calendar turns that advice into a plan. Known dates (kickoff, events, sponsor visits, outreach days) go in first, and regular posts such as build updates fill the gaps.\n\nThe calendar format itself is general communication practice, not a FIRST rule.",
+    "tr": "İçerik takvimi genellikle basit bir tablo ya da ortak bir hesap tablosudur: planlanan her gönderi için bir satır; tarih, platform, konu, sorumlu kişi ve durum (fikir, taslak, onaylandı, paylaşıldı).\n\nFIRST'ün takımlar için sosyal medya rehberi düzenli bir varlığın önemini vurgular: sürdürebileceğin bir tempoyla başla, çünkü bir hafta her gün paylaşıp sonra ayda bir paylaşırsan gönderilerin kaybolur. Takvim bu tavsiyeyi bir plana dönüştürür. Önce bilinen tarihler (kickoff, yarışmalar, sponsor ziyaretleri, outreach günleri) yazılır, düzenli gönderiler (örneğin yapım güncellemeleri) aradaki boşlukları doldurur.\n\nTakvim biçiminin kendisi genel iletişim pratiğidir, FIRST kuralı değildir."
+  },
+  "usage": {
+    "en": "The PR subteam keeps the calendar in a shared document, plans a few weeks ahead, and agrees who approves each post (for example, a mentor checks photos of students before they go online).",
+    "tr": "PR alt takımı takvimi ortak bir belgede tutar, birkaç hafta önceden planlar ve her gönderiyi kimin onaylayacağını belirler (örneğin öğrencilerin fotoğrafları internete çıkmadan önce bir mentor kontrol eder)."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Week of a district event: Monday \"robot reveal\" video, Thursday \"we leave tomorrow\" photo, Saturday match updates, Monday \"thank you sponsors\" post with their accounts tagged.",
+        "tr": "Bir district yarışmasının olduğu hafta: pazartesi \"robot tanıtımı\" videosu, perşembe \"yarın yola çıkıyoruz\" fotoğrafı, cumartesi maç güncellemeleri, pazartesi sponsor hesaplarının etiketlendiği \"teşekkürler sponsorlarımız\" gönderisi."
+      }
+    }
+  ],
+  "related": [
+    "engagement-metrics",
+    "team-brand",
+    "call-to-action"
+  ],
+  "sources": [
+    {
+      "url": "https://firstinspires.org/sites/default/files/uploads/resource_library/ftc/Guide%20-%20Team%20Social%20Media%20and%20Website.pdf",
+      "title": "Social Media and Website Guidelines (FIRST Tech Challenge)",
+      "version": "Last updated June 25, 2024",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

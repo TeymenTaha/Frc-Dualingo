@@ -1,0 +1,390 @@
+{
+  "slug": "photos-and-video",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/about/policy/FIRST-YPP-ProgramGuide.pdf",
+      "title": "FIRST Youth Protection Program Guide (Appendix D, events section, Appendix H)",
+      "version": "Last updated August 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/resource/ypp/ypp-guice_best-practices-for-online-communication-platforms-and-digital-interaction.pdf",
+      "title": "FIRST Youth Protection Program – Appendix D: Best Practices for Online Communication Platforms and Digital Interaction",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.kvkk.gov.tr/Icerik/6649/Personal-Data-Protection-Law",
+      "title": "Law No. 6698 on the Protection of Personal Data (KVKK), English translation",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/events/pg-team-media.pdf",
+      "title": "Team Media Best Practices – FIRST Robotics Competition",
+      "version": "Rev. Aug. 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.w3.org/WAI/tutorials/images/informative/",
+      "title": "Images Tutorial: Informative Images (W3C Web Accessibility Initiative)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/submitted-awards",
+      "title": "Submitted Awards – FIRST Robotics Competition (FIRST Impact Award video requirements)",
+      "version": "2027 season",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://firstinspires.org/sites/default/files/uploads/resource_library/ftc/Guide%20-%20Team%20Social%20Media%20and%20Website.pdf",
+      "title": "Social Media and Website Guidelines (FIRST Tech Challenge)",
+      "version": "Last updated June 25, 2024",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Consent comes first**\n\nFIRST's Youth Protection Program (YPP) Guide (updated August 2026) says to obtain appropriate consent before posting photos or videos of youth participants, and its checklist for global partners lists parent or guardian consent for participation and media use. That is **[[concept:photo-consent|photo consent]]**.\n\nThe YPP Guide supplements, but does not replace, local laws and the rules of the organization that hosts your team. Consent forms therefore look different in each country:\n\n- In the US, schools and teams commonly use media release forms.\n- In Türkiye, an image that identifies a person can count as personal data under the Personal Data Protection Law (KVKK, No. 6698), and schools may have their own permission forms. Ask your mentor or school administration which form your team uses.\n\nAt events the YPP Guide adds one more rule: do not share location or personal details publicly in real time.",
+        "tr": "**Önce onay**\n\nFIRST'ün Youth Protection Program (YPP) rehberi (Ağustos 2026 güncellemesi), genç katılımcıların fotoğraf veya videolarını paylaşmadan önce uygun onay alınmasını söyler; küresel ortaklar için kontrol listesinde de katılım ve medya kullanımı için veli veya vasi onayı yer alır. Buna **[[concept:photo-consent|fotoğraf onayı]]** diyoruz.\n\nYPP rehberi yerel yasaları ve takımına ev sahipliği yapan kurumun kurallarını tamamlar ama onların yerini almaz. Bu yüzden onay formları her ülkede farklı görünür:\n\n- ABD'de okullar ve takımlar genellikle medya izin formları (media release) kullanır.\n- Türkiye'de bir kişiyi tanınır kılan bir görüntü 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında kişisel veri sayılabilir; okulların kendi izin formları da olabilir. Takımının hangi formu kullandığını mentoruna veya okul yönetimine sor.\n\nYPP rehberi etkinlikler için bir kural daha ekler: konumunu veya kişisel bilgileri anlık olarak herkese açık paylaşma."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "workshop-photos",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your team runs a robotics workshop for 10-year-olds at a primary school. The teacher tells you that two children's parents have not given permission for photos.",
+          "tr": "Takımın bir ilkokulda 10 yaşındaki çocuklar için robotik atölyesi düzenliyor. Öğretmen, iki çocuğun velisinin fotoğraf izni vermediğini söylüyor."
+        },
+        "explanation": {
+          "en": "FIRST's YPP guidance asks for appropriate consent before posting photos or videos of youth participants and warns against sharing location or personal details in real time. Asking the host how consent works, avoiding identifiable shots of children without it, and checking before posting keeps the children safe and keeps the school willing to invite you again.",
+          "tr": "FIRST'ün YPP rehberi, genç katılımcıların fotoğraf veya videolarını paylaşmadan önce uygun onay ister ve konum ya da kişisel bilgilerin anlık paylaşılmasına karşı uyarır. Onayın nasıl işlediğini ev sahibine sormak, onay olmadan çocukların tanınabileceği kareler çekmemek ve paylaşmadan önce kontrol etmek hem çocukları korur hem de okulun sizi yeniden davet etmesini sağlar."
+        },
+        "hint": {
+          "en": "Who knows which children may appear online?",
+          "tr": "Hangi çocukların internette görünebileceğini kim biliyor?"
+        },
+        "start": "shoot",
+        "nodes": [
+          {
+            "id": "shoot",
+            "text": {
+              "en": "How do you take photos during the workshop?",
+              "tr": "Atölye sırasında fotoğrafları nasıl çekersin?"
+            },
+            "choices": [
+              {
+                "id": "agree",
+                "text": {
+                  "en": "Ask the teacher to point out the two children, and photograph their table only from behind, showing hands and robots",
+                  "tr": "Öğretmenden iki çocuğu göstermesini iste; onların masasını yalnızca arkadan, elleri ve robotları gösterecek şekilde çek"
+                },
+                "next": "posting"
+              },
+              {
+                "id": "blur-later",
+                "text": {
+                  "en": "Photograph everyone normally and plan to blur faces later if someone complains",
+                  "tr": "Herkesi normal şekilde çek, biri şikâyet ederse yüzleri sonra bulanıklaştırmayı planla"
+                },
+                "next": "complaint"
+              }
+            ]
+          },
+          {
+            "id": "complaint",
+            "text": {
+              "en": "A teammate posts a group photo that evening before anyone checks it. One of the two children is clearly visible. The parent complains to the school, the post must be removed, and the school pauses future visits. Consent has to come before posting, not after a complaint.",
+              "tr": "Bir takım arkadaşın o akşam kimse kontrol etmeden bir grup fotoğrafı paylaşıyor. İki çocuktan biri açıkça görünüyor. Veli okula şikâyet ediyor, gönderi kaldırılmak zorunda kalıyor ve okul sonraki ziyaretleri askıya alıyor. Onay şikâyetten sonra değil, paylaşmadan önce gelmelidir."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "posting",
+            "text": {
+              "en": "The workshop is going well and a teammate wants to post right now. What should the post say?",
+              "tr": "Atölye iyi gidiyor ve bir takım arkadaşın hemen şimdi paylaşmak istiyor. Gönderide ne yazmalı?"
+            },
+            "choices": [
+              {
+                "id": "live-location",
+                "text": {
+                  "en": "\"Live now at [school name], classroom 4B, until 5 pm, come and see us!\" with photos of the children",
+                  "tr": "\"Şu an [okul adı], 4B sınıfında, saat 17.00'ye kadar buradayız, gelin görün!\" ve çocukların fotoğrafları"
+                },
+                "next": "real-time"
+              },
+              {
+                "id": "after",
+                "text": {
+                  "en": "Wait until after the workshop, check the photos against the consent list, then post a thank-you to the school",
+                  "tr": "Atölye bitene kadar bekle, fotoğrafları onay listesiyle karşılaştır, sonra okula teşekkür eden bir gönderi paylaş"
+                },
+                "next": "safe"
+              }
+            ]
+          },
+          {
+            "id": "real-time",
+            "text": {
+              "en": "The post tells strangers exactly where a group of children is at that moment. FIRST's YPP Guide says not to share location or personal details publicly in real time; a mentor asks you to delete it.",
+              "tr": "Gönderi, bir grup çocuğun o anda tam olarak nerede olduğunu yabancılara söylüyor. FIRST'ün YPP rehberi konumun veya kişisel bilgilerin anlık olarak herkese açık paylaşılmamasını söyler; bir mentor gönderiyi silmeni istiyor."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "safe",
+            "text": {
+              "en": "The post goes out after the event with only consented photos and thanks the school. The teacher shares it with parents, and the school invites the team back next term.",
+              "tr": "Gönderi etkinlikten sonra yalnızca onaylı fotoğraflarla yayımlanıyor ve okula teşekkür ediyor. Öğretmen gönderiyi velilerle paylaşıyor ve okul takımı gelecek dönem yeniden davet ediyor."
+            },
+            "outcome": "success"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Taking better photos and video**\n\nThe tips below are general photography practice, not FIRST rules:\n\n- Show people doing something (wiring, testing, explaining), not just posing.\n- Get closer: fill the frame with the action instead of a whole room.\n- Check the background for clutter, private information on screens or people who did not agree to be filmed.\n- Keep the light source behind you, not behind the subject.\n- Hold the camera steady; record video in landscape (16:9) if it may be used later. The FIRST Impact Award video, for example, must be 16:9 (2027 season).\n\n**At competitions**: FIRST's Team Media Best Practices (Rev. Aug. 2026) recommend one Team Media pass per team. With it you may film from the Team Media Area during your own team's matches and in queuing while your team waits; you must not interact with the drive team during matches, and judging and volunteer areas are off limits.",
+        "tr": "**Daha iyi fotoğraf ve video çekmek**\n\nAşağıdaki ipuçları FIRST kuralı değil, genel fotoğrafçılık pratiğidir:\n\n- İnsanları poz verirken değil, bir şey yaparken göster (kablo bağlarken, test ederken, anlatırken).\n- Yaklaş: bütün odayı değil, kareyi eylemle doldur.\n- Arka planı kontrol et: dağınıklık, ekranlarda özel bilgiler ya da çekilmeyi kabul etmemiş kişiler var mı?\n- Işık kaynağı konunun değil, senin arkanda olsun.\n- Kamerayı sabit tut; video ileride kullanılabilecekse yatay (16:9) çek. Örneğin FIRST Impact Award videosu 16:9 olmalıdır (2027 sezonu).\n\n**Yarışmalarda**: FIRST'ün Team Media Best Practices belgesi (Rev. Ağustos 2026), takım başına bir Team Media kartı önerir. Bu kartla kendi takımının maçları sırasında Team Media Area'dan ve takımın sırada beklerken queuing alanından çekim yapabilirsin; maç sırasında sürüş ekibiyle etkileşime giremezsin, hakem ve gönüllü alanlarına giriş yoktur."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "team-media-access",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each place at a competition to the recommended Team Media access in FIRST's Team Media Best Practices (Rev. Aug. 2026).",
+          "tr": "Yarışmadaki her alanı, FIRST'ün Team Media Best Practices belgesinde (Rev. Ağustos 2026) önerilen Team Media erişimiyle eşleştir."
+        },
+        "explanation": {
+          "en": "The document recommends access to the Team Media Area just before, during and just after your own team's matches; to queuing while your team is in the queue; to the pits as long as you follow staff instructions and avoid overcrowding; and no access to judging areas. Events may adapt these recommendations, so follow the volunteers' directions.",
+          "tr": "Belge, Team Media Area'ya kendi takımının maçlarından hemen önce, maç sırasında ve hemen sonra; queuing alanına takımın sıradayken; pit alanına görevlilerin talimatlarına uyup kalabalık yaratmadığın sürece erişim önerir; hakem alanlarına ise erişim yoktur. Etkinlikler bu önerileri uyarlayabilir; gönüllülerin yönlendirmelerine uy."
+        },
+        "pairs": [
+          {
+            "id": "media-area",
+            "left": {
+              "en": "Team Media Area next to the field",
+              "tr": "Sahanın yanındaki Team Media Area"
+            },
+            "right": {
+              "en": "Around and during your own team's matches",
+              "tr": "Kendi takımının maçlarının öncesinde, sırasında ve sonrasında"
+            }
+          },
+          {
+            "id": "queue",
+            "left": {
+              "en": "Queuing area",
+              "tr": "Sıra bekleme (queuing) alanı"
+            },
+            "right": {
+              "en": "While your team is waiting in the queue",
+              "tr": "Takımın sırada beklerken"
+            }
+          },
+          {
+            "id": "pits",
+            "left": {
+              "en": "Pits",
+              "tr": "Pit alanı"
+            },
+            "right": {
+              "en": "Allowed if you follow staff instructions and do not cause crowding",
+              "tr": "Görevli talimatlarına uyar ve kalabalık yaratmazsan serbest"
+            }
+          },
+          {
+            "id": "judging",
+            "left": {
+              "en": "Judging areas",
+              "tr": "Hakem alanları"
+            },
+            "right": {
+              "en": "No access",
+              "tr": "Erişim yok"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Captions, alt text and music**\n\nA caption tells everyone what is happening and who did it. **[[concept:alt-text|Alt text]]** is read aloud by screen readers. The W3C Web Accessibility Initiative says it should convey the meaning of the image, usually in a short phrase or sentence. Most platforms let you add alt text when you upload a photo.\n\nMusic is the most common copyright problem in team videos. Songs are usually protected by copyright, and buying or streaming a song does not give you the right to put it in your own video. Use music you made yourself or music whose licence clearly allows your use, and keep the licence details (general copyright practice; laws differ by country). For the FIRST Impact Award video, FIRST's 2027 rules say no copyrighted music.",
+        "tr": "**Açıklamalar, alt text ve müzik**\n\nAçıklama (caption) herkese ne olduğunu ve kimin yaptığını söyler. **[[concept:alt-text|Alt text]]** ise ekran okuyucular tarafından sesli okunur. W3C Web Erişilebilirlik Girişimi, alt text'in görselin anlamını genellikle kısa bir ifade veya cümleyle aktarması gerektiğini söyler. Platformların çoğu fotoğraf yüklerken alt text eklemene izin verir.\n\nTakım videolarındaki en yaygın telif sorunu müziktir. Şarkılar genellikle telif hakkıyla korunur; bir şarkıyı satın almak veya dinlemek, onu kendi videona koyma hakkı vermez. Kendi yaptığın müziği ya da lisansı kullanımına açıkça izin veren müziği kullan ve lisans bilgilerini sakla (genel telif pratiği; yasalar ülkeden ülkeye değişir). FIRST Impact Award videosu için FIRST'ün 2027 kuralları telifli müzik kullanılmamasını söyler."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "best-alt-text",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A post announces that the team finished its first drivetrain. The photo shows two students testing the drivetrain on the workshop floor while a laptop shows the code. Which alt text is best?",
+          "tr": "Bir gönderi takımın ilk sürüş sistemini bitirdiğini duyuruyor. Fotoğrafta iki öğrenci atölye zemininde sürüş sistemini test ediyor, bir dizüstü bilgisayarda kod görünüyor. En iyi alt text hangisi?"
+        },
+        "explanation": {
+          "en": "Good alt text conveys what the image means for the post: who is doing what, and why it matters. It does not need to list every object, and it should not be empty for an image that carries the post's message.",
+          "tr": "İyi bir alt text, görselin gönderi için ne anlama geldiğini aktarır: kim ne yapıyor ve bu neden önemli. Her nesneyi saymasına gerek yoktur; gönderinin mesajını taşıyan bir görsel için de boş bırakılmamalıdır."
+        },
+        "hint": {
+          "en": "Imagine hearing only this text: would you understand the post?",
+          "tr": "Yalnızca bu metni duyduğunu düşün: gönderiyi anlar mıydın?"
+        },
+        "options": [
+          {
+            "id": "meaning",
+            "text": {
+              "en": "\"Two students drive the team's first finished drivetrain across the workshop floor during its first test.\"",
+              "tr": "\"İki öğrenci, takımın bitirdiği ilk sürüş sistemini ilk testinde atölye zemininde sürüyor.\""
+            }
+          },
+          {
+            "id": "filename",
+            "text": {
+              "en": "\"IMG_2041.jpg\"",
+              "tr": "\"IMG_2041.jpg\""
+            },
+            "feedback": {
+              "en": "A file name tells a screen reader user nothing about the picture.",
+              "tr": "Dosya adı, ekran okuyucu kullanan birine resim hakkında hiçbir şey söylemez."
+            }
+          },
+          {
+            "id": "hashtags",
+            "text": {
+              "en": "\"#robotics #FRC #engineering #team #build\"",
+              "tr": "\"#robotik #FRC #mühendislik #takım #yapım\""
+            },
+            "feedback": {
+              "en": "Hashtags help people find the post, but they do not describe the image.",
+              "tr": "Hashtag'ler gönderinin bulunmasına yardım eder ama görseli anlatmaz."
+            }
+          },
+          {
+            "id": "everything",
+            "text": {
+              "en": "\"Grey floor, two people, black wheels, aluminium tubes, a laptop with a blue screen, a red toolbox, a window, a chair…\"",
+              "tr": "\"Gri zemin, iki kişi, siyah tekerlekler, alüminyum profiller, mavi ekranlı bir dizüstü bilgisayar, kırmızı bir alet çantası, bir pencere, bir sandalye…\""
+            },
+            "feedback": {
+              "en": "Listing every object hides the point. W3C advises conveying the meaning, not every visual detail.",
+              "tr": "Her nesneyi saymak asıl noktayı gizler. W3C her görsel ayrıntıyı değil anlamı aktarmayı önerir."
+            }
+          }
+        ],
+        "correct": [
+          "meaning"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "music-rights",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "You are editing a 2-minute season highlight video. Which music choice is safest?",
+          "tr": "2 dakikalık bir sezon özeti videosu kurguluyorsun. Hangi müzik seçimi en güvenlidir?"
+        },
+        "explanation": {
+          "en": "Music you made yourself, or music whose licence clearly allows use in your video, is the safe choice; keep the licence details. Buying a track, crediting the artist or using a short clip does not by itself give you the right to publish it. (General copyright practice; laws differ by country. FIRST's 2027 Impact Award video rules forbid copyrighted music.)",
+          "tr": "Kendi yaptığın ya da lisansı videonda kullanıma açıkça izin veren müzik güvenli seçimdir; lisans bilgilerini sakla. Bir parçayı satın almak, sanatçıyı belirtmek veya kısa bir bölüm kullanmak tek başına onu yayımlama hakkı vermez. (Genel telif pratiği; yasalar ülkeye göre değişir. FIRST'ün 2027 Impact Award video kuralları telifli müziği yasaklar.)"
+        },
+        "options": [
+          {
+            "id": "licensed",
+            "text": {
+              "en": "A track whose licence clearly allows use in your video, or music a team member composed",
+              "tr": "Lisansı videonda kullanıma açıkça izin veren bir parça ya da bir takım üyesinin bestelediği müzik"
+            }
+          },
+          {
+            "id": "bought",
+            "text": {
+              "en": "A popular song the team bought on a music store",
+              "tr": "Takımın bir müzik mağazasından satın aldığı popüler bir şarkı"
+            },
+            "feedback": {
+              "en": "Buying a song lets you listen to it; it does not usually let you publish it in your own video.",
+              "tr": "Bir şarkıyı satın almak onu dinlemene izin verir; genellikle kendi videonda yayımlamana izin vermez."
+            }
+          },
+          {
+            "id": "credit",
+            "text": {
+              "en": "Any song, as long as the artist is credited in the description",
+              "tr": "Açıklamada sanatçı belirtildiği sürece herhangi bir şarkı"
+            },
+            "feedback": {
+              "en": "Credit is polite, but it is not permission. You still need the right to use the music.",
+              "tr": "Kaynak göstermek kibarlıktır ama izin değildir. Müziği kullanma hakkına yine de ihtiyacın var."
+            }
+          },
+          {
+            "id": "short",
+            "text": {
+              "en": "Any song, as long as you use less than 30 seconds",
+              "tr": "30 saniyeden kısa kullandığın sürece herhangi bir şarkı"
+            },
+            "feedback": {
+              "en": "There is no general \"30-second rule\"; short clips can still infringe copyright.",
+              "tr": "Genel bir \"30 saniye kuralı\" yoktur; kısa bölümler de telif hakkını ihlal edebilir."
+            }
+          }
+        ],
+        "correct": [
+          "licensed"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "photo-workflow",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the steps from taking a photo to publishing it in order.",
+          "tr": "Fotoğraf çekmekten yayımlamaya kadar olan adımları sıraya koy."
+        },
+        "explanation": {
+          "en": "Consent is checked before shooting, because you cannot un-photograph someone. After choosing the best shots you write the caption and alt text, a second person (for example a mentor) reviews the post, and only then does it go online. (General practice built on FIRST's YPP guidance.)",
+          "tr": "Onay çekimden önce kontrol edilir, çünkü bir kişiyi çektikten sonra geri alamazsın. En iyi kareleri seçtikten sonra açıklamayı ve alt text'i yazarsın, ikinci bir kişi (örneğin bir mentor) gönderiyi kontrol eder ve ancak ondan sonra gönderi yayımlanır. (FIRST'ün YPP rehberine dayanan genel pratik.)"
+        },
+        "items": [
+          {
+            "en": "Check who has consent and who must not appear",
+            "tr": "Kimin onayı olduğunu ve kimin görünmemesi gerektiğini kontrol et"
+          },
+          {
+            "en": "Take the photos",
+            "tr": "Fotoğrafları çek"
+          },
+          {
+            "en": "Choose the best shots and check backgrounds",
+            "tr": "En iyi kareleri seç ve arka planları kontrol et"
+          },
+          {
+            "en": "Write the caption and the alt text",
+            "tr": "Açıklamayı ve alt text'i yaz"
+          },
+          {
+            "en": "Have a second person review the post",
+            "tr": "Gönderiyi ikinci bir kişiye kontrol ettir"
+          },
+          {
+            "en": "Publish",
+            "tr": "Yayımla"
+          }
+        ]
+      }
+    }
+  ]
+}

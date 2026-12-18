@@ -1,0 +1,89 @@
+{
+  "slug": "media-and-documentation",
+  "title": {
+    "en": "Media and Documentation",
+    "tr": "Medya ve Belgeleme"
+  },
+  "description": {
+    "en": "Share your team's story online safely and keep the evidence that award judges look for.",
+    "tr": "Takımının hikâyesini internette güvenle paylaş ve ödül hakemlerinin aradığı kanıtları sakla."
+  },
+  "requires": [
+    "team-communication"
+  ],
+  "stages": [
+    {
+      "slug": "social-media",
+      "title": {
+        "en": "Social Media",
+        "tr": "Sosyal Medya"
+      },
+      "lessons": [
+        {
+          "slug": "social-media-plan",
+          "title": {
+            "en": "Planning Your Social Media",
+            "tr": "Sosyal Medya Planı"
+          },
+          "description": {
+            "en": "Goals, audiences, a content calendar and honest numbers.",
+            "tr": "Hedefler, kitleler, içerik takvimi ve dürüst sayılar."
+          }
+        },
+        {
+          "slug": "photos-and-video",
+          "title": {
+            "en": "Photos and Video",
+            "tr": "Fotoğraf ve Video"
+          },
+          "description": {
+            "en": "Consent, good shots, alt text and music rights.",
+            "tr": "Onay, iyi kareler, alternatif metin ve müzik hakları."
+          }
+        },
+        {
+          "slug": "writing-posts",
+          "title": {
+            "en": "Writing Posts",
+            "tr": "Gönderi Yazma"
+          },
+          "description": {
+            "en": "Clear posts, credit for sponsors and Gracious Professionalism online.",
+            "tr": "Net gönderiler, sponsorlara teşekkür ve internette Gracious Professionalism."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "documentation",
+      "title": {
+        "en": "Documenting Your Work",
+        "tr": "Çalışmanı Belgelemek"
+      },
+      "lessons": [
+        {
+          "slug": "collecting-evidence",
+          "title": {
+            "en": "Collecting Evidence",
+            "tr": "Kanıt Toplama"
+          },
+          "description": {
+            "en": "Record outreach and impact with dates, numbers and proof.",
+            "tr": "Outreach ve etkiyi tarih, sayı ve kanıtla kaydet."
+          }
+        },
+        {
+          "slug": "award-submissions",
+          "title": {
+            "en": "Award Submissions and Interviews",
+            "tr": "Ödül Başvuruları ve Mülakatlar"
+          },
+          "description": {
+            "en": "How FIRST award submissions and judges' interviews work this season.",
+            "tr": "Bu sezon FIRST ödül başvuruları ve hakem mülakatları nasıl işler."
+          }
+        }
+      ]
+    }
+  ]
+}

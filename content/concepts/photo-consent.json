@@ -1,0 +1,52 @@
+{
+  "slug": "photo-consent",
+  "track": "pr",
+  "title": {
+    "en": "Photo consent",
+    "tr": "Fotoğraf onayı"
+  },
+  "summary": {
+    "en": "Permission, normally from a parent or guardian for minors, to take and publish photos or videos of a person.",
+    "tr": "Bir kişinin fotoğraf veya videosunu çekmek ve yayımlamak için alınan izin; reşit olmayanlar için normalde veli veya vasiden alınır."
+  },
+  "detail": {
+    "en": "FIRST's Youth Protection Program (YPP) guidance says to obtain appropriate consent before posting photos or videos of youth participants. Its checklist for global partners lists obtaining parent or guardian consent for participation and media use.\n\nThe YPP Guide also says it supplements, but does not replace, local, state and national laws. What counts as valid consent therefore depends on where you are: US schools often use media release forms; in Türkiye, an image that identifies a person can be personal data under the Personal Data Protection Law (KVKK, No. 6698), and schools may have their own rules. Ask your mentor or school which form applies.\n\nAt events the YPP Guide adds: do not share location or personal details publicly in real time.",
+    "tr": "FIRST'ün Youth Protection Program (YPP, gençlerin korunması programı) rehberi, genç katılımcıların fotoğraf veya videolarını paylaşmadan önce uygun onay alınmasını söyler. Küresel ortaklar için kontrol listesinde de katılım ve medya kullanımı için veli veya vasi onayı alınması yer alır.\n\nYPP rehberi, yerel ve ulusal yasaları tamamladığını ama onların yerini almadığını da belirtir. Bu yüzden geçerli onayın ne olduğu bulunduğun yere göre değişir: ABD'deki okullar genellikle medya izin formları kullanır; Türkiye'de bir kişiyi tanınır kılan bir görüntü 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında kişisel veri sayılabilir ve okulların kendi kuralları olabilir. Hangi formun geçerli olduğunu mentoruna veya okuluna sor.\n\nYPP rehberi etkinlikler için şunu da ekler: konumunu veya kişisel bilgileri anlık olarak herkese açık paylaşma."
+  },
+  "usage": {
+    "en": "Teams collect consent forms at the start of the season, keep a list of members who must not appear in public posts, and check that list before posting. At outreach events with children, they agree with the organizer how photos are handled.",
+    "tr": "Takımlar onay formlarını sezon başında toplar, herkese açık gönderilerde görünmemesi gereken üyelerin listesini tutar ve paylaşmadan önce bu listeyi kontrol eder. Çocukların olduğu outreach etkinliklerinde fotoğrafların nasıl kullanılacağını organizatörle önceden konuşur."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "At a library workshop, a parent says their child must not appear online. The team photographs that table from behind, showing only hands and the robot, and posts nothing in which the child can be recognized.",
+        "tr": "Bir kütüphane atölyesinde bir veli çocuğunun internette görünmemesini istiyor. Takım o masayı arkadan, yalnızca elleri ve robotu gösterecek şekilde çekiyor ve çocuğun tanınabileceği hiçbir şey paylaşmıyor."
+      }
+    }
+  ],
+  "related": [
+    "alt-text",
+    "outreach",
+    "content-calendar"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/about/policy/FIRST-YPP-ProgramGuide.pdf",
+      "title": "FIRST Youth Protection Program Guide",
+      "version": "Last updated August 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/resource/ypp/ypp-guice_best-practices-for-online-communication-platforms-and-digital-interaction.pdf",
+      "title": "FIRST Youth Protection Program – Appendix D: Best Practices for Online Communication Platforms and Digital Interaction",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.kvkk.gov.tr/Icerik/6649/Personal-Data-Protection-Law",
+      "title": "Law No. 6698 on the Protection of Personal Data (KVKK), English translation",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

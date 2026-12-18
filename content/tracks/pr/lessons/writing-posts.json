@@ -1,0 +1,376 @@
+{
+  "slug": "writing-posts",
+  "sources": [
+    {
+      "url": "https://firstinspires.org/sites/default/files/uploads/resource_library/ftc/Guide%20-%20Team%20Social%20Media%20and%20Website.pdf",
+      "title": "Social Media and Website Guidelines (FIRST Tech Challenge)",
+      "version": "Last updated June 25, 2024",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/about/vision-and-mission",
+      "title": "FIRST Vision and Mission (Core Values, Gracious Professionalism)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/resource/ypp/ypp-guice_best-practices-for-online-communication-platforms-and-digital-interaction.pdf",
+      "title": "FIRST Youth Protection Program – Appendix D: Best Practices for Online Communication Platforms and Digital Interaction",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/about/policy/ip-policy-trademarks-copyrighted-materials-first-lego.pdf",
+      "title": "Policy on the Use of FIRST Trademarks and Copyrighted Materials",
+      "version": "Rev. 04/19/25",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Clear, specific, with one next step**\n\nA good post answers three questions quickly: what happened (or will happen), why it matters, and what the reader can do now. That last part is the **[[concept:call-to-action|call to action]]**: one specific request such as \"sign up by Friday\", \"come to our demo on Saturday at 14:00\" or \"read the build blog\".\n\nFIRST's social media guide for teams suggests engaging people by asking questions and inviting comments, and making it clear that the team is part of FIRST, pointing people to firstinspires.org to learn more.\n\nWriting tips (general communication practice): put the key fact in the first line, use concrete numbers and names instead of \"amazing\" or \"huge\", and write for someone who has never heard of FRC.",
+        "tr": "**Net, somut ve tek bir sonraki adımla**\n\nİyi bir gönderi üç soruyu hızla yanıtlar: ne oldu (ya da ne olacak), neden önemli ve okuyucu şimdi ne yapabilir. Bu son bölüm **[[concept:call-to-action|harekete geçirme çağrısıdır]]**: \"cumaya kadar kaydol\", \"cumartesi 14.00'teki gösterimize gel\" ya da \"yapım blogumuzu oku\" gibi tek ve belirli bir istek.\n\nFIRST'ün takımlar için sosyal medya rehberi, insanları soru sorarak ve yorum yapmaya davet ederek etkileşime sokmayı ve takımın FIRST'ün bir parçası olduğunu açıkça belirtip daha fazlası için firstinspires.org'a yönlendirmeyi önerir.\n\nYazım ipuçları (genel iletişim pratiği): en önemli bilgiyi ilk satıra koy, \"muhteşem\" veya \"devasa\" yerine somut sayılar ve isimler kullan ve FRC'yi hiç duymamış biri için yaz."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "clearest-post",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your team is recruiting new members. Which post is most likely to get new students to the info session?",
+          "tr": "Takımın yeni üye arıyor. Hangi gönderi yeni öğrencileri tanıtım toplantısına getirme olasılığı en yüksek olandır?"
+        },
+        "explanation": {
+          "en": "The best post states what, when and where in the first line, says who can join, and ends with one clear call to action. The others are either vague, missing practical details or written for people who already know the team.",
+          "tr": "En iyi gönderi ne, ne zaman ve nerede sorularını ilk satırda yanıtlar, kimin katılabileceğini söyler ve tek, net bir harekete geçirme çağrısıyla biter. Diğerleri ya belirsiz, ya pratik ayrıntılardan yoksun ya da takımı zaten tanıyanlar için yazılmış."
+        },
+        "hint": {
+          "en": "Could a new student act on the post without asking anyone?",
+          "tr": "Yeni bir öğrenci kimseye sormadan gönderiye göre hareket edebilir mi?"
+        },
+        "options": [
+          {
+            "id": "specific",
+            "text": {
+              "en": "\"Want to build a 50 kg robot? Info session Thursday 16:00, Room B12. No experience needed: we need coders, builders, designers and writers. Sign up with the link in our bio.\"",
+              "tr": "\"50 kg'lık bir robot yapmak ister misin? Tanıtım toplantısı perşembe 16.00, B12 salonu. Deneyim gerekmez: yazılımcı, yapımcı, tasarımcı ve yazar arıyoruz. Profilimizdeki bağlantıdan kaydol.\""
+            }
+          },
+          {
+            "id": "vague",
+            "text": {
+              "en": "\"Big things are coming!!! Stay tuned 🔥🔥🔥\"",
+              "tr": "\"Büyük şeyler geliyor!!! Takipte kalın 🔥🔥🔥\""
+            },
+            "feedback": {
+              "en": "Exciting, but nobody knows what is happening, when, or what to do.",
+              "tr": "Heyecan verici ama kimse ne olduğunu, ne zaman olduğunu ya da ne yapması gerektiğini bilmiyor."
+            }
+          },
+          {
+            "id": "jargon",
+            "text": {
+              "en": "\"Recruiting for mech, CAD, prog and scouting before kickoff. DM a lead.\"",
+              "tr": "\"Kickoff öncesi mech, CAD, prog ve scouting için alım var. Bir lidere DM atın.\""
+            },
+            "feedback": {
+              "en": "Full of team jargon and missing the time and place. It also sends students to private messages instead of an open sign-up.",
+              "tr": "Takım jargonuyla dolu ve zaman ile yer eksik. Ayrıca öğrencileri açık bir kayıt yerine özel mesaja yönlendiriyor."
+            }
+          },
+          {
+            "id": "history",
+            "text": {
+              "en": "\"Our team was founded in 2012 and has attended many events in several countries. We are proud of our history.\"",
+              "tr": "\"Takımımız 2012'de kuruldu ve birçok ülkede pek çok etkinliğe katıldı. Tarihimizle gurur duyuyoruz.\""
+            },
+            "feedback": {
+              "en": "Nice background, but there is no invitation and no next step.",
+              "tr": "Güzel bir geçmiş bilgisi ama ne bir davet ne de bir sonraki adım var."
+            }
+          }
+        ],
+        "correct": [
+          "specific"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "build-a-post",
+        "type": "fill-blanks",
+        "prompt": {
+          "en": "Complete the post about an upcoming outreach demo.",
+          "tr": "Yaklaşan outreach gösterisiyle ilgili gönderiyi tamamla."
+        },
+        "explanation": {
+          "en": "The first line says what and when, the second gives the place and who it is for, the sponsor is credited with their account tagged, and the post ends with a single concrete call to action.",
+          "tr": "İlk satır ne ve ne zaman olduğunu söyler, ikincisi yeri ve kimin için olduğunu verir, sponsor hesabı etiketlenerek anılır ve gönderi tek, somut bir harekete geçirme çağrısıyla biter."
+        },
+        "text": {
+          "en": "Robot demo this {{when}}! Find us at {{where}}, with hands-on driving for ages 8–14. Thanks to {{sponsor}} for the parts that made our robot possible. {{cta}}",
+          "tr": "Bu {{when}} robot gösterisi! Bizi {{where}} bul; 8–14 yaş için robotu sürme fırsatı var. Robotumuzu mümkün kılan parçalar için {{sponsor}} teşekkürler. {{cta}}"
+        },
+        "bank": [
+          {
+            "id": "saturday",
+            "text": {
+              "en": "Saturday 11:00–14:00",
+              "tr": "cumartesi 11.00–14.00"
+            }
+          },
+          {
+            "id": "soon",
+            "text": {
+              "en": "sometime soon",
+              "tr": "yakında bir ara"
+            }
+          },
+          {
+            "id": "library",
+            "text": {
+              "en": "the city library, ground floor",
+              "tr": "şehir kütüphanesinin zemin katında"
+            }
+          },
+          {
+            "id": "around",
+            "text": {
+              "en": "somewhere around town",
+              "tr": "şehirde bir yerde"
+            }
+          },
+          {
+            "id": "tagged",
+            "text": {
+              "en": "@AcmeMetal (our sponsor)",
+              "tr": "sponsorumuz @AcmeMetal'e"
+            }
+          },
+          {
+            "id": "everyone",
+            "text": {
+              "en": "everyone who helped",
+              "tr": "yardım eden herkese"
+            }
+          },
+          {
+            "id": "rsvp",
+            "text": {
+              "en": "Bring a friend and reply with how many are coming!",
+              "tr": "Bir arkadaşını getir ve kaç kişi geleceğinizi yorumlara yaz!"
+            }
+          },
+          {
+            "id": "follow-all",
+            "text": {
+              "en": "Like, share, follow, subscribe and tell everyone!!!",
+              "tr": "Beğen, paylaş, takip et, abone ol ve herkese anlat!!!"
+            }
+          }
+        ],
+        "blanks": {
+          "when": [
+            "saturday"
+          ],
+          "where": [
+            "library"
+          ],
+          "sponsor": [
+            "tagged"
+          ],
+          "cta": [
+            "rsvp"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Crediting sponsors and partners**\n\nFIRST's Fundraising Guide lists sponsor logos and shout-outs on social media as a common sponsor benefit and recommends including website links and tagging the sponsor's accounts in online shout-outs. It also advises telling sponsors what their support made possible. A specific thank-you (\"the aluminium from X became our new intake\") is worth more than a generic \"thanks to all our sponsors\". Check with the sponsor before using their logo, and use the version they give you.\n\nFIRST's trademark policy says a sponsor may show it supports your team using FIRST's name and logo, with your team's permission, to identify itself as a supporter; it may not use them to sell its products.\n\n**[[concept:gracious-professionalism|Gracious Professionalism]] online**\n\nFIRST's Youth Protection guidance asks everyone to follow the FIRST Code of Conduct online as they would in person. When posting about FIRST:\n\n- do not post content that could cause harm, distress or embarrassment, or defamatory content;\n- do not share unnecessary personal information about yourself or others;\n- do not post confidential or internal FIRST information;\n- do not present yourself as speaking for FIRST unless authorized;\n- do not harass, bully or intimidate anyone.",
+        "tr": "**Sponsorlara ve ortaklara teşekkür etmek**\n\nFIRST'ün Fundraising Guide'ı sosyal medyada sponsor logolarını ve teşekkür paylaşımlarını yaygın bir sponsor avantajı olarak sayar ve internetteki teşekkürlerde web sitesi bağlantılarını eklemeyi ve sponsorun hesaplarını etiketlemeyi önerir. Ayrıca sponsorlara desteklerinin neyi mümkün kıldığını anlatmayı tavsiye eder. Somut bir teşekkür (\"X'in verdiği alüminyum yeni intake'imiz oldu\"), genel bir \"bütün sponsorlarımıza teşekkürler\"den daha değerlidir. Sponsorun logosunu kullanmadan önce ona sor ve sana verdiği sürümü kullan.\n\nFIRST'ün marka politikasına göre bir sponsor, takımın izniyle, takımınızı desteklediğini göstermek için FIRST'ün adını ve logosunu kullanabilir; ama bunları ürünlerini satmak için kullanamaz.\n\n**İnternette [[concept:gracious-professionalism|Gracious Professionalism]]**\n\nFIRST'ün Youth Protection rehberi herkesten FIRST Code of Conduct'a (davranış kuralları) yüz yüze olduğu gibi internette de uymasını ister. FIRST ile ilgili paylaşım yaparken:\n\n- zarar, üzüntü veya utanç yaratabilecek ya da karalayıcı içerik paylaşma;\n- kendin veya başkaları hakkında gereksiz kişisel bilgi paylaşma;\n- gizli veya FIRST'e ait iç bilgileri paylaşma;\n- yetkin yoksa FIRST adına konuşuyormuş gibi davranma;\n- kimseyi taciz etme, zorbalık yapma veya korkutma."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "rival-meme",
+        "type": "scenario",
+        "prompt": {
+          "en": "At a district event, another team's robot tips over and loses the match that would have knocked your alliance out. A teammate has already made a funny meme of the moment for your team account.",
+          "tr": "Bir district yarışmasında başka bir takımın robotu devriliyor ve ittifakınızı elemeye yetecek maçı kaybediyor. Bir takım arkadaşın, takım hesabı için o anın komik bir mim'ini (meme) çoktan hazırlamış."
+        },
+        "explanation": {
+          "en": "Gracious Professionalism means valuing others and respecting individuals and the community, and FIRST's Youth Protection guidance asks you not to post content that could cause embarrassment or harass anyone. Mocking another team publicly damages your brand and your reputation with judges, sponsors and future alliance partners; offering help shows the opposite.",
+          "tr": "Gracious Professionalism, başkalarına değer vermek ve bireylere ve topluluğa saygı göstermek demektir; FIRST'ün Youth Protection rehberi de utanç yaratabilecek veya birini taciz eden içerik paylaşılmamasını ister. Başka bir takımla herkesin önünde dalga geçmek markana ve hakemler, sponsorlar ve gelecekteki ittifak ortakları gözündeki itibarına zarar verir; yardım teklif etmek ise tam tersini gösterir."
+        },
+        "hint": {
+          "en": "How would you feel if it were your robot?",
+          "tr": "O senin robotun olsaydı ne hissederdin?"
+        },
+        "start": "meme",
+        "nodes": [
+          {
+            "id": "meme",
+            "text": {
+              "en": "What do you do with the meme?",
+              "tr": "Mim'i ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "post",
+                "text": {
+                  "en": "Post it; everyone at the event saw it anyway",
+                  "tr": "Paylaş; etkinlikteki herkes zaten gördü"
+                },
+                "next": "backlash"
+              },
+              {
+                "id": "skip",
+                "text": {
+                  "en": "Don't post it, and suggest a different post about the match",
+                  "tr": "Paylaşma ve maç hakkında başka bir gönderi öner"
+                },
+                "next": "alternative"
+              }
+            ]
+          },
+          {
+            "id": "backlash",
+            "text": {
+              "en": "The other team's students see it and feel humiliated; their mentor messages your coach. Other teams screenshot it. Your account now looks unkind, exactly the opposite of Gracious Professionalism, and your coach asks you to delete it and apologize.",
+              "tr": "Diğer takımın öğrencileri gönderiyi görüyor ve aşağılanmış hissediyor; mentorları koçunuza mesaj atıyor. Başka takımlar ekran görüntüsü alıyor. Hesabınız artık kaba görünüyor, Gracious Professionalism'in tam tersi; koçunuz gönderiyi silmenizi ve özür dilemenizi istiyor."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "alternative",
+            "text": {
+              "en": "Which post do you suggest instead?",
+              "tr": "Bunun yerine hangi gönderiyi önerirsin?"
+            },
+            "choices": [
+              {
+                "id": "help",
+                "text": {
+                  "en": "\"Tough match! Our pit has spare bumper bolts if anyone needs them. On to the next one.\" and an offer of help to that team in person",
+                  "tr": "\"Zorlu bir maçtı! İhtiyacı olan olursa pit alanımızda yedek bumper cıvataları var. Sıradakine bakalım.\" ve o takıma yüz yüze yardım teklifi"
+                },
+                "next": "gp"
+              },
+              {
+                "id": "vague-dig",
+                "text": {
+                  "en": "\"Some teams should really learn to build a stable robot 👀\"",
+                  "tr": "\"Bazı takımlar gerçekten dengeli robot yapmayı öğrenmeli 👀\""
+                },
+                "next": "subtweet"
+              }
+            ]
+          },
+          {
+            "id": "gp",
+            "text": {
+              "en": "The other team thanks you in their own post, and a judge mentions seeing your team help others. This is Gracious Professionalism in public: it builds your reputation with teams, judges and sponsors.",
+              "tr": "Diğer takım kendi gönderisinde size teşekkür ediyor ve bir hakem takımınızın başkalarına yardım ettiğini gördüğünü söylüyor. Bu, herkesin önünde Gracious Professionalism'dir: takımlar, hakemler ve sponsorlar nezdinde itibarını güçlendirir."
+            },
+            "outcome": "success"
+          },
+          {
+            "id": "subtweet",
+            "text": {
+              "en": "Everyone knows which team you mean. Not naming them does not make the post kind; it still mocks them in public and causes the same embarrassment as the meme.",
+              "tr": "Herkes hangi takımı kastettiğini biliyor. İsim vermemek gönderiyi nazik yapmaz; yine herkesin önünde onlarla dalga geçer ve mim'le aynı utancı yaratır."
+            },
+            "outcome": "failure"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "do-not-post",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which of these should NOT go on the team account? Select all that apply.",
+          "tr": "Bunlardan hangileri takım hesabında paylaşılmamalı? Uygun olanların hepsini seç."
+        },
+        "explanation": {
+          "en": "FIRST's Youth Protection guidance asks teams not to share unnecessary personal information, not to post confidential or internal FIRST information, and not to present themselves as speaking for FIRST unless authorized. A thank-you post for a sponsor with their account tagged is exactly what FIRST's Fundraising Guide recommends.",
+          "tr": "FIRST'ün Youth Protection rehberi takımlardan gereksiz kişisel bilgi paylaşmamalarını, gizli veya FIRST'e ait iç bilgileri paylaşmamalarını ve yetkileri yoksa FIRST adına konuşuyormuş gibi davranmamalarını ister. Sponsorun hesabını etiketleyen bir teşekkür gönderisi ise FIRST'ün Fundraising Guide'ının tam olarak önerdiği şeydir."
+        },
+        "hint": {
+          "en": "Three of the four are problems.",
+          "tr": "Dördünden üçü sorunlu."
+        },
+        "options": [
+          {
+            "id": "phone",
+            "text": {
+              "en": "A photo of the team contact sheet with members' phone numbers and home addresses",
+              "tr": "Üyelerin telefon numaralarının ve ev adreslerinin göründüğü takım iletişim listesinin fotoğrafı"
+            }
+          },
+          {
+            "id": "official",
+            "text": {
+              "en": "\"Official FIRST announcement: next season's game will use balls\" based on a rumour",
+              "tr": "Bir söylentiye dayanarak \"Resmî FIRST duyurusu: gelecek sezonun oyununda top kullanılacak\""
+            }
+          },
+          {
+            "id": "internal",
+            "text": {
+              "en": "A screenshot of a confidential volunteer briefing a parent received from event staff",
+              "tr": "Bir velinin etkinlik görevlilerinden aldığı gizli gönüllü bilgilendirmesinin ekran görüntüsü"
+            }
+          },
+          {
+            "id": "thanks",
+            "text": {
+              "en": "A thank-you post tagging a sponsor and showing the part their donation paid for",
+              "tr": "Bir sponsoru etiketleyen ve bağışının karşıladığı parçayı gösteren teşekkür gönderisi"
+            },
+            "feedback": {
+              "en": "This one is good practice: the Fundraising Guide recommends tagged shout-outs and showing sponsors what their support made possible.",
+              "tr": "Bu iyi bir uygulamadır: Fundraising Guide etiketli teşekkürleri ve sponsorlara desteklerinin neyi mümkün kıldığını göstermeyi önerir."
+            }
+          }
+        ],
+        "correct": [
+          "phone",
+          "official",
+          "internal"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "possessive-mark",
+        "type": "true-false",
+        "prompt": {
+          "en": "The caption \"Can't wait for FIRST's new game reveal!\" follows FIRST's trademark rules.",
+          "tr": "\"FIRST's new game reveal için sabırsızlanıyoruz!\" açıklaması FIRST'ün marka kurallarına uyar."
+        },
+        "explanation": {
+          "en": "False. FIRST's trademark policy says never to use the marks in plural or possessive form, such as \"FIRST's\". Rewrite it, for example: \"Can't wait for the new FIRST Robotics Competition game reveal!\"",
+          "tr": "Yanlış. FIRST'ün marka politikası işaretlerin çoğul veya iyelik biçiminde (\"FIRST's\" gibi) kullanılmamasını söyler. Örneğin şöyle yeniden yaz: \"Yeni FIRST Robotics Competition oyun tanıtımı için sabırsızlanıyoruz!\""
+        },
+        "answer": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+{
+  "slug": "social-media-plan",
+  "sources": [
+    {
+      "url": "https://firstinspires.org/sites/default/files/uploads/resource_library/ftc/Guide%20-%20Team%20Social%20Media%20and%20Website.pdf",
+      "title": "Social Media and Website Guidelines (FIRST Tech Challenge; principles also used here for FRC)",
+      "version": "Last updated June 25, 2024",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/events/pg-team-media.pdf",
+      "title": "Team Media Best Practices – FIRST Robotics Competition",
+      "version": "Rev. Aug. 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/about/policy/first-brand-guidelines.pdf",
+      "title": "FIRST Branding & Design Guidelines",
+      "version": "As of May 8, 2020",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/about/policy/ip-policy-trademarks-copyrighted-materials-first-lego.pdf",
+      "title": "Policy on the Use of FIRST Trademarks and Copyrighted Materials",
+      "version": "Rev. 04/19/25",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/resource/ypp/ypp-guice_best-practices-for-online-communication-platforms-and-digital-interaction.pdf",
+      "title": "FIRST Youth Protection Program – Appendix D: Best Practices for Online Communication Platforms and Digital Interaction",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/fia-definitions.pdf",
+      "title": "FIRST Impact Award Definitions (Reach)",
+      "version": "Rev. Aug. 2026 (2027 season)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Start with why, and for whom**\n\nFIRST's Team Media Best Practices (Rev. Aug. 2026) explains why team media matters: it helps you win support from your community and sponsors, it feeds award submissions such as the **[[concept:first-impact-award|FIRST Impact Award]]**, and it keeps a record of your team's history.\n\nFIRST's social media guide for teams (written for FIRST Tech Challenge, but the advice fits any FIRST team) says to answer a few questions before opening an account:\n\n1. **Why?** To share information, spread FIRST in your community, thank sponsors, connect with alumni, teach robotics?\n2. **For whom?** The public, students at your school, parents, sponsors, other teams? Find out which platform that audience uses most and start there.\n3. **How much can we keep up?** Bigger is not always better; most social media works best with a regular presence.\n4. **What tone?** Professional or playful, pick one so your audience knows what to expect. Your online voice is part of your **[[concept:team-brand|team brand]]**.",
+        "tr": "**Önce neden ve kimin için**\n\nFIRST'ün Team Media Best Practices belgesi (Rev. Ağustos 2026), takım medyasının neden önemli olduğunu açıklar: çevrenden ve sponsorlardan destek almanı kolaylaştırır, **[[concept:first-impact-award|FIRST Impact Award]]** gibi ödül başvurularını besler ve takımının tarihini kayıt altına alır.\n\nFIRST'ün takımlar için sosyal medya rehberi (FIRST Tech Challenge için yazılmış ama tavsiyeler her FIRST takımına uyar), hesap açmadan önce birkaç soruyu yanıtlamanı önerir:\n\n1. **Neden?** Bilgi paylaşmak, FIRST'ü çevrende yaymak, sponsorlara teşekkür etmek, mezunlarla bağ kurmak, robotik öğretmek?\n2. **Kimin için?** Genel halk, okulundaki öğrenciler, veliler, sponsorlar, diğer takımlar? Bu kitlenin en çok hangi platformu kullandığını öğren ve oradan başla.\n3. **Ne kadarını sürdürebiliriz?** Daha büyük her zaman daha iyi değildir; sosyal medyanın çoğu düzenli bir varlıkla en iyi sonucu verir.\n4. **Hangi ton?** Profesyonel ya da eğlenceli; birini seç ki kitlen ne bekleyeceğini bilsin. İnternetteki sesin de **[[concept:team-brand|takım markanın]]** bir parçasıdır."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "first-question",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your team wants to \"be more active on social media\". What should you decide first?",
+          "tr": "Takımın \"sosyal medyada daha aktif olmak\" istiyor. İlk olarak neye karar vermelisiniz?"
+        },
+        "explanation": {
+          "en": "FIRST's social media guide starts with purpose and audience: why you want an online presence and who you want to reach. Platform, frequency and design follow from those answers.",
+          "tr": "FIRST'ün sosyal medya rehberi amaç ve kitleyle başlar: neden internette var olmak istediğin ve kime ulaşmak istediğin. Platform, sıklık ve tasarım bu yanıtlardan çıkar."
+        },
+        "hint": {
+          "en": "Which answer would change all the other decisions?",
+          "tr": "Hangi yanıt diğer bütün kararları değiştirir?"
+        },
+        "options": [
+          {
+            "id": "goal",
+            "text": {
+              "en": "What we want to achieve online and which audience we want to reach",
+              "tr": "İnternette neyi başarmak istediğimiz ve hangi kitleye ulaşmak istediğimiz"
+            }
+          },
+          {
+            "id": "all",
+            "text": {
+              "en": "Opening accounts on every platform at once so no one misses us",
+              "tr": "Kimse kaçırmasın diye aynı anda bütün platformlarda hesap açmak"
+            },
+            "feedback": {
+              "en": "FIRST's guide warns that bigger is not always better: too many accounts at once usually means none of them is kept up.",
+              "tr": "FIRST'ün rehberi daha büyüğün her zaman daha iyi olmadığını hatırlatır: aynı anda çok fazla hesap genellikle hiçbirinin düzenli tutulamaması demektir."
+            }
+          },
+          {
+            "id": "logo",
+            "text": {
+              "en": "A new profile picture and banner",
+              "tr": "Yeni bir profil fotoğrafı ve kapak görseli"
+            },
+            "feedback": {
+              "en": "Visuals matter, but they cannot be designed well before you know who you are talking to and why.",
+              "tr": "Görseller önemlidir ama kiminle ve neden konuştuğunu bilmeden iyi tasarlanamaz."
+            }
+          },
+          {
+            "id": "daily",
+            "text": {
+              "en": "Posting every day from tomorrow",
+              "tr": "Yarından itibaren her gün paylaşım yapmak"
+            },
+            "feedback": {
+              "en": "A pace you cannot keep up backfires: the guide notes that dropping from daily to monthly posts makes your posts get lost.",
+              "tr": "Sürdüremeyeceğin bir tempo ters teper: rehber, günlük paylaşımdan aylık paylaşıma düşmenin gönderilerinin kaybolmasına yol açtığını belirtir."
+            }
+          }
+        ],
+        "correct": [
+          "goal"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "platform-fit",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each goal to the channel FIRST's social media guide describes as a good fit for it.",
+          "tr": "Her hedefi, FIRST'ün sosyal medya rehberinin ona uygun gördüğü kanalla eşleştir."
+        },
+        "explanation": {
+          "en": "The guide describes a website as the place for information that rarely changes (update it a few times a year), Instagram as a visual platform for photos, multi-photo stories and Stories features, YouTube for video content (best paired with a platform you update often), and a blog for detailed posts of about 300–500 words.",
+          "tr": "Rehber web sitesini nadiren değişen bilgilerin yeri olarak tanımlar (yılda birkaç kez güncellenir); Instagram'ı fotoğraflar, çoklu fotoğraflı hikâyeler ve Stories özellikleri için görsel bir platform; YouTube'u video içerikleri için (sık güncellenen bir platformla birlikte en iyi sonucu verir); blogu ise yaklaşık 300–500 kelimelik ayrıntılı yazılar için."
+        },
+        "pairs": [
+          {
+            "id": "website",
+            "left": {
+              "en": "How to join the team and how to contact you",
+              "tr": "Takıma nasıl katılınacağı ve sizinle nasıl iletişim kurulacağı"
+            },
+            "right": {
+              "en": "Website",
+              "tr": "Web sitesi"
+            }
+          },
+          {
+            "id": "instagram",
+            "left": {
+              "en": "Weekly photos of the robot taking shape",
+              "tr": "Robotun şekillenişini gösteren haftalık fotoğraflar"
+            },
+            "right": {
+              "en": "Instagram",
+              "tr": "Instagram"
+            }
+          },
+          {
+            "id": "youtube",
+            "left": {
+              "en": "A 10-minute tutorial on wiring a robot",
+              "tr": "Robot kablolaması üzerine 10 dakikalık bir eğitim videosu"
+            },
+            "right": {
+              "en": "YouTube",
+              "tr": "YouTube"
+            }
+          },
+          {
+            "id": "blog",
+            "left": {
+              "en": "A detailed write-up of how the team chose its drivetrain",
+              "tr": "Takımın sürüş sistemini nasıl seçtiğini anlatan ayrıntılı bir yazı"
+            },
+            "right": {
+              "en": "Blog",
+              "tr": "Blog"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**A content calendar keeps you regular**\n\nFIRST's guide says to stick with your plan: if you post daily and then drop to once a month, your posts get lost and reach fewer people. A **[[concept:content-calendar|content calendar]]** turns that advice into a weekly plan. Fill in fixed dates first (events, outreach days, sponsor visits), then regular posts such as build updates, and give every post an owner. The calendar format is general communication practice, not a FIRST rule.\n\n**Using FIRST's name and logos**\n\nFIRST's Branding & Design Guidelines allow registered teams to use FIRST logos on social media, videos and websites related to the current season, as long as the team name or number appears with them. Do not alter, animate or distort the logos, and follow the **[[concept:first-wordmark|FIRST word mark]]** rules in captions. FIRST's Youth Protection guidance adds: do not present yourself as speaking on behalf of FIRST unless you are authorized.",
+        "tr": "**İçerik takvimi seni düzenli tutar**\n\nFIRST'ün rehberi planına sadık kalmanı söyler: her gün paylaşıp sonra ayda bire düşersen gönderilerin kaybolur ve daha az kişiye ulaşır. **[[concept:content-calendar|İçerik takvimi]]** bu tavsiyeyi haftalık bir plana dönüştürür. Önce sabit tarihleri (yarışmalar, outreach günleri, sponsor ziyaretleri), sonra yapım güncellemeleri gibi düzenli gönderileri yaz ve her gönderiye bir sorumlu ata. Takvim biçimi bir FIRST kuralı değil, genel iletişim pratiğidir.\n\n**FIRST'ün adını ve logolarını kullanmak**\n\nFIRST'ün Branding & Design Guidelines belgesi, kayıtlı takımların mevcut sezonla ilgili sosyal medya, video ve web sitelerinde FIRST logolarını kullanmasına, takım adı veya numarası yanında yer aldığı sürece izin verir. Logoları değiştirme, hareketlendirme (animasyon) veya bozma; açıklamalarda da **[[concept:first-wordmark|FIRST yazımı]]** kurallarına uy. FIRST'ün Youth Protection rehberi şunu ekler: yetkin yoksa FIRST adına konuşuyormuş gibi davranma."
+      },
+      "image": {
+        "file": "social-media-plan-content-calendar.svg",
+        "alt": {
+          "en": "A four-week calendar grid with seven day columns. Blue circles (build updates) appear twice a week, and once in the event week. Green squares (sponsor thanks) appear in week 1 and on the first day after the event. Orange triangles mark two outreach days. Red stars mark a pre-event post on day 4 of week 3 and the event itself on days 6 and 7, which are outlined in red. The grid shows fixed dates entered first and regular posts spread evenly around them.",
+          "tr": "Yedi gün sütunu olan dört haftalık bir takvim tablosu. Mavi daireler (yapım güncellemeleri) haftada iki kez, yarışma haftasında bir kez yer alıyor. Yeşil kareler (sponsor teşekkürü) 1. haftada ve yarışmadan sonraki ilk günde. Turuncu üçgenler iki outreach gününü gösteriyor. Kırmızı yıldızlar 3. haftanın 4. günündeki yarışma öncesi gönderiyi ve kırmızı çerçeveli 6. ve 7. günlerdeki yarışmanın kendisini gösteriyor. Tablo, önce sabit tarihlerin yazıldığını ve düzenli gönderilerin bunların çevresine eşit dağıtıldığını gösteriyor."
+        },
+        "caption": {
+          "en": "Example content calendar: rows are weeks, columns are days. Circle = build update, square = sponsor thanks, triangle = outreach, star = event.",
+          "tr": "Örnek içerik takvimi: satırlar haftalar, sütunlar günler. Daire = yapım güncellemesi, kare = sponsor teşekkürü, üçgen = outreach, yıldız = yarışma."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "calendar-steps",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the steps of building a team content calendar in a sensible order.",
+          "tr": "Bir takım içerik takvimi oluşturma adımlarını mantıklı bir sıraya koy."
+        },
+        "explanation": {
+          "en": "Goals and audience decide the platforms; a realistic frequency comes from the time you have; fixed dates go into the calendar before regular posts; every post needs an owner; and reviewing the numbers afterwards tells you what to change. (General communication practice built on FIRST's social media guide.)",
+          "tr": "Hedefler ve kitle platformları belirler; gerçekçi sıklık elindeki zamandan çıkar; sabit tarihler düzenli gönderilerden önce takvime girer; her gönderinin bir sorumlusu olmalı; sonradan sayılara bakmak neyi değiştireceğini gösterir. (FIRST'ün sosyal medya rehberine dayanan genel iletişim pratiği.)"
+        },
+        "hint": {
+          "en": "You cannot measure results before anything is posted.",
+          "tr": "Hiçbir şey paylaşılmadan sonuçları ölçemezsin."
+        },
+        "items": [
+          {
+            "en": "Agree on goals and the audience for each one",
+            "tr": "Hedeflerde ve her hedefin kitlesinde anlaş"
+          },
+          {
+            "en": "Choose the platforms that audience actually uses",
+            "tr": "Bu kitlenin gerçekten kullandığı platformları seç"
+          },
+          {
+            "en": "Decide a posting frequency the team can keep up",
+            "tr": "Takımın sürdürebileceği bir paylaşım sıklığına karar ver"
+          },
+          {
+            "en": "Enter fixed dates (events, outreach, sponsor visits), then regular posts",
+            "tr": "Önce sabit tarihleri (yarışmalar, outreach, sponsor ziyaretleri), sonra düzenli gönderileri yaz"
+          },
+          {
+            "en": "Assign who prepares and who approves each post",
+            "tr": "Her gönderiyi kimin hazırlayıp kimin onaylayacağını belirle"
+          },
+          {
+            "en": "Review the analytics each month and adjust the plan",
+            "tr": "Her ay analizleri incele ve planı güncelle"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "logo-animation",
+        "type": "true-false",
+        "prompt": {
+          "en": "For the team's season intro video, it is fine to animate the FIRST logo spinning into the team's own logo, as long as the team number is shown.",
+          "tr": "Takımın sezon tanıtım videosunda, takım numarası gösterildiği sürece FIRST logosunu dönerek takımın kendi logosuna dönüşecek şekilde hareketlendirmek uygundur."
+        },
+        "explanation": {
+          "en": "False. Showing the team name or number makes it allowed to use the FIRST logo in a video, but FIRST's Branding & Design Guidelines also say the marks must not be altered, animated or distorted, or combined with other symbols or designs.",
+          "tr": "Yanlış. Takım adı veya numarasının görünmesi FIRST logosunu videoda kullanmayı mümkün kılar; ama FIRST'ün Branding & Design Guidelines belgesi logoların değiştirilmemesini, hareketlendirilmemesini, bozulmamasını ve başka sembol veya tasarımlarla birleştirilmemesini de şart koşar."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Measuring honestly**\n\nFIRST's guide says to use your analytics to check your goals and to adjust frequency or posting time if the numbers are low. Look at **[[concept:engagement-metrics|engagement]]** (likes, comments, shares, clicks), not just followers.\n\nWhen numbers go into sponsor reports or award documents, count carefully. FIRST's Impact Award Definitions (2027 season) say that not every post is seen by all followers: a post to 1,000 followers with 500 people who engaged with it has **Reached 500 people**. The Definitions also ask teams not to embellish numbers and to estimate on the low end when in doubt.",
+        "tr": "**Dürüstçe ölçmek**\n\nFIRST'ün rehberi hedeflerini kontrol etmek için analizleri kullanmanı ve sayılar düşükse sıklığı veya paylaşım saatini değiştirmeni söyler. Yalnızca takipçiye değil, **[[concept:engagement-metrics|etkileşime]]** (beğeni, yorum, paylaşım, tıklama) bak.\n\nSayılar sponsor raporlarına veya ödül belgelerine girecekse dikkatle say. FIRST'ün Impact Award tanımları (2027 sezonu), her gönderiyi tüm takipçilerin görmediğini söyler: 1.000 takipçiye gönderilen ve 500 kişinin etkileşime girdiği bir gönderi **500 kişiye ulaşmış** (Reached) sayılır. Tanımlar ayrıca takımlardan sayıları abartmamalarını ve emin olmadıklarında düşük tarafta tahmin etmelerini ister."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "reach-count",
+        "type": "numeric",
+        "prompt": {
+          "en": "Your robot reveal post went out to 1,800 followers. The analytics show 2,600 views and 450 people who liked, commented on or shared it. Using the FIRST Impact Award definition of Reach for social media (2027 season), how many people did this post reach?",
+          "tr": "Robot tanıtım gönderin 1.800 takipçiye gitti. Analizler 2.600 görüntülenme ve gönderiyi beğenen, yorum yapan veya paylaşan 450 kişi gösteriyor. FIRST Impact Award'un sosyal medya için Reach tanımına göre (2027 sezonu) bu gönderi kaç kişiye ulaştı?"
+        },
+        "explanation": {
+          "en": "FIRST's Definitions count the people who engaged with a post (liked, forwarded, shared and so on), because not every follower sees every post. That is 450, even though the follower count and view count are higher.",
+          "tr": "FIRST'ün tanımları, her takipçi her gönderiyi görmediği için gönderiyle etkileşime giren (beğenen, ileten, paylaşan vb.) kişileri sayar. Takipçi ve görüntülenme sayıları daha yüksek olsa da bu sayı 450'dir."
+        },
+        "hint": {
+          "en": "Who has clearly interacted with the post?",
+          "tr": "Gönderiyle açıkça etkileşime giren kim?"
+        },
+        "answer": 450,
+        "tolerance": 0,
+        "unit": {
+          "en": "people",
+          "tr": "kişi"
+        },
+        "commonMistakes": [
+          {
+            "value": 1800,
+            "feedback": {
+              "en": "That is the follower count. Not every follower sees every post, so FIRST does not count followers as Reach for a single post.",
+              "tr": "Bu takipçi sayısı. Her takipçi her gönderiyi görmez; bu yüzden FIRST tek bir gönderi için takipçileri Reach olarak saymaz."
+            }
+          },
+          {
+            "value": 2600,
+            "feedback": {
+              "en": "Views can include the same person several times and people who scrolled past. The Definitions use people who engaged.",
+              "tr": "Görüntülenmeler aynı kişiyi birkaç kez ve gönderinin üzerinden hızla geçenleri içerebilir. Tanımlar etkileşime giren kişileri kullanır."
+            }
+          },
+          {
+            "value": 4400,
+            "feedback": {
+              "en": "Adding followers and views counts many people twice and inflates the number, which the Definitions explicitly warn against.",
+              "tr": "Takipçi ve görüntülenmeyi toplamak birçok kişiyi iki kez sayar ve sayıyı şişirir; tanımlar buna karşı açıkça uyarır."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "sponsor-report",
+        "type": "scenario",
+        "prompt": {
+          "en": "It is the end of the season. Your biggest sponsor asks: \"How did our support show up on your social media?\" You have the analytics open.",
+          "tr": "Sezon sonu. En büyük sponsorun soruyor: \"Desteğimiz sosyal medyanızda nasıl göründü?\" Analizler önünde açık."
+        },
+        "explanation": {
+          "en": "FIRST's Fundraising Guide lists tagged social media shout-outs as a common sponsor benefit, and FIRST's Impact Award Definitions warn against embellished numbers. A clear, honest report with how the numbers were counted builds trust; inflated numbers can be checked and damage the relationship.",
+          "tr": "FIRST'ün Fundraising Guide'ı etiketli sosyal medya teşekkürlerini yaygın bir sponsor avantajı olarak sayar; FIRST'ün Impact Award tanımları da abartılmış sayılara karşı uyarır. Sayıların nasıl hesaplandığını da gösteren açık ve dürüst bir rapor güven oluşturur; şişirilmiş sayılar kontrol edilebilir ve ilişkiye zarar verir."
+        },
+        "hint": {
+          "en": "Could the sponsor check your numbers themselves?",
+          "tr": "Sponsor sayılarını kendisi kontrol edebilir mi?"
+        },
+        "start": "report",
+        "nodes": [
+          {
+            "id": "report",
+            "text": {
+              "en": "You thanked the sponsor in 6 posts with their account tagged. Followers total 2,000; those 6 posts had 900 engagements in total. What do you write?",
+              "tr": "Sponsora 6 gönderide hesabını etiketleyerek teşekkür ettiniz. Toplam takipçi 2.000; bu 6 gönderi toplam 900 etkileşim aldı. Ne yazarsın?"
+            },
+            "choices": [
+              {
+                "id": "inflate",
+                "text": {
+                  "en": "\"Your brand reached 12,000 people\" (6 posts × 2,000 followers)",
+                  "tr": "\"Markanız 12.000 kişiye ulaştı\" (6 gönderi × 2.000 takipçi)"
+                },
+                "next": "inflated"
+              },
+              {
+                "id": "honest",
+                "text": {
+                  "en": "\"6 thank-you posts tagging you, 900 likes, comments and shares in total\", with links to the posts",
+                  "tr": "\"Sizi etiketleyen 6 teşekkür gönderisi, toplam 900 beğeni, yorum ve paylaşım\", gönderilerin bağlantılarıyla birlikte"
+                },
+                "next": "next-season"
+              }
+            ]
+          },
+          {
+            "id": "inflated",
+            "text": {
+              "en": "The sponsor's marketing team opens the posts and sees a few dozen likes on each. The 12,000 figure counts the same followers six times and assumes everyone saw every post. They start doubting the rest of your report too.",
+              "tr": "Sponsorun pazarlama ekibi gönderileri açıyor ve her birinde birkaç düzine beğeni görüyor. 12.000 rakamı aynı takipçileri altı kez sayıyor ve herkesin her gönderiyi gördüğünü varsayıyor. Raporunun geri kalanından da şüphe etmeye başlıyorlar."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "next-season",
+            "text": {
+              "en": "The sponsor likes the report. They ask what you plan for next season. What do you answer?",
+              "tr": "Sponsor raporu beğeniyor ve gelecek sezon için ne planladığınızı soruyor. Ne yanıt verirsin?"
+            },
+            "choices": [
+              {
+                "id": "plan",
+                "text": {
+                  "en": "Show your content calendar: sponsor posts around events, plus a behind-the-scenes visit to their facility if they agree",
+                  "tr": "İçerik takvimini göster: yarışmalar etrafında sponsor gönderileri ve onaylarsa tesislerine kamera arkası bir ziyaret"
+                },
+                "next": "planned"
+              },
+              {
+                "id": "promise",
+                "text": {
+                  "en": "Promise a daily post about them for the whole season",
+                  "tr": "Bütün sezon boyunca onlar hakkında her gün paylaşım sözü ver"
+                },
+                "next": "overpromised"
+              }
+            ]
+          },
+          {
+            "id": "planned",
+            "text": {
+              "en": "The sponsor sees a realistic plan the team can deliver. FIRST's Fundraising Guide advises promising only benefits you can truly follow through on, and keeping sponsors updated through the year; both make it easier for them to say yes again.",
+              "tr": "Sponsor takımın gerçekten yapabileceği bir plan görüyor. FIRST'ün Fundraising Guide'ı yalnızca gerçekten yerine getirebileceğin avantajları vaat etmeyi ve sponsorları yıl boyunca bilgilendirmeyi önerir; ikisi de sponsorun yeniden evet demesini kolaylaştırır."
+            },
+            "outcome": "success"
+          },
+          {
+            "id": "overpromised",
+            "text": {
+              "en": "By build season the PR subteam cannot keep up and the daily posts stop. FIRST's Fundraising Guide warns against promising benefits the team cannot follow through on; the sponsor now sees a broken promise.",
+              "tr": "Yapım sezonunda PR alt takımı yetişemiyor ve günlük gönderiler duruyor. FIRST'ün Fundraising Guide'ı takımın yerine getiremeyeceği avantajları vaat etmeye karşı uyarır; sponsor artık tutulmamış bir söz görüyor."
+            },
+            "outcome": "failure"
+          }
+        ]
+      }
+    }
+  ]
+}

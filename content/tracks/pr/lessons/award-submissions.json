@@ -1,0 +1,424 @@
+{
+  "slug": "award-submissions",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/submitted-awards",
+      "title": "Submitted Awards – FIRST Robotics Competition",
+      "version": "2027 season",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/awards",
+      "title": "Awards – FIRST Robotics Competition",
+      "version": "2027 season",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/judge-manual.pdf",
+      "title": "2027 FIRST Robotics Competition Judge Manual",
+      "version": "2027 season, Version 2 (12/2/2026)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/fia-judging-guidelines.pdf",
+      "title": "Judging the FIRST Impact Award (FIA Judging Guidelines)",
+      "version": "Rev. Sep. 2026 (2027 season)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/award-workbook.pdf",
+      "title": "FIRST Robotics Competition Award Workbook",
+      "version": "Rev. Oct 2026 (2027 season)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/best-practices-for-teams.pdf",
+      "title": "Best Practices for FIRST Robotics Competition Judged Awards",
+      "version": "Rev. Feb 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/inside-look-at-judging-process.pdf",
+      "title": "An Inside Look at the Judging Process – FIRST Robotics Competition",
+      "version": "Rev. Feb 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/community-blog/2026-first-impact-award-refresh",
+      "title": "FIRST Impact Award Refresh (FIRST community blog)",
+      "version": "Published Aug. 28, 2026; applies to the 2027 season",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/fia-resources",
+      "title": "FIRST Impact Award Resources and FAQ",
+      "version": "2027 season",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Two ways awards are decided (2027 season)**\n\nFIRST Robotics Competition awards come in two groups:\n\n- **Submitted awards**: the team (or a student/mentor in a set role) submits written material on the FIRST Dashboard before a deadline, then has a scheduled interview at the event. For 2027 these are the **[[concept:first-impact-award|FIRST Impact Award]]**, the FIRST Leadership Award (nomination by an adult) and the Woodie Flowers Award (students write about a mentor).\n- **Judged awards**: there is nothing to submit. Judges meet teams in the pits during the official competition and also watch matches. Examples are the **[[concept:engineering-inspiration-award|Engineering Inspiration Award]]**, the Gracious Professionalism Award and the **[[concept:imagery-award|Imagery Award]]**.\n\nIn both cases you will have a **[[concept:judges-interview|judges' interview]]**. FIRST's Best Practices says judges talk to the students, not the mentors, and that everyone on the team should be able to describe the team and answer questions. Keep someone in the pit who can talk to judges, or leave a sign saying where to find the team. Award rules change between seasons: always check the current Submitted Awards and Awards pages.",
+        "tr": "**Ödüllere karar vermenin iki yolu (2027 sezonu)**\n\nFIRST Robotics Competition ödülleri iki gruba ayrılır:\n\n- **Başvurulu ödüller (submitted)**: takım (ya da belirli bir roldeki öğrenci veya mentor), son tarihten önce FIRST Dashboard üzerinden yazılı materyal gönderir, ardından etkinlikte planlı bir mülakata girer. 2027 için bunlar **[[concept:first-impact-award|FIRST Impact Award]]**, FIRST Leadership Award (bir yetişkin aday gösterir) ve Woodie Flowers Award'dur (öğrenciler bir mentor hakkında yazar).\n- **Jüri ödülleri (judged)**: gönderilecek bir şey yoktur. Hakemler resmî yarışma sırasında takımlarla pit alanında görüşür ve maçları da izler. Örnekler: **[[concept:engineering-inspiration-award|Engineering Inspiration Award]]**, Gracious Professionalism Award ve **[[concept:imagery-award|Imagery Award]]**.\n\nHer iki durumda da bir **[[concept:judges-interview|hakem mülakatın]]** olur. FIRST'ün Best Practices belgesi hakemlerin mentorlarla değil öğrencilerle konuştuğunu ve takımdaki herkesin takımı anlatıp soruları yanıtlayabilmesi gerektiğini söyler. Pit alanında hakemlerle konuşabilecek birini bırak ya da takımın nerede olduğunu gösteren bir tabela koy. Ödül kuralları sezondan sezona değişir: her zaman güncel Submitted Awards ve Awards sayfalarını kontrol et."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "award-types",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each award to how it is decided in the 2027 season.",
+          "tr": "Her ödülü 2027 sezonunda nasıl karar verildiğiyle eşleştir."
+        },
+        "explanation": {
+          "en": "According to FIRST's 2027 awards pages and Judge Manual: the FIRST Impact Award is judged from essays plus a scheduled 12-minute interview; Engineering Inspiration is a judged award decided from pit interviews and observation; the Woodie Flowers Finalist Award is nominated by students writing about a mentor and judged by previous Woodie Flowers Award winners; the Imagery Award looks at how the team's theme is carried through robot, uniforms and pit.",
+          "tr": "FIRST'ün 2027 ödül sayfalarına ve Judge Manual'a göre: FIRST Impact Award yazılar ve planlı 12 dakikalık bir mülakatla değerlendirilir; Engineering Inspiration pit mülakatları ve gözlemle karar verilen bir jüri ödülüdür; Woodie Flowers Finalist Award için öğrenciler bir mentor hakkında yazar ve ödülü önceki Woodie Flowers kazananları değerlendirir; Imagery Award takımın temasının robota, kıyafetlere ve pit alanına nasıl yansıdığına bakar."
+        },
+        "pairs": [
+          {
+            "id": "fia",
+            "left": {
+              "en": "FIRST Impact Award",
+              "tr": "FIRST Impact Award"
+            },
+            "right": {
+              "en": "Three essays submitted in advance, then a scheduled 12-minute interview",
+              "tr": "Önceden gönderilen üç yazı, ardından planlı 12 dakikalık mülakat"
+            }
+          },
+          {
+            "id": "ei",
+            "left": {
+              "en": "Engineering Inspiration Award",
+              "tr": "Engineering Inspiration Award"
+            },
+            "right": {
+              "en": "No submission; judges interview the team in the pits",
+              "tr": "Başvuru yok; hakemler takımla pit alanında görüşür"
+            }
+          },
+          {
+            "id": "woodie",
+            "left": {
+              "en": "Woodie Flowers Award",
+              "tr": "Woodie Flowers Award"
+            },
+            "right": {
+              "en": "Students write an essay about a mentor",
+              "tr": "Öğrenciler bir mentor hakkında yazı yazar"
+            }
+          },
+          {
+            "id": "imagery",
+            "left": {
+              "en": "Imagery Award",
+              "tr": "Imagery Award"
+            },
+            "right": {
+              "en": "Judges look at how the team's theme runs through robot, uniforms and pit",
+              "tr": "Hakemler takım temasının robota, kıyafetlere ve pit alanına nasıl yansıdığına bakar"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**The FIRST Impact Award submission (2027 season)**\n\nFIRST changed the submission for 2027. Its August 2026 announcement removed the **[[concept:executive-summary|executive summary]]** questions entirely and split the essay into three equally weighted questions, each up to 4,000 characters including spaces and punctuation:\n\n1. How does your team spread the FIRST Mission?\n2. How does your team have an impact on the FIRST community?\n3. How does your team inspire the STEM Future with a focus on sustainability of your team?\n\nOther 2027 details from FIRST's Submitted Awards page and Judge Manual:\n\n- The most effective essays give an overview of the last 3 years, then go into depth on the most recent 12–18 months, with measurable data.\n- Use the official FIRST Impact Award Definitions; the Documentation Form (optional, strongly encouraged) should be finalized a week before the event.\n- An optional 1–3 minute video (16:9, no copyrighted music) is only judged if the team shows it in its presentation.\n- The submission is in English, unless the team interviews at an event where its native language is spoken.\n- Teams may use AI tools if they credit them; judges may look to verify claims.\n- Deadline: 11 February 2027, 15:00 US Eastern Time.",
+        "tr": "**FIRST Impact Award başvurusu (2027 sezonu)**\n\nFIRST 2027 için başvuruyu değiştirdi. Ağustos 2026 duyurusu **[[concept:executive-summary|yönetici özeti]]** sorularını tamamen kaldırdı ve yazıyı, her biri boşluklar ve noktalama dâhil en fazla 4.000 karakter olan, eşit ağırlıklı üç soruya böldü:\n\n1. How does your team spread the FIRST Mission? (Takımın FIRST misyonunu nasıl yayıyor?)\n2. How does your team have an impact on the FIRST community? (Takımın FIRST topluluğu üzerinde nasıl bir etki yaratıyor?)\n3. How does your team inspire the STEM Future with a focus on sustainability of your team? (Takımın, kendi sürdürülebilirliğine odaklanarak STEM geleceğine nasıl ilham veriyor?)\n\nFIRST'ün Submitted Awards sayfasından ve Judge Manual'dan diğer 2027 ayrıntıları:\n\n- En etkili yazılar son 3 yılın genel bir özetini verir, sonra son 12–18 aya derinlemesine ve ölçülebilir verilerle odaklanır.\n- Resmî FIRST Impact Award tanımlarını kullan; Documentation Form (isteğe bağlı ama güçlü biçimde önerilir) etkinlikten bir hafta önce tamamlanmış olmalı.\n- İsteğe bağlı 1–3 dakikalık video (16:9, telifli müzik yok) yalnızca takım onu sunumunda gösterirse değerlendirilir.\n- Başvuru İngilizcedir; takım kendi dilinin konuşulduğu bir etkinlikte mülakata girecekse kendi dilinde olabilir.\n- Takımlar yapay zekâ araçlarını belirtmek koşuluyla kullanabilir; hakemler iddiaları doğrulamak isteyebilir.\n- Son tarih: 11 Şubat 2027, ABD Doğu saatiyle 15.00."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "fia-2027-parts",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your team's senior members remember older Impact Award submissions. Which statement about the 2027 season submission is correct?",
+          "tr": "Takımının son sınıf üyeleri eski Impact Award başvurularını hatırlıyor. 2027 sezonu başvurusuyla ilgili hangi ifade doğrudur?"
+        },
+        "explanation": {
+          "en": "For 2027, FIRST removed the executive summary questions and asks for three essays of up to 4,000 characters each. The video must be submitted as a link in the portal (a USB stick is not accepted at the event), and the submission must be in English unless the team interviews at an event where its native language is spoken.",
+          "tr": "FIRST 2027 için yönetici özeti sorularını kaldırdı ve her biri en fazla 4.000 karakterlik üç yazı istiyor. Video portal üzerinden bağlantı olarak gönderilmelidir (etkinlikte USB bellek kabul edilmez); başvuru da takım kendi dilinin konuşulduğu bir etkinlikte mülakata girmiyorsa İngilizce olmalıdır."
+        },
+        "hint": {
+          "en": "FIRST simplified the submission for 2027.",
+          "tr": "FIRST 2027 için başvuruyu sadeleştirdi."
+        },
+        "options": [
+          {
+            "id": "three-essays",
+            "text": {
+              "en": "It consists of three essays of up to 4,000 characters each, plus an optional video link and Documentation Form link.",
+              "tr": "Her biri en fazla 4.000 karakterlik üç yazı ile isteğe bağlı bir video bağlantısı ve Documentation Form bağlantısından oluşur."
+            }
+          },
+          {
+            "id": "exec",
+            "text": {
+              "en": "It still needs short executive summary answers in addition to the essay.",
+              "tr": "Yazıya ek olarak hâlâ kısa yönetici özeti yanıtları gerekir."
+            },
+            "feedback": {
+              "en": "That was true in earlier seasons. FIRST's August 2026 announcement removed the executive summary questions entirely.",
+              "tr": "Bu önceki sezonlarda doğruydu. FIRST'ün Ağustos 2026 duyurusu yönetici özeti sorularını tamamen kaldırdı."
+            }
+          },
+          {
+            "id": "usb",
+            "text": {
+              "en": "The video can be handed to the judges on a USB stick at the event.",
+              "tr": "Video etkinlikte hakemlere USB bellekle verilebilir."
+            },
+            "feedback": {
+              "en": "The 2027 Judge Manual says the video can only be submitted as a link through the portal; a USB will not be accepted.",
+              "tr": "2027 Judge Manual, videonun yalnızca portal üzerinden bağlantı olarak gönderilebileceğini söyler; USB kabul edilmez."
+            }
+          },
+          {
+            "id": "any-language",
+            "text": {
+              "en": "Teams may write in any language they like, wherever they compete.",
+              "tr": "Takımlar nerede yarışırlarsa yarışsınlar istedikleri dilde yazabilir."
+            },
+            "feedback": {
+              "en": "The submission must be in English unless the team interviews at an event where its native language is spoken.",
+              "tr": "Takım kendi dilinin konuşulduğu bir etkinlikte mülakata girmiyorsa başvuru İngilizce olmalıdır."
+            }
+          }
+        ],
+        "correct": [
+          "three-essays"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**The FIRST Impact Award interview (2027 season)**\n\nTeams are randomly assigned an interview slot, announced by Pit Admin. New for 2027, FIA interviews and the winner decision happen on day 1, because the award is presented before the playoffs.\n\n- 12 minutes in total: up to 7 minutes for the presentation, including setup, and the rest for judges' questions.\n- No more than 3 pre-college students present and answer.\n- One adult mentor may attend as a silent observer and give feedback afterwards, but may not help during the interview or record audio, video or photos.\n- A translator or sign-language interpreter may join; the interview then gets up to 5 extra minutes.\n- Interviews are in English, except at events where the local language is accepted; the Judge Manual lists Türkiye among the locations that typically allow native-language interviews.\n- Judges' feedback reaches the team about 48 hours after a regional or district event (none at Championship).\n\nThe FIA Judging Guidelines suggest questions judges may ask, such as how the team passes knowledge to new members, how it sustains its program with sponsors, and what it would do differently. They also note that judges check whether the presentation is consistent with the essays.",
+        "tr": "**FIRST Impact Award mülakatı (2027 sezonu)**\n\nTakımlara mülakat saati rastgele atanır ve Pit Admin tarafından duyurulur. 2027'deki yenilik: ödül playofflardan önce verildiği için FIA mülakatları ve kazanan kararı 1. günde yapılır.\n\n- Toplam 12 dakika: kurulum dâhil en fazla 7 dakika sunum, kalan süre hakem soruları.\n- En fazla 3 üniversite öncesi öğrenci sunum yapar ve soruları yanıtlar.\n- Bir yetişkin mentor sessiz gözlemci olarak katılıp sonradan geri bildirim verebilir; ama mülakat sırasında yardım edemez, ses, video veya fotoğraf kaydı alamaz.\n- Bir çevirmen veya işaret dili tercümanı katılabilir; o zaman mülakat en fazla 5 dakika uzar.\n- Mülakatlar İngilizcedir; yerel dilin kabul edildiği etkinlikler hariç. Judge Manual, genellikle kendi dilinde mülakata izin verilen yerler arasında Türkiye'yi de sayar.\n- Hakem geri bildirimi bir regional veya district etkinliğinden yaklaşık 48 saat sonra takıma ulaşır (Championship'te verilmez).\n\nFIA Judging Guidelines, hakemlerin sorabileceği sorular önerir: takım bilgiyi yeni üyelere nasıl aktarıyor, programını sponsorlarla nasıl sürdürüyor, sezona yeniden başlasa neyi farklı yapardı gibi. Hakemlerin sunumun yazılarla tutarlı olup olmadığına baktığını da belirtir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "silent-mentor",
+        "type": "true-false",
+        "prompt": {
+          "en": "In a 2027 FIRST Impact Award interview, if the student presenters freeze on a question, the team's mentor in the room may step in and answer it.",
+          "tr": "2027 FIRST Impact Award mülakatında, sunum yapan öğrenciler bir soruda takılırsa odadaki takım mentoru araya girip soruyu yanıtlayabilir."
+        },
+        "explanation": {
+          "en": "False. One adult mentor may attend only as a silent observer and give feedback afterwards. If the mentor helps during the interview, the judges remind them of the rule. (The only exception is translation, by a separate person.)",
+          "tr": "Yanlış. Bir yetişkin mentor yalnızca sessiz gözlemci olarak katılıp sonradan geri bildirim verebilir. Mentor mülakat sırasında yardım ederse hakemler ona kuralı hatırlatır. (Tek istisna çeviridir ve bunu ayrı bir kişi yapar.)"
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "interview-timeline",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the FIRST Impact Award interview process in order (2027 season).",
+          "tr": "FIRST Impact Award mülakat sürecini sıraya koy (2027 sezonu)."
+        },
+        "explanation": {
+          "en": "Slots are randomly assigned and announced by Pit Admin. Up to three students (and an optional silent mentor) enter; setup counts toward the 7 presentation minutes; the remaining time is judges' Q&A; teams may leave materials, which are returned after deliberation; and feedback is shared about 48 hours after the event.",
+          "tr": "Saatler rastgele atanır ve Pit Admin tarafından duyurulur. En fazla üç öğrenci (ve isteğe bağlı sessiz bir mentor) içeri girer; kurulum 7 dakikalık sunum süresine dâhildir; kalan süre hakem sorularıdır; takımlar materyal bırakabilir, bunlar değerlendirmeden sonra iade edilir; geri bildirim etkinlikten yaklaşık 48 saat sonra paylaşılır."
+        },
+        "items": [
+          {
+            "en": "Check the randomly assigned slot announced by Pit Admin",
+            "tr": "Pit Admin'in duyurduğu, rastgele atanmış saati kontrol et"
+          },
+          {
+            "en": "Enter with up to three student presenters and an optional silent mentor",
+            "tr": "En fazla üç sunumcu öğrenci ve isteğe bağlı sessiz bir mentorla içeri gir"
+          },
+          {
+            "en": "Set up and present (up to 7 minutes including setup)",
+            "tr": "Kurulumu yap ve sun (kurulum dâhil en fazla 7 dakika)"
+          },
+          {
+            "en": "Answer the judges' questions for the remaining time",
+            "tr": "Kalan sürede hakemlerin sorularını yanıtla"
+          },
+          {
+            "en": "Leave any handout materials with the judges",
+            "tr": "Varsa broşür ve materyalleri hakemlere bırak"
+          },
+          {
+            "en": "Read the judges' feedback about 48 hours after the event",
+            "tr": "Hakemlerin geri bildirimini etkinlikten yaklaşık 48 saat sonra oku"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "best-answer",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "In your Impact Award interview a judge asks: \"Describe a program from previous years that you have been able to continue this year.\" Which answer is strongest?",
+          "tr": "Impact Award mülakatında bir hakem soruyor: \"Önceki yıllardan bu yıl da sürdürebildiğiniz bir programı anlatın.\" En güçlü yanıt hangisi?"
+        },
+        "explanation": {
+          "en": "The FIA Judging Guidelines tell judges to ask for specific examples, to evaluate sustainability and recent results, and to check that the presentation is consistent with the essay. The strongest answer is specific, recent, measurable and shows how the program keeps going. (Numbers are illustrative.)",
+          "tr": "FIA Judging Guidelines hakemlere somut örnek istemelerini, sürdürülebilirliği ve yakın tarihli sonuçları değerlendirmelerini ve sunumun yazıyla tutarlı olup olmadığını kontrol etmelerini söyler. En güçlü yanıt somut, yakın tarihli, ölçülebilir olan ve programın nasıl sürdüğünü gösterendir. (Sayılar örnektir.)"
+        },
+        "hint": {
+          "en": "Which answer could a judge verify and remember?",
+          "tr": "Hangi yanıtı bir hakem doğrulayabilir ve hatırlayabilir?"
+        },
+        "options": [
+          {
+            "id": "specific",
+            "text": {
+              "en": "\"Our summer coding camp started three years ago with 15 children. This year 42 attended, and two former campers ran sessions themselves. The school now provides the room for free, so it no longer depends on us finding a venue.\"",
+              "tr": "\"Yaz kodlama kampımız üç yıl önce 15 çocukla başladı. Bu yıl 42 çocuk katıldı ve iki eski kampçı oturumları kendileri yürüttü. Okul artık salonu ücretsiz veriyor; yani kamp, bizim mekân bulmamıza bağlı değil.\""
+            }
+          },
+          {
+            "id": "list",
+            "text": {
+              "en": "\"We continued lots of programs: camps, demos, workshops, parades, fairs and more.\"",
+              "tr": "\"Birçok programı sürdürdük: kamplar, gösteriler, atölyeler, kortejler, fuarlar ve daha fazlası.\""
+            },
+            "feedback": {
+              "en": "A list without numbers or results; FIRST's Best Practices says the award is not simply a list of things you have done.",
+              "tr": "Sayısı veya sonucu olmayan bir liste; FIRST'ün Best Practices belgesi ödülün yalnızca yapılanların bir listesi olmadığını söyler."
+            }
+          },
+          {
+            "id": "old",
+            "text": {
+              "en": "\"Eight years ago our founders started a famous robotics fair that thousands attended.\"",
+              "tr": "\"Sekiz yıl önce kurucularımız binlerce kişinin katıldığı ünlü bir robotik fuarı başlattı.\""
+            },
+            "feedback": {
+              "en": "The question is about continuing it this year; judges are told to watch out for older activities and ask what the team has done recently.",
+              "tr": "Soru bu yıl sürdürmekle ilgili; hakemlere eski etkinliklere dikkat etmeleri ve takımın yakın zamanda ne yaptığını sormaları söylenir."
+            }
+          },
+          {
+            "id": "mentor",
+            "text": {
+              "en": "\"Our mentor organizes that; she could tell you more about it.\"",
+              "tr": "\"Onu mentorumuz düzenliyor; size daha fazlasını o anlatabilir.\""
+            },
+            "feedback": {
+              "en": "Students answer in the interview, and the mentor may not help. Every presenter should know the team's main programs.",
+              "tr": "Mülakatta öğrenciler yanıt verir ve mentor yardım edemez. Her sunumcu takımın ana programlarını bilmelidir."
+            }
+          }
+        ],
+        "correct": [
+          "specific"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "ei-pit-visit",
+        "type": "scenario",
+        "prompt": {
+          "en": "Day 1 of a regional. Your team is aiming for the Engineering Inspiration Award. Two judges arrive at your pit while the drive team is in the queue; you and a mentor are in the pit.",
+          "tr": "Bir regional'ın 1. günü. Takımın Engineering Inspiration Award'u hedefliyor. Sürüş ekibi sıradayken iki hakem pit alanınıza geliyor; pit'te sen ve bir mentor varsınız."
+        },
+        "explanation": {
+          "en": "FIRST's Best Practices says judges talk to students, everyone should be able to answer questions, and a one-page summary can help. The Award Workbook (Rev. Oct 2026) asks EI teams to describe their recruiting, outreach and STEM education efforts with emphasis on the most recent year and measurable performance indicators, and to show that efforts are ongoing beyond build season.",
+          "tr": "FIRST'ün Best Practices belgesi hakemlerin öğrencilerle konuştuğunu, herkesin soruları yanıtlayabilmesi gerektiğini ve tek sayfalık bir özetin yardımcı olabileceğini söyler. Award Workbook (Rev. Ekim 2026), EI'yi hedefleyen takımlardan öğrenci kazandırma, outreach ve STEM eğitimi çalışmalarını son yıla ağırlık vererek ve ölçülebilir göstergelerle anlatmalarını ve çalışmaların yapım sezonunun ötesinde sürdüğünü göstermelerini ister."
+        },
+        "hint": {
+          "en": "Who do the judges want to hear from, and what does EI emphasize?",
+          "tr": "Hakemler kimi dinlemek istiyor ve EI neye ağırlık veriyor?"
+        },
+        "start": "who",
+        "nodes": [
+          {
+            "id": "who",
+            "text": {
+              "en": "The judges ask about the team's work in the community. Who answers?",
+              "tr": "Hakemler takımın topluluktaki çalışmalarını soruyor. Kim yanıt verir?"
+            },
+            "choices": [
+              {
+                "id": "mentor-talks",
+                "text": {
+                  "en": "The mentor, because they know the history best",
+                  "tr": "Mentor, çünkü geçmişi en iyi o biliyor"
+                },
+                "next": "mentor-answer"
+              },
+              {
+                "id": "student-talks",
+                "text": {
+                  "en": "You do, even though you are on the build subteam",
+                  "tr": "Sen; yapım alt takımında olsan bile"
+                },
+                "next": "content"
+              }
+            ]
+          },
+          {
+            "id": "mentor-answer",
+            "text": {
+              "en": "The judges politely turn back to you; FIRST's guidance is that judges talk to the students, not the mentors. You have lost part of a short visit, and the judges did not learn what the students know.",
+              "tr": "Hakemler kibarca yeniden sana dönüyor; FIRST'ün rehberine göre hakemler mentorlarla değil öğrencilerle konuşur. Kısa bir ziyaretin bir kısmını kaybettin ve hakemler öğrencilerin ne bildiğini öğrenemedi."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "content",
+            "text": {
+              "en": "What do you tell them?",
+              "tr": "Onlara ne anlatırsın?"
+            },
+            "choices": [
+              {
+                "id": "measurable",
+                "text": {
+                  "en": "This year's year-round middle-school club (40 students, 9 joined the team) and your fall STEM nights, then hand over your one-page summary",
+                  "tr": "Bu yılın yıl boyu süren ortaokul kulübünü (40 öğrenci, 9'u takıma katıldı) ve sonbahar STEM gecelerini anlat, sonra tek sayfalık özetini ver"
+                },
+                "next": "nominated"
+              },
+              {
+                "id": "robot-only",
+                "text": {
+                  "en": "Mostly the robot's new shooter, since that is what you built",
+                  "tr": "Çoğunlukla robotun yeni atıcı mekanizmasını, çünkü onu sen yaptın"
+                },
+                "next": "missed"
+              }
+            ]
+          },
+          {
+            "id": "nominated",
+            "text": {
+              "en": "The judges take notes on recent, measurable, ongoing work, exactly what the Award Workbook lists for Engineering Inspiration, and later come back for a second interview. (Numbers are illustrative.)",
+              "tr": "Hakemler yakın tarihli, ölçülebilir ve süregelen çalışmalar hakkında not alıyor; bu tam olarak Award Workbook'un Engineering Inspiration için listelediği şey. Sonra ikinci bir görüşme için geri geliyorlar. (Sayılar örnektir.)"
+            },
+            "outcome": "success"
+          },
+          {
+            "id": "missed",
+            "text": {
+              "en": "The shooter is impressive, but the judges asked about community work. They leave without the recruiting and outreach evidence that Engineering Inspiration is judged on.",
+              "tr": "Atıcı etkileyici ama hakemler topluluk çalışmalarını sormuştu. Engineering Inspiration'ın değerlendirildiği öğrenci kazandırma ve outreach kanıtlarını duymadan ayrılıyorlar."
+            },
+            "outcome": "failure"
+          }
+        ]
+      }
+    }
+  ]
+}
