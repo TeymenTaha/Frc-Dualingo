@@ -1,0 +1,47 @@
+{
+  "slug": "vision-coprocessor",
+  "track": "electronics",
+  "title": {
+    "en": "Vision coprocessor",
+    "tr": "Görüntü işleme yardımcı işlemcisi (coprocessor)"
+  },
+  "summary": {
+    "en": "A separate computer on the robot's network that runs vision processing so the roboRIO does not have to.",
+    "tr": "Görüntü işlemeyi roboRIO yerine yapan, robotun ağındaki ayrı bir bilgisayar."
+  },
+  "detail": {
+    "en": "WPILib compares three places to run vision code: the roboRIO (simple, but it can slow down the robot program), the Driver Station laptop (faster, but higher latency and limited by bandwidth) and a **coprocessor**. A coprocessor runs at full speed without interfering with the robot program, with minimal latency and bandwidth use; it needs more programming expertise and adds a little weight.\n\nWPILib names the Raspberry Pi as a good fit; some teams use an Nvidia Jetson, which generally needs advanced Linux knowledge.",
+    "tr": "WPILib görüntü işleme kodunun çalışabileceği üç yeri karşılaştırır: roboRIO (basit, ama robot programını yavaşlatabilir), Driver Station dizüstü bilgisayarı (daha hızlı, ama gecikme yüksek ve bant genişliğiyle sınırlı) ve **coprocessor**. Coprocessor robot programına karışmadan, en düşük gecikme ve bant genişliğiyle tam hızda çalışır; daha fazla programlama uzmanlığı ister ve biraz ağırlık ekler.\n\nWPILib Raspberry Pi'yi uygun bir seçenek olarak gösterir; bazı takımlar genellikle ileri düzey Linux bilgisi isteyen Nvidia Jetson kullanır."
+  },
+  "usage": {
+    "en": "AprilTag pose estimation and game-piece detection. Third-party products such as PhotonVision (open-source software for coprocessors) and Limelight are common; they are not part of WPILib or FIRST, so follow their own documentation for each season.",
+    "tr": "AprilTag ile konum kestirimi ve oyun parçası algılama. PhotonVision (coprocessor'lar için açık kaynak yazılım) ve Limelight gibi üçüncü taraf ürünler yaygındır; WPILib'in veya FIRST'ün parçası olmadıkları için her sezon kendi belgelerini takip et."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Camera → coprocessor on the robot network → only the results (for example a pose) go to the roboRIO.",
+        "tr": "Kamera → robot ağındaki coprocessor → roboRIO'ya yalnızca sonuçlar (örneğin bir konum) gider."
+      }
+    }
+  ],
+  "related": [
+    "apriltag",
+    "roborio",
+    "robot-radio"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/vision-processing/introduction/strategies-for-vision-programming.html",
+      "title": "Strategies for Vision Programming – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.photonvision.org/en/latest/",
+      "title": "PhotonVision documentation (third-party)",
+      "accessed": "2026-12-18",
+      "version": "PhotonVision docs, latest (accessed December 2026)"
+    }
+  ]
+}

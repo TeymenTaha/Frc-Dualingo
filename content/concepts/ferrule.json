@@ -1,0 +1,47 @@
+{
+  "slug": "ferrule",
+  "track": "electronics",
+  "title": {
+    "en": "Ferrule",
+    "tr": "Yüksük (ferrule)"
+  },
+  "summary": {
+    "en": "A thin metal sleeve crimped onto the end of a stranded wire before it goes into a terminal.",
+    "tr": "Çok telli bir kablonun ucuna, terminale takılmadan önce crimp'lenen ince metal kovan."
+  },
+  "detail": {
+    "en": "A ferrule holds all the strands of a stranded wire together, so none splay out of the terminal. WPILib calls ferrules optional for the control system's push-button (Weidmuller) terminals and says they reinforce the connection and prevent splaying. CTRE sells Weidmuller ferrules in several wire sizes, with the small sizes meant for the Weidmuller ports on its devices.",
+    "tr": "Yüksük, çok telli bir kablonun tüm tellerini bir arada tutar; böylece hiçbiri terminalden dışarı taşmaz. WPILib, kontrol sistemindeki basmalı (Weidmuller) terminaller için yüksükleri isteğe bağlı sayar; bağlantıyı güçlendirdiklerini ve tellerin dağılmasını önlediklerini söyler. CTRE birkaç kablo kesitinde Weidmuller yüksükleri satar; küçük ölçüler kendi cihazlarındaki Weidmuller portları içindir."
+  },
+  "usage": {
+    "en": "Pick the ferrule size for the wire gauge, crimp it with a ferrule crimp tool, check for stray strands, insert it fully and tug-test. Do not tin wire ends with solder for Wago terminals; WPILib advises against it.",
+    "tr": "Kablo kesitine uygun yüksüğü seç, yüksük pensesiyle crimp'le, dışarı taşan tel var mı bak, tamamen sok ve çekerek test et. Wago terminaller için kablo uçlarını lehimle kalaylama; WPILib bunu önermez."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A ferrule on an 18 AWG lead keeps stray strands from touching the neighbouring terminal.",
+        "tr": "18 AWG bir kablodaki yüksük, dağılan tellerin yandaki terminale değmesini önler."
+      }
+    }
+  ],
+  "related": [
+    "crimp-connection",
+    "wire-gauge",
+    "power-distribution-hub"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-1/basic-robot-wiring.html",
+      "title": "How to Wire an FRC Robot – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (roboRIO control system)"
+    },
+    {
+      "url": "https://store.ctr-electronics.com/products/weidmuller-ferrule-pack-of-20",
+      "title": "Weidmuller Ferrule (Pack of 20) – CTR Electronics store",
+      "accessed": "2026-12-18",
+      "version": "Product page, accessed December 2026"
+    }
+  ]
+}

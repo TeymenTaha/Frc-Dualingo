@@ -1,0 +1,89 @@
+{
+  "slug": "sensors-and-wiring",
+  "title": {
+    "en": "Sensors and Wiring",
+    "tr": "Sensörler ve Kablolama"
+  },
+  "description": {
+    "en": "Connect switches, encoders and cameras, and wire a robot that passes inspection.",
+    "tr": "Anahtarları, encoder'ları ve kameraları bağla; teknik kontrolden geçen bir robot kablola."
+  },
+  "requires": [
+    "frc-control-system"
+  ],
+  "stages": [
+    {
+      "slug": "sensors",
+      "title": {
+        "en": "Sensors",
+        "tr": "Sensörler"
+      },
+      "lessons": [
+        {
+          "slug": "limit-switches",
+          "title": {
+            "en": "Limit Switches",
+            "tr": "Limit Switch'ler"
+          },
+          "description": {
+            "en": "Read a switch on a roboRIO digital input.",
+            "tr": "Bir anahtarı roboRIO dijital girişinden oku."
+          }
+        },
+        {
+          "slug": "encoder-hardware",
+          "title": {
+            "en": "Encoder Hardware",
+            "tr": "Encoder Donanımı"
+          },
+          "description": {
+            "en": "Relative and absolute encoders and where they connect.",
+            "tr": "Bağıl ve mutlak encoder'lar ve nereye bağlandıkları."
+          }
+        },
+        {
+          "slug": "cameras-and-apriltags",
+          "title": {
+            "en": "Cameras and AprilTags",
+            "tr": "Kameralar ve AprilTag'ler"
+          },
+          "description": {
+            "en": "Driver cameras, vision processing and field tags.",
+            "tr": "Sürücü kameraları, görüntü işleme ve saha etiketleri."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "wiring-practice",
+      "title": {
+        "en": "Wiring in Practice",
+        "tr": "Uygulamada Kablolama"
+      },
+      "lessons": [
+        {
+          "slug": "crimping-and-connectors",
+          "title": {
+            "en": "Crimping and Connectors",
+            "tr": "Crimp ve Konnektörler"
+          },
+          "description": {
+            "en": "Make connections that do not shake loose.",
+            "tr": "Sarsıntıda gevşemeyen bağlantılar yap."
+          }
+        },
+        {
+          "slug": "wiring-for-inspection",
+          "title": {
+            "en": "Wiring for Inspection",
+            "tr": "Teknik Kontrole Uygun Kablolama"
+          },
+          "description": {
+            "en": "The 2026 wiring rules and finding a lost CAN device.",
+            "tr": "2026 kablolama kuralları ve CAN'den düşen bir cihazı bulmak."
+          }
+        }
+      ]
+    }
+  ]
+}

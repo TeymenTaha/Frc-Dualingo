@@ -1,0 +1,55 @@
+{
+  "slug": "limit-switch",
+  "track": "electronics",
+  "title": {
+    "en": "Limit switch",
+    "tr": "Limit switch"
+  },
+  "summary": {
+    "en": "A mechanical switch at the end of a mechanism's travel that tells the code the mechanism has reached its limit.",
+    "tr": "Bir mekanizmanın hareket sınırına yerleştirilen ve mekanizmanın sınıra ulaştığını koda bildiren mekanik anahtar."
+  },
+  "detail": {
+    "en": "WPILib describes a limit switch as a switch with a mechanical arm, usually placed at the limits of travel, that is activated when an object pushes the arm. It is cheap, but its mechanical actuation is sometimes less reliable than contact-free sensors such as Hall-effect switches.\n\nOn the 2026 roboRIO a simple switch is wired between the **signal** and **ground** pins of a DIO port; it needs no power. It can be built **normally open** (pressing closes the circuit) or **normally closed** (pressing opens it); some switches have both contacts.",
+    "tr": "WPILib, limit switch'i genellikle hareket sınırlarına yerleştirilen ve bir nesne koluna bastığında devreye giren mekanik kollu bir anahtar olarak tanımlar. Ucuzdur, ama mekanik çalışması Hall etkili anahtarlar gibi temassız sensörlere göre bazen daha az güvenilirdir.\n\n2026 roboRIO'sunda basit bir anahtar, bir DIO portunun **sinyal** ve **toprak** pinleri arasına bağlanır; güce ihtiyacı yoktur. **Normalde açık** (basınca devre kapanır) veya **normalde kapalı** (basınca devre açılır) olabilir; bazı anahtarlarda iki kontak da vardır."
+  },
+  "usage": {
+    "en": "Elevator bottom and top limits, arm end stops, and homing a mechanism whose encoder is relative. Code reads it with `DigitalInput` and stops the motor in the direction of the pressed limit.",
+    "tr": "Asansörün alt ve üst sınırları, kolun uç durdurucuları ve encoder'ı bağıl olan bir mekanizmayı sıfır konumuna getirmek. Kod onu `DigitalInput` ile okur ve basılan sınırın yönünde motoru durdurur."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Stopping an elevator at a normally open bottom switch on DIO 0 (WPILib 2026).",
+        "tr": "DIO 0'daki normalde açık alt anahtarda asansörü durdurmak (WPILib 2026)."
+      },
+      "code": "DigitalInput bottomLimit = new DigitalInput(0);\n\nif (speed < 0 && !bottomLimit.get()) {\n  speed = 0; // pressed: stop going down\n}"
+    }
+  ],
+  "related": [
+    "digital-input",
+    "normally-open-switch",
+    "roborio",
+    "encoder"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/sensors/proximity-switches.html",
+      "title": "Proximity Switches – Hardware – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/sensors/digital-inputs-hardware.html",
+      "title": "Digital Inputs – Hardware – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026, roboRIO)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/sensors/limit-switch.html",
+      "title": "Programming Limit Switches – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026)"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "slug": "strain-relief",
+  "track": "electronics",
+  "title": {
+    "en": "Strain relief",
+    "tr": "Gerginlik giderme (strain relief)"
+  },
+  "summary": {
+    "en": "Securing a cable near its connection point, with a little slack, so pulling and vibration do not load the connector or the crimp.",
+    "tr": "Bir kabloyu bağlantı noktasının yakınından, biraz boşluk bırakarak sabitlemek; böylece çekme ve titreşim konnektörü veya crimp'i zorlamaz."
+  },
+  "detail": {
+    "en": "WPILib's wiring best practices: secure cables close to connection points, with enough slack to avoid putting strain on connectors. This keeps cables from coming unplugged and wires from breaking at the connection. In a crimp terminal, the insulation crimp does the same job at a small scale.",
+    "tr": "WPILib'in kablolama en iyi uygulamaları: kabloları bağlantı noktalarına yakın yerden, konnektörleri zorlamayacak kadar boşluk bırakarak sabitle. Bu, kabloların yerinden çıkmasını ve bağlantı noktasında kopmasını önler. Bir crimp terminalinde izolasyon crimp'i aynı işi küçük ölçekte yapar."
+  },
+  "usage": {
+    "en": "Tie down CAN and power leads near controllers, secure snap-in connectors such as the SB50 with clips or ties, and keep runs away from moving parts. It is good practice rather than a numbered 2026 rule.",
+    "tr": "CAN ve güç kablolarını sürücülerin yakınından bağla, SB50 gibi geçmeli konnektörleri klips veya kablo bağıyla sabitle ve hatları hareketli parçalardan uzak tut. Numaralı bir 2026 kuralı değil, iyi uygulamadır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A cable tie a few centimetres from a motor controller's CAN connector, with a small loop of slack before the connector.",
+        "tr": "Motor sürücünün CAN konnektöründen birkaç santimetre önce bir kablo bağı ve konnektörden önce küçük bir boşluk halkası."
+      }
+    }
+  ],
+  "related": [
+    "crimp-connection",
+    "can-bus",
+    "anderson-sb-connector"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/wiring-best-practices.html",
+      "title": "Wiring Best Practices – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-1/intro-to-frc-robot-wiring.html",
+      "title": "Introduction to FRC Robot Wiring – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026 KitBot)"
+    }
+  ]
+}

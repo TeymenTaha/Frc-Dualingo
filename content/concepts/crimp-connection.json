@@ -1,0 +1,54 @@
+{
+  "slug": "crimp-connection",
+  "track": "electronics",
+  "title": {
+    "en": "Crimped connection",
+    "tr": "Crimp bağlantı"
+  },
+  "summary": {
+    "en": "A wire joined to a terminal by squeezing a metal barrel around the bare strands with a crimp tool.",
+    "tr": "Çıplak tellerin etrafındaki metal kovanın crimp pensesiyle sıkıştırılarak kablonun terminale birleştirilmesi."
+  },
+  "detail": {
+    "en": "In general electrical practice (Molex crimping handbook), the crimp pressure must break through the oxide on the strands to make metal-to-metal contact. Too little pressure leaves a loose, high-resistance joint; over-crimping thins the conductor and also raises resistance.\n\nA good open-barrel crimp shows insulation and bare strands in the transition area, no insulation under the conductor crimp, a small bellmouth and a few strand ends past the conductor crimp. The insulation crimp holds the insulation as strain relief.",
+    "tr": "Genel elektrik uygulamasında (Molex crimp el kitabı) crimp basıncı tellerin üzerindeki oksidi kırıp metal-metal temas sağlamalıdır. Az basınç gevşek ve yüksek dirençli bir bağlantı bırakır; aşırı sıkmak iletkeni inceltir ve direnci yine artırır.\n\nİyi bir açık kovanlı crimp'te geçiş bölgesinde hem izolasyon hem çıplak teller görünür, iletken crimp'inin altında izolasyon yoktur, küçük bir ağız genişlemesi ve iletken crimp'inin ilerisinde birkaç tel ucu bulunur. İzolasyon crimp'i izolasyonu tutarak gerginliği giderir."
+  },
+  "usage": {
+    "en": "Ring and fork terminals, 6 AWG lugs on the main breaker, ferrules and connector contacts. CTRE names bad crimps as the most common cause of intermittent connection problems: tug-test every crimp, and redo a loose one instead of taping it.",
+    "tr": "Halka ve çatal terminaller, ana sigortadaki 6 AWG pabuçlar, yüksükler ve konnektör kontakları. CTRE kötü crimp'leri arada bir ortaya çıkan bağlantı sorunlarının en sık nedeni olarak gösterir: her crimp'i çekerek test et, gevşek olanı bantlamak yerine yeniden yap."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A terminal that turns or slides when you pull the wire is a failed crimp: cut it off and crimp a new one.",
+        "tr": "Kabloyu çektiğinde dönen veya kayan bir terminal başarısız bir crimp'tir: kes ve yenisini crimp'le."
+      }
+    }
+  ],
+  "related": [
+    "ferrule",
+    "strain-relief",
+    "wire-gauge",
+    "anderson-sb-connector"
+  ],
+  "sources": [
+    {
+      "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2931/Quality%20Crimp%20Handbook.pdf",
+      "title": "Molex Quality Crimping Handbook (Order No. 63800-0029)",
+      "accessed": "2026-12-18",
+      "version": "Revision C (2009); general crimping practice"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/troubleshooting/canbus-troubleshooting.html",
+      "title": "CAN Bus Troubleshooting – CTR Electronics Phoenix 6 documentation",
+      "accessed": "2026-12-18",
+      "version": "Phoenix 6 (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-1/basic-robot-wiring.html",
+      "title": "How to Wire an FRC Robot – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (roboRIO control system)"
+    }
+  ]
+}

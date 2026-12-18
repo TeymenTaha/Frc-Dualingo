@@ -1,0 +1,572 @@
+{
+  "slug": "encoder-hardware",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/sensors/encoders-hardware.html",
+      "title": "Encoders – Hardware – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.revrobotics.com/rev-crossover-products/sensors/tbe/specs",
+      "title": "Through Bore Encoder Specifications – REV Robotics documentation",
+      "accessed": "2026-12-18",
+      "version": "Through Bore Encoder (REV-11-1271 / REV-11-3174), 2026 docs"
+    },
+    {
+      "url": "https://docs.revrobotics.com/rev-crossover-products/sensors/tbe/application-examples",
+      "title": "Through Bore Encoder Application Examples – REV Robotics documentation",
+      "accessed": "2026-12-18",
+      "version": "Through Bore Encoder V2 docs (2026)"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/encoders",
+      "title": "Using Encoders with the SPARK MAX – REV Robotics documentation",
+      "accessed": "2026-12-18",
+      "version": "SPARK MAX (2026)"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/hardware-reference/cancoder/index.html",
+      "title": "CANcoder – CTR Electronics Phoenix 6 documentation",
+      "accessed": "2026-12-18",
+      "version": "Phoenix 6 (2026)"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/hardware-reference/talonfx/index.html",
+      "title": "Talon FX – CTR Electronics Phoenix 6 documentation",
+      "accessed": "2026-12-18",
+      "version": "Phoenix 6 (2026)"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, R611 (ROBOT frame is not a wire)",
+      "accessed": "2026-12-18",
+      "version": "2026 season (REBUILT), manual version TU22"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "You have met the [[concept:encoder|encoder]] in code. This lesson is about the hardware: which kind of encoder to choose and where its wires go.\n\nWPILib sorts encoders by how they send data:\n\n- A [[concept:quadrature-encoder|quadrature encoder]] outputs two square waves, **A** and **B**, 90° out of phase. Counting edges gives distance; which channel leads gives direction. It is **relative**: it counts from wherever the shaft was at power-on or at the last reset. On the roboRIO it uses **two DIO ports**. Some also have a third **index** channel that pulses once per revolution.\n- An [[concept:absolute-encoder|absolute encoder]] reports where the shaft is within one turn, even right after power-on. **Duty-cycle** encoders use one digital input (the pulse length is proportional to the position); **analog** encoders use one analog input (the voltage is proportional to the position).\n\nResolution is given either in cycles or in edges (counts) per revolution, and the two differ by a factor of **4**. WPILib warns that \"CPR\" and \"PPR\" are used inconsistently, so always check the encoder's manual.",
+        "tr": "[[concept:encoder|Encoder]] ile kodda tanıştın. Bu ders donanımla ilgili: hangi encoder'ı seçeceğin ve kablolarının nereye gideceği.\n\nWPILib encoder'ları veriyi nasıl gönderdiklerine göre ayırır:\n\n- [[concept:quadrature-encoder|Quadrature encoder]], aralarında 90° faz farkı olan **A** ve **B** adlı iki kare dalga üretir. Kenarları saymak mesafeyi, hangi kanalın önde olduğu yönü verir. **Bağıldır**: milin açılışta ya da son sıfırlamada bulunduğu yerden itibaren sayar. roboRIO'da **iki DIO portu** kullanır. Bazılarında turda bir kez darbe veren üçüncü bir **index** kanalı da vardır.\n- [[concept:absolute-encoder|Mutlak (absolute) encoder]], milin bir tur içinde nerede olduğunu açılıştan hemen sonra bile bildirir. **Duty cycle** encoder'lar tek bir dijital giriş kullanır (darbe uzunluğu konumla orantılıdır); **analog** encoder'lar tek bir analog giriş kullanır (gerilim konumla orantılıdır).\n\nÇözünürlük ya tur başına periyot (cycle) ya da tur başına kenar (count) olarak verilir; ikisi arasında **4 kat** fark vardır. WPILib, \"CPR\" ve \"PPR\" terimlerinin tutarsız kullanıldığı konusunda uyarır; bu yüzden encoder'ın kılavuzuna mutlaka bak."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "power-on-angle",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your arm rests at a different angle each time the robot is turned on. Which sensor tells the code the arm's angle immediately at power-on, without driving to a limit switch first?",
+          "tr": "Kolun, robot her açıldığında farklı bir açıda duruyor. Hangi sensör, önce bir limit switch'e gitmeye gerek kalmadan kolun açısını açılış anında koda bildirir?"
+        },
+        "explanation": {
+          "en": "An absolute encoder (duty-cycle, analog, or a CANcoder's absolute position) reports the position within one turn from the moment it powers on. A quadrature encoder only counts change from wherever it started.",
+          "tr": "Mutlak encoder (duty cycle, analog ya da CANcoder'ın mutlak konumu) bir tur içindeki konumu açıldığı andan itibaren bildirir. Quadrature encoder ise yalnızca başladığı yerden itibaren değişimi sayar."
+        },
+        "options": [
+          {
+            "id": "abs",
+            "text": {
+              "en": "An absolute encoder on the arm's pivot",
+              "tr": "Kolun pivotunda bir mutlak encoder"
+            }
+          },
+          {
+            "id": "quad",
+            "text": {
+              "en": "A quadrature encoder on the arm's pivot",
+              "tr": "Kolun pivotunda bir quadrature encoder"
+            },
+            "feedback": {
+              "en": "A quadrature count is relative: it reads 0 at power-on wherever the arm is.",
+              "tr": "Quadrature sayımı bağıldır: kol nerede olursa olsun açılışta 0 okur."
+            }
+          },
+          {
+            "id": "index",
+            "text": {
+              "en": "A quadrature encoder's index channel",
+              "tr": "Bir quadrature encoder'ın index kanalı"
+            },
+            "feedback": {
+              "en": "The index pulses once per revolution, but only when the shaft passes it. At power-on you still don't know where you are.",
+              "tr": "Index turda bir kez darbe verir, ama yalnızca mil o noktadan geçtiğinde. Açılışta yine nerede olduğunu bilmezsin."
+            }
+          },
+          {
+            "id": "motor",
+            "text": {
+              "en": "The motor's built-in encoder",
+              "tr": "Motorun dahili encoder'ı"
+            },
+            "feedback": {
+              "en": "A built-in motor encoder in these lessons is read as a relative count of motor rotations, before the gearbox; it does not know the arm angle at power-on.",
+              "tr": "Bu derslerde motorun dahili encoder'ı, redüktörden önceki motor turlarının bağıl sayımı olarak okunur; açılışta kol açısını bilmez."
+            }
+          }
+        ],
+        "correct": [
+          "abs"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**External encoders and where they plug in**\n\n**REV Through Bore Encoder** (fits around a 1/2\" hex shaft by default): it has both outputs. REV's specifications give **2048 cycles (8192 counts) per revolution** for the quadrature output, plus a duty-cycle absolute output with a 1000 µs (1 kHz) period. With REV's 6-pin-to-PWM-style cable:\n\n- quadrature: the **ENC A** (blue) and **ENC B** (yellow) lines go to **two** roboRIO DIO ports\n- absolute: the **ABS** (white) line goes to **one** DIO port\n\nIt can also feed a SPARK MAX instead: through the encoder port with a brushed motor, or through the Alternate Encoder Adapter or Data Port with a brushless motor (check REV's Alternate Encoder Mode notes first).\n\n**CTRE CANcoder**: a magnetic encoder that talks on the [[concept:can-bus|CAN bus]]. It takes 12 V on its red and black leads and joins the CAN chain with yellow (CAN H) and green (CAN L), so it needs a unique [[concept:can-id|CAN ID]] and **no DIO port**. Its absolute zero is set with the Magnet Offset config; Phoenix Tuner X has a button that does this.",
+        "tr": "**Harici encoder'lar ve nereye takıldıkları**\n\n**REV Through Bore Encoder** (varsayılan olarak 1/2\" altıgen milin etrafına takılır): iki çıkışı da vardır. REV'in teknik özellikleri quadrature çıkışı için **tur başına 2048 cycle (8192 count)** verir; ayrıca periyodu 1000 µs (1 kHz) olan bir duty cycle mutlak çıkışı vardır. REV'in 6 pinden PWM tipi uçlara giden kablosuyla:\n\n- quadrature: **ENC A** (mavi) ve **ENC B** (sarı) hatları roboRIO'nun **iki** DIO portuna gider\n- mutlak: **ABS** (beyaz) hattı **bir** DIO portuna gider\n\nBunun yerine bir SPARK MAX'e de bağlanabilir: fırçalı motorla encoder portu üzerinden, fırçasız motorla Alternate Encoder Adapter ya da Data Port üzerinden (önce REV'in Alternate Encoder Mode notlarına bak).\n\n**CTRE CANcoder**: [[concept:can-bus|CAN bus]] üzerinden haberleşen manyetik bir encoder. Kırmızı ve siyah kablolarından 12 V alır, sarı (CAN H) ve yeşil (CAN L) kablolarla CAN zincirine katılır; bu yüzden benzersiz bir [[concept:can-id|CAN ID]]'ye ihtiyaç duyar ve **DIO portu kullanmaz**. Mutlak sıfırı Magnet Offset ayarıyla belirlenir; Phoenix Tuner X'te bunu yapan bir düğme vardır."
+      },
+      "image": {
+        "file": "encoder-hardware-connections.svg",
+        "alt": {
+          "en": "Three ways encoders connect. A Through Bore Encoder sends A and B to roboRIO DIO 0 and DIO 1 for quadrature, or its ABS line to one DIO port for absolute position. A CANcoder joins the CAN bus with yellow and green wires and gets 12 V from the power distribution device. A NEO motor's built-in encoder plugs into the SPARK MAX encoder port, and the SPARK MAX reports it over CAN.",
+          "tr": "Encoder'ların üç bağlantı şekli. Through Bore Encoder, quadrature için A ve B'yi roboRIO DIO 0 ve DIO 1'e, mutlak konum için ABS hattını tek bir DIO portuna gönderir. CANcoder sarı ve yeşil kablolarla CAN bus'a katılır ve 12 V'u güç dağıtım cihazından alır. NEO motorun dahili encoder'ı SPARK MAX'in encoder portuna takılır; SPARK MAX bu bilgiyi CAN üzerinden bildirir."
+        },
+        "caption": {
+          "en": "Quadrature: 2 DIO. Duty cycle: 1 DIO. CANcoder: CAN. Built-in: motor controller.",
+          "tr": "Quadrature: 2 DIO. Duty cycle: 1 DIO. CANcoder: CAN. Dahili: motor sürücü."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "wire-through-bore",
+        "type": "wiring",
+        "prompt": {
+          "en": "Your code reads a Through Bore Encoder as a quadrature encoder with `new Encoder(0, 1)`: channel A on DIO 0 and channel B on DIO 1. Connect the encoder's signal lines (power and ground travel in the same 3-pin cables and are not shown).",
+          "tr": "Kodun Through Bore Encoder'ı `new Encoder(0, 1)` ile quadrature encoder olarak okuyor: A kanalı DIO 0'da, B kanalı DIO 1'de. Encoder'ın sinyal hatlarını bağla (güç ve toprak aynı 3 pinli kablolarda gider, çizimde gösterilmiyor)."
+        },
+        "explanation": {
+          "en": "Quadrature needs both A and B, each on its own DIO port, in the order the code expects. The ABS line is the separate duty-cycle absolute output and is not part of a quadrature connection.",
+          "tr": "Quadrature için hem A hem B gerekir; her biri kendi DIO portunda ve kodun beklediği sırada olmalıdır. ABS hattı ayrı bir duty cycle mutlak çıkıştır ve quadrature bağlantısının parçası değildir."
+        },
+        "board": {
+          "width": 620,
+          "height": 260,
+          "description": {
+            "en": "A Through Bore Encoder with A, B and ABS outputs on the left, and a roboRIO with DIO 0, DIO 1, DIO 2 and Analog In 0 inputs on the right",
+            "tr": "Solda A, B ve ABS çıkışları olan bir Through Bore Encoder, sağda DIO 0, DIO 1, DIO 2 ve Analog In 0 girişleri olan bir roboRIO"
+          },
+          "elements": []
+        },
+        "components": [
+          {
+            "id": "tbe",
+            "label": {
+              "en": "Through Bore",
+              "tr": "Through Bore"
+            },
+            "x": 30,
+            "y": 50,
+            "width": 170,
+            "height": 160,
+            "ports": [
+              {
+                "id": "a",
+                "label": {
+                  "en": "A",
+                  "tr": "A"
+                },
+                "side": "right",
+                "offset": 0.25
+              },
+              {
+                "id": "b",
+                "label": {
+                  "en": "B",
+                  "tr": "B"
+                },
+                "side": "right",
+                "offset": 0.5,
+                "tone": "yellow"
+              },
+              {
+                "id": "abs",
+                "label": {
+                  "en": "ABS",
+                  "tr": "ABS"
+                },
+                "side": "right",
+                "offset": 0.75
+              }
+            ]
+          },
+          {
+            "id": "rio",
+            "label": {
+              "en": "roboRIO",
+              "tr": "roboRIO"
+            },
+            "x": 400,
+            "y": 30,
+            "width": 190,
+            "height": 200,
+            "tone": "accent",
+            "ports": [
+              {
+                "id": "d0",
+                "label": {
+                  "en": "DIO 0",
+                  "tr": "DIO 0"
+                },
+                "side": "left",
+                "offset": 0.2
+              },
+              {
+                "id": "d1",
+                "label": {
+                  "en": "DIO 1",
+                  "tr": "DIO 1"
+                },
+                "side": "left",
+                "offset": 0.4
+              },
+              {
+                "id": "d2",
+                "label": {
+                  "en": "DIO 2",
+                  "tr": "DIO 2"
+                },
+                "side": "left",
+                "offset": 0.6
+              },
+              {
+                "id": "a0",
+                "label": {
+                  "en": "AI 0",
+                  "tr": "AI 0"
+                },
+                "side": "left",
+                "offset": 0.8
+              }
+            ]
+          }
+        ],
+        "connections": [
+          [
+            "tbe.a",
+            "rio.d0"
+          ],
+          [
+            "tbe.b",
+            "rio.d1"
+          ]
+        ],
+        "wrongConnections": [
+          {
+            "between": [
+              "tbe.abs",
+              "rio.d2"
+            ],
+            "feedback": {
+              "en": "ABS is the duty-cycle absolute output. It is read with a different class and is not needed for a quadrature count.",
+              "tr": "ABS duty cycle mutlak çıkışıdır. Farklı bir sınıfla okunur ve quadrature sayımı için gerekmez."
+            }
+          },
+          {
+            "between": [
+              "tbe.abs",
+              "rio.d1"
+            ],
+            "feedback": {
+              "en": "Channel B goes to DIO 1. ABS is a different signal, so the quadrature decoding would be wrong.",
+              "tr": "DIO 1'e B kanalı gider. ABS farklı bir sinyaldir; quadrature çözümlemesi yanlış olur."
+            }
+          },
+          {
+            "between": [
+              "tbe.a",
+              "rio.a0"
+            ],
+            "feedback": {
+              "en": "Quadrature channels are digital square waves and go to DIO ports, not to an analog input.",
+              "tr": "Quadrature kanalları dijital kare dalgalardır; analog girişe değil, DIO portlarına gider."
+            }
+          },
+          {
+            "between": [
+              "tbe.a",
+              "rio.d1"
+            ],
+            "feedback": {
+              "en": "The code expects A on DIO 0 and B on DIO 1. Swapping them reverses the counting direction.",
+              "tr": "Kod A'yı DIO 0'da, B'yi DIO 1'de bekliyor. Yer değiştirmek sayma yönünü tersine çevirir."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "counts-per-rev",
+        "type": "numeric",
+        "prompt": {
+          "en": "REV lists the Through Bore Encoder's quadrature resolution as 2048 cycles per revolution. A WPILib `Encoder` with default (4X) decoding counts every edge of A and B. How many counts per revolution is that?",
+          "tr": "REV, Through Bore Encoder'ın quadrature çözünürlüğünü tur başına 2048 cycle olarak verir. Varsayılan (4X) çözümlemeyle çalışan bir WPILib `Encoder`'ı A ve B'nin her kenarını sayar. Bu tur başına kaç count eder?"
+        },
+        "explanation": {
+          "en": "Each cycle has 4 edges (rising and falling on A and on B): 2048 × 4 = 8192 counts per revolution, the same value REV gives.",
+          "tr": "Her cycle'da 4 kenar vardır (A'da ve B'de yükselen ve düşen): 2048 × 4 = 8192 count/tur; REV'in verdiği değerle aynı."
+        },
+        "hint": {
+          "en": "WPILib: cycles and edges differ by a factor of 4.",
+          "tr": "WPILib: cycle ile kenar arasında 4 kat fark vardır."
+        },
+        "answer": 8192,
+        "tolerance": 0,
+        "unit": {
+          "en": "counts/rev",
+          "tr": "count/tur"
+        },
+        "commonMistakes": [
+          {
+            "value": 2048,
+            "feedback": {
+              "en": "2048 is cycles per revolution. Each cycle has 4 edges.",
+              "tr": "2048 tur başına cycle sayısıdır. Her cycle'da 4 kenar vardır."
+            }
+          },
+          {
+            "value": 4096,
+            "feedback": {
+              "en": "That counts only 2 edges per cycle. Default 4X decoding counts all 4.",
+              "tr": "Bu, cycle başına yalnızca 2 kenar sayar. Varsayılan 4X çözümleme 4 kenarın hepsini sayar."
+            }
+          },
+          {
+            "value": 512,
+            "feedback": {
+              "en": "You divided by 4 instead of multiplying: there are more edges than cycles.",
+              "tr": "4 ile çarpmak yerine böldün: kenar sayısı cycle sayısından fazladır."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Built-in encoders**\n\nBrushless motors have an encoder built in. REV says the internal encoder of a NEO or NEO 550 **must** be connected to the SPARK MAX's encoder port, and that running a brushless motor without it connected can damage the motor. CTRE describes the Falcon 500 as a brushless motor with an integrated motor controller and a high-resolution encoder. Code reads these encoders through the vendor library over CAN.\n\nA built-in encoder measures the **motor shaft**. If there is a gearbox between the motor and the mechanism, the code has to account for the ratio, and at power-on it still does not know the mechanism's absolute position. An external encoder on the output (an arm pivot, a swerve module's steering) measures the mechanism directly.\n\nOne 2026 rule to remember: R611 says all electrical devices must be isolated from the robot frame, and its note points out that some encoders have grounded enclosures and must be isolated when mounted.",
+        "tr": "**Dahili encoder'lar**\n\nFırçasız motorların içinde bir encoder bulunur. REV, NEO veya NEO 550'nin dahili encoder'ının SPARK MAX'in encoder portuna **mutlaka** bağlanması gerektiğini ve fırçasız bir motoru bu bağlantı olmadan çalıştırmanın motora zarar verebileceğini söyler. CTRE, Falcon 500'ü motor sürücüsü ve yüksek çözünürlüklü encoder'ı içine entegre edilmiş fırçasız bir motor olarak tanımlar. Kod bu encoder'ları üretici kütüphanesiyle CAN üzerinden okur.\n\nDahili encoder **motor milini** ölçer. Motor ile mekanizma arasında bir redüktör varsa kodun bu oranı hesaba katması gerekir; üstelik açılışta mekanizmanın mutlak konumunu yine bilmez. Çıkışa takılan harici bir encoder (kol pivotu, swerve modülünün yön mili) mekanizmayı doğrudan ölçer.\n\nAkılda tutman gereken bir 2026 kuralı: R611 tüm elektrikli cihazların robot şasisinden yalıtılmasını ister; kuralın notu bazı encoder'ların gövdesinin topraklı olduğunu ve montajda yalıtılmaları gerektiğini belirtir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "match-connections",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each encoder setup with where it connects.",
+          "tr": "Her encoder kurulumunu bağlandığı yerle eşleştir."
+        },
+        "explanation": {
+          "en": "Quadrature needs two DIO ports (A and B); a duty-cycle absolute output needs one DIO port; a CANcoder is a CAN device; a NEO's internal encoder plugs into the SPARK MAX encoder port; an analog absolute encoder uses an analog input.",
+          "tr": "Quadrature iki DIO portu ister (A ve B); duty cycle mutlak çıkış bir DIO portu ister; CANcoder bir CAN cihazıdır; NEO'nun dahili encoder'ı SPARK MAX'in encoder portuna takılır; analog mutlak encoder bir analog giriş kullanır."
+        },
+        "pairs": [
+          {
+            "id": "quad",
+            "left": {
+              "en": "Through Bore Encoder, quadrature",
+              "tr": "Through Bore Encoder, quadrature"
+            },
+            "right": {
+              "en": "Two roboRIO DIO ports",
+              "tr": "roboRIO'da iki DIO portu"
+            }
+          },
+          {
+            "id": "duty",
+            "left": {
+              "en": "Through Bore Encoder, absolute (ABS)",
+              "tr": "Through Bore Encoder, mutlak (ABS)"
+            },
+            "right": {
+              "en": "One roboRIO DIO port",
+              "tr": "roboRIO'da bir DIO portu"
+            }
+          },
+          {
+            "id": "cancoder",
+            "left": {
+              "en": "CTRE CANcoder",
+              "tr": "CTRE CANcoder"
+            },
+            "right": {
+              "en": "CAN bus, with 12 V power",
+              "tr": "CAN bus, 12 V beslemeyle"
+            }
+          },
+          {
+            "id": "neo",
+            "left": {
+              "en": "NEO internal encoder",
+              "tr": "NEO dahili encoder"
+            },
+            "right": {
+              "en": "SPARK MAX encoder port",
+              "tr": "SPARK MAX encoder portu"
+            }
+          },
+          {
+            "id": "analog",
+            "left": {
+              "en": "Analog absolute encoder",
+              "tr": "Analog mutlak encoder"
+            },
+            "right": {
+              "en": "One roboRIO analog input",
+              "tr": "roboRIO'da bir analog giriş"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "neo-encoder-cable",
+        "type": "true-false",
+        "prompt": {
+          "en": "A NEO can be run from a SPARK MAX without its encoder cable connected, as long as the code does not read the encoder.",
+          "tr": "Kod encoder'ı okumadığı sürece bir NEO, encoder kablosu bağlı olmadan SPARK MAX ile çalıştırılabilir."
+        },
+        "explanation": {
+          "en": "False. REV says the NEO's internal encoder must be connected to the SPARK MAX encoder port: the controller needs it to drive a brushless motor, and running without it can damage the motor.",
+          "tr": "Yanlış. REV, NEO'nun dahili encoder'ının SPARK MAX encoder portuna bağlı olması gerektiğini söyler: sürücü fırçasız motoru sürmek için ona ihtiyaç duyar ve bağlantı olmadan çalıştırmak motora zarar verebilir."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "cancoder-bring-up",
+        "type": "scenario",
+        "prompt": {
+          "en": "You add a CANcoder to a swerve module's steering shaft so the module knows its angle at power-on. Bring it up.",
+          "tr": "Modül açılışta açısını bilsin diye bir swerve modülünün yön miline CANcoder ekliyorsun. Onu devreye al."
+        },
+        "explanation": {
+          "en": "A CANcoder is a CAN device: it needs 12 V power and the CAN H/L pair. CTRE's blink codes tell you what is wrong (slow red: no valid CAN). Once it communicates, set its absolute zero with the Magnet Offset (Tuner X zeroing button) with the module pointed straight.",
+          "tr": "CANcoder bir CAN cihazıdır: 12 V beslemeye ve CAN H/L çiftine ihtiyaç duyar. CTRE'nin yanıp sönme kodları sorunu söyler (yavaş kırmızı: geçerli CAN yok). Haberleşmeye başladıktan sonra modül düz bakarken mutlak sıfırı Magnet Offset ile (Tuner X sıfırlama düğmesi) ayarla."
+        },
+        "start": "wire",
+        "nodes": [
+          {
+            "id": "wire",
+            "text": {
+              "en": "How do you wire it?",
+              "tr": "Nasıl bağlarsın?"
+            },
+            "choices": [
+              {
+                "id": "can",
+                "text": {
+                  "en": "Red/black to 12 V from the PD, yellow/green into the CAN chain",
+                  "tr": "Kırmızı/siyahı PD'den 12 V'a, sarı/yeşili CAN zincirine"
+                },
+                "next": "led"
+              },
+              {
+                "id": "dio",
+                "text": {
+                  "en": "Its signal wires into two DIO ports, like a quadrature encoder",
+                  "tr": "Sinyal kablolarını quadrature encoder gibi iki DIO portuna"
+                },
+                "next": "fail-dio"
+              }
+            ]
+          },
+          {
+            "id": "led",
+            "text": {
+              "en": "Powered on, its LED blinks slowly in bright red. What next?",
+              "tr": "Güç verildiğinde LED'i yavaşça parlak kırmızı yanıp sönüyor. Sırada ne var?"
+            },
+            "choices": [
+              {
+                "id": "check-can",
+                "text": {
+                  "en": "Check its CAN connection and give it a unique CAN ID",
+                  "tr": "CAN bağlantısını kontrol et ve benzersiz bir CAN ID ver"
+                },
+                "next": "zero"
+              },
+              {
+                "id": "magnet",
+                "text": {
+                  "en": "Move the magnet closer: red means the magnet is out of range",
+                  "tr": "Mıknatısı yaklaştır: kırmızı, mıknatısın menzil dışında olduğu demektir"
+                },
+                "next": "fail-magnet"
+              }
+            ]
+          },
+          {
+            "id": "zero",
+            "text": {
+              "en": "Now the LED blinks rapidly in green. The module reads an angle, but straight ahead is not 0. How do you fix it?",
+              "tr": "Artık LED hızlıca yeşil yanıp sönüyor. Modül bir açı okuyor ama tam ileri 0 değil. Nasıl düzeltirsin?"
+            },
+            "choices": [
+              {
+                "id": "offset",
+                "text": {
+                  "en": "Point the module straight and set the Magnet Offset (Tuner X zeroing)",
+                  "tr": "Modülü düz çevir ve Magnet Offset'i ayarla (Tuner X sıfırlama)"
+                },
+                "next": "ok"
+              },
+              {
+                "id": "reset-each",
+                "text": {
+                  "en": "Point it straight by hand at the start of every match",
+                  "tr": "Her maçın başında elle düz çevir"
+                },
+                "next": "fail-hand"
+              }
+            ]
+          },
+          {
+            "id": "fail-dio",
+            "outcome": "failure",
+            "text": {
+              "en": "The CANcoder communicates over CAN, not through DIO ports. Without CAN and 12 V it never shows up.",
+              "tr": "CANcoder DIO portlarıyla değil, CAN üzerinden haberleşir. CAN ve 12 V olmadan hiç görünmez."
+            }
+          },
+          {
+            "id": "fail-magnet",
+            "outcome": "failure",
+            "text": {
+              "en": "In CTRE's blink-code table, slow bright red means the CANcoder has no valid CAN. The magnet is not the first thing to check.",
+              "tr": "CTRE'nin yanıp sönme tablosunda yavaş parlak kırmızı, CANcoder'ın geçerli CAN'i olmadığı anlamına gelir. İlk kontrol edilecek şey mıknatıs değildir."
+            }
+          },
+          {
+            "id": "fail-hand",
+            "outcome": "failure",
+            "text": {
+              "en": "That throws away the point of an absolute encoder. Store the zero once with the Magnet Offset and the angle is right at every power-on.",
+              "tr": "Bu, mutlak encoder kullanmanın anlamını ortadan kaldırır. Sıfırı bir kez Magnet Offset ile kaydet; açı her açılışta doğru olur."
+            }
+          },
+          {
+            "id": "ok",
+            "outcome": "success",
+            "text": {
+              "en": "Done: the CANcoder is on CAN with its own ID (rapid green: CAN healthy, magnet in range) and its stored offset makes straight ahead read 0 at every power-on.",
+              "tr": "Tamam: CANcoder kendi ID'siyle CAN'de (hızlı yeşil: CAN sağlıklı, mıknatıs menzilde) ve kayıtlı offset sayesinde tam ileri her açılışta 0 okunuyor."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

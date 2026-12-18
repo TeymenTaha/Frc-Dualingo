@@ -1,0 +1,49 @@
+{
+  "slug": "quadrature-encoder",
+  "track": "electronics",
+  "title": {
+    "en": "Quadrature encoder",
+    "tr": "Quadrature encoder"
+  },
+  "summary": {
+    "en": "A relative encoder with two square-wave outputs, A and B, 90° apart; on the roboRIO it uses two DIO ports.",
+    "tr": "Aralarında 90° faz farkı olan A ve B adlı iki kare dalga çıkışlı bağıl encoder; roboRIO'da iki DIO portu kullanır."
+  },
+  "detail": {
+    "en": "Channels A and B are square waves 90° out of phase. Each period (cycle) has 4 edges, and which channel leads gives the direction. Some quadrature encoders add an **index** channel that pulses once per revolution.\n\nA quadrature encoder is **relative**: it counts change from power-on or the last reset and does not know the absolute position. Resolution is given in cycles or in edges per revolution, which differ by a factor of 4; WPILib warns that CPR and PPR are used inconsistently.",
+    "tr": "A ve B kanalları aralarında 90° faz farkı olan kare dalgalardır. Her periyotta (cycle) 4 kenar vardır; hangi kanalın önde olduğu yönü verir. Bazı quadrature encoder'larda turda bir kez darbe veren bir **index** kanalı da bulunur.\n\nQuadrature encoder **bağıldır**: açılıştan veya son sıfırlamadan itibaren değişimi sayar, mutlak konumu bilmez. Çözünürlük tur başına cycle veya kenar olarak verilir; aralarında 4 kat fark vardır. WPILib, CPR ve PPR'nin tutarsız kullanıldığı konusunda uyarır."
+  },
+  "usage": {
+    "en": "Wire A and B to two roboRIO DIO ports and read them with WPILib's `Encoder` class. The REV Through Bore Encoder's quadrature output gives 2048 cycles (8192 counts) per revolution according to REV.",
+    "tr": "A ve B'yi roboRIO'nun iki DIO portuna bağla ve WPILib'in `Encoder` sınıfıyla oku. REV'e göre REV Through Bore Encoder'ın quadrature çıkışı tur başına 2048 cycle (8192 count) verir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Channel A on DIO 0, channel B on DIO 1 (WPILib 2026).",
+        "tr": "A kanalı DIO 0'da, B kanalı DIO 1'de (WPILib 2026)."
+      },
+      "code": "Encoder encoder = new Encoder(0, 1);"
+    }
+  ],
+  "related": [
+    "encoder",
+    "absolute-encoder",
+    "digital-input",
+    "distance-per-pulse"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/sensors/encoders-hardware.html",
+      "title": "Encoders – Hardware – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.revrobotics.com/rev-crossover-products/sensors/tbe/specs",
+      "title": "Through Bore Encoder Specifications – REV Robotics documentation",
+      "accessed": "2026-12-18",
+      "version": "Through Bore Encoder, 2026 docs"
+    }
+  ]
+}

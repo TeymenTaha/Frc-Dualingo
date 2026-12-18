@@ -1,0 +1,48 @@
+{
+  "slug": "digital-input",
+  "track": "electronics",
+  "title": {
+    "en": "Digital input",
+    "tr": "Dijital giriş"
+  },
+  "summary": {
+    "en": "An input that reads only two states, high or low; on the 2026 roboRIO these are the DIO ports.",
+    "tr": "Yalnızca iki durumu, high veya low'u okuyan giriş; 2026 roboRIO'sunda bunlar DIO portlarıdır."
+  },
+  "detail": {
+    "en": "A digital input reads **high** or **low**. The roboRIO's built-in DIO ports (DIO 0–9, more on the MXP) work at **5 V**, so high is 5 V. Each port has signal, power and ground pins.\n\nEvery roboRIO DIO port has a built-in **pull-up resistor** between power and signal, so an unconnected or open input reads high and an input connected to ground reads low. In WPILib 2026 the `DigitalInput` class reads a port, and `get()` returns `true` for high.",
+    "tr": "Dijital giriş **high** veya **low** okur. roboRIO'nun dahili DIO portları (DIO 0–9, MXP'de daha fazlası) **5 V** ile çalışır; yani high 5 V'tur. Her portun sinyal, güç ve toprak pinleri vardır.\n\nHer roboRIO DIO portunda güç ile sinyal arasında dahili bir **pull-up direnci** vardır; bu yüzden boşta veya açık bir giriş high, toprağa bağlı bir giriş low okur. WPILib 2026'da bir portu `DigitalInput` sınıfı okur; `get()` high için `true` döndürür."
+  },
+  "usage": {
+    "en": "Limit switches, beam-break sensors, Hall-effect switches and the signals of quadrature or duty-cycle encoders. Check a sensor's specifications before wiring it, and never connect a port's power pin directly to ground. On the 2027 Systemcore controller the I/O ports work differently (3.3 V Smart I/O); check its documentation.",
+    "tr": "Limit switch'ler, ışın kesme (beam break) sensörleri, Hall etkili anahtarlar ve quadrature veya duty cycle encoder sinyalleri. Bir sensörü bağlamadan önce teknik özelliklerine bak ve bir portun güç pinini asla doğrudan toprağa bağlama. 2027'nin Systemcore denetleyicisinde G/Ç portları farklı çalışır (3,3 V Smart I/O); onun belgelerine bak."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Open input: `true`. Input tied to ground: `false`.",
+        "tr": "Açık giriş: `true`. Toprağa bağlı giriş: `false`."
+      },
+      "code": "DigitalInput input = new DigitalInput(0);\nboolean high = input.get();"
+    }
+  ],
+  "related": [
+    "roborio",
+    "limit-switch",
+    "quadrature-encoder"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/sensors/digital-inputs-hardware.html",
+      "title": "Digital Inputs – Hardware – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026, roboRIO)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/sensors/digital-inputs-software.html",
+      "title": "Digital Inputs – Software – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026)"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "normally-open-switch",
+  "track": "electronics",
+  "title": {
+    "en": "Normally open (NO) switch",
+    "tr": "Normalde açık (NO) anahtar"
+  },
+  "summary": {
+    "en": "A switch whose circuit is open at rest and closes when it is pressed; the opposite is normally closed (NC).",
+    "tr": "Devresi dururken açık olan ve basılınca kapanan anahtar; tersi normalde kapalıdır (NC)."
+  },
+  "detail": {
+    "en": "**Normally open (NO)**: activating the switch closes the circuit. **Normally closed (NC)**: activating it opens the circuit. Many limit switches have both contacts next to a common terminal.\n\nOn a roboRIO DIO port with its pull-up, an NO switch reads `true` while released and `false` while pressed; an NC switch reads `false` while released and `true` while pressed.",
+    "tr": "**Normalde açık (NO)**: anahtar etkinleşince devre kapanır. **Normalde kapalı (NC)**: etkinleşince devre açılır. Birçok limit switch'te iki kontak da ortak bir ucun yanında bulunur.\n\nPull-up'lı bir roboRIO DIO portunda NO anahtar bırakılmışken `true`, basılıyken `false` okur; NC anahtar bırakılmışken `false`, basılıyken `true` okur."
+  },
+  "usage": {
+    "en": "WPILib notes that NC switches are often \"safer\": a wiring failure almost always opens the circuit, which an NC switch reports as pressed, so the code stops the mechanism. With NO, a broken wire looks like \"not pressed\".",
+    "tr": "WPILib, NC anahtarların çoğu zaman \"daha güvenli\" olduğunu belirtir: kablolama arızası neredeyse her zaman devreyi açar; NC anahtar bunu basılı olarak bildirir ve kod mekanizmayı durdurur. NO'da kopuk bir kablo \"basılı değil\" gibi görünür."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A cut wire on DIO: NO reads like \"released\", NC reads like \"pressed\".",
+        "tr": "DIO'da kopuk kablo: NO \"bırakılmış\" gibi, NC \"basılı\" gibi okunur."
+      }
+    }
+  ],
+  "related": [
+    "limit-switch",
+    "digital-input"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/sensors/proximity-switches.html",
+      "title": "Proximity Switches – Hardware – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/sensors/digital-inputs-hardware.html",
+      "title": "Digital Inputs – Hardware – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026, roboRIO)"
+    }
+  ]
+}

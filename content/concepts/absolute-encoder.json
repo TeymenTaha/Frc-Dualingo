@@ -1,0 +1,60 @@
+{
+  "slug": "absolute-encoder",
+  "track": "electronics",
+  "title": {
+    "en": "Absolute encoder",
+    "tr": "Mutlak (absolute) encoder"
+  },
+  "summary": {
+    "en": "An encoder that reports the shaft's position within one turn as soon as it is powered on.",
+    "tr": "Milin bir tur içindeki konumunu açıldığı anda bildiren encoder."
+  },
+  "detail": {
+    "en": "Unlike a quadrature encoder, an absolute encoder knows **where** the shaft is, not just how far it moved. WPILib lists two outputs: **duty cycle** (one digital input; the pulse length is proportional to the position) and **analog** (one analog input; the voltage is proportional to the position). Some absolute encoders, such as the CTRE CANcoder, report over CAN instead.\n\nThe zero point is a stored offset: CTRE sets it with the CANcoder's Magnet Offset config, and the REV Through Bore Encoder V2's zero is factory-calibrated to a notch on its case.",
+    "tr": "Quadrature encoder'ın aksine mutlak encoder milin yalnızca ne kadar döndüğünü değil, **nerede** olduğunu bilir. WPILib iki çıkış türü sayar: **duty cycle** (tek dijital giriş; darbe uzunluğu konumla orantılı) ve **analog** (tek analog giriş; gerilim konumla orantılı). CTRE CANcoder gibi bazı mutlak encoder'lar ise konumu CAN üzerinden bildirir.\n\nSıfır noktası kayıtlı bir offset'tir: CTRE bunu CANcoder'ın Magnet Offset ayarıyla belirler; REV Through Bore Encoder V2'nin sıfırı ise fabrikada gövdesindeki bir çentiğe göre kalibre edilmiştir."
+  },
+  "usage": {
+    "en": "Arms, wrists and swerve module steering, where the code must know the angle at power-on without driving to a limit switch first.",
+    "tr": "Kollar, bilekler ve swerve modüllerinin yön kontrolü: kodun önce bir limit switch'e gitmeden açılışta açıyı bilmesi gereken yerler."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Through Bore Encoder: the white ABS line to one DIO port. CANcoder: on the CAN bus with 12 V power.",
+        "tr": "Through Bore Encoder: beyaz ABS hattı tek bir DIO portuna. CANcoder: 12 V beslemeyle CAN bus'ta."
+      }
+    }
+  ],
+  "related": [
+    "encoder",
+    "quadrature-encoder",
+    "can-bus",
+    "digital-input"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/sensors/encoders-hardware.html",
+      "title": "Encoders – Hardware – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.revrobotics.com/rev-crossover-products/sensors/tbe/specs",
+      "title": "Through Bore Encoder Specifications – REV Robotics documentation",
+      "accessed": "2026-12-18",
+      "version": "Through Bore Encoder, 2026 docs"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/hardware-reference/cancoder/index.html",
+      "title": "CANcoder – CTR Electronics Phoenix 6 documentation",
+      "accessed": "2026-12-18",
+      "version": "Phoenix 6 (2026)"
+    },
+    {
+      "url": "https://docs.revrobotics.com/rev-crossover-products/sensors/tbe",
+      "title": "Through Bore Encoder V2 – REV Robotics documentation",
+      "accessed": "2026-12-18",
+      "version": "Through Bore Encoder V2 (2026)"
+    }
+  ]
+}

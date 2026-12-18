@@ -1,0 +1,610 @@
+{
+  "slug": "wiring-for-inspection",
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.6 Power Distribution (R607, R609–R613, R618, R622–R624) and R716",
+      "accessed": "2026-12-18",
+      "version": "2026 season (REBUILT), manual version TU22"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/wiring-best-practices.html",
+      "title": "Wiring Best Practices – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-1/intro-to-frc-robot-wiring.html",
+      "title": "Introduction to FRC Robot Wiring – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026 KitBot)"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/troubleshooting/canbus-troubleshooting.html",
+      "title": "CAN Bus Troubleshooting – CTR Electronics Phoenix 6 documentation",
+      "accessed": "2026-12-18",
+      "version": "Phoenix 6 (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/can-wiring-basics.html",
+      "title": "CAN Wiring Basics – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026)"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Before a robot may play, a robot inspector checks it against the robot rules. These are the **2026 season** wiring rules (Game Manual TU22); rule numbers and details can change in 2027, so check the new manual at kickoff.\n\n**Wire colours (R624).** All non-signal-level wiring with a constant polarity must be colour-coded along its entire length, from the manufacturer:\n\n- **positive** (+12 V, +5 V…): red, yellow, white, brown, or black with a stripe\n- **negative / common** (−): black or blue\n\nExceptions: wires that come attached to a legal device (and extensions in the same colour as the manufacturer's), and Ethernet cable used for PoE. Outputs of motor controllers, relay modules and sensors are not covered, because their polarity is not constant.\n\n**Wire size (R622).** Every circuit needs copper wire that is thick enough for its breaker or fuse. You learned the table in the lesson *Breakers and Wire Gauge*: [[concept:wire-gauge|wire gauge]] must match the [[concept:branch-circuit-breaker|branch circuit breaker]]. R622's note adds: use wire with clearly labelled sizes, or be ready to prove the size of unlabelled wire.",
+        "tr": "Robotun maça çıkabilmesi için bir robot denetçisi (inspector) onu robot kurallarına göre kontrol eder. Aşağıdakiler **2026 sezonu** kablolama kurallarıdır (Oyun Kılavuzu TU22); kural numaraları ve ayrıntılar 2027'de değişebilir, kickoff'ta yeni kılavuza bak.\n\n**Kablo renkleri (R624).** Sinyal seviyesinde olmayan ve kutbu sabit olan tüm kablolar, üreticiden gelen renkleriyle tüm uzunlukları boyunca renk kodlu olmalıdır:\n\n- **pozitif** (+12 V, +5 V…): kırmızı, sarı, beyaz, kahverengi veya çizgili siyah\n- **negatif / ortak** (−): siyah veya mavi\n\nİstisnalar: yasal bir cihaza takılı gelen kablolar (ve üreticinin rengiyle aynı renkte uzatmaları) ile PoE için kullanılan Ethernet kablosu. Motor sürücülerin, röle modüllerinin ve sensörlerin çıkışları kapsam dışındadır, çünkü kutupları sabit değildir.\n\n**Kablo kesiti (R622).** Her devre, sigortasına veya kesicisine yetecek kalınlıkta bakır kablo ister. Tabloyu *Sigortalar ve Kablo Kesiti* dersinde öğrendin: [[concept:wire-gauge|kablo kesiti]] [[concept:branch-circuit-breaker|dal devre kesicisine]] uygun olmalıdır. R622'nin notu ekler: boyutu açıkça yazılı kablo kullan ya da yazısız kablonun kesitini kanıtlamaya hazır ol."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "positive-colours",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "You are making a new +12 V power lead for a custom circuit from bare wire. Which insulation colours are legal for the positive wire under R624 (2026)? Select all that apply.",
+          "tr": "Özel bir devre için düz kablodan yeni bir +12 V güç kablosu yapıyorsun. R624'e (2026) göre pozitif kablo için hangi izolasyon renkleri yasaldır? Uygun olanların hepsini seç."
+        },
+        "explanation": {
+          "en": "R624 allows red, yellow, white, brown or black-with-stripe for positive, and black or blue for negative. Plain black and blue are reserved for the negative side.",
+          "tr": "R624 pozitif için kırmızı, sarı, beyaz, kahverengi veya çizgili siyaha; negatif için siyah veya maviye izin verir. Düz siyah ve mavi negatif taraf içindir."
+        },
+        "options": [
+          {
+            "id": "red",
+            "text": {
+              "en": "Red",
+              "tr": "Kırmızı"
+            }
+          },
+          {
+            "id": "yellow",
+            "text": {
+              "en": "Yellow",
+              "tr": "Sarı"
+            }
+          },
+          {
+            "id": "white",
+            "text": {
+              "en": "White",
+              "tr": "Beyaz"
+            }
+          },
+          {
+            "id": "blue",
+            "text": {
+              "en": "Blue",
+              "tr": "Mavi"
+            },
+            "feedback": {
+              "en": "Blue is listed for the negative (common) side.",
+              "tr": "Mavi negatif (ortak) taraf için listelenmiştir."
+            }
+          },
+          {
+            "id": "black",
+            "text": {
+              "en": "Plain black",
+              "tr": "Düz siyah"
+            },
+            "feedback": {
+              "en": "Plain black is for the negative side. Only black with a stripe is allowed for positive.",
+              "tr": "Düz siyah negatif taraf içindir. Pozitifte yalnızca çizgili siyaha izin verilir."
+            }
+          },
+          {
+            "id": "green",
+            "text": {
+              "en": "Green",
+              "tr": "Yeşil"
+            },
+            "feedback": {
+              "en": "Green is not in R624's list for power wiring.",
+              "tr": "Yeşil, R624'ün güç kablosu listesinde yoktur."
+            }
+          }
+        ],
+        "correct": [
+          "red",
+          "yellow",
+          "white"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "controller-output",
+        "type": "true-false",
+        "prompt": {
+          "en": "Under R624 (2026), the wires from a motor controller's outputs to a brushed motor must be red and black.",
+          "tr": "R624'e (2026) göre bir motor sürücünün çıkışlarından fırçalı motora giden kablolar kırmızı ve siyah olmalıdır."
+        },
+        "explanation": {
+          "en": "False. R624 covers wiring with a constant polarity and explicitly excludes outputs of motor controllers, relay modules and sensors, whose polarity changes with direction.",
+          "tr": "Yanlış. R624 kutbu sabit olan kabloları kapsar ve yöne göre kutbu değişen motor sürücü, röle modülü ve sensör çıkışlarını açıkça hariç tutar."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Safety and inspectability (2026)**\n\n- **R611**: the robot frame is not a wire. All wiring and electrical devices must be isolated from the frame; inspectors check for more than 120 Ω between either post of the PD's battery connector and any point on the robot. Some sensors (for example some encoders) and cameras have grounded or conductive cases and must be isolated.\n- **R612**: the [[concept:main-breaker|120 A main breaker]] must be quickly and safely reachable from outside the robot: not under an access panel or door, and not on, under or right next to moving parts. Labelling it is strongly recommended.\n- **R613**: the PD, its wiring and all breakers must be visible for inspection (you may open the robot to show them).\n- **R607**: every terminal on the battery and main breaker, including lugs and stripped wire ends, must be fully insulated at all times.\n- **R618**: one wire per PD terminal.",
+        "tr": "**Güvenlik ve denetlenebilirlik (2026)**\n\n- **R611**: robot şasisi bir kablo değildir. Tüm kablolar ve elektrikli cihazlar şasiden yalıtılmalıdır; denetçiler PD'nin akü konnektöründeki iki uçtan herhangi biri ile robotun herhangi bir noktası arasında 120 Ω'dan fazla direnç olup olmadığına bakar. Bazı sensörlerin (örneğin bazı encoder'lar) ve kameraların gövdesi topraklı veya iletkendir; bunlar yalıtılmalıdır.\n- **R612**: [[concept:main-breaker|120 A ana sigortaya]] robotun dışından hızlı ve güvenli şekilde ulaşılabilmelidir: bir erişim kapağı veya kapı altında olmamalı, hareketli parçaların üzerinde, altında veya hemen yanında bulunmamalıdır. Etiketlenmesi şiddetle önerilir.\n- **R613**: PD, kabloları ve tüm sigortalar denetim için görülebilir olmalıdır (göstermek için robotu açabilirsin).\n- **R607**: akü ve ana sigortadaki her terminal, pabuçlar ve soyulmuş kablo uçları dahil, her zaman tamamen yalıtılmış olmalıdır.\n- **R618**: her PD terminaline bir kablo."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "breaker-placement",
+        "type": "hotspot",
+        "prompt": {
+          "en": "Top view of a robot. Which of the four marked positions is the best place for the 120 A main breaker under R612 (2026)?",
+          "tr": "Bir robotun üstten görünüşü. İşaretli dört konumdan hangisi R612'ye (2026) göre 120 A ana sigorta için en uygun yerdir?"
+        },
+        "explanation": {
+          "en": "R612: the main breaker must be quickly and safely accessible from the exterior of the robot. Position 2 is at the edge, away from mechanisms and not under a cover. Covered positions and positions next to moving parts are given as examples of breakers that are not accessible.",
+          "tr": "R612: ana sigortaya robotun dışından hızlı ve güvenli şekilde ulaşılabilmelidir. 2 numaralı konum kenarda, mekanizmalardan uzakta ve bir kapağın altında değil. Kapak altındaki ve hareketli parçaların yanındaki konumlar, erişilebilir olmayan sigorta örnekleri olarak verilir."
+        },
+        "diagram": {
+          "width": 600,
+          "height": 360,
+          "description": {
+            "en": "Top view of a rectangular robot frame. A spinning intake roller runs along the front edge, the electronics panel sits in the middle under a dashed access cover, and an elevator stands at the back. Four numbered positions: 1 next to the intake roller, 2 at the side edge away from mechanisms, 3 under the access cover, 4 between the elevator rails.",
+            "tr": "Dikdörtgen bir robot şasisinin üstten görünüşü. Ön kenar boyunca dönen bir intake silindiri, ortada kesikli çizgili bir erişim kapağının altında elektronik panel, arkada bir asansör var. Numaralı dört konum: 1 intake silindirinin yanında, 2 yan kenarda mekanizmalardan uzakta, 3 erişim kapağının altında, 4 asansör rayları arasında."
+          },
+          "elements": [
+            {
+              "kind": "rect",
+              "x": 60,
+              "y": 40,
+              "width": 480,
+              "height": 280,
+              "tone": "metal",
+              "fill": "outline"
+            },
+            {
+              "kind": "rect",
+              "x": 80,
+              "y": 50,
+              "width": 440,
+              "height": 30,
+              "tone": "warning",
+              "fill": "soft"
+            },
+            {
+              "kind": "line",
+              "x1": 80,
+              "y1": 65,
+              "x2": 520,
+              "y2": 65,
+              "tone": "warning",
+              "width": 2
+            },
+            {
+              "kind": "rect",
+              "x": 190,
+              "y": 130,
+              "width": 220,
+              "height": 110,
+              "tone": "muted",
+              "fill": "soft",
+              "dashed": true
+            },
+            {
+              "kind": "rect",
+              "x": 240,
+              "y": 270,
+              "width": 20,
+              "height": 40,
+              "tone": "metal",
+              "fill": "solid"
+            },
+            {
+              "kind": "rect",
+              "x": 340,
+              "y": 270,
+              "width": 20,
+              "height": 40,
+              "tone": "metal",
+              "fill": "solid"
+            },
+            {
+              "kind": "rect",
+              "x": 260,
+              "y": 280,
+              "width": 80,
+              "height": 20,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 300,
+              "y": 25,
+              "text": {
+                "en": "↑",
+                "tr": "↑"
+              },
+              "anchor": "middle",
+              "tone": "muted"
+            },
+            {
+              "kind": "circle",
+              "cx": 140,
+              "cy": 100,
+              "r": 18,
+              "tone": "danger",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 140,
+              "y": 106,
+              "text": {
+                "en": "1",
+                "tr": "1"
+              },
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "circle",
+              "cx": 515,
+              "cy": 190,
+              "r": 18,
+              "tone": "danger",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 515,
+              "y": 196,
+              "text": {
+                "en": "2",
+                "tr": "2"
+              },
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "circle",
+              "cx": 300,
+              "cy": 185,
+              "r": 18,
+              "tone": "danger",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 300,
+              "y": 191,
+              "text": {
+                "en": "3",
+                "tr": "3"
+              },
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "circle",
+              "cx": 300,
+              "cy": 290,
+              "r": 14,
+              "tone": "danger",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 300,
+              "y": 295,
+              "text": {
+                "en": "4",
+                "tr": "4"
+              },
+              "anchor": "middle",
+              "bold": true
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "intake",
+            "area": {
+              "kind": "circle",
+              "cx": 140,
+              "cy": 100,
+              "r": 22
+            },
+            "feedback": {
+              "en": "Right next to the intake roller: R612 gives breakers immediately adjacent to moving components as not safely accessible.",
+              "tr": "İntake silindirinin hemen yanında: R612, hareketli parçaların hemen yanındaki sigortaları güvenle erişilemez olarak sayar."
+            }
+          },
+          {
+            "id": "edge",
+            "area": {
+              "kind": "circle",
+              "cx": 515,
+              "cy": 190,
+              "r": 22
+            }
+          },
+          {
+            "id": "cover",
+            "area": {
+              "kind": "circle",
+              "cx": 300,
+              "cy": 185,
+              "r": 22
+            },
+            "feedback": {
+              "en": "Under an access cover: R612 names breakers covered by an access panel or door as not quickly accessible.",
+              "tr": "Bir erişim kapağının altında: R612, bir erişim paneli veya kapının örttüğü sigortaları hızlı erişilemez olarak sayar."
+            }
+          },
+          {
+            "id": "elevator",
+            "area": {
+              "kind": "circle",
+              "cx": 300,
+              "cy": 290,
+              "r": 18
+            },
+            "feedback": {
+              "en": "Between the elevator rails it is next to moving parts, and a person would reach into the mechanism to switch it off.",
+              "tr": "Asansör rayları arasında hareketli parçaların yanındadır; kapatmak için kişinin elini mekanizmanın içine sokması gerekir."
+            }
+          }
+        ],
+        "correct": [
+          "edge"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "match-findings",
+        "type": "matching",
+        "prompt": {
+          "en": "An inspector finds these problems. Match each one with the 2026 rule it breaks.",
+          "tr": "Bir denetçi bu sorunları buluyor. Her birini çiğnediği 2026 kuralıyla eşleştir."
+        },
+        "explanation": {
+          "en": "Two wires in one PD terminal: R618. A main breaker under a hatch: R612. A +12 V lead in green wire: R624. A bare lug on the main breaker: R607. 18 AWG wire on a 40 A breaker: R622.",
+          "tr": "Bir PD terminalinde iki kablo: R618. Kapak altında ana sigorta: R612. Yeşil kabloda +12 V: R624. Ana sigortada çıplak pabuç: R607. 40 A kesicide 18 AWG kablo: R622."
+        },
+        "pairs": [
+          {
+            "id": "r618",
+            "left": {
+              "en": "Two wires clamped into one PD output terminal",
+              "tr": "Bir PD çıkış terminaline sıkıştırılmış iki kablo"
+            },
+            "right": {
+              "en": "R618",
+              "tr": "R618"
+            }
+          },
+          {
+            "id": "r612",
+            "left": {
+              "en": "Main breaker under a hinged hatch",
+              "tr": "Menteşeli bir kapağın altındaki ana sigorta"
+            },
+            "right": {
+              "en": "R612",
+              "tr": "R612"
+            }
+          },
+          {
+            "id": "r624",
+            "left": {
+              "en": "+12 V for a custom circuit carried on green wire",
+              "tr": "Özel devrenin +12 V'u yeşil kabloyla taşınıyor"
+            },
+            "right": {
+              "en": "R624",
+              "tr": "R624"
+            }
+          },
+          {
+            "id": "r607",
+            "left": {
+              "en": "Uninsulated lug on the main breaker",
+              "tr": "Ana sigortada yalıtılmamış pabuç"
+            },
+            "right": {
+              "en": "R607",
+              "tr": "R607"
+            }
+          },
+          {
+            "id": "r622",
+            "left": {
+              "en": "18 AWG wire on a 40 A motor breaker",
+              "tr": "40 A motor kesicisinde 18 AWG kablo"
+            },
+            "right": {
+              "en": "R622",
+              "tr": "R622"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Securing wires and strain relief**\n\nThese are not numbered rules but WPILib's best practices, and they prevent most mid-match failures:\n\n- Secure cables close to their connection points, with enough slack that the connector carries no pull. WPILib calls this [[concept:strain-relief|strain relief]]: it keeps cables from coming unplugged and wires from breaking at the connector.\n- Keep every wire run secured and away from moving parts, and tie down extra length in a small bundle.\n- Secure snap-in connectors such as the SB50 with clips or cable ties.\n- Label devices and wires, and tug each connection after wiring.",
+        "tr": "**Kabloları sabitleme ve gerginlik giderme**\n\nBunlar numaralı kurallar değil, WPILib'in en iyi uygulamalarıdır ve maç ortasındaki arızaların çoğunu önler:\n\n- Kabloları bağlantı noktalarına yakın yerden sabitle, ama konnektörü çekmeyecek kadar boşluk bırak. WPILib buna [[concept:strain-relief|gerginlik giderme (strain relief)]] der: kabloların yerinden çıkmasını ve konnektör ağzında kopmasını önler.\n- Her kablo hattını sabitle ve hareketli parçalardan uzak tut; fazla uzunluğu küçük bir demet halinde bağla.\n- SB50 gibi geçmeli konnektörleri klips veya kablo bağıyla sabitle.\n- Cihazları ve kabloları etiketle, kabloladıktan sonra her bağlantıyı çekerek kontrol et."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "strain-relief-choice",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A CAN lead to a motor controller on a moving arm keeps pulling out of its connector. What is the best fix?",
+          "tr": "Hareketli bir kol üzerindeki motor sürücüye giden CAN kablosu sürekli konnektöründen çıkıyor. En iyi çözüm nedir?"
+        },
+        "explanation": {
+          "en": "WPILib: secure cables close to the connection points with enough slack to avoid strain on the connector, and secure runs near moving parts. Then the arm's motion pulls on the tie point, not on the connector.",
+          "tr": "WPILib: kabloları bağlantı noktalarına yakın yerden, konnektörü zorlamayacak kadar boşluk bırakarak sabitle ve hareketli parçaların yakınındaki hatları sabitle. Böylece kolun hareketi konnektörü değil, bağlama noktasını çeker."
+        },
+        "options": [
+          {
+            "id": "relief",
+            "text": {
+              "en": "Tie the cable down near the connector, leaving a little slack, and route a service loop for the arm's motion",
+              "tr": "Kabloyu konnektörün yakınından, biraz boşluk bırakarak bağla ve kolun hareketi için bir servis döngüsü bırak"
+            }
+          },
+          {
+            "id": "tight",
+            "text": {
+              "en": "Pull the cable tight and zip-tie it so it cannot move at all",
+              "tr": "Kabloyu gergin çek ve hiç oynamayacak şekilde kelepçele"
+            },
+            "feedback": {
+              "en": "A tight cable on a moving arm pulls on the connector every time the arm moves. Leave slack at the connector.",
+              "tr": "Hareketli bir kolda gergin kablo, kol her hareket ettiğinde konnektörü çeker. Konnektörde boşluk bırak."
+            }
+          },
+          {
+            "id": "glue",
+            "text": {
+              "en": "Hot-glue the connector so it cannot come out",
+              "tr": "Konnektörü çıkmasın diye sıcak silikonla yapıştır"
+            },
+            "feedback": {
+              "en": "This hides the strain instead of removing it, and makes the connector hard to inspect and service.",
+              "tr": "Bu, gerginliği ortadan kaldırmak yerine gizler; konnektörü kontrol etmeyi ve bakımını zorlaştırır."
+            }
+          },
+          {
+            "id": "longer",
+            "text": {
+              "en": "Use a much longer cable and let it hang loose",
+              "tr": "Çok daha uzun bir kablo kullan ve serbestçe sallanmasına izin ver"
+            },
+            "feedback": {
+              "en": "Loose cable can be caught by mechanisms or other robots. WPILib says to secure wire runs and keep them away from moving parts.",
+              "tr": "Serbest kablo mekanizmalara veya diğer robotlara takılabilir. WPILib kablo hatlarını sabitlemeyi ve hareketli parçalardan uzak tutmayı söyler."
+            }
+          }
+        ],
+        "correct": [
+          "relief"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Troubleshooting: a device drops off CAN**\n\nWhen a motor controller disappears from the vendor tool or the Driver Station reports CAN errors, work from the simple to the specific, as CTRE and WPILib describe:\n\n1. Is the device powered? Check its LED, its breaker and its power connections.\n2. With the robot **off**, measure CAN H to CAN L: about 60 Ω means both [[concept:can-termination|terminations]] are present; about 120 Ω means one end is missing.\n3. Jostle the [[concept:can-bus|CAN]] wiring section by section with the robot on; a red LED blip while you move one section points to a loose contact there. Tug-test the crimps and connectors in that section.\n4. Check for duplicate [[concept:can-id|CAN IDs]] in the vendor tool.\n\nRemember R716 (2026): nothing may be added that interferes with, alters or blocks CAN communication between the roboRIO and the devices on the bus.",
+        "tr": "**Sorun giderme: bir cihaz CAN'den düşüyor**\n\nBir motor sürücü üretici aracında kaybolduğunda veya Driver Station CAN hataları bildirdiğinde, CTRE ve WPILib'in anlattığı gibi basitten özele doğru ilerle:\n\n1. Cihaza güç geliyor mu? LED'ine, sigortasına ve güç bağlantılarına bak.\n2. Robot **kapalıyken** CAN H ile CAN L arasını ölç: yaklaşık 60 Ω iki [[concept:can-termination|sonlandırmanın]] da yerinde olduğunu, yaklaşık 120 Ω bir ucun eksik olduğunu gösterir.\n3. Robot açıkken [[concept:can-bus|CAN]] kablolarını bölüm bölüm oynat; bir bölümü oynatırken LED'in kırmızı yanıp sönmesi orada gevşek bir temas olduğunu gösterir. O bölümdeki crimp'leri ve konnektörleri çekerek test et.\n4. Üretici aracında aynı [[concept:can-id|CAN ID]]'ye sahip cihaz olup olmadığına bak.\n\nR716'yı (2026) unutma: roboRIO ile hattaki cihazlar arasındaki CAN iletişimini bozan, değiştiren veya engelleyen hiçbir şey eklenemez."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "can-dropout",
+        "type": "scenario",
+        "prompt": {
+          "en": "In the last match, both drivetrain controllers on the right side dropped out for a second every time the robot was hit, and then came back. On the bench everything looks fine. Find the fault.",
+          "tr": "Son maçta robot her çarpıldığında sağ taraftaki iki sürüş motor sürücüsü bir saniyeliğine devreden çıktı, sonra geri geldi. Masada her şey normal görünüyor. Arızayı bul."
+        },
+        "explanation": {
+          "en": "Faults that come and go with impacts are loose contacts. With the robot off, the 60 Ω reading rules out a missing terminator; jostling the harness while watching the LEDs finds the section, and a tug test finds the bad crimp, which is then redone and secured.",
+          "tr": "Darbeyle gelip giden arızalar gevşek temastır. Robot kapalıyken 60 Ω okumak eksik sonlandırıcıyı eler; LED'leri izlerken demeti oynatmak bölümü, çekme testi de kötü crimp'i bulur; crimp yeniden yapılır ve kablo sabitlenir."
+        },
+        "start": "measure",
+        "nodes": [
+          {
+            "id": "measure",
+            "text": {
+              "en": "Robot off: you measure 60 Ω between CAN H and CAN L. What does that tell you, and what next?",
+              "tr": "Robot kapalı: CAN H ile CAN L arasında 60 Ω ölçüyorsun. Bu sana ne söyler ve sırada ne var?"
+            },
+            "choices": [
+              {
+                "id": "jostle",
+                "text": {
+                  "en": "Both terminations are fine. Power on and jostle the CAN wiring section by section, watching the LEDs",
+                  "tr": "İki sonlandırma da yerinde. Gücü aç ve LED'leri izleyerek CAN kablolarını bölüm bölüm oynat"
+                },
+                "next": "section"
+              },
+              {
+                "id": "terminator",
+                "text": {
+                  "en": "Add a 120 Ω resistor near the right-side controllers to be safe",
+                  "tr": "Garanti olsun diye sağ taraftaki sürücülerin yanına bir 120 Ω direnç ekle"
+                },
+                "next": "fail-term"
+              }
+            ]
+          },
+          {
+            "id": "section",
+            "text": {
+              "en": "When you wiggle the connector between the two right-side controllers, both blink red. What now?",
+              "tr": "İki sağ taraf sürücüsü arasındaki konnektörü oynattığında ikisi de kırmızı yanıp sönüyor. Şimdi ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "recrimp",
+                "text": {
+                  "en": "Tug-test each crimped wire in that connector, redo the loose one, and tie the cable down with strain relief",
+                  "tr": "O konnektördeki her crimp'lenmiş kabloyu çekerek test et, gevşek olanı yeniden yap ve kabloyu gerginlik gidererek sabitle"
+                },
+                "next": "ok"
+              },
+              {
+                "id": "ids",
+                "text": {
+                  "en": "Change both controllers' CAN IDs",
+                  "tr": "İki sürücünün de CAN ID'sini değiştir"
+                },
+                "next": "fail-ids"
+              }
+            ]
+          },
+          {
+            "id": "fail-term",
+            "outcome": "failure",
+            "text": {
+              "en": "60 Ω already shows correct termination at both ends. A third resistor in the middle changes the bus and does not fix a loose contact.",
+              "tr": "60 Ω, iki uçta da sonlandırmanın doğru olduğunu zaten gösterir. Ortaya üçüncü bir direnç eklemek hattı değiştirir ve gevşek teması düzeltmez."
+            }
+          },
+          {
+            "id": "fail-ids",
+            "outcome": "failure",
+            "text": {
+              "en": "The devices worked on the bench and only drop out when wiring moves, so the IDs are not the problem. CTRE calls red blips while jostling wiring a sure sign of loose contact points.",
+              "tr": "Cihazlar masada çalıştı ve yalnızca kablolar oynayınca düşüyor; yani sorun ID'ler değil. CTRE, kablolar oynatılırken görülen kırmızı yanıp sönmeyi gevşek temasın kesin işareti olarak tanımlar."
+            }
+          },
+          {
+            "id": "ok",
+            "outcome": "success",
+            "text": {
+              "en": "One CAN wire pulled out of its crimp. After re-crimping and securing the cable near the connector, the controllers stay on the bus through hits.",
+              "tr": "Bir CAN kablosu crimp'inden çıktı. Yeniden crimp'leyip kabloyu konnektörün yakınından sabitledikten sonra sürücüler darbelerde de hatta kalıyor."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

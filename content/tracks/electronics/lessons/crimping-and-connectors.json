@@ -1,0 +1,601 @@
+{
+  "slug": "crimping-and-connectors",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-1/basic-robot-wiring.html",
+      "title": "How to Wire an FRC Robot – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (roboRIO control system)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-1/intro-to-frc-robot-wiring.html",
+      "title": "Introduction to FRC Robot Wiring – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026 KitBot)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/preemptive-troubleshooting.html",
+      "title": "Robot Preemptive Troubleshooting – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-control/pdh/gs/wiring",
+      "title": "Wiring the Power Distribution Hub – REV Robotics documentation",
+      "accessed": "2026-12-18",
+      "version": "REV PDH (2026)"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/troubleshooting/canbus-troubleshooting.html",
+      "title": "CAN Bus Troubleshooting – CTR Electronics Phoenix 6 documentation",
+      "accessed": "2026-12-18",
+      "version": "Phoenix 6 (2026)"
+    },
+    {
+      "url": "https://store.ctr-electronics.com/products/weidmuller-ferrule-pack-of-20",
+      "title": "Weidmuller Ferrule (Pack of 20) – CTR Electronics store",
+      "accessed": "2026-12-18",
+      "version": "Product page, accessed December 2026"
+    },
+    {
+      "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2931/Quality%20Crimp%20Handbook.pdf",
+      "title": "Molex Quality Crimping Handbook (Order No. 63800-0029)",
+      "accessed": "2026-12-18",
+      "version": "Revision C (2009); general crimping practice, not FRC-specific"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, R609, R618 and R623",
+      "accessed": "2026-12-18",
+      "version": "2026 season (REBUILT), manual version TU22"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Most robot wiring problems are not in the devices but in the **connections**. CTRE's CAN troubleshooting guide says bad crimps and connection points are the **most common cause of intermittent connection issues**.\n\nA [[concept:crimp-connection|crimped connection]] joins a wire to a terminal by squeezing a metal barrel around the bare strands with a crimp tool. Molex's crimping handbook (general electrical practice, not an FRC rule) explains that the pressure must break through the oxide on the strands to make good **metal-to-metal contact**. Too little pressure leaves a loose, high-resistance joint; over-crimping squeezes the conductor too thin and also raises the resistance.\n\nThe parts of an open-barrel crimp terminal:\n\n- **conductor crimp**: grips the bare strands; this carries the current\n- **insulation crimp**: grips the insulation and acts as strain relief against vibration and bending\n- **transition area** between them: both the end of the insulation and the bare strands should be visible here; no insulation may be caught under the conductor crimp\n- **bellmouth** and **conductor brush**: a small flare and a few strand ends just past the conductor crimp show the strands went all the way through",
+        "tr": "Robot kablolama sorunlarının çoğu cihazlarda değil, **bağlantılarda** çıkar. CTRE'nin CAN sorun giderme rehberi, kötü crimp'lerin ve bağlantı noktalarının **arada bir ortaya çıkan bağlantı sorunlarının en sık nedeni** olduğunu söyler.\n\n[[concept:crimp-connection|Crimp bağlantı]], çıplak tellerin etrafındaki metal bir kovanı crimp pensesiyle sıkıştırarak kabloyu bir terminale birleştirir. Molex'in crimp el kitabı (genel elektrik uygulaması, FRC kuralı değil), basıncın tellerin üzerindeki oksit tabakasını kırıp iyi bir **metal-metal temas** sağlaması gerektiğini açıklar. Az basınç gevşek ve yüksek dirençli bir bağlantı bırakır; aşırı sıkmak (over-crimp) iletkeni fazla inceltir ve direnci yine artırır.\n\nAçık kovanlı bir crimp terminalinin bölümleri:\n\n- **iletken crimp'i**: çıplak telleri kavrar; akım buradan geçer\n- **izolasyon crimp'i**: izolasyonu kavrar ve titreşime, bükülmeye karşı gerginlik giderici (strain relief) görevi görür\n- aradaki **geçiş bölgesi**: burada hem izolasyonun ucu hem çıplak teller görünmelidir; iletken crimp'inin altına izolasyon sıkışmamalıdır\n- **ağız genişlemesi (bellmouth)** ve **tel fırçası (conductor brush)**: iletken crimp'inin hemen ilerisindeki küçük genişleme ve birkaç tel ucu, tellerin sonuna kadar girdiğini gösterir"
+      },
+      "image": {
+        "file": "crimping-and-connectors-crimp-quality.svg",
+        "alt": {
+          "en": "Three crimped terminals side by side. 1, marked with a check: insulation and bare strands both visible between the insulation crimp and the conductor crimp, strand ends just past the conductor crimp. 2, marked with a cross: the insulation is pushed under the conductor crimp, so the barrel grips plastic instead of copper. 3, marked with a cross: the wire was stripped too short and stray strands stick out of the barrel.",
+          "tr": "Yan yana üç crimp'lenmiş terminal. 1, onay işaretli: izolasyon crimp'i ile iletken crimp'i arasında hem izolasyon hem çıplak teller görünüyor, tel uçları iletken crimp'inin hemen ilerisinde. 2, çarpı işaretli: izolasyon iletken crimp'inin altına itilmiş, kovan bakır yerine plastiği kavrıyor. 3, çarpı işaretli: kablo çok kısa soyulmuş ve dışarı taşan teller kovanın dışında kalmış."
+        },
+        "caption": {
+          "en": "1 good; 2 insulation under the conductor crimp; 3 strands outside the barrel.",
+          "tr": "1 iyi; 2 iletken crimp'inin altında izolasyon; 3 kovanın dışında teller."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "crimp-anatomy",
+        "type": "hotspot",
+        "prompt": {
+          "en": "Which part of this crimp terminal holds the wire's insulation and acts as strain relief?",
+          "tr": "Bu crimp terminalinin hangi bölümü kablonun izolasyonunu tutar ve gerginlik giderici görevi görür?"
+        },
+        "explanation": {
+          "en": "The insulation crimp (4) grips the insulation so that bending and vibration do not reach the strands in the conductor crimp (2). Molex recommends a bend test to judge it.",
+          "tr": "İzolasyon crimp'i (4) izolasyonu kavrar; böylece bükülme ve titreşim iletken crimp'indeki (2) tellere ulaşmaz. Molex bunu değerlendirmek için bükme testi önerir."
+        },
+        "hint": {
+          "en": "It is the grip furthest from the contact end.",
+          "tr": "Kontak ucundan en uzak tutuştur."
+        },
+        "diagram": {
+          "width": 640,
+          "height": 220,
+          "description": {
+            "en": "Side view of a crimp terminal on a wire, from left to right: ring contact (1), conductor crimp around bare strands (2), transition area (3), insulation crimp around the insulation (4), insulated wire (5)",
+            "tr": "Bir kabloya takılı crimp terminalinin yandan görünüşü, soldan sağa: halka kontak (1), çıplak tellerin etrafındaki iletken crimp'i (2), geçiş bölgesi (3), izolasyonun etrafındaki izolasyon crimp'i (4), izolasyonlu kablo (5)"
+          },
+          "elements": [
+            {
+              "kind": "circle",
+              "cx": 70,
+              "cy": 110,
+              "r": 45,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 70,
+              "cy": 110,
+              "r": 16,
+              "tone": "default",
+              "fill": "outline"
+            },
+            {
+              "kind": "rect",
+              "x": 115,
+              "y": 98,
+              "width": 50,
+              "height": 24,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 165,
+              "y": 82,
+              "width": 110,
+              "height": 56,
+              "tone": "metal",
+              "fill": "solid"
+            },
+            {
+              "kind": "rect",
+              "x": 275,
+              "y": 100,
+              "width": 70,
+              "height": 20,
+              "tone": "warning",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 345,
+              "y": 76,
+              "width": 120,
+              "height": 68,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 330,
+              "y": 92,
+              "width": 290,
+              "height": 36,
+              "tone": "red",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 70,
+              "y": 185,
+              "text": {
+                "en": "1",
+                "tr": "1"
+              },
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 220,
+              "y": 185,
+              "text": {
+                "en": "2",
+                "tr": "2"
+              },
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 310,
+              "y": 185,
+              "text": {
+                "en": "3",
+                "tr": "3"
+              },
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 405,
+              "y": 185,
+              "text": {
+                "en": "4",
+                "tr": "4"
+              },
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 560,
+              "y": 185,
+              "text": {
+                "en": "5",
+                "tr": "5"
+              },
+              "anchor": "middle",
+              "bold": true
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "contact",
+            "area": {
+              "kind": "rect",
+              "x": 20,
+              "y": 60,
+              "width": 100,
+              "height": 100
+            },
+            "feedback": {
+              "en": "That is the contact (ring) that goes onto the device's terminal stud.",
+              "tr": "Bu, cihazın terminal saplamasına takılan kontak (halka) kısmıdır."
+            }
+          },
+          {
+            "id": "conductor",
+            "area": {
+              "kind": "rect",
+              "x": 165,
+              "y": 75,
+              "width": 110,
+              "height": 70
+            },
+            "feedback": {
+              "en": "The conductor crimp grips the bare strands and carries the current. It should not grip insulation.",
+              "tr": "İletken crimp'i çıplak telleri kavrar ve akımı taşır. İzolasyonu kavramamalıdır."
+            }
+          },
+          {
+            "id": "transition",
+            "area": {
+              "kind": "rect",
+              "x": 275,
+              "y": 85,
+              "width": 70,
+              "height": 50
+            },
+            "feedback": {
+              "en": "The transition area is where you check that both insulation and bare strands are visible.",
+              "tr": "Geçiş bölgesi, hem izolasyonun hem de çıplak tellerin göründüğünü kontrol ettiğin yerdir."
+            }
+          },
+          {
+            "id": "insulation",
+            "area": {
+              "kind": "rect",
+              "x": 345,
+              "y": 70,
+              "width": 120,
+              "height": 80
+            }
+          },
+          {
+            "id": "wire",
+            "area": {
+              "kind": "rect",
+              "x": 470,
+              "y": 85,
+              "width": 150,
+              "height": 50
+            },
+            "feedback": {
+              "en": "That is the insulated wire itself, not part of the terminal.",
+              "tr": "Bu, terminalin parçası değil, izolasyonlu kablonun kendisidir."
+            }
+          }
+        ],
+        "correct": [
+          "insulation"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "judge-crimp",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which observation shows a good crimp?",
+          "tr": "Hangi gözlem iyi bir crimp'i gösterir?"
+        },
+        "explanation": {
+          "en": "In a good crimp, the end of the insulation and the bare strands are both visible in the transition area, and no insulation is caught in the conductor crimp. The wire then survives a firm tug.",
+          "tr": "İyi bir crimp'te geçiş bölgesinde hem izolasyonun ucu hem çıplak teller görünür ve iletken crimp'inde izolasyon sıkışmamıştır. Böyle bir kablo sıkıca çekildiğinde de yerinde kalır."
+        },
+        "options": [
+          {
+            "id": "visible",
+            "text": {
+              "en": "Both insulation and bare strands are visible between the two crimps, and the wire survives a tug",
+              "tr": "İki crimp arasında hem izolasyon hem çıplak teller görünüyor ve kablo çekme testinden geçiyor"
+            }
+          },
+          {
+            "id": "hidden",
+            "text": {
+              "en": "The insulation goes all the way into the conductor crimp so no copper is visible",
+              "tr": "İzolasyon iletken crimp'inin içine kadar giriyor, hiç bakır görünmüyor"
+            },
+            "feedback": {
+              "en": "Insulation under the conductor crimp means the barrel grips plastic instead of copper: high resistance and a weak joint.",
+              "tr": "İletken crimp'inin altındaki izolasyon, kovanın bakır yerine plastiği kavradığı anlamına gelir: yüksek direnç ve zayıf bağlantı."
+            }
+          },
+          {
+            "id": "tape",
+            "text": {
+              "en": "The terminal is wrapped in electrical tape so it cannot move",
+              "tr": "Terminal oynamasın diye elektrik bandıyla sarılmış"
+            },
+            "feedback": {
+              "en": "WPILib warns that electrical tape can hide a loose crimp. Tape does not make a bad crimp good.",
+              "tr": "WPILib, elektrik bandının gevşek bir crimp'i gizleyebileceği konusunda uyarır. Bant kötü bir crimp'i iyi yapmaz."
+            }
+          },
+          {
+            "id": "pliers",
+            "text": {
+              "en": "It was squeezed as hard as possible with ordinary pliers",
+              "tr": "Sıradan bir pense ile olabildiğince sıkı sıkılmış"
+            },
+            "feedback": {
+              "en": "Crimps need the right tool and die for the terminal. Over-crimping thins the conductor and raises the resistance.",
+              "tr": "Crimp, terminale uygun pense ve ağız ister. Aşırı sıkmak iletkeni inceltir ve direnci artırır."
+            }
+          }
+        ],
+        "correct": [
+          "visible"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Connectors you will meet on an FRC robot**\n\n- **Push-button (Weidmuller) terminals**: WPILib says many CAN and power connectors in the control system use Weidmuller LSF wire-to-board connectors, and REV's PDH uses push-button terminals for its CAN and low-current channels. Press the button, insert the wire stripped about 8 mm (5/16 in), release, then **tug** to check it is seated.\n- **Lever (Wago) terminals**: the [[concept:power-distribution-hub|PDH]]'s main and high-current channels use latching lever terminals, and WPILib's KitBot guide joins motor and controller wires with Wago 221 lever connectors. WPILib advises **not** to tin (solder-coat) wires before inserting them, to get the best pull-out force and lowest resistance.\n- **[[concept:ferrule|Ferrules]]**: a thin metal sleeve crimped onto a stranded wire end. WPILib calls them optional; they reinforce the connection and stop the strands from splaying. CTRE sells Weidmuller ferrules sized for its Weidmuller ports.\n- **Ring and fork terminals, lugs**: crimped onto wires for screw or stud terminals, such as some motor controller inputs and the 6 AWG lugs on the main breaker.\n- **[[concept:anderson-sb-connector|Anderson SB]]**: the battery connector in the main power path (R609: SB type only, not SBS).\n- **3-pin PWM-style connectors**: for [[concept:pwm-signal|PWM]] devices and sensors on the roboRIO's PWM and DIO headers.\n\nTwo 2026 rules apply to all of them: R623 allows connectors and splices in branch circuits if the whole electrical path is appropriately gauged and rated, and R618 allows only **one wire per PD terminal**; to power several devices from one circuit, splice them into a single lead (for example with a crimped splice or an insulated terminal block).",
+        "tr": "**FRC robotunda karşılaşacağın konnektörler**\n\n- **Basmalı (Weidmuller) terminaller**: WPILib, kontrol sistemindeki birçok CAN ve güç konnektörünün Weidmuller LSF kablo-kart konnektörü olduğunu söyler; REV'in PDH'si de CAN ve düşük akım kanallarında basmalı terminaller kullanır. Düğmeye bas, yaklaşık 8 mm (5/16 inç) soyulmuş kabloyu sok, bırak ve yerine oturduğunu görmek için **çek**.\n- **Kollu (Wago) terminaller**: [[concept:power-distribution-hub|PDH]]'nin ana ve yüksek akım kanalları kilitlenen kollu terminaller kullanır; WPILib'in KitBot rehberi motor ve sürücü kablolarını Wago 221 kollu konnektörlerle birleştirir. WPILib, en iyi tutunma kuvveti ve en düşük direnç için kabloları takmadan önce kalaylamamayı (lehimle kaplamamayı) önerir.\n- **[[concept:ferrule|Yüksük (ferrule)]]**: çok telli kablonun ucuna crimp'lenen ince metal kovan. WPILib bunları isteğe bağlı sayar; bağlantıyı güçlendirir ve tellerin dağılmasını önler. CTRE, kendi Weidmuller portlarına uygun ölçüde Weidmuller yüksükleri satar.\n- **Halka ve çatal terminaller, pabuçlar**: vidalı veya saplamalı terminaller için kablolara crimp'lenir; örneğin bazı motor sürücü girişleri ve ana sigortadaki 6 AWG pabuçlar.\n- **[[concept:anderson-sb-connector|Anderson SB]]**: ana güç hattındaki akü konnektörü (R609: yalnızca SB tipi, SBS değil).\n- **3 pinli PWM tipi konnektörler**: roboRIO'nun PWM ve DIO başlıklarındaki [[concept:pwm-signal|PWM]] cihazları ve sensörler için.\n\nİki 2026 kuralı hepsine uygulanır: R623, tüm elektrik yolu uygun kesitte ve değerde olduğu sürece dal devrelerinde konnektör ve ek kullanılmasına izin verir; R618 ise **her PD terminaline yalnızca bir kablo** bağlanmasına izin verir. Bir devreden birkaç cihaz beslemek için onları tek bir ana kabloya ekle (örneğin crimp'li bir ek veya yalıtımlı bir klemens bloğuyla)."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "match-connectors",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each connection with the connector WPILib's or REV's wiring guide uses for it.",
+          "tr": "Her bağlantıyı, WPILib'in veya REV'in kablolama rehberinin kullandığı konnektörle eşleştir."
+        },
+        "explanation": {
+          "en": "Battery to robot: Anderson SB. Main breaker stud: crimped 6 AWG lug. PDH high-current channel: lever (Wago) terminal. PDH low-current channel: push-button terminal. Sensor on a DIO port: 3-pin PWM-style connector.",
+          "tr": "Akü ile robot: Anderson SB. Ana sigorta saplaması: crimp'lenmiş 6 AWG pabuç. PDH yüksek akım kanalı: kollu (Wago) terminal. PDH düşük akım kanalı: basmalı terminal. DIO portundaki sensör: 3 pinli PWM tipi konnektör."
+        },
+        "pairs": [
+          {
+            "id": "battery",
+            "left": {
+              "en": "Battery to the main power path",
+              "tr": "Akü ile ana güç hattı"
+            },
+            "right": {
+              "en": "Anderson SB connector",
+              "tr": "Anderson SB konnektör"
+            }
+          },
+          {
+            "id": "breaker",
+            "left": {
+              "en": "Wire to the 120 A main breaker",
+              "tr": "120 A ana sigortaya giden kablo"
+            },
+            "right": {
+              "en": "Crimped 6 AWG lug",
+              "tr": "Crimp'lenmiş 6 AWG pabuç"
+            }
+          },
+          {
+            "id": "pdh",
+            "left": {
+              "en": "Motor controller to a PDH high-current channel",
+              "tr": "Motor sürücü ile PDH yüksek akım kanalı"
+            },
+            "right": {
+              "en": "Lever (Wago) terminal",
+              "tr": "Kollu (Wago) terminal"
+            }
+          },
+          {
+            "id": "low",
+            "left": {
+              "en": "Radio power on a PDH low-current channel",
+              "tr": "PDH düşük akım kanalındaki radyo beslemesi"
+            },
+            "right": {
+              "en": "Push-button terminal",
+              "tr": "Basmalı terminal"
+            }
+          },
+          {
+            "id": "dio",
+            "left": {
+              "en": "Limit switch on a DIO port",
+              "tr": "DIO portundaki limit switch"
+            },
+            "right": {
+              "en": "3-pin PWM-style connector",
+              "tr": "3 pinli PWM tipi konnektör"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "tin-for-wago",
+        "type": "true-false",
+        "prompt": {
+          "en": "Before inserting a stranded wire into a Wago lever terminal, you should tin the end with solder so it holds better.",
+          "tr": "Çok telli bir kabloyu Wago kollu terminale takmadan önce daha iyi tutması için ucunu lehimle kalaylamalısın."
+        },
+        "explanation": {
+          "en": "False. WPILib advises against tinning wires before inserting them into the Wago terminals, to maximize pull-out force and minimize resistance. If you want to stop strands splaying, use a ferrule.",
+          "tr": "Yanlış. WPILib, en yüksek tutunma kuvveti ve en düşük direnç için kabloları Wago terminallere takmadan önce kalaylamamayı önerir. Tellerin dağılmasını önlemek istiyorsan yüksük kullan."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**The pull test**\n\nEvery guide ends the same way: **tug** on the connection. CTRE says to tug-test each crimped wire one at a time; WPILib says to tug each wire after inserting it into a Weidmuller terminal (if it comes out, insert it further or strip a little more); REV calls it a \"smart tug\": a reasonable amount of force, plus a look for stray strands outside the connector. Molex uses a destructive pull-force test to check a crimping process, because cut strands, a missing bellmouth or brush, or the wrong crimp height all lower the force a crimp can hold.\n\nWhen a crimp fails the tug test, cut it off and make a new one. Do not cover it with tape or solder over it.",
+        "tr": "**Çekme testi**\n\nHer rehber aynı şekilde biter: bağlantıyı **çek**. CTRE her crimp'lenmiş kabloyu tek tek çekerek test etmeyi söyler; WPILib, Weidmuller terminale taktıktan sonra her kabloyu çekmeyi söyler (çıkarsa daha derine sok veya biraz daha soy); REV buna \"akıllı çekme\" (smart tug) der: makul bir kuvvet ve konnektörün dışında kalan tel var mı diye bir bakış. Molex, bir crimp sürecini kontrol etmek için yıkıcı bir çekme kuvveti testi kullanır; çünkü kesik teller, eksik ağız genişlemesi veya tel fırçası ya da yanlış crimp yüksekliği, crimp'in dayanabileceği kuvveti düşürür.\n\nBir crimp çekme testinden geçemezse onu kes ve yenisini yap. Bantla örtme veya üstünden lehimleme."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "flaky-intake",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your intake motor controller blinks and briefly drops out every time the robot hits something. Find and fix the cause.",
+          "tr": "Intake motor sürücün, robot bir yere her çarptığında yanıp sönüyor ve kısa süreliğine devreden çıkıyor. Nedeni bul ve düzelt."
+        },
+        "explanation": {
+          "en": "A fault that appears with impacts is a loose contact. Tug-test the connections one at a time; when a crimp pulls loose, cut it off and re-crimp with the right terminal and tool, then tug again.",
+          "tr": "Darbeyle ortaya çıkan bir arıza gevşek temastır. Bağlantıları tek tek çekerek test et; bir crimp yerinden çıkarsa onu kes, doğru terminal ve penseyle yeniden crimp'le ve tekrar çek."
+        },
+        "start": "first",
+        "nodes": [
+          {
+            "id": "first",
+            "text": {
+              "en": "Where do you start?",
+              "tr": "Nereden başlarsın?"
+            },
+            "choices": [
+              {
+                "id": "tug",
+                "text": {
+                  "en": "Tug-test each connection on that controller's power and CAN wiring, one at a time",
+                  "tr": "O sürücünün güç ve CAN kablolarındaki her bağlantıyı tek tek çekerek test et"
+                },
+                "next": "found"
+              },
+              {
+                "id": "swap",
+                "text": {
+                  "en": "Replace the motor controller",
+                  "tr": "Motor sürücüyü değiştir"
+                },
+                "next": "fail-swap"
+              }
+            ]
+          },
+          {
+            "id": "found",
+            "text": {
+              "en": "One ring terminal on the power input turns and slides when you pull it: the wire is loose inside the crimp. What now?",
+              "tr": "Güç girişindeki bir halka terminal çekince dönüyor ve kayıyor: kablo crimp'in içinde gevşek. Şimdi ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "recrimp",
+                "text": {
+                  "en": "Cut it off, strip to the right length and crimp a new terminal with the correct tool, then tug again",
+                  "tr": "Kes, doğru uzunlukta soy, doğru penseyle yeni terminal crimp'le ve tekrar çek"
+                },
+                "next": "ok"
+              },
+              {
+                "id": "tape",
+                "text": {
+                  "en": "Wrap it tightly in electrical tape",
+                  "tr": "Sıkıca elektrik bandıyla sar"
+                },
+                "next": "fail-tape"
+              },
+              {
+                "id": "squeeze",
+                "text": {
+                  "en": "Squeeze the old crimp harder with pliers",
+                  "tr": "Eski crimp'i pense ile daha sıkı sık"
+                },
+                "next": "fail-squeeze"
+              }
+            ]
+          },
+          {
+            "id": "fail-swap",
+            "outcome": "failure",
+            "text": {
+              "en": "A new controller on the same loose wiring drops out the same way. A fault that appears on impact points to a loose contact, which CTRE names as the most common cause of intermittent problems.",
+              "tr": "Aynı gevşek kablolamaya takılan yeni sürücü de aynı şekilde devreden çıkar. Darbeyle ortaya çıkan arıza gevşek temasa işaret eder; CTRE bunu arada bir ortaya çıkan sorunların en sık nedeni olarak gösterir."
+            }
+          },
+          {
+            "id": "fail-tape",
+            "outcome": "failure",
+            "text": {
+              "en": "Tape hides the problem without fixing it. WPILib warns that loose crimps can be hidden under electrical tape; the next hit causes the same dropout.",
+              "tr": "Bant sorunu düzeltmeden gizler. WPILib gevşek crimp'lerin elektrik bandı altında gizlenebileceği konusunda uyarır; bir sonraki darbe aynı kesintiye yol açar."
+            }
+          },
+          {
+            "id": "fail-squeeze",
+            "outcome": "failure",
+            "text": {
+              "en": "Pliers do not form a proper crimp and can over-crimp the barrel, cutting strands. The joint stays unreliable.",
+              "tr": "Pense düzgün bir crimp oluşturmaz ve kovanı aşırı sıkıp telleri kesebilir. Bağlantı güvenilmez kalır."
+            }
+          },
+          {
+            "id": "ok",
+            "outcome": "success",
+            "text": {
+              "en": "The new crimp passes the tug test and the controller no longer drops out on impacts.",
+              "tr": "Yeni crimp çekme testinden geçiyor ve sürücü artık darbelerde devreden çıkmıyor."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "ferrule-steps",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the steps for connecting a stranded wire to a push-button terminal with a ferrule in order.",
+          "tr": "Çok telli bir kabloyu yüksükle basmalı bir terminale bağlama adımlarını sırala."
+        },
+        "explanation": {
+          "en": "Choose the ferrule for the wire size, strip so the strands fill the ferrule, crimp it with a ferrule crimp tool, check that no strands escaped, insert it into the terminal, then tug-test.",
+          "tr": "Kablo kesitine uygun yüksüğü seç, teller yüksüğü dolduracak kadar soy, yüksük penseyle crimp'le, dışarı taşan tel olmadığını kontrol et, terminale tak ve çekerek test et."
+        },
+        "items": [
+          {
+            "en": "Pick a ferrule that matches the wire gauge",
+            "tr": "Kablo kesitine uyan bir yüksük seç"
+          },
+          {
+            "en": "Strip the wire so the bare strands fill the ferrule",
+            "tr": "Kabloyu, çıplak teller yüksüğü dolduracak kadar soy"
+          },
+          {
+            "en": "Slide the ferrule on and crimp it with a ferrule crimp tool",
+            "tr": "Yüksüğü geçir ve yüksük pensesiyle crimp'le"
+          },
+          {
+            "en": "Check that no strands stick out",
+            "tr": "Dışarı taşan tel olmadığını kontrol et"
+          },
+          {
+            "en": "Press the button, insert the ferrule fully and release",
+            "tr": "Düğmeye bas, yüksüğü tamamen sok ve bırak"
+          },
+          {
+            "en": "Tug on the wire to confirm it is held",
+            "tr": "Kablonun tutulduğunu doğrulamak için çek"
+          }
+        ]
+      }
+    }
+  ]
+}

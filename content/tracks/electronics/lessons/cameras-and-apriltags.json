@@ -1,0 +1,349 @@
+{
+  "slug": "cameras-and-apriltags",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/vision-processing/introduction/what-is-vision.html",
+      "title": "What is Vision? – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/vision-processing/introduction/strategies-for-vision-programming.html",
+      "title": "Strategies for Vision Programming – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/vision-processing/apriltag/apriltag-intro.html",
+      "title": "What Are AprilTags? – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 5.11 AprilTags, R203 and R704",
+      "accessed": "2026-12-18",
+      "version": "2026 season (REBUILT), manual version TU22"
+    },
+    {
+      "url": "https://docs.photonvision.org/en/latest/",
+      "title": "PhotonVision documentation (third-party)",
+      "accessed": "2026-12-18",
+      "version": "PhotonVision docs, latest (accessed December 2026)"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Cameras on an FRC robot do two different jobs (WPILib, \"What is Vision?\"):\n\n- **Streaming for the drivers**: the image is sent to the Driver Station so the drive team can see what the robot sees. It is simple and quick to set up; in WPILib the `CameraServer` class streams a USB camera plugged into the roboRIO to the dashboard.\n- **Vision processing**: the robot computes information from the frames, such as a target's angle and distance from the camera, to help it align or drive in autonomous. WPILib notes this takes more technical knowledge and time.\n\nBoth use the robot's network link. In the 2026 rules, R704 limits communication between the robot and the operator console to **7.0 Mbit/s** with the Vivid Hosting radio, on the ports listed in Table 8-5 (for example 1180–1190 for camera streams from a USB camera on the roboRIO). Resolution and frame rate decide how much of that a stream uses.",
+        "tr": "FRC robotundaki kameralar iki farklı iş yapar (WPILib, \"What is Vision?\"):\n\n- **Sürücüler için yayın (streaming)**: görüntü Driver Station'a gönderilir, böylece sürüş ekibi robotun gördüğünü görür. Kurması basit ve hızlıdır; WPILib'de `CameraServer` sınıfı roboRIO'ya takılı bir USB kameranın görüntüsünü dashboard'a yayınlar.\n- **Görüntü işleme (vision processing)**: robot karelerden bilgi hesaplar; örneğin bir hedefin kameraya göre açısını ve uzaklığını. Bu bilgi hizalanmaya veya otonom sürüşe yardım eder. WPILib, bunun daha fazla teknik bilgi ve zaman gerektirdiğini belirtir.\n\nİkisi de robotun ağ bağlantısını kullanır. 2026 kurallarında R704, robot ile operatör konsolu arasındaki iletişimi Vivid Hosting radyosuyla **7,0 Mbit/s** ile ve Tablo 8-5'te listelenen portlarla sınırlar (örneğin roboRIO'daki USB kameranın yayını için 1180–1190). Bir yayının bu sınırdan ne kadar kullandığını çözünürlük ve kare hızı belirler."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "laggy-stream",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your drivers use two USB cameras on the roboRIO at full resolution and frame rate. On the practice field the image lags and the robot sometimes feels slow to respond. Decide what to do.",
+          "tr": "Sürücülerin roboRIO'ya takılı iki USB kamerayı tam çözünürlük ve kare hızında kullanıyor. Antrenman sahasında görüntü gecikiyor ve robot bazen geç tepki veriyor gibi. Ne yapacağına karar ver."
+        },
+        "explanation": {
+          "en": "The radio link is limited (7.0 Mbit/s for the VH-109 in 2026, R704), and robot control shares it. WPILib notes that bandwidth limits the resolution and frame rate you can stream. Lower them until the stream fits, keeping what the drivers actually need.",
+          "tr": "Radyo bağlantısı sınırlıdır (2026'da VH-109 için 7,0 Mbit/s, R704) ve robot kontrolü de bu bağlantıyı paylaşır. WPILib, bant genişliğinin yayınlanabilecek çözünürlüğü ve kare hızını sınırladığını belirtir. Sürücülerin gerçekten ihtiyaç duyduğunu koruyarak bu değerleri yayın sığana kadar düşür."
+        },
+        "start": "first",
+        "nodes": [
+          {
+            "id": "first",
+            "text": {
+              "en": "What is the most likely cause?",
+              "tr": "En olası neden ne?"
+            },
+            "choices": [
+              {
+                "id": "bandwidth",
+                "text": {
+                  "en": "The streams use too much of the limited robot–console bandwidth",
+                  "tr": "Yayınlar, robot ile konsol arasındaki sınırlı bant genişliğinin çok fazlasını kullanıyor"
+                },
+                "next": "fix"
+              },
+              {
+                "id": "usb",
+                "text": {
+                  "en": "The USB cables are too long",
+                  "tr": "USB kabloları çok uzun"
+                },
+                "next": "fail-usb"
+              }
+            ]
+          },
+          {
+            "id": "fix",
+            "text": {
+              "en": "How do you fix it?",
+              "tr": "Nasıl düzeltirsin?"
+            },
+            "choices": [
+              {
+                "id": "lower",
+                "text": {
+                  "en": "Lower resolution and frame rate (or stream one camera at a time) until the stream fits",
+                  "tr": "Yayın sığana kadar çözünürlüğü ve kare hızını düşür (veya aynı anda tek kamera yayınla)"
+                },
+                "next": "ok"
+              },
+              {
+                "id": "port",
+                "text": {
+                  "en": "Send the streams over a port that is not in Table 8-5",
+                  "tr": "Yayınları Tablo 8-5'te olmayan bir porttan gönder"
+                },
+                "next": "fail-port"
+              }
+            ]
+          },
+          {
+            "id": "fail-usb",
+            "outcome": "failure",
+            "text": {
+              "en": "Lag on the Driver Station screen together with slow robot response points to the shared network link, not the cable between camera and roboRIO.",
+              "tr": "Driver Station ekranındaki gecikmenin robotun yavaş tepkisiyle birlikte görülmesi, kamera ile roboRIO arasındaki kabloyu değil, paylaşılan ağ bağlantısını işaret eder."
+            }
+          },
+          {
+            "id": "fail-port",
+            "outcome": "failure",
+            "text": {
+              "en": "R704 restricts robot–console communication to the ports in Table 8-5, and the bandwidth limit applies to all of it. Another port would break the rule and still not add bandwidth.",
+              "tr": "R704, robot ile konsol arasındaki iletişimi Tablo 8-5'teki portlarla sınırlar ve bant genişliği sınırı hepsine uygulanır. Başka bir port kuralı çiğner, bant genişliğini de artırmaz."
+            }
+          },
+          {
+            "id": "ok",
+            "outcome": "success",
+            "text": {
+              "en": "The smaller stream fits within the limit, so the image is smooth again and control packets are no longer delayed.",
+              "tr": "Küçültülen yayın sınırın içine sığar; görüntü yeniden akıcı olur ve kontrol paketleri artık gecikmez."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Where does vision processing run?**\n\nWPILib describes three options:\n\n- **On the roboRIO**, inside the robot program: easy to build and deploy, but it can slow down the robot program running on the same processor.\n- **On the Driver Station laptop**: the video is streamed to the laptop and processed there. Faster than the roboRIO, but latency is higher and bandwidth limits the resolution and frame rate.\n- **On a [[concept:vision-coprocessor|vision coprocessor]]**, a separate computer on the robot's network: it runs at full speed without interfering with the robot program, with low latency and little bandwidth use. It needs more programming expertise and adds a little weight. WPILib names the Raspberry Pi as a good fit; some teams use an Nvidia Jetson, which generally needs advanced Linux knowledge.\n\nMany teams run ready-made vision software on a coprocessor. Two common examples are **third-party products**, not part of WPILib or FIRST: **PhotonVision** (free, open-source vision software that runs on boards such as Raspberry Pi and Orange Pi) and **Limelight** (a commercial vision product). Their features change every season, so follow their own documentation.",
+        "tr": "**Görüntü işleme nerede çalışır?**\n\nWPILib üç seçenek anlatır:\n\n- **roboRIO'da**, robot programının içinde: derlemesi ve yüklemesi kolaydır, ama aynı işlemcide çalışan robot programını yavaşlatabilir.\n- **Driver Station dizüstü bilgisayarında**: görüntü bilgisayara yayınlanır ve orada işlenir. roboRIO'dan hızlıdır, ama gecikme daha yüksektir ve bant genişliği çözünürlüğü ve kare hızını sınırlar.\n- Robotun ağındaki ayrı bir bilgisayar olan **[[concept:vision-coprocessor|görüntü işleme yardımcı işlemcisinde]] (coprocessor)**: robot programını etkilemeden tam hızda, düşük gecikmeyle ve az bant genişliği kullanarak çalışır. Daha fazla programlama deneyimi ister ve biraz ağırlık ekler. WPILib Raspberry Pi'yi uygun bir seçenek olarak gösterir; bazı takımlar genellikle ileri düzey Linux bilgisi gerektiren Nvidia Jetson kullanır.\n\nBirçok takım hazır görüntü işleme yazılımlarını bir coprocessor üzerinde çalıştırır. Sık görülen iki örnek WPILib'in veya FIRST'ün parçası olmayan **üçüncü taraf ürünlerdir**: **PhotonVision** (Raspberry Pi ve Orange Pi gibi kartlarda çalışan ücretsiz, açık kaynak görüntü işleme yazılımı) ve **Limelight** (ticari bir görüntü işleme ürünü). Özellikleri her sezon değiştiği için kendi belgelerini takip et."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "match-locations",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each place vision code can run with its main drawback, as WPILib describes it.",
+          "tr": "Görüntü işleme kodunun çalışabileceği her yeri, WPILib'in anlattığı temel dezavantajıyla eşleştir."
+        },
+        "explanation": {
+          "en": "roboRIO: shares the processor with the robot program. Driver Station: higher latency and limited by bandwidth. Coprocessor: needs more expertise and adds a little weight, but runs at full speed without slowing the robot program.",
+          "tr": "roboRIO: işlemciyi robot programıyla paylaşır. Driver Station: daha yüksek gecikme ve bant genişliği sınırı. Coprocessor: daha fazla uzmanlık ister ve biraz ağırlık ekler, ama robot programını yavaşlatmadan tam hızda çalışır."
+        },
+        "pairs": [
+          {
+            "id": "rio",
+            "left": {
+              "en": "roboRIO",
+              "tr": "roboRIO"
+            },
+            "right": {
+              "en": "Can slow down the robot program",
+              "tr": "Robot programını yavaşlatabilir"
+            }
+          },
+          {
+            "id": "ds",
+            "left": {
+              "en": "Driver Station laptop",
+              "tr": "Driver Station dizüstü bilgisayarı"
+            },
+            "right": {
+              "en": "Higher latency; bandwidth limits the video",
+              "tr": "Daha yüksek gecikme; bant genişliği görüntüyü sınırlar"
+            }
+          },
+          {
+            "id": "cop",
+            "left": {
+              "en": "Coprocessor",
+              "tr": "Coprocessor"
+            },
+            "right": {
+              "en": "More programming expertise and a little extra weight",
+              "tr": "Daha fazla programlama uzmanlığı ve biraz ek ağırlık"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**AprilTags**\n\n[[concept:apriltag|AprilTags]] are visual markers developed at the University of Michigan. Each tag encodes an **ID** in a grid of black and white squares. WPILib notes that FIRST has used the **36h11** tag family since 2024.\n\nIn the **2026** game manual (section 5.11) there are **32** unique tags on the field, **IDs 1–32**, each an 8.125 in (20.64 cm) square mounted on a polycarbonate panel. Because every tag sits at a known position, WPILib describes how they are used:\n\n- **simple alignment**: turn until the tag is centered in the image\n- **pose estimation**: from the tag's corners, compute where the camera is relative to the tag; combined with the tag's known position on the field (looked up by its ID), this gives the robot's position on the field\n\nA rule to know: R203 lists imagery on your robot that mimics 36h11 AprilTags as a way of interfering with other robots' sensing, which is not allowed. Tag positions and IDs change with each game, so check the new manual at kickoff.",
+        "tr": "**AprilTag'ler**\n\n[[concept:apriltag|AprilTag]]'ler Michigan Üniversitesi'nde geliştirilmiş görsel işaretlerdir. Her etiket, siyah ve beyaz karelerden oluşan bir ızgarada bir **ID** taşır. WPILib, FIRST'ün 2024'ten beri **36h11** etiket ailesini kullandığını belirtir.\n\n**2026** oyun kılavuzunda (bölüm 5.11) sahada **32** farklı etiket vardır, **ID'leri 1–32**; her biri polikarbonat bir panele monte edilmiş 8,125 inç (20,64 cm) kenarlı bir karedir. Her etiket bilinen bir konumda durduğu için WPILib kullanım şekillerini şöyle anlatır:\n\n- **basit hizalama**: etiket görüntünün ortasına gelene kadar dön\n- **konum kestirimi (pose estimation)**: etiketin köşelerinden kameranın etikete göre nerede olduğunu hesapla; bunu etiketin sahadaki bilinen konumuyla (ID'sine bakılarak bulunur) birleştirince robotun sahadaki konumu elde edilir\n\nBilmen gereken bir kural: R203, robotun üzerinde 36h11 AprilTag'leri taklit eden görselleri diğer robotların algılamasına müdahale yöntemi olarak sayar; buna izin verilmez. Etiketlerin konumları ve ID'leri her oyunda değişir; kickoff'ta yeni kılavuza bak."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "tag-facts",
+        "type": "fill-blanks",
+        "prompt": {
+          "en": "Fill in the 2026 AprilTag facts (type the values).",
+          "tr": "2026 AprilTag bilgilerini doldur (değerleri yaz)."
+        },
+        "explanation": {
+          "en": "2026 game manual, section 5.11: all markers are from the 36h11 family, IDs 1–32, so there are 32 unique tags.",
+          "tr": "2026 oyun kılavuzu, bölüm 5.11: tüm işaretler 36h11 ailesindendir, ID'ler 1–32; yani 32 farklı etiket vardır."
+        },
+        "hint": {
+          "en": "The family name is a number, a letter and a number.",
+          "tr": "Aile adı bir sayı, bir harf ve bir sayıdan oluşur."
+        },
+        "text": {
+          "en": "Tag family: {{family}}. Number of unique tags on the 2026 field: {{count}}.",
+          "tr": "Etiket ailesi: {{family}}. 2026 sahasındaki farklı etiket sayısı: {{count}}."
+        },
+        "blanks": {
+          "family": [
+            "36h11",
+            "tag36h11"
+          ],
+          "count": [
+            "32"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pose-pipeline",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the steps of AprilTag-based pose estimation in order.",
+          "tr": "AprilTag tabanlı konum kestiriminin adımlarını sırala."
+        },
+        "explanation": {
+          "en": "WPILib's description: the image is converted to grayscale, tag outlines (quads) are found, the ID is decoded, the tag's field position is looked up by its ID, and the camera's position relative to the tag is combined with it to estimate the robot's field position.",
+          "tr": "WPILib'in anlatımı: görüntü gri tonlamaya çevrilir, etiket çerçeveleri (dörtgenler) bulunur, ID çözülür, etiketin sahadaki konumu ID'sine göre bulunur ve kameranın etikete göre konumu bununla birleştirilerek robotun sahadaki konumu kestirilir."
+        },
+        "items": [
+          {
+            "en": "Capture a frame from the camera",
+            "tr": "Kameradan bir kare al"
+          },
+          {
+            "en": "Convert it to a grayscale image",
+            "tr": "Gri tonlamalı görüntüye çevir"
+          },
+          {
+            "en": "Find the four-cornered tag outlines",
+            "tr": "Dört köşeli etiket çerçevelerini bul"
+          },
+          {
+            "en": "Decode each tag's ID",
+            "tr": "Her etiketin ID'sini çöz"
+          },
+          {
+            "en": "Look up that tag's known position on the field",
+            "tr": "O etiketin sahadaki bilinen konumunu bul"
+          },
+          {
+            "en": "Combine it with the camera-to-tag position to estimate the robot's position",
+            "tr": "Bunu kameranın etikete göre konumuyla birleştirip robotun konumunu kestir"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "coprocessor-choice",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your team wants AprilTag pose estimation at a high frame rate without slowing down the robot program or using much radio bandwidth. Where should the processing run?",
+          "tr": "Takımın, robot programını yavaşlatmadan ve çok radyo bant genişliği kullanmadan yüksek kare hızında AprilTag konum kestirimi istiyor. İşleme nerede çalışmalı?"
+        },
+        "explanation": {
+          "en": "WPILib: a coprocessor runs at full speed without interfering with the robot program, with minimal latency and bandwidth use; only the results go to the roboRIO over the network.",
+          "tr": "WPILib: coprocessor robot programına karışmadan, en düşük gecikme ve bant genişliğiyle tam hızda çalışır; ağ üzerinden roboRIO'ya yalnızca sonuçlar gider."
+        },
+        "options": [
+          {
+            "id": "cop",
+            "text": {
+              "en": "On a vision coprocessor on the robot",
+              "tr": "Robottaki bir görüntü işleme coprocessor'ında"
+            }
+          },
+          {
+            "id": "rio",
+            "text": {
+              "en": "On the roboRIO, in the robot program",
+              "tr": "roboRIO'da, robot programının içinde"
+            },
+            "feedback": {
+              "en": "Vision on the same processor can cause performance problems for the robot program.",
+              "tr": "Aynı işlemcide görüntü işleme, robot programında performans sorunlarına yol açabilir."
+            }
+          },
+          {
+            "id": "ds",
+            "text": {
+              "en": "On the Driver Station laptop",
+              "tr": "Driver Station dizüstü bilgisayarında"
+            },
+            "feedback": {
+              "en": "Every frame would have to cross the radio link: higher latency, and bandwidth limits resolution and frame rate.",
+              "tr": "Her kare radyo bağlantısından geçmek zorunda kalır: gecikme artar, bant genişliği çözünürlüğü ve kare hızını sınırlar."
+            }
+          },
+          {
+            "id": "radio",
+            "text": {
+              "en": "On the robot radio",
+              "tr": "Robot radyosunda"
+            },
+            "feedback": {
+              "en": "The radio is a network bridge, not a computer for running team vision code.",
+              "tr": "Radyo bir ağ köprüsüdür; takımın görüntü işleme kodunu çalıştıran bir bilgisayar değildir."
+            }
+          }
+        ],
+        "correct": [
+          "cop"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "tag-sticker",
+        "type": "true-false",
+        "prompt": {
+          "en": "Under the 2026 rules, a team may print 36h11 AprilTags on its robot's side panels as decoration.",
+          "tr": "2026 kurallarına göre bir takım, robotunun yan panellerine süs olarak 36h11 AprilTag'leri basabilir."
+        },
+        "explanation": {
+          "en": "False. R203 lists imagery that uses or closely mimics 36h11 AprilTags as an example of interfering with other robots' remote sensing.",
+          "tr": "Yanlış. R203, 36h11 AprilTag'leri kullanan veya onlara çok benzeyen görselleri diğer robotların uzaktan algılamasına müdahale örneği olarak sayar."
+        },
+        "answer": false
+      }
+    }
+  ]
+}

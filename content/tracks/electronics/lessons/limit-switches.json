@@ -1,0 +1,735 @@
+{
+  "slug": "limit-switches",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/sensors/digital-inputs-hardware.html",
+      "title": "Digital Inputs – Hardware – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026, roboRIO)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/sensors/proximity-switches.html",
+      "title": "Proximity Switches – Hardware – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/sensors/digital-inputs-software.html",
+      "title": "Digital Inputs – Software – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/sensors/limit-switch.html",
+      "title": "Programming Limit Switches – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://www.firstinspires.org/community-blog/2026-systemcore-on-sale-date-update",
+      "title": "Systemcore On-Sale Date Update – FIRST Community Blog (17 November 2026)",
+      "accessed": "2026-12-18",
+      "version": "2027 season announcement"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/latest/docs/yearly-overview/yearly-changelog.html",
+      "title": "New for 2027 – WPILib documentation (latest)",
+      "accessed": "2026-12-18",
+      "version": "WPILib 2027 pre-release documentation"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A [[concept:limit-switch|limit switch]] tells the robot that a mechanism has reached the end of its travel: an elevator at the bottom, an arm against its stop. WPILib describes it as a switch with a mechanical arm, usually placed at the limits of travel, that is activated when something pushes the arm.\n\nThe robot reads it through a [[concept:digital-input|digital input]]. On the 2026 control system these are the [[concept:roborio|roboRIO]]'s **DIO** ports (DIO 0–9, with more on the MXP expansion port). A digital input knows only two states: **high** and **low**.\n\nEach DIO port has three pins: **signal**, **power** and **ground** (in this lesson's drawings: S, V and G). A simple switch has no electronics and needs no power, so WPILib says to wire it between the **signal** and **ground** pins. WPILib also warns: **never** connect a port's power pin directly to its ground pin.",
+        "tr": "[[concept:limit-switch|Limit switch]], bir mekanizmanın hareket sınırına ulaştığını robota bildirir: en alttaki bir asansör, durdurucusuna dayanmış bir kol gibi. WPILib onu, genellikle hareket sınırlarına yerleştirilen ve bir şey koluna bastığında devreye giren mekanik kollu bir anahtar olarak tanımlar.\n\nRobot bu anahtarı bir [[concept:digital-input|dijital giriş]] üzerinden okur. 2026 kontrol sisteminde bunlar [[concept:roborio|roboRIO]]'nun **DIO** portlarıdır (DIO 0–9; MXP genişleme portunda daha fazlası var). Dijital giriş yalnızca iki durum bilir: **high** (yüksek) ve **low** (düşük).\n\nHer DIO portunun üç pini vardır: **sinyal**, **güç** ve **toprak** (bu dersteki çizimlerde S, V ve G). Basit bir anahtarın içinde elektronik yoktur ve güce ihtiyaç duymaz; bu yüzden WPILib onu **sinyal** ile **toprak** pinleri arasına bağlamayı söyler. WPILib ayrıca uyarır: bir portun güç pinini toprak pinine **asla** doğrudan bağlama."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "switch-pins",
+        "type": "hotspot",
+        "prompt": {
+          "en": "A simple limit switch has two wires. Which two pins of the DIO port do they go to? Select both.",
+          "tr": "Basit bir limit switch'in iki kablosu var. Bu kablolar DIO portunun hangi iki pinine gider? İkisini de seç."
+        },
+        "explanation": {
+          "en": "WPILib: a simple switch does not need power, so it is wired between the signal and ground pins. Closing the switch pulls the signal to ground.",
+          "tr": "WPILib: basit bir anahtar güce ihtiyaç duymaz; bu yüzden sinyal ve toprak pinleri arasına bağlanır. Anahtar kapanınca sinyali toprağa çeker."
+        },
+        "hint": {
+          "en": "The switch has no electronics inside.",
+          "tr": "Anahtarın içinde elektronik yok."
+        },
+        "diagram": {
+          "width": 420,
+          "height": 230,
+          "description": {
+            "en": "One roboRIO DIO port seen from above: three pins in a row labelled S, V and G, and a switch with two loose wires next to it",
+            "tr": "Üstten görülen tek bir roboRIO DIO portu: S, V ve G etiketli, yan yana üç pin ve yanında iki kablosu boşta duran bir anahtar"
+          },
+          "elements": [
+            {
+              "kind": "rect",
+              "x": 30,
+              "y": 40,
+              "width": 360,
+              "height": 90,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 210,
+              "y": 30,
+              "text": {
+                "en": "DIO 0",
+                "tr": "DIO 0"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "muted"
+            },
+            {
+              "kind": "rect",
+              "x": 60,
+              "y": 60,
+              "width": 70,
+              "height": 50,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 95,
+              "y": 92,
+              "text": {
+                "en": "S",
+                "tr": "S"
+              },
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 175,
+              "y": 60,
+              "width": 70,
+              "height": 50,
+              "tone": "red",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 210,
+              "y": 92,
+              "text": {
+                "en": "V",
+                "tr": "V"
+              },
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 290,
+              "y": 60,
+              "width": 70,
+              "height": 50,
+              "tone": "black",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 325,
+              "y": 92,
+              "text": {
+                "en": "G",
+                "tr": "G"
+              },
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 150,
+              "y": 170,
+              "width": 120,
+              "height": 40,
+              "tone": "muted",
+              "fill": "outline"
+            },
+            {
+              "kind": "line",
+              "x1": 170,
+              "y1": 190,
+              "x2": 250,
+              "y2": 180,
+              "tone": "default",
+              "width": 3
+            },
+            {
+              "kind": "line",
+              "x1": 150,
+              "y1": 190,
+              "x2": 120,
+              "y2": 160,
+              "tone": "muted",
+              "width": 2,
+              "dashed": true
+            },
+            {
+              "kind": "line",
+              "x1": 270,
+              "y1": 190,
+              "x2": 300,
+              "y2": 160,
+              "tone": "muted",
+              "width": 2,
+              "dashed": true
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "s",
+            "area": {
+              "kind": "rect",
+              "x": 60,
+              "y": 60,
+              "width": 70,
+              "height": 50
+            }
+          },
+          {
+            "id": "v",
+            "area": {
+              "kind": "rect",
+              "x": 175,
+              "y": 60,
+              "width": 70,
+              "height": 50
+            },
+            "feedback": {
+              "en": "V is the 5 V power pin. A switch needs no power, and a switch between V and G would short power to ground when it closes.",
+              "tr": "V, 5 V güç pinidir. Anahtarın güce ihtiyacı yoktur; V ile G arasındaki bir anahtar kapandığında gücü toprağa kısa devre eder."
+            }
+          },
+          {
+            "id": "g",
+            "area": {
+              "kind": "rect",
+              "x": 290,
+              "y": 60,
+              "width": 70,
+              "height": 50
+            }
+          }
+        ],
+        "correct": [
+          "s",
+          "g"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Why an open switch still reads cleanly**\n\nWPILib explains that every roboRIO DIO port has a built-in **pull-up resistor** between the power pin and the signal pin. When nothing is connected, or the switch is open, the signal would \"float\"; the pull-up holds it **high** (5 V on the roboRIO's DIO ports). When the switch closes, it connects the signal straight to ground and the port reads **low**.\n\nIn WPILib 2026 the `DigitalInput` class reads the port, and `get()` returns `true` for high:\n\n- switch **open** → high → `get()` returns `true`\n- switch **closed** → low → `get()` returns `false`\n\nSo the reading depends on how the switch is built. A [[concept:normally-open-switch|normally open (NO)]] switch closes its circuit when pressed: `true` while released, `false` while pressed. A **normally closed (NC)** switch opens its circuit when pressed: `false` while released, `true` while pressed. WPILib notes that some switches offer both an NO and an NC contact.",
+        "tr": "**Açık bir anahtar neden yine de net okunur?**\n\nWPILib, her roboRIO DIO portunda güç pini ile sinyal pini arasında dahili bir **pull-up direnci** olduğunu açıklar. Hiçbir şey bağlı değilken ya da anahtar açıkken sinyal \"boşta kalırdı\" (floating); pull-up direnci onu **high** seviyede tutar (roboRIO'nun DIO portlarında 5 V). Anahtar kapandığında sinyali doğrudan toprağa bağlar ve port **low** okur.\n\nWPILib 2026'da portu `DigitalInput` sınıfı okur; `get()` high için `true` döndürür:\n\n- anahtar **açık** → high → `get()` `true` döndürür\n- anahtar **kapalı** → low → `get()` `false` döndürür\n\nYani okunan değer anahtarın yapısına bağlıdır. [[concept:normally-open-switch|Normalde açık (NO)]] bir anahtar basılınca devresini kapatır: bırakılmışken `true`, basılıyken `false`. **Normalde kapalı (NC)** bir anahtar basılınca devresini açar: bırakılmışken `false`, basılıyken `true`. WPILib, bazı anahtarlarda hem NO hem NC kontağı bulunduğunu belirtir."
+      },
+      "image": {
+        "file": "limit-switches-dio-pull-up.svg",
+        "alt": {
+          "en": "Two drawings of a switch wired between the S and G pins of a roboRIO DIO port, with the built-in pull-up resistor between V (5 V) and S. Left: switch open, S is held at 5 V and get() returns true. Right: switch closed, S is connected to G at 0 V and get() returns false.",
+          "tr": "roboRIO DIO portunun S ve G pinleri arasına bağlı bir anahtarın iki çizimi; V (5 V) ile S arasında dahili pull-up direnci var. Solda anahtar açık: S 5 V'ta tutulur ve get() true döndürür. Sağda anahtar kapalı: S, 0 V'taki G'ye bağlanır ve get() false döndürür."
+        },
+        "caption": {
+          "en": "The pull-up makes an open switch read true and a closed switch read false.",
+          "tr": "Pull-up direnci sayesinde açık anahtar true, kapalı anahtar false okunur."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "get-values",
+        "type": "fill-blanks",
+        "prompt": {
+          "en": "Complete the table for a switch wired between signal and ground on a roboRIO DIO port.",
+          "tr": "roboRIO DIO portunda sinyal ile toprak arasına bağlı bir anahtar için tabloyu tamamla."
+        },
+        "explanation": {
+          "en": "Open circuit → pull-up holds the input high → `true`. Closed circuit → input tied to ground → `false`. An NO switch is open while released; an NC switch is open while pressed.",
+          "tr": "Açık devre → pull-up girişi high tutar → `true`. Kapalı devre → giriş toprağa bağlanır → `false`. NO anahtar bırakılmışken açıktır; NC anahtar basılıyken açıktır."
+        },
+        "hint": {
+          "en": "First decide whether the circuit is open or closed in each case.",
+          "tr": "Önce her durumda devrenin açık mı kapalı mı olduğuna karar ver."
+        },
+        "text": {
+          "en": "NO switch, released: `get()` = {{no-rel}}\nNO switch, pressed: `get()` = {{no-pr}}\nNC switch, released: `get()` = {{nc-rel}}\nNC switch, pressed: `get()` = {{nc-pr}}",
+          "tr": "NO anahtar, bırakılmış: `get()` = {{no-rel}}\nNO anahtar, basılı: `get()` = {{no-pr}}\nNC anahtar, bırakılmış: `get()` = {{nc-rel}}\nNC anahtar, basılı: `get()` = {{nc-pr}}"
+        },
+        "bank": [
+          {
+            "id": "t",
+            "text": {
+              "en": "`true`",
+              "tr": "`true`"
+            }
+          },
+          {
+            "id": "f",
+            "text": {
+              "en": "`false`",
+              "tr": "`false`"
+            }
+          }
+        ],
+        "blanks": {
+          "no-rel": [
+            "t"
+          ],
+          "no-pr": [
+            "f"
+          ],
+          "nc-rel": [
+            "f"
+          ],
+          "nc-pr": [
+            "t"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "invert-reading",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A normally open limit switch at the bottom of an elevator is wired to DIO 0. Why does this code use `!`?",
+          "tr": "Asansörün altındaki normalde açık bir limit switch DIO 0'a bağlı. Bu kod neden `!` kullanıyor?"
+        },
+        "code": "DigitalInput bottomLimit = new DigitalInput(0);\n\nboolean atBottom() {\n  return !bottomLimit.get();\n}",
+        "explanation": {
+          "en": "With the pull-up, the NO switch reads `true` while released (open) and `false` while pressed (closed). `!` turns that into \"`true` = at the bottom\", which is easier to use in the rest of the code.",
+          "tr": "Pull-up nedeniyle NO anahtar bırakılmışken (açık) `true`, basılıyken (kapalı) `false` okur. `!` bunu \"`true` = en altta\" anlamına çevirir; kodun geri kalanında kullanmak daha kolaydır."
+        },
+        "options": [
+          {
+            "id": "pressed-false",
+            "text": {
+              "en": "Pressing the switch closes it to ground, so `get()` returns `false` while pressed",
+              "tr": "Anahtara basmak onu toprağa kapatır; bu yüzden basılıyken `get()` `false` döndürür"
+            }
+          },
+          {
+            "id": "float",
+            "text": {
+              "en": "Without `!` the input floats and returns random values",
+              "tr": "`!` olmadan giriş boşta kalır ve rastgele değerler döndürür"
+            },
+            "feedback": {
+              "en": "The built-in pull-up prevents floating. `!` changes the meaning of the value, not its stability.",
+              "tr": "Dahili pull-up boşta kalmayı önler. `!` değerin kararlılığını değil, anlamını değiştirir."
+            }
+          },
+          {
+            "id": "required",
+            "text": {
+              "en": "`DigitalInput.get()` must always be inverted",
+              "tr": "`DigitalInput.get()` her zaman ters çevrilmelidir"
+            },
+            "feedback": {
+              "en": "An NC switch reads `true` while pressed, so it would not be inverted. It depends on the switch.",
+              "tr": "NC anahtar basılıyken `true` okur, yani onda ters çevirme gerekmez. Anahtara bağlıdır."
+            }
+          },
+          {
+            "id": "debounce",
+            "text": {
+              "en": "`!` filters out switch bounce",
+              "tr": "`!` anahtar sıçramasını (bounce) filtreler"
+            },
+            "feedback": {
+              "en": "`!` is just a logical NOT. It does not filter anything.",
+              "tr": "`!` yalnızca mantıksal DEĞİL işlemidir. Hiçbir şeyi filtrelemez."
+            }
+          }
+        ],
+        "correct": [
+          "pressed-false"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "wire-elevator-switches",
+        "type": "wiring",
+        "prompt": {
+          "en": "Both elevator limit switches must work as normally open switches: the bottom one on DIO 0, the top one on DIO 1. Each switch's COM terminal is already wired to the G pin of its port. Connect the remaining wire of each switch.",
+          "tr": "Asansörün iki limit switch'i de normalde açık anahtar olarak çalışmalı: alttaki DIO 0'da, üstteki DIO 1'de. Her anahtarın COM ucu kendi portunun G pinine zaten bağlı. Her anahtarın kalan kablosunu bağla."
+        },
+        "explanation": {
+          "en": "For normally open behaviour the NO terminal goes to the signal pin: pressing the switch closes NO to COM (ground) and the port reads low. The V pin stays unused.",
+          "tr": "Normalde açık davranış için NO ucu sinyal pinine gider: anahtara basılınca NO, COM'a (toprağa) kapanır ve port low okur. V pini boş kalır."
+        },
+        "hint": {
+          "en": "Which terminal connects to COM only while the lever is pressed?",
+          "tr": "Kol basılıyken COM'a bağlanan uç hangisi?"
+        },
+        "board": {
+          "width": 640,
+          "height": 300,
+          "description": {
+            "en": "Two limit switches with NO and NC terminals on the left, and roboRIO ports DIO 0 and DIO 1 with S and V pins on the right. COM of each switch is already connected to G.",
+            "tr": "Solda NO ve NC uçları olan iki limit switch, sağda S ve V pinleri olan roboRIO DIO 0 ve DIO 1 portları. Her anahtarın COM ucu zaten G'ye bağlı."
+          },
+          "elements": [
+            {
+              "kind": "text",
+              "x": 320,
+              "y": 285,
+              "text": {
+                "en": "COM → G",
+                "tr": "COM → G"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "muted"
+            }
+          ]
+        },
+        "components": [
+          {
+            "id": "bottom",
+            "label": {
+              "en": "Bottom switch",
+              "tr": "Alt anahtar"
+            },
+            "x": 30,
+            "y": 30,
+            "width": 170,
+            "height": 100,
+            "ports": [
+              {
+                "id": "no",
+                "label": {
+                  "en": "NO",
+                  "tr": "NO"
+                },
+                "side": "right",
+                "offset": 0.3
+              },
+              {
+                "id": "nc",
+                "label": {
+                  "en": "NC",
+                  "tr": "NC"
+                },
+                "side": "right",
+                "offset": 0.7
+              }
+            ]
+          },
+          {
+            "id": "top",
+            "label": {
+              "en": "Top switch",
+              "tr": "Üst anahtar"
+            },
+            "x": 30,
+            "y": 160,
+            "width": 170,
+            "height": 100,
+            "ports": [
+              {
+                "id": "no",
+                "label": {
+                  "en": "NO",
+                  "tr": "NO"
+                },
+                "side": "right",
+                "offset": 0.3
+              },
+              {
+                "id": "nc",
+                "label": {
+                  "en": "NC",
+                  "tr": "NC"
+                },
+                "side": "right",
+                "offset": 0.7
+              }
+            ]
+          },
+          {
+            "id": "dio0",
+            "label": {
+              "en": "DIO 0",
+              "tr": "DIO 0"
+            },
+            "x": 430,
+            "y": 30,
+            "width": 170,
+            "height": 100,
+            "tone": "accent",
+            "ports": [
+              {
+                "id": "s",
+                "label": {
+                  "en": "S",
+                  "tr": "S"
+                },
+                "side": "left",
+                "offset": 0.3
+              },
+              {
+                "id": "v",
+                "label": {
+                  "en": "V",
+                  "tr": "V"
+                },
+                "side": "left",
+                "offset": 0.7,
+                "tone": "red"
+              }
+            ]
+          },
+          {
+            "id": "dio1",
+            "label": {
+              "en": "DIO 1",
+              "tr": "DIO 1"
+            },
+            "x": 430,
+            "y": 160,
+            "width": 170,
+            "height": 100,
+            "tone": "accent",
+            "ports": [
+              {
+                "id": "s",
+                "label": {
+                  "en": "S",
+                  "tr": "S"
+                },
+                "side": "left",
+                "offset": 0.3
+              },
+              {
+                "id": "v",
+                "label": {
+                  "en": "V",
+                  "tr": "V"
+                },
+                "side": "left",
+                "offset": 0.7,
+                "tone": "red"
+              }
+            ]
+          }
+        ],
+        "connections": [
+          [
+            "bottom.no",
+            "dio0.s"
+          ],
+          [
+            "top.no",
+            "dio1.s"
+          ]
+        ],
+        "wrongConnections": [
+          {
+            "between": [
+              "bottom.nc",
+              "dio0.s"
+            ],
+            "feedback": {
+              "en": "NC to signal makes a normally closed switch: it would read `true` while pressed, the opposite of what the code expects.",
+              "tr": "NC'yi sinyale bağlamak normalde kapalı bir anahtar yapar: basılıyken `true` okur, kodun beklediğinin tersi."
+            }
+          },
+          {
+            "between": [
+              "top.nc",
+              "dio1.s"
+            ],
+            "feedback": {
+              "en": "NC to signal makes a normally closed switch: it would read `true` while pressed, the opposite of what the code expects.",
+              "tr": "NC'yi sinyale bağlamak normalde kapalı bir anahtar yapar: basılıyken `true` okur, kodun beklediğinin tersi."
+            }
+          },
+          {
+            "between": [
+              "bottom.no",
+              "dio0.v"
+            ],
+            "feedback": {
+              "en": "COM is on ground. NO to V would connect power straight to ground every time the switch is pressed, which WPILib says never to do.",
+              "tr": "COM toprakta. NO'yu V'ye bağlamak, anahtara her basıldığında gücü doğrudan toprağa bağlar; WPILib bunu asla yapmamanı söyler."
+            }
+          },
+          {
+            "between": [
+              "top.no",
+              "dio1.v"
+            ],
+            "feedback": {
+              "en": "COM is on ground. NO to V would connect power straight to ground every time the switch is pressed, which WPILib says never to do.",
+              "tr": "COM toprakta. NO'yu V'ye bağlamak, anahtara her basıldığında gücü doğrudan toprağa bağlar; WPILib bunu asla yapmamanı söyler."
+            }
+          },
+          {
+            "between": [
+              "bottom.no",
+              "dio1.s"
+            ],
+            "feedback": {
+              "en": "The bottom switch belongs on DIO 0. Swapping ports makes the code read the wrong end of the elevator.",
+              "tr": "Alt anahtar DIO 0'a gider. Portları karıştırmak kodun asansörün yanlış ucunu okumasına neden olur."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Which one fails safely?**\n\nWPILib points out that NC switches are often considered \"safer\". A wiring failure (a cut wire, an unplugged connector) almost always produces an **open circuit**. For an NC switch an open circuit looks like \"pressed\", so the code stops the mechanism. For an NO switch an open circuit looks exactly like \"not pressed\", so the code keeps driving the mechanism into its hard stop.\n\nEverything above describes the 2026 roboRIO. FIRST announced (17 November 2026) that Systemcore replaces the roboRIO as the only legal main controller in 2027; WPILib's 2027 pre-release documentation describes 3.3 V Smart I/O ports instead of the 5 V DIO headers, so check the 2027 documentation before wiring switches to it.",
+        "tr": "**Hangisi güvenli şekilde arızalanır?**\n\nWPILib, NC anahtarların çoğu zaman \"daha güvenli\" sayıldığını belirtir. Bir kablolama arızası (kopan bir kablo, çıkan bir konnektör) neredeyse her zaman **açık devre** oluşturur. NC anahtar için açık devre \"basılı\" gibi görünür, bu yüzden kod mekanizmayı durdurur. NO anahtar için açık devre tam olarak \"basılı değil\" gibi görünür, bu yüzden kod mekanizmayı mekanik durdurucusuna doğru sürmeye devam eder.\n\nBuraya kadar anlatılanlar 2026 roboRIO'su içindir. FIRST, 17 Kasım 2026'da Systemcore'un 2027'de roboRIO'nun yerini alarak tek yasal ana denetleyici olacağını duyurdu. WPILib'in 2027 ön sürüm belgeleri 5 V DIO başlıkları yerine 3,3 V Smart I/O portlarını anlatıyor; anahtarları ona bağlamadan önce 2027 belgelerine bak."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "cut-wire",
+        "type": "scenario",
+        "prompt": {
+          "en": "During a match a wire to your elevator's bottom limit switch is cut. The switch is wired normally open and the code stops the elevator when `atBottom()` is true. Work out what happens and how to make the design safer.",
+          "tr": "Maç sırasında asansörün alt limit switch'ine giden bir kablo kopuyor. Anahtar normalde açık bağlı ve kod `atBottom()` true olduğunda asansörü durduruyor. Ne olacağını ve tasarımı nasıl daha güvenli yapacağını bul."
+        },
+        "explanation": {
+          "en": "A cut wire is an open circuit, and an open circuit reads `true` from `get()`. For an NO switch that means \"released\" forever, so `atBottom()` never becomes true. Wiring the switch NC makes the same failure read as \"pressed\", which WPILib calls the safer behaviour.",
+          "tr": "Kopan bir kablo açık devredir ve açık devre `get()` ile `true` okunur. NO anahtar için bu sonsuza dek \"bırakılmış\" demektir; `atBottom()` hiç true olmaz. Anahtarı NC bağlamak aynı arızanın \"basılı\" okunmasını sağlar; WPILib bunu daha güvenli davranış olarak tanımlar."
+        },
+        "start": "reading",
+        "nodes": [
+          {
+            "id": "reading",
+            "text": {
+              "en": "The elevator drives down. What does `bottomLimit.get()` return now that the wire is cut?",
+              "tr": "Asansör aşağı iniyor. Kablo koptuğuna göre `bottomLimit.get()` artık ne döndürür?"
+            },
+            "choices": [
+              {
+                "id": "true",
+                "text": {
+                  "en": "`true`: the open circuit is pulled high",
+                  "tr": "`true`: açık devre high'a çekilir"
+                },
+                "next": "fix"
+              },
+              {
+                "id": "false",
+                "text": {
+                  "en": "`false`: no signal means low",
+                  "tr": "`false`: sinyal yoksa low demektir"
+                },
+                "next": "fail-low"
+              }
+            ]
+          },
+          {
+            "id": "fix",
+            "text": {
+              "en": "Right: `atBottom()` stays false and the elevator hits its hard stop. How do you make this failure safe next time?",
+              "tr": "Doğru: `atBottom()` false kalır ve asansör mekanik durdurucusuna çarpar. Bir dahaki sefere bu arızayı nasıl güvenli hale getirirsin?"
+            },
+            "choices": [
+              {
+                "id": "nc",
+                "text": {
+                  "en": "Wire the switch normally closed (NC to signal) and remove the `!` from `atBottom()`",
+                  "tr": "Anahtarı normalde kapalı bağla (NC sinyale) ve `atBottom()` içindeki `!`'i kaldır"
+                },
+                "next": "ok"
+              },
+              {
+                "id": "v",
+                "text": {
+                  "en": "Move the wire from G to V so the input is powered",
+                  "tr": "Girişe güç gelsin diye kabloyu G'den V'ye taşı"
+                },
+                "next": "fail-v"
+              },
+              {
+                "id": "retry",
+                "text": {
+                  "en": "Keep NO, just replace the cut wire",
+                  "tr": "NO bağlantıyı koru, sadece kopan kabloyu değiştir"
+                },
+                "next": "fail-same"
+              }
+            ]
+          },
+          {
+            "id": "fail-low",
+            "outcome": "failure",
+            "text": {
+              "en": "The input does not float low: the built-in pull-up holds an open input high, so `get()` returns `true`.",
+              "tr": "Giriş boşta low'a düşmez: dahili pull-up açık bir girişi high tutar, bu yüzden `get()` `true` döndürür."
+            }
+          },
+          {
+            "id": "fail-v",
+            "outcome": "failure",
+            "text": {
+              "en": "With COM on V, pressing the switch would short power to ground through it. WPILib says never to connect the power pin directly to ground.",
+              "tr": "COM V'ye bağlıyken anahtara basmak gücü anahtar üzerinden toprağa kısa devre eder. WPILib güç pinini asla doğrudan toprağa bağlamamayı söyler."
+            }
+          },
+          {
+            "id": "fail-same",
+            "outcome": "failure",
+            "text": {
+              "en": "The repair works until the next broken wire, which again looks like \"not pressed\". The design is no safer.",
+              "tr": "Onarım bir sonraki kopan kabloya kadar işe yarar; o da yine \"basılı değil\" gibi görünür. Tasarım daha güvenli olmaz."
+            }
+          },
+          {
+            "id": "ok",
+            "outcome": "success",
+            "text": {
+              "en": "Safer: with NC wiring, a cut wire reads `true`, the same as \"pressed\", so the code stops the elevator instead of driving it into the stop.",
+              "tr": "Daha güvenli: NC bağlantıda kopan bir kablo `true` okunur, yani \"basılı\" ile aynıdır; kod asansörü durdurucuya sürmek yerine durdurur."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "needs-power",
+        "type": "true-false",
+        "prompt": {
+          "en": "A mechanical limit switch needs the 5 V power pin of the DIO port to work.",
+          "tr": "Mekanik bir limit switch'in çalışması için DIO portunun 5 V güç pinine ihtiyacı vardır."
+        },
+        "explanation": {
+          "en": "False. WPILib: a simple switch does not need to be powered and has only two wires, connected to signal and ground. Powered sensors (for example Hall-effect switches) are different: check their specifications before wiring.",
+          "tr": "Yanlış. WPILib: basit bir anahtarın güce ihtiyacı yoktur ve yalnızca iki kablosu vardır; bunlar sinyal ve toprağa bağlanır. Güçle çalışan sensörler (örneğin Hall etkili anahtarlar) farklıdır: bağlamadan önce teknik özelliklerine bak."
+        },
+        "answer": false
+      }
+    }
+  ]
+}

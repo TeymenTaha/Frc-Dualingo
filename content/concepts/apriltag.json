@@ -1,0 +1,46 @@
+{
+  "slug": "apriltag",
+  "track": "electronics",
+  "title": {
+    "en": "AprilTag",
+    "tr": "AprilTag"
+  },
+  "summary": {
+    "en": "A black-and-white visual marker with an encoded ID, placed at known positions on the FRC field.",
+    "tr": "Kodlanmış bir ID taşıyan, FRC sahasında bilinen konumlara yerleştirilmiş siyah-beyaz görsel işaret."
+  },
+  "detail": {
+    "en": "AprilTags were developed at the University of Michigan. Each tag encodes an ID in a grid of black and white cells; WPILib notes FIRST has used the **36h11** family since 2024.\n\nThe 2026 game manual (section 5.11) places 32 unique tags, IDs 1–32, on the field, each an 8.125 in (20.64 cm) square on a polycarbonate panel. Positions and IDs change with each game.",
+    "tr": "AprilTag'ler Michigan Üniversitesi'nde geliştirildi. Her etiket, siyah ve beyaz hücrelerden oluşan bir ızgarada bir ID taşır; WPILib, FIRST'ün 2024'ten beri **36h11** ailesini kullandığını belirtir.\n\n2026 oyun kılavuzu (bölüm 5.11) sahaya ID'leri 1–32 olan 32 farklı etiket yerleştirir; her biri polikarbonat bir panel üzerinde 8,125 inç (20,64 cm) kenarlı bir karedir. Konumlar ve ID'ler her oyunda değişir."
+  },
+  "usage": {
+    "en": "Simple alignment (center a tag in the image) and pose estimation: the tag's corners give the camera's position relative to the tag, and the tag's known field position (looked up by ID) turns that into the robot's field position. R203 (2026) forbids imagery on a robot that mimics 36h11 tags.",
+    "tr": "Basit hizalama (etiketi görüntünün ortasına getirmek) ve konum kestirimi: etiketin köşeleri kameranın etikete göre konumunu verir; etiketin ID'siyle bulunan sahadaki bilinen konumu bunu robotun sahadaki konumuna çevirir. R203 (2026), robot üzerinde 36h11 etiketlerini taklit eden görselleri yasaklar."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Seeing tag 10 at a known pose lets the robot correct its odometry during a match.",
+        "tr": "Bilinen bir konumdaki 10 numaralı etiketi görmek, robotun maç sırasında odometrisini düzeltmesini sağlar."
+      }
+    }
+  ],
+  "related": [
+    "vision-coprocessor",
+    "robot-heading"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/vision-processing/apriltag/apriltag-intro.html",
+      "title": "What Are AprilTags? – WPILib documentation",
+      "accessed": "2026-12-18",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 5.11 AprilTags and R203",
+      "accessed": "2026-12-18",
+      "version": "2026 season (REBUILT), manual version TU22"
+    }
+  ]
+}
