@@ -1,0 +1,64 @@
+{
+  "slug": "sketch-constraint",
+  "track": "mechanical",
+  "title": {
+    "en": "Sketch constraint",
+    "tr": "Eskiz kısıtlaması (constraint)"
+  },
+  "summary": {
+    "en": "A rule that locks a sketch: either a geometric relationship (horizontal, equal, coincident…) or a dimension with a number.",
+    "tr": "Eskizi sabitleyen kural: ya geometrik bir ilişki (yatay, eşit, çakışık…) ya da sayı içeren bir ölçü."
+  },
+  "detail": {
+    "en": "A CAD sketch has three ingredients: geometry (lines, arcs, circles), geometric constraints and dimensions. A geometric constraint sets a relationship without a number, such as **horizontal**, **vertical**, **parallel**, **coincident**, **tangent**, **equal** or **midpoint**. A dimension is a constraint with a number, such as a length of 6.00 in or a diameter of 0.50 in.\n\nWhen every entity is locked, the sketch is **fully defined**. In Onshape (checked Dec 2026) blue geometry is under-constrained, black is fully constrained and red shows a conflict (over-constrained). Dragging blue geometry shows what is still free.",
+    "tr": "Bir CAD eskizinin üç bileşeni vardır: geometri (çizgi, yay, çember), geometrik kısıtlamalar ve ölçüler. Geometrik kısıtlama sayı kullanmadan bir ilişki kurar: **yatay**, **dikey**, **paralel**, **çakışık (coincident)**, **teğet**, **eşit** ya da **orta nokta** gibi. Ölçü ise sayı içeren bir kısıtlamadır: 6,00 in uzunluk ya da 0,50 in çap gibi.\n\nHer eleman kilitlendiğinde eskiz **tam tanımlı (fully defined)** olur. Onshape'te (Aralık 2026'da kontrol edildi) mavi geometri eksik kısıtlıdır, siyah tam kısıtlıdır, kırmızı ise çakışma (aşırı kısıtlama) gösterir. Mavi geometriyi sürüklemek neyin hâlâ serbest olduğunu gösterir."
+  },
+  "usage": {
+    "en": "FRC designers fully define the sketches that drive robot parts, so changing one number (for example a plate width) updates the part predictably instead of letting lines shift by accident.",
+    "tr": "FRC tasarımcıları robot parçalarını oluşturan eskizleri tam tanımlar; böylece tek bir sayıyı (örneğin plaka genişliğini) değiştirmek parçayı öngörülebilir şekilde günceller, çizgiler kazara kaymaz."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Two mounting holes get an **equal** constraint and one diameter dimension, instead of two separate diameter dimensions.",
+        "tr": "İki montaj deliğine iki ayrı çap ölçüsü yerine bir **eşit** kısıtlaması ve tek bir çap ölçüsü verilir."
+      }
+    },
+    {
+      "text": {
+        "en": "A rectangle's corner is made **coincident** with the sketch origin, so the whole shape cannot drift.",
+        "tr": "Dikdörtgenin bir köşesi eskiz orijiniyle **çakışık** yapılır; böylece şeklin tamamı kayamaz."
+      }
+    }
+  ],
+  "related": [
+    "design-intent",
+    "cad-feature",
+    "degrees-of-freedom"
+  ],
+  "sources": [
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/working_with_constraints.htm",
+      "title": "Working with Constraints – Onshape Help",
+      "version": "Onshape (cloud CAD), checked Dec 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/troubleshooting_sketch_geometry.htm",
+      "title": "Troubleshooting Sketch Geometry – Onshape Help",
+      "version": "Onshape (cloud CAD), checked Dec 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.onshape.com/en/blog/under-the-hood-onshape-sketches",
+      "title": "Under the Hood: Onshape Sketches – Onshape blog",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://frcdesign.org/learning-course/stage1/1a/section1-exercise3/",
+      "title": "Sketch Basics – FRCDesign.org Learning Course (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

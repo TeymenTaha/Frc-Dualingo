@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 55 700 200" width="700" height="200" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="55" width="700" height="200" fill="#ffffff"/>
+  <!-- step 1: question with target -->
+  <rect x="30" y="95" width="110" height="70" rx="5" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+  <text x="85" y="128" font-size="30" font-weight="bold" text-anchor="middle" fill="#111827">?</text>
+  <text x="85" y="154" font-size="16" text-anchor="middle" fill="#374151">&#8805; 90%</text>
+  <!-- step 2: simple build -->
+  <rect x="190" y="95" width="110" height="70" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <rect x="210" y="138" width="70" height="12" fill="#d6a76b" stroke="#92400e" stroke-width="1.5"/>
+  <circle cx="232" cy="122" r="12" fill="none" stroke="#92400e" stroke-width="2"/>
+  <circle cx="262" cy="122" r="12" fill="none" stroke="#92400e" stroke-width="2"/>
+  <!-- step 3: test and record -->
+  <rect x="380" y="95" width="110" height="70" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="435" y="124" font-size="18" text-anchor="middle" fill="#1d4ed8" font-weight="bold">15 / 20</text>
+  <rect x="402" y="134" width="66" height="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1"/>
+  <rect x="402" y="134" width="50" height="8" fill="#1d4ed8"/>
+  <!-- step 4: change one thing -->
+  <rect x="560" y="95" width="110" height="70" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="615" y="140" font-size="28" text-anchor="middle" fill="#15803d" font-weight="bold">&#916; 1</text>
+  <!-- numbers -->
+  <g font-size="18" font-weight="bold" fill="#111827" text-anchor="middle">
+    <text x="85" y="85">1</text><text x="245" y="85">2</text><text x="435" y="85">3</text><text x="615" y="85">4</text>
+  </g>
+  <!-- arrows -->
+  <g stroke="#374151" stroke-width="2.5" fill="none">
+    <line x1="142" y1="130" x2="178" y2="130"/>
+    <line x1="302" y1="130" x2="368" y2="130"/>
+    <path d="M490 115 Q525 95 548 115"/>
+    <path d="M560 150 Q525 175 502 150"/>
+  </g>
+  <path d="M188 130 L176 124 L176 136 Z" fill="#374151"/>
+  <path d="M378 130 L366 124 L366 136 Z" fill="#374151"/>
+  <path d="M556 122 L542 118 L548 108 Z" fill="#374151"/>
+  <path d="M494 143 L508 147 L502 157 Z" fill="#374151"/>
+  <!-- record log -->
+  <rect x="380" y="195" width="290" height="44" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <g font-size="14" fill="#374151" font-family="Courier New, monospace">
+    <text x="392" y="214">v1 12/20   v2 15/20</text>
+    <text x="392" y="232">v3 15/20   v4 18/20</text>
+  </g>
+  <line x1="435" y1="167" x2="435" y2="193" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4 3"/>
+</svg>

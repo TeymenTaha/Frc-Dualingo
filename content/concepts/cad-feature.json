@@ -1,0 +1,70 @@
+{
+  "slug": "cad-feature",
+  "track": "mechanical",
+  "title": {
+    "en": "CAD feature",
+    "tr": "CAD özelliği (feature)"
+  },
+  "summary": {
+    "en": "One modeling step, such as extrude, revolve, fillet, chamfer or hole, stored in order in the part's feature history.",
+    "tr": "Ekstrüzyon, döndürme, yuvarlatma, pah ya da delik gibi tek bir modelleme adımı; parçanın özellik geçmişinde sırayla saklanır."
+  },
+  "detail": {
+    "en": "In parametric CAD a part is a list of features, rebuilt from top to bottom:\n\n- **Extrude** pushes a sketch region along a straight path; it can make a new part, add material or remove material.\n- **Revolve** sweeps a profile around an axis (a full 360° or a set angle).\n- **Fillet** rounds an edge; **chamfer** cuts it at an angle.\n- **Hole** places standard holes (simple, counterbore, countersink; drilled, clearance or tapped) at sketch points.\n\nIn Onshape (checked Dec 2026) the Feature list shows this history; the rollback bar lets you view the model at an earlier step, and a feature whose selections went missing shows a warning.",
+    "tr": "Parametrik CAD'de parça, yukarıdan aşağıya yeniden hesaplanan bir özellik listesidir:\n\n- **Extrude (ekstrüzyon)** bir eskiz bölgesini düz bir yol boyunca uzatır; yeni parça oluşturabilir, malzeme ekleyebilir ya da malzeme çıkarabilir.\n- **Revolve (döndürme)** bir profili bir eksen etrafında döndürür (tam 360° ya da belirli bir açı).\n- **Fillet (yuvarlatma)** bir kenarı yuvarlar; **chamfer (pah)** kenarı açılı keser.\n- **Hole (delik)** eskiz noktalarına standart delikler (düz, havşa başlı yuva/counterbore, konik havşa/countersink; matkap, geçiş ya da kılavuzlu) yerleştirir.\n\nOnshape'te (Aralık 2026'da kontrol edildi) Feature list bu geçmişi gösterir; rollback bar modeli daha önceki bir adımda görmeni sağlar, seçimleri kaybolan bir özellik ise uyarı gösterir."
+  },
+  "usage": {
+    "en": "FRC parts such as gussets, bearing blocks and spacers are built from a few features. Editing an early feature (for example plate thickness) updates every later feature, which is why feature order matters.",
+    "tr": "Köşebent plakaları, rulman blokları ve burçlar gibi FRC parçaları birkaç özellikten oluşur. Erken bir özelliği (örneğin plaka kalınlığını) düzenlemek sonraki tüm özellikleri günceller; özellik sırasının önemli olmasının nedeni budur."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A round spacer: sketch half of its cross-section next to a center line, then revolve it 360°.",
+        "tr": "Yuvarlak bir burç: kesitinin yarısını bir eksen çizgisinin yanına çiz, sonra 360° döndür."
+      }
+    },
+    {
+      "text": {
+        "en": "A bolt that passes through a plate into a nut needs a clearance hole; a bolt that threads into the part itself needs a tapped hole.",
+        "tr": "Plakadan geçip somuna giren cıvata geçiş deliği ister; doğrudan parçanın kendisine vidalanan cıvata ise kılavuzlu delik ister."
+      }
+    }
+  ],
+  "related": [
+    "sketch-constraint",
+    "design-intent",
+    "assembly-mate"
+  ],
+  "sources": [
+    {
+      "url": "https://cad.onshape.com/help/Content/extrude.htm",
+      "title": "Extrude – Onshape Help",
+      "version": "Onshape (cloud CAD), checked Dec 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/revolve.htm",
+      "title": "Revolve – Onshape Help",
+      "version": "Onshape (cloud CAD), checked Dec 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/hole.htm",
+      "title": "Hole – Onshape Help",
+      "version": "Onshape (cloud CAD), checked Dec 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/features_and_parts_lists.htm",
+      "title": "Feature list and Parts list – Onshape Help",
+      "version": "Onshape (cloud CAD), checked Dec 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.onshape.com/en/resource-center/tech-tips/how-to-avoid-3-common-cad-sketching-mistakes",
+      "title": "How to Avoid 3 Common CAD Sketching Mistakes – Onshape Tech Tip",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

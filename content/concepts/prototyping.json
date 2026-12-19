@@ -1,0 +1,47 @@
+{
+  "slug": "prototyping",
+  "track": "mechanical",
+  "title": {
+    "en": "Prototyping",
+    "tr": "Prototipleme"
+  },
+  "summary": {
+    "en": "Building quick, cheap mock-ups to test whether an idea works before committing to the final design.",
+    "tr": "Son tasarıma geçmeden önce bir fikrin işe yarayıp yaramadığını test etmek için hızlı ve ucuz modeller yapmak."
+  },
+  "detail": {
+    "en": "FIRST's Prototyping 101 (The Compass Alliance, 2018) describes prototyping as making preliminary mock-ups to verify performance and test feasibility. The key points:\n\n- Prototype first what touches game pieces or field elements; these change every year.\n- Build the simplest version from cardboard, wood, PVC pipe or old robot parts; power rollers with a hand drill.\n- Record meaningful, preferably numeric, data that matches your requirements.\n- Change one thing per iteration and re-run all tests.\n- When the prototype becomes a robot part, copy its spacing, compression and dimensions exactly.",
+    "tr": "FIRST'ün Prototyping 101 belgesi (The Compass Alliance, 2018) prototiplemeyi performansı doğrulamak ve fizibiliteyi test etmek için ön modeller yapmak olarak tanımlar. Ana noktalar:\n\n- Önce oyun parçalarına ya da saha elemanlarına dokunan şeyleri prototiple; bunlar her yıl değişir.\n- En basit sürümü karton, ahşap, PVC boru ya da eski robot parçalarıyla yap; silindirleri bir akülü matkapla döndür.\n- Gereksinimlerinle uyuşan anlamlı, tercihen sayısal veriler kaydet.\n- Her iterasyonda tek bir şeyi değiştir ve tüm testleri yeniden çalıştır.\n- Prototip robot parçasına dönüşürken aralıkları, sıkıştırmayı ve ölçüleri aynen kopyala."
+  },
+  "usage": {
+    "en": "In the first weeks of the build season, FRC teams prototype intakes and shooters to choose between concepts, using wood, polycarbonate and drill-powered rollers.",
+    "tr": "FRC takımları üretim sezonunun ilk haftalarında, kavramlar arasında seçim yapmak için ahşap, polikarbonat ve matkapla döndürülen silindirlerle intake ve atıcı prototipleri yapar."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "An intake test: 20 pick-up attempts per version, record how many succeed, then change only the roller compression and repeat.",
+        "tr": "Bir intake testi: her sürüm için 20 toplama denemesi yap, kaçının başarılı olduğunu kaydet, sonra yalnızca silindir sıkıştırmasını değiştirip tekrarla."
+      }
+    }
+  ],
+  "related": [
+    "design-review",
+    "polycarbonate",
+    "design-intent"
+  ],
+  "sources": [
+    {
+      "url": "https://community.firstinspires.org/hubfs/web/program/frc/resources/prototyping-101.pdf",
+      "title": "Prototyping 101 – The Compass Alliance with FIRST",
+      "version": "Rev. 1.0, Dec 2018",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/design-101.pdf",
+      "title": "Design 101 – The Compass Alliance with FIRST",
+      "version": "Rev. 1.0, Dec 2019",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

@@ -1,0 +1,358 @@
+{
+  "slug": "prototyping",
+  "sources": [
+    {
+      "url": "https://community.firstinspires.org/hubfs/web/program/frc/resources/prototyping-101.pdf",
+      "title": "Prototyping 101 – The Compass Alliance with FIRST",
+      "version": "Rev. 1.0, Dec 2018",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/design-101.pdf",
+      "title": "Design 101 – The Compass Alliance with FIRST",
+      "version": "Rev. 1.0, Dec 2019",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://community.firstinspires.org/hubfs/web/program/frc/resources/enhancement-iteration-guide.pdf",
+      "title": "FIRST Robotics Competition Enhancement & Iteration Guide",
+      "version": "Rev. Aug 2026",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Before a mechanism is designed in detail, it should be tried. [[concept:prototyping|Prototyping]] means building quick, cheap mock-ups to check whether an idea works and how well. FIRST's Prototyping 101 resource (The Compass Alliance, 2018) gives a few priorities:\n\n- **Prototype what touches the game**: intakes, shooters and anything that handles game pieces or field elements change every season. Drivetrains and gearboxes can usually be based on past experience instead.\n- **Build the simplest version that works**: cardboard, wood and screws, PVC pipe, duct tape, old robot parts. Spin rollers with a hand drill, and clamp the prototype to something rigid.\n- **Pick the material for the job**: FIRST's Design 101 suggests [[concept:polycarbonate|polycarbonate]] for parts such as intakes that should bend instead of breaking when hit.",
+        "tr": "Bir mekanizma ayrıntılı tasarlanmadan önce denenmelidir. [[concept:prototyping|Prototipleme]], bir fikrin işe yarayıp yaramadığını ve ne kadar iyi çalıştığını görmek için hızlı ve ucuz modeller yapmaktır. FIRST'ün Prototyping 101 kaynağı (The Compass Alliance, 2018) birkaç öncelik verir:\n\n- **Oyuna dokunanı prototiple**: intake'ler, atıcılar ve oyun parçalarını ya da saha elemanlarını tutan her şey her sezon değişir. Şasi ve dişli kutuları ise genellikle geçmiş deneyime dayanabilir.\n- **Çalışan en basit sürümü yap**: karton, ahşap ve vida, PVC boru, koli bandı, eski robot parçaları. Silindirleri akülü matkapla döndür, prototipi sağlam bir şeye işkenceyle sabitle.\n- **İşe uygun malzemeyi seç**: FIRST'ün Design 101 belgesi, çarpınca kırılmak yerine esnemesi gereken intake gibi parçalar için [[concept:polycarbonate|polikarbonat]] önerir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "what-first",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "It is the first week after kickoff and the shop time is limited. Which of these should the team prototype first?",
+          "tr": "Kickoff'tan sonraki ilk hafta ve atölye zamanı sınırlı. Takım bunlardan hangisini önce prototiplemeli?"
+        },
+        "explanation": {
+          "en": "Mechanisms that handle this season's game pieces are new every year, so their behavior is the biggest unknown. Prototyping 101 suggests basing drivetrains and gearboxes on past experience so time goes where it is needed most.",
+          "tr": "Bu sezonun oyun parçalarını tutan mekanizmalar her yıl yenidir; davranışları en büyük bilinmezdir. Prototyping 101, zamanın en çok gereken yere gitmesi için şasi ve dişli kutularını geçmiş deneyime dayandırmayı önerir."
+        },
+        "options": [
+          {
+            "id": "intake",
+            "text": {
+              "en": "An intake that grabs this year's game piece",
+              "tr": "Bu yılın oyun parçasını yakalayan bir intake"
+            }
+          },
+          {
+            "id": "drivetrain",
+            "text": {
+              "en": "A new version of last year's drivetrain",
+              "tr": "Geçen yılın şasisinin yeni bir sürümü"
+            },
+            "feedback": {
+              "en": "Drivetrains can usually build on past seasons; the game piece interaction is the new unknown.",
+              "tr": "Şasiler genellikle önceki sezonlara dayanabilir; asıl yeni bilinmez oyun parçasıyla etkileşim."
+            }
+          },
+          {
+            "id": "bumpers",
+            "text": {
+              "en": "The bumper covers",
+              "tr": "Bumper kılıfları"
+            },
+            "feedback": {
+              "en": "Bumpers follow the rules and need building, but there is nothing uncertain to test first.",
+              "tr": "Bumper'lar kurallara göre yapılır ve üretilmeleri gerekir, ama önce test edilecek belirsiz bir şey yok."
+            }
+          },
+          {
+            "id": "electronics",
+            "text": {
+              "en": "The layout of the electronics board",
+              "tr": "Elektronik panelin yerleşimi"
+            },
+            "feedback": {
+              "en": "Electronics need space in the design, but their layout is not the biggest unknown about this game.",
+              "tr": "Elektronik tasarımda yer ister ama yerleşimi bu oyunla ilgili en büyük bilinmez değil."
+            }
+          }
+        ],
+        "correct": [
+          "intake"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "material-for-test",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each prototyping need to a fitting choice.",
+          "tr": "Her prototipleme ihtiyacını uygun bir seçimle eşleştir."
+        },
+        "explanation": {
+          "en": "Cardboard is fine for checking shapes and sizes without load, wood and screws make fast, rigid test structures, polycarbonate bends instead of breaking, and a hand drill is an easy way to spin a roller shaft before motors and code are ready.",
+          "tr": "Karton, yük olmadan şekil ve boyut kontrolü için yeterlidir; ahşap ve vida hızlı, rijit test yapıları sağlar; polikarbonat kırılmak yerine eğilir; akülü matkap ise motorlar ve kod hazır olmadan bir silindir milini döndürmenin kolay yoludur."
+        },
+        "pairs": [
+          {
+            "id": "shape",
+            "left": {
+              "en": "Check whether a game piece fits through an opening",
+              "tr": "Oyun parçasının bir açıklıktan geçip geçmediğini kontrol et"
+            },
+            "right": {
+              "en": "Cardboard and tape",
+              "tr": "Karton ve bant"
+            }
+          },
+          {
+            "id": "frame",
+            "left": {
+              "en": "A rigid frame to hold two roller shafts",
+              "tr": "İki silindir milini tutacak rijit bir çerçeve"
+            },
+            "right": {
+              "en": "Wood and screws",
+              "tr": "Ahşap ve vida"
+            }
+          },
+          {
+            "id": "flex",
+            "left": {
+              "en": "An intake plate that will be hit by other robots",
+              "tr": "Diğer robotların çarpacağı bir intake plakası"
+            },
+            "right": {
+              "en": "Polycarbonate",
+              "tr": "Polikarbonat"
+            }
+          },
+          {
+            "id": "spin",
+            "left": {
+              "en": "Spin a roller before motors are wired",
+              "tr": "Motorlar bağlanmadan önce silindiri döndür"
+            },
+            "right": {
+              "en": "A hand drill on the shaft",
+              "tr": "Mile takılı akülü matkap"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "A prototype is only useful if it answers a question. Prototyping 101 recommends:\n\n1. Write the question and a **numeric target** that comes from your strategy, such as \"picks up at least 18 of 20 game pieces\".\n2. Build the simplest version.\n3. Test under match-like conditions and **record the numbers**. Slow-motion phone video helps you see why something fails.\n4. Change **one thing at a time**, then re-run all the tests and compare with earlier versions.\n\nWhen the prototype becomes a robot part, copy its spacing, compression and dimensions exactly; Prototyping 101 calls this identical conversion crucial.",
+        "tr": "Prototip ancak bir soruyu cevaplıyorsa işe yarar. Prototyping 101 şunları önerir:\n\n1. Soruyu ve stratejinden gelen **sayısal bir hedefi** yaz: \"20 oyun parçasından en az 18'ini alıyor\" gibi.\n2. En basit sürümü yap.\n3. Maça benzer koşullarda test et ve **sayıları kaydet**. Telefonla çekilen ağır çekim video bir şeyin neden başarısız olduğunu görmeni sağlar.\n4. **Her seferinde tek bir şeyi** değiştir, sonra tüm testleri yeniden çalıştır ve önceki sürümlerle karşılaştır.\n\nPrototip robot parçasına dönüşürken aralıkları, sıkıştırmayı ve ölçüleri aynen kopyala; Prototyping 101 bu birebir aktarımı kritik olarak tanımlar."
+      },
+      "image": {
+        "file": "prototyping-test-loop.svg",
+        "alt": {
+          "en": "Four numbered boxes joined by arrows. 1: a question mark with a target of at least 90 percent. 2: a simple wooden test rig with two rollers. 3: a test result of 15 out of 20 with a progress bar. 4: delta 1, meaning change one thing. Arrows loop between box 3 and box 4, and a dashed log under box 3 records versions v1 to v4 with 12, 15, 15 and 18 successes out of 20.",
+          "tr": "Oklarla bağlı dört numaralı kutu. 1: en az yüzde 90 hedefiyle bir soru işareti. 2: iki silindirli basit ahşap bir test düzeneği. 3: 20'de 15 test sonucu ve bir ilerleme çubuğu. 4: delta 1, yani tek bir şeyi değiştir. Oklar 3 ve 4 numaralı kutular arasında döngü kurar; 3 numaranın altındaki kesikli kayıt v1'den v4'e kadar 20'de 12, 15, 15 ve 18 başarıyı gösterir."
+        },
+        "caption": {
+          "en": "1 question and target · 2 simple build · 3 test and record · 4 change one thing, then test again",
+          "tr": "1 soru ve hedef · 2 basit yapım · 3 test et ve kaydet · 4 tek bir şeyi değiştir, sonra yeniden test et"
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "many-changes",
+        "type": "true-false",
+        "prompt": {
+          "en": "To save time, each prototype iteration should change several things at once, such as the wheel type, the compression and the roller speed.",
+          "tr": "Zaman kazanmak için her prototip iterasyonunda birkaç şey birden değiştirilmeli: tekerlek tipi, sıkıştırma ve silindir hızı gibi."
+        },
+        "explanation": {
+          "en": "False. If three things change and the result improves, you cannot tell which change helped, or whether one of them made things worse. Prototyping 101 recommends changing one item at a time and re-running all tests.",
+          "tr": "Yanlış. Üç şey değişir ve sonuç iyileşirse hangi değişikliğin işe yaradığını ya da birinin durumu kötüleştirip kötüleştirmediğini bilemezsin. Prototyping 101 her seferinde tek bir şeyi değiştirmeyi ve tüm testleri yeniden çalıştırmayı önerir."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "test-loop-order",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put one round of the prototype test loop in order.",
+          "tr": "Prototip test döngüsünün bir turunu sıraya koy."
+        },
+        "explanation": {
+          "en": "The question and target come first so you know what to measure. Then you build, test and record a baseline, change one thing, and re-run the same tests so the new numbers can be compared with the old ones.",
+          "tr": "Ne ölçeceğini bilmek için önce soru ve hedef gelir. Sonra yapar, test eder ve bir referans sonuç kaydedersin; tek bir şeyi değiştirir ve yeni sayıları eskileriyle karşılaştırabilmek için aynı testleri yeniden çalıştırırsın."
+        },
+        "items": [
+          {
+            "en": "Write the question and a numeric target from the game strategy",
+            "tr": "Soruyu ve oyun stratejisinden gelen sayısal hedefi yaz"
+          },
+          {
+            "en": "Build the simplest version that can answer it",
+            "tr": "Soruyu cevaplayabilecek en basit sürümü yap"
+          },
+          {
+            "en": "Run the test plan and record the results",
+            "tr": "Test planını uygula ve sonuçları kaydet"
+          },
+          {
+            "en": "Change one thing, such as the roller compression",
+            "tr": "Silindir sıkıştırması gibi tek bir şeyi değiştir"
+          },
+          {
+            "en": "Re-run every test and compare with the previous version",
+            "tr": "Tüm testleri yeniden çalıştır ve önceki sürümle karşılaştır"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "compare-versions",
+        "type": "numeric",
+        "prompt": {
+          "en": "Intake version A picked up 13 of 20 game pieces. Version B, with only the roller compression changed, picked up 17 of 20. By how many percentage points did the success rate improve?",
+          "tr": "İntake A sürümü 20 oyun parçasından 13'ünü aldı. Yalnızca silindir sıkıştırması değiştirilen B sürümü 20'den 17'sini aldı. Başarı oranı kaç yüzde puan arttı?"
+        },
+        "hint": {
+          "en": "Turn each result into a percentage first.",
+          "tr": "Önce her sonucu yüzdeye çevir."
+        },
+        "explanation": {
+          "en": "A: 13 / 20 = 65 %. B: 17 / 20 = 85 %. The improvement is 85 − 65 = 20 percentage points. Because only one thing changed, you can credit it to the compression.",
+          "tr": "A: 13 / 20 = %65. B: 17 / 20 = %85. Artış 85 − 65 = 20 yüzde puan. Yalnızca tek bir şey değiştiği için bunu sıkıştırmaya bağlayabilirsin."
+        },
+        "answer": 20,
+        "tolerance": 0.5,
+        "unit": {
+          "en": "percentage points",
+          "tr": "yüzde puan"
+        },
+        "commonMistakes": [
+          {
+            "value": 4,
+            "feedback": {
+              "en": "4 is the difference in game pieces. Convert each result to a percentage of 20 first.",
+              "tr": "4, oyun parçası sayısındaki fark. Önce her sonucu 20'ye göre yüzdeye çevir."
+            }
+          },
+          {
+            "value": 30.8,
+            "feedback": {
+              "en": "That is the relative increase (4 / 13). The question asks for the difference in percentage points.",
+              "tr": "Bu göreli artış (4 / 13). Soru yüzde puan farkını soruyor."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "three-changes",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your shooter prototype hits 11 of 20 shots. Before the next test, one teammate swapped the wheels, another changed the compression and a third moved the launch angle. The new version hits 15 of 20.",
+          "tr": "Atıcı prototipin 20 atıştan 11'ini isabet ettiriyor. Bir sonraki testten önce bir takım arkadaşı tekerlekleri değiştirdi, bir başkası sıkıştırmayı değiştirdi, üçüncüsü de atış açısını oynattı. Yeni sürüm 20'den 15 isabet ediyor."
+        },
+        "explanation": {
+          "en": "With three changes at once, the 15 of 20 cannot be explained: one change might have helped a lot while another hurt. Going back and changing one item at a time, re-running the same test each time, shows which change matters, and recording the winning values lets the final robot copy them exactly.",
+          "tr": "Aynı anda üç değişiklik varken 20'de 15 sonucu açıklanamaz: bir değişiklik çok yardımcı olmuşken bir diğeri zarar vermiş olabilir. Geri dönüp her seferinde tek bir şeyi değiştirmek ve aynı testi her defasında yeniden çalıştırmak hangi değişikliğin önemli olduğunu gösterir; kazanan değerleri kaydetmek de son robotun onları aynen kopyalamasını sağlar."
+        },
+        "start": "decide",
+        "nodes": [
+          {
+            "id": "decide",
+            "text": {
+              "en": "What do you do with this result?",
+              "tr": "Bu sonuçla ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "keep-all",
+                "text": {
+                  "en": "Keep all three changes and start the CAD",
+                  "tr": "Üç değişikliği de koru ve CAD'e başla"
+                },
+                "next": "unknown"
+              },
+              {
+                "id": "one-by-one",
+                "text": {
+                  "en": "Go back to the old version and test each change on its own",
+                  "tr": "Eski sürüme dön ve her değişikliği tek başına test et"
+                },
+                "next": "found"
+              }
+            ]
+          },
+          {
+            "id": "found",
+            "text": {
+              "en": "The new wheels alone give 17 of 20; the angle change actually hurt. What do you hand to the CAD designer?",
+              "tr": "Yalnızca yeni tekerlekler 20'de 17 veriyor; açı değişikliği aslında zarar vermiş. CAD tasarımcısına ne verirsin?"
+            },
+            "choices": [
+              {
+                "id": "measured",
+                "text": {
+                  "en": "The measured wheel type, compression and angle, written down with the test results",
+                  "tr": "Ölçülmüş tekerlek tipini, sıkıştırmayı ve açıyı test sonuçlarıyla birlikte yazılı olarak"
+                },
+                "next": "copied"
+              },
+              {
+                "id": "roughly",
+                "text": {
+                  "en": "\"Something like the prototype\"; the designer can fit it to the layout",
+                  "tr": "\"Prototipe benzer bir şey\"; tasarımcı yerleşime göre uydurabilir"
+                },
+                "next": "drifted"
+              }
+            ]
+          },
+          {
+            "id": "copied",
+            "outcome": "success",
+            "text": {
+              "en": "The robot shooter copies the tested values exactly and performs like the best prototype. You also know the angle change was a dead end, so nobody repeats it.",
+              "tr": "Robotun atıcısı test edilmiş değerleri aynen kopyalıyor ve en iyi prototip kadar iyi çalışıyor. Açı değişikliğinin çıkmaz olduğunu da biliyorsun; kimse onu tekrarlamıyor."
+            }
+          },
+          {
+            "id": "drifted",
+            "outcome": "failure",
+            "text": {
+              "en": "The designer adjusts compression to fit the layout, and the robot shooter performs worse than the prototype. Prototyping 101 warns that spacing, compression and dimensions must be copied identically.",
+              "tr": "Tasarımcı sıkıştırmayı yerleşime uydurmak için değiştiriyor ve robotun atıcısı prototipten kötü çalışıyor. Prototyping 101 aralıkların, sıkıştırmanın ve ölçülerin birebir kopyalanması gerektiği konusunda uyarır."
+            }
+          },
+          {
+            "id": "unknown",
+            "outcome": "failure",
+            "text": {
+              "en": "The design locks in the angle change that was actually hurting accuracy, and you cannot tell which change to keep when you try to improve it later.",
+              "tr": "Tasarım aslında isabeti düşüren açı değişikliğini de kalıcı hâle getiriyor; daha sonra iyileştirmeye çalıştığında hangi değişikliği tutman gerektiğini bilemiyorsun."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

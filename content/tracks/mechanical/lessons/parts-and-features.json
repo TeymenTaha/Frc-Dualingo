@@ -1,0 +1,419 @@
+{
+  "slug": "parts-and-features",
+  "sources": [
+    {
+      "url": "https://cad.onshape.com/help/Content/extrude.htm",
+      "title": "Extrude – Onshape Help",
+      "version": "Onshape (cloud CAD), checked Dec 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/revolve.htm",
+      "title": "Revolve – Onshape Help",
+      "version": "Onshape (cloud CAD), checked Dec 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/hole.htm",
+      "title": "Hole – Onshape Help",
+      "version": "Onshape (cloud CAD), checked Dec 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/PartStudio/features_and_parts_lists.htm",
+      "title": "Feature list and Parts list – Onshape Help",
+      "version": "Onshape (cloud CAD), checked Dec 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.onshape.com/en/resource-center/tech-tips/how-to-avoid-3-common-cad-sketching-mistakes",
+      "title": "How to Avoid 3 Common CAD Sketching Mistakes – Onshape Tech Tip",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A sketch becomes a part through [[concept:cad-feature|features]]. Each feature is one modeling step. The four you will use most (names as in Onshape, checked Dec 2026; other CAD tools use similar names):\n\n1. **Extrude**: pushes a sketch region along a straight line. It can create a **new** part, **add** material to a part or **remove** material (a pocket or cut-out).\n2. **Revolve**: sweeps a profile around an axis, a full 360° or a set angle. Round parts such as spacers and rollers are revolves.\n3. **Fillet**: rounds an edge.\n4. **Chamfer**: cuts an edge at an angle.\n\nThe **Hole** feature places standard holes at sketch points: simple, counterbore or countersink, and drilled, clearance (the bolt passes through) or tapped (the bolt threads into the part).",
+        "tr": "Bir eskiz [[concept:cad-feature|özellikler (feature)]] sayesinde parçaya dönüşür. Her özellik tek bir modelleme adımıdır. En çok kullanacağın dördü (adlar Onshape'teki gibi, Aralık 2026'da kontrol edildi; diğer CAD programları benzer adlar kullanır):\n\n1. **Extrude (ekstrüzyon)**: bir eskiz bölgesini düz bir çizgi boyunca uzatır. **Yeni** bir parça oluşturabilir, bir parçaya malzeme **ekleyebilir** ya da malzeme **çıkarabilir** (cep ya da boşaltma).\n2. **Revolve (döndürme)**: bir profili bir eksen etrafında tam 360° ya da belirli bir açıyla döndürür. Burç ve silindir gibi yuvarlak parçalar döndürmeyle yapılır.\n3. **Fillet (yuvarlatma)**: bir kenarı yuvarlar.\n4. **Chamfer (pah)**: bir kenarı açılı keser.\n\n**Hole (delik)** özelliği eskiz noktalarına standart delikler yerleştirir: düz, havşa başlı yuva (counterbore) ya da konik havşa (countersink); matkap, geçiş (cıvata içinden geçer) ya da kılavuzlu (cıvata parçanın kendisine vidalanır)."
+      },
+      "image": {
+        "file": "parts-and-features-feature-types.svg",
+        "alt": {
+          "en": "Four panels. 1: a dashed sketch rectangle and the block it becomes, with an arrow showing the straight extrude direction. 2: a dashed half profile next to a dashed center axis with a rotation arrow, and the round grooved part it becomes. 3: a block profile with one rounded corner, the original sharp corner dashed. 4: the same profile with the corner cut at an angle.",
+          "tr": "Dört bölme. 1: kesikli bir eskiz dikdörtgeni ve dönüştüğü blok; ok düz ekstrüzyon yönünü gösteriyor. 2: kesikli bir eksenin yanındaki kesikli yarım profil, dönme oku ve dönüştüğü yivli yuvarlak parça. 3: bir köşesi yuvarlatılmış blok profili; eski keskin köşe kesikli. 4: aynı profilde köşe açılı kesilmiş."
+        },
+        "caption": {
+          "en": "1 extrude · 2 revolve · 3 fillet · 4 chamfer",
+          "tr": "1 ekstrüzyon · 2 döndürme · 3 yuvarlatma · 4 pah"
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "feature-results",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each feature to the result it produces.",
+          "tr": "Her özelliği ürettiği sonuçla eşleştir."
+        },
+        "explanation": {
+          "en": "Extrude makes straight prisms such as plates, revolve makes round parts around an axis, fillet rounds an edge, chamfer bevels it, and an extrude with Remove cuts material out of an existing part.",
+          "tr": "Ekstrüzyon plaka gibi düz prizmalar yapar, döndürme bir eksen etrafında yuvarlak parçalar yapar, yuvarlatma kenarı yuvarlar, pah kenarı eğik keser, Remove seçili ekstrüzyon ise var olan parçadan malzeme çıkarır."
+        },
+        "pairs": [
+          {
+            "id": "extrude",
+            "left": {
+              "en": "Extrude (New)",
+              "tr": "Extrude (New)"
+            },
+            "right": {
+              "en": "A flat plate from an outline sketch",
+              "tr": "Çevre eskizinden düz bir plaka"
+            }
+          },
+          {
+            "id": "revolve",
+            "left": {
+              "en": "Revolve",
+              "tr": "Revolve"
+            },
+            "right": {
+              "en": "A round spacer from a half cross-section",
+              "tr": "Yarım kesitten yuvarlak bir burç"
+            }
+          },
+          {
+            "id": "fillet",
+            "left": {
+              "en": "Fillet",
+              "tr": "Fillet"
+            },
+            "right": {
+              "en": "A sharp outer corner becomes rounded",
+              "tr": "Keskin bir dış köşe yuvarlanır"
+            }
+          },
+          {
+            "id": "chamfer",
+            "left": {
+              "en": "Chamfer",
+              "tr": "Chamfer"
+            },
+            "right": {
+              "en": "An edge is cut at an angle",
+              "tr": "Bir kenar açılı kesilir"
+            }
+          },
+          {
+            "id": "remove",
+            "left": {
+              "en": "Extrude (Remove)",
+              "tr": "Extrude (Remove)"
+            },
+            "right": {
+              "en": "A pocket cut into an existing plate",
+              "tr": "Var olan plakaya açılan bir cep"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "revolve-needs",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "You sketched half of a roller's cross-section and want to turn it into the full round roller. Besides the profile, what must the Revolve feature know?",
+          "tr": "Bir silindirin kesitinin yarısını çizdin ve onu tam yuvarlak silindire dönüştürmek istiyorsun. Revolve özelliğinin profil dışında neyi bilmesi gerekir?"
+        },
+        "explanation": {
+          "en": "A revolve sweeps the profile around an axis, so it needs that axis (for example a sketch line or a cylindrical edge). A full revolve is 360°; a depth or a fillet radius is not part of it.",
+          "tr": "Döndürme profili bir eksen etrafında süpürür; bu yüzden o eksene (örneğin bir eskiz çizgisi ya da silindirik bir kenar) ihtiyaç duyar. Tam döndürme 360°'dir; derinlik ya da yuvarlatma yarıçapı bu özelliğin parçası değildir."
+        },
+        "options": [
+          {
+            "id": "axis",
+            "text": {
+              "en": "The axis to revolve around",
+              "tr": "Etrafında döneceği eksen"
+            }
+          },
+          {
+            "id": "depth",
+            "text": {
+              "en": "An extrude depth",
+              "tr": "Bir ekstrüzyon derinliği"
+            },
+            "feedback": {
+              "en": "Depth belongs to extrude, which moves in a straight line.",
+              "tr": "Derinlik, düz çizgide ilerleyen ekstrüzyona aittir."
+            }
+          },
+          {
+            "id": "thread",
+            "text": {
+              "en": "A thread size",
+              "tr": "Bir diş ölçüsü"
+            },
+            "feedback": {
+              "en": "Thread sizes belong to the Hole feature (tapped holes).",
+              "tr": "Diş ölçüleri Hole özelliğine (kılavuzlu delikler) aittir."
+            }
+          },
+          {
+            "id": "radius",
+            "text": {
+              "en": "A fillet radius",
+              "tr": "Bir yuvarlatma yarıçapı"
+            },
+            "feedback": {
+              "en": "A fillet radius rounds edges; it does not create a round part.",
+              "tr": "Yuvarlatma yarıçapı kenarları yuvarlar; yuvarlak parça oluşturmaz."
+            }
+          }
+        ],
+        "correct": [
+          "axis"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Features are stored in order in the part's history. In Onshape this is the **Feature list**: the model is rebuilt from top to bottom, and the **rollback bar** lets you view (and insert features at) an earlier point. Later features depend on earlier ones: a pocket is sketched on the face of the plate, and a fillet is placed on the pocket's edges.\n\nThis is the power of parametric CAD: edit an early feature, such as the plate thickness, and everything after it is rebuilt with the new value. It is also the risk: if you delete or heavily change something a later feature refers to, that feature loses its reference. Onshape marks missing selections with a warning and counts failed features at the top of the list.\n\nTwo habits keep a history healthy: keep functional shapes in the sketch, and add cosmetic fillets and chamfers late in the list, as Onshape recommends.",
+        "tr": "Özellikler parçanın geçmişinde sırayla saklanır. Onshape'te bu **Feature list**'tir: model yukarıdan aşağıya yeniden hesaplanır ve **rollback bar** daha önceki bir noktayı görmeni (ve oraya özellik eklemeni) sağlar. Sonraki özellikler öncekilere bağlıdır: cep plakanın yüzeyine çizilir, yuvarlatma da cebin kenarlarına uygulanır.\n\nParametrik CAD'in gücü buradadır: plaka kalınlığı gibi erken bir özelliği düzenle, ondan sonraki her şey yeni değerle yeniden oluşturulur. Riski de buradadır: sonraki bir özelliğin başvurduğu bir şeyi silersen ya da çok değiştirirsen o özellik referansını kaybeder. Onshape eksik seçimleri bir uyarıyla işaretler ve hata veren özellikleri listenin üstünde sayar.\n\nİki alışkanlık geçmişi sağlıklı tutar: işlevsel şekilleri eskizde tut, kozmetik yuvarlatma ve pahları ise Onshape'in önerdiği gibi listenin sonlarına ekle."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "upstream-edit",
+        "type": "true-false",
+        "prompt": {
+          "en": "You change the depth of the first extrude of a plate from 0.125 in to 0.25 in. The pocket and fillets added after it are rebuilt using the new, thicker plate.",
+          "tr": "Bir plakanın ilk ekstrüzyonunun derinliğini 0,125 in'den 0,25 in'e değiştiriyorsun. Ondan sonra eklenen cep ve yuvarlatmalar yeni, daha kalın plakaya göre yeniden oluşturulur."
+        },
+        "explanation": {
+          "en": "True. Parametric CAD rebuilds the feature list from top to bottom, so every later feature is recalculated on the thicker plate. That is why you can change a size late in the design without remodeling.",
+          "tr": "Doğru. Parametrik CAD özellik listesini yukarıdan aşağıya yeniden hesaplar; sonraki her özellik daha kalın plaka üzerinde yeniden oluşturulur. Bu yüzden tasarımın geç bir aşamasında bile yeniden modellemeden bir ölçüyü değiştirebilirsin."
+        },
+        "answer": true
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "bracket-order",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the steps for modeling a flat aluminum bracket with a lightening pocket in order.",
+          "tr": "Hafifletme cebi olan düz bir alüminyum braketi modelleme adımlarını sıraya koy."
+        },
+        "hint": {
+          "en": "Each step needs something the previous one created.",
+          "tr": "Her adım bir öncekinin oluşturduğu bir şeye ihtiyaç duyar."
+        },
+        "explanation": {
+          "en": "You cannot extrude a sketch that does not exist, cannot sketch on a face that has not been made, cannot cut a pocket without its sketch, and cannot fillet the pocket's edges before the pocket exists. The feature list records exactly this chain of dependencies.",
+          "tr": "Var olmayan bir eskizi uzatamazsın, oluşmamış bir yüzeye eskiz çizemezsin, eskizi olmadan cep açamazsın, cep oluşmadan da kenarlarını yuvarlatamazsın. Özellik listesi tam olarak bu bağımlılık zincirini kaydeder."
+        },
+        "items": [
+          {
+            "en": "Sketch the bracket outline on the Top plane and fully define it",
+            "tr": "Braket çevresini Top düzlemine çiz ve tam tanımla"
+          },
+          {
+            "en": "Extrude the outline 0.125 in as a new part",
+            "tr": "Çevreyi yeni parça olarak 0,125 in uzat"
+          },
+          {
+            "en": "Sketch the pocket outline on the top face of the plate",
+            "tr": "Cep çevresini plakanın üst yüzeyine çiz"
+          },
+          {
+            "en": "Extrude the pocket sketch with Remove, through all",
+            "tr": "Cep eskizini Remove ile, tamamen geçecek şekilde uzat"
+          },
+          {
+            "en": "Fillet the inside corners of the pocket",
+            "tr": "Cebin iç köşelerini yuvarlat"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "clearance-or-tapped",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A 10-32 bolt must pass through a 1/8 in aluminum plate and be held by a nylock nut on the other side. Which hole type do you choose in the Hole feature?",
+          "tr": "Bir 10-32 cıvata 1/8 in alüminyum bir plakadan geçmeli ve diğer tarafta bir nylock somunla tutulmalı. Hole özelliğinde hangi delik tipini seçersin?"
+        },
+        "explanation": {
+          "en": "The bolt passes through the plate and the nut provides the threads, so the hole only needs to be slightly larger than the bolt: a clearance hole. A tapped hole would put threads in the plate itself, which is only needed when the bolt screws into the part.",
+          "tr": "Cıvata plakadan geçer ve dişi somun sağlar; delik yalnızca cıvatadan biraz büyük olmalıdır: geçiş deliği. Kılavuzlu delik dişleri plakanın kendisine açar; bu yalnızca cıvata doğrudan parçaya vidalanacaksa gerekir."
+        },
+        "options": [
+          {
+            "id": "clearance",
+            "text": {
+              "en": "Clearance hole for 10-32",
+              "tr": "10-32 için geçiş deliği (clearance)"
+            }
+          },
+          {
+            "id": "tapped",
+            "text": {
+              "en": "Tapped hole, 10-32",
+              "tr": "10-32 kılavuzlu delik (tapped)"
+            },
+            "feedback": {
+              "en": "Tapped holes are for bolts that thread into the part. Here the nut holds the bolt.",
+              "tr": "Kılavuzlu delik, parçaya vidalanan cıvatalar içindir. Burada cıvatayı somun tutuyor."
+            }
+          },
+          {
+            "id": "countersink",
+            "text": {
+              "en": "Countersink hole for a flat-head screw",
+              "tr": "Havşa başlı vida için konik havşa (countersink)"
+            },
+            "feedback": {
+              "en": "A countersink is for flat-head screws that sit flush; nothing here asks for a flush head.",
+              "tr": "Konik havşa, yüzeyle aynı hizada oturan havşa başlı vidalar içindir; burada böyle bir ihtiyaç yok."
+            }
+          },
+          {
+            "id": "exact",
+            "text": {
+              "en": "Drilled hole exactly the bolt's diameter",
+              "tr": "Tam cıvata çapında matkap deliği"
+            },
+            "feedback": {
+              "en": "A hole exactly the bolt size leaves no clearance, so the bolt would not pass through easily.",
+              "tr": "Tam cıvata çapındaki bir delik boşluk bırakmaz; cıvata rahatça geçmez."
+            }
+          }
+        ],
+        "correct": [
+          "clearance"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "change-outline",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your bracket is finished: outline sketch, extrude, pocket, holes, fillets. The design review asks for the bracket to be 0.5 in longer.",
+          "tr": "Braketin hazır: çevre eskizi, ekstrüzyon, cep, delikler, yuvarlatmalar. Tasarım incelemesi braketin 0,5 in daha uzun olmasını istiyor."
+        },
+        "explanation": {
+          "en": "Editing the dimension in the original, fully defined sketch lets parametric CAD rebuild every later feature. Deleting the sketch breaks the references of the features built on it, and stacking a new extrude on the end hides the real design in an extra feature.",
+          "tr": "Orijinal, tam tanımlı eskizdeki ölçüyü düzenlemek parametrik CAD'in sonraki her özelliği yeniden oluşturmasını sağlar. Eskizi silmek üzerine kurulan özelliklerin referanslarını koparır; uca yeni bir ekstrüzyon eklemek ise gerçek tasarımı fazladan bir özelliğin içine gizler."
+        },
+        "start": "choose",
+        "nodes": [
+          {
+            "id": "choose",
+            "text": {
+              "en": "How do you make the change?",
+              "tr": "Değişikliği nasıl yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "edit-sketch",
+                "text": {
+                  "en": "Open the outline sketch and change its length dimension",
+                  "tr": "Çevre eskizini aç ve uzunluk ölçüsünü değiştir"
+                },
+                "next": "check"
+              },
+              {
+                "id": "redraw",
+                "text": {
+                  "en": "Delete the outline sketch and draw a new, longer one",
+                  "tr": "Çevre eskizini sil ve yeni, daha uzun bir tane çiz"
+                },
+                "next": "broken"
+              },
+              {
+                "id": "add-block",
+                "text": {
+                  "en": "Add a new 0.5 in extrude on the end of the bracket",
+                  "tr": "Braketin ucuna 0,5 in'lik yeni bir ekstrüzyon ekle"
+                },
+                "next": "patched"
+              }
+            ]
+          },
+          {
+            "id": "check",
+            "text": {
+              "en": "The bracket rebuilds 0.5 in longer. Two holes near the end used to be dimensioned from the left edge. What do you do next?",
+              "tr": "Braket 0,5 in daha uzun olarak yeniden oluşuyor. Uca yakın iki delik sol kenardan ölçülendirilmişti. Sonra ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "verify",
+                "text": {
+                  "en": "Check the holes still line up with the tube they bolt to",
+                  "tr": "Deliklerin hâlâ cıvatalandıkları profille hizalı olduğunu kontrol et"
+                },
+                "next": "good"
+              },
+              {
+                "id": "skip",
+                "text": {
+                  "en": "Send it to cutting right away; the CAD rebuilt without errors",
+                  "tr": "Hemen kesime gönder; CAD hatasız yeniden oluştu"
+                },
+                "next": "misaligned"
+              }
+            ]
+          },
+          {
+            "id": "good",
+            "outcome": "success",
+            "text": {
+              "en": "You confirm the holes follow the design intent and the part rebuilt cleanly. One dimension changed, every later feature updated, and the part is still correct.",
+              "tr": "Deliklerin tasarım amacına uyduğunu ve parçanın sorunsuz yeniden oluştuğunu doğruluyorsun. Tek bir ölçü değişti, sonraki tüm özellikler güncellendi ve parça hâlâ doğru."
+            }
+          },
+          {
+            "id": "misaligned",
+            "outcome": "failure",
+            "text": {
+              "en": "\"No errors\" only means every feature rebuilt, not that the result is right. Holes dimensioned from the wrong edge can end up 0.5 in away from the tube's holes, and the part is scrap.",
+              "tr": "\"Hata yok\" yalnızca her özelliğin yeniden oluştuğunu söyler, sonucun doğru olduğunu değil. Yanlış kenardan ölçülendirilmiş delikler profilin deliklerinden 0,5 in uzağa düşebilir ve parça hurdaya çıkar."
+            }
+          },
+          {
+            "id": "broken",
+            "outcome": "failure",
+            "text": {
+              "en": "The extrude, pocket and holes referred to the deleted sketch, so they lose their references and fail. You spend the afternoon repairing the feature list.",
+              "tr": "Ekstrüzyon, cep ve delikler silinen eskize başvuruyordu; referanslarını kaybedip hata verirler. Öğleden sonrayı özellik listesini onarmakla geçirirsin."
+            }
+          },
+          {
+            "id": "patched",
+            "outcome": "failure",
+            "text": {
+              "en": "The part looks longer, but the outline sketch still says the old length, the fillets and pocket did not adapt, and the next person to edit the bracket has to discover the hidden extra block.",
+              "tr": "Parça daha uzun görünür ama çevre eskizi hâlâ eski uzunluğu gösterir, yuvarlatmalar ve cep uyum sağlamaz; braketi bir sonraki düzenleyen kişi de gizli ekstra bloğu kendisi keşfetmek zorunda kalır."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

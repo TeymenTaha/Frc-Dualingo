@@ -1,0 +1,47 @@
+{
+  "slug": "weight-budget",
+  "track": "mechanical",
+  "title": {
+    "en": "Weight budget",
+    "tr": "Ağırlık bütçesi"
+  },
+  "summary": {
+    "en": "A plan that gives each subsystem a maximum weight so the whole robot stays under the rule limit with some margin.",
+    "tr": "Robotun tamamı kural sınırının altında ve biraz pay bırakarak kalsın diye her alt sisteme bir azami ağırlık veren plan."
+  },
+  "detail": {
+    "en": "Start from the rule limit (2026: R103, 115 lb excluding bumpers and battery), keep a margin for iteration, wiring and late fixes, and split the rest between subsystems. Then track each subsystem's estimated weight (from CAD with correct materials) and later its measured weight against its budget.\n\nThe budgeting method is general engineering practice (often called a mass budget); the limit itself comes from the current season's Game Manual and can change between seasons.",
+    "tr": "Kural sınırından başla (2026: R103, bumper'lar ve akü hariç 115 lb), iterasyon, kablolama ve son dakika düzeltmeleri için pay bırak, kalanı alt sistemlere böl. Sonra her alt sistemin tahmini ağırlığını (doğru malzemeler atanmış CAD'den) ve daha sonra tartılmış ağırlığını bütçesiyle karşılaştır.\n\nBütçeleme yöntemi genel mühendislik uygulamasıdır (çoğunlukla kütle bütçesi denir); sınırın kendisi o sezonun Game Manual'ından gelir ve sezondan sezona değişebilir."
+  },
+  "usage": {
+    "en": "A weight budget turns \"we are probably fine\" into numbers: when the shooter goes 3 lb over, the team knows before inspection and can decide where to save weight.",
+    "tr": "Ağırlık bütçesi \"herhalde sorun yok\" düşüncesini sayılara çevirir: atıcı 3 lb aşınca takım bunu teknik kontrolden önce bilir ve nereden ağırlık azaltacağına karar verebilir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "115 lb limit − 10 lb margin = 105 lb to split, for example drivetrain 45, intake 12, shooter 18, electronics 14, climber 16.",
+        "tr": "115 lb sınır − 10 lb pay = paylaştırılacak 105 lb; örneğin şasi 45, intake 12, atıcı 18, elektronik 14, tırmanıcı 16."
+      }
+    }
+  ],
+  "related": [
+    "design-review",
+    "center-of-gravity",
+    "aluminum-6061"
+  ],
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.1 General ROBOT Design (R101–R108)",
+      "version": "2026 season (REBUILT)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026FRCInspectionChecklist.pdf",
+      "title": "2026 FRC Inspection Checklist",
+      "version": "2026 season (REBUILT), Rev. 0",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

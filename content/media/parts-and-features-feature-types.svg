@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="720" height="280" fill="#ffffff"/>
+  <g stroke="#e5e7eb" stroke-width="1.5">
+    <line x1="180" y1="20" x2="180" y2="260"/><line x1="360" y1="20" x2="360" y2="260"/><line x1="540" y1="20" x2="540" y2="260"/>
+  </g>
+  <g font-size="22" font-weight="bold" fill="#111827" text-anchor="middle">
+    <text x="90" y="40">1</text><text x="270" y="40">2</text><text x="450" y="40">3</text><text x="630" y="40">4</text>
+  </g>
+  <!-- 1 extrude: sketch below, prism above -->
+  <path d="M30 230 L110 230 L150 205 L70 205 Z" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6 4"/>
+  <path d="M30 150 L110 150 L110 190 L30 190 Z" fill="#e5e7eb" stroke="#374151" stroke-width="2"/>
+  <path d="M30 150 L70 125 L150 125 L110 150 Z" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+  <path d="M110 150 L150 125 L150 165 L110 190 Z" fill="#d1d5db" stroke="#374151" stroke-width="2"/>
+  <line x1="160" y1="225" x2="160" y2="140" stroke="#b45309" stroke-width="3"/>
+  <path d="M160 128 L153 144 L167 144 Z" fill="#b45309"/>
+  <!-- 2 revolve: axis, half profile, result -->
+  <line x1="215" y1="70" x2="215" y2="240" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="10 5 2 5"/>
+  <path d="M215 90 L245 90 L245 130 L235 130 L235 160 L245 160 L245 220 L215 220 Z" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="6 4"/>
+  <path d="M200 100 A20 8 0 1 0 230 100" fill="none" stroke="#b45309" stroke-width="2.5"/>
+  <path d="M230 100 L219 94 L221 106 Z" fill="#b45309"/>
+  <path d="M275 90 L275 130 L285 130 L285 160 L275 160 L275 220 L335 220 L335 160 L325 160 L325 130 L335 130 L335 90 Z" fill="#e5e7eb" stroke="#374151" stroke-width="2"/>
+  <ellipse cx="305" cy="90" rx="30" ry="8" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+  <ellipse cx="305" cy="90" rx="8" ry="3" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <!-- 3 fillet: profile with rounded corner, original sharp corner dashed -->
+  <path d="M390 230 L390 100 L470 100 A40 40 0 0 1 510 140 L510 230 Z" fill="#e5e7eb" stroke="#374151" stroke-width="2"/>
+  <path d="M470 100 L510 100 L510 140" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <!-- 4 chamfer: profile with angled corner -->
+  <path d="M570 230 L570 100 L650 100 L690 140 L690 230 Z" fill="#e5e7eb" stroke="#374151" stroke-width="2"/>
+  <path d="M650 100 L690 100 L690 140" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
+</svg>

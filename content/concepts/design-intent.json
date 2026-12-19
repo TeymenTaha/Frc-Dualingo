@@ -1,0 +1,63 @@
+{
+  "slug": "design-intent",
+  "track": "mechanical",
+  "title": {
+    "en": "Design intent",
+    "tr": "Tasarım amacı (design intent)"
+  },
+  "summary": {
+    "en": "How a model should behave when it changes, captured by the constraints, dimensions and references you choose.",
+    "tr": "Bir model değiştiğinde nasıl davranması gerektiği; seçtiğin kısıtlamalar, ölçüler ve referanslarla modele işlenir."
+  },
+  "detail": {
+    "en": "Two sketches can look identical today and behave completely differently tomorrow. Design intent is the \"why\" behind the numbers: a hole that must stay centered gets a symmetric or midpoint constraint, not a distance that happens to be half the width today.\n\nOnshape's guidance is to prefer constraints (equal, mirror, midpoint) over many separate dimensions and to dimension the most important features, such as mounting holes, first. FRCDesign.org (community reference) adds \"less is better\": use only the dimensions needed to lock the sketch.",
+    "tr": "İki eskiz bugün aynı görünüp yarın bambaşka davranabilir. Tasarım amacı sayıların arkasındaki \"neden\"dir: ortada kalması gereken bir delik, bugün genişliğin yarısına denk gelen bir mesafe ölçüsü yerine simetri ya da orta nokta kısıtlaması alır.\n\nOnshape, çok sayıda ayrı ölçü yerine kısıtlamaları (eşit, ayna, orta nokta) tercih etmeyi ve önce en önemli özellikleri, örneğin montaj deliklerini, ölçülendirmeyi önerir. FRCDesign.org (topluluk kaynağı) \"az olan iyidir\" der: eskizi kilitlemeye yetecek kadar ölçü kullan."
+  },
+  "usage": {
+    "en": "During the season, robot dimensions change often. A model built with clear design intent survives these changes; one built with arbitrary numbers breaks or silently ends up with misaligned holes.",
+    "tr": "Sezon boyunca robot ölçüleri sık sık değişir. Açık bir tasarım amacıyla kurulan model bu değişikliklere dayanır; rastgele sayılarla kurulan model ise bozulur ya da fark ettirmeden hizasız deliklerle sonuçlanır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A gusset's bolt holes are dimensioned from the same edge that touches the box tube, so they stay aligned with the tube's hole pattern when the gusset grows.",
+        "tr": "Bir köşebent plakasının cıvata delikleri profile değen kenardan ölçülendirilir; plaka büyüse bile delikler profilin delik düzeniyle hizalı kalır."
+      }
+    },
+    {
+      "text": {
+        "en": "FRCDesign.org recommends one shared origin (often the center of the drivebase at floor level) so every part studio uses the same reference.",
+        "tr": "FRCDesign.org, her part studio'nun aynı referansı kullanması için ortak bir orijin (çoğunlukla şasinin merkezi, zemin seviyesinde) önerir."
+      }
+    }
+  ],
+  "related": [
+    "sketch-constraint",
+    "cad-feature",
+    "design-review"
+  ],
+  "sources": [
+    {
+      "url": "https://www.onshape.com/en/blog/under-the-hood-onshape-sketches",
+      "title": "Under the Hood: Onshape Sketches – Onshape blog",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.onshape.com/en/resource-center/tech-tips/how-to-avoid-3-common-cad-sketching-mistakes",
+      "title": "How to Avoid 3 Common CAD Sketching Mistakes – Onshape Tech Tip",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://frcdesign.org/learning-course/stage1/1a/section1-exercise3/",
+      "title": "Sketch Basics – FRCDesign.org Learning Course (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://frcdesign.org/learning-course/stage1/1d/top-down-design/",
+      "title": "Top Down Design – FRCDesign.org Learning Course (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

@@ -1,0 +1,512 @@
+{
+  "slug": "sketches-and-constraints",
+  "sources": [
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/working_with_constraints.htm",
+      "title": "Working with Constraints – Onshape Help",
+      "version": "Onshape (cloud CAD), checked Dec 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/troubleshooting_sketch_geometry.htm",
+      "title": "Troubleshooting Sketch Geometry – Onshape Help",
+      "version": "Onshape (cloud CAD), checked Dec 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.onshape.com/en/blog/under-the-hood-onshape-sketches",
+      "title": "Under the Hood: Onshape Sketches – Onshape blog",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.onshape.com/en/resource-center/tech-tips/how-to-avoid-3-common-cad-sketching-mistakes",
+      "title": "How to Avoid 3 Common CAD Sketching Mistakes – Onshape Tech Tip",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://frcdesign.org/learning-course/stage1/1a/section1-exercise3/",
+      "title": "Sketch Basics – FRCDesign.org Learning Course (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Almost every CAD part starts as a **sketch**: a 2D drawing on a plane that later becomes a 3D shape. A sketch has three ingredients: geometry (lines, arcs, circles), [[concept:sketch-constraint|constraints]] and dimensions.\n\n- A **geometric constraint** sets a relationship without a number: horizontal, vertical, parallel, coincident (two points in the same place), tangent, equal, midpoint, symmetric.\n- A **dimension** is a constraint with a number: a length, a distance, a diameter or an angle.\n\nIn the plate below, the black numbers are dimensions and the blue badges are geometric constraints: the two holes are **equal**, and they are **symmetric** about the center line. That is why only one hole diameter (Ø0.50) is needed.",
+        "tr": "Neredeyse her CAD parçası bir **eskiz (sketch)** olarak başlar: bir düzlem üzerinde, sonradan 3B şekle dönüşecek 2B bir çizim. Eskizin üç bileşeni vardır: geometri (çizgi, yay, çember), [[concept:sketch-constraint|kısıtlamalar]] ve ölçüler.\n\n- **Geometrik kısıtlama** sayı kullanmadan bir ilişki kurar: yatay, dikey, paralel, çakışık (iki nokta aynı yerde), teğet, eşit, orta nokta, simetrik.\n- **Ölçü (dimension)** sayı içeren bir kısıtlamadır: uzunluk, mesafe, çap ya da açı.\n\nAşağıdaki plakada siyah sayılar ölçüleri, mavi rozetler ise geometrik kısıtlamaları gösterir: iki delik **eşit** ve orta çizgiye göre **simetrik**. Bu yüzden tek bir delik çapı (Ø0,50) yeterli."
+      },
+      "image": {
+        "file": "sketches-and-constraints-plate.svg",
+        "alt": {
+          "en": "A rectangular plate sketch, 6.00 wide and 3.00 tall, with its lower-left corner on the origin. Two holes of diameter 0.50 sit 4.00 apart and 1.50 above the bottom edge. Blue badges show an equal constraint on each hole and a symmetric constraint on the dashed center line, so one diameter dimension sets both holes.",
+          "tr": "Sol alt köşesi orijinde olan, 6,00 genişliğinde ve 3,00 yüksekliğinde dikdörtgen bir plaka eskizi. 0,50 çaplı iki delik birbirinden 4,00 uzakta ve alt kenardan 1,50 yukarıda. Mavi rozetler her delikteki eşitlik kısıtlamasını ve kesikli orta çizgideki simetri kısıtlamasını gösterir; böylece tek bir çap ölçüsü iki deliği de belirler."
+        },
+        "caption": {
+          "en": "Numbers: dimensions (inches). Blue \"=\": equal constraint. Blue \"↔\": symmetric about the center line.",
+          "tr": "Sayılar: ölçüler (inç). Mavi \"=\": eşitlik kısıtlaması. Mavi \"↔\": orta çizgiye göre simetri."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "constraint-or-dimension",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which of these is a geometric constraint, not a dimension?",
+          "tr": "Bunlardan hangisi ölçü değil, geometrik bir kısıtlamadır?"
+        },
+        "explanation": {
+          "en": "\"The two holes are the same size\" is a relationship without a number: an equal constraint. The other three each set a value, so they are dimensions.",
+          "tr": "\"İki delik aynı boyutta\" sayı içermeyen bir ilişkidir: eşitlik kısıtlaması. Diğer üçü bir değer belirlediği için ölçüdür."
+        },
+        "options": [
+          {
+            "id": "equal",
+            "text": {
+              "en": "The two holes have the same diameter",
+              "tr": "İki deliğin çapı aynı"
+            }
+          },
+          {
+            "id": "width",
+            "text": {
+              "en": "The plate is 6.00 in wide",
+              "tr": "Plaka 6,00 in genişliğinde"
+            },
+            "feedback": {
+              "en": "A number sets this size, so it is a dimension.",
+              "tr": "Bu boyutu bir sayı belirliyor; yani bu bir ölçü."
+            }
+          },
+          {
+            "id": "diameter",
+            "text": {
+              "en": "The hole diameter is 0.50 in",
+              "tr": "Delik çapı 0,50 in"
+            },
+            "feedback": {
+              "en": "A diameter with a value is a dimension.",
+              "tr": "Değeri olan bir çap, ölçüdür."
+            }
+          },
+          {
+            "id": "spacing",
+            "text": {
+              "en": "The holes are 4.00 in apart",
+              "tr": "Delikler arası 4,00 in"
+            },
+            "feedback": {
+              "en": "A distance with a value is a dimension.",
+              "tr": "Değeri olan bir mesafe, ölçüdür."
+            }
+          }
+        ],
+        "correct": [
+          "equal"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "constraint-effects",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each geometric constraint to what it does.",
+          "tr": "Her geometrik kısıtlamayı yaptığı işle eşleştir."
+        },
+        "explanation": {
+          "en": "Coincident puts two points in the same place, horizontal makes a line parallel to the sketch's X direction, equal makes two entities the same size, and midpoint puts a point exactly in the middle of a line.",
+          "tr": "Çakışık iki noktayı aynı yere koyar, yatay bir çizgiyi eskizin X yönüne paralel yapar, eşit iki elemanı aynı boyuta getirir, orta nokta ise bir noktayı çizginin tam ortasına koyar."
+        },
+        "pairs": [
+          {
+            "id": "coincident",
+            "left": {
+              "en": "Coincident",
+              "tr": "Çakışık (coincident)"
+            },
+            "right": {
+              "en": "A corner sits exactly on the origin",
+              "tr": "Bir köşe tam olarak orijinin üzerinde durur"
+            }
+          },
+          {
+            "id": "horizontal",
+            "left": {
+              "en": "Horizontal",
+              "tr": "Yatay (horizontal)"
+            },
+            "right": {
+              "en": "The bottom edge cannot tilt",
+              "tr": "Alt kenar eğilemez"
+            }
+          },
+          {
+            "id": "equal",
+            "left": {
+              "en": "Equal",
+              "tr": "Eşit (equal)"
+            },
+            "right": {
+              "en": "Two holes always have the same diameter",
+              "tr": "İki delik her zaman aynı çapta olur"
+            }
+          },
+          {
+            "id": "midpoint",
+            "left": {
+              "en": "Midpoint",
+              "tr": "Orta nokta (midpoint)"
+            },
+            "right": {
+              "en": "A hole center stays in the middle of an edge",
+              "tr": "Bir delik merkezi bir kenarın ortasında kalır"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "A sketch is **fully defined** when nothing can move any more: every line, point and circle is locked by constraints and dimensions. In Onshape (checked Dec 2026) the colors tell you the state: **blue** geometry is still under-constrained, **black** is fully constrained, and **red** means a conflict (over-constrained). Dragging blue geometry shows which way it can still move.\n\nHow you lock a sketch matters as much as locking it. [[concept:design-intent|Design intent]] means choosing constraints that describe how the part should behave when it changes. Onshape's advice is to prefer constraints such as equal, mirror and midpoint over many separate dimensions, and to place the most important features, such as mounting holes, first. FRCDesign.org (community reference) sums it up as \"less is better\": use only the dimensions you need.",
+        "tr": "Bir eskiz, artık hiçbir şey hareket edemiyorsa **tam tanımlıdır (fully defined)**: her çizgi, nokta ve çember kısıtlamalar ve ölçülerle kilitlenmiştir. Onshape'te (Aralık 2026'da kontrol edildi) renkler durumu gösterir: **mavi** geometri hâlâ eksik kısıtlıdır, **siyah** tam kısıtlıdır, **kırmızı** ise bir çakışma (aşırı kısıtlama) demektir. Mavi geometriyi sürüklemek hangi yöne hâlâ hareket edebildiğini gösterir.\n\nEskizi nasıl kilitlediğin, kilitlemek kadar önemlidir. [[concept:design-intent|Tasarım amacı]], parçanın değiştiğinde nasıl davranması gerektiğini anlatan kısıtlamaları seçmek demektir. Onshape, çok sayıda ayrı ölçü yerine eşit, ayna ve orta nokta gibi kısıtlamaları tercih etmeyi ve montaj delikleri gibi en önemli özellikleri önce yerleştirmeyi önerir. FRCDesign.org (topluluk kaynağı) bunu \"az olan iyidir\" diye özetler: yalnızca ihtiyacın olan ölçüleri kullan."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "blue-means",
+        "type": "true-false",
+        "prompt": {
+          "en": "In Onshape, a sketch whose lines are still blue is fully defined and ready to use for a production part.",
+          "tr": "Onshape'te çizgileri hâlâ mavi olan bir eskiz tam tanımlıdır ve üretim parçası için kullanıma hazırdır."
+        },
+        "explanation": {
+          "en": "False. In Onshape blue means under-constrained: some geometry can still move. Fully constrained geometry is black; red marks a conflict.",
+          "tr": "Yanlış. Onshape'te mavi eksik kısıtlı demektir: bazı geometriler hâlâ hareket edebilir. Tam kısıtlı geometri siyahtır; kırmızı ise bir çakışmayı gösterir."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "find-free-edge",
+        "type": "hotspot",
+        "prompt": {
+          "en": "In this sketch the lower-left corner is coincident with the origin, all edges are horizontal or vertical, and the hole is fully dimensioned. One edge can still be dragged. Tap it.",
+          "tr": "Bu eskizde sol alt köşe orijinle çakışık, tüm kenarlar yatay ya da dikey ve delik tamamen ölçülendirilmiş. Bir kenar hâlâ sürüklenebiliyor. Ona dokun."
+        },
+        "hint": {
+          "en": "Look for a size of the rectangle that has no number.",
+          "tr": "Dikdörtgenin sayısı olmayan bir boyutunu ara."
+        },
+        "explanation": {
+          "en": "The width (6.00) fixes the right edge, and the bottom edge lies on the origin, but no dimension sets the height. The top edge can still slide up and down, so the sketch is under-defined; a height dimension would fix it.",
+          "tr": "Genişlik (6,00) sağ kenarı sabitler, alt kenar da orijinin üzerindedir; ama yüksekliği belirleyen bir ölçü yok. Üst kenar hâlâ yukarı aşağı kayabilir, yani eskiz eksik tanımlıdır; bir yükseklik ölçüsü bunu düzeltir."
+        },
+        "diagram": {
+          "width": 620,
+          "height": 300,
+          "description": {
+            "en": "A rectangle sketch with its lower-left corner on the origin. A 6.00 dimension runs under the bottom edge. A circle near the lower left has a 0.50 diameter and is dimensioned 1.50 from the left edge and 1.00 from the bottom edge. No dimension is shown on the left or right side for the height.",
+            "tr": "Sol alt köşesi orijinde olan bir dikdörtgen eskizi. Alt kenarın altında 6,00 ölçüsü var. Sol alttaki bir çemberin çapı 0,50; sol kenardan 1,50 ve alt kenardan 1,00 ile ölçülendirilmiş. Sol ya da sağ tarafta yükseklik için bir ölçü yok."
+          },
+          "elements": [
+            {
+              "kind": "rect",
+              "x": 160,
+              "y": 70,
+              "width": 300,
+              "height": 150,
+              "tone": "accent",
+              "fill": "outline"
+            },
+            {
+              "kind": "circle",
+              "cx": 160,
+              "cy": 220,
+              "r": 5,
+              "tone": "black",
+              "fill": "solid"
+            },
+            {
+              "kind": "circle",
+              "cx": 235,
+              "cy": 170,
+              "r": 16,
+              "tone": "accent",
+              "fill": "outline"
+            },
+            {
+              "kind": "line",
+              "x1": 160,
+              "y1": 262,
+              "x2": 460,
+              "y2": 262,
+              "tone": "muted",
+              "width": 1.5
+            },
+            {
+              "kind": "line",
+              "x1": 160,
+              "y1": 226,
+              "x2": 160,
+              "y2": 270,
+              "tone": "muted",
+              "width": 1
+            },
+            {
+              "kind": "line",
+              "x1": 460,
+              "y1": 226,
+              "x2": 460,
+              "y2": 270,
+              "tone": "muted",
+              "width": 1
+            },
+            {
+              "kind": "text",
+              "x": 310,
+              "y": 284,
+              "text": {
+                "en": "6.00",
+                "tr": "6,00"
+              },
+              "size": "md",
+              "anchor": "middle"
+            },
+            {
+              "kind": "line",
+              "x1": 160,
+              "y1": 132,
+              "x2": 235,
+              "y2": 132,
+              "tone": "muted",
+              "width": 1.5
+            },
+            {
+              "kind": "line",
+              "x1": 235,
+              "y1": 128,
+              "x2": 235,
+              "y2": 152,
+              "tone": "muted",
+              "width": 1
+            },
+            {
+              "kind": "text",
+              "x": 197,
+              "y": 124,
+              "text": {
+                "en": "1.50",
+                "tr": "1,50"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "line",
+              "x1": 290,
+              "y1": 170,
+              "x2": 290,
+              "y2": 220,
+              "tone": "muted",
+              "width": 1.5
+            },
+            {
+              "kind": "line",
+              "x1": 253,
+              "y1": 170,
+              "x2": 296,
+              "y2": 170,
+              "tone": "muted",
+              "width": 1
+            },
+            {
+              "kind": "text",
+              "x": 298,
+              "y": 200,
+              "text": {
+                "en": "1.00",
+                "tr": "1,00"
+              },
+              "size": "sm",
+              "anchor": "start"
+            },
+            {
+              "kind": "text",
+              "x": 215,
+              "y": 205,
+              "text": {
+                "en": "Ø0.50",
+                "tr": "Ø0,50"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "top",
+            "area": {
+              "kind": "rect",
+              "x": 150,
+              "y": 56,
+              "width": 320,
+              "height": 26
+            }
+          },
+          {
+            "id": "right",
+            "area": {
+              "kind": "rect",
+              "x": 446,
+              "y": 86,
+              "width": 28,
+              "height": 120
+            },
+            "feedback": {
+              "en": "The 6.00 width dimension and the vertical constraint lock the right edge.",
+              "tr": "6,00 genişlik ölçüsü ve dikey kısıtlama sağ kenarı kilitler."
+            }
+          },
+          {
+            "id": "bottom",
+            "area": {
+              "kind": "rect",
+              "x": 320,
+              "y": 208,
+              "width": 130,
+              "height": 24
+            },
+            "feedback": {
+              "en": "The bottom edge is horizontal and starts at the origin, so it cannot move.",
+              "tr": "Alt kenar yatay ve orijinden başlıyor; hareket edemez."
+            }
+          },
+          {
+            "id": "hole",
+            "area": {
+              "kind": "circle",
+              "cx": 235,
+              "cy": 170,
+              "r": 26
+            },
+            "feedback": {
+              "en": "The hole has a diameter and two position dimensions, so it is locked.",
+              "tr": "Deliğin bir çap ölçüsü ve iki konum ölçüsü var; kilitli."
+            }
+          }
+        ],
+        "correct": [
+          "top"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "line-dof",
+        "type": "numeric",
+        "prompt": {
+          "en": "A free line in a 2D sketch has 4 degrees of freedom (x and y of each endpoint). You add a horizontal constraint and a length dimension. How many degrees of freedom are left?",
+          "tr": "2B eskizdeki serbest bir çizginin 4 serbestlik derecesi vardır (her uç noktanın x ve y'si). Bir yatay kısıtlaması ve bir uzunluk ölçüsü ekliyorsun. Kaç serbestlik derecesi kalır?"
+        },
+        "hint": {
+          "en": "Each of these two constraints removes one degree of freedom.",
+          "tr": "Bu iki kısıtlamanın her biri bir serbestlik derecesi kaldırır."
+        },
+        "explanation": {
+          "en": "4 − 1 (horizontal) − 1 (length) = 2. The line keeps its direction and length but can still slide anywhere in x and y. A coincident constraint from one endpoint to the origin would remove those last 2 and fully define it.",
+          "tr": "4 − 1 (yatay) − 1 (uzunluk) = 2. Çizgi yönünü ve uzunluğunu korur ama hâlâ x ve y'de her yere kayabilir. Uç noktalardan birini orijine çakışık yapmak bu son 2'yi kaldırır ve çizgiyi tam tanımlar."
+        },
+        "answer": 2,
+        "tolerance": 0,
+        "commonMistakes": [
+          {
+            "value": 0,
+            "feedback": {
+              "en": "Direction and length are set, but the position of the line is not: it can still slide.",
+              "tr": "Yön ve uzunluk belli ama çizginin konumu belli değil: hâlâ kayabilir."
+            }
+          },
+          {
+            "value": 4,
+            "feedback": {
+              "en": "Each constraint and each dimension removes freedom; count what they take away.",
+              "tr": "Her kısıtlama ve her ölçü serbestlik kaldırır; ne kadar kaldırdıklarını say."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "keep-holes-centered",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A plate is 6.00 in wide now, but it will probably grow to 8.00 in. Its two mounting holes must stay centered on the plate. Which way of locking the holes captures this design intent?",
+          "tr": "Bir plaka şu an 6,00 in genişliğinde ama büyük ihtimalle 8,00 in'e büyüyecek. İki montaj deliği plakada ortalanmış kalmalı. Delikleri kilitlemenin hangi yolu bu tasarım amacını yakalar?"
+        },
+        "explanation": {
+          "en": "Making the holes symmetric about a center line that sits at the midpoint of the edge ties them to the plate's middle, so they stay centered whatever the width. Fixed distances from one edge are only correct for today's width.",
+          "tr": "Delikleri kenarın orta noktasındaki bir orta çizgiye göre simetrik yapmak onları plakanın ortasına bağlar; genişlik ne olursa olsun ortada kalırlar. Bir kenardan sabit mesafeler yalnızca bugünkü genişlik için doğrudur."
+        },
+        "options": [
+          {
+            "id": "symmetric",
+            "text": {
+              "en": "Symmetric constraint about a center line placed at the midpoint of the top edge, plus one spacing dimension",
+              "tr": "Üst kenarın orta noktasına konan bir orta çizgiye göre simetri kısıtlaması ve bir aralık ölçüsü"
+            }
+          },
+          {
+            "id": "from-left",
+            "text": {
+              "en": "Dimension each hole from the left edge: 1.00 in and 5.00 in",
+              "tr": "Her deliği sol kenardan ölçülendir: 1,00 in ve 5,00 in"
+            },
+            "feedback": {
+              "en": "This is centered only at 6.00 in. At 8.00 in the holes stay near the left side.",
+              "tr": "Bu yalnızca 6,00 in'de ortalıdır. 8,00 in'de delikler sol tarafa yakın kalır."
+            }
+          },
+          {
+            "id": "no-dims",
+            "text": {
+              "en": "Leave the holes unconstrained and place them by eye",
+              "tr": "Delikleri kısıtlamasız bırak ve gözle yerleştir"
+            },
+            "feedback": {
+              "en": "Unconstrained geometry can move when anything else changes, and the holes would not line up with real parts.",
+              "tr": "Kısıtlamasız geometri başka bir şey değiştiğinde kayabilir; delikler gerçek parçalarla hizalanmaz."
+            }
+          },
+          {
+            "id": "from-origin",
+            "text": {
+              "en": "Dimension the holes from the origin with 2.00 in and 4.00 in",
+              "tr": "Delikleri orijinden 2,00 in ve 4,00 in ile ölçülendir"
+            },
+            "feedback": {
+              "en": "Distances from a fixed point do not follow the plate when it grows, so the holes drift off-center.",
+              "tr": "Sabit bir noktadan ölçülen mesafeler plaka büyüdüğünde onu takip etmez; delikler ortadan kayar."
+            }
+          }
+        ],
+        "correct": [
+          "symmetric"
+        ]
+      }
+    }
+  ]
+}

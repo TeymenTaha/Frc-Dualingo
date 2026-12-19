@@ -1,0 +1,53 @@
+{
+  "slug": "assembly-mate",
+  "track": "mechanical",
+  "title": {
+    "en": "Assembly mate",
+    "tr": "Montaj bağlantısı (mate)"
+  },
+  "summary": {
+    "en": "A relationship between two parts in an assembly that removes some of their relative motion, such as fastened, revolute or slider.",
+    "tr": "Montajdaki iki parça arasında göreli hareketin bir kısmını kaldıran ilişki: fastened, revolute ya da slider gibi."
+  },
+  "detail": {
+    "en": "An assembly positions copies (instances) of parts. A mate connects two of them and decides which motions remain. In Onshape (checked Dec 2026):\n\n- **Fastened**: no motion.\n- **Revolute**: 1 rotation.\n- **Slider**: 1 translation.\n- **Cylindrical**: 1 translation + 1 rotation about the same axis.\n- **Pin slot**: 1 rotation + 1 translation.\n- **Planar**: 2 translations + 1 rotation.\n- **Ball**: 3 rotations.\n\nOnshape places mates on mate connectors, small coordinate systems on or between parts.",
+    "tr": "Montaj, parçaların kopyalarını (instance) konumlandırır. Mate iki parçayı birbirine bağlar ve hangi hareketlerin kalacağına karar verir. Onshape'te (Aralık 2026'da kontrol edildi):\n\n- **Fastened**: hareket yok.\n- **Revolute**: 1 dönme.\n- **Slider**: 1 öteleme.\n- **Cylindrical**: aynı eksen üzerinde 1 öteleme + 1 dönme.\n- **Pin slot**: 1 dönme + 1 öteleme.\n- **Planar**: 2 öteleme + 1 dönme.\n- **Ball**: 3 dönme.\n\nOnshape mate'leri mate connector'lara, yani parçaların üzerinde ya da arasında duran küçük koordinat sistemlerine yerleştirir."
+  },
+  "usage": {
+    "en": "Choosing mates that match the real joints lets a team drag an arm, elevator or intake through its motion in CAD and find collisions before cutting metal.",
+    "tr": "Gerçek eklemlere uyan mate'ler seçmek, takımın kolu, asansörü ya da intake'i CAD'de hareket ettirip metal kesmeden önce çarpışmaları bulmasını sağlar."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "An arm on a pivot shaft: revolute mate between the arm and the frame.",
+        "tr": "Pivot miline takılı bir kol: kol ile şasi arasında revolute mate."
+      }
+    },
+    {
+      "text": {
+        "en": "An elevator carriage riding on its stage: slider mate along the lift direction.",
+        "tr": "Asansör katında kayan bir taşıyıcı: kaldırma yönü boyunca slider mate."
+      }
+    }
+  ],
+  "related": [
+    "degrees-of-freedom",
+    "cad-feature",
+    "design-review"
+  ],
+  "sources": [
+    {
+      "url": "https://cad.onshape.com/help/Content/mate.htm",
+      "title": "Mate – Onshape Help",
+      "version": "Onshape (cloud CAD), checked Dec 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/View/interference_detection.htm",
+      "title": "Interference Detection – Onshape Help",
+      "version": "Onshape (cloud CAD), checked Dec 2026",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

@@ -1,0 +1,467 @@
+{
+  "slug": "assemblies-and-mates",
+  "sources": [
+    {
+      "url": "https://cad.onshape.com/help/Content/mate.htm",
+      "title": "Mate – Onshape Help",
+      "version": "Onshape (cloud CAD), checked Dec 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/View/interference_detection.htm",
+      "title": "Interference Detection – Onshape Help",
+      "version": "Onshape (cloud CAD), checked Dec 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.onshape.com/en/blog/first-robotics-cad-platform",
+      "title": "Why Onshape Is the Ultimate CAD Platform for FIRST Robotics Teams – Onshape blog",
+      "version": "Published 2025-06-25",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/design-101.pdf",
+      "title": "Design 101 – The Compass Alliance with FIRST",
+      "version": "Rev. 1.0, Dec 2019",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Parts are modeled one by one; an **assembly** puts them together. In Onshape (checked Dec 2026) parts are made in a Part Studio and positioned in an Assembly, where each placed copy is an instance.\n\nA free part floating in space has 6 [[concept:degrees-of-freedom|degrees of freedom]]: it can move along X, Y and Z and rotate about X, Y and Z. An [[concept:assembly-mate|assembly mate]] connects two parts and removes some of those freedoms. What is left is the motion your mechanism is allowed to make.\n\nOnshape mate types and the motion they leave:\n\n- **Fastened**: none (0)\n- **Revolute**: 1 rotation\n- **Slider**: 1 translation\n- **Cylindrical**: 1 translation + 1 rotation about the same axis (2)\n- **Pin slot**: 1 rotation + 1 translation (2)\n- **Planar**: 2 translations + 1 rotation (3)\n- **Ball**: 3 rotations (3)",
+        "tr": "Parçalar tek tek modellenir; **montaj (assembly)** onları bir araya getirir. Onshape'te (Aralık 2026'da kontrol edildi) parçalar Part Studio'da yapılır ve Assembly'de konumlandırılır; yerleştirilen her kopya bir instance'tır.\n\nUzayda serbestçe duran bir parçanın 6 [[concept:degrees-of-freedom|serbestlik derecesi]] vardır: X, Y ve Z boyunca ötelenebilir, X, Y ve Z etrafında dönebilir. Bir [[concept:assembly-mate|montaj bağlantısı (mate)]] iki parçayı birbirine bağlar ve bu serbestliklerin bir kısmını kaldırır. Geriye kalan, mekanizmanın yapmasına izin verilen harekettir.\n\nOnshape mate tipleri ve bıraktıkları hareket:\n\n- **Fastened**: yok (0)\n- **Revolute**: 1 dönme\n- **Slider**: 1 öteleme\n- **Cylindrical**: aynı eksende 1 öteleme + 1 dönme (2)\n- **Pin slot**: 1 dönme + 1 öteleme (2)\n- **Planar**: 2 öteleme + 1 dönme (3)\n- **Ball**: 3 dönme (3)"
+      },
+      "image": {
+        "file": "assemblies-and-mates-degrees-of-freedom.svg",
+        "alt": {
+          "en": "Left, marked 6: a free block with X, Y and Z arrows and a curved rotation arrow around each axis, showing three translations and three rotations. Right, marked 1: an arm pinned to a fixed base plate with a single curved arrow, showing that a revolute joint leaves only one rotation.",
+          "tr": "Solda, 6 ile işaretli: X, Y ve Z okları ve her eksenin etrafında kıvrık bir dönme oku olan serbest bir blok; üç öteleme ve üç dönmeyi gösterir. Sağda, 1 ile işaretli: sabit bir taban plakasına pimle bağlı bir kol ve tek bir kıvrık ok; revolute eklemin yalnızca bir dönme bıraktığını gösterir."
+        },
+        "caption": {
+          "en": "Left: a free part has 6 degrees of freedom. Right: a revolute mate leaves 1.",
+          "tr": "Sol: serbest bir parçanın 6 serbestlik derecesi var. Sağ: revolute mate 1 bırakır."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "mate-motion",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each mate type to the motion it leaves between the two parts.",
+          "tr": "Her mate tipini iki parça arasında bıraktığı hareketle eşleştir."
+        },
+        "explanation": {
+          "en": "Fastened removes everything, revolute keeps one rotation, slider keeps one translation, cylindrical keeps a slide and a spin about the same axis, and ball keeps the three rotations.",
+          "tr": "Fastened her şeyi kaldırır, revolute bir dönme bırakır, slider bir öteleme bırakır, cylindrical aynı eksende bir kayma ve bir dönme bırakır, ball ise üç dönmeyi bırakır."
+        },
+        "pairs": [
+          {
+            "id": "fastened",
+            "left": {
+              "en": "Fastened",
+              "tr": "Fastened"
+            },
+            "right": {
+              "en": "No motion at all",
+              "tr": "Hiç hareket yok"
+            }
+          },
+          {
+            "id": "revolute",
+            "left": {
+              "en": "Revolute",
+              "tr": "Revolute"
+            },
+            "right": {
+              "en": "Spins about one axis only",
+              "tr": "Yalnızca bir eksen etrafında döner"
+            }
+          },
+          {
+            "id": "slider",
+            "left": {
+              "en": "Slider",
+              "tr": "Slider"
+            },
+            "right": {
+              "en": "Slides along one axis only",
+              "tr": "Yalnızca bir eksen boyunca kayar"
+            }
+          },
+          {
+            "id": "cylindrical",
+            "left": {
+              "en": "Cylindrical",
+              "tr": "Cylindrical"
+            },
+            "right": {
+              "en": "Slides along and spins about the same axis",
+              "tr": "Aynı eksen boyunca kayar ve onun etrafında döner"
+            }
+          },
+          {
+            "id": "ball",
+            "left": {
+              "en": "Ball",
+              "tr": "Ball"
+            },
+            "right": {
+              "en": "Rotates about all three axes, no sliding",
+              "tr": "Üç eksenin hepsi etrafında döner, kaymaz"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "cylindrical-removes",
+        "type": "numeric",
+        "prompt": {
+          "en": "A free part has 6 degrees of freedom. You connect it to the frame with a cylindrical mate. How many degrees of freedom does the mate remove?",
+          "tr": "Serbest bir parçanın 6 serbestlik derecesi var. Onu şasiye cylindrical mate ile bağlıyorsun. Bu mate kaç serbestlik derecesini kaldırır?"
+        },
+        "hint": {
+          "en": "First count what a cylindrical mate leaves.",
+          "tr": "Önce cylindrical mate'in ne bıraktığını say."
+        },
+        "explanation": {
+          "en": "A cylindrical mate leaves 2 degrees of freedom (slide along and spin about one axis), so it removes 6 − 2 = 4.",
+          "tr": "Cylindrical mate 2 serbestlik derecesi bırakır (bir eksen boyunca kayma ve o eksen etrafında dönme); yani 6 − 2 = 4 tanesini kaldırır."
+        },
+        "answer": 4,
+        "tolerance": 0,
+        "commonMistakes": [
+          {
+            "value": 2,
+            "feedback": {
+              "en": "2 is what the mate leaves. The question asks how many it removes.",
+              "tr": "2, mate'in bıraktığı sayı. Soru kaç tanesini kaldırdığını soruyor."
+            }
+          },
+          {
+            "value": 5,
+            "feedback": {
+              "en": "5 is what a revolute or slider mate removes; a cylindrical mate leaves one more freedom.",
+              "tr": "5, revolute ya da slider mate'in kaldırdığı sayı; cylindrical mate bir serbestlik daha bırakır."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pivot-mate",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "An intake roller sits on a hex shaft that turns in two bearings, held in place along the shaft by shaft collars. Which mate between the roller shaft and the intake frame matches the real joint?",
+          "tr": "Bir intake silindiri iki rulmanda dönen bir hex mil üzerinde duruyor; mil boyunca shaft collar'larla yerinde tutuluyor. Silindir mili ile intake gövdesi arasında gerçek eklemle uyuşan mate hangisi?"
+        },
+        "explanation": {
+          "en": "The bearings let the shaft spin and the collars stop it sliding, so exactly one rotation is left: a revolute mate. Cylindrical would also allow sliding along the shaft, which the real collars prevent.",
+          "tr": "Rulmanlar milin dönmesine izin verir, collar'lar ise kaymasını durdurur; geriye tam olarak bir dönme kalır: revolute mate. Cylindrical, gerçekte collar'ların engellediği mil boyunca kaymaya da izin verirdi."
+        },
+        "options": [
+          {
+            "id": "revolute",
+            "text": {
+              "en": "Revolute",
+              "tr": "Revolute"
+            }
+          },
+          {
+            "id": "cylindrical",
+            "text": {
+              "en": "Cylindrical",
+              "tr": "Cylindrical"
+            },
+            "feedback": {
+              "en": "Cylindrical also lets the shaft slide along its axis, but the collars stop that in the real robot.",
+              "tr": "Cylindrical milin ekseni boyunca kaymasına da izin verir; oysa gerçek robotta collar'lar bunu durdurur."
+            }
+          },
+          {
+            "id": "fastened",
+            "text": {
+              "en": "Fastened",
+              "tr": "Fastened"
+            },
+            "feedback": {
+              "en": "Fastened leaves no motion, so the roller could not spin in CAD.",
+              "tr": "Fastened hiç hareket bırakmaz; silindir CAD'de dönemez."
+            }
+          },
+          {
+            "id": "slider",
+            "text": {
+              "en": "Slider",
+              "tr": "Slider"
+            },
+            "feedback": {
+              "en": "A slider only translates; the roller needs to rotate.",
+              "tr": "Slider yalnızca öteler; silindirin dönmesi gerekir."
+            }
+          }
+        ],
+        "correct": [
+          "revolute"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Once mates are in place, **drag the mechanism** through its whole range in the assembly: raise the arm, extend the elevator, deploy the intake. This shows whether the motion is what you intended. Dragging alone does not stop parts at a collision, so also run an interference check. In Onshape the **Interference detection** tool (in the analysis tools, available in Part Studios and Assemblies) shows overlapping volume in red and lists the parts involved.\n\nYou rarely model purchased parts yourself. Vendors publish CAD models of their COTS parts (motors, gearboxes, [[concept:bearing|bearings]], [[concept:hex-shaft|hex shafts]], [[concept:box-tube|box tube]]). Onshape offers FRC library apps and vendor models for FIRST teams, and community libraries such as MKCad exist. A real vendor model brings the correct hole pattern and size, so your mounting plates line up with the part you will actually buy; just check that the model matches the version you ordered.",
+        "tr": "Mate'ler yerleşince **mekanizmayı** montajda tüm hareket aralığı boyunca **sürükle**: kolu kaldır, asansörü uzat, intake'i aç. Bu, hareketin istediğin gibi olup olmadığını gösterir. Yalnızca sürüklemek parçaları çarpışmada durdurmaz; bu yüzden bir girişim (interference) kontrolü de yap. Onshape'te **Interference detection** aracı (analiz araçlarında, Part Studio ve Assembly'de bulunur) çakışan hacmi kırmızıyla gösterir ve ilgili parçaları listeler.\n\nSatın alınan parçaları nadiren kendin modellersin. Tedarikçiler COTS parçalarının (motorlar, dişli kutuları, [[concept:bearing|rulmanlar]], [[concept:hex-shaft|hex miller]], [[concept:box-tube|kutu profiller]]) CAD modellerini yayınlar. Onshape FIRST takımları için FRC kütüphane uygulamaları ve tedarikçi modelleri sunar; MKCad gibi topluluk kütüphaneleri de vardır. Gerçek bir tedarikçi modeli doğru delik düzenini ve ölçüleri getirir; böylece montaj plakaların gerçekten satın alacağın parçayla hizalanır. Yalnızca modelin sipariş ettiğin sürümle aynı olduğunu kontrol et."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "drag-proves-clearance",
+        "type": "true-false",
+        "prompt": {
+          "en": "If you can drag an arm through its full range in the CAD assembly, the arm cannot collide with anything on the real robot.",
+          "tr": "CAD montajında bir kolu tüm hareket aralığı boyunca sürükleyebiliyorsan, kol gerçek robotta hiçbir şeye çarpamaz."
+        },
+        "explanation": {
+          "en": "False. Dragging moves parts according to their mates; it does not stop them when they pass through other parts. You still have to look for overlaps or run interference detection, and parts missing from the CAD (such as wires) can still be in the way.",
+          "tr": "Yanlış. Sürükleme parçaları mate'lerine göre hareket ettirir; başka parçaların içinden geçerken onları durdurmaz. Yine de çakışmalara bakman ya da interference detection çalıştırman gerekir; CAD'de olmayan parçalar (örneğin kablolar) da yolda olabilir."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "find-interference",
+        "type": "hotspot",
+        "prompt": {
+          "en": "This side view shows an arm in its lowest position. An interference check reports a clash between two parts. Tap where the parts overlap.",
+          "tr": "Bu yan görünüş kolu en alçak konumunda gösteriyor. Girişim kontrolü iki parça arasında bir çakışma bildiriyor. Parçaların üst üste bindiği yere dokun."
+        },
+        "hint": {
+          "en": "Follow the arm from its pivot to its far end.",
+          "tr": "Kolu pivotundan uç kısmına kadar takip et."
+        },
+        "explanation": {
+          "en": "The roller at the end of the arm dips below the top of the frame tube, so the two solids overlap there. In the real robot the arm would hit the tube; the fix is a hard stop higher up, a shorter arm or a different pivot position.",
+          "tr": "Kolun ucundaki silindir şasi profilinin üst yüzeyinin altına iniyor; iki katı orada üst üste biniyor. Gerçek robotta kol profile çarpardı; çözüm daha yukarıda bir mekanik durdurucu, daha kısa bir kol ya da farklı bir pivot konumu."
+        },
+        "diagram": {
+          "width": 600,
+          "height": 280,
+          "description": {
+            "en": "Side view: a long horizontal frame tube along the bottom, an upright support rising from the tube to a pivot near the top right, a motor box beside the pivot, and an arm sloping down to the left from the pivot with a round roller at its lower end. The roller reaches down into the frame tube.",
+            "tr": "Yan görünüş: altta uzun yatay bir şasi profili, profilden sağ üstteki pivota yükselen dikey bir destek, pivotun yanında bir motor kutusu ve pivottan sola doğru aşağı eğimli, alt ucunda yuvarlak bir silindir olan bir kol. Silindir şasi profilinin içine kadar iniyor."
+          },
+          "elements": [
+            {
+              "kind": "rect",
+              "x": 40,
+              "y": 200,
+              "width": 520,
+              "height": 30,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 410,
+              "y": 96,
+              "width": 20,
+              "height": 104,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 444,
+              "y": 50,
+              "width": 60,
+              "height": 40,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "path",
+              "d": "M426.3 90.2 L206.3 225.2 L193.7 204.8 L413.7 69.8 Z",
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 200,
+              "cy": 215,
+              "r": 16,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 420,
+              "cy": 80,
+              "r": 9,
+              "tone": "black",
+              "fill": "outline"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "overlap",
+            "area": {
+              "kind": "circle",
+              "cx": 200,
+              "cy": 214,
+              "r": 30
+            }
+          },
+          {
+            "id": "pivot",
+            "area": {
+              "kind": "circle",
+              "cx": 420,
+              "cy": 80,
+              "r": 20
+            },
+            "feedback": {
+              "en": "The pivot is where the revolute mate sits; the arm is meant to touch the support here.",
+              "tr": "Pivot, revolute mate'in olduğu yer; kolun destekle burada temas etmesi zaten amaçlanan durum."
+            }
+          },
+          {
+            "id": "motor",
+            "area": {
+              "kind": "rect",
+              "x": 440,
+              "y": 44,
+              "width": 70,
+              "height": 40
+            },
+            "feedback": {
+              "en": "The motor box sits beside the pivot and does not cross any other part.",
+              "tr": "Motor kutusu pivotun yanında duruyor ve başka bir parçanın içine girmiyor."
+            }
+          },
+          {
+            "id": "support",
+            "area": {
+              "kind": "rect",
+              "x": 404,
+              "y": 110,
+              "width": 32,
+              "height": 84
+            },
+            "feedback": {
+              "en": "The upright is bolted to the tube on purpose; it does not pass through anything.",
+              "tr": "Dikey destek profile bilerek cıvatalanmış; hiçbir şeyin içinden geçmiyor."
+            }
+          }
+        ],
+        "correct": [
+          "overlap"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "cots-model",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your team is designing a plate that holds a COTS gearbox you have already ordered. You need the gearbox in the assembly to place the mounting holes.",
+          "tr": "Takımın, zaten sipariş ettiğiniz COTS bir dişli kutusunu tutan bir plaka tasarlıyor. Montaj deliklerini yerleştirmek için dişli kutusunun montajda olması gerekiyor."
+        },
+        "explanation": {
+          "en": "The vendor's own model carries the real bolt pattern and output shaft, so holes placed from it match the purchased part, as long as the model is the same version you ordered. Guessed geometry is the usual source of plates that do not fit.",
+          "tr": "Tedarikçinin kendi modeli gerçek cıvata düzenini ve çıkış milini taşır; sipariş ettiğin sürümle aynı olduğu sürece ondan yerleştirilen delikler satın alınan parçayla uyuşur. Tahminle çizilen geometri, oturmayan plakaların olağan nedenidir."
+        },
+        "start": "source",
+        "nodes": [
+          {
+            "id": "source",
+            "text": {
+              "en": "Where does the gearbox model come from?",
+              "tr": "Dişli kutusu modeli nereden gelecek?"
+            },
+            "choices": [
+              {
+                "id": "vendor",
+                "text": {
+                  "en": "Insert the vendor's CAD model from a library or the vendor's site",
+                  "tr": "Tedarikçinin CAD modelini bir kütüphaneden ya da tedarikçinin sitesinden ekle"
+                },
+                "next": "version"
+              },
+              {
+                "id": "photo",
+                "text": {
+                  "en": "Model a box of about the right size from product photos",
+                  "tr": "Ürün fotoğraflarına bakarak yaklaşık doğru boyutta bir kutu modelle"
+                },
+                "next": "guess"
+              }
+            ]
+          },
+          {
+            "id": "version",
+            "text": {
+              "en": "The library has two versions of the gearbox with different output shafts. What do you do?",
+              "tr": "Kütüphanede dişli kutusunun farklı çıkış milli iki sürümü var. Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "match",
+                "text": {
+                  "en": "Pick the version that matches your order and mate it to the plate",
+                  "tr": "Siparişinle uyuşan sürümü seç ve plakaya mate et"
+                },
+                "next": "fits"
+              },
+              {
+                "id": "any",
+                "text": {
+                  "en": "Pick either one; they look almost the same",
+                  "tr": "Herhangi birini seç; neredeyse aynı görünüyorlar"
+                },
+                "next": "wrong-shaft"
+              }
+            ]
+          },
+          {
+            "id": "fits",
+            "outcome": "success",
+            "text": {
+              "en": "The holes come from the real bolt pattern and the shaft matches the one on your shelf. The cut plate bolts on the first time.",
+              "tr": "Delikler gerçek cıvata düzeninden geliyor ve mil raftaki milinle aynı. Kesilen plaka ilk denemede cıvatalanıyor."
+            }
+          },
+          {
+            "id": "wrong-shaft",
+            "outcome": "failure",
+            "text": {
+              "en": "The bolt pattern happens to match, but the pulley and bearing you designed around the shaft are for the other output. The mechanism has to be redesigned.",
+              "tr": "Cıvata düzeni tesadüfen uyuyor ama mil etrafına tasarladığın kasnak ve rulman diğer çıkış içindi. Mekanizmanın yeniden tasarlanması gerekiyor."
+            }
+          },
+          {
+            "id": "guess",
+            "outcome": "failure",
+            "text": {
+              "en": "The guessed box has no real hole pattern, so the mounting holes are placed by estimate. When the plate is cut, the holes miss the gearbox's threaded holes.",
+              "tr": "Tahminle çizilen kutunun gerçek bir delik düzeni yok; montaj delikleri tahminle yerleştiriliyor. Plaka kesildiğinde delikler dişli kutusunun dişli deliklerini ıskalıyor."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

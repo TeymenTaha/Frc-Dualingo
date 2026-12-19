@@ -1,0 +1,89 @@
+{
+  "slug": "cad-and-design",
+  "title": {
+    "en": "CAD and Design",
+    "tr": "CAD ve Tasarım"
+  },
+  "description": {
+    "en": "Model parts in CAD, then prototype and review designs before building.",
+    "tr": "Parçaları CAD ile modelle, üretmeden önce prototiple ve tasarımı gözden geçir."
+  },
+  "requires": [
+    "mechanical-fundamentals"
+  ],
+  "stages": [
+    {
+      "slug": "cad-basics",
+      "title": {
+        "en": "CAD Basics",
+        "tr": "CAD Temelleri"
+      },
+      "lessons": [
+        {
+          "slug": "sketches-and-constraints",
+          "title": {
+            "en": "Sketches and Constraints",
+            "tr": "Eskizler ve Kısıtlamalar"
+          },
+          "description": {
+            "en": "Lock a 2D sketch with dimensions and constraints.",
+            "tr": "2B eskizi ölçülerle ve kısıtlamalarla sabitle."
+          }
+        },
+        {
+          "slug": "parts-and-features",
+          "title": {
+            "en": "Parts and Features",
+            "tr": "Parçalar ve Özellikler"
+          },
+          "description": {
+            "en": "Turn sketches into parts, one feature at a time.",
+            "tr": "Eskizleri adım adım özelliklerle parçaya dönüştür."
+          }
+        },
+        {
+          "slug": "assemblies-and-mates",
+          "title": {
+            "en": "Assemblies and Mates",
+            "tr": "Montajlar ve Mate'ler"
+          },
+          "description": {
+            "en": "Put parts together and check how they move.",
+            "tr": "Parçaları bir araya getir ve nasıl hareket ettiklerini kontrol et."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "design-process",
+      "title": {
+        "en": "Design Process",
+        "tr": "Tasarım Süreci"
+      },
+      "lessons": [
+        {
+          "slug": "prototyping",
+          "title": {
+            "en": "Prototyping",
+            "tr": "Prototipleme"
+          },
+          "description": {
+            "en": "Answer one question at a time with fast prototypes.",
+            "tr": "Hızlı prototiplerle her seferinde tek bir soruyu cevapla."
+          }
+        },
+        {
+          "slug": "design-reviews",
+          "title": {
+            "en": "Design Reviews",
+            "tr": "Tasarım İncelemeleri"
+          },
+          "description": {
+            "en": "Check a design against the game, weight and serviceability.",
+            "tr": "Tasarımı oyuna, ağırlığa ve bakım kolaylığına göre kontrol et."
+          }
+        }
+      ]
+    }
+  ]
+}

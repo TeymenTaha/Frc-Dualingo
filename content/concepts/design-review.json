@@ -1,0 +1,53 @@
+{
+  "slug": "design-review",
+  "track": "mechanical",
+  "title": {
+    "en": "Design review",
+    "tr": "Tasarım incelemesi"
+  },
+  "summary": {
+    "en": "A structured check of a design by other people against its requirements, before parts are made.",
+    "tr": "Parçalar üretilmeden önce bir tasarımın başkaları tarafından gereksinimlerine göre yapılandırılmış biçimde kontrol edilmesi."
+  },
+  "detail": {
+    "en": "In a design review the designer presents the CAD and others check it against a list: does it do what the game strategy needs, does it follow the robot rules (size, extension, weight), is it within its weight budget, can it be built with the team's tools, and can it be serviced quickly?\n\nFIRST's Design 101 (The Compass Alliance, 2019) stresses that every component, including electronics, battery and bumpers, needs space and must be accessible for repairs. FRCDesign.org (community reference) suggests asking teammates and mentors for reviews. A checklist keeps reviews consistent (general engineering practice).",
+    "tr": "Tasarım incelemesinde tasarımcı CAD'i sunar, diğerleri bir listeye göre kontrol eder: oyun stratejisinin istediğini yapıyor mu, robot kurallarına (boyut, uzama, ağırlık) uyuyor mu, ağırlık bütçesinin içinde mi, takımın aletleriyle üretilebilir mi ve hızlıca bakım yapılabilir mi?\n\nFIRST'ün Design 101 belgesi (The Compass Alliance, 2019) elektronik, akü ve bumper'lar dahil her bileşenin yere ihtiyaç duyduğunu ve onarım için erişilebilir olması gerektiğini vurgular. FRCDesign.org (topluluk kaynağı) takım arkadaşlarından ve mentorlardan inceleme istemeyi önerir. Kontrol listesi incelemeleri tutarlı tutar (genel mühendislik uygulaması)."
+  },
+  "usage": {
+    "en": "FRC teams hold short reviews before releasing parts for cutting: catching a buried motor or an over-limit extension in CAD costs minutes; finding it at an event can cost matches.",
+    "tr": "FRC takımları parçaları kesime göndermeden önce kısa incelemeler yapar: gömülü bir motoru ya da sınırı aşan bir uzamayı CAD'de yakalamak dakikalar alır; bunu etkinlikte fark etmek maçlara mal olabilir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Review question: \"Can the intake motor be replaced between matches without removing another mechanism?\"",
+        "tr": "İnceleme sorusu: \"İntake motoru, başka bir mekanizmayı sökmeden iki maç arasında değiştirilebilir mi?\""
+      }
+    }
+  ],
+  "related": [
+    "weight-budget",
+    "prototyping",
+    "frame-perimeter",
+    "center-of-gravity"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/design-101.pdf",
+      "title": "Design 101 – The Compass Alliance with FIRST",
+      "version": "Rev. 1.0, Dec 2019",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/tca-mechanisms-worksheet.pdf",
+      "title": "Mechanisms Worksheet – The Compass Alliance / FIRST",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://frcdesign.org/learning-course/next-steps/",
+      "title": "Next Steps – FRCDesign.org Learning Course (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

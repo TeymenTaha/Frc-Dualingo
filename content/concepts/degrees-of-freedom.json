@@ -1,0 +1,52 @@
+{
+  "slug": "degrees-of-freedom",
+  "track": "mechanical",
+  "title": {
+    "en": "Degrees of freedom",
+    "tr": "Serbestlik derecesi"
+  },
+  "summary": {
+    "en": "The independent ways something can still move. A free rigid part in 3D has 6: three translations and three rotations.",
+    "tr": "Bir şeyin hâlâ bağımsız olarak hareket edebildiği yolların sayısı. 3B'de serbest bir rijit parçanın 6 serbestlik derecesi vardır: üç öteleme ve üç dönme."
+  },
+  "detail": {
+    "en": "A rigid body in space can translate along X, Y and Z and rotate about X, Y and Z: 6 degrees of freedom (DOF). Every mate or joint removes some of them; what remains is the motion the mechanism is allowed to make. A revolute mate leaves 1 DOF, so it removes 5.\n\nThe same idea applies to 2D sketches (general CAD background): a point on a plane has 2 DOF (x and y), and each constraint or dimension removes some, until the sketch is fully defined with 0 left.",
+    "tr": "Uzaydaki rijit bir cisim X, Y ve Z boyunca ötelenebilir ve X, Y, Z eksenleri etrafında dönebilir: 6 serbestlik derecesi (DOF). Her mate ya da eklem bunların bir kısmını kaldırır; geriye kalan, mekanizmanın yapmasına izin verilen harekettir. Revolute mate 1 DOF bırakır, yani 5 tanesini kaldırır.\n\nAynı fikir 2B eskizlerde de geçerlidir (genel CAD bilgisi): düzlemdeki bir noktanın 2 DOF'u (x ve y) vardır; her kısıtlama ya da ölçü bunlardan bazılarını kaldırır, eskiz tam tanımlı olduğunda 0 kalır."
+  },
+  "usage": {
+    "en": "Counting DOF tells you whether an FRC mechanism is constrained the way you want: an intake pivot should keep exactly 1 rotation, a gearbox plate 0.",
+    "tr": "DOF saymak, bir FRC mekanizmasının istediğin gibi kısıtlanıp kısıtlanmadığını söyler: bir intake pivotunda tam olarak 1 dönme kalmalı, bir dişli kutusu plakasında 0."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Cylindrical mate: 6 − 2 = 4 DOF removed; the part can still slide along and spin about one axis.",
+        "tr": "Cylindrical mate: 6 − 2 = 4 DOF kaldırılır; parça hâlâ bir eksen boyunca kayabilir ve o eksen etrafında dönebilir."
+      }
+    },
+    {
+      "text": {
+        "en": "A free sketch line has 4 DOF (two endpoints × x, y). A horizontal constraint and a length dimension leave 2: the line can still slide around.",
+        "tr": "Serbest bir eskiz çizgisinin 4 DOF'u vardır (iki uç nokta × x, y). Yatay kısıtlaması ve bir uzunluk ölçüsü 2 bırakır: çizgi hâlâ kayabilir."
+      }
+    }
+  ],
+  "related": [
+    "assembly-mate",
+    "sketch-constraint"
+  ],
+  "sources": [
+    {
+      "url": "https://cad.onshape.com/help/Content/mate.htm",
+      "title": "Mate – Onshape Help",
+      "version": "Onshape (cloud CAD), checked Dec 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://cad.onshape.com/help/Content/Sketch/working_with_constraints.htm",
+      "title": "Working with Constraints – Onshape Help",
+      "version": "Onshape (cloud CAD), checked Dec 2026",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

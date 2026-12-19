@@ -1,0 +1,603 @@
+{
+  "slug": "design-reviews",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/design-101.pdf",
+      "title": "Design 101 – The Compass Alliance with FIRST",
+      "version": "Rev. 1.0, Dec 2019",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/tca-mechanisms-worksheet.pdf",
+      "title": "Mechanisms Worksheet – The Compass Alliance / FIRST",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.1 General ROBOT Design (R101–R108)",
+      "version": "2026 season (REBUILT)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026FRCInspectionChecklist.pdf",
+      "title": "2026 FRC Inspection Checklist",
+      "version": "2026 season (REBUILT), Rev. 0",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://frcdesign.org/learning-course/next-steps/",
+      "title": "Next Steps – FRCDesign.org Learning Course (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://community.firstinspires.org/hubfs/web/program/frc/resources/enhancement-iteration-guide.pdf",
+      "title": "FIRST Robotics Competition Enhancement & Iteration Guide",
+      "version": "Rev. Aug 2026",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A good robot starts from the game, not from a favorite mechanism. FIRST's Design 101 (The Compass Alliance, 2019) puts the goals first: decide **what** the robot must do from your game strategy, then **how** it will do it. Write those goals down as **requirements**, for example \"pick up a game piece from the floor while driving\" or \"score from at least 2 m away\". Requirements also come from the robot rules of the current season, such as the [[concept:frame-perimeter|frame perimeter]], height and weight limits.\n\nA [[concept:design-review|design review]] is a meeting where the designer presents the CAD and others check it against those requirements before anything is cut. FRCDesign.org (community reference) recommends asking teammates and mentors for reviews. Using the same checklist every time keeps reviews consistent (general engineering practice).",
+        "tr": "İyi bir robot sevilen bir mekanizmadan değil, oyundan başlar. FIRST'ün Design 101 belgesi (The Compass Alliance, 2019) hedefleri en başa koyar: önce oyun stratejinden robotun **ne** yapması gerektiğine, sonra bunu **nasıl** yapacağına karar ver. Bu hedefleri **gereksinim** olarak yaz: \"sürüş sırasında yerden oyun parçası al\" ya da \"en az 2 m uzaktan sayı yap\" gibi. Gereksinimler o sezonun robot kurallarından da gelir: [[concept:frame-perimeter|frame perimeter]], yükseklik ve ağırlık sınırları gibi.\n\n[[concept:design-review|Tasarım incelemesi]], bir şey kesilmeden önce tasarımcının CAD'i sunduğu ve diğerlerinin onu bu gereksinimlere göre kontrol ettiği toplantıdır. FRCDesign.org (topluluk kaynağı) takım arkadaşlarından ve mentorlardan inceleme istemeyi önerir. Her seferinde aynı kontrol listesini kullanmak incelemeleri tutarlı tutar (genel mühendislik uygulaması)."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "requirement-or-solution",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which of these is a requirement, not a design solution?",
+          "tr": "Bunlardan hangisi bir tasarım çözümü değil, bir gereksinimdir?"
+        },
+        "explanation": {
+          "en": "\"Score from at least 2 m away\" says what the robot must achieve and can be tested. The others already pick a way of doing it; they are solutions that must be checked against the requirement.",
+          "tr": "\"En az 2 m uzaktan sayı yap\" robotun neyi başarması gerektiğini söyler ve test edilebilir. Diğerleri zaten bir yöntem seçiyor; bunlar gereksinime göre kontrol edilmesi gereken çözümlerdir."
+        },
+        "options": [
+          {
+            "id": "range",
+            "text": {
+              "en": "The robot must score from at least 2 m away",
+              "tr": "Robot en az 2 m uzaktan sayı yapabilmeli"
+            }
+          },
+          {
+            "id": "flywheel",
+            "text": {
+              "en": "Use a two-wheel flywheel shooter",
+              "tr": "İki tekerlekli bir flywheel atıcı kullan"
+            },
+            "feedback": {
+              "en": "This is one way to meet a requirement, not the requirement itself.",
+              "tr": "Bu bir gereksinimi karşılamanın yollarından biri, gereksinimin kendisi değil."
+            }
+          },
+          {
+            "id": "polycarb",
+            "text": {
+              "en": "Make the intake side plates from polycarbonate",
+              "tr": "İntake yan plakalarını polikarbonattan yap"
+            },
+            "feedback": {
+              "en": "A material choice is a design decision.",
+              "tr": "Malzeme seçimi bir tasarım kararıdır."
+            }
+          },
+          {
+            "id": "motors",
+            "text": {
+              "en": "Drive the shooter with two motors",
+              "tr": "Atıcıyı iki motorla sür"
+            },
+            "feedback": {
+              "en": "The number of motors is part of a solution.",
+              "tr": "Motor sayısı bir çözümün parçasıdır."
+            }
+          }
+        ],
+        "correct": [
+          "range"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "review-timing",
+        "type": "true-false",
+        "prompt": {
+          "en": "A design review is most useful after the robot is fully built, when the real parts can be inspected.",
+          "tr": "Tasarım incelemesi en çok robot tamamen üretildikten sonra, gerçek parçalar incelenebildiğinde işe yarar."
+        },
+        "explanation": {
+          "en": "False. The point of a review is to find problems while they are cheap to fix: moving a motor in CAD takes minutes, remaking a cut part takes days. Testing the built robot is still valuable, but it is iteration, not a replacement for reviewing the design.",
+          "tr": "Yanlış. İncelemenin amacı sorunları düzeltmesi ucuzken bulmaktır: CAD'de bir motoru taşımak dakikalar alır, kesilmiş bir parçayı yeniden yapmak günler alır. Üretilmiş robotu test etmek yine değerlidir ama bu iterasyondur, tasarımı incelemenin yerini tutmaz."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "checklist-questions",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each design review checklist topic to the question a reviewer asks.",
+          "tr": "Her tasarım incelemesi kontrol listesi başlığını incelemecinin sorduğu soruyla eşleştir."
+        },
+        "explanation": {
+          "en": "Each checklist topic turns into a concrete question: the rules check limits, the weight check compares with the budget, serviceability asks how fast a part can be replaced, robustness asks what happens on impact, and the center of gravity check looks at where heavy parts sit.",
+          "tr": "Her kontrol listesi başlığı somut bir soruya dönüşür: kurallar sınırları, ağırlık bütçeyle karşılaştırmayı, bakım kolaylığı bir parçanın ne kadar hızlı değiştirilebileceğini, dayanıklılık çarpmada ne olacağını, ağırlık merkezi ise ağır parçaların nerede durduğunu sorar."
+        },
+        "pairs": [
+          {
+            "id": "rules",
+            "left": {
+              "en": "Rules",
+              "tr": "Kurallar"
+            },
+            "right": {
+              "en": "Does it stay within the size and extension limits of this season's manual?",
+              "tr": "Bu sezonun kılavuzundaki boyut ve uzama sınırları içinde kalıyor mu?"
+            }
+          },
+          {
+            "id": "weight",
+            "left": {
+              "en": "Weight",
+              "tr": "Ağırlık"
+            },
+            "right": {
+              "en": "Is the subsystem within its weight budget?",
+              "tr": "Alt sistem ağırlık bütçesinin içinde mi?"
+            }
+          },
+          {
+            "id": "service",
+            "left": {
+              "en": "Serviceability",
+              "tr": "Bakım kolaylığı"
+            },
+            "right": {
+              "en": "Can a motor be swapped between matches without removing another mechanism?",
+              "tr": "Bir motor, başka bir mekanizma sökülmeden iki maç arasında değiştirilebilir mi?"
+            }
+          },
+          {
+            "id": "robust",
+            "left": {
+              "en": "Robustness",
+              "tr": "Dayanıklılık"
+            },
+            "right": {
+              "en": "What bends or breaks if another robot hits it?",
+              "tr": "Başka bir robot çarparsa ne eğilir ya da kırılır?"
+            }
+          },
+          {
+            "id": "cog",
+            "left": {
+              "en": "Center of gravity",
+              "tr": "Ağırlık merkezi"
+            },
+            "right": {
+              "en": "Are the heaviest parts mounted as low as possible?",
+              "tr": "En ağır parçalar olabildiğince aşağıya mı monte edilmiş?"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Weight is one of the hardest limits to fix late. In the 2026 season, rule R103 limits the robot to 115 lb, not counting bumpers and the battery. Always check the current season's manual, because limits can change.\n\nA [[concept:weight-budget|weight budget]] splits that limit between subsystems before they are designed, and keeps a **margin** for wiring, fasteners and late changes. During the season each subsystem's CAD estimate (with materials set correctly) and later its weighed parts are compared with its budget. Keeping heavy parts low also helps the robot's [[concept:center-of-gravity|center of gravity]].\n\nThe review also checks access. Design 101 reminds teams that electronics, the battery and bumpers need space, and that every component must be reachable for repairs. A part that can only be reached by taking off another mechanism will cost you time at an event.",
+        "tr": "Ağırlık, geç düzeltilmesi en zor sınırlardan biridir. 2026 sezonunda R103 kuralı robotu, bumper'lar ve akü sayılmadan 115 lb ile sınırlar. Sınırlar değişebileceği için her zaman o sezonun kılavuzunu kontrol et.\n\n[[concept:weight-budget|Ağırlık bütçesi]] bu sınırı alt sistemler tasarlanmadan önce aralarında paylaştırır ve kablolama, bağlantı elemanları ve son dakika değişiklikleri için bir **pay** ayırır. Sezon boyunca her alt sistemin CAD tahmini (malzemeleri doğru atanmış olarak) ve daha sonra tartılan parçaları bütçesiyle karşılaştırılır. Ağır parçaları aşağıda tutmak robotun [[concept:center-of-gravity|ağırlık merkezine]] de yardımcı olur.\n\nİnceleme erişimi de kontrol eder. Design 101, elektroniğin, akünün ve bumper'ların yere ihtiyacı olduğunu ve her bileşenin onarım için ulaşılabilir olması gerektiğini hatırlatır. Ancak başka bir mekanizma sökülerek ulaşılabilen bir parça, etkinlikte sana zaman kaybettirir."
+      },
+      "image": {
+        "file": "design-reviews-weight-budget.svg",
+        "alt": {
+          "en": "A horizontal bar from 0 to the 115 lb limit, split into six segments: 1 is 42 lb, 2 is 14 lb, 3 is 20 lb, 4 is 12 lb, 5 is 15 lb and a dashed segment marked plus is a 12 lb margin. Together they reach exactly the red 115 lb line.",
+          "tr": "0'dan 115 lb sınırına kadar uzanan, altı parçaya bölünmüş yatay bir çubuk: 1 42 lb, 2 14 lb, 3 20 lb, 4 12 lb, 5 15 lb; artı işaretli kesikli parça ise 12 lb'lik pay. Hepsi birlikte tam olarak kırmızı 115 lb çizgisine ulaşıyor."
+        },
+        "caption": {
+          "en": "Example budget: 1 drivetrain · 2 intake · 3 shooter · 4 electronics and wiring · 5 climber · + margin. Values in lb.",
+          "tr": "Örnek bütçe: 1 şasi · 2 intake · 3 atıcı · 4 elektronik ve kablolama · 5 tırmanıcı · + pay. Değerler lb cinsinden."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "climber-budget",
+        "type": "numeric",
+        "prompt": {
+          "en": "Your team plans for the 2026 limit of 115 lb (bumpers and battery excluded) and keeps an 8 lb margin. The budget so far: drivetrain 48 lb, intake 11 lb, shooter 19 lb, electronics and wiring 14 lb. The spreadsheet also has a row for the battery. How many pounds are left for the climber?",
+          "tr": "Takımın 2026'nın 115 lb sınırına (bumper'lar ve akü hariç) göre plan yapıyor ve 8 lb pay ayırıyor. Şu ana kadarki bütçe: şasi 48 lb, intake 11 lb, atıcı 19 lb, elektronik ve kablolama 14 lb. Tabloda akü için de bir satır var. Tırmanıcıya kaç pound kalıyor?"
+        },
+        "hint": {
+          "en": "Subtract the margin first. Does the battery count toward this limit?",
+          "tr": "Önce payı çıkar. Akü bu sınıra sayılıyor mu?"
+        },
+        "explanation": {
+          "en": "115 − 8 = 107 lb to split. 107 − 48 − 11 − 19 − 14 = 15 lb for the climber. The battery is excluded from the R103 limit, so its row does not reduce this budget.",
+          "tr": "115 − 8 = paylaştırılacak 107 lb. 107 − 48 − 11 − 19 − 14 = tırmanıcı için 15 lb. Akü R103 sınırına dahil değildir; bu yüzden onun satırı bu bütçeyi azaltmaz."
+        },
+        "answer": 15,
+        "tolerance": 0,
+        "unit": {
+          "en": "lb",
+          "tr": "lb"
+        },
+        "commonMistakes": [
+          {
+            "value": 23,
+            "feedback": {
+              "en": "That uses the whole 115 lb and leaves no margin. Subtract the 8 lb margin first.",
+              "tr": "Bu, 115 lb'nin tamamını kullanıyor ve pay bırakmıyor. Önce 8 lb'lik payı çıkar."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "over-budget",
+        "type": "hotspot",
+        "prompt": {
+          "en": "A design review compares each subsystem's CAD estimate (solid bar) with its budget (dashed outline). Tap the subsystem that is over its budget.",
+          "tr": "Bir tasarım incelemesi her alt sistemin CAD tahminini (dolu çubuk) bütçesiyle (kesikli çerçeve) karşılaştırıyor. Bütçesini aşan alt sisteme dokun."
+        },
+        "explanation": {
+          "en": "The shooter is estimated at 23 lb against a 20 lb budget, 3 lb over. The review now has to decide: lighten the shooter, take weight from the margin, or move budget from another subsystem. The intake is exactly at its budget, which is allowed but leaves it no room.",
+          "tr": "Atıcının tahmini 23 lb, bütçesi 20 lb; 3 lb fazla. İnceleme artık karar vermeli: atıcıyı hafifletmek, paydan ağırlık almak ya da başka bir alt sistemden bütçe aktarmak. İntake tam bütçesinde; buna izin var ama hiç payı kalmıyor."
+        },
+        "diagram": {
+          "width": 580,
+          "height": 260,
+          "description": {
+            "en": "Four rows, each with a name, an \"estimate / budget\" label and two bars. Drivetrain: 44 of 45 lb. Intake: 14 of 14 lb. Shooter: 23 of 20 lb, the solid bar sticks out past the dashed outline. Electronics: 11 of 12 lb.",
+            "tr": "Her birinde bir ad, bir \"tahmin / bütçe\" etiketi ve iki çubuk olan dört satır. Şasi: 45 lb'nin 44'ü. İntake: 14 lb'nin 14'ü. Atıcı: 20 lb'ye karşı 23 lb; dolu çubuk kesikli çerçevenin dışına taşıyor. Elektronik: 12 lb'nin 11'i."
+          },
+          "elements": [
+            {
+              "kind": "text",
+              "x": 20,
+              "y": 40,
+              "text": {
+                "en": "Drivetrain",
+                "tr": "Şasi"
+              },
+              "size": "md",
+              "anchor": "start",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 20,
+              "y": 60,
+              "text": {
+                "en": "44 / 45 lb",
+                "tr": "44 / 45 lb"
+              },
+              "size": "sm",
+              "anchor": "start",
+              "tone": "muted"
+            },
+            {
+              "kind": "rect",
+              "x": 180,
+              "y": 28,
+              "width": 360,
+              "height": 32,
+              "tone": "muted",
+              "fill": "outline",
+              "dashed": true
+            },
+            {
+              "kind": "rect",
+              "x": 180,
+              "y": 34,
+              "width": 352,
+              "height": 20,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 20,
+              "y": 98,
+              "text": {
+                "en": "Intake",
+                "tr": "İntake"
+              },
+              "size": "md",
+              "anchor": "start",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 20,
+              "y": 118,
+              "text": {
+                "en": "14 / 14 lb",
+                "tr": "14 / 14 lb"
+              },
+              "size": "sm",
+              "anchor": "start",
+              "tone": "muted"
+            },
+            {
+              "kind": "rect",
+              "x": 180,
+              "y": 86,
+              "width": 112,
+              "height": 32,
+              "tone": "muted",
+              "fill": "outline",
+              "dashed": true
+            },
+            {
+              "kind": "rect",
+              "x": 180,
+              "y": 92,
+              "width": 112,
+              "height": 20,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 20,
+              "y": 156,
+              "text": {
+                "en": "Shooter",
+                "tr": "Atıcı"
+              },
+              "size": "md",
+              "anchor": "start",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 20,
+              "y": 176,
+              "text": {
+                "en": "23 / 20 lb",
+                "tr": "23 / 20 lb"
+              },
+              "size": "sm",
+              "anchor": "start",
+              "tone": "muted"
+            },
+            {
+              "kind": "rect",
+              "x": 180,
+              "y": 144,
+              "width": 160,
+              "height": 32,
+              "tone": "muted",
+              "fill": "outline",
+              "dashed": true
+            },
+            {
+              "kind": "rect",
+              "x": 180,
+              "y": 150,
+              "width": 184,
+              "height": 20,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 20,
+              "y": 214,
+              "text": {
+                "en": "Electronics",
+                "tr": "Elektronik"
+              },
+              "size": "md",
+              "anchor": "start",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 20,
+              "y": 234,
+              "text": {
+                "en": "11 / 12 lb",
+                "tr": "11 / 12 lb"
+              },
+              "size": "sm",
+              "anchor": "start",
+              "tone": "muted"
+            },
+            {
+              "kind": "rect",
+              "x": 180,
+              "y": 202,
+              "width": 96,
+              "height": 32,
+              "tone": "muted",
+              "fill": "outline",
+              "dashed": true
+            },
+            {
+              "kind": "rect",
+              "x": 180,
+              "y": 208,
+              "width": 88,
+              "height": 20,
+              "tone": "accent",
+              "fill": "soft"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "drive",
+            "area": {
+              "kind": "rect",
+              "x": 10,
+              "y": 24,
+              "width": 560,
+              "height": 46
+            },
+            "feedback": {
+              "en": "The drivetrain estimate (44 lb) is 1 lb under its 45 lb budget.",
+              "tr": "Şasi tahmini (44 lb), 45 lb'lik bütçesinin 1 lb altında."
+            }
+          },
+          {
+            "id": "intake",
+            "area": {
+              "kind": "rect",
+              "x": 10,
+              "y": 82,
+              "width": 560,
+              "height": 46
+            },
+            "feedback": {
+              "en": "The intake is exactly at its 14 lb budget: no margin left, but not over.",
+              "tr": "İntake tam 14 lb'lik bütçesinde: payı kalmadı ama aşmadı."
+            }
+          },
+          {
+            "id": "shooter",
+            "area": {
+              "kind": "rect",
+              "x": 10,
+              "y": 140,
+              "width": 560,
+              "height": 46
+            }
+          },
+          {
+            "id": "elec",
+            "area": {
+              "kind": "rect",
+              "x": 10,
+              "y": 198,
+              "width": 560,
+              "height": 46
+            },
+            "feedback": {
+              "en": "Electronics are 1 lb under their 12 lb budget.",
+              "tr": "Elektronik, 12 lb'lik bütçesinin 1 lb altında."
+            }
+          }
+        ],
+        "correct": [
+          "shooter"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "buried-motor",
+        "type": "scenario",
+        "prompt": {
+          "en": "In the design review, a reviewer notices that the intake motor can only be removed after unbolting the shooter and taking off its belt. The cutting deadline is tomorrow.",
+          "tr": "Tasarım incelemesinde bir incelemeci, intake motorunun ancak atıcı sökülüp kayışı çıkarıldıktan sonra çıkarılabildiğini fark ediyor. Kesim için son gün yarın."
+        },
+        "explanation": {
+          "en": "A part that can only be reached by removing another mechanism turns a five-minute repair into a long one, and at an event the time between matches is short. Design 101 asks for every component to be accessible for repairs. Fixing it in CAD and re-checking the changed area is cheap compared with discovering it at an event.",
+          "tr": "Ancak başka bir mekanizma sökülerek ulaşılabilen bir parça beş dakikalık bir onarımı uzun bir işe çevirir; etkinlikte maçlar arasındaki süre ise kısadır. Design 101 her bileşenin onarım için erişilebilir olmasını ister. Bunu CAD'de düzeltip değişen bölgeyi yeniden kontrol etmek, etkinlikte fark etmeye kıyasla ucuzdur."
+        },
+        "start": "react",
+        "nodes": [
+          {
+            "id": "react",
+            "text": {
+              "en": "What does the team do?",
+              "tr": "Takım ne yapar?"
+            },
+            "choices": [
+              {
+                "id": "ship",
+                "text": {
+                  "en": "Cut it as designed; motors rarely fail",
+                  "tr": "Tasarlandığı gibi kes; motorlar nadiren bozulur"
+                },
+                "next": "event-fail"
+              },
+              {
+                "id": "redesign",
+                "text": {
+                  "en": "Move the motor mount so the motor comes out from the outside, then update the CAD",
+                  "tr": "Motor bağlantısını motor dışarıdan çıkacak şekilde taşı, sonra CAD'i güncelle"
+                },
+                "next": "recheck"
+              }
+            ]
+          },
+          {
+            "id": "recheck",
+            "text": {
+              "en": "The motor now comes out with two bolts. Before cutting, what about the changed area?",
+              "tr": "Motor artık iki cıvatayla çıkıyor. Kesimden önce değişen bölge için ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "review-again",
+                "text": {
+                  "en": "Quickly re-check the changed area: interference, frame perimeter, weight",
+                  "tr": "Değişen bölgeyi hızlıca yeniden kontrol et: girişim, frame perimeter, ağırlık"
+                },
+                "next": "good"
+              },
+              {
+                "id": "cut-now",
+                "text": {
+                  "en": "Cut right away; the change was small",
+                  "tr": "Hemen kes; değişiklik küçüktü"
+                },
+                "next": "new-clash"
+              }
+            ]
+          },
+          {
+            "id": "good",
+            "outcome": "success",
+            "text": {
+              "en": "The re-check confirms the new mount clears the bumpers and stays within the weight budget. When the motor fails at an event, the pit crew swaps it before the next match.",
+              "tr": "Yeniden kontrol, yeni bağlantının bumper'lara değmediğini ve ağırlık bütçesi içinde kaldığını doğruluyor. Motor bir etkinlikte bozulduğunda pit ekibi onu bir sonraki maçtan önce değiştiriyor."
+            }
+          },
+          {
+            "id": "new-clash",
+            "outcome": "failure",
+            "text": {
+              "en": "The moved motor now sticks out into the space the bumper needs. The plate is cut and has to be remade, costing the time the review was meant to save.",
+              "tr": "Taşınan motor artık bumper'ın ihtiyaç duyduğu alana taşıyor. Plaka kesilmiş ve yeniden yapılması gerekiyor; incelemenin kazandırması gereken zaman kaybediliyor."
+            }
+          },
+          {
+            "id": "event-fail",
+            "outcome": "failure",
+            "text": {
+              "en": "At the event the intake motor fails. Swapping it means removing the shooter and re-tensioning its belt, which does not fit between matches, so the robot plays without an intake.",
+              "tr": "Etkinlikte intake motoru bozuluyor. Onu değiştirmek atıcıyı söküp kayışını yeniden germek demek; bu iki maç arasına sığmıyor ve robot intake olmadan oynuyor."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "A review does not end with a list of problems. Update the CAD, note what was decided and why, and re-check the parts that changed. FIRST's Design 101 calls iteration the most important step of mechanism design: a mechanism is never really done. Every test and every review feeds the next version.",
+        "tr": "İnceleme bir sorun listesiyle bitmez. CAD'i güncelle, neye ve neden karar verildiğini not et ve değişen parçaları yeniden kontrol et. FIRST'ün Design 101 belgesi iterasyonu mekanizma tasarımının en önemli adımı olarak tanımlar: bir mekanizma hiçbir zaman gerçekten bitmez. Her test ve her inceleme bir sonraki sürümü besler."
+      }
+    }
+  ]
+}
