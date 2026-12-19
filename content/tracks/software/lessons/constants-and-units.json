@@ -1,0 +1,392 @@
+{
+  "slug": "constants-and-units",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/structuring-command-based-project.html",
+      "title": "Structuring a Command-Based Robot Project",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/templates/commandbased/Constants.java",
+      "title": "Command Robot template – Constants.java",
+      "version": "WPILib v2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/basic-programming/java-units.html",
+      "title": "The Java Units Library",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/units/Measure.html",
+      "title": "Measure (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/units/Units.html",
+      "title": "Units (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/util/Units.html",
+      "title": "edu.wpi.first.math.util.Units (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/can-devices/can-addressing.html",
+      "title": "FRC CAN Device Specifications (CAN addressing)",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/TalonFX.html",
+      "title": "TalonFX (CTRE Phoenix 6 Java API)",
+      "version": "Phoenix 6 26.3.1",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A **magic number** is an unexplained literal in the code: `new TalonFX(3)`, `0.1016`, `0.6`. The reader has to guess what it means, and when the same value appears in several files, a change made in one place is easily missed in another.\n\nThe WPILib 2026 Command Robot template answers this with a [[concept:constants-class|`Constants` class]]. Its comment says it holds robot-wide numerical or boolean constants and nothing functional. The WPILib docs recommend nested classes per subsystem or robot mode, with every value declared `public static final`:\n\n- `static`: the value belongs to the class, so you write `DriveConstants.kLeftLeaderId` without creating an object.\n- `final`: it cannot be reassigned, as you saw with [[concept:final-constant|constants]] in Java.\n\nWPILib examples name constants with a `k` prefix (`kDriverControllerPort`); UPPER_CASE (`DRIVER_CONTROLLER_PORT`) is the general Java convention. Use one style throughout the project.",
+        "tr": "**Sihirli sayı** (magic number), kodda açıklaması olmayan bir sayıdır: `new TalonFX(3)`, `0.1016`, `0.6`. Okuyan kişi anlamını tahmin etmek zorunda kalır; aynı değer birkaç dosyada geçiyorsa birinde yapılan değişiklik diğerinde kolayca unutulur.\n\nWPILib 2026 Command Robot şablonu buna bir [[concept:constants-class|`Constants` sınıfı]] ile çözüm getirir. Sınıfın yorumu, robot genelindeki sayısal veya boolean sabitleri tuttuğunu ve işlevsel kod içermediğini söyler. WPILib dokümanı, her değeri `public static final` tanımlanmış, subsystem'lere ya da robot modlarına göre iç içe sınıflar önerir:\n\n- `static`: değer sınıfa aittir; nesne oluşturmadan `DriveConstants.kLeftLeaderId` yazarsın.\n- `final`: Java'daki [[concept:final-constant|sabitlerde]] gördüğün gibi yeniden atanamaz.\n\nWPILib örnekleri sabitleri `k` önekiyle adlandırır (`kDriverControllerPort`); BÜYÜK_HARF (`DRIVER_CONTROLLER_PORT`) ise genel Java alışkanlığıdır. Proje boyunca tek bir stil kullan."
+      },
+      "code": "// WPILib 2026 – Constants.java\npublic final class Constants {\n  public static class OperatorConstants {\n    public static final int kDriverControllerPort = 0;\n  }\n\n  public static class DriveConstants {\n    // CAN IDs of the four drive Talon FX controllers\n    public static final int kLeftLeaderId = 1;\n    public static final int kLeftFollowerId = 2;\n    public static final int kRightLeaderId = 3;\n    public static final int kRightFollowerId = 4;\n  }\n\n  public static class IntakeConstants {\n    public static final int kMotorId = 5;\n    public static final double kIntakeSpeed = 0.6;\n  }\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "why-constants",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "The drivetrain, the odometry code and an autonomous command each contain the literal `0.1016` (the wheel diameter in meters). What is the main benefit of replacing all three with `DriveConstants.kWheelDiameterMeters`?",
+          "tr": "Drivetrain, odometri kodu ve bir otonom command'ın her birinde `0.1016` sayısı (metre cinsinden tekerlek çapı) yazıyor. Üçünü de `DriveConstants.kWheelDiameterMeters` ile değiştirmenin asıl faydası nedir?"
+        },
+        "explanation": {
+          "en": "With one named constant the value is defined once. When the wheels change, one edit updates every user, and the name explains what the number means.",
+          "tr": "Tek bir isimli sabitle değer bir kez tanımlanır. Tekerlekler değiştiğinde tek düzenleme her kullanımı günceller ve isim sayının ne anlama geldiğini açıklar."
+        },
+        "options": [
+          {
+            "id": "one-place",
+            "text": {
+              "en": "The value is defined in one place and its name explains it, so a wheel change cannot be updated in only some files.",
+              "tr": "Değer tek yerde tanımlanır ve adı onu açıklar; tekerlek değişikliği yalnızca bazı dosyalarda güncellenmiş olarak kalamaz."
+            }
+          },
+          {
+            "id": "faster",
+            "text": {
+              "en": "The robot code runs faster because constants are read from a single memory location.",
+              "tr": "Sabitler tek bir bellek konumundan okunduğu için robot kodu daha hızlı çalışır."
+            },
+            "feedback": {
+              "en": "Speed is not the reason; the difference is negligible. Constants are about readability and changing a value in one place.",
+              "tr": "Sebep hız değildir; fark önemsizdir. Sabitler okunabilirlik ve değeri tek yerden değiştirmek içindir."
+            }
+          },
+          {
+            "id": "units",
+            "text": {
+              "en": "The compiler can now check that the value is in meters.",
+              "tr": "Derleyici artık değerin metre cinsinden olduğunu kontrol edebilir."
+            },
+            "feedback": {
+              "en": "A `double` constant is still a plain number; the name only documents the unit. Compile-time unit checks need the units library, later in this lesson.",
+              "tr": "`double` bir sabit hâlâ düz bir sayıdır; isim yalnızca birimi belgeler. Derleme zamanında birim kontrolü için bu dersin ilerisindeki birim kütüphanesi gerekir."
+            }
+          },
+          {
+            "id": "required",
+            "text": {
+              "en": "WPILib refuses to deploy code that contains numeric literals.",
+              "tr": "WPILib, sayı içeren kodu deploy etmeyi reddeder."
+            },
+            "feedback": {
+              "en": "There is no such rule. Magic numbers compile and deploy; they are a maintenance problem, not a build error.",
+              "tr": "Böyle bir kural yok. Sihirli sayılar derlenir ve deploy edilir; derleme hatası değil, bakım sorunudur."
+            }
+          }
+        ],
+        "correct": [
+          "one-place"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "nested-constants",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Complete the constants file the way the WPILib 2026 template writes it: a `final` outer class, a nested class that can be used without an object, and a value that cannot be reassigned.",
+          "tr": "Sabitler dosyasını WPILib 2026 şablonunun yazdığı gibi tamamla: `final` bir dış sınıf, nesne oluşturmadan kullanılabilen iç içe bir sınıf ve yeniden atanamayan bir değer."
+        },
+        "explanation": {
+          "en": "The template declares `public final class Constants`. The nested class is `static`, so `ShooterConstants` is used without a `Constants` object, and each field is `public static final`.",
+          "tr": "Şablon `public final class Constants` yazar. İç sınıf `static` olduğu için `ShooterConstants` bir `Constants` nesnesi olmadan kullanılır ve her alan `public static final` olur."
+        },
+        "hint": {
+          "en": "`static` means \"belongs to the class\"; `final` means \"cannot change\".",
+          "tr": "`static` \"sınıfa ait\" demektir; `final` ise \"değişemez\"."
+        },
+        "code": "public {{outer}} class Constants {\n  public {{nested}} class ShooterConstants {\n    public static {{field}} int kFlywheelMotorId = 7;\n  }\n}",
+        "bank": [
+          "final",
+          "static",
+          "final",
+          "void",
+          "private",
+          "new"
+        ],
+        "blanks": {
+          "outer": [
+            "final"
+          ],
+          "nested": [
+            "static"
+          ],
+          "field": [
+            "final"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "magic-wheel",
+        "type": "error-detection",
+        "prompt": {
+          "en": "The team switched from 4 in to 6 in wheels and updated `DriveConstants.kWheelDiameterMeters` to `0.1524`. The robot now drives 3 m but `getLeftDistanceMeters()` reports 2 m. Find the faulty line.",
+          "tr": "Takım 4 inçlik tekerleklerden 6 inçliklere geçti ve `DriveConstants.kWheelDiameterMeters` değerini `0.1524` yaptı. Robot artık 3 m gidiyor ama `getLeftDistanceMeters()` 2 m gösteriyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "Line 6 still uses the old diameter as a magic number, so the distance per pulse is 4/6 of the real value: 3 m × 4/6 = 2 m. Using `DriveConstants.kWheelDiameterMeters` there would have picked up the change automatically.",
+          "tr": "6. satır eski çapı hâlâ sihirli sayı olarak kullanıyor; bu yüzden pulse başına mesafe gerçeğin 4/6'sı: 3 m × 4/6 = 2 m. Orada `DriveConstants.kWheelDiameterMeters` kullanılsaydı değişiklik kendiliğinden uygulanırdı."
+        },
+        "code": "public class Drivetrain extends SubsystemBase {\n  private final Encoder m_leftEncoder =\n      new Encoder(DriveConstants.kLeftEncoderA, DriveConstants.kLeftEncoderB);\n\n  public Drivetrain() {\n    m_leftEncoder.setDistancePerPulse(Math.PI * 0.1016 / DriveConstants.kEncoderPulsesPerRev);\n  }\n\n  public double getLeftDistanceMeters() {\n    return m_leftEncoder.getDistance();\n  }\n}",
+        "errorLines": [
+          6
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "magic",
+              "text": {
+                "en": "A hard-coded wheel diameter that was not updated with the constant",
+                "tr": "Sabitle birlikte güncellenmemiş, koda gömülü bir tekerlek çapı"
+              }
+            },
+            {
+              "id": "pulses",
+              "text": {
+                "en": "The pulses per revolution must be multiplied by 4 for 4X decoding",
+                "tr": "4X decoding için devir başına pulse sayısı 4 ile çarpılmalı"
+              },
+              "feedback": {
+                "en": "The `Encoder` class already handles decoding; the distance per pulse must not include it.",
+                "tr": "`Encoder` sınıfı decoding'i zaten hesaba katar; pulse başına mesafeye eklenmemeli."
+              }
+            },
+            {
+              "id": "reset",
+              "text": {
+                "en": "The encoder must be reset before every read",
+                "tr": "Encoder her okumadan önce sıfırlanmalı"
+              },
+              "feedback": {
+                "en": "Resetting before every read would always give about 0; it does not explain a constant 2/3 ratio.",
+                "tr": "Her okumadan önce sıfırlamak hep 0'a yakın değer verir; sabit 2/3 oranını açıklamaz."
+              }
+            }
+          ],
+          "correct": "magic"
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Keeping every [[concept:can-id|CAN ID]] in one constants class has a second benefit: duplicates become visible. Each device on the CAN bus is addressed by manufacturer, device type and device number, so two devices of the same type need **different** IDs. If two Talon FX controllers share an ID, code meant for one motor reaches the wrong device. In one list, two equal numbers stand out; spread across five subsystem files, they hide.",
+        "tr": "Bütün [[concept:can-id|CAN ID]]'leri tek bir sabitler sınıfında tutmanın ikinci bir faydası var: tekrarlar görünür olur. CAN bus'taki her cihaz üretici, cihaz türü ve cihaz numarasıyla adreslenir; bu yüzden aynı türden iki cihazın ID'leri **farklı** olmalıdır. İki Talon FX aynı ID'yi paylaşırsa bir motor için yazılan kod yanlış cihaza ulaşır. Tek listede iki eşit sayı göze batar; beş ayrı subsystem dosyasına dağılınca saklanır."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "duplicate-can-id",
+        "type": "error-detection",
+        "prompt": {
+          "en": "Every motor controller on this robot is a Talon FX. When the driver runs the intake, the right side of the drivetrain also twitches. Find the faulty line.",
+          "tr": "Bu robottaki bütün motor sürücüler Talon FX. Sürücü intake'i çalıştırınca drivetrain'in sağ tarafı da seğiriyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "The intake uses ID 3, which is already the right drive leader. Two Talon FX devices with the same ID cannot be told apart on the bus. Give the intake an unused ID (for example 5) both in the device and in `Constants`.",
+          "tr": "Intake 3 numaralı ID'yi kullanıyor; bu zaten sağ sürüş lider motorunun ID'si. Aynı ID'ye sahip iki Talon FX hatta birbirinden ayırt edilemez. Intake'e hem cihazda hem `Constants`'ta kullanılmayan bir ID ver (örneğin 5)."
+        },
+        "code": "public static class DriveConstants {\n  public static final int kLeftLeaderId = 1;\n  public static final int kLeftFollowerId = 2;\n  public static final int kRightLeaderId = 3;\n  public static final int kRightFollowerId = 4;\n}\n\npublic static class IntakeConstants {\n  public static final int kMotorId = 3;\n  public static final double kIntakeSpeed = 0.6;\n}",
+        "errorLines": [
+          9
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "duplicate",
+              "text": {
+                "en": "Two devices of the same type share CAN ID 3",
+                "tr": "Aynı türden iki cihaz CAN ID 3'ü paylaşıyor"
+              }
+            },
+            {
+              "id": "speed",
+              "text": {
+                "en": "The intake speed is too high and browns out the drivetrain",
+                "tr": "Intake hızı çok yüksek ve drivetrain'de brownout yapıyor"
+              },
+              "feedback": {
+                "en": "A brownout would weaken every motor, not make one side follow the intake.",
+                "tr": "Brownout bütün motorları zayıflatır; tek bir tarafın intake'i takip etmesine yol açmaz."
+              }
+            },
+            {
+              "id": "zero",
+              "text": {
+                "en": "CAN IDs must start at 0, so the drive IDs are all off by one",
+                "tr": "CAN ID'ler 0'dan başlamalı; bu yüzden sürüş ID'lerinin hepsi bir kaymış"
+              },
+              "feedback": {
+                "en": "New devices ship with ID 0, but IDs do not have to start there; they only have to be unique per device type.",
+                "tr": "Yeni cihazlar ID 0 ile gelir, ama ID'lerin oradan başlaması gerekmez; yalnızca aynı cihaz türünde benzersiz olmaları gerekir."
+              }
+            }
+          ],
+          "correct": "duplicate"
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "A named constant still does not stop someone from passing inches where meters are expected. WPILib's [[concept:units-library|units library]] (package `edu.wpi.first.units`, reworked in 2025, current in WPILib 2026) attaches the unit to the value:\n\n- `Inches.of(4)` creates a `Distance`. Units such as `Meters`, `Inches`, `Degrees` and `Seconds` come from the `Units` class, usually with `import static edu.wpi.first.units.Units.*;`.\n- `.in(Meters)` gives a plain `double` in the unit you ask for. Use it where an API needs a number; WPILib math classes use SI units.\n- Mixing dimensions is a **compile error**: a `Distance` cannot be converted to seconds, and you cannot add a distance to a time.\n- `plus`, `minus`, `times`, `div` return new measures; `lt`, `gt` and `isNear` compare them.\n\nDo not confuse it with `edu.wpi.first.math.util.Units`, an older helper class with static methods like `inchesToMeters(4)` that work on plain `double`s.",
+        "tr": "İsimli bir sabit bile, metre beklenen yere inç verilmesini engellemez. WPILib'in [[concept:units-library|birim kütüphanesi]] (`edu.wpi.first.units` paketi; 2025'te yeniden düzenlendi, WPILib 2026'da geçerli) birimi değere iliştirir:\n\n- `Inches.of(4)` bir `Distance` oluşturur. `Meters`, `Inches`, `Degrees` ve `Seconds` gibi birimler `Units` sınıfından gelir; genelde `import static edu.wpi.first.units.Units.*;` ile içe aktarılır.\n- `.in(Meters)` istediğin birimde düz bir `double` verir. Bir API sayı istediğinde bunu kullan; WPILib matematik sınıfları SI birimleri kullanır.\n- Boyutları karıştırmak **derleme hatasıdır**: bir `Distance` saniyeye çevrilemez, bir mesafeye zaman eklenemez.\n- `plus`, `minus`, `times`, `div` yeni ölçüler döndürür; `lt`, `gt` ve `isNear` onları karşılaştırır.\n\nBunu `edu.wpi.first.math.util.Units` ile karıştırma: o, düz `double`'larla çalışan `inchesToMeters(4)` gibi statik metotlara sahip daha eski bir yardımcı sınıftır."
+      },
+      "code": "// WPILib 2026\nimport static edu.wpi.first.units.Units.*;\nimport edu.wpi.first.units.measure.Distance;\n\npublic static class DriveConstants {\n  public static final Distance kWheelDiameter = Inches.of(4);\n}\n\n// Where an API needs a plain number in meters:\ndouble diameterMeters = DriveConstants.kWheelDiameter.in(Meters); // 0.1016"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "units-compile-check",
+        "type": "true-false",
+        "prompt": {
+          "en": "With WPILib 2026's units library, if `kWheelDiameter` is a `Distance`, then `kWheelDiameter.in(Seconds)` compiles and returns 0.",
+          "tr": "WPILib 2026 birim kütüphanesinde `kWheelDiameter` bir `Distance` ise `kWheelDiameter.in(Seconds)` derlenir ve 0 döndürür."
+        },
+        "explanation": {
+          "en": "False. `in` only accepts a unit of the same dimension, so asking a `Distance` for seconds is a compile error. Catching this before the code ever runs is the point of the library.",
+          "tr": "Yanlış. `in` yalnızca aynı boyuttaki bir birimi kabul eder; bu yüzden bir `Distance`'tan saniye istemek derleme hatasıdır. Bunu kod daha çalışmadan yakalamak kütüphanenin amacıdır."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "units-convert",
+        "type": "code-completion",
+        "prompt": {
+          "en": "The arm is 30 inches long. Store it as a measure, then get the length in meters as a `double` for a WPILib math class.",
+          "tr": "Kol 30 inç uzunluğunda. Onu bir ölçü olarak sakla, sonra bir WPILib matematik sınıfı için uzunluğu metre cinsinden `double` olarak al."
+        },
+        "explanation": {
+          "en": "`Inches.of(30)` creates a `Distance` tagged with inches; `.in(Meters)` converts it to a plain `double` in meters (0.762).",
+          "tr": "`Inches.of(30)` inç ile etiketlenmiş bir `Distance` oluşturur; `.in(Meters)` onu metre cinsinden düz bir `double`'a çevirir (0,762)."
+        },
+        "code": "Distance kArmLength = {{unit}}.of(30);\ndouble armMeters = kArmLength.{{method}}(Meters);",
+        "bank": [
+          "Inches",
+          "Meters",
+          "in",
+          "of",
+          "magnitude",
+          "Units"
+        ],
+        "blanks": {
+          "unit": [
+            "Inches"
+          ],
+          "method": [
+            "in"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "magnitude-trap",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "What is the value of `x` (WPILib 2026)?",
+          "tr": "`x`'in değeri nedir (WPILib 2026)?"
+        },
+        "code": "Distance height = Inches.of(10);\ndouble x = height.magnitude();",
+        "explanation": {
+          "en": "`magnitude()` returns the number in the unit the measure was created with, so it is 10. It does not convert. For meters you would call `height.in(Meters)` (0.254). This is why APIs that need a specific unit should use `.in(...)`, not `magnitude()`.",
+          "tr": "`magnitude()` sayıyı ölçünün oluşturulduğu birimde döndürür; yani 10. Dönüşüm yapmaz. Metre için `height.in(Meters)` çağırırdın (0,254). Belirli bir birim isteyen API'lere bu yüzden `magnitude()` değil `.in(...)` verilmelidir."
+        },
+        "options": [
+          {
+            "id": "ten",
+            "text": {
+              "en": "`10.0`",
+              "tr": "`10.0`"
+            }
+          },
+          {
+            "id": "meters",
+            "text": {
+              "en": "`0.254` (meters, the SI unit)",
+              "tr": "`0.254` (metre, SI birimi)"
+            },
+            "feedback": {
+              "en": "That would be `in(Meters)` or the base-unit magnitude. `magnitude()` keeps the unit the measure was created in.",
+              "tr": "O, `in(Meters)` ya da temel birimdeki değer olurdu. `magnitude()` ölçünün oluşturulduğu birimi korur."
+            }
+          },
+          {
+            "id": "mm",
+            "text": {
+              "en": "`254.0` (millimeters)",
+              "tr": "`254.0` (milimetre)"
+            },
+            "feedback": {
+              "en": "Nothing here asks for millimeters; `magnitude()` does no conversion.",
+              "tr": "Burada milimetre isteyen bir şey yok; `magnitude()` dönüşüm yapmaz."
+            }
+          },
+          {
+            "id": "error",
+            "text": {
+              "en": "It does not compile.",
+              "tr": "Derlenmez."
+            },
+            "feedback": {
+              "en": "`magnitude()` is a method of every `Measure` and takes no arguments, so this compiles.",
+              "tr": "`magnitude()` her `Measure`'ın argümansız bir metodudur; bu kod derlenir."
+            }
+          }
+        ],
+        "correct": [
+          "ten"
+        ]
+      }
+    }
+  ]
+}

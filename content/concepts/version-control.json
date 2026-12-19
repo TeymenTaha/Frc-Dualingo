@@ -1,0 +1,51 @@
+{
+  "slug": "version-control",
+  "track": "software",
+  "title": {
+    "en": "Version control (Git)",
+    "tr": "Sürüm kontrolü (Git)"
+  },
+  "summary": {
+    "en": "A system that records every saved version (commit) of the code, so you can see what changed, go back to a working version and work in parallel. Git is the one most teams use.",
+    "tr": "Kodun kaydedilen her sürümünü (commit) tutan bir sistem; böylece neyin değiştiğini görebilir, çalışan bir sürüme dönebilir ve paralel çalışabilirsin. Takımların çoğu Git kullanır."
+  },
+  "detail": {
+    "en": "Git is a distributed version control system. You stage changes with `git add`, then record them as a **commit** with `git commit -m \"message\"`. Each commit is a snapshot with an author, time and message. `git status` shows what changed, `git diff` shows the exact lines, and `git push` sends commits to a remote repository such as GitHub, which is also your backup.\n\nA `.gitignore` file lists what Git should not track, typically generated output. WPILib projects come with one that already ignores build output (`build/`, `.gradle`) and simulation files; the WPILib docs warn against changing it.\n\nThis is general software practice, not FRC-specific.",
+    "tr": "Git dağıtık bir sürüm kontrol sistemidir. Değişiklikleri `git add` ile hazırlar (stage), sonra `git commit -m \"mesaj\"` ile bir **commit** olarak kaydedersin. Her commit; yazarı, zamanı ve mesajı olan bir anlık görüntüdür. `git status` neyin değiştiğini, `git diff` tam olarak hangi satırların değiştiğini gösterir; `git push` commit'leri GitHub gibi uzak bir depoya gönderir, bu aynı zamanda yedeğindir.\n\n`.gitignore` dosyası Git'in takip etmemesi gerekenleri, genellikle üretilen çıktıları listeler. WPILib projeleri, derleme çıktısını (`build/`, `.gradle`) ve simülasyon dosyalarını zaten yok sayan bir `.gitignore` ile gelir; WPILib dokümanı onu değiştirmemeyi öğütler.\n\nBu, FRC'ye özgü değil, genel bir yazılım pratiğidir."
+  },
+  "usage": {
+    "en": "Commit small, working steps with clear messages, push often, and tag the exact code you take to an event. When something breaks, `git diff` between the last good version and now shows the suspects.",
+    "tr": "Küçük ve çalışan adımları anlaşılır mesajlarla commit'le, sık sık push'la ve etkinliğe götürdüğün kodu tam olarak etiketle (tag). Bir şey bozulduğunda son çalışan sürümle şimdiki arasındaki `git diff` şüphelileri gösterir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Record and share a change.",
+        "tr": "Bir değişikliği kaydet ve paylaş."
+      },
+      "code": "git status\ngit add src/main/java/frc/robot/subsystems/Intake.java\ngit commit -m \"Lower intake speed to 0.6 to stop jams\"\ngit push"
+    }
+  ],
+  "related": [
+    "git-branch"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/basic-programming/git-getting-started.html",
+      "title": "Git Version Control Introduction",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository",
+      "title": "Pro Git (2nd ed.) – Recording Changes to the Repository",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/vscode-wpilib/blob/main/vscode-wpilib/resources/gradle/shared/.gitignore",
+      "title": "WPILib VS Code extension – project .gitignore template",
+      "version": "vscode-wpilib main branch",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

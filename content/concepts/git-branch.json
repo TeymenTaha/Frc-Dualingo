@@ -1,0 +1,56 @@
+{
+  "slug": "git-branch",
+  "track": "software",
+  "title": {
+    "en": "Git branch and tag",
+    "tr": "Git branch ve tag"
+  },
+  "summary": {
+    "en": "A branch is a movable line of commits for separate work (for example a stable competition branch and a development branch); a tag permanently names one commit, such as the code used at an event.",
+    "tr": "Branch, ayrı bir çalışma için hareket eden bir commit dizisidir (örneğin kararlı bir yarışma branch'i ve bir geliştirme branch'i); tag ise tek bir commit'e kalıcı bir ad verir, örneğin bir etkinlikte kullanılan koda."
+  },
+  "detail": {
+    "en": "A branch is a pointer that moves forward with each new commit. `git switch -c name` (or `git checkout -b name`) creates one and switches to it; `git merge other` brings another branch's commits into the current one. If both changed the same lines, Git stops with a merge conflict that you resolve, `git add` and commit. The WPILib docs note that branches are mainly used to separate development and stable code.\n\nA tag does not move. Pro Git recommends **annotated** tags (`git tag -a v1 -m \"...\"`), which store the tagger, date and message. `git push` does not send tags by default; push them with `git push origin <tag>`. Checking out a tag puts you in \"detached HEAD\": fine for building and deploying, but create a branch before committing there.\n\nGeneral software practice, not FRC-specific.",
+    "tr": "Branch, her yeni commit'le ileri giden bir işaretçidir. `git switch -c ad` (ya da `git checkout -b ad`) bir branch oluşturur ve ona geçer; `git merge diğer` başka bir branch'in commit'lerini mevcut branch'e getirir. İkisi de aynı satırları değiştirdiyse Git bir merge conflict ile durur; çözersin, `git add` yapar ve commit'lersin. WPILib dokümanı, branch'lerin çoğunlukla geliştirme ve kararlı kodu ayırmak için kullanıldığını belirtir.\n\nTag hareket etmez. Pro Git, etiketleyeni, tarihi ve mesajı saklayan **annotated** tag'leri (`git tag -a v1 -m \"...\"`) önerir. `git push` tag'leri varsayılan olarak göndermez; onları `git push origin <tag>` ile gönder. Bir tag'e checkout yapmak seni \"detached HEAD\" durumuna sokar: derleyip deploy etmek için sorun yok, ama orada commit'lemeden önce bir branch oluştur.\n\nGenel yazılım pratiğidir, FRC'ye özgü değildir."
+  },
+  "usage": {
+    "en": "Keep `main` deployable, develop new features on their own branches, merge only tested work, and tag the commit you deploy before each event (for example `week2-v1`). At the event you can always get back to that exact code.",
+    "tr": "`main`'i her zaman deploy edilebilir tut, yeni özellikleri kendi branch'lerinde geliştir, yalnızca test edilmiş işi merge et ve her etkinlikten önce deploy ettiğin commit'i etiketle (örneğin `week2-v1`). Etkinlikte her zaman tam olarak o koda dönebilirsin."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Finish a feature and tag the event code.",
+        "tr": "Bir özelliği bitir ve etkinlik kodunu etiketle."
+      },
+      "code": "git switch -c auto-two-piece\n# ...commits...\ngit switch main\ngit merge auto-two-piece\ngit tag -a week2-v1 -m \"Code for Week 2 event\"\ngit push origin main week2-v1"
+    }
+  ],
+  "related": [
+    "version-control"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/basic-programming/git-getting-started.html",
+      "title": "Git Version Control Introduction",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+      "title": "Pro Git (2nd ed.) – Basic Branching and Merging",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://git-scm.com/book/en/v2/Git-Basics-Tagging",
+      "title": "Pro Git (2nd ed.) – Tagging",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://git-scm.com/docs/git-switch",
+      "title": "git-switch documentation",
+      "version": "Git 2.54",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

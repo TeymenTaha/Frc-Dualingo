@@ -1,0 +1,408 @@
+{
+  "slug": "logging-and-replay",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station-log-viewer.html",
+      "title": "Driver Station Log File Viewer",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/telemetry/datalog.html",
+      "title": "On-Robot Telemetry Recording Into Data Logs",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/telemetry/datalog-download.html",
+      "title": "Downloading & Processing Data Logs",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/DataLogManager.html",
+      "title": "DataLogManager (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/DriverStation.html",
+      "title": "DriverStation (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.advantagekit.org/",
+      "title": "AdvantageKit documentation (third-party, Team 6328)",
+      "version": "AdvantageKit docs, 2026 season",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.advantagekit.org/getting-started/what-is-advantagekit/",
+      "title": "What is AdvantageKit? (third-party, Team 6328)",
+      "version": "AdvantageKit docs, 2026 season",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.advantagekit.org/data-flow/recording-inputs/io-interfaces",
+      "title": "IO Interfaces – AdvantageKit (third-party, Team 6328)",
+      "version": "AdvantageKit docs, 2026 season",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A match lasts a few minutes and cannot be repeated. If the robot stops or misbehaves, the only evidence is what was recorded. There are two places to look.\n\n**Driver Station logs** are recorded by the Driver Station without any robot code. Each run produces a `.dslog` and a `.dsevents` file in `C:\\Users\\Public\\Documents\\FRC\\Log Files`. The **Driver Station Log File Viewer** shows battery voltage, roboRIO CPU, packet loss, trip time and robot mode on one graph, together with the event messages (errors in red, warnings in yellow). Find a match by its \"FMS Connected\" event.\n\nThe WPILib docs give typical signatures: a roboRIO reboot shows a \"Time since robot boot\" message with a small uptime; a radio reboot typically shows a loss of connection to the radio for about 40–50 seconds.",
+        "tr": "Bir maç birkaç dakika sürer ve tekrarlanamaz. Robot durursa ya da garip davranırsa tek kanıt kaydedilenlerdir. Bakılacak iki yer var.\n\n**Driver Station log'ları**, hiçbir robot kodu olmadan Driver Station tarafından kaydedilir. Her çalışma `C:\\Users\\Public\\Documents\\FRC\\Log Files` klasöründe bir `.dslog` ve bir `.dsevents` dosyası üretir. **Driver Station Log File Viewer**; akü gerilimini, roboRIO CPU'sunu, paket kaybını, gidiş-dönüş süresini (trip time) ve robot modunu olay mesajlarıyla birlikte (hatalar kırmızı, uyarılar sarı) tek grafikte gösterir. Maçı \"FMS Connected\" olayından bulursun.\n\nWPILib dokümanı tipik izleri verir: roboRIO yeniden başlaması, küçük bir çalışma süresiyle \"Time since robot boot\" mesajı olarak görünür; radyo yeniden başlaması ise genellikle radyoyla bağlantının yaklaşık 40–50 saniye kopması olarak görünür."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "ds-log-diagnosis",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Mid-match the robot stopped for about 45 seconds, then came back by itself. The Driver Station log shows no \"Time since robot boot\" message, but the connection to the radio is lost for those 45 seconds. What is the most likely cause, according to the WPILib docs?",
+          "tr": "Maçın ortasında robot yaklaşık 45 saniye durdu, sonra kendiliğinden geri geldi. Driver Station log'unda \"Time since robot boot\" mesajı yok, ama o 45 saniye boyunca radyoyla bağlantı kopuk. WPILib dokümanına göre en olası sebep nedir?"
+        },
+        "explanation": {
+          "en": "A loss of connection to the radio for roughly 40–50 seconds is the typical sign of a radio reboot. A roboRIO reboot would show a \"Time since robot boot\" message with a small uptime.",
+          "tr": "Radyoyla bağlantının yaklaşık 40–50 saniye kopması, radyonun yeniden başlamasının tipik işaretidir. roboRIO yeniden başlasaydı küçük bir çalışma süresiyle \"Time since robot boot\" mesajı görünürdü."
+        },
+        "options": [
+          {
+            "id": "radio",
+            "text": {
+              "en": "The radio rebooted",
+              "tr": "Radyo yeniden başladı"
+            }
+          },
+          {
+            "id": "roborio",
+            "text": {
+              "en": "The roboRIO rebooted",
+              "tr": "roboRIO yeniden başladı"
+            },
+            "feedback": {
+              "en": "That leaves a \"Time since robot boot\" message with a small uptime, which is missing here.",
+              "tr": "Bu, küçük bir çalışma süresiyle \"Time since robot boot\" mesajı bırakır; burada yok."
+            }
+          },
+          {
+            "id": "command",
+            "text": {
+              "en": "A command never finished",
+              "tr": "Bir command hiç bitmedi"
+            },
+            "feedback": {
+              "en": "A stuck command does not drop the connection to the radio; the Driver Station would stay connected.",
+              "tr": "Takılı bir command radyo bağlantısını koparmaz; Driver Station bağlı kalırdı."
+            }
+          },
+          {
+            "id": "auto",
+            "text": {
+              "en": "The autonomous routine was too long",
+              "tr": "Otonom rutin çok uzundu"
+            },
+            "feedback": {
+              "en": "Autonomous length has nothing to do with losing the radio connection mid-match.",
+              "tr": "Otonomun uzunluğunun maç ortasında radyo bağlantısının kopmasıyla ilgisi yoktur."
+            }
+          }
+        ],
+        "correct": [
+          "radio"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "The Driver Station log cannot tell you what your **code** was doing. For that, record a data log on the robot. In WPILib 2026 nothing is recorded on the robot by default; a few lines in the `Robot` constructor start it:\n\n- `DataLogManager.start()` records every NetworkTables change (so everything you send to the dashboard) to a `.wpilog` file: on a USB drive in a `logs` folder if one is attached (formatted FAT32), otherwise in `/home/lvuser/logs`. When the FMS provides match information, the file name includes the event and match number.\n- `DriverStation.startDataLog(DataLogManager.getLog())` adds Driver Station control data and joystick data; pass `false` as a second argument to leave joysticks out.\n- `DataLogManager.log(\"...\")` writes a message to the log and also prints it, as a replacement for `System.out.println()`.\n\nAfter the match, download the files with WPILib's **DataLogTool** (over USB or Ethernet, because the radio firewall blocks it wirelessly) and open them in **AdvantageScope**, the log viewer the WPILib docs point to (developed by Team 6328). Download and delete old logs regularly so storage does not fill up.",
+        "tr": "Driver Station log'u **kodunun** ne yaptığını söyleyemez. Bunun için robotta bir veri log'u kaydet. WPILib 2026'da robotta varsayılan olarak hiçbir şey kaydedilmez; `Robot` constructor'ındaki birkaç satır bunu başlatır:\n\n- `DataLogManager.start()` her NetworkTables değişikliğini (yani dashboard'a gönderdiğin her şeyi) bir `.wpilog` dosyasına kaydeder: takılıysa USB bellekte (FAT32 biçimli) bir `logs` klasörüne, yoksa `/home/lvuser/logs` klasörüne. FMS maç bilgisi verdiğinde dosya adında etkinlik ve maç numarası da bulunur.\n- `DriverStation.startDataLog(DataLogManager.getLog())` Driver Station kontrol verisini ve joystick verisini ekler; joystick'leri dışarıda bırakmak için ikinci argüman olarak `false` ver.\n- `DataLogManager.log(\"...\")` log'a bir mesaj yazar ve aynı zamanda ekrana basar; `System.out.println()` yerine kullanılır.\n\nMaçtan sonra dosyaları WPILib'in **DataLogTool** aracıyla indir (radyo güvenlik duvarı kablosuz bağlantıyı engellediği için USB ya da Ethernet üzerinden) ve WPILib dokümanının yönlendirdiği log görüntüleyici **AdvantageScope** ile aç (Takım 6328 geliştirdi). Depolama dolmasın diye eski log'ları düzenli olarak indirip sil."
+      },
+      "code": "// WPILib 2026 – Robot.java\npublic Robot() {\n  DataLogManager.start();\n  DriverStation.startDataLog(DataLogManager.getLog());\n  m_robotContainer = new RobotContainer();\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "start-logging",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Start on-robot logging in the `Robot` constructor and include Driver Station and joystick data (WPILib 2026).",
+          "tr": "`Robot` constructor'ında robot üzerinde loglamayı başlat ve Driver Station ile joystick verisini de ekle (WPILib 2026)."
+        },
+        "explanation": {
+          "en": "`DataLogManager.start()` starts the log and records NetworkTables changes. `DriverStation.startDataLog` needs the managed log, which `DataLogManager.getLog()` returns; the one-argument form includes joystick data.",
+          "tr": "`DataLogManager.start()` log'u başlatır ve NetworkTables değişikliklerini kaydeder. `DriverStation.startDataLog` yönetilen log'a ihtiyaç duyar; onu `DataLogManager.getLog()` döndürür. Tek argümanlı hâli joystick verisini de içerir."
+        },
+        "code": "public Robot() {\n  DataLogManager.{{start}}();\n  DriverStation.{{ds}}(DataLogManager.{{get}}());\n  m_robotContainer = new RobotContainer();\n}",
+        "bank": [
+          "start",
+          "startDataLog",
+          "getLog",
+          "log",
+          "stop",
+          "getLogDir"
+        ],
+        "blanks": {
+          "start": [
+            "start"
+          ],
+          "ds": [
+            "startDataLog"
+          ],
+          "get": [
+            "getLog"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "default-logging",
+        "type": "true-false",
+        "prompt": {
+          "en": "In WPILib 2026, a robot program with no logging code still writes all NetworkTables values to a `.wpilog` file on the roboRIO.",
+          "tr": "WPILib 2026'da hiç loglama kodu olmayan bir robot programı yine de bütün NetworkTables değerlerini roboRIO'da bir `.wpilog` dosyasına yazar."
+        },
+        "explanation": {
+          "en": "False. The WPILib docs state that by default no telemetry is recorded on the robot. Data logs start only when the code calls `DataLogManager.start()`. (The Driver Station's own `.dslog` files are recorded on the driver laptop regardless.)",
+          "tr": "Yanlış. WPILib dokümanı, varsayılan olarak robotta hiçbir telemetrinin kaydedilmediğini belirtir. Veri log'ları ancak kod `DataLogManager.start()` çağırdığında başlar. (Driver Station'ın kendi `.dslog` dosyaları ise her durumda sürücü bilgisayarında kaydedilir.)"
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "What should you log? Think about which question you would need to answer after a bad match (general practice, not a WPILib rule):\n\n- **Inputs**: sensor readings and the driver's buttons and sticks.\n- **Decisions**: the active command, the selected autonomous, setpoints.\n- **Outputs**: motor output and current.\n- **State**: the estimated pose, mode changes, and `DataLogManager.log(...)` messages at important moments (\"Shooter at speed\").\n\nA log only helps if someone reads it: after each match, download it and look at the moment something went wrong.",
+        "tr": "Neyi loglamalısın? Kötü bir maçtan sonra hangi soruyu yanıtlaman gerekeceğini düşün (WPILib kuralı değil, genel pratik):\n\n- **Girişler**: sensör okumaları, sürücünün tuşları ve çubukları.\n- **Kararlar**: aktif command, seçilen otonom, hedef değerler (setpoint).\n- **Çıkışlar**: motor çıkışı ve akımı.\n- **Durum**: tahmini konum, mod değişiklikleri ve önemli anlarda `DataLogManager.log(...)` mesajları (\"Shooter hızda\").\n\nLog ancak biri okursa işe yarar: her maçtan sonra indir ve bir şeylerin ters gittiği ana bak."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "what-to-log",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each question asked after a match to the logged data that answers it.",
+          "tr": "Maçtan sonra sorulan her soruyu, onu yanıtlayan log verisiyle eşleştir."
+        },
+        "explanation": {
+          "en": "Each question needs specific data: setpoint and measurement for a controlled mechanism, joystick data for driver input, voltage and current for power problems, and a logged name for which autonomous was chosen.",
+          "tr": "Her soru belirli bir veri ister: kontrol edilen mekanizma için hedef ve ölçüm, sürücü girişi için joystick verisi, güç sorunları için gerilim ve akım, hangi otonomun seçildiği için loglanmış bir ad."
+        },
+        "pairs": [
+          {
+            "id": "arm",
+            "left": {
+              "en": "Did the arm reach its target angle?",
+              "tr": "Kol hedef açısına ulaştı mı?"
+            },
+            "right": {
+              "en": "Arm setpoint and measured angle",
+              "tr": "Kolun hedef değeri ve ölçülen açısı"
+            }
+          },
+          {
+            "id": "driver",
+            "left": {
+              "en": "Did the driver actually press the button?",
+              "tr": "Sürücü tuşa gerçekten bastı mı?"
+            },
+            "right": {
+              "en": "Joystick data from `DriverStation.startDataLog`",
+              "tr": "`DriverStation.startDataLog` ile gelen joystick verisi"
+            }
+          },
+          {
+            "id": "power",
+            "left": {
+              "en": "Did the voltage sag when the shooter spun up?",
+              "tr": "Shooter hızlanırken gerilim düştü mü?"
+            },
+            "right": {
+              "en": "Battery voltage and shooter motor current",
+              "tr": "Akü gerilimi ve shooter motor akımı"
+            }
+          },
+          {
+            "id": "auto",
+            "left": {
+              "en": "Which autonomous routine ran?",
+              "tr": "Hangi otonom rutin çalıştı?"
+            },
+            "right": {
+              "en": "The selected auto name, logged when autonomous starts",
+              "tr": "Otonom başlarken loglanan seçili otonom adı"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Third-party option: **AdvantageKit** (developed by FRC Team 6328, not part of WPILib) goes further with [[concept:log-replay|log replay]]. It records every input flowing into the robot code each loop. After a match, the log is fed back into the code in simulation; since the inputs are identical, the internal logic runs the same way again, and you can log extra values or try a changed algorithm against the real match.\n\nThis requires structuring the code around an **IO layer**: each subsystem talks to hardware through an IO interface, with a real implementation (using vendor libraries) and a simulation implementation. `RobotContainer` passes the right one into each subsystem, which is [[concept:dependency-injection|dependency injection]] again. AdvantageKit's docs describe WPILib's data logging as simpler and enough for most teams, but without replay. Adopting AdvantageKit affects the whole code base, so decide before the season.",
+        "tr": "Üçüncü taraf seçenek: **AdvantageKit** (FRC Takımı 6328 geliştirdi, WPILib'in parçası değil) [[concept:log-replay|log replay]] ile bir adım ileri gider. Her döngüde robot koduna giren her girişi kaydeder. Maçtan sonra log, simülasyonda koda yeniden verilir; girişler aynı olduğu için iç mantık da aynı şekilde yeniden çalışır ve fazladan değerler loglayabilir ya da değiştirilmiş bir algoritmayı gerçek maça karşı deneyebilirsin.\n\nBunun için kod bir **IO katmanı** etrafında kurulmalıdır: her subsystem donanımla bir IO interface üzerinden konuşur; bir gerçek (vendor kütüphaneleriyle) ve bir simülasyon gerçekleştirmesi vardır. `RobotContainer` her subsystem'e doğru olanı verir; bu yine [[concept:dependency-injection|dependency injection]]'dır. AdvantageKit dokümanı WPILib'in veri loglamasını daha basit ve çoğu takım için yeterli, ama replay desteği olmayan bir sistem olarak tanımlar. AdvantageKit'e geçmek bütün kod tabanını etkiler; kararı sezondan önce ver."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "replay-difference",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "What can AdvantageKit's log replay do that a WPILib `DataLogManager` log cannot?",
+          "tr": "AdvantageKit'in log replay'i, WPILib `DataLogManager` log'unun yapamadığı neyi yapabilir?"
+        },
+        "explanation": {
+          "en": "Replay feeds the recorded inputs back through the robot code in simulation, so you can reproduce the code's decisions and log values you did not record during the match. A `DataLogManager` log can be viewed and exported, but it only contains what was logged at the time.",
+          "tr": "Replay, kaydedilen girişleri simülasyonda robot kodundan yeniden geçirir; böylece kodun kararlarını yeniden üretebilir ve maç sırasında kaydetmediğin değerleri loglayabilirsin. `DataLogManager` log'u görüntülenebilir ve dışa aktarılabilir, ama yalnızca o anda loglananları içerir."
+        },
+        "options": [
+          {
+            "id": "rerun",
+            "text": {
+              "en": "Re-run the robot code on the recorded inputs and log values that were not recorded during the match",
+              "tr": "Robot kodunu kaydedilen girişlerle yeniden çalıştırıp maç sırasında kaydedilmemiş değerleri loglamak"
+            }
+          },
+          {
+            "id": "view",
+            "text": {
+              "en": "Show logged values on a graph after the match",
+              "tr": "Loglanan değerleri maçtan sonra grafikte göstermek"
+            },
+            "feedback": {
+              "en": "WPILib logs can be graphed in AdvantageScope too; graphing is not the difference.",
+              "tr": "WPILib log'ları da AdvantageScope'ta grafikle gösterilebilir; fark bu değil."
+            }
+          },
+          {
+            "id": "usb",
+            "text": {
+              "en": "Save logs to a USB drive",
+              "tr": "Log'ları USB belleğe kaydetmek"
+            },
+            "feedback": {
+              "en": "`DataLogManager` already saves to a USB drive when one is attached.",
+              "tr": "`DataLogManager` takılı bir USB bellek varsa zaten oraya kaydeder."
+            }
+          },
+          {
+            "id": "joystick",
+            "text": {
+              "en": "Record joystick input",
+              "tr": "Joystick girişini kaydetmek"
+            },
+            "feedback": {
+              "en": "`DriverStation.startDataLog` records joystick data with WPILib alone.",
+              "tr": "`DriverStation.startDataLog` yalnızca WPILib ile joystick verisini kaydeder."
+            }
+          }
+        ],
+        "correct": [
+          "rerun"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "short-shots",
+        "type": "scenario",
+        "prompt": {
+          "en": "At an event your shots fell short in the last two matches. Your code logs with `DataLogManager`, including the flywheel setpoint, measured speed and battery voltage. The next match is in 40 minutes.",
+          "tr": "Bir etkinlikte son iki maçta atışların kısa düştü. Kodun `DataLogManager` ile flywheel hedef hızını, ölçülen hızı ve akü gerilimini logluyor. Bir sonraki maça 40 dakika var."
+        },
+        "explanation": {
+          "en": "Logs turn a guess into a diagnosis: comparing setpoint and measured speed at the moment of each shot shows whether the flywheel was actually at speed. Fixing the cause (feeding before the wheel is ready) beats changing numbers blindly.",
+          "tr": "Log'lar tahmini teşhise çevirir: her atış anında hedef ve ölçülen hızı karşılaştırmak, flywheel'in gerçekten hızda olup olmadığını gösterir. Sebebi düzeltmek (tekerlek hazır olmadan besleme) körlemesine sayı değiştirmekten iyidir."
+        },
+        "start": "first-step",
+        "nodes": [
+          {
+            "id": "first-step",
+            "text": {
+              "en": "What do you do first?",
+              "tr": "İlk olarak ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "download",
+                "text": {
+                  "en": "Tether to the robot, download the `.wpilog` files with DataLogTool and open the last two matches in AdvantageScope",
+                  "tr": "Robota kabloyla bağlan, `.wpilog` dosyalarını DataLogTool ile indir ve son iki maçı AdvantageScope'ta aç"
+                },
+                "next": "look-at-log"
+              },
+              {
+                "id": "raise-speed",
+                "text": {
+                  "en": "Raise the flywheel speed constant by 20% and deploy",
+                  "tr": "Flywheel hız sabitini %20 artırıp deploy et"
+                },
+                "next": "blind-fail"
+              }
+            ]
+          },
+          {
+            "id": "look-at-log",
+            "text": {
+              "en": "The log shows the feeder starting 0.4 s after the shoot command begins, while the measured flywheel speed is still well below the setpoint. Battery voltage is normal. What do you change?",
+              "tr": "Log, besleyicinin atış command'ı başladıktan 0,4 s sonra çalıştığını, ölçülen flywheel hızının ise o anda hedefin oldukça altında olduğunu gösteriyor. Akü gerilimi normal. Neyi değiştirirsin?"
+            },
+            "choices": [
+              {
+                "id": "wait-at-speed",
+                "text": {
+                  "en": "Make the feeder wait until the measured speed is within tolerance of the setpoint, test it on the practice field, then deploy",
+                  "tr": "Besleyicinin, ölçülen hız hedefe tolerans içinde yaklaşana kadar beklemesini sağla, antrenman sahasında dene, sonra deploy et"
+                },
+                "next": "fixed"
+              },
+              {
+                "id": "battery",
+                "text": {
+                  "en": "Swap in a fresh battery before every match and change nothing else",
+                  "tr": "Her maçtan önce taze bir akü tak, başka bir şey değiştirme"
+                },
+                "next": "battery-fail"
+              }
+            ]
+          },
+          {
+            "id": "fixed",
+            "outcome": "success",
+            "text": {
+              "en": "Shots leave only when the wheel is at speed, so they no longer fall short. The log pointed at the real cause, a fixed delay that was too short, and the change was tested before the match.",
+              "tr": "Atışlar yalnızca tekerlek hızdayken çıkıyor; artık kısa düşmüyor. Log asıl sebebi, çok kısa olan sabit bir gecikmeyi gösterdi ve değişiklik maçtan önce test edildi."
+            }
+          },
+          {
+            "id": "battery-fail",
+            "outcome": "failure",
+            "text": {
+              "en": "Shots still fall short. The log already showed normal battery voltage; the problem is feeding before the flywheel reaches its setpoint, which a fresh battery does not fix.",
+              "tr": "Atışlar hâlâ kısa düşüyor. Log akü geriliminin normal olduğunu zaten göstermişti; sorun, flywheel hedefe ulaşmadan besleme yapılması ve bunu taze bir akü düzeltmez."
+            }
+          },
+          {
+            "id": "blind-fail",
+            "outcome": "failure",
+            "text": {
+              "en": "An untested, unexplained change: the feeder still fires before the wheel is up to speed, so shots stay inconsistent, and when the wheel does reach the higher speed the shots go long. The logs that would have shown the cause were never opened.",
+              "tr": "Test edilmemiş ve açıklanmamış bir değişiklik: besleyici hâlâ tekerlek hızlanmadan çalışıyor, atışlar tutarsız kalıyor; tekerlek yüksek hıza ulaştığında ise atışlar uzun gidiyor. Sebebi gösterecek log'lar hiç açılmadı."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

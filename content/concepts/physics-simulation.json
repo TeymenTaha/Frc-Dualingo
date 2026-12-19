@@ -1,0 +1,72 @@
+{
+  "slug": "physics-simulation",
+  "track": "software",
+  "title": {
+    "en": "Physics simulation",
+    "tr": "Fizik simülasyonu"
+  },
+  "summary": {
+    "en": "WPILib classes such as `DCMotorSim`, `ElevatorSim` and `DifferentialDrivetrainSim` that model how a mechanism responds to motor voltage, so simulated sensors change realistically.",
+    "tr": "Bir mekanizmanın motor gerilimine nasıl tepki verdiğini modelleyen `DCMotorSim`, `ElevatorSim`, `DifferentialDrivetrainSim` gibi WPILib sınıfları; böylece simüle sensörler gerçekçi biçimde değişir."
+  },
+  "detail": {
+    "en": "The `edu.wpi.first.wpilibj.simulation` package (WPILib 2026) contains `DCMotorSim`, `FlywheelSim`, `ElevatorSim`, `SingleJointedArmSim`, `DifferentialDrivetrainSim` and `BatterySim`, plus sensor helpers such as `EncoderSim` and `RoboRioSim`. The motor model comes from `DCMotor` factories such as `DCMotor.getNEO(2)` or `DCMotor.getKrakenX60(1)`.\n\nEvery loop, in `simulationPeriodic()`:\n\n1. Give the model the motor voltage (`setInputVoltage(...)`).\n2. Advance it by one loop: `update(0.020)` (seconds).\n3. Write the result into the simulated sensor, e.g. `encoderSim.setDistance(sim.getPositionMeters())`.\n\nOptionally feed the current draw into `BatterySim` and `RoboRioSim.setVInVoltage(...)` to simulate battery sag. The model only knows what you give it: mass, gearing and dimensions.",
+    "tr": "`edu.wpi.first.wpilibj.simulation` paketi (WPILib 2026) `DCMotorSim`, `FlywheelSim`, `ElevatorSim`, `SingleJointedArmSim`, `DifferentialDrivetrainSim` ve `BatterySim` sınıflarını, ayrıca `EncoderSim` ve `RoboRioSim` gibi sensör yardımcılarını içerir. Motor modeli `DCMotor.getNEO(2)` ya da `DCMotor.getKrakenX60(1)` gibi `DCMotor` factory'lerinden gelir.\n\nHer döngüde, `simulationPeriodic()` içinde:\n\n1. Modele motor gerilimini ver (`setInputVoltage(...)`).\n2. Modeli bir döngü ilerlet: `update(0.020)` (saniye).\n3. Sonucu simüle sensöre yaz, örneğin `encoderSim.setDistance(sim.getPositionMeters())`.\n\nİstersen akım çekişini `BatterySim` ve `RoboRioSim.setVInVoltage(...)`'a vererek akü gerilim düşüşünü de simüle edebilirsin. Model yalnızca ona verdiğini bilir: kütle, dişli oranı ve ölçüler."
+  },
+  "usage": {
+    "en": "Use a physics model to tune PID and feedforward roughly, test soft limits and check autonomous paths before the mechanism is built. Re-tune on the real robot, because friction, backlash and wiring are not in the model.",
+    "tr": "Mekanizma yapılmadan önce PID ve feedforward'u kabaca ayarlamak, yazılımsal limitleri denemek ve otonom yolları kontrol etmek için fizik modeli kullan. Sürtünme, boşluk ve kablolama modelde olmadığı için gerçek robotta yeniden ayarla."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A simple roller driven by one Kraken X60 through a 5:1 reduction (moment of inertia 0.001 kg·m²).",
+        "tr": "Tek Kraken X60 ile 5:1 redüksiyon üzerinden sürülen basit bir silindir (atalet momenti 0,001 kg·m²)."
+      },
+      "code": "private final DCMotorSim m_rollerSim = new DCMotorSim(\n    LinearSystemId.createDCMotorSystem(DCMotor.getKrakenX60(1), 0.001, 5.0),\n    DCMotor.getKrakenX60(1));\n\n// in simulationPeriodic()\nm_rollerSim.setInputVoltage(volts);\nm_rollerSim.update(0.020);\ndouble rpm = m_rollerSim.getAngularVelocityRPM();"
+    }
+  ],
+  "related": [
+    "robot-simulation",
+    "subsystem",
+    "encoder"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/wpilib-tools/robot-simulation/physics-sim.html",
+      "title": "Physics Simulation with WPILib",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/simulation/package-summary.html",
+      "title": "edu.wpi.first.wpilibj.simulation package (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/simulation/DCMotorSim.html",
+      "title": "DCMotorSim (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/simulation/ElevatorSim.html",
+      "title": "ElevatorSim (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/system/plant/LinearSystemId.html",
+      "title": "LinearSystemId (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/system/plant/DCMotor.html",
+      "title": "DCMotor (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

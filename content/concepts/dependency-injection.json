@@ -1,0 +1,50 @@
+{
+  "slug": "dependency-injection",
+  "track": "software",
+  "title": {
+    "en": "Dependency injection",
+    "tr": "Bağımlılık enjeksiyonu (dependency injection)"
+  },
+  "summary": {
+    "en": "An object receives the objects it depends on (for example a command receives its subsystem) through its constructor, instead of creating them or reaching for a global.",
+    "tr": "Bir nesne, ihtiyaç duyduğu nesneleri (örneğin bir command subsystem'ini) kendisi oluşturmak ya da global bir değişkene uzanmak yerine constructor'ı üzerinden alır."
+  },
+  "detail": {
+    "en": "In WPILib command-based code, `RobotContainer` creates each subsystem once as a `private` field. Because the field is private, other code cannot reach it directly, so the container passes the subsystem to every command that needs it. The WPILib docs call this \"dependency injection\".\n\nThe command stores the reference in a `final` field and calls `addRequirements` with it. All commands then share the **same** subsystem object, which is what lets the scheduler stop two commands from driving the same motor. The WPILib docs warn that global subsystems can be used from anywhere and get around this resource management.",
+    "tr": "WPILib command-based kodda `RobotContainer` her subsystem'i bir kez, `private` bir alan olarak oluşturur. Alan private olduğu için başka kod ona doğrudan ulaşamaz; bu yüzden container subsystem'i ihtiyaç duyan her command'a verir. WPILib dokümanı buna \"dependency injection\" der.\n\nCommand referansı `final` bir alanda saklar ve onunla `addRequirements` çağırır. Böylece bütün command'lar **aynı** subsystem nesnesini paylaşır; scheduler'ın aynı motoru süren iki command'ı engelleyebilmesi buna bağlıdır. WPILib dokümanı, global subsystem'lerin her yerden kullanılabildiği ve bu kaynak yönetimini atlattığı konusunda uyarır."
+  },
+  "usage": {
+    "en": "Give every command and command factory a constructor or method parameter for each subsystem it uses, and create subsystems only in `RobotContainer`. The same pattern lets you pass a different implementation, such as a simulated version of a hardware layer.",
+    "tr": "Her command'a ve command factory'ye kullandığı her subsystem için bir constructor ya da metot parametresi ver; subsystem'leri yalnızca `RobotContainer`'da oluştur. Aynı kalıp, örneğin donanım katmanının simülasyon sürümü gibi farklı bir gerçekleştirmeyi vermeni de sağlar."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "The drivetrain is created once and injected into a command.",
+        "tr": "Drivetrain bir kez oluşturulur ve bir command'a enjekte edilir."
+      },
+      "code": "// RobotContainer\nprivate final Drivetrain m_drive = new Drivetrain();\n...\nm_driverController.a().onTrue(new DriveDistance(m_drive, 2.0));\n\n// DriveDistance\npublic DriveDistance(Drivetrain drive, double meters) {\n  m_drive = drive;\n  m_meters = meters;\n  addRequirements(m_drive);\n}"
+    }
+  ],
+  "related": [
+    "robot-container",
+    "constructor",
+    "subsystem",
+    "command",
+    "object"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/structuring-command-based-project.html",
+      "title": "Structuring a Command-Based Robot Project",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/templates/commandbased/RobotContainer.java",
+      "title": "Command Robot template – RobotContainer.java",
+      "version": "WPILib v2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

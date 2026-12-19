@@ -16,6 +16,11 @@ Tick an item (or fix the lesson) once checked; add new items when content is wri
       from 2027 pre-release docs.
 - [ ] `subsystems`: uses `SmartDashboard.putNumber`; the 2027 changelog removes the SmartDashboard and
       Shuffleboard apps.
+- [ ] `telemetry-basics`, `robot-modes-and-loop`, `driver-controls`: 2027 notes from the 2027 alpha changelog
+      (SmartDashboard/Shuffleboard apps removed, Telemetry/Tunables replacing `SmartDashboard`/`SendableChooser`,
+      Test mode renamed "Utility", a default gamepad deadband) may change before release.
+- [ ] `java-enums`, `java-*`: WPILib 2026 projects compile as Java 17 (source: 2024 changelog); with Java 21+ a
+      qualified enum case label (`case IntakeState.INTAKING`) compiles, which the lesson marks as an error in 17.
 - [ ] `autonomous-commands`: the auto chooser uses SmartDashboard (see above); `Command.schedule()` and
       `deadlineWith` are taught as deprecated since 2025 (Javadoc 2026.2.2) while the Command Compositions page
       still shows `deadlineWith`. `trajectory-following`: RAMSETE constructors deprecated, LTV recommended.
@@ -87,6 +92,31 @@ Tick an item (or fix the lesson) once checked; add new items when content is wri
       `setDesiredState` and `resetPose` in snippets are team code, not WPILib.
 - [ ] `trajectory-following`: the 3.0 s answer assumes an ideal trapezoid profile (±0.05 s); "`sample()`
       clamps past the end" is from memory of the source. PathPlanner and Choreo are third-party.
+- [ ] `motor-controllers-in-code`: the REVLib 2026 API (`new SparkMax(id, MotorType.kBrushless)`, `SparkMaxConfig`,
+      `configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters)`) is from REV's 2026
+      example repo; the live REV Javadoc shows a different (probably 2027 preview) API. Confirm against the
+      installed REVLib 2026.0.x. Phoenix 6: `new TalonFX(id, CANBus.roboRIO())` because the 2026 changelog
+      deprecates `TalonFX(int)` (the 26.3.1 Javadoc only deprecates the String constructor); current limit
+      defaults (stator 120 A, supply 70 A then 40 A after 1 s) from the CurrentLimitsConfigs Javadoc;
+      "`smartCurrentLimit` is for brushless motors only" may come from the preview docs.
+- [ ] `robot-modes-and-loop`: call order in one loop (exit, init, mode periodic, `robotPeriodic`) and "missed
+      periods are skipped" read from the v2026.2.2 source; Motor Safety stopping motors during `Timer.delay`.
+- [ ] `telemetry-basics`: an exFAT USB stick makes DataLogManager fall back to `/home/lvuser/logs` (inferred
+      from source). `driver-controls`: deadband formula (|v| − d)/(1 − d) from Javadoc and source.
+- [ ] `trigger-bindings`: a binding created in `periodic()` piles up every loop and cannot be removed (reading
+      of the Trigger API). `trigger-composition`: the 160 ms debounce answer ignores 20 ms loop sampling.
+- [ ] `command-interruption`: the print order (default command rescheduled in the same loop after a `runOnce`),
+      a parallel group interrupted as a whole, and "the command scheduled from `end()` fights the interrupter"
+      are traced from scheduler rules, not quoted. `conditional-commands`: either/select require the union
+      of all branches' subsystems (inferred from the composition rule).
+- [ ] `subsystem-design`: "one subsystem per independently moving mechanism" is a rule of thumb.
+- [ ] `constants-and-units`: `Inches.of(10).magnitude()` returns 10 (Javadoc, not run); the duplicate CAN ID
+      symptom is simplified. `robot-container-wiring`: two `new Drivetrain()` instances bypass requirements
+      (vendor/HAL allocation errors not checked).
+- [ ] `robot-simulation`: sim input voltage `m_motor.get() * RobotController.getBatteryVoltage()` and
+      `setInputVoltage` (Javadoc) differ from the docs' `PWMSim`/`setInput` example.
+- [ ] `version-control`: the WPILib `.gitignore` entries come from vscode-wpilib `main`, not a 2026 tag;
+      `logging-and-replay`: AdvantageKit/AdvantageScope are third-party; scenario numbers are illustrative.
 - [ ] Robot control and FRC programming snippets were written against the 2026 Javadoc but not compiled
       (the Java OOP snippets were compiled with `javac --release 17`).
 

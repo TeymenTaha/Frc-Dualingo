@@ -1,0 +1,59 @@
+{
+  "slug": "units-library",
+  "track": "software",
+  "title": {
+    "en": "Units library",
+    "tr": "Birim kütüphanesi (Units)"
+  },
+  "summary": {
+    "en": "WPILib's `edu.wpi.first.units` package: values carry their unit (`Inches.of(4)`), conversions are explicit (`.in(Meters)`) and mixing incompatible units is a compile error.",
+    "tr": "WPILib'in `edu.wpi.first.units` paketi: değerler birimleriyle birlikte taşınır (`Inches.of(4)`), dönüşümler açıkça yapılır (`.in(Meters)`) ve uyumsuz birimleri karıştırmak derleme hatası verir."
+  },
+  "detail": {
+    "en": "A `Measure` is a number tagged with a unit. Units such as `Meters`, `Inches`, `Degrees` and `Seconds` live in the `Units` class (usually imported with `import static edu.wpi.first.units.Units.*;`). `Inches.of(4)` creates a `Distance`; since the 2025 refactor each dimension has its own type (`Distance`, `Angle`, `LinearVelocity`...).\n\n- `measure.in(Meters)` returns a plain `double` in that unit. Asking a `Distance` for a time unit does not compile.\n- `plus`, `minus`, `times`, `div` return new measures and convert mixed units for you.\n- `lt`, `gt`, `isNear` compare measures.\n- `magnitude()` is the value in the unit the measure was created with.\n\nEvery operation creates a new object; the docs suggest mutable measures (`Feet.mutable(0)`) for values updated every loop. Do not confuse it with `edu.wpi.first.math.util.Units`, an older helper of static methods such as `inchesToMeters(double)` that work on plain `double`s.",
+    "tr": "`Measure`, birimle etiketlenmiş bir sayıdır. `Meters`, `Inches`, `Degrees`, `Seconds` gibi birimler `Units` sınıfındadır (genelde `import static edu.wpi.first.units.Units.*;` ile içe aktarılır). `Inches.of(4)` bir `Distance` oluşturur; 2025'teki yeniden düzenlemeden beri her boyutun kendi tipi vardır (`Distance`, `Angle`, `LinearVelocity`...).\n\n- `measure.in(Meters)` o birimde düz bir `double` döndürür. Bir `Distance`'tan zaman birimi istemek derlenmez.\n- `plus`, `minus`, `times`, `div` yeni ölçüler döndürür ve farklı birimleri kendisi çevirir.\n- `lt`, `gt`, `isNear` ölçüleri karşılaştırır.\n- `magnitude()`, ölçünün oluşturulduğu birimdeki değerdir.\n\nHer işlem yeni bir nesne oluşturur; doküman her döngüde güncellenen değerler için değiştirilebilir ölçüleri (`Feet.mutable(0)`) önerir. Bunu `edu.wpi.first.math.util.Units` ile karıştırma: o, düz `double`'larla çalışan `inchesToMeters(double)` gibi statik metotlar içeren daha eski bir yardımcı sınıftır."
+  },
+  "usage": {
+    "en": "Store physical constants as measures (`Distance kWheelDiameter = Inches.of(4);`) so the unit is written next to the number, and convert with `.in(...)` exactly where an API needs a plain `double`. WPILib math classes use SI units, so this is usually `.in(Meters)` or `.in(Radians)`.",
+    "tr": "Fiziksel sabitleri ölçü olarak sakla (`Distance kWheelDiameter = Inches.of(4);`); böylece birim sayının hemen yanında yazılı olur. Bir API düz `double` istediği yerde `.in(...)` ile dönüştür. WPILib matematik sınıfları SI birimleri kullandığından bu genellikle `.in(Meters)` ya da `.in(Radians)` olur."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A wheel diameter written in inches and used in meters (WPILib 2026).",
+        "tr": "İnç olarak yazılıp metre olarak kullanılan tekerlek çapı (WPILib 2026)."
+      },
+      "code": "import static edu.wpi.first.units.Units.*;\nimport edu.wpi.first.units.measure.Distance;\n\nDistance kWheelDiameter = Inches.of(4);\ndouble meters = kWheelDiameter.in(Meters); // 0.1016"
+    }
+  ],
+  "related": [
+    "constants-class",
+    "final-constant"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/basic-programming/java-units.html",
+      "title": "The Java Units Library",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/units/Measure.html",
+      "title": "Measure (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/units/Units.html",
+      "title": "Units (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/util/Units.html",
+      "title": "edu.wpi.first.math.util.Units (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

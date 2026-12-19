@@ -1,0 +1,371 @@
+{
+  "slug": "robot-simulation",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/wpilib-tools/robot-simulation/introduction.html",
+      "title": "Introduction to Robot Simulation",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/wpilib-tools/robot-simulation/simulation-gui.html",
+      "title": "Simulation Specific User Interface Elements",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/wpilib-tools/robot-simulation/physics-sim.html",
+      "title": "Physics Simulation with WPILib",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/simulation/package-summary.html",
+      "title": "edu.wpi.first.wpilibj.simulation package (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/simulation/DCMotorSim.html",
+      "title": "DCMotorSim (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/simulation/ElevatorSim.html",
+      "title": "ElevatorSim (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/simulation/DifferentialDrivetrainSim.html",
+      "title": "DifferentialDrivetrainSim (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/system/plant/LinearSystemId.html",
+      "title": "LinearSystemId (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/system/plant/DCMotor.html",
+      "title": "DCMotor (WPILib Java API)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "The robot is rarely free when the code is ready. [[concept:robot-simulation|Robot simulation]] runs your program on a computer instead of the roboRIO. In WPILib 2026:\n\n- Desktop Support must be enabled for the project (it can be turned on when the project is created or later from the command palette).\n- Start it with the VS Code command **WPILib: Simulate Robot Code**, or `./gradlew simulateJava` in a terminal. The WPILib docs warn against the plain Run button next to the WPILib button.\n- The **Simulation GUI** opens: switch the robot mode as on the Driver Station, drag a real controller into the joystick list (or use the keyboard as a joystick), and watch hardware such as encoders and PWM outputs.\n- Dashboards, including AdvantageScope, can connect to the simulation on `localhost`.\n\nThe same [[concept:timed-robot|`TimedRobot`]] methods run as on the robot, so you can check bindings, command logic and autonomous sequences. Some vendor libraries may not work in simulation.",
+        "tr": "Kod hazır olduğunda robot nadiren boştadır. [[concept:robot-simulation|Robot simülasyonu]] programını roboRIO yerine bilgisayarda çalıştırır. WPILib 2026'da:\n\n- Projede Desktop Support açık olmalı (proje oluşturulurken ya da sonradan komut paletinden açılabilir).\n- VS Code'da **WPILib: Simulate Robot Code** komutuyla ya da terminalde `./gradlew simulateJava` ile başlat. WPILib dokümanı, WPILib düğmesinin yanındaki normal Run düğmesine karşı uyarır.\n- **Simulation GUI** açılır: robot modunu Driver Station'daki gibi değiştir, gerçek bir kumandayı joystick listesine sürükle (ya da klavyeyi joystick olarak kullan), encoder ve PWM çıkışları gibi donanımları izle.\n- AdvantageScope dahil dashboard'lar simülasyona `localhost` üzerinden bağlanabilir.\n\nRobotta olduğu gibi aynı [[concept:timed-robot|`TimedRobot`]] metotları çalışır; böylece tuş bağlantılarını, command mantığını ve otonom dizileri kontrol edebilirsin. Bazı vendor kütüphaneleri simülasyonda çalışmayabilir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "start-sim",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "In VS Code with WPILib 2026, how should you start the desktop simulation of a Java robot project?",
+          "tr": "WPILib 2026 ile VS Code'da bir Java robot projesinin masaüstü simülasyonunu nasıl başlatmalısın?"
+        },
+        "explanation": {
+          "en": "The WPILib docs use the command palette entry **WPILib: Simulate Robot Code** (or `./gradlew simulateJava`), which sets up the simulation correctly. Desktop Support must be enabled.",
+          "tr": "WPILib dokümanı, simülasyonu doğru kuran **WPILib: Simulate Robot Code** komut paleti girdisini (ya da `./gradlew simulateJava`) kullanır. Desktop Support açık olmalıdır."
+        },
+        "options": [
+          {
+            "id": "palette",
+            "text": {
+              "en": "Run **WPILib: Simulate Robot Code** from the command palette",
+              "tr": "Komut paletinden **WPILib: Simulate Robot Code** çalıştır"
+            }
+          },
+          {
+            "id": "run-button",
+            "text": {
+              "en": "Press the Run button next to the WPILib button",
+              "tr": "WPILib düğmesinin yanındaki Run düğmesine bas"
+            },
+            "feedback": {
+              "en": "The WPILib docs warn that this button does not set up simulation correctly.",
+              "tr": "WPILib dokümanı bu düğmenin simülasyonu doğru kurmadığı konusunda uyarır."
+            }
+          },
+          {
+            "id": "deploy",
+            "text": {
+              "en": "Run **WPILib: Deploy Robot Code** with no robot connected",
+              "tr": "Robot bağlı değilken **WPILib: Deploy Robot Code** çalıştır"
+            },
+            "feedback": {
+              "en": "Deploy sends code to a roboRIO; it does not fall back to simulation.",
+              "tr": "Deploy kodu bir roboRIO'ya gönderir; simülasyona geçmez."
+            }
+          },
+          {
+            "id": "ds",
+            "text": {
+              "en": "Open the Driver Station and press Enable",
+              "tr": "Driver Station'ı açıp Enable'a bas"
+            },
+            "feedback": {
+              "en": "The Driver Station controls a running program; it does not start the simulator. Mode changes in simulation are made in the Simulation GUI.",
+              "tr": "Driver Station çalışan bir programı kontrol eder; simülatörü başlatmaz. Simülasyonda mod değişikliği Simulation GUI'den yapılır."
+            }
+          }
+        ],
+        "correct": [
+          "palette"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Without a model, a simulated motor drives nothing: set it to 0.5 and the encoder still reads 0. [[concept:physics-simulation|Physics simulation]] classes from `edu.wpi.first.wpilibj.simulation` (WPILib 2026) fill that gap: `DCMotorSim`, `FlywheelSim`, `ElevatorSim`, `SingleJointedArmSim`, `DifferentialDrivetrainSim` and `BatterySim`. The motor model comes from `DCMotor` factories such as `DCMotor.getNEO(2)`.\n\nSimulation code goes in a [[concept:subsystem|subsystem]]'s `simulationPeriodic()`, which runs **only** in simulation, every loop:\n\n1. Give the model the motor voltage with `setInputVoltage(...)`.\n2. Advance the model one loop with `update(0.020)`. The argument is in **seconds**.\n3. Write the result into the simulated sensor (`EncoderSim.setDistance(...)`), so your normal code reads it next loop.\n4. Optionally, simulate battery sag from the current draw with `BatterySim` and `RoboRioSim`.",
+        "tr": "Model olmadan simüle bir motor hiçbir şeyi hareket ettirmez: 0,5 ver, encoder yine 0 okur. `edu.wpi.first.wpilibj.simulation` paketindeki (WPILib 2026) [[concept:physics-simulation|fizik simülasyonu]] sınıfları bu boşluğu doldurur: `DCMotorSim`, `FlywheelSim`, `ElevatorSim`, `SingleJointedArmSim`, `DifferentialDrivetrainSim` ve `BatterySim`. Motor modeli `DCMotor.getNEO(2)` gibi `DCMotor` factory'lerinden gelir.\n\nSimülasyon kodu bir [[concept:subsystem|subsystem]]'in **yalnızca** simülasyonda çalışan `simulationPeriodic()` metoduna yazılır; her döngüde:\n\n1. `setInputVoltage(...)` ile modele motor gerilimini ver.\n2. Modeli `update(0.020)` ile bir döngü ilerlet. Argüman **saniye** cinsindendir.\n3. Sonucu simüle sensöre yaz (`EncoderSim.setDistance(...)`); böylece normal kodun bir sonraki döngüde onu okur.\n4. İstersen akım çekişinden akü gerilim düşüşünü `BatterySim` ve `RoboRioSim` ile simüle et."
+      },
+      "code": "// WPILib 2026 – inside the Elevator subsystem\nprivate final PWMSparkMax m_motor = new PWMSparkMax(ElevatorConstants.kMotorPort);\nprivate final Encoder m_encoder =\n    new Encoder(ElevatorConstants.kEncoderA, ElevatorConstants.kEncoderB);\n\n// Simulation-only objects\nprivate final ElevatorSim m_elevatorSim = new ElevatorSim(\n    DCMotor.getNEO(2),\n    ElevatorConstants.kGearing,\n    ElevatorConstants.kCarriageMassKg,\n    ElevatorConstants.kDrumRadiusMeters,\n    ElevatorConstants.kMinHeightMeters,\n    ElevatorConstants.kMaxHeightMeters,\n    true,   // simulate gravity\n    0.0);   // starting height, m\nprivate final EncoderSim m_encoderSim = new EncoderSim(m_encoder);\n\n@Override\npublic void simulationPeriodic() {\n  m_elevatorSim.setInputVoltage(m_motor.get() * RobotController.getBatteryVoltage());\n  m_elevatorSim.update(0.020);\n  m_encoderSim.setDistance(m_elevatorSim.getPositionMeters());\n  RoboRioSim.setVInVoltage(\n      BatterySim.calculateDefaultBatteryLoadedVoltage(m_elevatorSim.getCurrentDrawAmps()));\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "sim-only",
+        "type": "true-false",
+        "prompt": {
+          "en": "Code in a subsystem's `simulationPeriodic()` also runs on the real robot, so it must be written to be safe on the roboRIO.",
+          "tr": "Bir subsystem'in `simulationPeriodic()` metodundaki kod gerçek robotta da çalışır; bu yüzden roboRIO'da güvenli olacak şekilde yazılmalıdır."
+        },
+        "explanation": {
+          "en": "False. The WPILib docs state that `simulationPeriodic()` runs only on a simulated robot, so physics models and `EncoderSim` writes never touch the real hardware.",
+          "tr": "Yanlış. WPILib dokümanı `simulationPeriodic()` metodunun yalnızca simüle robotta çalıştığını belirtir; fizik modelleri ve `EncoderSim` yazımları gerçek donanıma hiç dokunmaz."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "sim-classes",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each WPILib 2026 simulation class to the mechanism it models.",
+          "tr": "Her WPILib 2026 simülasyon sınıfını modellediği mekanizmayla eşleştir."
+        },
+        "explanation": {
+          "en": "Each class models one kind of mechanism: a generic motor-driven shaft, a spinning flywheel, a carriage lifted against gravity, a pivoting arm, a tank drive's pose, and battery voltage under load.",
+          "tr": "Her sınıf bir tür mekanizmayı modeller: motorla dönen genel bir mil, dönen bir flywheel, yerçekimine karşı kaldırılan bir taşıyıcı, dönen bir kol, tank sürüşün konumu ve yük altındaki akü gerilimi."
+        },
+        "pairs": [
+          {
+            "id": "dc",
+            "left": {
+              "en": "`DCMotorSim`",
+              "tr": "`DCMotorSim`"
+            },
+            "right": {
+              "en": "A roller or other shaft turned by a motor through a gearbox",
+              "tr": "Motorun dişli kutusu üzerinden döndürdüğü bir silindir ya da başka bir mil"
+            }
+          },
+          {
+            "id": "flywheel",
+            "left": {
+              "en": "`FlywheelSim`",
+              "tr": "`FlywheelSim`"
+            },
+            "right": {
+              "en": "A shooter wheel spinning up to speed",
+              "tr": "Hızlanan bir atıcı tekerleği"
+            }
+          },
+          {
+            "id": "elevator",
+            "left": {
+              "en": "`ElevatorSim`",
+              "tr": "`ElevatorSim`"
+            },
+            "right": {
+              "en": "A carriage moving up and down, with gravity and height limits",
+              "tr": "Yerçekimi ve yükseklik sınırlarıyla aşağı yukarı hareket eden bir taşıyıcı"
+            }
+          },
+          {
+            "id": "arm",
+            "left": {
+              "en": "`SingleJointedArmSim`",
+              "tr": "`SingleJointedArmSim`"
+            },
+            "right": {
+              "en": "An arm rotating around one pivot",
+              "tr": "Tek bir eksen etrafında dönen bir kol"
+            }
+          },
+          {
+            "id": "drive",
+            "left": {
+              "en": "`DifferentialDrivetrainSim`",
+              "tr": "`DifferentialDrivetrainSim`"
+            },
+            "right": {
+              "en": "A tank drive's position and heading on the field",
+              "tr": "Tank sürüşün sahadaki konumu ve yönü"
+            }
+          },
+          {
+            "id": "battery",
+            "left": {
+              "en": "`BatterySim`",
+              "tr": "`BatterySim`"
+            },
+            "right": {
+              "en": "Battery voltage dropping as current draw rises",
+              "tr": "Akım çekişi arttıkça düşen akü gerilimi"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "sim-order",
+        "type": "code-ordering",
+        "prompt": {
+          "en": "Order the lines of a roller subsystem's simulation step so the encoder shows the position after this loop's voltage has been applied.",
+          "tr": "Bir silindir (roller) subsystem'inin simülasyon adımını, encoder bu döngünün gerilimi uygulandıktan sonraki konumu gösterecek şekilde sırala."
+        },
+        "explanation": {
+          "en": "The model first receives the voltage, then advances by 20 ms, and only then is its new state written to the simulated encoder. Writing the sensor before `update` would always report the previous loop's position.",
+          "tr": "Model önce gerilimi alır, sonra 20 ms ilerler; yeni durumu ancak ondan sonra simüle encoder'a yazılır. Sensörü `update`'ten önce yazmak hep bir önceki döngünün konumunu gösterirdi."
+        },
+        "lines": [
+          "@Override",
+          "public void simulationPeriodic() {",
+          "  m_rollerSim.setInputVoltage(m_motor.get() * RobotController.getBatteryVoltage());",
+          "  m_rollerSim.update(0.020);",
+          "  m_encoderSim.setDistance(m_rollerSim.getAngularPositionRotations());",
+          "}"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "sim-update-units",
+        "type": "error-detection",
+        "prompt": {
+          "en": "In simulation the elevator jumps from the bottom to the top limit in a single loop as soon as the motor gets any voltage. Find the faulty line.",
+          "tr": "Simülasyonda asansör, motor herhangi bir gerilim alır almaz tek bir döngüde alttan üst sınıra sıçrıyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "`update` takes the time step in **seconds**. `update(20)` simulates 20 seconds every 20 ms loop, so the carriage reaches its limit immediately. Use `update(0.020)`.",
+          "tr": "`update` zaman adımını **saniye** cinsinden alır. `update(20)` her 20 ms'lik döngüde 20 saniye simüle eder; taşıyıcı hemen sınıra ulaşır. `update(0.020)` kullan."
+        },
+        "code": "@Override\npublic void simulationPeriodic() {\n  m_elevatorSim.setInputVoltage(m_motor.get() * RobotController.getBatteryVoltage());\n  m_elevatorSim.update(20);\n  m_encoderSim.setDistance(m_elevatorSim.getPositionMeters());\n}",
+        "errorLines": [
+          4
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "seconds",
+              "text": {
+                "en": "The time step is in seconds, so 20 simulates 20 s per loop",
+                "tr": "Zaman adımı saniye cinsinden; 20 her döngüde 20 s simüle eder"
+              }
+            },
+            {
+              "id": "volts",
+              "text": {
+                "en": "`setInputVoltage` expects a value from -1 to 1, not volts",
+                "tr": "`setInputVoltage` volt değil -1 ile 1 arası bir değer bekler"
+              },
+              "feedback": {
+                "en": "As the name says, it takes volts; motor output × battery voltage is the right input.",
+                "tr": "Adından da anlaşıldığı gibi volt alır; motor çıkışı × akü gerilimi doğru giriştir."
+              }
+            },
+            {
+              "id": "order",
+              "text": {
+                "en": "`setDistance` must come before `update`",
+                "tr": "`setDistance`, `update`'ten önce gelmeli"
+              },
+              "feedback": {
+                "en": "Writing the sensor after updating is correct; the order would not cause a jump to the limit.",
+                "tr": "Sensörü güncellemeden sonra yazmak doğrudur; sıra, sınıra sıçramaya yol açmaz."
+              }
+            }
+          ],
+          "correct": "seconds"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "sim-limits",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your elevator code works perfectly in simulation with `ElevatorSim`. What does this **not** tell you about the real robot?",
+          "tr": "Asansör kodun `ElevatorSim` ile simülasyonda kusursuz çalışıyor. Bu, gerçek robot hakkında sana neyi **söylemez**?"
+        },
+        "explanation": {
+          "en": "The model only knows the mass, gearing and dimensions you gave it. Friction, slack, wiring, CAN IDs and motor inversion on the real mechanism are not in it, so tune and verify again on the robot. Simulation is good at catching logic errors such as wrong bindings, commands that never end or limits checked the wrong way.",
+          "tr": "Model yalnızca ona verdiğin kütleyi, dişli oranını ve ölçüleri bilir. Gerçek mekanizmadaki sürtünme, boşluk, kablolama, CAN ID'ler ve motor yönü modelde yoktur; bu yüzden robotta yeniden ayarla ve doğrula. Simülasyon ise yanlış tuş bağlantıları, hiç bitmeyen command'lar ya da ters kontrol edilen sınırlar gibi mantık hatalarını yakalamakta iyidir."
+        },
+        "options": [
+          {
+            "id": "real-world",
+            "text": {
+              "en": "Whether the real motor direction, wiring and friction match the model, so the gains may need re-tuning",
+              "tr": "Gerçek motor yönünün, kablolamanın ve sürtünmenin modelle uyuşup uyuşmadığı; kazançların yeniden ayarlanması gerekebilir"
+            }
+          },
+          {
+            "id": "binding",
+            "text": {
+              "en": "Whether the button binding schedules the elevator command",
+              "tr": "Tuş bağlantısının asansör command'ını zamanlayıp zamanlamadığı"
+            },
+            "feedback": {
+              "en": "Bindings run the same way in simulation, so this is exactly what simulation can check.",
+              "tr": "Tuş bağlantıları simülasyonda da aynı çalışır; simülasyon tam olarak bunu kontrol edebilir."
+            }
+          },
+          {
+            "id": "ends",
+            "text": {
+              "en": "Whether the command ends when the elevator reaches its setpoint",
+              "tr": "Asansör hedefine ulaşınca command'ın bitip bitmediği"
+            },
+            "feedback": {
+              "en": "`isFinished()` logic runs in simulation against the simulated encoder, so simulation does test this.",
+              "tr": "`isFinished()` mantığı simülasyonda simüle encoder'a karşı çalışır; simülasyon bunu test eder."
+            }
+          },
+          {
+            "id": "compiles",
+            "text": {
+              "en": "Whether the code compiles",
+              "tr": "Kodun derlenip derlenmediği"
+            },
+            "feedback": {
+              "en": "Simulation builds the same code, so a compile error would already have stopped it.",
+              "tr": "Simülasyon aynı kodu derler; bir derleme hatası onu zaten durdururdu."
+            }
+          }
+        ],
+        "correct": [
+          "real-world"
+        ]
+      }
+    }
+  ]
+}

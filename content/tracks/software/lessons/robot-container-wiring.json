@@ -1,0 +1,334 @@
+{
+  "slug": "robot-container-wiring",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/structuring-command-based-project.html",
+      "title": "Structuring a Command-Based Robot Project",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/templates/commandbased/RobotContainer.java",
+      "title": "Command Robot template – RobotContainer.java",
+      "version": "WPILib v2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/templates/commandbased/Constants.java",
+      "title": "Command Robot template – Constants.java",
+      "version": "WPILib v2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "In the Command Robot template, [[concept:robot-container|`RobotContainer`]] is where the robot is assembled. The template's own comment says the structure of the robot (subsystems, commands and trigger mappings) should be declared there.\n\nThe key rule: **each [[concept:subsystem|subsystem]] is created exactly once**, as a `private final` field of `RobotContainer`. Because the field is private, other classes cannot grab it. Instead, the container hands the subsystem to each [[concept:command|command]] through the command's [[concept:constructor|constructor]]. The WPILib docs call this [[concept:dependency-injection|dependency injection]]: the command does not create or look up what it depends on; it receives it.\n\nYou already did this in the commands lesson: `new RunIntake(m_intake)` receives the intake and calls `addRequirements(m_intake)`.",
+        "tr": "Command Robot şablonunda robot [[concept:robot-container|`RobotContainer`]] içinde kurulur. Şablonun kendi yorumu, robotun yapısının (subsystem'ler, command'lar ve trigger bağlantıları) orada tanımlanması gerektiğini söyler.\n\nTemel kural: **her [[concept:subsystem|subsystem]] tam olarak bir kez oluşturulur**; `RobotContainer`'ın `private final` bir alanı olarak. Alan private olduğu için başka sınıflar onu alamaz. Bunun yerine container, subsystem'i her [[concept:command|command]]'a o command'ın [[concept:constructor|constructor]]'ı üzerinden verir. WPILib dokümanı buna [[concept:dependency-injection|dependency injection]] (bağımlılık enjeksiyonu) der: command ihtiyaç duyduğunu kendisi oluşturmaz ya da aramaz; kendisine verilir.\n\nBunu command'lar dersinde zaten yaptın: `new RunIntake(m_intake)` intake'i alır ve `addRequirements(m_intake)` çağırır."
+      },
+      "code": "// WPILib 2026 – RobotContainer.java\npublic class RobotContainer {\n  private final Drivetrain m_drive = new Drivetrain();\n  private final Intake m_intake = new Intake();\n  private final CommandXboxController m_driverController =\n      new CommandXboxController(OperatorConstants.kDriverControllerPort);\n\n  public RobotContainer() {\n    configureBindings();\n  }\n\n  private void configureBindings() {\n    m_driverController.a().whileTrue(new RunIntake(m_intake));\n    m_driverController.b().onTrue(new DriveDistance(m_drive, 2.0));\n  }\n}",
+      "image": {
+        "file": "robot-container-wiring-injection.svg",
+        "alt": {
+          "en": "RobotContainer creates one Drivetrain and one Intake object. Arrows show the same Drivetrain object passed into DriveDistance and an autonomous routine, and the same Intake object passed into RunIntake and the same routine. No command creates its own subsystem.",
+          "tr": "RobotContainer bir Drivetrain ve bir Intake nesnesi oluşturur. Oklar aynı Drivetrain nesnesinin DriveDistance'a ve bir otonom rutine, aynı Intake nesnesinin de RunIntake'e ve aynı rutine verildiğini gösterir. Hiçbir command kendi subsystem'ini oluşturmaz."
+        },
+        "caption": {
+          "en": "One object per subsystem, passed into every command that uses it.",
+          "tr": "Her subsystem için tek nesne; onu kullanan her command'a verilir."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "di-meaning",
+        "type": "true-false",
+        "prompt": {
+          "en": "Dependency injection means a command creates the subsystem it needs inside its own constructor, for example `m_drive = new Drivetrain();`.",
+          "tr": "Dependency injection, bir command'ın ihtiyaç duyduğu subsystem'i kendi constructor'ı içinde oluşturması demektir; örneğin `m_drive = new Drivetrain();`."
+        },
+        "explanation": {
+          "en": "False. With dependency injection the command **receives** the subsystem as a constructor parameter (`m_drive = drive;`). Creating it inside the command would make a second, separate drivetrain object.",
+          "tr": "Yanlış. Dependency injection'da command subsystem'i constructor parametresi olarak **alır** (`m_drive = drive;`). Onu command içinde oluşturmak ikinci, ayrı bir drivetrain nesnesi yaratır."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "where-does-it-go",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each piece of robot code to where it belongs in a WPILib 2026 command-based project.",
+          "tr": "Her robot kodu parçasını WPILib 2026 command-based projesinde ait olduğu yerle eşleştir."
+        },
+        "explanation": {
+          "en": "Numbers go to `Constants`; hardware objects are private to their subsystem; `RobotContainer` creates the subsystems once, binds buttons in `configureBindings()` and returns the autonomous command; `Robot` only runs the scheduler.",
+          "tr": "Sayılar `Constants`'a gider; donanım nesneleri kendi subsystem'ine özeldir; `RobotContainer` subsystem'leri bir kez oluşturur, tuşları `configureBindings()` içinde bağlar ve otonom command'ı döndürür; `Robot` yalnızca scheduler'ı çalıştırır."
+        },
+        "pairs": [
+          {
+            "id": "can-id",
+            "left": {
+              "en": "`kIntakeMotorId = 5`",
+              "tr": "`kIntakeMotorId = 5`"
+            },
+            "right": {
+              "en": "A nested class in `Constants`",
+              "tr": "`Constants` içindeki bir iç sınıf"
+            }
+          },
+          {
+            "id": "motor",
+            "left": {
+              "en": "`new TalonFX(IntakeConstants.kMotorId)`",
+              "tr": "`new TalonFX(IntakeConstants.kMotorId)`"
+            },
+            "right": {
+              "en": "A `private final` field of the `Intake` subsystem",
+              "tr": "`Intake` subsystem'inin `private final` alanı"
+            }
+          },
+          {
+            "id": "subsystem",
+            "left": {
+              "en": "`new Intake()`",
+              "tr": "`new Intake()`"
+            },
+            "right": {
+              "en": "A `private final` field of `RobotContainer`",
+              "tr": "`RobotContainer`'ın `private final` alanı"
+            }
+          },
+          {
+            "id": "binding",
+            "left": {
+              "en": "`m_driverController.a().whileTrue(...)`",
+              "tr": "`m_driverController.a().whileTrue(...)`"
+            },
+            "right": {
+              "en": "`configureBindings()`",
+              "tr": "`configureBindings()`"
+            }
+          },
+          {
+            "id": "scheduler",
+            "left": {
+              "en": "`CommandScheduler.getInstance().run()`",
+              "tr": "`CommandScheduler.getInstance().run()`"
+            },
+            "right": {
+              "en": "`Robot.robotPeriodic()`",
+              "tr": "`Robot.robotPeriodic()`"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "inject-subsystem",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Complete the command so that it receives the drivetrain from `RobotContainer` instead of creating one.",
+          "tr": "Command'ı, drivetrain'i kendisi oluşturmak yerine `RobotContainer`'dan alacak şekilde tamamla."
+        },
+        "explanation": {
+          "en": "The field and the parameter have the type `Drivetrain`, and the constructor stores the parameter it was given. `addRequirements(m_drive)` then registers the **shared** drivetrain object with the scheduler.",
+          "tr": "Alanın ve parametrenin tipi `Drivetrain`'dir; constructor kendisine verilen parametreyi saklar. Ardından `addRequirements(m_drive)` **paylaşılan** drivetrain nesnesini scheduler'a bildirir."
+        },
+        "hint": {
+          "en": "The command should store what it was given, not make something new.",
+          "tr": "Command kendisine verileni saklamalı, yeni bir şey üretmemeli."
+        },
+        "code": "public class DriveDistance extends Command {\n  private final {{field-type}} m_drive;\n  private final double m_meters;\n\n  public DriveDistance({{param-type}} drive, double meters) {\n    m_drive = {{value}};\n    m_meters = meters;\n    addRequirements(m_drive);\n  }\n}",
+        "bank": [
+          "Drivetrain",
+          "Drivetrain",
+          "drive",
+          "new Drivetrain()",
+          "Robot.drive",
+          "static",
+          "Command"
+        ],
+        "blanks": {
+          "field-type": [
+            "Drivetrain"
+          ],
+          "param-type": [
+            "Drivetrain"
+          ],
+          "value": [
+            "drive"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Two shortcuts look tempting and both cause trouble:\n\n- **Creating a subsystem again** (`new Drivetrain()` inside a command or a binding). Now there are two drivetrain objects, each creating its own motor controller objects for the same hardware. The scheduler sees two different subsystems, so requirements no longer stop two commands from driving the same motors.\n- **A static, global subsystem** (`public static Drivetrain drive` reached as `Robot.drive`). The WPILib docs warn that globals can be used from anywhere in the code and get around the resource management of the command framework. It also hides which code depends on which subsystem.\n\nThe [[concept:auto-chooser|autonomous chooser]] belongs in `RobotContainer` too: its options are built from the subsystems the container already owns.",
+        "tr": "İki kısayol cazip görünür ve ikisi de sorun çıkarır:\n\n- **Subsystem'i yeniden oluşturmak** (bir command ya da tuş bağlantısı içinde `new Drivetrain()`). Artık iki drivetrain nesnesi vardır ve her biri aynı donanım için kendi motor sürücü nesnelerini oluşturur. Scheduler iki farklı subsystem görür; böylece requirement'lar iki command'ın aynı motorları sürmesini artık engellemez.\n- **Static, global bir subsystem** (`Robot.drive` diye ulaşılan `public static Drivetrain drive`). WPILib dokümanı, global değişkenlerin koddaki her yerden kullanılabildiği ve command framework'ünün kaynak yönetimini atlattığı konusunda uyarır. Ayrıca hangi kodun hangi subsystem'e bağlı olduğunu gizler.\n\n[[concept:auto-chooser|Otonom seçici]] de `RobotContainer`'a aittir: seçenekleri, container'ın zaten sahip olduğu subsystem'lerle kurulur."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "two-drivetrains",
+        "type": "error-detection",
+        "prompt": {
+          "en": "While the B button's `DriveDistance` runs, the joystick default command keeps fighting it: the robot jerks between the two. Find the faulty line.",
+          "tr": "B tuşunun `DriveDistance` command'ı çalışırken joystick default command'ı onunla çekişmeye devam ediyor: robot ikisi arasında sarsılıyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "Line 9 creates a second `Drivetrain`. `DriveDistance` requires that new object, so the scheduler does not interrupt the default command of `m_drive`, and both send outputs to the same motors. Pass `m_drive` instead.",
+          "tr": "9. satır ikinci bir `Drivetrain` oluşturuyor. `DriveDistance` bu yeni nesneyi gerektiriyor; bu yüzden scheduler `m_drive`'ın default command'ını kesmiyor ve ikisi de aynı motorlara çıkış gönderiyor. Bunun yerine `m_drive` ver."
+        },
+        "code": "public class RobotContainer {\n  private final Drivetrain m_drive = new Drivetrain();\n  private final CommandXboxController m_driverController = new CommandXboxController(0);\n\n  public RobotContainer() {\n    m_drive.setDefaultCommand(m_drive.run(() -> m_drive.arcadeDrive(\n        -m_driverController.getLeftY(), -m_driverController.getRightX())));\n\n    m_driverController.b().onTrue(new DriveDistance(new Drivetrain(), 2.0));\n  }\n}",
+        "errorLines": [
+          9
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "second-instance",
+              "text": {
+                "en": "It creates a second drivetrain object, so the requirement does not match the default command's subsystem",
+                "tr": "İkinci bir drivetrain nesnesi oluşturuyor; bu yüzden requirement default command'ın subsystem'iyle eşleşmiyor"
+              }
+            },
+            {
+              "id": "ontrue",
+              "text": {
+                "en": "`onTrue` should be `whileTrue`",
+                "tr": "`onTrue` yerine `whileTrue` olmalı"
+              },
+              "feedback": {
+                "en": "`onTrue` is fine for a command that ends on its own. The binding type does not explain two commands driving at once.",
+                "tr": "`onTrue` kendiliğinden biten bir command için uygundur. Bağlama türü, iki command'ın aynı anda sürmesini açıklamaz."
+              }
+            },
+            {
+              "id": "default",
+              "text": {
+                "en": "A drivetrain must not have a default command",
+                "tr": "Bir drivetrain'in default command'ı olmamalı"
+              },
+              "feedback": {
+                "en": "Joystick driving as a default command is the standard pattern; it is interrupted when another command requires the same drivetrain object.",
+                "tr": "Joystick ile sürüşü default command yapmak standart kalıptır; aynı drivetrain nesnesini gerektiren başka bir command gelince kesilir."
+              }
+            }
+          ],
+          "correct": "second-instance"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "static-global",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A student suggests `public static Drivetrain drive = new Drivetrain();` in `Robot`, so every command can just use `Robot.drive`. What is the problem the WPILib docs point out with this?",
+          "tr": "Bir öğrenci, her command doğrudan `Robot.drive` kullanabilsin diye `Robot` içinde `public static Drivetrain drive = new Drivetrain();` öneriyor. WPILib dokümanının bunda işaret ettiği sorun nedir?"
+        },
+        "explanation": {
+          "en": "A global can be used from anywhere, including code that never declares it as a requirement, which gets around the command framework's resource management. Injecting the subsystem keeps every dependency visible in a constructor.",
+          "tr": "Global bir değişken her yerden kullanılabilir; onu requirement olarak hiç bildirmeyen kod da buna dahildir. Bu, command framework'ünün kaynak yönetimini atlatır. Subsystem'i enjekte etmek her bağımlılığı bir constructor'da görünür tutar."
+        },
+        "options": [
+          {
+            "id": "anywhere",
+            "text": {
+              "en": "Any code can use the drivetrain without declaring it, getting around the scheduler's resource management",
+              "tr": "Herhangi bir kod drivetrain'i bildirmeden kullanabilir ve scheduler'ın kaynak yönetimini atlatır"
+            }
+          },
+          {
+            "id": "compile",
+            "text": {
+              "en": "`static` fields of a subsystem type do not compile",
+              "tr": "Subsystem tipindeki `static` alanlar derlenmez"
+            },
+            "feedback": {
+              "en": "It compiles fine; the problem is design, not syntax.",
+              "tr": "Sorunsuz derlenir; sorun sözdizimi değil, tasarımdır."
+            }
+          },
+          {
+            "id": "two",
+            "text": {
+              "en": "It creates a new drivetrain every time `Robot.drive` is read",
+              "tr": "`Robot.drive` her okunduğunda yeni bir drivetrain oluşturur"
+            },
+            "feedback": {
+              "en": "A static field initializer runs once. The issue is unrestricted access, not repeated creation.",
+              "tr": "Static alan ilk değeri bir kez çalışır. Sorun tekrar tekrar oluşturma değil, sınırsız erişimdir."
+            }
+          },
+          {
+            "id": "memory",
+            "text": {
+              "en": "Static objects use too much roboRIO memory",
+              "tr": "Static nesneler roboRIO belleğini fazla kullanır"
+            },
+            "feedback": {
+              "en": "One drivetrain uses the same memory whether it is static or not.",
+              "tr": "Tek bir drivetrain, static olsun ya da olmasın aynı belleği kullanır."
+            }
+          }
+        ],
+        "correct": [
+          "anywhere"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "startup-order",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the start-up of a WPILib 2026 command-based robot in order, up to the start of autonomous.",
+          "tr": "WPILib 2026 command-based bir robotun açılışını, otonomun başlangıcına kadar sıraya koy."
+        },
+        "explanation": {
+          "en": "`Robot`'s constructor creates `RobotContainer`. Java runs field initializers before the constructor body, so the subsystems exist before `configureBindings()` uses them. When autonomous starts, `autonomousInit()` asks the container for the selected command and schedules it.",
+          "tr": "`Robot`'un constructor'ı `RobotContainer`'ı oluşturur. Java alanların ilk değerlerini constructor gövdesinden önce çalıştırır; böylece subsystem'ler `configureBindings()` onları kullanmadan önce vardır. Otonom başlayınca `autonomousInit()` container'dan seçilen command'ı ister ve zamanlar."
+        },
+        "hint": {
+          "en": "A field like `private final Drivetrain m_drive = new Drivetrain();` is initialized before the constructor body runs.",
+          "tr": "`private final Drivetrain m_drive = new Drivetrain();` gibi bir alan, constructor gövdesi çalışmadan önce ilk değerini alır."
+        },
+        "items": [
+          {
+            "en": "`Robot()` constructor runs and calls `new RobotContainer()`",
+            "tr": "`Robot()` constructor'ı çalışır ve `new RobotContainer()` çağırır"
+          },
+          {
+            "en": "`RobotContainer`'s fields create each subsystem once",
+            "tr": "`RobotContainer`'ın alanları her subsystem'i bir kez oluşturur"
+          },
+          {
+            "en": "The `RobotContainer` constructor calls `configureBindings()`",
+            "tr": "`RobotContainer` constructor'ı `configureBindings()` çağırır"
+          },
+          {
+            "en": "`autonomousInit()` calls `getAutonomousCommand()`",
+            "tr": "`autonomousInit()`, `getAutonomousCommand()` çağırır"
+          },
+          {
+            "en": "The selected command is scheduled and uses the same subsystem objects",
+            "tr": "Seçilen command zamanlanır ve aynı subsystem nesnelerini kullanır"
+          }
+        ]
+      }
+    }
+  ]
+}

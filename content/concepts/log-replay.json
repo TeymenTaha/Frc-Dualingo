@@ -1,0 +1,52 @@
+{
+  "slug": "log-replay",
+  "track": "software",
+  "title": {
+    "en": "Log replay",
+    "tr": "Log replay (kayıttan yeniden oynatma)"
+  },
+  "summary": {
+    "en": "Feeding the inputs recorded during a match back into the robot code in a simulator, so the code's decisions can be reproduced and new values logged after the fact. Provided by the third-party AdvantageKit framework, not by WPILib.",
+    "tr": "Maç sırasında kaydedilen girişleri simülatörde robot koduna yeniden vermek; böylece kodun kararları yeniden üretilebilir ve sonradan yeni değerler loglanabilir. Bunu WPILib değil, üçüncü taraf AdvantageKit çerçevesi sağlar."
+  },
+  "detail": {
+    "en": "AdvantageKit is an open-source logging, telemetry and replay framework for Java, developed by FRC Team 6328. It records every input that flows into the robot code each loop (sensor values, button presses and more). Later, the log is fed back into the code in simulation; because the inputs are identical, the internal logic runs the same way again.\n\nTo make this possible, hardware access is isolated in an **IO layer**: an IO interface with an inputs object, a real implementation that uses vendor libraries and a simulation implementation. `RobotContainer` passes the right implementation into each subsystem.\n\nAdvantageKit's own docs describe WPILib's data logging as simpler and enough for most teams, but without replay.",
+    "tr": "AdvantageKit, FRC Takımı 6328 tarafından geliştirilen, Java için açık kaynaklı bir loglama, telemetri ve replay çerçevesidir. Her döngüde robot koduna giren her girişi (sensör değerleri, tuş basmaları ve daha fazlası) kaydeder. Sonra bu log, simülasyonda koda yeniden verilir; girişler aynı olduğu için iç mantık da aynı şekilde yeniden çalışır.\n\nBunun için donanım erişimi bir **IO katmanında** toplanır: bir inputs nesnesi olan IO interface'i, vendor kütüphanelerini kullanan gerçek bir gerçekleştirme ve bir simülasyon gerçekleştirmesi. `RobotContainer` her subsystem'e doğru gerçekleştirmeyi verir.\n\nAdvantageKit'in kendi dokümanı WPILib'in veri loglamasını daha basit ve çoğu takım için yeterli, ancak replay desteği olmayan bir sistem olarak tanımlar."
+  },
+  "usage": {
+    "en": "Teams that adopt AdvantageKit can debug a match after it happened: replay the log, add a value they forgot to log, or try a changed algorithm against the real match inputs. Adopting it is a design decision for the whole code base, best made before the season.",
+    "tr": "AdvantageKit kullanan takımlar maçı sonradan inceleyebilir: log'u yeniden oynatır, loglamayı unuttukları bir değeri ekler ya da değiştirilmiş bir algoritmayı gerçek maç girişleriyle dener. Kullanmaya karar vermek bütün kod tabanını etkileyen bir tasarım kararıdır; en iyisi sezondan önce verilmesidir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "After a match the turret aimed late. Replaying the log in simulation with an extra logged value shows that the vision measurement arrived one loop after the aim command used it.",
+        "tr": "Bir maçtan sonra taret geç nişan aldı. Log simülasyonda fazladan bir değer loglanarak yeniden oynatılınca görüntü ölçümünün, nişan command'ı onu kullandıktan bir döngü sonra geldiği görülür."
+      }
+    }
+  ],
+  "related": [
+    "robot-simulation",
+    "dependency-injection"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.advantagekit.org/",
+      "title": "AdvantageKit documentation (third-party, Team 6328)",
+      "version": "AdvantageKit docs, 2026 season",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.advantagekit.org/getting-started/what-is-advantagekit/",
+      "title": "What is AdvantageKit? (third-party, Team 6328)",
+      "version": "AdvantageKit docs, 2026 season",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.advantagekit.org/data-flow/recording-inputs/io-interfaces",
+      "title": "IO Interfaces – AdvantageKit (third-party, Team 6328)",
+      "version": "AdvantageKit docs, 2026 season",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

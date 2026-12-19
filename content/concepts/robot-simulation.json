@@ -1,0 +1,49 @@
+{
+  "slug": "robot-simulation",
+  "track": "software",
+  "title": {
+    "en": "Robot simulation",
+    "tr": "Robot simülasyonu"
+  },
+  "summary": {
+    "en": "Running the robot program on a computer instead of the roboRIO, so code can be tested without a robot.",
+    "tr": "Robot programını roboRIO yerine bilgisayarda çalıştırmak; böylece kod robot olmadan test edilebilir."
+  },
+  "detail": {
+    "en": "In WPILib 2026, a project with Desktop Support enabled can be run on the PC with the VS Code command **WPILib: Simulate Robot Code** (or `./gradlew simulateJava`). The WPILib docs warn not to use the plain Run button next to the WPILib button.\n\nThe **Simulation GUI** opens with it: you switch the robot mode as on the Driver Station, drag a real controller into the joystick list or use the keyboard as a joystick, and see hardware such as encoders, PWM outputs and published NetworkTables data. Dashboards such as AdvantageScope can connect to the simulation on `localhost`.\n\nWithout a model, outputs go nowhere: a motor set to 0.5 does not move a simulated encoder. That is what physics simulation adds. Some vendor libraries may not work in simulation.",
+    "tr": "WPILib 2026'da Desktop Support açık bir proje, VS Code'daki **WPILib: Simulate Robot Code** komutuyla (ya da `./gradlew simulateJava` ile) bilgisayarda çalıştırılabilir. WPILib dokümanı, WPILib düğmesinin yanındaki normal Run düğmesinin kullanılmaması konusunda uyarır.\n\nBununla birlikte **Simulation GUI** açılır: robot modunu Driver Station'daki gibi değiştirirsin, gerçek bir kumandayı joystick listesine sürüklersin ya da klavyeyi joystick olarak kullanırsın; encoder, PWM çıkışları ve NetworkTables'a yayınlanan veriler gibi donanımları görürsün. AdvantageScope gibi dashboard'lar simülasyona `localhost` üzerinden bağlanabilir.\n\nBir model olmadan çıkışlar bir yere gitmez: 0,5 verilen bir motor simüle encoder'ı hareket ettirmez. Fizik simülasyonu bunu ekler. Bazı vendor kütüphaneleri simülasyonda çalışmayabilir."
+  },
+  "usage": {
+    "en": "Check new commands, button bindings, autonomous sequences and dashboard output in simulation before the robot is available, so robot time is spent on tuning instead of finding crashes and typos.",
+    "tr": "Robot hazır olmadan önce yeni command'ları, tuş bağlantılarını, otonom dizileri ve dashboard çıktısını simülasyonda kontrol et; böylece robotla geçen süre çökme ve yazım hatası aramaya değil, ayara harcanır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Starting the simulator from a terminal in a Java robot project (WPILib 2026).",
+        "tr": "Java robot projesinde simülatörü terminalden başlatmak (WPILib 2026)."
+      },
+      "code": "./gradlew simulateJava"
+    }
+  ],
+  "related": [
+    "physics-simulation",
+    "timed-robot",
+    "wpilib",
+    "log-replay"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/wpilib-tools/robot-simulation/introduction.html",
+      "title": "Introduction to Robot Simulation",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/wpilib-tools/robot-simulation/simulation-gui.html",
+      "title": "Simulation Specific User Interface Elements",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+{
+  "slug": "version-control",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/basic-programming/git-getting-started.html",
+      "title": "Git Version Control Introduction",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository",
+      "title": "Pro Git (2nd ed.) – Recording Changes to the Repository",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+      "title": "Pro Git (2nd ed.) – Basic Branching and Merging",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://git-scm.com/book/en/v2/Git-Basics-Tagging",
+      "title": "Pro Git (2nd ed.) – Tagging",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://git-scm.com/docs/git-switch",
+      "title": "git-switch documentation",
+      "version": "Git 2.54",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://git-scm.com/docs/git-revert",
+      "title": "git-revert documentation",
+      "version": "Git 2.54",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://git-scm.com/docs/git-diff",
+      "title": "git-diff documentation",
+      "version": "Git 2.54",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/vscode-wpilib/blob/main/vscode-wpilib/resources/gradle/shared/.gitignore",
+      "title": "WPILib VS Code extension – project .gitignore template",
+      "version": "vscode-wpilib main branch",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Robot code changes fast during a build season and even faster at an event. [[concept:version-control|Version control]] with Git records every saved version, so you can see what changed and get back to code that worked. This is general software practice, not something specific to FRC, but the WPILib docs have an introduction to Git for robot projects.\n\n- `git status` shows which files changed; `git diff` shows the exact lines.\n- `git add <file>` stages a change: \"put exactly this content into the next commit\".\n- `git commit -m \"message\"` records the staged changes as a **commit**, a snapshot with author, time and message. Write messages that say why: \"Lower intake speed to 0.6 to stop jams\", not \"fix\".\n- `git push` sends commits to a remote repository (for example GitHub), which is also your backup if a laptop dies.\n\nA `.gitignore` file lists what Git should not track. WPILib projects created by the VS Code extension include one that already ignores build output (`/build/`, `.gradle`) and simulation files such as `simgui.json` and `logs/`. The WPILib docs warn teams not to modify it; changing it can break offline deployment.",
+        "tr": "Robot kodu sezon boyunca hızla, etkinlikte ise daha da hızlı değişir. Git ile [[concept:version-control|sürüm kontrolü]] kaydedilen her sürümü tutar; böylece neyin değiştiğini görebilir ve çalışan koda geri dönebilirsin. Bu FRC'ye özgü değil, genel bir yazılım pratiğidir; ama WPILib dokümanında robot projeleri için bir Git girişi de vardır.\n\n- `git status` hangi dosyaların değiştiğini, `git diff` tam olarak hangi satırların değiştiğini gösterir.\n- `git add <dosya>` bir değişikliği hazırlar (stage): \"bir sonraki commit'e tam olarak bu içeriği koy\".\n- `git commit -m \"mesaj\"` hazırlanan değişiklikleri bir **commit** olarak kaydeder; yazarı, zamanı ve mesajı olan bir anlık görüntü. Mesajda nedenini yaz: \"fix\" değil, \"Sıkışmaları önlemek için intake hızını 0.6'ya düşür\".\n- `git push` commit'leri uzak bir depoya (örneğin GitHub) gönderir; bir dizüstü bozulursa bu aynı zamanda yedeğindir.\n\n`.gitignore` dosyası Git'in takip etmemesi gerekenleri listeler. VS Code eklentisiyle oluşturulan WPILib projeleri, derleme çıktısını (`/build/`, `.gradle`) ve `simgui.json`, `logs/` gibi simülasyon dosyalarını zaten yok sayan bir `.gitignore` ile gelir. WPILib dokümanı takımları bu dosyayı değiştirmemeleri konusunda uyarır; değiştirmek çevrimdışı deploy'u bozabilir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "tags-not-pushed",
+        "type": "true-false",
+        "prompt": {
+          "en": "After `git tag -a week2-v1 -m \"...\"`, a plain `git push` also sends the tag to the remote.",
+          "tr": "`git tag -a week2-v1 -m \"...\"` komutundan sonra düz bir `git push` tag'i de uzak depoya gönderir."
+        },
+        "explanation": {
+          "en": "False. Pro Git: by default `git push` does not transfer tags. Push it explicitly with `git push origin week2-v1` (or all tags with `git push origin --tags`). Otherwise a teammate's laptop will not have the tag at the event.",
+          "tr": "Yanlış. Pro Git'e göre `git push` varsayılan olarak tag'leri göndermez. Tag'i açıkça `git push origin week2-v1` ile (ya da hepsini `git push origin --tags` ile) gönder. Yoksa etkinlikte bir takım arkadaşının bilgisayarında o tag olmaz."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "git-commands",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each Git command to what it does.",
+          "tr": "Her Git komutunu yaptığı işle eşleştir."
+        },
+        "explanation": {
+          "en": "`add` stages, `commit` records, `switch -c` creates and switches to a branch, `merge` brings another branch in, `tag -a` names a commit permanently and `revert` adds a new commit that undoes an earlier one.",
+          "tr": "`add` hazırlar, `commit` kaydeder, `switch -c` bir branch oluşturup ona geçer, `merge` başka bir branch'i getirir, `tag -a` bir commit'e kalıcı ad verir, `revert` ise önceki bir commit'i geri alan yeni bir commit ekler."
+        },
+        "pairs": [
+          {
+            "id": "add",
+            "left": {
+              "en": "`git add Intake.java`",
+              "tr": "`git add Intake.java`"
+            },
+            "right": {
+              "en": "Stage this file's current content for the next commit",
+              "tr": "Bu dosyanın şu anki içeriğini bir sonraki commit için hazırla"
+            }
+          },
+          {
+            "id": "commit",
+            "left": {
+              "en": "`git commit -m \"...\"`",
+              "tr": "`git commit -m \"...\"`"
+            },
+            "right": {
+              "en": "Record the staged changes as a snapshot with a message",
+              "tr": "Hazırlanan değişiklikleri mesajlı bir anlık görüntü olarak kaydet"
+            }
+          },
+          {
+            "id": "switch",
+            "left": {
+              "en": "`git switch -c auto-tuning`",
+              "tr": "`git switch -c auto-tuning`"
+            },
+            "right": {
+              "en": "Create a new branch and switch to it",
+              "tr": "Yeni bir branch oluştur ve ona geç"
+            }
+          },
+          {
+            "id": "merge",
+            "left": {
+              "en": "`git merge auto-tuning`",
+              "tr": "`git merge auto-tuning`"
+            },
+            "right": {
+              "en": "Bring another branch's commits into the current branch",
+              "tr": "Başka bir branch'in commit'lerini mevcut branch'e getir"
+            }
+          },
+          {
+            "id": "tag",
+            "left": {
+              "en": "`git tag -a week2-v1 -m \"...\"`",
+              "tr": "`git tag -a week2-v1 -m \"...\"`"
+            },
+            "right": {
+              "en": "Permanently name the current commit, with tagger and date",
+              "tr": "Mevcut commit'e etiketleyen ve tarihle kalıcı bir ad ver"
+            }
+          },
+          {
+            "id": "revert",
+            "left": {
+              "en": "`git revert a1b2c3d`",
+              "tr": "`git revert a1b2c3d`"
+            },
+            "right": {
+              "en": "Add a new commit that undoes an earlier commit",
+              "tr": "Önceki bir commit'i geri alan yeni bir commit ekle"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "ignore-build",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "`git status` in a robot project lists these untracked items. Which one should **not** be committed?",
+          "tr": "Bir robot projesinde `git status` şu takip edilmeyen öğeleri listeliyor. Hangisi commit'**lenmemeli**?"
+        },
+        "explanation": {
+          "en": "`build/` is output that Gradle regenerates on every build. Committing it bloats the repository and causes pointless conflicts; the WPILib project's `.gitignore` already ignores it. Source files, the new subsystem and vendor dependency files are part of the project and belong in Git.",
+          "tr": "`build/`, Gradle'ın her derlemede yeniden ürettiği çıktıdır. Onu commit'lemek depoyu şişirir ve gereksiz çakışmalara yol açar; WPILib projesinin `.gitignore` dosyası onu zaten yok sayar. Kaynak dosyalar, yeni subsystem ve vendor bağımlılık dosyaları projenin parçasıdır ve Git'e aittir."
+        },
+        "options": [
+          {
+            "id": "build",
+            "text": {
+              "en": "`build/` (compiled output)",
+              "tr": "`build/` (derleme çıktısı)"
+            }
+          },
+          {
+            "id": "subsystem",
+            "text": {
+              "en": "`src/main/java/frc/robot/subsystems/Climber.java`",
+              "tr": "`src/main/java/frc/robot/subsystems/Climber.java`"
+            },
+            "feedback": {
+              "en": "This is source code: exactly what version control is for.",
+              "tr": "Bu kaynak koddur: sürüm kontrolü tam olarak bunun içindir."
+            }
+          },
+          {
+            "id": "vendordeps",
+            "text": {
+              "en": "A new JSON file in `vendordeps/`",
+              "tr": "`vendordeps/` içinde yeni bir JSON dosyası"
+            },
+            "feedback": {
+              "en": "Vendor dependency files tell the build which libraries to use; without them a teammate's checkout will not build.",
+              "tr": "Vendor bağımlılık dosyaları derlemeye hangi kütüphaneleri kullanacağını söyler; onlar olmadan takım arkadaşının kopyası derlenmez."
+            }
+          },
+          {
+            "id": "constants",
+            "text": {
+              "en": "Changes to `Constants.java`",
+              "tr": "`Constants.java` üzerindeki değişiklikler"
+            },
+            "feedback": {
+              "en": "Constants are source code; a changed CAN ID that is not committed is lost or differs between laptops.",
+              "tr": "Sabitler kaynak koddur; commit'lenmeyen bir CAN ID değişikliği kaybolur ya da bilgisayarlar arasında farklı kalır."
+            }
+          }
+        ],
+        "correct": [
+          "build"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "A [[concept:git-branch|branch]] is a separate line of commits. The WPILib docs note that branches are mainly used to separate development and stable code. A common team setup (general practice):\n\n- `main` always holds code that has been tested on the robot.\n- New work happens on its own branch: `git switch -c auto-two-piece` (or `git checkout -b auto-two-piece`).\n- When it works on the robot, `git switch main` and `git merge auto-two-piece`. If both branches changed the same lines, Git stops with a **merge conflict**: edit the file, `git add` it and commit.\n\nBefore an event, **tag** the exact code you take: `git tag -a week2-v1 -m \"...\"`. Pro Git recommends annotated tags (`-a`), which store who tagged and when. Push the tag explicitly. Checking out a tag gives a \"detached HEAD\": fine for building and deploying, but create a branch before you commit there.",
+        "tr": "[[concept:git-branch|Branch]], ayrı bir commit dizisidir. WPILib dokümanı, branch'lerin çoğunlukla geliştirme ve kararlı kodu ayırmak için kullanıldığını belirtir. Yaygın bir takım düzeni (genel pratik):\n\n- `main` her zaman robotta test edilmiş kodu tutar.\n- Yeni iş kendi branch'inde yapılır: `git switch -c auto-two-piece` (ya da `git checkout -b auto-two-piece`).\n- Robotta çalışınca `git switch main` ve `git merge auto-two-piece`. İki branch aynı satırları değiştirdiyse Git bir **merge conflict** ile durur: dosyayı düzenle, `git add` yap ve commit'le.\n\nEtkinlikten önce götürdüğün kodu tam olarak **etiketle** (tag): `git tag -a week2-v1 -m \"...\"`. Pro Git, kimin ve ne zaman etiketlediğini saklayan annotated tag'leri (`-a`) önerir. Tag'i açıkça push'la. Bir tag'e checkout yapmak \"detached HEAD\" durumu verir: derleyip deploy etmek için sorun yok, ama orada commit'lemeden önce bir branch oluştur."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pre-event-workflow",
+        "type": "code-ordering",
+        "prompt": {
+          "en": "The two-piece auto works on the robot on its branch. Put the commands in order to make it the tagged code for this weekend's event and share it with the team.",
+          "tr": "İki parçalı otonom kendi branch'inde robotta çalışıyor. Onu bu hafta sonunki etkinliğin etiketli kodu yapmak ve takımla paylaşmak için komutları sıraya koy."
+        },
+        "explanation": {
+          "en": "Switch to `main`, merge the feature, build the merged result to make sure it still compiles, then tag that exact commit and push both the branch and the tag (tags are not pushed by default).",
+          "tr": "`main`'e geç, özelliği merge et, birleşmiş sonucun hâlâ derlendiğinden emin olmak için derle, sonra tam o commit'i etiketle ve hem branch'i hem tag'i push'la (tag'ler varsayılan olarak gönderilmez)."
+        },
+        "hint": {
+          "en": "Tag the code you have actually built, after the merge.",
+          "tr": "Merge'den sonra, gerçekten derlediğin kodu etiketle."
+        },
+        "lines": [
+          "git switch main",
+          "git merge auto-two-piece",
+          "./gradlew build",
+          "git tag -a week2-v1 -m \"Code for Week 2 event\"",
+          "git push origin main week2-v1"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "When something breaks at an event, Git turns \"what did we change?\" into a command:\n\n- `git diff week2-v1 HEAD` lists every change since the tagged code.\n- `git switch --detach week2-v1` (or `git checkout week2-v1`) gets the tagged code back so you can deploy it right away.\n- `git revert <commit>` undoes one bad commit by adding a **new** commit, so the history (and your teammates' copies) stay intact. `git reset --hard` instead throws away work and should not be used to \"undo\" commits others already have.",
+        "tr": "Etkinlikte bir şey bozulduğunda Git, \"ne değiştirdik?\" sorusunu bir komuta çevirir:\n\n- `git diff week2-v1 HEAD`, etiketli koddan bu yana her değişikliği listeler.\n- `git switch --detach week2-v1` (ya da `git checkout week2-v1`) etiketli kodu geri getirir; hemen deploy edebilirsin.\n- `git revert <commit>` hatalı bir commit'i **yeni** bir commit ekleyerek geri alır; böylece geçmiş (ve takım arkadaşlarının kopyaları) bozulmaz. `git reset --hard` ise işi çöpe atar; başkalarında da olan commit'leri \"geri almak\" için kullanılmamalıdır."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "event-regression",
+        "type": "scenario",
+        "prompt": {
+          "en": "Saturday at a district event. After lunch you deployed three new commits from `main`: an intake speed change, an edited auto path and new LED colors. In the next match the autonomous drives into the wall. Yesterday the code tagged `day1-good` ran autonomous perfectly. Your next match is in 25 minutes.",
+          "tr": "Bir district etkinliğinde cumartesi. Öğle yemeğinden sonra `main`'den üç yeni commit deploy ettin: intake hızı değişikliği, düzenlenmiş bir otonom yolu ve yeni LED renkleri. Sonraki maçta otonom robotu duvara sürüyor. Dün `day1-good` etiketli kod otonomu kusursuz çalıştırmıştı. Bir sonraki maçına 25 dakika var."
+        },
+        "explanation": {
+          "en": "Get back to known-good code first, then find the cause calmly: a tag gives you the exact working version, `git diff` shows what changed since, and `git revert` removes only the bad commit while keeping history and the other changes.",
+          "tr": "Önce bilinen iyi koda dön, sonra sebebi sakince bul: tag sana tam çalışan sürümü verir, `git diff` o zamandan beri neyin değiştiğini gösterir, `git revert` ise geçmişi ve diğer değişiklikleri koruyarak yalnızca hatalı commit'i kaldırır."
+        },
+        "start": "before-match",
+        "nodes": [
+          {
+            "id": "before-match",
+            "text": {
+              "en": "What do you do before the next match?",
+              "tr": "Sonraki maçtan önce ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "deploy-tag",
+                "text": {
+                  "en": "Check out `day1-good`, build and deploy it, and check the auto selection on the dashboard",
+                  "tr": "`day1-good`'a checkout yap, derleyip deploy et ve dashboard'da otonom seçimini kontrol et"
+                },
+                "next": "after-match"
+              },
+              {
+                "id": "tweak",
+                "text": {
+                  "en": "Keep the new code and change numbers in the auto path by guessing in the pit",
+                  "tr": "Yeni kodu tut ve pit'te tahminle otonom yolundaki sayıları değiştir"
+                },
+                "next": "tweak-fail"
+              },
+              {
+                "id": "reset",
+                "text": {
+                  "en": "Run `git reset --hard day1-good` on `main` and force-push it",
+                  "tr": "`main` üzerinde `git reset --hard day1-good` çalıştır ve force-push yap"
+                },
+                "next": "reset-fail"
+              }
+            ]
+          },
+          {
+            "id": "after-match",
+            "text": {
+              "en": "The tagged code runs autonomous correctly. Between matches, how do you find and remove the cause?",
+              "tr": "Etiketli kod otonomu doğru çalıştırıyor. Maçlar arasında sebebi nasıl bulup kaldırırsın?"
+            },
+            "choices": [
+              {
+                "id": "diff-revert",
+                "text": {
+                  "en": "Run `git diff day1-good main`, spot the auto path edit, `git revert` that commit on `main`, check it in simulation and on the practice field, then deploy",
+                  "tr": "`git diff day1-good main` çalıştır, otonom yolu düzenlemesini bul, `main` üzerinde o commit'i `git revert` et, simülasyonda ve antrenman sahasında dene, sonra deploy et"
+                },
+                "next": "success"
+              },
+              {
+                "id": "rewrite",
+                "text": {
+                  "en": "Delete the three commits' files and rewrite the changes from memory",
+                  "tr": "Üç commit'in dosyalarını silip değişiklikleri ezberden yeniden yaz"
+                },
+                "next": "rewrite-fail"
+              }
+            ]
+          },
+          {
+            "id": "success",
+            "outcome": "success",
+            "text": {
+              "en": "You played the next match on proven code, then removed only the faulty commit. The intake and LED changes stay, history shows exactly what was undone and why, and every teammate's copy still matches `main`.",
+              "tr": "Sonraki maçı kanıtlanmış kodla oynadın, sonra yalnızca hatalı commit'i kaldırdın. Intake ve LED değişiklikleri kaldı; geçmiş neyin neden geri alındığını tam olarak gösteriyor ve her takım arkadaşının kopyası hâlâ `main` ile uyuşuyor."
+            }
+          },
+          {
+            "id": "tweak-fail",
+            "outcome": "failure",
+            "text": {
+              "en": "Autonomous cannot be tested in the pit, so the next match runs an untested guess. Without comparing against `day1-good` you do not even know whether the path edit is the cause.",
+              "tr": "Otonom pit'te test edilemez; sonraki maç test edilmemiş bir tahminle oynanır. `day1-good` ile karşılaştırmadan sorunun yol düzenlemesi olup olmadığını bile bilmiyorsun."
+            }
+          },
+          {
+            "id": "reset-fail",
+            "outcome": "failure",
+            "text": {
+              "en": "The robot gets working code, but the three commits vanish from `main`, including the good intake and LED changes, and teammates who already pulled them now have a `main` that no longer matches the remote. `git revert` would have undone the change without rewriting shared history.",
+              "tr": "Robot çalışan koda kavuşur ama üç commit, iyi olan intake ve LED değişiklikleri dahil `main`'den kaybolur; onları zaten çekmiş takım arkadaşlarının `main`'i artık uzak depoyla uyuşmaz. `git revert` paylaşılan geçmişi yeniden yazmadan değişikliği geri alırdı."
+            }
+          },
+          {
+            "id": "rewrite-fail",
+            "outcome": "failure",
+            "text": {
+              "en": "Rewriting from memory under time pressure easily reintroduces the bug or adds new ones, and the history no longer shows what was wrong. Git already has the exact difference.",
+              "tr": "Zaman baskısı altında ezberden yeniden yazmak hatayı kolayca geri getirir ya da yenilerini ekler; geçmiş de neyin yanlış olduğunu artık göstermez. Git tam farkı zaten biliyor."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

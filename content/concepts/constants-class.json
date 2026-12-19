@@ -1,0 +1,49 @@
+{
+  "slug": "constants-class",
+  "track": "software",
+  "title": {
+    "en": "`Constants` class",
+    "tr": "`Constants` sınıfı"
+  },
+  "summary": {
+    "en": "One class that holds the robot-wide fixed values (ports, CAN IDs, speeds, gear ratios) as `public static final` fields, grouped in nested classes per subsystem.",
+    "tr": "Robot genelindeki sabit değerleri (portlar, CAN ID'leri, hızlar, dişli oranları) `public static final` alanlar olarak tutan, subsystem'lere göre iç içe sınıflara ayrılmış tek bir sınıf."
+  },
+  "detail": {
+    "en": "The WPILib 2026 Command Robot template ships a `Constants.java`. Its comment says it is for robot-wide numerical or boolean constants and that nothing functional belongs in it.\n\nThe WPILib docs recommend splitting it into nested (inner) classes per subsystem or robot mode, for example `DriveConstants` and `OperatorConstants`. Fields are `public static final`, so they belong to the class, cannot be reassigned and are read as `DriveConstants.kLeftLeaderId`. A static import (`import static ...Constants.DriveConstants.*;`) shortens this to `kLeftLeaderId`.\n\nWPILib examples name constants with a `k` prefix (`kDriverControllerPort`); the general Java convention is UPPER_CASE (`DRIVER_CONTROLLER_PORT`). Pick one style for the whole project.",
+    "tr": "WPILib 2026 Command Robot şablonu bir `Constants.java` ile gelir. Yorum satırı, sınıfın robot genelindeki sayısal veya boolean sabitler için olduğunu ve içine işlevsel kod konmaması gerektiğini söyler.\n\nWPILib dokümanı bu sınıfı subsystem'lere ya da robot modlarına göre iç içe (inner) sınıflara bölmeyi önerir; örneğin `DriveConstants` ve `OperatorConstants`. Alanlar `public static final` olur: sınıfa aittir, yeniden atanamaz ve `DriveConstants.kLeftLeaderId` diye okunur. Static import (`import static ...Constants.DriveConstants.*;`) bunu `kLeftLeaderId`'ye kısaltır.\n\nWPILib örnekleri sabitleri `k` önekiyle adlandırır (`kDriverControllerPort`); genel Java alışkanlığı ise BÜYÜK_HARF'tir (`DRIVER_CONTROLLER_PORT`). Bütün proje için tek bir stil seç."
+  },
+  "usage": {
+    "en": "Every port, CAN ID, gear ratio, speed limit and tuning gain goes into `Constants` the moment you type it. When the mechanical team changes a wheel or rewires a motor controller, one edit updates every place that uses the value, and duplicate CAN IDs are easy to spot in one list.",
+    "tr": "Her port, CAN ID, dişli oranı, hız sınırı ve ayar katsayısı yazıldığı anda `Constants`'a gider. Mekanik ekip tekerleği değiştirdiğinde ya da bir motor sürücüyü yeniden bağladığında tek bir düzenleme değeri kullanan her yeri günceller; aynı CAN ID'nin iki kez kullanılması da tek listede kolayca görülür."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Constants grouped per subsystem (WPILib 2026 style).",
+        "tr": "Subsystem'lere göre gruplanmış sabitler (WPILib 2026 stili)."
+      },
+      "code": "public final class Constants {\n  public static class DriveConstants {\n    public static final int kLeftLeaderId = 1;\n    public static final int kRightLeaderId = 3;\n  }\n\n  public static class OperatorConstants {\n    public static final int kDriverControllerPort = 0;\n  }\n}"
+    }
+  ],
+  "related": [
+    "final-constant",
+    "can-id",
+    "units-library",
+    "robot-container"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/structuring-command-based-project.html",
+      "title": "Structuring a Command-Based Robot Project",
+      "version": "WPILib 2026 (docs.wpilib.org stable)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/templates/commandbased/Constants.java",
+      "title": "Command Robot template – Constants.java",
+      "version": "WPILib v2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

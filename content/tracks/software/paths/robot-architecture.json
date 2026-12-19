@@ -1,0 +1,97 @@
+{
+  "slug": "robot-architecture",
+  "title": {
+    "en": "Robot Architecture",
+    "tr": "Robot Mimarisi"
+  },
+  "description": {
+    "en": "Organize robot code so it is easy to change, test without a robot, debug after a match and keep safe with version control.",
+    "tr": "Robot kodunu kolay değiştirilecek, robot olmadan test edilecek, maçtan sonra hata ayıklanacak ve sürüm kontrolüyle güvende tutulacak şekilde düzenle."
+  },
+  "requires": [
+    "command-based-programming"
+  ],
+  "stages": [
+    {
+      "slug": "code-organization",
+      "title": {
+        "en": "Code Organization",
+        "tr": "Kod Düzeni"
+      },
+      "description": {
+        "en": "Constants, units and how RobotContainer wires the robot together.",
+        "tr": "Sabitler, birimler ve RobotContainer'ın robotu nasıl bir araya getirdiği."
+      },
+      "lessons": [
+        {
+          "slug": "constants-and-units",
+          "title": {
+            "en": "Constants and Units",
+            "tr": "Sabitler ve Birimler"
+          },
+          "description": {
+            "en": "Replace magic numbers with constants and unit-safe measures.",
+            "tr": "Sihirli sayıları sabitlerle ve birim güvenli ölçülerle değiştir."
+          }
+        },
+        {
+          "slug": "robot-container-wiring",
+          "title": {
+            "en": "Wiring the RobotContainer",
+            "tr": "RobotContainer'ı Kurmak"
+          },
+          "description": {
+            "en": "Create subsystems once and pass them to commands.",
+            "tr": "Subsystem'leri bir kez oluştur ve command'lara aktar."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "reliability",
+      "title": {
+        "en": "Reliability",
+        "tr": "Güvenilirlik"
+      },
+      "description": {
+        "en": "Simulate, log and version your code so problems are found early and fixed fast.",
+        "tr": "Sorunlar erken bulunsun ve hızlı düzeltilsin diye kodunu simüle et, logla ve sürümle."
+      },
+      "lessons": [
+        {
+          "slug": "robot-simulation",
+          "title": {
+            "en": "Robot Simulation",
+            "tr": "Robot Simülasyonu"
+          },
+          "description": {
+            "en": "Run robot code on your computer with physics models.",
+            "tr": "Robot kodunu fizik modelleriyle bilgisayarında çalıştır."
+          }
+        },
+        {
+          "slug": "logging-and-replay",
+          "title": {
+            "en": "Logging and Replay",
+            "tr": "Loglama ve Replay"
+          },
+          "description": {
+            "en": "Record what happened in a match and review it afterwards.",
+            "tr": "Maçta olanları kaydet ve sonradan incele."
+          }
+        },
+        {
+          "slug": "version-control",
+          "title": {
+            "en": "Version Control",
+            "tr": "Sürüm Kontrolü"
+          },
+          "description": {
+            "en": "Use Git branches and tags to keep competition code safe.",
+            "tr": "Yarışma kodunu güvende tutmak için Git branch ve tag'lerini kullan."
+          }
+        }
+      ]
+    }
+  ]
+}
