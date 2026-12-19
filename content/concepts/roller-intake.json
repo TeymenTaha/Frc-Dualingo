@@ -1,0 +1,48 @@
+{
+  "slug": "roller-intake",
+  "track": "mechanical",
+  "title": {
+    "en": "Roller intake",
+    "tr": "Silindirli intake (roller intake)"
+  },
+  "summary": {
+    "en": "An intake that grabs game pieces with spinning rollers or wheels that squeeze the piece and pull it into the robot.",
+    "tr": "Oyun parçasını sıkıştırıp robotun içine çeken, dönen silindirler ya da tekerlerle çalışan intake."
+  },
+  "detail": {
+    "en": "FIRST describes the goal of an intake as \"touch it, own it\". A roller intake uses rotating tubes (aluminum or polycarbonate, sometimes with grip material) or wheels on 1/2\" hex shafts. The gap between the rollers, or between a roller and a fixed surface, is set a little smaller than the game piece, so the rollers press on it: this squeeze is called compression.\n\nRoller claws can also run in reverse to place or launch a piece. Intakes are often mounted on an arm that deploys over the bumper and retracts inside the frame perimeter when not in use.",
+    "tr": "FIRST, intake'in amacını \"dokunduğun an senindir\" (touch it, own it) diye özetler. Silindirli intake, dönen borular (alüminyum ya da polikarbonat, bazen kavrama malzemesiyle kaplı) veya 1/2\" hex millere takılı tekerler kullanır. Silindirler arasındaki ya da silindirle sabit bir yüzey arasındaki boşluk oyun parçasından biraz küçük bırakılır; böylece silindirler parçaya bastırır. Bu sıkıştırmaya compression denir.\n\nRoller claw'lar ters yönde çalıştırılarak parçayı bırakabilir ya da fırlatabilir. Intake'ler çoğu zaman bumper'ın üzerinden açılan ve kullanılmadığında şasi çevresinin içine geri çekilen bir kola takılır."
+  },
+  "usage": {
+    "en": "Prototype the roller gap and roller surface early with the real game piece: a few millimeters of compression decide whether the piece is pulled in or slips. Check that the piece stays secure when the robot turns fast or takes a hit.",
+    "tr": "Silindir boşluğunu ve yüzeyini erkenden gerçek oyun parçasıyla prototiple: birkaç milimetrelik sıkıştırma, parçanın içeri çekilmesiyle kayması arasındaki farkı belirler. Robot hızlı dönerken ya da darbe aldığında parçanın yerinde kaldığını kontrol et."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A 5.91\" ball (2026 FUEL) between two rollers whose surfaces are 5.5\" apart is compressed by 0.41\".",
+        "tr": "5,91\" bir top (2026 FUEL), yüzeyleri arasında 5,5\" olan iki silindir arasında 0,41\" sıkıştırılır."
+      }
+    }
+  ],
+  "related": [
+    "compliant-wheel",
+    "hex-shaft",
+    "polycarbonate",
+    "frame-perimeter",
+    "bumper"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/lms/frc-guided-experience/m2/l2-game-piece-intakes-pdf.pdf?hsLang=en",
+      "title": "Scoring Element Intakes – FIRST Robotics Competition Guided Experience (FIRST)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, sections 5.8 TOWER, 5.10 FUEL, 6.5 Scoring",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

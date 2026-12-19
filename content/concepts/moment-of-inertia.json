@@ -1,0 +1,44 @@
+{
+  "slug": "moment-of-inertia",
+  "track": "mechanical",
+  "title": {
+    "en": "Moment of inertia",
+    "tr": "Eylemsizlik momenti (moment of inertia)"
+  },
+  "summary": {
+    "en": "Rotational inertia: how hard it is to change how fast something spins. It grows with mass and with the square of the distance from the axis.",
+    "tr": "Dönme ataleti: bir cismin dönme hızını değiştirmenin ne kadar zor olduğu. Kütleyle ve eksene olan uzaklığın karesiyle artar."
+  },
+  "detail": {
+    "en": "Moment of inertia (I) is the rotational version of mass. It is always measured about an axis. For a small mass m at distance r from the axis, I = m · r²; a body's I is the sum over all its mass.\n\nSo mass far from the axis counts much more than mass near it: the same mass moved to twice the radius has four times the inertia. For a fixed shape, doubling the mass doubles I.",
+    "tr": "Eylemsizlik momenti (I), kütlenin dönme hareketindeki karşılığıdır ve her zaman bir eksene göre ölçülür. Eksenden r uzaklıktaki küçük bir m kütlesi için I = m · r²'dir; bir cismin I değeri tüm kütlesinin toplamıdır.\n\nBu yüzden eksenden uzaktaki kütle, yakındaki kütleden çok daha fazla etki eder: aynı kütle iki kat yarıçapa taşınırsa atalet dört kat olur. Şekil aynı kalırken kütleyi iki katına çıkarmak I'yı iki katına çıkarır."
+  },
+  "usage": {
+    "en": "Flywheels put their mass near the rim to get a lot of inertia for little weight. Arms are the opposite case: a heavy part at the end of an arm makes it slow to start and stop.",
+    "tr": "Volanlar, az ağırlıkla çok atalet elde etmek için kütlelerini kenara yakın koyar. Kollar ise tersidir: kolun ucundaki ağır bir parça kolun harekete geçmesini ve durmasını yavaşlatır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "1 kg at 5 cm from the axis: I = 1 · 0.05² = 0.0025 kg·m². The same 1 kg at 10 cm: 0.01 kg·m², four times more.",
+        "tr": "Eksenden 5 cm uzaktaki 1 kg: I = 1 · 0,05² = 0,0025 kg·m². Aynı 1 kg 10 cm'de: 0,01 kg·m², yani dört kat."
+      }
+    }
+  ],
+  "related": [
+    "flywheel",
+    "torque"
+  ],
+  "sources": [
+    {
+      "url": "http://hyperphysics.gsu.edu/hbase/mi.html",
+      "title": "Moment of Inertia – HyperPhysics, Georgia State University (general physics)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "http://hyperphysics.gsu.edu/hbase/rke.html",
+      "title": "Rotational Kinetic Energy – HyperPhysics, Georgia State University (general physics)",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "slug": "hard-stop",
+  "track": "mechanical",
+  "title": {
+    "en": "Hard stop",
+    "tr": "Mekanik durdurucu (hard stop)"
+  },
+  "summary": {
+    "en": "A physical stop that ends a mechanism's travel at a fixed position, so it cannot over-travel and always has a known zero.",
+    "tr": "Bir mekanizmanın hareketini sabit bir konumda bitiren fiziksel engel; mekanizmanın fazla gitmesini önler ve her zaman bilinen bir sıfır noktası sağlar."
+  },
+  "detail": {
+    "en": "FRCDesign: mechanical hard stops are the simplest and most important thing to include. They give a consistent zero position and a defined travel limit; an upper hard stop keeps an elevator from over-extending.\n\nHard stops wear and can break. Soft stops (for example TPU or foam) soften the impact at some cost to consistency. Non-mechanical stops, such as a Hall effect sensor and magnet, do not wear and can give a zeroing reference.",
+    "tr": "FRCDesign: mekanik durdurucular bir tasarıma eklenecek en basit ve en önemli şeydir. Tutarlı bir sıfır konumu ve tanımlı bir hareket sınırı sağlar; üst durdurucu, asansörün fazla uzamasını önler.\n\nDurdurucular aşınır ve kırılabilir. Yumuşak durdurucular (örneğin TPU ya da köpük) darbeyi azaltır ama tutarlılıktan biraz kaybettirir. Hall etkili sensör ve mıknatıs gibi mekanik olmayan durdurucular aşınmaz ve sıfırlama referansı verebilir."
+  },
+  "usage": {
+    "en": "Put hard stops at both ends of every arm and elevator, and make them strong enough to take a full-speed hit. Software limits are useful, but they do not help if the encoder slips or the code has a bug.",
+    "tr": "Her kolun ve asansörün iki ucuna durdurucu koy ve tam hızda bir çarpmaya dayanacak kadar sağlam yap. Yazılım sınırları faydalıdır ama enkoder kayarsa ya da kodda hata varsa işe yaramaz."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "An arm resting on a bolt-on block at its stowed position starts every match at the same angle.",
+        "tr": "Kapalı konumunda cıvatalı bir bloğa dayanan bir kol, her maça aynı açıdan başlar."
+      }
+    }
+  ],
+  "related": [
+    "gravity-torque",
+    "cascade-elevator",
+    "continuous-elevator",
+    "limit-switch"
+  ],
+  "sources": [
+    {
+      "url": "https://frcdesign.org/design-handbook/design-writeups/designing-for-controllability/",
+      "title": "Designing for Controllability – FRCDesign.org Design Handbook (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

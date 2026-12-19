@@ -1,0 +1,45 @@
+{
+  "slug": "compliant-wheel",
+  "track": "mechanical",
+  "title": {
+    "en": "Compliant wheel",
+    "tr": "Esnek teker (compliant wheel)"
+  },
+  "summary": {
+    "en": "A soft, flexible wheel used in intakes and launchers; it deforms around the game piece to grip it.",
+    "tr": "Intake ve atıcılarda kullanılan yumuşak, esnek teker; oyun parçasının etrafında şekil değiştirerek onu kavrar."
+  },
+  "detail": {
+    "en": "Compliant wheels give grip and come in several hardnesses, given as a durometer value such as 45A or 60A. FIRST: the lower the durometer, the squishier the wheel.\n\nFIRST's rule of thumb for launchers also applies to intakes: for a hard game piece, use compliant (or pneumatic) wheels; for a soft, squishable piece, harder wheels can work.",
+    "tr": "Esnek tekerler kavrama sağlar ve farklı sertliklerde gelir; sertlik 45A ya da 60A gibi bir durometre değeriyle verilir. FIRST: durometre değeri ne kadar düşükse teker o kadar yumuşaktır.\n\nFIRST'ün atıcılar için verdiği pratik kural intake'ler için de geçerlidir: sert bir oyun parçasında esnek (ya da havalı) tekerler, yumuşak ve sıkışabilen bir parçada daha sert tekerler kullanılabilir."
+  },
+  "usage": {
+    "en": "Side-to-side roller claws for box-shaped pieces often use compliant wheels. Teams usually test two or three durometers on a prototype before choosing.",
+    "tr": "Kutu biçimli parçalar için iki yandan kavrayan roller claw'lar çoğunlukla esnek teker kullanır. Takımlar genellikle seçim yapmadan önce prototip üzerinde iki üç farklı sertliği dener."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A 35A wheel is softer than a 60A wheel of the same size.",
+        "tr": "Aynı boyuttaki 35A bir teker, 60A bir tekerden daha yumuşaktır."
+      }
+    }
+  ],
+  "related": [
+    "roller-intake",
+    "flywheel",
+    "hex-shaft"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/lms/frc-guided-experience/m2/l2-game-piece-intakes-pdf.pdf?hsLang=en",
+      "title": "Scoring Element Intakes – FIRST Robotics Competition Guided Experience (FIRST)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/lms/frc-guided-experience/m2/l3-launchers-placers-pdf.pdf?hsLang=en",
+      "title": "Launchers and Placers – FIRST Robotics Competition Guided Experience (FIRST)",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

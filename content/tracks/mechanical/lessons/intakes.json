@@ -1,0 +1,517 @@
+{
+  "slug": "intakes",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/lms/frc-guided-experience/m2/l2-game-piece-intakes-pdf.pdf?hsLang=en",
+      "title": "Scoring Element Intakes – FIRST Robotics Competition Guided Experience (FIRST)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/lms/frc-guided-experience/m2/l3-launchers-placers-pdf.pdf?hsLang=en",
+      "title": "Launchers and Placers – FIRST Robotics Competition Guided Experience (FIRST)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/design-101.pdf?hsLang=en",
+      "title": "Design 101 – The Compass Alliance with FIRST (spring power, materials)",
+      "version": "Revision 1.0, Dec 2019",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.1 (R105, R106 extension limits)",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, sections 5.8 TOWER, 5.10 FUEL, 6.5 Scoring",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "FIRST sums up the goal of an intake as **\"touch it, own it\"**: as soon as the robot touches a game piece, the piece should be under control.\n\nThe most common type is the **[[concept:roller-intake|roller intake]]**: spinning rollers (aluminum or polycarbonate tubes, sometimes with grip material) or wheels on 1/2\" [[concept:hex-shaft|hex shafts]]. The gap between two rollers, or between a roller and a fixed plate, is set a little **smaller** than the game piece, so the rollers squeeze it. This squeeze is called **compression**: too little and the piece slips, too much and the rollers stall or damage the piece (general practice; test with real pieces).\n\nThe roller surface matters too. **[[concept:compliant-wheel|Compliant wheels]]** come in different durometers; FIRST: the lower the durometer, the squishier the wheel. For hard game pieces, use compliant wheels; for soft pieces, harder wheels can work. Mecanum or omni wheels can center a piece, and star-shaped wheels sweep pieces in.",
+        "tr": "FIRST, intake'in amacını **\"dokunduğun an senindir\"** (touch it, own it) diye özetler: robot oyun parçasına dokunduğu anda parça kontrol altında olmalıdır.\n\nEn yaygın tür **[[concept:roller-intake|silindirli intake]]**'tir: dönen silindirler (alüminyum ya da polikarbonat borular, bazen kavrama malzemesiyle kaplı) veya 1/2\" [[concept:hex-shaft|hex millere]] takılı tekerler. İki silindir arasındaki ya da bir silindirle sabit bir plaka arasındaki boşluk, oyun parçasından biraz **küçük** bırakılır; böylece silindirler parçayı sıkıştırır. Buna **sıkıştırma (compression)** denir: az olursa parça kayar, fazla olursa silindirler durur ya da parçaya zarar verir (genel uygulama; gerçek parçalarla test et).\n\nSilindir yüzeyi de önemlidir. **[[concept:compliant-wheel|Esnek tekerler]]** farklı durometre değerlerinde gelir; FIRST: durometre ne kadar düşükse teker o kadar yumuşaktır. Sert oyun parçalarında esnek tekerler, yumuşak parçalarda daha sert tekerler kullanılabilir. Mecanum ya da omni tekerler parçayı ortalayabilir, yıldız biçimli tekerler parçaları içeri süpürür."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "find-roller",
+        "type": "hotspot",
+        "prompt": {
+          "en": "This robot has deployed its intake. Tap the part that grips the game piece and pulls it in.",
+          "tr": "Bu robot intake'ini açmış. Oyun parçasını kavrayıp içeri çeken parçaya dokun."
+        },
+        "hint": {
+          "en": "Which part actually touches the ball?",
+          "tr": "Topa gerçekten hangi parça dokunuyor?"
+        },
+        "explanation": {
+          "en": "The roller at the end of the arm touches the ball first and pulls it in. The pivot only swings the arm down and up; the bumper and the wheels are not part of the intake.",
+          "tr": "Kolun ucundaki silindir topa ilk dokunan ve onu içeri çeken parçadır. Pivot yalnızca kolu indirip kaldırır; bumper ve tekerler intake'in parçası değildir."
+        },
+        "diagram": {
+          "width": 460,
+          "height": 260,
+          "description": {
+            "en": "Side view of a robot with a deployed over-the-bumper intake: a frame with two wheels, a bumper on each end, a pivot on top of the frame near the front, an arm reaching down past the front bumper, a round part at the end of the arm, and a ball on the floor in front of it.",
+            "tr": "Açılmış bumper üstü intake'i olan bir robotun yandan görünüşü: iki tekerli bir şasi, iki uçta birer bumper, şasinin üstünde öne yakın bir pivot, ön bumper'ın ötesine uzanan bir kol, kolun ucunda yuvarlak bir parça ve onun önünde yerde bir top."
+          },
+          "elements": [
+            {
+              "kind": "line",
+              "x1": 10,
+              "y1": 240,
+              "x2": 450,
+              "y2": 240,
+              "tone": "muted",
+              "width": 2
+            },
+            {
+              "kind": "rect",
+              "x": 40,
+              "y": 140,
+              "width": 200,
+              "height": 70,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 22,
+              "y": 176,
+              "width": 20,
+              "height": 40,
+              "tone": "red",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 238,
+              "y": 176,
+              "width": 20,
+              "height": 40,
+              "tone": "red",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 70,
+              "cy": 226,
+              "r": 14,
+              "tone": "metal",
+              "fill": "solid"
+            },
+            {
+              "kind": "circle",
+              "cx": 210,
+              "cy": 226,
+              "r": 14,
+              "tone": "metal",
+              "fill": "solid"
+            },
+            {
+              "kind": "line",
+              "x1": 222,
+              "y1": 128,
+              "x2": 318,
+              "y2": 196,
+              "tone": "accent",
+              "width": 8
+            },
+            {
+              "kind": "circle",
+              "cx": 222,
+              "cy": 128,
+              "r": 7,
+              "tone": "black",
+              "fill": "solid"
+            },
+            {
+              "kind": "circle",
+              "cx": 322,
+              "cy": 200,
+              "r": 13,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 352,
+              "cy": 212,
+              "r": 27,
+              "tone": "yellow",
+              "fill": "soft"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "roller",
+            "area": {
+              "kind": "circle",
+              "cx": 322,
+              "cy": 200,
+              "r": 16
+            }
+          },
+          {
+            "id": "pivot",
+            "area": {
+              "kind": "circle",
+              "cx": 222,
+              "cy": 128,
+              "r": 12
+            },
+            "feedback": {
+              "en": "That is the pivot: it swings the arm out over the bumper, but it never touches the game piece.",
+              "tr": "Bu pivot: kolu bumper'ın üzerinden dışarı çevirir ama oyun parçasına hiç dokunmaz."
+            }
+          },
+          {
+            "id": "bumper",
+            "area": {
+              "kind": "rect",
+              "x": 238,
+              "y": 176,
+              "width": 20,
+              "height": 40
+            },
+            "feedback": {
+              "en": "That is the front bumper. An over-the-bumper intake reaches past it.",
+              "tr": "Bu ön bumper. Bumper üstü intake onun ötesine uzanır."
+            }
+          },
+          {
+            "id": "wheel",
+            "area": {
+              "kind": "circle",
+              "cx": 210,
+              "cy": 226,
+              "r": 14
+            },
+            "feedback": {
+              "en": "That is a drive wheel, not part of the intake.",
+              "tr": "Bu bir sürüş tekeri; intake'in parçası değil."
+            }
+          }
+        ],
+        "correct": [
+          "roller"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "hard-piece-wheel",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your game piece is a hard plastic cube. Which roller surface is the best first choice for a side-to-side roller claw?",
+          "tr": "Oyun parçan sert plastik bir küp. İki yandan kavrayan bir roller claw için en iyi ilk tercih hangi silindir yüzeyidir?"
+        },
+        "explanation": {
+          "en": "FIRST recommends compliant (or pneumatic) wheels for hard game pieces: the wheel deforms around the piece and grips it. Side-to-side roller claws for box-shaped pieces often use compliant wheels.",
+          "tr": "FIRST sert oyun parçaları için esnek (ya da havalı) tekerler önerir: teker parçanın etrafında şekil değiştirir ve onu kavrar. Kutu biçimli parçalar için iki yandan kavrayan roller claw'lar çoğunlukla esnek teker kullanır."
+        },
+        "options": [
+          {
+            "id": "compliant",
+            "text": {
+              "en": "Compliant wheels",
+              "tr": "Esnek tekerler (compliant)"
+            }
+          },
+          {
+            "id": "bare-alu",
+            "text": {
+              "en": "Bare aluminum tubes",
+              "tr": "Kaplamasız alüminyum borular"
+            },
+            "feedback": {
+              "en": "Hard on hard gives little grip: the cube will slip on smooth metal.",
+              "tr": "Sert yüzey sert parçaya az tutunur: küp pürüzsüz metal üzerinde kayar."
+            }
+          },
+          {
+            "id": "acrylic",
+            "text": {
+              "en": "Acrylic discs",
+              "tr": "Akrilik diskler"
+            },
+            "feedback": {
+              "en": "FIRST warns against acrylic on intakes: it can shatter on impact.",
+              "tr": "FIRST intake'lerde akrilik kullanılmamasını söyler: darbede kırılabilir."
+            }
+          },
+          {
+            "id": "hardest",
+            "text": {
+              "en": "The hardest wheels you can find",
+              "tr": "Bulabildiğin en sert tekerler"
+            },
+            "feedback": {
+              "en": "Harder wheels suit soft, squishy pieces. A hard piece needs the wheel to be the soft part.",
+              "tr": "Sert tekerler yumuşak, sıkışabilen parçalara uygundur. Sert bir parçada yumuşak olan teker olmalıdır."
+            }
+          }
+        ],
+        "correct": [
+          "compliant"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Where the intake sits decides how it meets the rules.\n\n- **Over the bumper**: the intake starts inside the [[concept:frame-perimeter|robot perimeter]] and an arm (a pivot or a four-bar linkage) swings it out over the [[concept:bumper|bumper]] to pick up pieces. FIRST: design the arm to come back inside the perimeter when it is not picking up, so it is less likely to be damaged. In 2026, **R105** allows at most **12\"** of extension beyond the perimeter, and **R106** only over one side at a time (manual TU22). Use [[concept:polycarbonate|polycarbonate]] side plates so the arm bends instead of breaking; never acrylic.\n- **Under the bumper**: the intake stays inside the perimeter and takes pieces that fit under the bumper. It is protected from hits and adds no extension, but it only works when the game piece is low enough to pass under the bumper (general practice).\n\nThese limits come from the 2026 manual; check the new manual every season.",
+        "tr": "Intake'in nerede durduğu, kurallara nasıl uyacağını belirler.\n\n- **Bumper üstü (over the bumper)**: intake [[concept:frame-perimeter|robot çevresinin]] içinde başlar; bir kol (pivot ya da dört çubuk mekanizması) onu [[concept:bumper|bumper'ın]] üzerinden dışarı çevirerek parça alır. FIRST: kolu parça almıyorken çevrenin içine geri dönecek şekilde tasarla; böylece hasar görme ihtimali azalır. 2026'da **R105** çevrenin en fazla **12\"** dışına uzanmaya, **R106** ise aynı anda yalnızca bir taraftan uzanmaya izin verir (kılavuz TU22). Kol kırılmak yerine eğilsin diye yan plakalarda [[concept:polycarbonate|polikarbonat]] kullan; asla akrilik kullanma.\n- **Bumper altı (under the bumper)**: intake çevrenin içinde kalır ve bumper'ın altından geçebilen parçaları alır. Darbelerden korunur ve uzama gerektirmez; ama yalnızca oyun parçası bumper'ın altından geçecek kadar alçaksa işe yarar (genel uygulama).\n\nBu sınırlar 2026 kılavuzundandır; her sezon yeni kılavuzu kontrol et."
+      },
+      "image": {
+        "file": "intakes-otb-utb.svg",
+        "alt": {
+          "en": "Two robots side by side. A: an over-the-bumper intake whose arm swings out past the front bumper; a dimension shows the extension from the robot perimeter to the roller, limited to 12 inches in 2026. B: an under-the-bumper intake whose roller stays inside the perimeter while a flat game piece slides in under the bumper.",
+          "tr": "Yan yana iki robot. A: kolu ön bumper'ın ötesine çıkan bumper üstü intake; bir ölçü çizgisi robot çevresinden silindire kadar olan uzamayı gösteriyor, 2026'da en fazla 12 inç. B: silindiri çevrenin içinde kalan bumper altı intake; yassı bir oyun parçası bumper'ın altından içeri kayıyor."
+        },
+        "caption": {
+          "en": "A over the bumper (extends, ≤ 12\" in 2026) · B under the bumper (stays inside)",
+          "tr": "A bumper üstü (uzanır, 2026'da ≤ 12\") · B bumper altı (içeride kalır)"
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "extension-limit",
+        "type": "true-false",
+        "prompt": {
+          "en": "Under the 2026 rules, an over-the-bumper intake may reach 15\" beyond the robot perimeter as long as it only does so on one side.",
+          "tr": "2026 kurallarına göre bumper üstü bir intake, yalnızca tek taraftan uzandığı sürece robot çevresinin 15\" dışına çıkabilir."
+        },
+        "explanation": {
+          "en": "False. R105 (2026, TU22) limits extension to 12\" beyond the robot perimeter. R106 adds that it may only be over one side at a time; both rules apply together.",
+          "tr": "Yanlış. R105 (2026, TU22) uzamayı robot çevresinin en fazla 12\" dışıyla sınırlar. R106 buna aynı anda yalnızca bir taraftan uzanılabileceğini ekler; iki kural birlikte geçerlidir."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "roller-compression",
+        "type": "numeric",
+        "prompt": {
+          "en": "A 2026 FUEL ball is 5.91\" in diameter. It passes between two 2\"-diameter rollers whose shafts are 7.5\" apart (center to center). How much is the ball compressed?",
+          "tr": "2026 FUEL topunun çapı 5,91\"'tir. Top, milleri merkezden merkeze 7,5\" aralıklı iki adet 2\" çaplı silindirin arasından geçiyor. Top ne kadar sıkıştırılır?"
+        },
+        "hint": {
+          "en": "First find the gap between the roller surfaces: each roller takes up its radius on each side.",
+          "tr": "Önce silindir yüzeyleri arasındaki boşluğu bul: her silindir kendi yarıçapı kadar yer kaplar."
+        },
+        "explanation": {
+          "en": "Gap = center distance − one radius − the other radius = 7.5 − 1 − 1 = 5.5\". Compression = ball diameter − gap = 5.91 − 5.5 = 0.41\".",
+          "tr": "Boşluk = merkezler arası mesafe − bir yarıçap − diğer yarıçap = 7,5 − 1 − 1 = 5,5\". Sıkıştırma = top çapı − boşluk = 5,91 − 5,5 = 0,41\"."
+        },
+        "answer": 0.41,
+        "tolerance": 0.02,
+        "unit": {
+          "en": "in",
+          "tr": "inç"
+        },
+        "commonMistakes": [
+          {
+            "value": 1.59,
+            "feedback": {
+              "en": "That is 7.5 − 5.91: you used the shaft distance as the gap. The rollers themselves take up 2\" of it.",
+              "tr": "Bu 7,5 − 5,91: mil mesafesini boşluk saydın. Silindirlerin kendisi bunun 2\"'ini kaplıyor."
+            }
+          },
+          {
+            "value": -0.59,
+            "feedback": {
+              "en": "You subtracted only one radius. Both rollers stick into the gap.",
+              "tr": "Yalnızca bir yarıçap çıkardın. İki silindir de boşluğa girer."
+            }
+          },
+          {
+            "value": -1.59,
+            "feedback": {
+              "en": "You compared the ball with the shaft distance. Subtract both roller radii first.",
+              "tr": "Topu mil mesafesiyle karşılaştırdın. Önce iki silindirin yarıçapını çıkar."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "intake-types",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each intake part or type to what it is good for (FIRST guided experience).",
+          "tr": "Her intake parçasını ya da türünü işe yaradığı şeyle eşleştir (FIRST guided experience)."
+        },
+        "explanation": {
+          "en": "Side-to-side claws grab box-shaped pieces from both sides; top-and-bottom claws pull pieces up off the floor; mecanum or omni wheels center a piece for indexing; star wheels sweep pieces in; a dustpan is passive and needs no motor.",
+          "tr": "İki yandan kavrayan claw'lar kutu biçimli parçaları iki taraftan tutar; üst-alt claw'lar parçaları yerden çeker; mecanum ya da omni tekerler parçayı sıraya sokmak için ortalar; yıldız tekerler parçaları içeri süpürür; faraş (dustpan) pasiftir, motor gerektirmez."
+        },
+        "pairs": [
+          {
+            "id": "side",
+            "left": {
+              "en": "Side-to-side roller claw",
+              "tr": "İki yandan kavrayan roller claw"
+            },
+            "right": {
+              "en": "Grabs box-shaped pieces from both sides",
+              "tr": "Kutu biçimli parçaları iki yandan kavrar"
+            }
+          },
+          {
+            "id": "top-bottom",
+            "left": {
+              "en": "Top-and-bottom roller claw",
+              "tr": "Üst-alt roller claw"
+            },
+            "right": {
+              "en": "Draws pieces in from the floor",
+              "tr": "Parçaları yerden içeri çeker"
+            }
+          },
+          {
+            "id": "mecanum",
+            "left": {
+              "en": "Mecanum or omni intake wheels",
+              "tr": "Mecanum ya da omni intake tekerleri"
+            },
+            "right": {
+              "en": "Centers the piece for indexing",
+              "tr": "Parçayı sıraya sokmak için ortalar"
+            }
+          },
+          {
+            "id": "star",
+            "left": {
+              "en": "Star wheels",
+              "tr": "Yıldız tekerler"
+            },
+            "right": {
+              "en": "Sweep pieces in",
+              "tr": "Parçaları içeri süpürür"
+            }
+          },
+          {
+            "id": "dustpan",
+            "left": {
+              "en": "Dustpan",
+              "tr": "Faraş (dustpan)"
+            },
+            "right": {
+              "en": "Passive: scoops pieces with no motor",
+              "tr": "Pasif: parçaları motorsuz kepçeler"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "slipping-piece",
+        "type": "scenario",
+        "prompt": {
+          "en": "At your first practice match the intake rollers spin, but the ball often sits against them and does not come in. In the shop it worked. Find the cause.",
+          "tr": "İlk antrenman maçında intake silindirleri dönüyor ama top çoğu zaman silindirlere dayanıp içeri girmiyor. Atölyede çalışıyordu. Nedeni bul."
+        },
+        "explanation": {
+          "en": "A piece that touches spinning rollers but does not move is slipping: the rollers are not pressing on it hard enough. Restore the designed compression (and grip). More speed does not add grip, and squeezing far too hard stalls the motor.",
+          "tr": "Dönen silindirlere değip hareket etmeyen parça kayıyordur: silindirler ona yeterince bastırmıyordur. Tasarlanan sıkıştırmayı (ve kavramayı) geri getir. Hız artırmak kavrama eklemez; çok fazla sıkıştırmak ise motoru durdurur."
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "What do you do first?",
+              "tr": "İlk ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "measure",
+                "text": {
+                  "en": "Measure the gap between the rollers and compare it with the CAD",
+                  "tr": "Silindirler arasındaki boşluğu ölçüp CAD ile karşılaştırırım"
+                },
+                "next": "gap-wide"
+              },
+              {
+                "id": "faster",
+                "text": {
+                  "en": "Raise the roller speed in code",
+                  "tr": "Kodda silindir hızını artırırım"
+                },
+                "next": "faster-end"
+              }
+            ]
+          },
+          {
+            "id": "gap-wide",
+            "text": {
+              "en": "The gap is 0.3\" wider than designed: the polycarbonate side plates have bent outward after a few hits. What now?",
+              "tr": "Boşluk tasarımdan 0,3\" geniş: birkaç darbeden sonra polikarbonat yan plakalar dışa doğru eğilmiş. Şimdi ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "restore",
+                "text": {
+                  "en": "Add a cross brace to hold the plates at the designed width and re-test with real balls",
+                  "tr": "Plakaları tasarlanan genişlikte tutan bir ara bağlantı (cross brace) ekleyip gerçek toplarla yeniden test ederim"
+                },
+                "next": "fixed-end"
+              },
+              {
+                "id": "squeeze",
+                "text": {
+                  "en": "Move a roller 1.5\" closer so it can never slip again",
+                  "tr": "Bir daha asla kaymasın diye bir silindiri 1,5\" yaklaştırırım"
+                },
+                "next": "stall-end"
+              }
+            ]
+          },
+          {
+            "id": "faster-end",
+            "outcome": "failure",
+            "text": {
+              "en": "The rollers now spin faster against the ball, but it still does not come in. A slipping surface does not grip better at higher speed.",
+              "tr": "Silindirler artık topa karşı daha hızlı dönüyor ama top yine girmiyor. Kayan bir yüzey daha yüksek hızda daha iyi kavramaz."
+            }
+          },
+          {
+            "id": "stall-end",
+            "outcome": "failure",
+            "text": {
+              "en": "Far too much compression: the ball jams, the intake motor stalls and heats up, and the ball is crushed. Compression needs to be tuned, not maximized.",
+              "tr": "Çok fazla sıkıştırma: top sıkışıyor, intake motoru durup ısınıyor ve top eziliyor. Sıkıştırma en büyük değere değil, doğru değere ayarlanmalı."
+            }
+          },
+          {
+            "id": "fixed-end",
+            "outcome": "success",
+            "text": {
+              "en": "With the gap back to its designed size the rollers squeeze the ball again and pull it in, even after hits. The brace keeps the flexible plates from spreading.",
+              "tr": "Boşluk tasarlanan ölçüye dönünce silindirler topu yeniden sıkıştırıp içeri çekiyor, darbelerden sonra bile. Bağlantı, esnek plakaların açılmasını önlüyor."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

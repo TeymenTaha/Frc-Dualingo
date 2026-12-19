@@ -1,0 +1,53 @@
+{
+  "slug": "counterbalance",
+  "track": "mechanical",
+  "title": {
+    "en": "Counterbalance",
+    "tr": "Karşı denge (counterbalance)"
+  },
+  "summary": {
+    "en": "A spring, gas spring or elastic that pushes against gravity on an arm or elevator, so the motor has less load to hold.",
+    "tr": "Kol ya da asansörde yerçekimine karşı iten yay, gazlı amortisör ya da elastik; motorun tutması gereken yükü azaltır."
+  },
+  "detail": {
+    "en": "Design 101 (Compass Alliance with FIRST) lists spring options: coil springs work in compression or tension; surgical tubing works only in tension but is easy to use and can be rerouted with cables and pulleys; gas shocks give very high force in a small space. Telescoping arms and some elevators use constant force springs.\n\n2026 rules (R608, manual TU22): stored non-battery energy may come from, among others, deformation of robot parts (springs, tubing) and closed-loop COTS pneumatic (gas) shocks.\n\nGeneral engineering: a spring force changes with stretch while gravity torque changes with cos θ, so a simple spring balances an arm well only over part of its travel.",
+    "tr": "Design 101 (Compass Alliance ve FIRST) yay seçeneklerini sıralar: helezon yaylar basma ya da çekmede çalışır; cerrahi lastik hortum (surgical tubing) yalnızca çekmede çalışır ama kullanımı kolaydır ve kablo ile makaralarla yönlendirilebilir; gazlı amortisörler küçük bir hacimde çok yüksek kuvvet verir. Teleskopik kollar ve bazı asansörler sabit kuvvetli yay (constant force spring) kullanır.\n\n2026 kuralları (R608, kılavuz TU22): pil dışı depolanan enerji, başka kaynakların yanında, robot parçalarının şekil değiştirmesinden (yaylar, lastikler) ve kapalı devre hazır (COTS) pnömatik (gazlı) amortisörlerden gelebilir.\n\nGenel mühendislik: yay kuvveti uzamayla, yerçekimi torku ise cos θ ile değişir; bu yüzden basit bir yay kolu hareketinin yalnızca bir bölümünde iyi dengeler."
+  },
+  "usage": {
+    "en": "A counterbalance lowers holding current and makes a heavy arm or elevator drop more gently when power is cut. Store springs in their lowest-energy state for inspection, as the manual's inspection rules ask.",
+    "tr": "Karşı denge tutma akımını düşürür ve güç kesildiğinde ağır bir kolun ya da asansörün daha yumuşak inmesini sağlar. Kılavuzun muayene kurallarının istediği gibi, muayenede yayları en düşük enerjili durumlarında sun."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A gas spring mounted between the frame and an arm pushes the arm up, so the motor only supplies the difference.",
+        "tr": "Şasi ile kol arasına takılan gazlı amortisör kolu yukarı iter; motor yalnızca aradaki farkı sağlar."
+      }
+    }
+  ],
+  "related": [
+    "gravity-torque",
+    "hard-stop",
+    "ratchet",
+    "torque"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/design-101.pdf?hsLang=en",
+      "title": "Design 101 – The Compass Alliance with FIRST (spring power, materials)",
+      "version": "Revision 1.0, Dec 2019",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, R608 (non-battery energy) and R204 (removal while DISABLED)",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/lms/frc-guided-experience/m2/l4-extenders-lift-reach-climb-pdf.pdf?hsLang=en",
+      "title": "Extenders: Lift, Reach and Climb – FIRST Robotics Competition Guided Experience (FIRST)",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

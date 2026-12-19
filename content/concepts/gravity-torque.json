@@ -1,0 +1,54 @@
+{
+  "slug": "gravity-torque",
+  "track": "mechanical",
+  "title": {
+    "en": "Gravity torque",
+    "tr": "Yerçekimi torku (gravity torque)"
+  },
+  "summary": {
+    "en": "The torque gravity puts on a pivoting arm: weight × horizontal distance from the pivot to the arm's center of gravity, so it changes with the angle.",
+    "tr": "Yerçekiminin dönen bir kola uyguladığı tork: ağırlık × pivot ile kolun ağırlık merkezi arasındaki yatay mesafe; bu yüzden açıyla değişir."
+  },
+  "detail": {
+    "en": "Torque is force times lever arm, and the lever arm is the perpendicular distance from the axis to the line of the force (general physics). Gravity pulls straight down, so the lever arm is the horizontal distance to the center of gravity: τ = m · g · L · cos θ, with L the pivot-to-CG distance and θ measured from horizontal.\n\nThe torque is largest when the arm is horizontal (cos 0° = 1) and zero when it points straight up or down. WPILib's arm feedforward uses the same idea: its gravity term is kG multiplied by the cosine of the arm angle, with angle 0 meaning parallel to the floor.",
+    "tr": "Tork, kuvvet çarpı moment koludur; moment kolu da eksenden kuvvetin doğrultusuna olan dik mesafedir (genel fizik). Yerçekimi dik aşağı çektiği için moment kolu, ağırlık merkezine olan yatay mesafedir: τ = m · g · L · cos θ; L pivot ile ağırlık merkezi arasındaki mesafe, θ yataydan ölçülen açıdır.\n\nTork kol yatayken en büyüktür (cos 0° = 1), kol dik yukarı ya da aşağı bakarken sıfırdır. WPILib'in kol feedforward'u aynı fikri kullanır: yerçekimi terimi kG ile kol açısının kosinüsünün çarpımıdır; açı 0, kolun yere paralel olduğu anlamına gelir."
+  },
+  "usage": {
+    "en": "Size an arm's gearbox for the horizontal position, the worst case. Counterbalancing and keeping heavy parts close to the pivot both reduce the torque the motor has to hold.",
+    "tr": "Kolun dişli kutusunu en kötü durum olan yatay konuma göre boyutlandır. Karşı denge kullanmak ve ağır parçaları pivota yakın tutmak, motorun tutması gereken torku azaltır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "4 kg, CG 0.5 m from the pivot: 19.62 N·m at 0°, 9.81 N·m at 60°, 0 at 90°.",
+        "tr": "4 kg, ağırlık merkezi pivottan 0,5 m: 0°'de 19,62 N·m, 60°'de 9,81 N·m, 90°'de 0."
+      }
+    }
+  ],
+  "related": [
+    "torque",
+    "counterbalance",
+    "center-of-gravity",
+    "feedforward",
+    "hard-stop"
+  ],
+  "sources": [
+    {
+      "url": "http://hyperphysics.gsu.edu/hbase/torq2.html",
+      "title": "Torque calculation – HyperPhysics, Georgia State University (general physics)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-feedforward.html",
+      "title": "Introduction to DC Motor Feedforward – WPILib documentation (arm feedforward)",
+      "version": "WPILib stable docs, 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/controller/ArmFeedforward.html",
+      "title": "ArmFeedforward – WPILib Java API (angle measured from horizontal)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

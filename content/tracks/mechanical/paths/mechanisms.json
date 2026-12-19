@@ -1,0 +1,98 @@
+{
+  "slug": "mechanisms",
+  "title": {
+    "en": "Mechanisms",
+    "tr": "Mekanizmalar"
+  },
+  "description": {
+    "en": "Intakes, shooters, elevators, arms and climbers: how they work and how to debug them.",
+    "tr": "Intake'ler, atıcılar, asansörler, kollar ve tırmanma mekanizmaları: nasıl çalışırlar ve nasıl hata ayıklanır."
+  },
+  "requires": [
+    "motors-and-gearboxes",
+    "drivetrains"
+  ],
+  "stages": [
+    {
+      "slug": "game-piece-handling",
+      "title": {
+        "en": "Handling Game Pieces",
+        "tr": "Oyun Parçalarını Taşımak"
+      },
+      "description": {
+        "en": "Grab game pieces and launch them.",
+        "tr": "Oyun parçalarını yakala ve fırlat."
+      },
+      "lessons": [
+        {
+          "slug": "intakes",
+          "title": {
+            "en": "Intakes",
+            "tr": "Intake'ler"
+          },
+          "description": {
+            "en": "Roller intakes, compression and staying inside the rules.",
+            "tr": "Silindirli intake'ler, sıkıştırma ve kurallar içinde kalmak."
+          }
+        },
+        {
+          "slug": "flywheels",
+          "title": {
+            "en": "Flywheel Shooters",
+            "tr": "Volanlı Atıcılar"
+          },
+          "description": {
+            "en": "Surface speed, hoods and why inertia matters.",
+            "tr": "Yüzey hızı, kapaklar (hood) ve ataletin önemi."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "lifting-and-climbing",
+      "title": {
+        "en": "Lifting and Climbing",
+        "tr": "Kaldırma ve Tırmanma"
+      },
+      "description": {
+        "en": "Elevators, arms and climbers that fight gravity.",
+        "tr": "Yerçekimiyle savaşan asansörler, kollar ve tırmanma mekanizmaları."
+      },
+      "lessons": [
+        {
+          "slug": "elevators",
+          "title": {
+            "en": "Elevators",
+            "tr": "Asansörler"
+          },
+          "description": {
+            "en": "Continuous and cascade rigging, carriages and hard stops.",
+            "tr": "Sürekli ve kademeli donanım, taşıyıcılar ve durdurucular."
+          }
+        },
+        {
+          "slug": "arms",
+          "title": {
+            "en": "Arms",
+            "tr": "Kollar"
+          },
+          "description": {
+            "en": "Gravity torque, counterbalancing and hard stops.",
+            "tr": "Yerçekimi torku, karşı denge ve durdurucular."
+          }
+        },
+        {
+          "slug": "climbers",
+          "title": {
+            "en": "Climbers",
+            "tr": "Tırmanma Mekanizmaları"
+          },
+          "description": {
+            "en": "Hooks, winches and ratchets that hold after the buzzer.",
+            "tr": "Kancalar, vinçler ve maç bittikten sonra da tutan cırcırlar."
+          }
+        }
+      ]
+    }
+  ]
+}

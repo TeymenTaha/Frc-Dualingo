@@ -1,0 +1,413 @@
+{
+  "slug": "climbers",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/lms/frc-guided-experience/m2/l4-extenders-lift-reach-climb-pdf.pdf?hsLang=en",
+      "title": "Extenders: Lift, Reach and Climb – FIRST Robotics Competition Guided Experience (FIRST)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, sections 5.8 TOWER, 5.10 FUEL, 6.5 Scoring",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, R608 (non-battery energy) and R204 (removal while DISABLED)",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Ratchet_(device)",
+      "title": "Ratchet (device) – Wikipedia (general engineering)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wcproducts.com/welcome/greyt/greyt-elevator-cascade/assembly-instructions/multi-stage/carriage",
+      "title": "GreyT Elevator (Cascade) – Multi-stage carriage assembly (bearing blocks, ratchet plate), WCP documentation",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/operating-modes",
+      "title": "SPARK MAX Operating Modes (Idle Mode: brake and coast) – REV Robotics documentation",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/design-101.pdf?hsLang=en",
+      "title": "Design 101 – The Compass Alliance with FIRST (spring power, materials)",
+      "version": "Revision 1.0, Dec 2019",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Many FRC games end with a **climb**. In 2026 (REBUILT, manual TU22) each alliance has a TOWER with three horizontal RUNGS of 1-1/4\" Sch 40 pipe (**1.66\" OD**), centered at **27\"**, **45\"** and **63\"** above the floor. While touching a rung or upright of its tower, a robot earns LEVEL 1 when it no longer touches the carpet or the tower base, and LEVEL 2 or 3 when its bumper covers are completely above the low or mid rung.\n\nFIRST lists common climbing mechanisms:\n\n- **Hooks** on an arm, a telescoping tube or an elevator reach up and catch the bar.\n- A **winch** winds a rope, strap or belt around a drum; once the other end is hooked to the field, the robot lifts as the rope coils up.\n- **Telescoping arms** extend in nested stages, actively (motor and rigging) or passively (constant force springs).\n\nFIRST also asks you to think about where the [[concept:center-of-gravity|center of gravity]] will be: it decides how the robot hangs once it leaves the ground.",
+        "tr": "Birçok FRC oyunu bir **tırmanışla** biter. 2026'da (REBUILT, kılavuz TU22) her ittifakın, 1-1/4\" Sch 40 borudan (**1,66\" dış çap**) yapılmış üç yatay RUNG'ı olan bir TOWER'ı vardır; merkezleri yerden **27\"**, **45\"** ve **63\"** yüksekliktedir. Kendi kulesinin bir rung'ına ya da dikmesine değerken robot, halıya ve kule tabanına artık değmediğinde LEVEL 1, bumper kılıfları alt ya da orta rung'ın tamamen üstünde olduğunda LEVEL 2 ya da 3 kazanır.\n\nFIRST yaygın tırmanma mekanizmalarını sıralar:\n\n- Bir kola, teleskopik boruya ya da asansöre takılı **kancalar** yukarı uzanıp çubuğu yakalar.\n- **Vinç (winch)** bir halatı, kayışı ya da şeridi bir tambura sarar; diğer uç sahaya takılıyken halat sarıldıkça robot yükselir.\n- **Teleskopik kollar** iç içe kademelerle uzar; aktif (motor ve donanım) ya da pasif (sabit kuvvetli yaylar) olabilir.\n\nFIRST, [[concept:center-of-gravity|ağırlık merkezinin]] nerede olacağını da düşünmeni ister: robot yerden kesildiğinde nasıl asılacağını o belirler."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "winch-turns",
+        "type": "numeric",
+        "prompt": {
+          "en": "A winch drum is 1.5\" in diameter. To lift the robot, it must wind in 20\" of strap. Ignoring the strap's thickness, how many turns must the drum make?",
+          "tr": "Bir vinç tamburunun çapı 1,5\". Robotu kaldırmak için 20\" şerit sarması gerekiyor. Şeridin kalınlığını yok sayarak tambur kaç tur dönmeli?"
+        },
+        "hint": {
+          "en": "One turn winds one circumference.",
+          "tr": "Bir tur, bir çevre uzunluğu sarar."
+        },
+        "explanation": {
+          "en": "Circumference = π × 1.5 = 4.712\". Turns = 20 / 4.712 = 4.24. In reality each layer of strap makes the effective diameter a little larger, so slightly fewer turns are needed.",
+          "tr": "Çevre = π × 1,5 = 4,712\". Tur = 20 / 4,712 = 4,24. Gerçekte her şerit katı etkin çapı biraz büyütür; bu yüzden biraz daha az tur gerekir."
+        },
+        "answer": 4.24,
+        "tolerance": 0.05,
+        "unit": {
+          "en": "turns",
+          "tr": "tur"
+        },
+        "commonMistakes": [
+          {
+            "value": 8.49,
+            "feedback": {
+              "en": "You used the radius for the circumference. Circumference is π × diameter.",
+              "tr": "Çevre için yarıçapı kullandın. Çevre π × çaptır."
+            }
+          },
+          {
+            "value": 13.33,
+            "feedback": {
+              "en": "You divided by the diameter. One turn winds π × d, not d.",
+              "tr": "Çapa böldün. Bir tur d değil, π × d sarar."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "drum-torque",
+        "type": "numeric",
+        "prompt": {
+          "en": "The same 1.5\" drum holds a 125 lb robot hanging from the strap. What torque does the drum shaft have to hold, in lb·in? Ignore the strap's thickness.",
+          "tr": "Aynı 1,5\" tambur, şeride asılı 125 lb'lik bir robotu tutuyor. Tambur milinin tutması gereken tork kaç lb·in'dir? Şeridin kalınlığını yok say."
+        },
+        "explanation": {
+          "en": "The strap pulls at the drum's radius: 1.5 / 2 = 0.75\". Torque = force × radius = 125 × 0.75 = 93.75 lb·in. This is the torque the gearbox, or a ratchet when the robot is disabled, must hold.",
+          "tr": "Şerit tamburun yarıçapında çeker: 1,5 / 2 = 0,75\". Tork = kuvvet × yarıçap = 125 × 0,75 = 93,75 lb·in. Bu, dişli kutusunun ya da robot devre dışıyken bir cırcırın tutması gereken torktur."
+        },
+        "answer": 93.75,
+        "tolerance": 0.5,
+        "unit": {
+          "en": "lb·in",
+          "tr": "lb·in"
+        },
+        "commonMistakes": [
+          {
+            "value": 187.5,
+            "feedback": {
+              "en": "You used the diameter. The lever arm is the radius, 0.75\".",
+              "tr": "Çapı kullandın. Moment kolu yarıçaptır, 0,75\"."
+            }
+          },
+          {
+            "value": 166.67,
+            "feedback": {
+              "en": "You divided by the radius. Torque is force times the lever arm.",
+              "tr": "Yarıçapa böldün. Tork, kuvvet çarpı moment koludur."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "The climb only counts if the robot **stays up**. In 2026, TELEOP TOWER points are assessed **3 seconds after the timer shows 0:00**, or when all robots have come to rest, whichever is first (section 6.5). By then the robot is **disabled**: all outputs are off, and the manual (R204) says robots will not be re-enabled after the match. R204 also requires that the robot can be removed from field elements while disabled and powered off.\n\nSo the climber must hold the robot **without power** and still be releasable by hand:\n\n- A **[[concept:ratchet|ratchet and pawl]]** lets the drum turn in the lifting direction and blocks it in the other; it holds with no power. Give the pawl a manual release so field staff can lower the robot.\n- Lead screws are hard to back-drive (FIRST), which also helps a climber hold.\n- **Brake mode** on the motor controller only shorts the motor wires (REV); it slows motion but is not a lock, and it is not a substitute for a ratchet.\n\nThe rung heights and timing above are 2026 values; check every new manual.",
+        "tr": "Tırmanış ancak robot **yukarıda kalırsa** sayılır. 2026'da TELEOP TOWER puanları, **zamanlayıcı 0:00'ı gösterdikten 3 saniye sonra** ya da tüm robotlar durduğunda (hangisi önce olursa) değerlendirilir (bölüm 6.5). O sırada robot **devre dışıdır**: tüm çıkışlar kapalıdır ve kılavuz (R204) robotların maçtan sonra yeniden etkinleştirilmeyeceğini söyler. R204 ayrıca robotun devre dışı ve kapalıyken saha elemanlarından çıkarılabilmesini ister.\n\nYani tırmanma mekanizması robotu **güç olmadan** tutmalı ve yine de elle bırakılabilmelidir:\n\n- **[[concept:ratchet|Cırcır ve tırnak (ratchet and pawl)]]**, tamburun kaldırma yönünde dönmesine izin verir, diğer yönde engeller; güç olmadan tutar. Saha görevlileri robotu indirebilsin diye tırnağa elle açma düzeneği ekle.\n- Trapez vidalar (lead screw) geri sürülmeye dirençlidir (FIRST); bu da tutmaya yardım eder.\n- Motor sürücünün **fren modu** yalnızca motor kablolarını kısa devre eder (REV); hareketi yavaşlatır ama kilit değildir ve cırcırın yerini tutmaz.\n\nYukarıdaki rung yükseklikleri ve zamanlama 2026 değerleridir; her yeni kılavuzu kontrol et."
+      },
+      "image": {
+        "file": "climbers-ratchet.svg",
+        "alt": {
+          "en": "A ratchet wheel with sloped teeth on the same shaft as a winch drum. A spring presses a pawl into the gap behind the steep face of a tooth at the top. The robot's weight hangs from the rope on the right side of the drum and tries to turn it clockwise; a red dashed arrow with a cross shows that direction is blocked by the pawl. A green arrow with a check mark shows the drum can still turn counterclockwise to wind the rope in.",
+          "tr": "Vinç tamburuyla aynı mil üzerinde eğimli dişleri olan bir cırcır çarkı. Bir yay, tırnağı tepedeki bir dişin dik yüzünün arkasındaki boşluğa bastırıyor. Robotun ağırlığı tamburun sağ tarafındaki halattan sarkıyor ve tamburu saat yönünde çevirmeye çalışıyor; çarpılı kırmızı kesikli ok bu yönün tırnak tarafından engellendiğini gösteriyor. Onay işaretli yeşil ok, tamburun halatı sarmak için saat yönünün tersine hâlâ dönebildiğini gösteriyor."
+        },
+        "caption": {
+          "en": "Weight tries to unwind the drum (blocked); winding in still works.",
+          "tr": "Ağırlık tamburu çözmeye çalışır (engellenir); sarma hâlâ çalışır."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "find-pawl",
+        "type": "hotspot",
+        "prompt": {
+          "en": "Tap the part that stops this winch from unwinding when the robot is disabled.",
+          "tr": "Robot devre dışıyken bu vincin çözülmesini engelleyen parçaya dokun."
+        },
+        "hint": {
+          "en": "It rests between two teeth.",
+          "tr": "İki dişin arasına oturur."
+        },
+        "explanation": {
+          "en": "The pawl is the lever whose tip sits against the steep face of a tooth. The spring only keeps the pawl pressed down; the pawl is what catches the tooth and carries the load. The teeth let the pawl slide over them in the winding direction.",
+          "tr": "Tırnak (pawl), ucu bir dişin dik yüzüne dayanan koldur. Yay yalnızca tırnağı aşağı bastırır; dişe takılıp yükü taşıyan tırnaktır. Dişler, sarma yönünde tırnağın üzerlerinden kaymasına izin verir."
+        },
+        "diagram": {
+          "width": 440,
+          "height": 380,
+          "description": {
+            "en": "A toothed wheel with sloped teeth on a shaft, a larger dashed circle behind it (a winch drum) with a rope hanging down on the right, a long lever resting with its tip between two teeth at the top, and a zigzag spring above the lever.",
+            "tr": "Mil üzerinde eğimli dişleri olan bir çark, arkasında daha büyük kesikli bir daire (vinç tamburu) ve sağda aşağı sarkan bir halat, ucu tepede iki diş arasına oturan uzun bir kol ve kolun üstünde zikzak bir yay."
+          },
+          "elements": [
+            {
+              "kind": "circle",
+              "cx": 260,
+              "cy": 200,
+              "r": 110,
+              "tone": "muted",
+              "fill": "outline",
+              "dashed": true
+            },
+            {
+              "kind": "line",
+              "x1": 370,
+              "y1": 200,
+              "x2": 370,
+              "y2": 360,
+              "tone": "warning",
+              "width": 4,
+              "arrow": true
+            },
+            {
+              "kind": "path",
+              "d": "M 260.0 130.0 L 306.0 120.3 L 295.0 139.4 L 339.7 154.0 L 320.6 165.0 L 352.0 200.0 L 330.0 200.0 L 339.7 246.0 L 320.6 235.0 L 306.0 279.7 L 295.0 260.6 L 260.0 292.0 L 260.0 270.0 L 214.0 279.7 L 225.0 260.6 L 180.3 246.0 L 199.4 235.0 L 168.0 200.0 L 190.0 200.0 L 180.3 154.0 L 199.4 165.0 L 214.0 120.3 L 225.0 139.4 L 260.0 108.0 Z",
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 260,
+              "cy": 200,
+              "r": 14,
+              "tone": "default",
+              "fill": "outline"
+            },
+            {
+              "kind": "path",
+              "d": "M 362 89 L 376 103 L 269.1 129.2 L 263.1 123.2 Z",
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 370,
+              "cy": 95,
+              "r": 8,
+              "tone": "accent",
+              "fill": "outline"
+            },
+            {
+              "kind": "path",
+              "d": "M 310 50 L 300 60 L 316 68 L 300 76 L 316 84 L 306 94",
+              "tone": "default",
+              "fill": "outline"
+            },
+            {
+              "kind": "line",
+              "x1": 290,
+              "y1": 48,
+              "x2": 330,
+              "y2": 48,
+              "tone": "black",
+              "width": 4
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "pawl",
+            "area": {
+              "kind": "rect",
+              "x": 300,
+              "y": 100,
+              "width": 50,
+              "height": 22
+            }
+          },
+          {
+            "id": "spring",
+            "area": {
+              "kind": "rect",
+              "x": 294,
+              "y": 50,
+              "width": 28,
+              "height": 42
+            },
+            "feedback": {
+              "en": "That is the spring. It keeps the pawl pressed onto the teeth, but the load goes through the pawl.",
+              "tr": "Bu yay. Tırnağı dişlere bastırılmış tutar ama yük tırnaktan geçer."
+            }
+          },
+          {
+            "id": "wheel",
+            "area": {
+              "kind": "circle",
+              "cx": 230,
+              "cy": 230,
+              "r": 25
+            },
+            "feedback": {
+              "en": "That is the ratchet wheel. On its own it turns freely both ways; it needs the pawl to lock.",
+              "tr": "Bu cırcır çarkı. Tek başına iki yöne de serbestçe döner; kilitlemek için tırnağa ihtiyacı var."
+            }
+          },
+          {
+            "id": "rope",
+            "area": {
+              "kind": "rect",
+              "x": 358,
+              "y": 260,
+              "width": 24,
+              "height": 90
+            },
+            "feedback": {
+              "en": "That is the rope carrying the robot's weight: the load, not the lock.",
+              "tr": "Bu, robotun ağırlığını taşıyan halat: kilit değil, yük."
+            }
+          }
+        ],
+        "correct": [
+          "pawl"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "hold-after-buzzer",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which design keeps a winch climber from letting the robot down after the match ends?",
+          "tr": "Hangi tasarım, maç bittikten sonra vinçli tırmanma mekanizmasının robotu aşağı bırakmasını önler?"
+        },
+        "explanation": {
+          "en": "After the buzzer the robot is disabled, so anything that needs power or code stops working. A ratchet and pawl holds mechanically with no power; give it a manual release so the robot can be removed while powered off (R204, 2026).",
+          "tr": "Maç bitince robot devre dışıdır; güç ya da kod gerektiren her şey çalışmayı bırakır. Cırcır ve tırnak güç olmadan mekanik olarak tutar; robot kapalıyken çıkarılabilsin diye elle açma düzeneği ekle (R204, 2026)."
+        },
+        "options": [
+          {
+            "id": "ratchet",
+            "text": {
+              "en": "A ratchet and pawl on the winch, with a manual release",
+              "tr": "Vinçte elle açılabilen bir cırcır ve tırnak"
+            }
+          },
+          {
+            "id": "pid",
+            "text": {
+              "en": "A position PID loop holding the drum angle",
+              "tr": "Tambur açısını tutan bir konum PID döngüsü"
+            },
+            "feedback": {
+              "en": "When the robot is disabled, all outputs turn off, so the PID loop cannot drive the motor.",
+              "tr": "Robot devre dışıyken tüm çıkışlar kapanır; PID döngüsü motoru süremez."
+            }
+          },
+          {
+            "id": "brake",
+            "text": {
+              "en": "Brake idle mode on the motor controller",
+              "tr": "Motor sürücüde fren (brake) boşta modu"
+            },
+            "feedback": {
+              "en": "Brake mode shorts the motor wires to slow it, but it is not a lock; the robot's full weight can still back-drive the gearbox.",
+              "tr": "Fren modu motoru yavaşlatmak için kablolarını kısa devre eder ama kilit değildir; robotun tüm ağırlığı dişli kutusunu yine geri sürebilir."
+            }
+          },
+          {
+            "id": "current",
+            "text": {
+              "en": "A higher current limit on the climb motor",
+              "tr": "Tırmanma motorunda daha yüksek akım sınırı"
+            },
+            "feedback": {
+              "en": "A current limit only matters while the motor is powered. After the buzzer, the motor gets no output at all.",
+              "tr": "Akım sınırı yalnızca motor güç alırken önemlidir. Maç bitince motor hiç çıkış almaz."
+            }
+          }
+        ],
+        "correct": [
+          "ratchet"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "reenable-myth",
+        "type": "true-false",
+        "prompt": {
+          "en": "Under the 2026 rules, a climber does not need a manual release, because robots are re-enabled after the match so they can lower themselves.",
+          "tr": "2026 kurallarına göre tırmanma mekanizmasının elle açma düzeneğine ihtiyacı yoktur; çünkü robotlar kendilerini indirebilsinler diye maçtan sonra yeniden etkinleştirilir."
+        },
+        "explanation": {
+          "en": "False. R204 (2026, TU22) says robots will not be re-enabled after the match and must allow removal from field elements while disabled and powered off. A climber that only lets go under power breaks this rule.",
+          "tr": "Yanlış. R204 (2026, TU22) robotların maçtan sonra yeniden etkinleştirilmeyeceğini ve devre dışı ve kapalıyken saha elemanlarından çıkarılabilmeleri gerektiğini söyler. Yalnızca güç altında bırakan bir tırmanma mekanizması bu kuralı çiğner."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "climb-sequence",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the steps of a hook-and-winch climb in order, from approach to leaving the field.",
+          "tr": "Kanca ve vinçli bir tırmanışın adımlarını, yaklaşmadan sahadan çıkışa kadar sıraya koy."
+        },
+        "explanation": {
+          "en": "Line up first, then reach above the rung and hook it. Winding the winch lifts the robot while the ratchet clicks over its teeth. At the buzzer the robot is disabled and the pawl holds it for scoring. Afterwards field staff release the pawl by hand to lower the robot, because it is not re-enabled.",
+          "tr": "Önce hizalan, sonra rung'ın üstüne uzanıp kancayı tak. Vinci sarmak robotu kaldırır; bu sırada cırcır dişlerin üzerinden tıkırdayarak geçer. Maç bitince robot devre dışı kalır ve puanlama için tırnak onu tutar. Ardından robot yeniden etkinleştirilmediği için saha görevlileri tırnağı elle açıp robotu indirir."
+        },
+        "items": [
+          {
+            "en": "Line the robot up with the tower",
+            "tr": "Robotu kuleyle hizala"
+          },
+          {
+            "en": "Extend the hook above the rung",
+            "tr": "Kancayı rung'ın üstüne uzat"
+          },
+          {
+            "en": "Lower the hook onto the rung",
+            "tr": "Kancayı rung'ın üzerine indir"
+          },
+          {
+            "en": "Wind the winch to lift the robot as the ratchet clicks",
+            "tr": "Cırcır tıkırdarken vinci sarıp robotu kaldır"
+          },
+          {
+            "en": "Robot is disabled; the pawl holds it while the climb is scored",
+            "tr": "Robot devre dışı kalır; tırmanış puanlanırken tırnak onu tutar"
+          },
+          {
+            "en": "Release the pawl by hand and lower the robot",
+            "tr": "Tırnağı elle açıp robotu indir"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="720" height="300" fill="#ffffff"/>
+  <!-- floor -->
+  <line x1="10" y1="250" x2="710" y2="250" stroke="#6b7280" stroke-width="2"/>
+  <!-- Panel A: over the bumper -->
+  <rect x="40" y="150" width="200" height="70" fill="#e5e7eb" stroke="#374151" stroke-width="2"/>
+  <rect x="236" y="186" width="22" height="40" rx="4" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>
+  <rect x="22" y="186" width="22" height="40" rx="4" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>
+  <circle cx="70" cy="236" r="14" fill="#9ca3af" stroke="#374151" stroke-width="2"/>
+  <circle cx="210" cy="236" r="14" fill="#9ca3af" stroke="#374151" stroke-width="2"/>
+  <rect x="219" y="140" width="12" height="12" fill="#9ca3af" stroke="#374151" stroke-width="1.5"/>
+  <!-- pivot and arm -->
+  <circle cx="225" cy="140" r="6" fill="#374151"/>
+  <line x1="225" y1="140" x2="318" y2="208" stroke="#1d4ed8" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="322" cy="212" r="13" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="345" cy="222" r="27" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <!-- perimeter line and extension -->
+  <line x1="240" y1="60" x2="240" y2="250" stroke="#15803d" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="240" y1="80" x2="336" y2="80" stroke="#15803d" stroke-width="2"/>
+  <polygon points="240,80 250,75 250,85" fill="#15803d"/>
+  <polygon points="336,80 326,75 326,85" fill="#15803d"/>
+  <line x1="336" y1="70" x2="336" y2="200" stroke="#15803d" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="288" y="70" font-size="16" text-anchor="middle" fill="#15803d">≤ 12"</text>
+  <text x="140" y="290" font-size="22" font-weight="bold" text-anchor="middle" fill="#1f2937">A</text>
+  <!-- Panel B: under the bumper -->
+  <rect x="440" y="150" width="200" height="70" fill="#e5e7eb" stroke="#374151" stroke-width="2"/>
+  <rect x="636" y="186" width="22" height="40" rx="4" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>
+  <rect x="422" y="186" width="22" height="40" rx="4" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>
+  <circle cx="470" cy="236" r="14" fill="#9ca3af" stroke="#374151" stroke-width="2"/>
+  <circle cx="530" cy="236" r="14" fill="#9ca3af" stroke="#374151" stroke-width="2"/>
+  <circle cx="612" cy="214" r="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <ellipse cx="672" cy="243" rx="26" ry="7" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <line x1="640" y1="60" x2="640" y2="250" stroke="#15803d" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="690" y1="232" x2="630" y2="232" stroke="#374151" stroke-width="2"/>
+  <polygon points="626,232 636,227 636,237" fill="#374151"/>
+  <text x="540" y="290" font-size="22" font-weight="bold" text-anchor="middle" fill="#1f2937">B</text>
+</svg>

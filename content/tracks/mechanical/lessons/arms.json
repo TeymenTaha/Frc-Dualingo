@@ -1,0 +1,319 @@
+{
+  "slug": "arms",
+  "sources": [
+    {
+      "url": "http://hyperphysics.gsu.edu/hbase/torq2.html",
+      "title": "Torque calculation – HyperPhysics, Georgia State University (general physics)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-feedforward.html",
+      "title": "Introduction to DC Motor Feedforward – WPILib documentation (arm feedforward)",
+      "version": "WPILib stable docs, 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/controller/ArmFeedforward.html",
+      "title": "ArmFeedforward – WPILib Java API (angle measured from horizontal)",
+      "version": "WPILib API 2026.2.2",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/design-101.pdf?hsLang=en",
+      "title": "Design 101 – The Compass Alliance with FIRST (spring power, materials)",
+      "version": "Revision 1.0, Dec 2019",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, R608 (non-battery energy) and R204 (removal while DISABLED)",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://frcdesign.org/design-handbook/design-writeups/designing-for-controllability/",
+      "title": "Designing for Controllability – FRCDesign.org Design Handbook (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://frcdesign.org/mechanism-examples/pivots/6328_2023_pivot/",
+      "title": "6328 2023 Pivot – FRCDesign.org Mechanism Examples (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/operating-modes",
+      "title": "SPARK MAX Operating Modes (Idle Mode: brake and coast) – REV Robotics documentation",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A **pivoting arm** swings a mechanism around a shaft. Unlike an elevator, the load gravity puts on it changes with the angle.\n\nIn *Mechanism Loads* you met the **[[concept:gravity-torque|gravity torque]]** of an arm: **τ = m · g · L · cos θ**, with L the pivot-to-[[concept:center-of-gravity|center-of-gravity]] distance and θ measured from horizontal. It is largest when the arm is horizontal and zero straight up or straight down. WPILib's arm [[concept:feedforward|feedforward]] uses the same shape: its gravity term is kG × cos(angle), and ArmFeedforward expects 0 to mean the arm is parallel to the floor (WPILib 2026).\n\nThis lesson is about what that changing load means for the design: how the torque falls as the arm rises, and how springs and stops make an arm easier to control.",
+        "tr": "**Pivotlu kol (arm)** bir mekanizmayı bir mil etrafında döndürür. Asansörden farklı olarak yerçekiminin ona bindirdiği yük açıyla değişir.\n\n*Mekanizma Yükleri* dersinde kolun **[[concept:gravity-torque|yerçekimi torkunu]]** gördün: **τ = m · g · L · cos θ**. Burada L pivot ile [[concept:center-of-gravity|ağırlık merkezi]] arasındaki mesafe, θ yataydan ölçülen açıdır. Tork kol yatayken en büyük, dik yukarı ya da dik aşağıyken sıfırdır. WPILib'in kol [[concept:feedforward|feedforward]]'u da aynı biçimi kullanır: yerçekimi terimi kG × cos(açı)'dır ve ArmFeedforward, 0'ın kolun yere paralel olduğu anlamına gelmesini bekler (WPILib 2026).\n\nBu ders, değişen bu yükün tasarım için ne anlama geldiğiyle ilgili: kol kalktıkça tork nasıl azalır, yaylar ve stoplar kolu nasıl daha kolay kontrol edilir hale getirir."
+      },
+      "image": {
+        "file": "arms-gravity-torque.svg",
+        "alt": {
+          "en": "A pivoting arm drawn horizontal and at 60 degrees above horizontal. A weight arrow m·g hangs from the center of gravity in both positions. At 0 degrees the lever arm is the full distance L; at 60 degrees the horizontal distance from the pivot to the center of gravity shrinks to L · cos θ. The formula τ = m · g · L · cos θ is shown.",
+          "tr": "Yatay ve yataydan 60 derece yukarıda çizilmiş pivotlu bir kol. İki konumda da ağırlık merkezinden aşağı bir m·g ağırlık oku sarkıyor. 0 derecede moment kolu L mesafesinin tamamı; 60 derecede pivot ile ağırlık merkezi arasındaki yatay mesafe L · cos θ'ya küçülüyor. τ = m · g · L · cos θ formülü gösteriliyor."
+        },
+        "caption": {
+          "en": "Gravity always pulls down, so only the horizontal distance to the center of gravity counts.",
+          "tr": "Yerçekimi hep aşağı çeker; bu yüzden yalnızca ağırlık merkezine olan yatay mesafe önemlidir."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "straight-up",
+        "type": "true-false",
+        "prompt": {
+          "en": "An arm pointing straight up has zero gravity torque about its pivot, even though it is not resting on anything.",
+          "tr": "Dik yukarı bakan bir kolun pivotuna göre yerçekimi torku, hiçbir şeye dayanmasa bile sıfırdır."
+        },
+        "explanation": {
+          "en": "True. The center of gravity is directly above the pivot, so the horizontal lever arm is zero (cos 90° = 0). The balance is unstable, though: a small push either way makes gravity torque grow again, so arms usually stop at a hard stop just past vertical.",
+          "tr": "Doğru. Ağırlık merkezi tam pivotun üstündedir; yatay moment kolu sıfırdır (cos 90° = 0). Ancak bu denge kararsızdır: herhangi bir yöne küçük bir itme yerçekimi torkunu yeniden büyütür; bu yüzden kollar genellikle dikeyi biraz geçince bir durdurucuda durur."
+        },
+        "answer": true
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "torque-60",
+        "type": "numeric",
+        "prompt": {
+          "en": "An arm has a mass of 4 kg and its center of gravity is 0.5 m from the pivot. It is raised to 60° above horizontal. What is the gravity torque? Use g = 9.81 m/s².",
+          "tr": "Bir kolun kütlesi 4 kg ve ağırlık merkezi pivottan 0,5 m uzakta. Kol yataydan 60° yukarı kaldırılmış. Yerçekimi torku nedir? g = 9,81 m/s² al."
+        },
+        "explanation": {
+          "en": "τ = 4 × 9.81 × 0.5 × cos 60° = 19.62 × 0.5 = 9.81 N·m. The horizontal distance to the center of gravity has halved, so the torque has halved.",
+          "tr": "τ = 4 × 9,81 × 0,5 × cos 60° = 19,62 × 0,5 = 9,81 N·m. Ağırlık merkezine olan yatay mesafe yarıya inmiş, dolayısıyla tork da yarıya inmiş."
+        },
+        "answer": 9.81,
+        "tolerance": 0.1,
+        "unit": {
+          "en": "N·m",
+          "tr": "N·m"
+        },
+        "commonMistakes": [
+          {
+            "value": 16.99,
+            "feedback": {
+              "en": "You used sin 60°. With θ measured from horizontal, the horizontal distance is L · cos θ.",
+              "tr": "sin 60° kullandın. θ yataydan ölçüldüğünde yatay mesafe L · cos θ'dır."
+            }
+          },
+          {
+            "value": 19.62,
+            "feedback": {
+              "en": "That is the horizontal value. Raising the arm brings the center of gravity closer to above the pivot.",
+              "tr": "Bu yatay konumdaki değer. Kolu kaldırmak ağırlık merkezini pivotun üstüne yaklaştırır."
+            }
+          },
+          {
+            "value": 15.7,
+            "feedback": {
+              "en": "You used the arm length 0.8 m instead of the 0.5 m distance to the center of gravity.",
+              "tr": "Ağırlık merkezine olan 0,5 m yerine 0,8 m kol uzunluğunu kullandın."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Three tools make arms easier to control and safer:\n\n- **[[concept:counterbalance|Counterbalance]]**: a spring that pushes against gravity, so the motor supplies only the difference. Design 101 (Compass Alliance with FIRST): surgical tubing works only in tension but is easy to use and can be rerouted with pulleys; gas shocks give very high force in a small space. The 2026 manual (R608) allows stored energy from deformed robot parts and closed-loop COTS gas shocks. General engineering: a spring force does not follow cos θ exactly, so it balances the arm well only over part of its travel.\n- **[[concept:hard-stop|Hard stops]]** at both ends of travel: FRCDesign says they give a consistent zero and a defined travel limit; soft stops (TPU, foam) cushion impacts.\n- **Gearing**: arms need large reductions; FRCDesign's 6328 example used 228:1.\n\nWhen a robot is **disabled**, the manual says all outputs are turned off. REV: in brake mode the motor controller effectively shorts the motor wires to stop the motor quickly. That slows a falling arm, but it is not a lock; a counterbalance or a mechanical lock is what really holds it.",
+        "tr": "Üç araç kolların kontrolünü kolaylaştırır ve onları daha güvenli yapar:\n\n- **[[concept:counterbalance|Karşı denge (counterbalance)]]**: yerçekimine karşı iten bir yay; böylece motor yalnızca aradaki farkı sağlar. Design 101 (Compass Alliance ve FIRST): cerrahi lastik hortum (surgical tubing) yalnızca çekmede çalışır ama kullanımı kolaydır ve makaralarla yönlendirilebilir; gazlı amortisörler küçük hacimde çok yüksek kuvvet verir. 2026 kılavuzu (R608), şekil değiştiren robot parçalarında ve kapalı devre hazır (COTS) gazlı amortisörlerde depolanan enerjiye izin verir. Genel mühendislik: yay kuvveti cos θ'yı tam olarak izlemez; bu yüzden kolu hareketinin yalnızca bir bölümünde iyi dengeler.\n- Hareketin iki ucunda **[[concept:hard-stop|mekanik durdurucular]]**: FRCDesign'a göre tutarlı bir sıfır noktası ve tanımlı bir hareket sınırı sağlar; yumuşak durdurucular (TPU, köpük) darbeleri sönümler.\n- **Dişli oranı**: kollar büyük redüksiyon ister; FRCDesign'daki 6328 örneği 228:1 kullanmıştır.\n\nKılavuza göre robot **devre dışı (disabled)** olduğunda tüm çıkışlar kapatılır. REV: fren (brake) modunda motor sürücü, motoru hızla durdurmak için motor kablolarını fiilen birbirine kısa devre eder. Bu düşen bir kolu yavaşlatır ama bir kilit değildir; kolu gerçekten tutan şey karşı denge ya da mekanik bir kilittir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "counterbalance-match",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each part to what it does on an arm.",
+          "tr": "Her parçayı bir koldaki işiyle eşleştir."
+        },
+        "explanation": {
+          "en": "Gas shocks give high force in a small space; surgical tubing pulls only in tension and can be rerouted over pulleys; a hard stop sets a repeatable end position; a soft stop cushions the impact; brake mode slows the motor electrically but does not lock it.",
+          "tr": "Gazlı amortisör küçük hacimde yüksek kuvvet verir; cerrahi lastik hortum yalnızca çekmede çalışır ve makaralarla yönlendirilebilir; mekanik durdurucu tekrarlanabilir bir uç konum belirler; yumuşak durdurucu darbeyi sönümler; fren modu motoru elektriksel olarak yavaşlatır ama kilitlemez."
+        },
+        "pairs": [
+          {
+            "id": "gas",
+            "left": {
+              "en": "Gas shock",
+              "tr": "Gazlı amortisör"
+            },
+            "right": {
+              "en": "High counterbalance force in a small space",
+              "tr": "Küçük hacimde yüksek karşı denge kuvveti"
+            }
+          },
+          {
+            "id": "tubing",
+            "left": {
+              "en": "Surgical tubing",
+              "tr": "Cerrahi lastik hortum"
+            },
+            "right": {
+              "en": "Pulls in tension only; can be rerouted with pulleys",
+              "tr": "Yalnızca çekmede çalışır; makaralarla yönlendirilebilir"
+            }
+          },
+          {
+            "id": "hard",
+            "left": {
+              "en": "Hard stop",
+              "tr": "Mekanik durdurucu (hard stop)"
+            },
+            "right": {
+              "en": "Repeatable end position and zero",
+              "tr": "Tekrarlanabilir uç konum ve sıfır noktası"
+            }
+          },
+          {
+            "id": "soft",
+            "left": {
+              "en": "TPU or foam soft stop",
+              "tr": "TPU ya da köpük yumuşak durdurucu"
+            },
+            "right": {
+              "en": "Cushions the impact at the end of travel",
+              "tr": "Hareketin sonundaki darbeyi sönümler"
+            }
+          },
+          {
+            "id": "brake",
+            "left": {
+              "en": "Brake idle mode",
+              "tr": "Fren (brake) boşta modu"
+            },
+            "right": {
+              "en": "Slows the motor electrically, but is not a lock",
+              "tr": "Motoru elektriksel olarak yavaşlatır ama kilit değildir"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "arm-slams",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your scoring arm holds its position well while enabled, but every time the robot is disabled with the arm raised, it slams down onto the frame. Find a fix.",
+          "tr": "Skor kolun robot etkinken konumunu iyi tutuyor, ama kol kalkıkken robot her devre dışı kaldığında kol hızla şasiye çarpıyor. Bir çözüm bul."
+        },
+        "explanation": {
+          "en": "When disabled, all outputs turn off, so only mechanical parts can hold the arm. Brake mode slows it a little but is not a lock. A counterbalance (gas shock or tubing) takes most of the weight so the arm settles gently, and a cushioned hard stop takes the final impact. Code cannot help while the robot is disabled.",
+          "tr": "Robot devre dışıyken tüm çıkışlar kapanır; kolu yalnızca mekanik parçalar tutabilir. Fren modu kolu biraz yavaşlatır ama kilit değildir. Karşı denge (gazlı amortisör ya da lastik) ağırlığın çoğunu taşır ve kol yavaşça iner; yumuşatılmış bir durdurucu da son darbeyi karşılar. Robot devre dışıyken kod yardımcı olamaz."
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "Why does it only happen when the robot is disabled?",
+              "tr": "Bu neden yalnızca robot devre dışıyken oluyor?"
+            },
+            "choices": [
+              {
+                "id": "outputs-off",
+                "text": {
+                  "en": "Disabled turns off all motor outputs, so nothing holds the arm against gravity",
+                  "tr": "Devre dışı durumu tüm motor çıkışlarını kapatır; kolu yerçekimine karşı tutan bir şey kalmaz"
+                },
+                "next": "choose-fix"
+              },
+              {
+                "id": "pid-bug",
+                "text": {
+                  "en": "The PID gains are wrong",
+                  "tr": "PID kazançları yanlış"
+                },
+                "next": "pid-end"
+              }
+            ]
+          },
+          {
+            "id": "choose-fix",
+            "text": {
+              "en": "Which change do you make?",
+              "tr": "Hangi değişikliği yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "counter",
+                "text": {
+                  "en": "Add a gas shock counterbalance sized for the arm and a foam-padded hard stop",
+                  "tr": "Kola göre boyutlandırılmış bir gazlı amortisör karşı dengesi ve köpükle yumuşatılmış bir durdurucu eklerim"
+                },
+                "next": "fixed-end"
+              },
+              {
+                "id": "brake-only",
+                "text": {
+                  "en": "Set the motor controller to brake mode and change nothing else",
+                  "tr": "Motor sürücüyü fren moduna alırım, başka bir şey değiştirmem"
+                },
+                "next": "brake-end"
+              },
+              {
+                "id": "hold-code",
+                "text": {
+                  "en": "Write code that keeps holding the arm while disabled",
+                  "tr": "Robot devre dışıyken de kolu tutmaya devam eden kod yazarım"
+                },
+                "next": "code-end"
+              }
+            ]
+          },
+          {
+            "id": "pid-end",
+            "outcome": "failure",
+            "text": {
+              "en": "Retuning changes nothing: while disabled, no controller output reaches the motor, whatever the gains are.",
+              "tr": "Yeniden ayar hiçbir şeyi değiştirmiyor: robot devre dışıyken kazançlar ne olursa olsun motora hiçbir kontrolcü çıkışı ulaşmaz."
+            }
+          },
+          {
+            "id": "brake-end",
+            "outcome": "failure",
+            "text": {
+              "en": "Brake mode shorts the motor wires and slows the drop somewhat, but it is not a lock. The heavy arm still comes down hard and hits the frame.",
+              "tr": "Fren modu motor kablolarını kısa devre eder ve inişi biraz yavaşlatır, ama bir kilit değildir. Ağır kol yine sertçe iniyor ve şasiye çarpıyor."
+            }
+          },
+          {
+            "id": "code-end",
+            "outcome": "failure",
+            "text": {
+              "en": "Disabled means every output is commanded off. Code cannot drive the motor then, so the arm still falls.",
+              "tr": "Devre dışı, her çıkışın kapalı tutulması demektir. Kod o sırada motoru süremez; kol yine düşer."
+            }
+          },
+          {
+            "id": "fixed-end",
+            "outcome": "success",
+            "text": {
+              "en": "The gas shock carries most of the arm's weight, so when outputs turn off the arm settles slowly onto the padded hard stop. The motor also needs less current to hold the arm while enabled.",
+              "tr": "Gazlı amortisör kolun ağırlığının çoğunu taşıyor; çıkışlar kapandığında kol yavaşça yumuşatılmış durdurucuya iniyor. Robot etkinken de motor kolu tutmak için daha az akım çekiyor."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

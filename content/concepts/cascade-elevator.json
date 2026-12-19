@@ -1,0 +1,53 @@
+{
+  "slug": "cascade-elevator",
+  "track": "mechanical",
+  "title": {
+    "en": "Cascade elevator",
+    "tr": "Kademeli asansör (cascade elevator)"
+  },
+  "summary": {
+    "en": "A multi-stage elevator in which every stage moves at the same time, each the same distance relative to the stage below it.",
+    "tr": "Tüm kademelerin aynı anda hareket ettiği, her kademenin altındaki kademeye göre aynı mesafeyi gittiği çok kademeli asansör."
+  },
+  "detail": {
+    "en": "FRCDesign: in a cascade, each stage is driven by the previous stage. FIRST: every stage moves simultaneously by the same amount, and each stage has its own rope, belt or chain, so it is less likely to jam, but the tension forces are higher.\n\nGeometry: if each of n moving members (stages plus the carriage) moves x relative to the one below, the carriage moves n · x relative to the robot, and n times as fast as the first stage. General physics (energy): ignoring friction and stage weights, the drive must therefore pull with about n times the carriage load.",
+    "tr": "FRCDesign: kademeli (cascade) asansörde her kademe bir öncekini sürer. FIRST: tüm kademeler aynı anda ve aynı miktarda hareket eder; her kademenin kendi halatı, kayışı ya da zinciri vardır; bu yüzden sıkışma ihtimali düşüktür ama gerilme kuvvetleri daha yüksektir.\n\nGeometri: n hareketli elemanın (kademeler ve taşıyıcı) her biri altındakine göre x kadar giderse taşıyıcı robota göre n · x gider ve ilk kademeden n kat hızlı hareket eder. Genel fizik (enerji): sürtünme ve kademe ağırlıkları yok sayılırsa sürüşün yaklaşık n kat taşıyıcı yüküyle çekmesi gerekir."
+  },
+  "usage": {
+    "en": "Cascades are fast and the stages never wait for each other. FIRST notes the downside: more mass moves at once, so the center of gravity rises faster and the robot can become more tippy. WCP's GreyT cascade kit is a COTS example.",
+    "tr": "Cascade asansörler hızlıdır ve kademeler birbirini beklemez. FIRST dezavantajını da belirtir: aynı anda daha çok kütle hareket ettiği için ağırlık merkezi daha hızlı yükselir ve robot devrilmeye daha yatkın olabilir. WCP'nin GreyT cascade kiti hazır (COTS) bir örnektir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Two moving members (one stage + carriage), stage travel 24\": the carriage rises 48\".",
+        "tr": "İki hareketli eleman (bir kademe + taşıyıcı), kademe yolu 24\": taşıyıcı 48\" yükselir."
+      }
+    }
+  ],
+  "related": [
+    "continuous-elevator",
+    "hard-stop",
+    "center-of-gravity",
+    "roller-chain",
+    "timing-belt"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/lms/frc-guided-experience/m2/l4-extenders-lift-reach-climb-pdf.pdf?hsLang=en",
+      "title": "Extenders: Lift, Reach and Climb – FIRST Robotics Competition Guided Experience (FIRST)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://frcdesign.org/mechanism-examples/elevator/cascade/",
+      "title": "Cascade Elevators – FRCDesign.org Mechanism Examples (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wcproducts.com/welcome/greyt/greyt-elevator-cascade/assembly-instructions/multi-stage/string-and-chain",
+      "title": "GreyT Elevator (Cascade) – String & Chain assembly, WCP documentation",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

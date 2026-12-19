@@ -1,0 +1,52 @@
+{
+  "slug": "ratchet",
+  "track": "mechanical",
+  "title": {
+    "en": "Ratchet and pawl",
+    "tr": "Cırcır ve tırnak (ratchet and pawl)"
+  },
+  "summary": {
+    "en": "A toothed wheel and a spring-loaded pawl that let a shaft turn in only one direction.",
+    "tr": "Bir milin yalnızca tek yönde dönmesine izin veren dişli çark ve yaylı tırnak."
+  },
+  "detail": {
+    "en": "A ratchet allows motion in one direction and blocks it in the other. The teeth are asymmetric: in the free direction the pawl slides up the gentle slope of each tooth and drops into the next gap; in the other direction the pawl catches on the steep face and stops the motion (general engineering).\n\nIt is a mechanical lock: it holds without power. WCP's GreyT cascade elevator kit, for example, has an optional 1/2\" hex ratchet plate.",
+    "tr": "Cırcır (ratchet) bir yönde harekete izin verir, diğer yönde engeller. Dişler asimetriktir: serbest yönde tırnak (pawl) her dişin yumuşak eğiminden kayıp bir sonraki boşluğa düşer; diğer yönde ise dişin dik yüzüne takılır ve hareketi durdurur (genel mühendislik).\n\nMekanik bir kilittir: güç olmadan tutar. Örneğin WCP'nin GreyT cascade asansör kitinde isteğe bağlı 1/2\" hex cırcır plakası vardır."
+  },
+  "usage": {
+    "en": "Climbers use a ratchet so the robot keeps hanging when it is disabled. The 2026 manual (R204) requires that the robot can be removed from field elements while disabled and powered off, so the pawl needs a way to be released by hand.",
+    "tr": "Tırmanma mekanizmaları robot devre dışı kaldığında asılı kalmaya devam etsin diye cırcır kullanır. 2026 kılavuzu (R204), robotun devre dışı ve kapalıyken saha elemanlarından çıkarılabilmesini ister; bu yüzden tırnağın elle açılabilmesi gerekir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A winch drum with a ratchet can wind rope in to lift the robot, but the robot's weight cannot unwind it.",
+        "tr": "Cırcırlı bir vinç tamburu robotu kaldırmak için halatı sarabilir; ama robotun ağırlığı onu geri çözemez."
+      }
+    }
+  ],
+  "related": [
+    "counterbalance",
+    "hard-stop",
+    "hex-shaft",
+    "torque"
+  ],
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Ratchet_(device)",
+      "title": "Ratchet (device) – Wikipedia (general engineering)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wcproducts.com/welcome/greyt/greyt-elevator-cascade/assembly-instructions/multi-stage/carriage",
+      "title": "GreyT Elevator (Cascade) – Multi-stage carriage assembly (bearing blocks, ratchet plate), WCP documentation",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, R608 (non-battery energy) and R204 (removal while DISABLED)",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

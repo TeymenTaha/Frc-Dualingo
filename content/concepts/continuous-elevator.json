@@ -1,0 +1,47 @@
+{
+  "slug": "continuous-elevator",
+  "track": "mechanical",
+  "title": {
+    "en": "Continuous elevator",
+    "tr": "Sürekli halatlı asansör (continuous elevator)"
+  },
+  "summary": {
+    "en": "A multi-stage elevator rigged with one rope, belt or chain, in which the stages move one after another.",
+    "tr": "Tek bir halat, kayış ya da zincirle donatılmış, kademelerin sırayla hareket ettiği çok kademeli asansör."
+  },
+  "detail": {
+    "en": "FIRST: in a continuous elevator one stage moves at a time. The carriage travels to the top of the first stage, then the second stage rises, and so on. A motor pulls on a single rope, belt or chain.\n\nFIRST lists the trade-off: less tension than a cascade, but more likely to jam. Because one rigging line runs through the whole elevator, the carriage moves at the rigging speed and the force in the rigging stays close to the load (general physics, ignoring friction).",
+    "tr": "FIRST: sürekli (continuous) asansörde aynı anda yalnızca bir kademe hareket eder. Taşıyıcı önce ilk kademenin tepesine çıkar, sonra ikinci kademe yükselir ve bu böyle devam eder. Motor tek bir halatı, kayışı ya da zinciri çeker.\n\nFIRST'ün belirttiği ödünleşim: cascade'den daha az gerilme, ama daha yüksek sıkışma ihtimali. Tek bir donanım hattı tüm asansörden geçtiği için taşıyıcı donanım hızında hareket eder ve donanımdaki kuvvet yüke yakın kalır (genel fizik, sürtünme yok sayılarak)."
+  },
+  "usage": {
+    "en": "Keep the rigging away from sharp edges that could cut it over time (FIRST). FRCDesign lists continuous examples driven by cable and by timing belt, both with COTS bearing blocks.",
+    "tr": "Donanımı zamanla kesebilecek keskin kenarlardan uzak tut (FIRST). FRCDesign, kabloyla ve triger kayışıyla sürülen, ikisi de hazır rulman blokları kullanan continuous örnekler listeler."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A two-stage continuous elevator first lifts the carriage to the top of the stage, then lifts the stage.",
+        "tr": "İki kademeli sürekli bir asansör önce taşıyıcıyı kademenin tepesine kaldırır, sonra kademeyi kaldırır."
+      }
+    }
+  ],
+  "related": [
+    "cascade-elevator",
+    "hard-stop",
+    "timing-belt",
+    "box-tube"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/lms/frc-guided-experience/m2/l4-extenders-lift-reach-climb-pdf.pdf?hsLang=en",
+      "title": "Extenders: Lift, Reach and Climb – FIRST Robotics Competition Guided Experience (FIRST)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://frcdesign.org/mechanism-examples/elevator/continuous/",
+      "title": "Continuous Elevators – FRCDesign.org Mechanism Examples (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

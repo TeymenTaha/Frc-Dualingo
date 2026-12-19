@@ -12,6 +12,7 @@
   "paths": [
     "mechanical-fundamentals",
     "drivetrains",
-    "motors-and-gearboxes"
+    "motors-and-gearboxes",
+    "mechanisms"
   ]
 }

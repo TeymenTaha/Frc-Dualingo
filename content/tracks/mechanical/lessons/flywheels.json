@@ -1,0 +1,445 @@
+{
+  "slug": "flywheels",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/lms/frc-guided-experience/m2/l3-launchers-placers-pdf.pdf?hsLang=en",
+      "title": "Launchers and Placers – FIRST Robotics Competition Guided Experience (FIRST)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://frcdesign.org/mechanism-examples/shooter/1678_2022_shooter/",
+      "title": "1678 2022 Shooter – FRCDesign.org Mechanism Examples (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "http://hyperphysics.gsu.edu/hbase/mi.html",
+      "title": "Moment of Inertia – HyperPhysics, Georgia State University (general physics)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "http://hyperphysics.gsu.edu/hbase/rke.html",
+      "title": "Rotational Kinetic Energy – HyperPhysics, Georgia State University (general physics)",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A **hooded flywheel launcher** is the classic FRC shooter when a robot needs fast, repeated shots (FIRST). Its parts:\n\n1. **Launcher wheel**: chosen to suit the game piece and how much it can be compressed.\n2. **[[concept:flywheel|Flywheel]]** (inertia wheel): extra spinning mass that keeps the wheel speed steady.\n3. **Hood**: a curved plate that guides the piece and presses it against the wheel, giving consistent contact (compression).\n4. The game piece.\n5. A feeder (indexer) that pushes the piece into the wheel when it is time to shoot.\n\nA hooded shooter puts **backspin** on the piece. FIRST: you change the shot by changing the wheel speed or the hood geometry; a hood that wraps further around the wheel gives a lower, flatter shot, a short hood a higher lob. Two-sided or top-and-bottom wheel launchers can shoot without backspin. Safety: flywheels often spin at several thousand rpm, so keep hands and loose items away.",
+        "tr": "**Kapaklı volanlı atıcı (hooded flywheel launcher)**, robotun hızlı ve art arda atış yapması gerektiğinde kullanılan klasik FRC atıcısıdır (FIRST). Parçaları:\n\n1. **Atıcı teker**: oyun parçasına ve parçanın ne kadar sıkıştırılabildiğine göre seçilir.\n2. **[[concept:flywheel|Volan]]** (atalet tekeri): teker hızını sabit tutan ek dönen kütle.\n3. **Kapak (hood)**: parçayı yönlendiren ve tekere bastırarak sürekli temas (sıkıştırma) sağlayan kavisli plaka.\n4. Oyun parçası.\n5. Atış zamanı gelince parçayı tekere iten besleyici (indexer).\n\nKapaklı atıcı parçaya **ters dönüş (backspin)** verir. FIRST: atışı teker hızını ya da kapak geometrisini değiştirerek ayarlarsın; tekerin etrafını daha çok saran kapak daha alçak ve düz bir atış, kısa kapak daha yüksek bir lob atışı verir. İki yanlı ya da üst-alt tekerli atıcılar ters dönüş olmadan atabilir. Güvenlik: volanlar çoğu zaman birkaç bin dev/dk ile döner; elleri ve sarkan eşyaları uzak tut."
+      },
+      "image": {
+        "file": "flywheels-hooded-shooter.svg",
+        "alt": {
+          "en": "Side view of a hooded flywheel shooter with numbered parts: 1 the launcher wheel spinning clockwise, 2 a heavy flywheel ring on the same shaft, 3 the curved hood wrapped about a quarter turn around the wheel, 4 a ball squeezed between wheel and hood, 5 a feeder roller below. A dashed arrow shows the ball leaving upward and forward. The formula v = π · d · rpm / 60 gives the wheel surface speed.",
+          "tr": "Numaralı parçalarıyla kapaklı volanlı bir atıcının yandan görünüşü: 1 saat yönünde dönen atıcı teker, 2 aynı mildeki ağır volan halkası, 3 tekerin etrafını yaklaşık çeyrek tur saran kavisli kapak, 4 teker ile kapak arasında sıkışmış top, 5 altta besleyici silindir. Kesikli bir ok topun yukarı ve ileri çıktığını gösteriyor. v = π · d · dev/dk / 60 formülü teker yüzey hızını verir."
+        },
+        "caption": {
+          "en": "1 wheel · 2 flywheel mass · 3 hood · 4 game piece · 5 feeder",
+          "tr": "1 teker · 2 volan kütlesi · 3 kapak (hood) · 4 oyun parçası · 5 besleyici"
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "find-hood",
+        "type": "hotspot",
+        "prompt": {
+          "en": "Tap the part that guides the ball and presses it against the shooter wheel.",
+          "tr": "Topu yönlendiren ve atıcı tekere bastıran parçaya dokun."
+        },
+        "hint": {
+          "en": "It does not spin.",
+          "tr": "Bu parça dönmez."
+        },
+        "explanation": {
+          "en": "The hood is the fixed curved plate around the wheel. It sets the compression and the exit direction; changing how far it wraps around the wheel changes the shot.",
+          "tr": "Kapak (hood), tekerin etrafındaki sabit kavisli plakadır. Sıkıştırmayı ve çıkış yönünü belirler; tekeri ne kadar sardığını değiştirmek atışı değiştirir."
+        },
+        "diagram": {
+          "width": 400,
+          "height": 340,
+          "description": {
+            "en": "Side view of a hooded shooter: a large wheel with a heavy ring inside it, a curved plate wrapped around the upper left of the wheel, a ball squeezed between the wheel and the curved plate, and a small roller below the curved plate.",
+            "tr": "Kapaklı bir atıcının yandan görünüşü: içinde ağır bir halka olan büyük bir teker, tekerin sol üstünü saran kavisli bir plaka, teker ile kavisli plaka arasında sıkışmış bir top ve kavisli plakanın altında küçük bir silindir."
+          },
+          "elements": [
+            {
+              "kind": "circle",
+              "cx": 260,
+              "cy": 210,
+              "r": 60,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 260,
+              "cy": 210,
+              "r": 44,
+              "tone": "metal",
+              "fill": "outline"
+            },
+            {
+              "kind": "circle",
+              "cx": 260,
+              "cy": 210,
+              "r": 6,
+              "tone": "black",
+              "fill": "solid"
+            },
+            {
+              "kind": "path",
+              "d": "M 151.75 272.5 A 125 125 0 0 1 197.5 101.75",
+              "tone": "black",
+              "fill": "outline"
+            },
+            {
+              "kind": "circle",
+              "cx": 170,
+              "cy": 186,
+              "r": 33,
+              "tone": "yellow",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 205,
+              "cy": 305,
+              "r": 16,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "line",
+              "x1": 222,
+              "y1": 124,
+              "x2": 330,
+              "y2": 62,
+              "tone": "success",
+              "width": 3,
+              "dashed": true,
+              "arrow": true
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "hood",
+            "area": {
+              "kind": "rect",
+              "x": 158,
+              "y": 92,
+              "width": 50,
+              "height": 44
+            }
+          },
+          {
+            "id": "wheel",
+            "area": {
+              "kind": "circle",
+              "cx": 285,
+              "cy": 230,
+              "r": 25
+            },
+            "feedback": {
+              "en": "That is the launcher wheel. It spins and drives the ball; the hood is the part that stays still.",
+              "tr": "Bu atıcı teker. Döner ve topu sürer; kapak ise yerinde duran parçadır."
+            }
+          },
+          {
+            "id": "ball",
+            "area": {
+              "kind": "circle",
+              "cx": 170,
+              "cy": 186,
+              "r": 26
+            },
+            "feedback": {
+              "en": "That is the game piece itself.",
+              "tr": "Bu oyun parçasının kendisi."
+            }
+          },
+          {
+            "id": "feeder",
+            "area": {
+              "kind": "circle",
+              "cx": 205,
+              "cy": 305,
+              "r": 18
+            },
+            "feedback": {
+              "en": "That is the feeder roller: it pushes the ball into the wheel but does not shape the shot.",
+              "tr": "Bu besleyici silindir: topu tekere iter ama atışı şekillendirmez."
+            }
+          }
+        ],
+        "correct": [
+          "hood"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "The shooter wheel's **surface speed** is how fast its tread moves: the [[concept:wheel-circumference|circumference]] times the revolutions per second, v = π · d · rpm / 60. It works exactly like drive speed, only the wheel never touches the floor.\n\nIn a hooded shooter the ball rolls between the moving wheel and the **stationary** hood. In the ideal case with no slip, a ball rolling between a moving surface and a still one moves its center at **half** the surface speed (general physics). Real shooters lose more to slip and compression, so teams tune speed by testing.\n\nTo pick a speed you also need the motor: its [[concept:free-speed|free speed]] divided by the [[concept:gear-ratio|gear ratio]] (or multiplied, if the stage speeds up) is the wheel's maximum rpm.",
+        "tr": "Atıcı tekerin **yüzey hızı**, dış yüzeyinin ne kadar hızlı hareket ettiğidir: [[concept:wheel-circumference|çevre]] çarpı saniyedeki tur sayısı, v = π · d · dev/dk / 60. Sürüş hızıyla tamamen aynı mantıktır; tek fark tekerin yere değmemesidir.\n\nKapaklı atıcıda top, hareket eden teker ile **sabit** kapak arasında yuvarlanır. Kaymanın olmadığı ideal durumda, hareketli bir yüzey ile sabit bir yüzey arasında yuvarlanan topun merkezi yüzey hızının **yarısıyla** ilerler (genel fizik). Gerçek atıcılar kayma ve sıkıştırma yüzünden daha fazla kaybeder; bu yüzden takımlar hızı test ederek ayarlar.\n\nHız seçmek için motoru da bilmen gerekir: motorun [[concept:free-speed|serbest hızı]] [[concept:gear-ratio|dişli oranına]] bölününce (kademe hızlandırıyorsa çarpılınca) tekerin en yüksek dev/dk değeri bulunur."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "surface-speed",
+        "type": "numeric",
+        "prompt": {
+          "en": "A 4\"-diameter shooter wheel spins at 3000 rpm. What is its surface speed in feet per second?",
+          "tr": "4\" çaplı bir atıcı teker 3000 dev/dk ile dönüyor. Yüzey hızı saniyede kaç feet'tir?"
+        },
+        "hint": {
+          "en": "Circumference in inches × revolutions per second, then convert inches to feet.",
+          "tr": "İnç cinsinden çevre × saniyedeki tur, sonra inçi feet'e çevir."
+        },
+        "explanation": {
+          "en": "Circumference = π × 4 = 12.566\". Revolutions per second = 3000 / 60 = 50. Surface speed = 12.566 × 50 = 628.3 in/s = 628.3 / 12 = 52.36 ft/s.",
+          "tr": "Çevre = π × 4 = 12,566\". Saniyedeki tur = 3000 / 60 = 50. Yüzey hızı = 12,566 × 50 = 628,3 inç/s = 628,3 / 12 = 52,36 ft/s."
+        },
+        "answer": 52.36,
+        "tolerance": 0.3,
+        "unit": {
+          "en": "ft/s",
+          "tr": "ft/s"
+        },
+        "commonMistakes": [
+          {
+            "value": 628.3,
+            "feedback": {
+              "en": "That is inches per second. Divide by 12 for feet.",
+              "tr": "Bu inç/saniye. Feet için 12'ye böl."
+            }
+          },
+          {
+            "value": 26.18,
+            "feedback": {
+              "en": "You used the radius (π × 2). Circumference is π × diameter.",
+              "tr": "Yarıçapı kullandın (π × 2). Çevre π × çaptır."
+            }
+          },
+          {
+            "value": 16.67,
+            "feedback": {
+              "en": "You forgot π: one turn moves the tread π × d, not d.",
+              "tr": "π'yi unuttun: bir tur yüzeyi d değil, π × d kadar hareket ettirir."
+            }
+          },
+          {
+            "value": 3141.6,
+            "feedback": {
+              "en": "That is feet per minute. Divide by 60 for per second.",
+              "tr": "Bu feet/dakika. Saniye için 60'a böl."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "ideal-exit-speed",
+        "type": "numeric",
+        "prompt": {
+          "en": "The same wheel (surface speed 52.36 ft/s) launches a ball that rolls against a fixed hood. In the ideal no-slip model, how fast does the ball's center leave the shooter?",
+          "tr": "Aynı teker (yüzey hızı 52,36 ft/s) sabit bir kapağa karşı yuvarlanan bir topu fırlatıyor. Kaymasız ideal modelde topun merkezi atıcıdan ne hızla çıkar?"
+        },
+        "hint": {
+          "en": "One side of the ball moves with the wheel, the other side touches something that does not move.",
+          "tr": "Topun bir tarafı tekerle birlikte hareket ediyor, diğer tarafı ise hareket etmeyen bir şeye değiyor."
+        },
+        "explanation": {
+          "en": "The ball touches the wheel surface (52.36 ft/s) on one side and the still hood (0 ft/s) on the other. Rolling without slip, its center moves at the average: 52.36 / 2 = 26.18 ft/s. Real shots are a bit slower because of slip and compression losses.",
+          "tr": "Top bir taraftan teker yüzeyine (52,36 ft/s), diğer taraftan sabit kapağa (0 ft/s) değiyor. Kaymadan yuvarlanınca merkezi ortalama hızla ilerler: 52,36 / 2 = 26,18 ft/s. Gerçek atışlar kayma ve sıkıştırma kayıpları yüzünden biraz daha yavaştır."
+        },
+        "answer": 26.18,
+        "tolerance": 0.3,
+        "unit": {
+          "en": "ft/s",
+          "tr": "ft/s"
+        },
+        "commonMistakes": [
+          {
+            "value": 52.36,
+            "feedback": {
+              "en": "That would be true only if both sides of the ball were driven at surface speed. The hood does not move.",
+              "tr": "Bu, ancak topun iki tarafı da yüzey hızında sürülseydi doğru olurdu. Kapak hareket etmiyor."
+            }
+          },
+          {
+            "value": 104.72,
+            "feedback": {
+              "en": "The ball cannot move faster than the surface driving it.",
+              "tr": "Top, onu süren yüzeyden daha hızlı gidemez."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Every shot takes energy out of the wheel, so it slows down; if the next ball arrives before the wheel is back to speed, that shot falls short. That is why shooters add a **[[concept:flywheel|flywheel]]**.\n\nThe energy stored in a spinning wheel is ½ · I · ω² (general physics). I is the **[[concept:moment-of-inertia|moment of inertia]]**: it grows with mass and with the **square** of the distance from the axis, so mass at the rim helps most. More inertia means a smaller speed drop per shot, so shots are more consistent (FRCDesign's write-up of 1678's 2022 shooter says the same). The cost: with the same motor, a heavier flywheel takes **longer to spin up** and to **recover** to full speed, and it adds weight.",
+        "tr": "Her atış tekerden enerji alır ve teker yavaşlar; sonraki top teker hızına dönmeden gelirse o atış kısa kalır. Atıcılara **[[concept:flywheel|volan]]** eklenmesinin nedeni budur.\n\nDönen bir tekerde depolanan enerji ½ · I · ω²'dir (genel fizik). I **[[concept:moment-of-inertia|eylemsizlik momentidir]]**: kütleyle ve eksene olan uzaklığın **karesiyle** artar; bu yüzden kenardaki kütle en çok işe yarar. Daha fazla atalet, atış başına daha küçük hız düşüşü ve dolayısıyla daha tutarlı atışlar demektir (FRCDesign'ın 1678'in 2022 atıcısı hakkındaki yazısı da aynısını söyler). Bedeli: aynı motorla daha ağır bir volanın **hızlanması** ve tam hıza **toparlanması** daha uzun sürer, ayrıca ağırlık ekler."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "short-second-shot",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your shooter hits the target with the first ball of a quick burst, but the second ball, fed right after, falls short. What is the most likely cause?",
+          "tr": "Atıcın hızlı bir seride ilk topu hedefe sokuyor, ama hemen ardından beslenen ikinci top kısa düşüyor. En olası neden nedir?"
+        },
+        "explanation": {
+          "en": "The first ball took energy from the wheel and slowed it. The second ball arrived before the wheel recovered, so it left slower. Fixes: more flywheel inertia, waiting until the measured speed is back at the setpoint before feeding, or more motor power for faster recovery.",
+          "tr": "İlk top tekerden enerji aldı ve onu yavaşlattı. İkinci top teker toparlanmadan geldi, bu yüzden daha yavaş çıktı. Çözümler: daha fazla volan ataleti, ölçülen hız hedefe dönene kadar beslemeyi bekletmek ya da daha hızlı toparlanma için daha fazla motor gücü."
+        },
+        "options": [
+          {
+            "id": "recovery",
+            "text": {
+              "en": "The wheel slowed down after the first shot and had not recovered yet",
+              "tr": "Teker ilk atıştan sonra yavaşladı ve henüz toparlanmadı"
+            }
+          },
+          {
+            "id": "hood-angle",
+            "text": {
+              "en": "The hood angle changed between the two shots",
+              "tr": "Kapak açısı iki atış arasında değişti"
+            },
+            "feedback": {
+              "en": "Possible on a loose adjustable hood, but it would affect every shot, not only the second of a burst.",
+              "tr": "Gevşek ayarlı bir kapakta mümkün, ama sadece serinin ikinci topunu değil her atışı etkilerdi."
+            }
+          },
+          {
+            "id": "too-heavy",
+            "text": {
+              "en": "The flywheel is too heavy",
+              "tr": "Volan fazla ağır"
+            },
+            "feedback": {
+              "en": "A heavier flywheel loses less speed per shot. Too much inertia slows spin-up, but it does not make the second ball of a burst slower than the first.",
+              "tr": "Daha ağır volan atış başına daha az hız kaybeder. Fazla atalet hızlanmayı yavaşlatır ama serinin ikinci topunu birinciden yavaş yapmaz."
+            }
+          },
+          {
+            "id": "compliant",
+            "text": {
+              "en": "The wheels are too soft",
+              "tr": "Tekerler çok yumuşak"
+            },
+            "feedback": {
+              "en": "Wheel hardness changes grip and exit speed for every shot, not just the second one.",
+              "tr": "Teker sertliği her atışın kavramasını ve çıkış hızını değiştirir; yalnızca ikincisini değil."
+            }
+          }
+        ],
+        "correct": [
+          "recovery"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "energy-squared",
+        "type": "true-false",
+        "prompt": {
+          "en": "If you spin the same flywheel twice as fast, it stores twice as much energy.",
+          "tr": "Aynı volanı iki kat hızlı döndürürsen iki kat enerji depolar."
+        },
+        "explanation": {
+          "en": "False. Stored energy is ½ · I · ω², so doubling the speed stores four times the energy. That is also why spinning up to a higher speed takes much longer.",
+          "tr": "Yanlış. Depolanan enerji ½ · I · ω²'dir; hızı iki katına çıkarmak dört kat enerji depolar. Daha yüksek hıza çıkmanın çok daha uzun sürmesinin nedeni de budur."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "launcher-config",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each launcher choice to its effect (FIRST guided experience).",
+          "tr": "Her atıcı seçimini etkisiyle eşleştir (FIRST guided experience)."
+        },
+        "explanation": {
+          "en": "A hooded single wheel gives backspin; wheels on both sides can shoot without backspin; adding flywheel mass keeps the speed steady between shots; wrapping the hood further gives a flatter shot; a short hood gives a lob.",
+          "tr": "Tek tekerli kapaklı atıcı ters dönüş verir; iki yanda teker ters dönüşsüz atabilir; volan kütlesi eklemek atışlar arasında hızı sabit tutar; kapağı daha çok sarmak daha düz bir atış, kısa kapak lob atışı verir."
+        },
+        "pairs": [
+          {
+            "id": "hooded",
+            "left": {
+              "en": "Single wheel with a hood",
+              "tr": "Kapaklı tek teker"
+            },
+            "right": {
+              "en": "Puts backspin on the piece",
+              "tr": "Parçaya ters dönüş verir"
+            }
+          },
+          {
+            "id": "two-sided",
+            "left": {
+              "en": "Wheels on both sides of the piece",
+              "tr": "Parçanın iki yanında teker"
+            },
+            "right": {
+              "en": "Can shoot without backspin",
+              "tr": "Ters dönüş olmadan atabilir"
+            }
+          },
+          {
+            "id": "mass",
+            "left": {
+              "en": "Extra flywheel mass",
+              "tr": "Ek volan kütlesi"
+            },
+            "right": {
+              "en": "Smaller speed drop per shot",
+              "tr": "Atış başına daha küçük hız düşüşü"
+            }
+          },
+          {
+            "id": "long-hood",
+            "left": {
+              "en": "Hood wrapped further around the wheel",
+              "tr": "Tekeri daha çok saran kapak"
+            },
+            "right": {
+              "en": "Lower, flatter trajectory",
+              "tr": "Daha alçak, düz yörünge"
+            }
+          },
+          {
+            "id": "short-hood",
+            "left": {
+              "en": "Hood that barely wraps the wheel",
+              "tr": "Tekeri çok az saran kapak"
+            },
+            "right": {
+              "en": "Higher lob shot",
+              "tr": "Daha yüksek lob atışı"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

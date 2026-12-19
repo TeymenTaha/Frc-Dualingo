@@ -1,0 +1,475 @@
+{
+  "slug": "elevators",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/lms/frc-guided-experience/m2/l4-extenders-lift-reach-climb-pdf.pdf?hsLang=en",
+      "title": "Extenders: Lift, Reach and Climb – FIRST Robotics Competition Guided Experience (FIRST)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://frcdesign.org/mechanism-examples/elevator/cascade/",
+      "title": "Cascade Elevators – FRCDesign.org Mechanism Examples (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://frcdesign.org/mechanism-examples/elevator/continuous/",
+      "title": "Continuous Elevators – FRCDesign.org Mechanism Examples (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wcproducts.com/welcome/greyt/greyt-elevator-cascade/assembly-instructions/multi-stage/string-and-chain",
+      "title": "GreyT Elevator (Cascade) – String & Chain assembly, WCP documentation",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wcproducts.com/welcome/greyt/greyt-elevator-cascade/assembly-instructions/multi-stage/carriage",
+      "title": "GreyT Elevator (Cascade) – Multi-stage carriage assembly (bearing blocks, ratchet plate), WCP documentation",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://frcdesign.org/design-handbook/design-writeups/designing-for-controllability/",
+      "title": "Designing for Controllability – FRCDesign.org Design Handbook (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "An **elevator** gives straight up-and-down motion. FIRST lists its parts:\n\n- **Carriage**: the part that rides up and down. Its front carries the manipulator (for example a roller claw); its back is tied to the rigging.\n- **Uprights**: usually [[concept:box-tube|box tube]], often braced diagonally to the frame.\n- **Linear slides or bearings**: let the carriage and stages ride smoothly along the tubes. FRC elevators often use COTS **bearing blocks** that clamp to the tube and hold small radial [[concept:bearing|bearings]] against its faces (WCP GreyT, FRCDesign examples).\n- **Rigging**: chain, belt, string or rope that moves the carriage. [[concept:timing-belt|Timing belts]] have little backlash and are common in elevators; [[concept:roller-chain|chain]] is strong but stretches and needs tensioning; rope is light but stretches as knots tighten, so WCP says to re-tension it after the elevator has been powered.\n\nAlso plan cable management (FIRST suggests a cable carrier, \"wire chain\") and sensors so the code knows the height.",
+        "tr": "**Asansör (elevator)** düz yukarı-aşağı hareket sağlar. FIRST parçalarını şöyle sıralar:\n\n- **Taşıyıcı (carriage)**: yukarı aşağı kayan parça. Önünde manipülatör (örneğin bir roller claw), arkasında donanım (rigging) bağlantısı bulunur.\n- **Dikmeler (uprights)**: genellikle [[concept:box-tube|kutu profil]]; çoğu zaman şasiye çapraz bir destekle bağlanır.\n- **Lineer kızaklar ya da rulmanlar**: taşıyıcının ve kademelerin borular boyunca düzgün kaymasını sağlar. FRC asansörleri çoğunlukla boruya sıkıştırılan ve küçük radyal [[concept:bearing|rulmanları]] borunun yüzeylerine dayayan hazır **rulman blokları (bearing block)** kullanır (WCP GreyT, FRCDesign örnekleri).\n- **Donanım (rigging)**: taşıyıcıyı hareket ettiren zincir, kayış, ip ya da halat. [[concept:timing-belt|Triger kayışlarının]] boşluğu (backlash) azdır ve asansörlerde yaygındır; [[concept:roller-chain|zincir]] güçlüdür ama uzar ve gerdirilmesi gerekir; halat hafiftir ama düğümler sıkılaştıkça uzar, bu yüzden WCP asansör çalıştırıldıktan sonra yeniden gerdirilmesini söyler.\n\nKablo yönetimini (FIRST kablo zinciri, \"wire chain\" önerir) ve kodun yüksekliği bilmesi için sensörleri de planla."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "find-carriage",
+        "type": "hotspot",
+        "prompt": {
+          "en": "Tap the carriage of this elevator.",
+          "tr": "Bu asansörün taşıyıcısına (carriage) dokun."
+        },
+        "hint": {
+          "en": "It is the part the manipulator would bolt to, and it rides on the last stage.",
+          "tr": "Manipülatörün cıvatalanacağı parçadır ve son kademenin üzerinde kayar."
+        },
+        "explanation": {
+          "en": "The carriage is the small block riding on the moving stage. The tall tube on the left is the fixed stage bolted to the robot, the middle tube is the moving stage, and the pulley at its top carries the rope that lifts the carriage.",
+          "tr": "Taşıyıcı, hareketli kademe üzerinde kayan küçük bloktur. Soldaki uzun boru robota cıvatalı sabit kademe, ortadaki boru hareketli kademedir; onun tepesindeki makara da taşıyıcıyı kaldıran halatı taşır."
+        },
+        "diagram": {
+          "width": 360,
+          "height": 380,
+          "description": {
+            "en": "Side view of a two-stage elevator, partly raised: a tall fixed tube on the left, a second tube beside it that has moved up, a small box riding on the second tube, a pulley at the top of the second tube, and a motor drum near the floor.",
+            "tr": "Kısmen yükselmiş iki kademeli bir asansörün yandan görünüşü: solda uzun sabit bir boru, yanında yukarı çıkmış ikinci bir boru, ikinci borunun üzerinde kayan küçük bir kutu, ikinci borunun tepesinde bir makara ve yere yakın bir motor tamburu."
+          },
+          "elements": [
+            {
+              "kind": "line",
+              "x1": 10,
+              "y1": 360,
+              "x2": 350,
+              "y2": 360,
+              "tone": "muted",
+              "width": 2
+            },
+            {
+              "kind": "rect",
+              "x": 120,
+              "y": 140,
+              "width": 24,
+              "height": 220,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 152,
+              "y": 70,
+              "width": 20,
+              "height": 220,
+              "tone": "success",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 180,
+              "y": 180,
+              "width": 44,
+              "height": 40,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 162,
+              "cy": 70,
+              "r": 8,
+              "tone": "default",
+              "fill": "outline"
+            },
+            {
+              "kind": "path",
+              "d": "M 144 300 L 156 70 L 162 62 L 169 70 L 182 218",
+              "tone": "danger",
+              "fill": "outline"
+            },
+            {
+              "kind": "circle",
+              "cx": 100,
+              "cy": 330,
+              "r": 12,
+              "tone": "yellow",
+              "fill": "soft"
+            },
+            {
+              "kind": "line",
+              "x1": 100,
+              "y1": 318,
+              "x2": 154,
+              "y2": 286,
+              "tone": "muted",
+              "width": 2,
+              "dashed": true
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "carriage",
+            "area": {
+              "kind": "rect",
+              "x": 184,
+              "y": 182,
+              "width": 40,
+              "height": 36
+            }
+          },
+          {
+            "id": "fixed",
+            "area": {
+              "kind": "rect",
+              "x": 120,
+              "y": 310,
+              "width": 24,
+              "height": 48
+            },
+            "feedback": {
+              "en": "That is the fixed stage: it is bolted to the robot and does not move.",
+              "tr": "Bu sabit kademe: robota cıvatalıdır ve hareket etmez."
+            }
+          },
+          {
+            "id": "stage",
+            "area": {
+              "kind": "rect",
+              "x": 152,
+              "y": 230,
+              "width": 20,
+              "height": 58
+            },
+            "feedback": {
+              "en": "That is the moving stage. The carriage rides on it.",
+              "tr": "Bu hareketli kademe. Taşıyıcı onun üzerinde kayar."
+            }
+          },
+          {
+            "id": "pulley",
+            "area": {
+              "kind": "circle",
+              "cx": 162,
+              "cy": 70,
+              "r": 12
+            },
+            "feedback": {
+              "en": "That is a pulley at the top of the stage; the rope over it lifts the carriage.",
+              "tr": "Bu kademenin tepesindeki makara; üzerinden geçen halat taşıyıcıyı kaldırır."
+            }
+          },
+          {
+            "id": "drum",
+            "area": {
+              "kind": "circle",
+              "cx": 100,
+              "cy": 330,
+              "r": 14
+            },
+            "feedback": {
+              "en": "That is the motor drum or sprocket that drives the stage.",
+              "tr": "Bu kademeyi süren motor tamburu ya da sprocket."
+            }
+          }
+        ],
+        "correct": [
+          "carriage"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Multi-stage elevators reach high but stay short when retracted. How the stages move depends on the rigging (FIRST):\n\n- **[[concept:continuous-elevator|Continuous]]**: one rope, belt or chain runs through the whole elevator, and **one stage moves at a time**: the carriage goes to the top of the first stage, then the next stage rises. Less tension, but more likely to jam.\n- **[[concept:cascade-elevator|Cascade]]**: every stage has its own rigging and **all stages move at the same time, each the same amount** relative to the one below. Less likely to jam, but the tension forces are higher, and the [[concept:center-of-gravity|center of gravity]] rises faster, so the robot can get tippy.\n\nCascade geometry: with n moving members (stages plus carriage), if each moves x relative to the one below, the carriage moves **n · x** and n times as fast as the first stage. General physics (energy): ignoring friction and stage weights, the drive then pulls with about n times the carriage load.\n\nEvery elevator also needs **[[concept:hard-stop|hard stops]]**: FRCDesign calls mechanical hard stops the simplest and most important feature; an upper stop prevents over-extension.",
+        "tr": "Çok kademeli asansörler yükseğe uzanır ama kapalıyken kısa kalır. Kademelerin nasıl hareket ettiği donanıma bağlıdır (FIRST):\n\n- **[[concept:continuous-elevator|Sürekli (continuous)]]**: tek bir halat, kayış ya da zincir tüm asansörden geçer ve **aynı anda tek kademe hareket eder**: taşıyıcı önce ilk kademenin tepesine çıkar, sonra sıradaki kademe yükselir. Gerilme azdır ama sıkışma ihtimali daha yüksektir.\n- **[[concept:cascade-elevator|Kademeli (cascade)]]**: her kademenin kendi donanımı vardır ve **tüm kademeler aynı anda, altındakine göre aynı miktarda** hareket eder. Sıkışma ihtimali düşüktür ama gerilme kuvvetleri daha yüksektir; ayrıca [[concept:center-of-gravity|ağırlık merkezi]] daha hızlı yükseldiği için robot devrilmeye yatkın hâle gelebilir.\n\nCascade geometrisi: n hareketli eleman (kademeler ve taşıyıcı) varsa ve her biri altındakine göre x giderse, taşıyıcı **n · x** gider ve ilk kademeden n kat hızlı hareket eder. Genel fizik (enerji): sürtünme ve kademe ağırlıkları yok sayılırsa sürüş yaklaşık n kat taşıyıcı yüküyle çeker.\n\nHer asansörün **[[concept:hard-stop|mekanik durdurucuya (hard stop)]]** de ihtiyacı vardır: FRCDesign mekanik durdurucuları en basit ve en önemli özellik olarak görür; üst durdurucu fazla uzamayı önler."
+      },
+      "image": {
+        "file": "elevators-rigging.svg",
+        "alt": {
+          "en": "Two elevator schematics. A, continuous: one red rope runs from a motor drum over a pulley on the fixed stage, down to a pulley at the bottom of the moving stage, up over a pulley at its top and down to the carriage, which sits at the top of the moving stage. B, cascade: the moving stage has risen by x from its dashed start position, and a rope anchored to the fixed stage runs over a pulley at the top of the moving stage to the carriage, which has risen by 2x.",
+          "tr": "İki asansör şeması. A, sürekli: tek bir kırmızı halat motor tamburundan sabit kademedeki makaranın üzerinden geçip hareketli kademenin altındaki makaraya iner, tepesindeki makaradan geçip taşıyıcıya bağlanır; taşıyıcı hareketli kademenin tepesindedir. B, cascade: hareketli kademe kesikli başlangıç konumundan x kadar yükselmiş; sabit kademeye bağlı bir halat hareketli kademenin tepesindeki makaradan geçip 2x yükselmiş olan taşıyıcıya gider."
+        },
+        "caption": {
+          "en": "A continuous: one rigging line, stages move one after another · B cascade: stage rises x, carriage rises 2x",
+          "tr": "A sürekli: tek donanım hattı, kademeler sırayla hareket eder · B cascade: kademe x, taşıyıcı 2x yükselir"
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "continuous-order",
+        "type": "true-false",
+        "prompt": {
+          "en": "In a continuous elevator, all stages move at the same time.",
+          "tr": "Sürekli (continuous) bir asansörde tüm kademeler aynı anda hareket eder."
+        },
+        "explanation": {
+          "en": "False. That describes a cascade. In a continuous elevator one stage moves at a time: the carriage reaches the top of the first stage before the next stage starts to rise (FIRST).",
+          "tr": "Yanlış. Bu cascade'in tanımıdır. Sürekli asansörde aynı anda tek kademe hareket eder: taşıyıcı ilk kademenin tepesine ulaşmadan sonraki kademe yükselmeye başlamaz (FIRST)."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "cascade-travel",
+        "type": "numeric",
+        "prompt": {
+          "en": "A cascade elevator has three moving members: stage 1, stage 2 and the carriage. Each can travel 20\" relative to the member below it. How high does the carriage rise relative to the robot at full extension?",
+          "tr": "Cascade bir asansörün üç hareketli elemanı var: 1. kademe, 2. kademe ve taşıyıcı. Her biri altındaki elemana göre 20\" gidebiliyor. Tam açıldığında taşıyıcı robota göre ne kadar yükselir?"
+        },
+        "hint": {
+          "en": "The carriage rides on stage 2, which rides on stage 1.",
+          "tr": "Taşıyıcı 2. kademenin, 2. kademe de 1. kademenin üzerinde gidiyor."
+        },
+        "explanation": {
+          "en": "Stage 1 rises 20\" relative to the robot, stage 2 another 20\" on top of that, and the carriage another 20\": 3 × 20 = 60\". In a cascade all three happen at the same time, so the carriage also moves 3 times as fast as stage 1.",
+          "tr": "1. kademe robota göre 20\", 2. kademe onun üstüne 20\" daha, taşıyıcı da 20\" daha yükselir: 3 × 20 = 60\". Cascade'de üçü aynı anda olur; bu yüzden taşıyıcı 1. kademeden 3 kat hızlı da hareket eder."
+        },
+        "answer": 60,
+        "tolerance": 0.5,
+        "unit": {
+          "en": "in",
+          "tr": "inç"
+        },
+        "commonMistakes": [
+          {
+            "value": 20,
+            "feedback": {
+              "en": "That is only the carriage's travel on stage 2. Each stage below adds its own travel.",
+              "tr": "Bu, taşıyıcının yalnızca 2. kademe üzerindeki yolu. Alttaki her kademe kendi yolunu ekler."
+            }
+          },
+          {
+            "value": 40,
+            "feedback": {
+              "en": "You counted two moving members. The carriage is a moving member too.",
+              "tr": "İki hareketli eleman saydın. Taşıyıcı da hareketli bir elemandır."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "stage-travel",
+        "type": "numeric",
+        "prompt": {
+          "en": "You are designing a cascade elevator with one moving stage plus the carriage. The carriage must rise 48\" above its lowest position. How far must the stage travel relative to the robot?",
+          "tr": "Bir hareketli kademe ve taşıyıcıdan oluşan cascade bir asansör tasarlıyorsun. Taşıyıcının en alçak konumundan 48\" yükselmesi gerekiyor. Kademe robota göre ne kadar gitmeli?"
+        },
+        "explanation": {
+          "en": "Two moving members share the travel equally: the stage moves x, the carriage moves another x on the stage, total 2x = 48\", so x = 24\". Each tube must be long enough for 24\" of travel plus overlap for the bearing blocks.",
+          "tr": "İki hareketli eleman yolu eşit paylaşır: kademe x, taşıyıcı kademenin üzerinde bir x daha gider; toplam 2x = 48\", yani x = 24\". Her boru, 24\" yol artı rulman blokları için bindirme payı kadar uzun olmalıdır."
+        },
+        "answer": 24,
+        "tolerance": 0.5,
+        "unit": {
+          "en": "in",
+          "tr": "inç"
+        },
+        "commonMistakes": [
+          {
+            "value": 48,
+            "feedback": {
+              "en": "In a cascade the carriage also moves along the stage, so the stage only needs half the total travel.",
+              "tr": "Cascade'de taşıyıcı kademe boyunca da hareket eder; bu yüzden kademenin toplam yolun yalnızca yarısına ihtiyacı var."
+            }
+          },
+          {
+            "value": 96,
+            "feedback": {
+              "en": "You multiplied instead of dividing: the carriage moves farther than the stage, not the other way round.",
+              "tr": "Bölmek yerine çarptın: taşıyıcı kademeden daha uzağa gider, tersi değil."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "bring-up",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the steps for bringing up a newly built elevator in a safe order.",
+          "tr": "Yeni yapılmış bir asansörü devreye almanın adımlarını güvenli bir sıraya koy."
+        },
+        "hint": {
+          "en": "Find mechanical problems before a motor can hide them, and power it last.",
+          "tr": "Mekanik sorunları bir motor onları gizlemeden önce bul; gücü en son ver."
+        },
+        "explanation": {
+          "en": "Check the stages slide freely by hand before rigging (binding is easiest to find then), then rig and tension, run the full travel by hand to check clearances and the hard stops, then power it gently and confirm direction and limits. Rope and chain stretch in, so WCP recommends re-tensioning after the first powered runs.",
+          "tr": "Donanımı takmadan önce kademelerin elle serbestçe kaydığını kontrol et (sıkışma en kolay o zaman bulunur), sonra donanımı tak ve gerdir, tam yolu elle gidip boşlukları ve durdurucuları kontrol et, ardından düşük güçle çalıştırıp yönü ve sınırları doğrula. Halat ve zincir ilk kullanımda uzar; bu yüzden WCP ilk çalıştırmalardan sonra yeniden gerdirmeyi önerir."
+        },
+        "items": [
+          {
+            "en": "Slide each stage by hand with no rigging to check for binding",
+            "tr": "Donanım takılı değilken her kademeyi elle kaydırıp sıkışma olup olmadığını kontrol et"
+          },
+          {
+            "en": "Install the rigging and tension it",
+            "tr": "Donanımı (rigging) tak ve gerdir"
+          },
+          {
+            "en": "Move the elevator through its full travel by hand and check it meets the hard stops",
+            "tr": "Asansörü elle tüm yolu boyunca hareket ettir ve durduculara oturduğunu kontrol et"
+          },
+          {
+            "en": "Run it slowly under power and confirm direction and limits",
+            "tr": "Güç vererek yavaşça çalıştır; yönü ve sınırları doğrula"
+          },
+          {
+            "en": "Re-check the rigging tension after the first powered runs",
+            "tr": "İlk güçlü çalıştırmalardan sonra donanım gerginliğini yeniden kontrol et"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "binding-elevator",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your elevator moves smoothly at the bottom, but about halfway up it slows down and the motor current jumps. Find the cause.",
+          "tr": "Asansörün altta düzgün hareket ediyor, ama yaklaşık yarı yolda yavaşlıyor ve motor akımı sıçrıyor. Nedeni bul."
+        },
+        "explanation": {
+          "en": "A load that grows at one height points to a mechanical problem at that height: something is binding or rubbing. Remove the rigging and slide the stage by hand to find the tight spot; then fix the cause. More current only forces the mechanism through the bind and wears or bends parts.",
+          "tr": "Belirli bir yükseklikte artan yük, o yükseklikte mekanik bir sorun olduğunu gösterir: bir şey sıkışıyor ya da sürtünüyor. Donanımı çıkarıp kademeyi elle kaydırarak sıkı noktayı bul, sonra nedeni düzelt. Daha fazla akım yalnızca mekanizmayı sıkışmanın içinden zorla geçirir ve parçaları aşındırır ya da eğer."
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "What do you do first?",
+              "tr": "İlk ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "by-hand",
+                "text": {
+                  "en": "Take the rigging off and slide the stage by hand",
+                  "tr": "Donanımı çıkarıp kademeyi elle kaydırırım"
+                },
+                "next": "tight-spot"
+              },
+              {
+                "id": "current",
+                "text": {
+                  "en": "Raise the motor current limit so it pushes through",
+                  "tr": "Geçip gitsin diye motor akım sınırını yükseltirim"
+                },
+                "next": "current-end"
+              },
+              {
+                "id": "gear",
+                "text": {
+                  "en": "Change to a bigger gear reduction",
+                  "tr": "Daha büyük bir dişli redüksiyonuna geçerim"
+                },
+                "next": "gear-end"
+              }
+            ]
+          },
+          {
+            "id": "tight-spot",
+            "text": {
+              "en": "By hand, the stage gets tight at the same height. A bearing block there has been clamped so hard that it squeezes the tube. What now?",
+              "tr": "Elle de kademe aynı yükseklikte sıkışıyor. Oradaki bir rulman bloğu boruyu sıkıştıracak kadar fazla sıkılmış. Şimdi ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "reset",
+                "text": {
+                  "en": "Loosen and re-seat the block so its bearings roll on the tube without pinching it, then slide it again",
+                  "tr": "Bloğu gevşetip rulmanları boruyu sıkıştırmadan üzerinde yuvarlanacak şekilde yeniden yerleştiririm, sonra tekrar kaydırırım"
+                },
+                "next": "fixed-end"
+              },
+              {
+                "id": "grease",
+                "text": {
+                  "en": "Grease the tube and put the rigging back",
+                  "tr": "Boruyu yağlayıp donanımı geri takarım"
+                },
+                "next": "grease-end"
+              }
+            ]
+          },
+          {
+            "id": "current-end",
+            "outcome": "failure",
+            "text": {
+              "en": "The motor forces the stage through the bind: the elevator still stutters there, the motor gets hot and the tube wears where it is pinched.",
+              "tr": "Motor kademeyi sıkışmanın içinden zorla geçiriyor: asansör orada yine takılıyor, motor ısınıyor ve boru sıkıştığı yerde aşınıyor."
+            }
+          },
+          {
+            "id": "gear-end",
+            "outcome": "failure",
+            "text": {
+              "en": "With more reduction the elevator is slower everywhere, and it still slows at the same height. The bind is still there.",
+              "tr": "Daha fazla redüksiyonla asansör her yerde yavaşlıyor ve yine aynı yükseklikte duraksıyor. Sıkışma hâlâ orada."
+            }
+          },
+          {
+            "id": "grease-end",
+            "outcome": "failure",
+            "text": {
+              "en": "Grease does not undo a pinched tube, and it collects dirt and can reach the field (the manual forbids contaminating the field). The bind remains.",
+              "tr": "Yağ sıkışmış bir boruyu düzeltmez; kir toplar ve sahaya bulaşabilir (kılavuz sahanın kirletilmesini yasaklar). Sıkışma devam ediyor."
+            }
+          },
+          {
+            "id": "fixed-end",
+            "outcome": "success",
+            "text": {
+              "en": "The stage now slides freely by hand along its whole travel. With the rigging back on, the elevator moves at a steady speed and the current stays low.",
+              "tr": "Kademe artık tüm yolu boyunca elle serbestçe kayıyor. Donanım geri takılınca asansör sabit hızla hareket ediyor ve akım düşük kalıyor."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

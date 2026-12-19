@@ -1,0 +1,52 @@
+{
+  "slug": "flywheel",
+  "track": "mechanical",
+  "title": {
+    "en": "Flywheel",
+    "tr": "Volan (flywheel)"
+  },
+  "summary": {
+    "en": "A heavy spinning wheel that stores energy, so a shooter wheel keeps its speed when a game piece passes through.",
+    "tr": "Enerji depolayan ağır, dönen teker; oyun parçası geçerken atıcı tekerin hızını korumasını sağlar."
+  },
+  "detail": {
+    "en": "When a game piece goes through a launcher, it takes energy from the wheel and the wheel slows down, which can make the next shot inaccurate. FIRST: a flywheel adds inertia, which keeps the wheel turning at a more consistent speed.\n\nGeneral physics: the stored energy is ½ · I · ω², where I is the moment of inertia and ω the angular speed. More inertia means a smaller speed drop per shot, but the same motor needs longer to spin it up and to recover between shots.",
+    "tr": "Oyun parçası atıcıdan geçerken tekerden enerji alır ve teker yavaşlar; bu da sonraki atışı bozabilir. FIRST: volan atalet ekler ve tekerin daha sabit bir hızda dönmesine yardım eder.\n\nGenel fizik: depolanan enerji ½ · I · ω²'dir; I eylemsizlik momenti, ω açısal hızdır. Daha fazla atalet atış başına daha küçük hız düşüşü demektir; ama aynı motorun tekeri hızlandırması ve atışlar arasında toparlaması daha uzun sürer."
+  },
+  "usage": {
+    "en": "Hooded shooters often add flywheel mass next to the shooter wheels; FRCDesign's write-up of 1678's 2022 shooter notes that more mass increases consistency. Keep hands and loose items away: FIRST warns flywheels often spin at several thousand rpm.",
+    "tr": "Kapaklı (hood) atıcılar çoğu zaman atıcı tekerlerin yanına volan kütlesi ekler; FRCDesign'ın 1678'in 2022 atıcısı hakkındaki yazısı, kütle arttıkça tutarlılığın arttığını belirtir. Elleri ve sarkan eşyaları uzak tut: FIRST, volanların çoğu zaman birkaç bin dev/dk ile döndüğü konusunda uyarır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Spinning the same flywheel twice as fast stores four times the energy (ω²).",
+        "tr": "Aynı volanı iki kat hızlı döndürmek dört kat enerji depolar (ω²)."
+      }
+    }
+  ],
+  "related": [
+    "moment-of-inertia",
+    "compliant-wheel",
+    "free-speed",
+    "wheel-circumference"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/lms/frc-guided-experience/m2/l3-launchers-placers-pdf.pdf?hsLang=en",
+      "title": "Launchers and Placers – FIRST Robotics Competition Guided Experience (FIRST)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://frcdesign.org/mechanism-examples/shooter/1678_2022_shooter/",
+      "title": "1678 2022 Shooter – FRCDesign.org Mechanism Examples (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "http://hyperphysics.gsu.edu/hbase/rke.html",
+      "title": "Rotational Kinetic Energy – HyperPhysics, Georgia State University (general physics)",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

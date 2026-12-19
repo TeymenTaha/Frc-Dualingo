@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="640" height="380" fill="#ffffff"/>
+  <!-- winch drum behind the ratchet wheel -->
+  <circle cx="260" cy="200" r="110" fill="none" stroke="#9ca3af" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="370" y1="200" x2="370" y2="350" stroke="#b45309" stroke-width="4"/>
+  <polygon points="370,372 363,356 377,356" fill="#b45309"/>
+  <text x="385" y="345" font-size="16" fill="#b45309">m·g</text>
+  <!-- ratchet wheel -->
+  <path d="M 260.0 130.0 L 306.0 120.3 L 295.0 139.4 L 339.7 154.0 L 320.6 165.0 L 352.0 200.0 L 330.0 200.0 L 339.7 246.0 L 320.6 235.0 L 306.0 279.7 L 295.0 260.6 L 260.0 292.0 L 260.0 270.0 L 214.0 279.7 L 225.0 260.6 L 180.3 246.0 L 199.4 235.0 L 168.0 200.0 L 190.0 200.0 L 180.3 154.0 L 199.4 165.0 L 214.0 120.3 L 225.0 139.4 L 260.0 108.0 Z" fill="#e5e7eb" stroke="#374151" stroke-width="2.5"/>
+  <circle cx="260" cy="200" r="14" fill="#ffffff" stroke="#374151" stroke-width="2"/>
+  <!-- pawl -->
+  <polygon points="362.0,89.0 376.0,103.0 269.1,129.2 263.1,123.2" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+  <circle cx="370.0" cy="95.0" r="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+  <!-- spring pressing the pawl down -->
+  <polyline points="310,50 300,60 316,68 300,76 316,84 306,94" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+  <line x1="290" y1="48" x2="330" y2="48" stroke="#374151" stroke-width="4"/>
+  <!-- free direction (counterclockwise) -->
+  <path d="M 140 260 A 135 135 0 0 1 140 140" fill="none" stroke="#15803d" stroke-width="3"/>
+  <polygon points="140,272 132,256 148,258" fill="#15803d"/>
+  <text x="85" y="205" font-size="22" fill="#15803d" font-weight="bold">✓</text>
+  <!-- blocked direction (clockwise) -->
+  <path d="M 330 305 A 126 126 0 0 1 220 322" fill="none" stroke="#b91c1c" stroke-width="3" stroke-dasharray="7 4"/>
+  <polygon points="210,320 224,312 222,330" fill="#b91c1c"/>
+  <text x="265" y="360" font-size="22" fill="#b91c1c" font-weight="bold">✗</text>
+</svg>
