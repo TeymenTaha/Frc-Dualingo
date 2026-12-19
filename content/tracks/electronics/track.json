@@ -12,6 +12,7 @@
   "paths": [
     "frc-control-system",
     "sensors-and-wiring",
-    "motor-controllers"
+    "motor-controllers",
+    "power-management"
   ]
 }

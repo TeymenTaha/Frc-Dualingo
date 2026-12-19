@@ -1,0 +1,761 @@
+{
+  "slug": "reading-power-logs",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station-log-viewer.html",
+      "title": "Driver Station Log File Viewer – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/roborio-info/roborio-brownouts.html",
+      "title": "roboRIO Brownout and Understanding Current Draw – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station.html",
+      "title": "FRC Driver Station Software – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/can-devices/power-distribution-module.html",
+      "title": "Power Distribution Module – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-control-system/pdh/overview",
+      "title": "Power Distribution Hub overview – REV Robotics documentation",
+      "accessed": "2026-12-19",
+      "version": "REV PDH (REV-11-1850), 2026"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "The FRC Driver Station records a **[[concept:driver-station-log|log]]** every time it runs. WPILib's 2026 docs describe it:\n\n- logs are stored in `C:\\Users\\Public\\Documents\\FRC\\Log Files`, named with date and time\n- each log has two files: `.dslog` (voltage, trip time, CPU %, lost packets…) and `.dsevents` (the event log)\n- open them with the **Driver Station Log File Viewer**, from the Start menu or the gear icon in the Driver Station\n\nIn the graph, **battery voltage is a yellow line**, trip time a green line, lost packets blue vertical bars and roboRIO CPU % a red line. Two rows of bars at the top show the mode the DS commanded and the mode the robot code reported. Major events are vertical lines across the graph, and WPILib's brownout page says brownouts appear as a **bright orange line**. To find a match, look for the **\"FMS Connected\"** event, which shows the match type and number.",
+        "tr": "FRC Driver Station her çalıştığında bir **[[concept:driver-station-log|kayıt]]** tutar. WPILib'in 2026 dokümanları bunu şöyle anlatır:\n\n- kayıtlar `C:\\Users\\Public\\Documents\\FRC\\Log Files` klasöründe, tarih ve saatle adlandırılarak saklanır\n- her kaydın iki dosyası vardır: `.dslog` (gerilim, gidiş-dönüş süresi, CPU %, kayıp paketler…) ve `.dsevents` (olay kaydı)\n- bunları Başlat menüsünden veya Driver Station'daki dişli simgesinden açılan **Driver Station Log File Viewer** ile açarsın\n\nGrafikte **akü gerilimi sarı bir çizgidir**; gidiş-dönüş süresi (trip time) yeşil çizgi, kayıp paketler mavi dikey çubuklar, roboRIO CPU % ise kırmızı çizgidir. Üstteki iki sıra çubuk, DS'nin komut verdiği modu ve robot kodunun bildirdiği modu gösterir. Önemli olaylar grafiği boydan boya kesen dikey çizgilerdir; WPILib'in brownout sayfasına göre brownout'lar **parlak turuncu bir çizgi** olarak görünür. Bir maçı bulmak için maç türünü ve numarasını gösteren **\"FMS Connected\"** olayına bak."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "match-graph-colors",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each line or mark in the DS log viewer graph with the data it shows (WPILib 2026 docs).",
+          "tr": "DS kayıt görüntüleyici grafiğindeki her çizgiyi veya işareti gösterdiği veriyle eşleştir (WPILib 2026 dokümanları)."
+        },
+        "explanation": {
+          "en": "Yellow line: battery voltage. Green line: trip time. Blue vertical bars: lost packets. Red line: roboRIO CPU %. Bright orange line: brownout.",
+          "tr": "Sarı çizgi: akü gerilimi. Yeşil çizgi: gidiş-dönüş süresi. Mavi dikey çubuklar: kayıp paketler. Kırmızı çizgi: roboRIO CPU %. Parlak turuncu çizgi: brownout."
+        },
+        "pairs": [
+          {
+            "id": "yellow",
+            "left": {
+              "en": "Yellow line",
+              "tr": "Sarı çizgi"
+            },
+            "right": {
+              "en": "Battery voltage",
+              "tr": "Akü gerilimi"
+            }
+          },
+          {
+            "id": "green",
+            "left": {
+              "en": "Green line",
+              "tr": "Yeşil çizgi"
+            },
+            "right": {
+              "en": "Trip time",
+              "tr": "Gidiş-dönüş süresi (trip time)"
+            }
+          },
+          {
+            "id": "blue",
+            "left": {
+              "en": "Blue vertical bars",
+              "tr": "Mavi dikey çubuklar"
+            },
+            "right": {
+              "en": "Lost packets",
+              "tr": "Kayıp paketler"
+            }
+          },
+          {
+            "id": "red",
+            "left": {
+              "en": "Red line",
+              "tr": "Kırmızı çizgi"
+            },
+            "right": {
+              "en": "roboRIO CPU %",
+              "tr": "roboRIO CPU %"
+            }
+          },
+          {
+            "id": "orange",
+            "left": {
+              "en": "Bright orange line",
+              "tr": "Parlak turuncu çizgi"
+            },
+            "right": {
+              "en": "Brownout",
+              "tr": "Brownout"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "which-file",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "You want to read the warnings and errors that were printed during a match. Which file holds them?",
+          "tr": "Bir maç sırasında yazdırılan uyarıları ve hataları okumak istiyorsun. Bunlar hangi dosyada?"
+        },
+        "explanation": {
+          "en": "The `.dsevents` file is the event log: it captures the messages from the Diagnostics tab. The `.dslog` file holds the measured data such as voltage, trip time, CPU % and lost packets. The log viewer overlays both.",
+          "tr": "`.dsevents` dosyası olay kaydıdır: Diagnostics sekmesindeki mesajları tutar. `.dslog` dosyası ise gerilim, gidiş-dönüş süresi, CPU % ve kayıp paketler gibi ölçülen verileri tutar. Kayıt görüntüleyici ikisini üst üste gösterir."
+        },
+        "options": [
+          {
+            "id": "dsevents",
+            "text": {
+              "en": "`.dsevents`",
+              "tr": "`.dsevents`"
+            }
+          },
+          {
+            "id": "dslog",
+            "text": {
+              "en": "`.dslog`",
+              "tr": "`.dslog`"
+            },
+            "feedback": {
+              "en": "`.dslog` holds measured data such as voltage and CPU %, not the messages.",
+              "tr": "`.dslog` mesajları değil, gerilim ve CPU % gibi ölçülen verileri tutar."
+            }
+          },
+          {
+            "id": "wpilog",
+            "text": {
+              "en": "A file on the roboRIO's USB stick",
+              "tr": "roboRIO'daki USB bellekteki bir dosya"
+            },
+            "feedback": {
+              "en": "The DS log files are saved on the Driver Station computer, not on the robot.",
+              "tr": "DS kayıt dosyaları robotta değil, Driver Station bilgisayarında saklanır."
+            }
+          }
+        ],
+        "correct": [
+          "dsevents"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Reading the voltage line.** At rest the line sits near the battery's open-circuit voltage; every acceleration or push pulls it down and it recovers when the load stops. A deep dip that lines up with the robot stopping, with brownout markers and a rising 12V Faults counter, is a brownout. If the robot instead lost all control for a long time, check the **\"Time since robot boot\"** message: WPILib explains that a small value after reconnecting means the roboRIO rebooted.\n\n**Finding where the current went.** The [[concept:power-distribution-hub|REV PDH]] measures current and voltage and sends channel telemetry over CAN. In WPILib's `PowerDistribution` class, `getCurrent(channel)` reads one channel, `getTotalCurrent()` the sum and `getVoltage()` the input voltage. Recording them in a [[concept:data-log|data log]] lets you line up a dip with the mechanism that caused it. WPILib notes that the CTRE PDP 2.0 and AndyMark AMPD have no built-in current logging.\n\nTwo points on the trace also give the circuit's total resistance (general engineering, from V = Voc − I × R): **R ≈ ΔV / ΔI**.",
+        "tr": "**Gerilim çizgisini okumak.** Robot dururken çizgi akünün açık devre gerilimine yakındır; her hızlanma veya itişme onu aşağı çeker, yük bitince de toparlanır. Robotun durduğu anla çakışan, brownout işaretleri olan ve 12V Faults sayacının arttığı derin bir çukur brownout'tur. Robot bunun yerine uzun süre tamamen kontrolsüz kaldıysa **\"Time since robot boot\"** mesajına bak: WPILib'e göre yeniden bağlandıktan sonra küçük bir değer görmek roboRIO'nun yeniden başladığı anlamına gelir.\n\n**Akımın nereye gittiğini bulmak.** [[concept:power-distribution-hub|REV PDH]] akımı ve gerilimi ölçer ve kanal bilgilerini CAN üzerinden gönderir. WPILib'in `PowerDistribution` sınıfında `getCurrent(channel)` tek bir kanalı, `getTotalCurrent()` toplamı, `getVoltage()` ise giriş gerilimini okur. Bunları bir [[concept:data-log|veri kaydına]] yazmak, bir çukuru ona yol açan mekanizmayla eşleştirmeni sağlar. WPILib, CTRE PDP 2.0 ve AndyMark AMPD'nin dahili akım kaydı olmadığını belirtir.\n\nÇizgi üzerindeki iki nokta devrenin toplam direncini de verir (genel mühendislik, V = Voc − I × R'den): **R ≈ ΔV / ΔI**."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "reboot-check",
+        "type": "true-false",
+        "prompt": {
+          "en": "After the robot reconnects, the event log shows \"Time since robot boot\" of about 4 seconds. This means the roboRIO rebooted.",
+          "tr": "Robot yeniden bağlandıktan sonra olay kaydında \"Time since robot boot\" yaklaşık 4 saniye görünüyor. Bu, roboRIO'nun yeniden başladığı anlamına gelir."
+        },
+        "explanation": {
+          "en": "True. WPILib uses a small \"Time since robot boot\" after reconnecting as the main sign of a roboRIO reboot. In a match, a reboot can follow a Stage 3 blackout or a loose power connection; a large value would mean the roboRIO kept running and the problem was elsewhere, for example the Ethernet cable or radio.",
+          "tr": "Doğru. WPILib, yeniden bağlandıktan sonra küçük bir \"Time since robot boot\" değerini roboRIO'nun yeniden başladığının ana işareti olarak kullanır. Maçta yeniden başlama, 3. aşama kararmasından veya gevşek bir güç bağlantısından kaynaklanabilir; büyük bir değer ise roboRIO'nun çalışmaya devam ettiğini ve sorunun başka yerde (örneğin Ethernet kablosu veya radyo) olduğunu gösterirdi."
+        },
+        "answer": true
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pdh-channel-code",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "The intake motor controller is on PDH channel 7. Which call reads only its current?",
+          "tr": "Intake motor sürücüsü PDH'nin 7. kanalında. Hangi çağrı yalnızca onun akımını okur?"
+        },
+        "code": "PowerDistribution pdh = new PowerDistribution(1, ModuleType.kRev);",
+        "explanation": {
+          "en": "`getCurrent(7)` returns the current on channel 7. `getTotalCurrent()` adds all channels, `getVoltage()` is the input voltage and `getTemperature()` is the board temperature.",
+          "tr": "`getCurrent(7)` 7. kanaldaki akımı döndürür. `getTotalCurrent()` tüm kanalları toplar, `getVoltage()` giriş gerilimidir, `getTemperature()` ise kartın sıcaklığıdır."
+        },
+        "hint": {
+          "en": "You need a method that takes a channel number.",
+          "tr": "Kanal numarası alan bir metoda ihtiyacın var."
+        },
+        "options": [
+          {
+            "id": "get-current",
+            "text": {
+              "en": "`pdh.getCurrent(7)`",
+              "tr": "`pdh.getCurrent(7)`"
+            }
+          },
+          {
+            "id": "total",
+            "text": {
+              "en": "`pdh.getTotalCurrent()`",
+              "tr": "`pdh.getTotalCurrent()`"
+            },
+            "feedback": {
+              "en": "That is the sum of all channels, so the drivetrain's current would hide the intake's.",
+              "tr": "Bu, tüm kanalların toplamıdır; sürüş sisteminin akımı intake'inkini gizler."
+            }
+          },
+          {
+            "id": "voltage",
+            "text": {
+              "en": "`pdh.getVoltage()`",
+              "tr": "`pdh.getVoltage()`"
+            },
+            "feedback": {
+              "en": "That reads the PDH input voltage, not a channel current.",
+              "tr": "Bu bir kanal akımını değil, PDH giriş gerilimini okur."
+            }
+          },
+          {
+            "id": "temp",
+            "text": {
+              "en": "`pdh.getTemperature()`",
+              "tr": "`pdh.getTemperature()`"
+            },
+            "feedback": {
+              "en": "That is the board temperature in degrees Celsius.",
+              "tr": "Bu, kartın santigrat derece cinsinden sıcaklığıdır."
+            }
+          }
+        ],
+        "correct": [
+          "get-current"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "find-brownout",
+        "type": "hotspot",
+        "prompt": {
+          "en": "This trace is from a robot with a roboRIO 2.0 at its default brownout level. The lowest voltage of each dip is written under it. Select the dip where the roboRIO disabled its outputs.",
+          "tr": "Bu çizgi, varsayılan brownout seviyesindeki bir roboRIO 2.0'lı robottan. Her çukurun en düşük gerilimi altında yazıyor. roboRIO'nun çıkışlarını kapattığı çukuru seç."
+        },
+        "explanation": {
+          "en": "The roboRIO 2.0 default brownout level is 6.75 V. Only dip C (6.5 V) goes below it. Dip B (7.1 V) came close: with a roboRIO 1.0 (6.3 V) neither B nor C would have triggered a brownout. In the real log viewer a brownout also shows as a bright orange line.",
+          "tr": "roboRIO 2.0'ın varsayılan brownout seviyesi 6,75 V'tur. Yalnızca C çukuru (6,5 V) bunun altına iner. B çukuru (7,1 V) yaklaşmış; roboRIO 1.0'da (6,3 V) ne B ne de C brownout tetiklerdi. Gerçek kayıt görüntüleyicide brownout ayrıca parlak turuncu bir çizgiyle görünür."
+        },
+        "hint": {
+          "en": "Compare each minimum with the roboRIO 2.0 default level.",
+          "tr": "Her en düşük değeri roboRIO 2.0'ın varsayılan seviyesiyle karşılaştır."
+        },
+        "diagram": {
+          "width": 640,
+          "height": 300,
+          "description": {
+            "en": "A voltage-versus-time graph with grid lines at 12, 10, 8 and 6 V. The voltage rests near 12 V and has four dips labeled A to D, with minimums of 9.6 V, 7.1 V, 6.5 V and 8.2 V.",
+            "tr": "12, 10, 8 ve 6 V'ta kılavuz çizgileri olan bir gerilim-zaman grafiği. Gerilim 12 V civarında duruyor ve A'dan D'ye etiketli dört çukur var; en düşük değerleri 9,6 V, 7,1 V, 6,5 V ve 8,2 V."
+          },
+          "elements": [
+            {
+              "kind": "text",
+              "x": 330,
+              "y": 22,
+              "text": {
+                "en": "Battery voltage during one match",
+                "tr": "Bir maç boyunca akü gerilimi"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "line",
+              "x1": 60,
+              "y1": 30,
+              "x2": 60,
+              "y2": 270,
+              "tone": "default",
+              "width": 2
+            },
+            {
+              "kind": "line",
+              "x1": 60,
+              "y1": 270,
+              "x2": 620,
+              "y2": 270,
+              "tone": "default",
+              "width": 2,
+              "arrow": true
+            },
+            {
+              "kind": "text",
+              "x": 620,
+              "y": 290,
+              "text": {
+                "en": "t",
+                "tr": "t"
+              },
+              "size": "sm",
+              "anchor": "end",
+              "tone": "muted"
+            },
+            {
+              "kind": "line",
+              "x1": 60,
+              "y1": 78,
+              "x2": 610,
+              "y2": 78,
+              "tone": "muted",
+              "width": 1,
+              "dashed": true
+            },
+            {
+              "kind": "text",
+              "x": 52,
+              "y": 83,
+              "text": {
+                "en": "12 V",
+                "tr": "12 V"
+              },
+              "size": "sm",
+              "anchor": "end",
+              "tone": "muted"
+            },
+            {
+              "kind": "line",
+              "x1": 60,
+              "y1": 126,
+              "x2": 610,
+              "y2": 126,
+              "tone": "muted",
+              "width": 1,
+              "dashed": true
+            },
+            {
+              "kind": "text",
+              "x": 52,
+              "y": 131,
+              "text": {
+                "en": "10 V",
+                "tr": "10 V"
+              },
+              "size": "sm",
+              "anchor": "end",
+              "tone": "muted"
+            },
+            {
+              "kind": "line",
+              "x1": 60,
+              "y1": 174,
+              "x2": 610,
+              "y2": 174,
+              "tone": "muted",
+              "width": 1,
+              "dashed": true
+            },
+            {
+              "kind": "text",
+              "x": 52,
+              "y": 179,
+              "text": {
+                "en": "8 V",
+                "tr": "8 V"
+              },
+              "size": "sm",
+              "anchor": "end",
+              "tone": "muted"
+            },
+            {
+              "kind": "line",
+              "x1": 60,
+              "y1": 222,
+              "x2": 610,
+              "y2": 222,
+              "tone": "muted",
+              "width": 1,
+              "dashed": true
+            },
+            {
+              "kind": "text",
+              "x": 52,
+              "y": 227,
+              "text": {
+                "en": "6 V",
+                "tr": "6 V"
+              },
+              "size": "sm",
+              "anchor": "end",
+              "tone": "muted"
+            },
+            {
+              "kind": "path",
+              "d": "M60 68.4 L140 68.4 L170 106.8 L180 135.6 L195 97.2 L220 75.6 L270 75.6 L290 171.6 L300 195.6 L315 130.8 L340 80.4 L390 80.4 L410 188.4 L420 210 L435 140.4 L460 82.8 L510 82.8 L530 150 L540 169.2 L555 118.8 L580 78 L610 78",
+              "tone": "warning",
+              "fill": "outline"
+            },
+            {
+              "kind": "text",
+              "x": 180,
+              "y": 50,
+              "text": {
+                "en": "A",
+                "tr": "A"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 180,
+              "y": 155.6,
+              "text": {
+                "en": "9.6",
+                "tr": "9,6"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "text",
+              "x": 300,
+              "y": 50,
+              "text": {
+                "en": "B",
+                "tr": "B"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 300,
+              "y": 215.6,
+              "text": {
+                "en": "7.1",
+                "tr": "7,1"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "text",
+              "x": 420,
+              "y": 50,
+              "text": {
+                "en": "C",
+                "tr": "C"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 420,
+              "y": 230,
+              "text": {
+                "en": "6.5",
+                "tr": "6,5"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "text",
+              "x": 540,
+              "y": 50,
+              "text": {
+                "en": "D",
+                "tr": "D"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 540,
+              "y": 189.2,
+              "text": {
+                "en": "8.2",
+                "tr": "8,2"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "a",
+            "area": {
+              "kind": "rect",
+              "x": 142,
+              "y": 34,
+              "width": 76,
+              "height": 230
+            },
+            "feedback": {
+              "en": "Dip A only reaches 9.6 V: a normal sag while accelerating.",
+              "tr": "A çukuru yalnızca 9,6 V'a iniyor: hızlanırken normal bir düşüş."
+            }
+          },
+          {
+            "id": "b",
+            "area": {
+              "kind": "rect",
+              "x": 262,
+              "y": 34,
+              "width": 76,
+              "height": 230
+            },
+            "feedback": {
+              "en": "Dip B reaches 7.1 V. That is close, but still above the 6.75 V default level of the roboRIO 2.0.",
+              "tr": "B çukuru 7,1 V'a iniyor. Yakın ama hâlâ roboRIO 2.0'ın varsayılan 6,75 V seviyesinin üzerinde."
+            }
+          },
+          {
+            "id": "c",
+            "area": {
+              "kind": "rect",
+              "x": 382,
+              "y": 34,
+              "width": 76,
+              "height": 230
+            }
+          },
+          {
+            "id": "d",
+            "area": {
+              "kind": "rect",
+              "x": 502,
+              "y": 34,
+              "width": 76,
+              "height": 230
+            },
+            "feedback": {
+              "en": "Dip D only reaches 8.2 V, well above the brownout level.",
+              "tr": "D çukuru yalnızca 8,2 V'a iniyor; brownout seviyesinin çok üzerinde."
+            }
+          }
+        ],
+        "correct": [
+          "c"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "estimate-resistance",
+        "type": "numeric",
+        "prompt": {
+          "en": "From a log: while the robot sits still drawing about 10 A, the voltage is 12.3 V. During a push the PDH total current is 250 A and the voltage is 7.5 V. Estimate the total resistance of the battery and power path.",
+          "tr": "Bir kayıttan: robot yaklaşık 10 A çekerek dururken gerilim 12,3 V. Bir itişme sırasında PDH toplam akımı 250 A ve gerilim 7,5 V. Akü ve güç yolunun toplam direncini tahmin et."
+        },
+        "explanation": {
+          "en": "R ≈ ΔV / ΔI = (12.3 − 7.5) / (250 − 10) = 4.8 V / 240 A = 0.02 Ω. That includes the battery, connectors and wiring. If a battery alone was measured near 0.011 Ω, about half of this comes from elsewhere: a good reason to check the power path connections too.",
+          "tr": "R ≈ ΔV / ΔI = (12,3 − 7,5) / (250 − 10) = 4,8 V / 240 A = 0,02 Ω. Bu, aküyü, konnektörleri ve kabloları kapsar. Akü tek başına 0,011 Ω civarında ölçüldüyse bunun yaklaşık yarısı başka yerden geliyor: güç yolundaki bağlantıları da kontrol etmek için iyi bir neden."
+        },
+        "hint": {
+          "en": "Use the change in voltage divided by the change in current between the two moments.",
+          "tr": "İki an arasındaki gerilim değişimini akım değişimine böl."
+        },
+        "answer": 0.02,
+        "tolerance": 0.001,
+        "unit": {
+          "en": "Ω",
+          "tr": "Ω"
+        },
+        "commonMistakes": [
+          {
+            "value": 0.03,
+            "feedback": {
+              "en": "7.5 V / 250 A treats the remaining voltage as a drop. Use the change: 12.3 − 7.5 = 4.8 V.",
+              "tr": "7,5 V / 250 A, kalan gerilimi düşüm gibi kullanıyor. Değişimi kullan: 12,3 − 7,5 = 4,8 V."
+            }
+          },
+          {
+            "value": 0.0492,
+            "feedback": {
+              "en": "12.3 V / 250 A divides the whole voltage. Only the change in voltage belongs in R = ΔV / ΔI.",
+              "tr": "12,3 V / 250 A tüm gerilimi bölüyor. R = ΔV / ΔI formülüne yalnızca gerilim değişimi girer."
+            }
+          },
+          {
+            "value": 50,
+            "feedback": {
+              "en": "You divided current by voltage. Resistance is volts divided by amperes.",
+              "tr": "Akımı gerilime böldün. Direnç, volt bölü amperdir."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "diagnose-brownout",
+        "type": "scenario",
+        "prompt": {
+          "en": "Diagnose why your robot keeps stopping during pushes.",
+          "tr": "Robotunun itişmeler sırasında neden durup kaldığını teşhis et."
+        },
+        "explanation": {
+          "en": "Start from the data: the DS log shows whether the stop was a brownout, a comms loss or a reboot. Here the voltage line, brownout markers and 12V Faults point to brownout; the PDH log shows the drivetrain as the big load, and the battery record shows high internal resistance. Retiring that battery from matches and adding supply current limits attacks both causes.",
+          "tr": "Verilerden başla: DS kaydı duruşun brownout mu, bağlantı kaybı mı, yoksa yeniden başlama mı olduğunu gösterir. Burada gerilim çizgisi, brownout işaretleri ve 12V Faults brownout'u gösteriyor; PDH kaydı büyük yükün sürüş sistemi olduğunu, akü kaydı da iç direncin yüksek olduğunu gösteriyor. O aküyü maçlardan çekmek ve besleme akım sınırları eklemek iki nedeni birden ele alır."
+        },
+        "hint": {
+          "en": "Look at the evidence before changing hardware or code.",
+          "tr": "Donanımı veya kodu değiştirmeden önce kanıtlara bak."
+        },
+        "start": "symptom",
+        "nodes": [
+          {
+            "id": "symptom",
+            "text": {
+              "en": "In a qualification match your robot stopped moving for about a second, twice, while pushing, then drove normally again. Afterwards the roboRIO had not rebooted. What do you do first?",
+              "tr": "Bir sıralama (qualification) maçında robotun itişirken iki kez yaklaşık bir saniye durdu, sonra yine normal sürdü. Sonrasında roboRIO'nun yeniden başlamadığı görüldü. İlk olarak ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "open-log",
+                "text": {
+                  "en": "Open the DS log for that match and look at the voltage trace and event markers",
+                  "tr": "O maçın DS kaydını aç ve gerilim çizgisine ve olay işaretlerine bak"
+                },
+                "next": "log-shows"
+              },
+              {
+                "id": "swap-radio",
+                "text": {
+                  "en": "Replace the radio: the robot must have lost connection",
+                  "tr": "Radyoyu değiştir: robot bağlantıyı kaybetmiş olmalı"
+                },
+                "next": "radio-fail"
+              },
+              {
+                "id": "raise-level",
+                "text": {
+                  "en": "Raise the brownout level to 7.5 V in code to be safe",
+                  "tr": "Güvenli olsun diye kodda brownout seviyesini 7,5 V'a yükselt"
+                },
+                "next": "level-fail"
+              }
+            ]
+          },
+          {
+            "id": "log-shows",
+            "text": {
+              "en": "The yellow voltage line falls to about 6.4 V exactly when the robot stopped, with brownout markers at both moments, and the 12V Faults counter showed 2. Your roboRIO 2.0 uses the default level. The PDH current log shows the four drive channels near 60 A each during the pushes. What next?",
+              "tr": "Sarı gerilim çizgisi robotun durduğu anlarda yaklaşık 6,4 V'a iniyor, iki anda da brownout işaretleri var ve 12V Faults sayacı 2 gösteriyordu. roboRIO 2.0'ınız varsayılan seviyeyi kullanıyor. PDH akım kaydı itişmeler sırasında dört sürüş kanalının her birinin 60 A civarında olduğunu gösteriyor. Sonra ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "check-battery",
+                "text": {
+                  "en": "Look up which battery was in the robot and its test record",
+                  "tr": "Robotta hangi akünün olduğuna ve test kaydına bak"
+                },
+                "next": "battery-node"
+              },
+              {
+                "id": "bigger-breakers",
+                "text": {
+                  "en": "Put bigger breakers on the drive channels so they cannot trip",
+                  "tr": "Atmasınlar diye sürüş kanallarına daha büyük sigortalar tak"
+                },
+                "next": "breaker-fail"
+              }
+            ]
+          },
+          {
+            "id": "battery-node",
+            "text": {
+              "en": "The label says battery #7; its last load test showed 0.023 Ω, while your other batteries are around 0.012 Ω. What do you change?",
+              "tr": "Etikete göre bu 7 numaralı akü; son yük testinde 0,023 Ω çıkmış, diğer akülerin ise 0,012 Ω civarında. Neyi değiştirirsin?"
+            },
+            "choices": [
+              {
+                "id": "retire-and-limit",
+                "text": {
+                  "en": "Move #7 to practice use and add supply current limits to the drive motors",
+                  "tr": "7 numarayı antrenmana ayır ve sürüş motorlarına besleme akım sınırları ekle"
+                },
+                "next": "success"
+              },
+              {
+                "id": "charge-longer",
+                "text": {
+                  "en": "Charge #7 longer before the next match and keep using it",
+                  "tr": "Bir sonraki maçtan önce 7 numarayı daha uzun şarj et ve kullanmaya devam et"
+                },
+                "next": "charge-fail"
+              }
+            ]
+          },
+          {
+            "id": "success",
+            "outcome": "success",
+            "text": {
+              "en": "Fixed. At about 240 A, a battery with 0.011 Ω less internal resistance sags about 2.6 V less (240 × 0.011), and supply limits keep the drivetrain from pulling the voltage down to 6.75 V while pushing. The next match log shows no brownout markers.",
+              "tr": "Çözüldü. Yaklaşık 240 A'de iç direnci 0,011 Ω daha düşük bir akü yaklaşık 2,6 V daha az düşer (240 × 0,011); besleme sınırları da itişme sırasında sürüş sisteminin gerilimi 6,75 V'a çekmesini önler. Bir sonraki maçın kaydında brownout işareti yok."
+            }
+          },
+          {
+            "id": "radio-fail",
+            "outcome": "failure",
+            "text": {
+              "en": "The robot stops again next match. A connection problem would show lost packets and Radio Lost events in the log; this robot stayed connected. The real cause, low voltage, was never checked.",
+              "tr": "Robot bir sonraki maçta yine duruyor. Bağlantı sorunu kayıtta kayıp paketler ve Radio Lost olayları olarak görünürdü; bu robot bağlı kalmıştı. Asıl neden olan düşük gerilim hiç kontrol edilmedi."
+            }
+          },
+          {
+            "id": "level-fail",
+            "outcome": "failure",
+            "text": {
+              "en": "It gets worse. A higher brownout level means the roboRIO disables outputs at a higher voltage, so the robot browns out at a lower current and more often.",
+              "tr": "Durum kötüleşiyor. Daha yüksek bir brownout seviyesi, roboRIO'nun çıkışları daha yüksek bir gerilimde kapatması demektir; robot daha düşük akımda ve daha sık brownout yaşar."
+            }
+          },
+          {
+            "id": "breaker-fail",
+            "outcome": "failure",
+            "text": {
+              "en": "No breaker tripped: the log shows a brownout, not a dead channel. PD breakers above 40 A are also illegal under R619 (2026), and a bigger breaker does nothing to reduce voltage sag.",
+              "tr": "Hiçbir sigorta atmadı: kayıt ölü bir kanal değil, brownout gösteriyor. Ayrıca R619 (2026) uyarınca 40 A'in üzerindeki PD sigortaları kurallara aykırıdır ve daha büyük sigorta gerilim düşümünü azaltmaz."
+            }
+          },
+          {
+            "id": "charge-fail",
+            "outcome": "failure",
+            "text": {
+              "en": "The brownouts return. Charging raises the state of charge but does not lower internal resistance; WPILib suggests not using batteries above 0.020 Ω in competition matches.",
+              "tr": "Brownout'lar geri geliyor. Şarj etmek şarj durumunu yükseltir ama iç direnci düşürmez; WPILib 0,020 Ω'un üzerindeki aküleri resmi maçlarda kullanmamayı önerir."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

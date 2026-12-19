@@ -1,0 +1,49 @@
+{
+  "slug": "power-budget",
+  "track": "electronics",
+  "title": {
+    "en": "Power budget",
+    "tr": "Güç bütçesi"
+  },
+  "summary": {
+    "en": "A plan for how much sustained current each robot function may draw so the total stays within what the battery can supply.",
+    "tr": "Toplamın akünün sağlayabileceği sınırda kalması için her robot işlevinin ne kadar sürekli akım çekebileceğini belirleyen plan."
+  },
+  "detail": {
+    "en": "WPILib (2026 docs) describes the method: choose a sustained current limit for the robot (its example uses 180 A, depending on battery health and charge), list the robot's functions, give each a share, note which functions cannot run at the same time, and enforce those exclusions in software, for example with PDH current readings.\n\nMomentary peaks are not budgeted; sustained current is. For scale, WPILib cites the battery datasheet: drawing 240 A for more than a second or two is likely to cause problems.",
+    "tr": "WPILib (2026 dokümanları) yöntemi şöyle anlatır: robot için sürekli bir akım sınırı seç (örneği, akünün sağlığına ve şarjına bağlı olarak 180 A kullanır), robotun işlevlerini listele, her birine bir pay ver, hangi işlevlerin aynı anda çalışamayacağını not et ve bu kısıtları yazılımla, örneğin PDH akım ölçümleriyle uygula.\n\nAnlık tepeler bütçelenmez; sürekli akım bütçelenir. Ölçek vermek için WPILib akünün veri sayfasını aktarır: 240 A'i bir iki saniyeden uzun çekmek büyük olasılıkla sorun çıkarır."
+  },
+  "usage": {
+    "en": "Build it during design and update it from PDH current logs. Turn the shares into supply current limits on the motor controllers and into software rules (for example, no full-power shooter spin-up while the drivetrain is pushing).",
+    "tr": "Tasarım sırasında oluştur ve PDH akım kayıtlarıyla güncelle. Payları motor sürücülerde besleme akım sınırlarına ve yazılım kurallarına dönüştür (örneğin sürüş sistemi itişirken atıcı tam güçte hızlanmasın)."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Budget 180 A: four drive motors limited to 35 A (140 A) plus a 20 A intake leaves 20 A for everything else running at the same time.",
+        "tr": "180 A bütçe: 35 A'e sınırlanmış dört sürüş motoru (140 A) ve 20 A'lik intake, aynı anda çalışan diğer her şey için 20 A bırakır."
+      }
+    }
+  ],
+  "related": [
+    "current-limit",
+    "brownout",
+    "stall-current",
+    "power-distribution-hub",
+    "branch-circuit-breaker"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/roborio-info/roborio-brownouts.html",
+      "title": "roboRIO Brownout and Understanding Current Draw – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/hardware-reference/talonfx/improving-performance-with-current-limits.html",
+      "title": "Improving Performance with Current Limits – CTRE Phoenix 6 documentation",
+      "accessed": "2026-12-19",
+      "version": "Phoenix 6 (2026)"
+    }
+  ]
+}

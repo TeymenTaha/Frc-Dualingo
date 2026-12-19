@@ -1,0 +1,427 @@
+{
+  "slug": "brownout-protection",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/roborio-info/roborio-brownouts.html",
+      "title": "roboRIO Brownout and Understanding Current Draw – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station.html",
+      "title": "FRC Driver Station Software – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/hardware-reference/talonfx/improving-performance-with-current-limits.html",
+      "title": "Improving Performance with Current Limits – CTRE Phoenix 6 documentation",
+      "accessed": "2026-12-19",
+      "version": "Phoenix 6 (2026)"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "The roboRIO protects itself from low voltage in stages, so that it can keep running when motors drag the battery down. WPILib's 2026 documentation lists three stages for the NI roboRIO:\n\n1. **Stage 1, 6V output drop (below 6.8 V):** the 6 V output on the PWM pins starts to drop.\n2. **Stage 2, output disable (below 6.3 V):** the roboRIO enters [[concept:brownout|brownout]] protection.\n3. **Stage 3, device blackout (below 4.5 V):** the roboRIO may black out; the real level depends on load. It starts its normal boot sequence once the voltage rises above **4.65 V**.\n\nThe Stage 2 level depends on the hardware. On the **roboRIO 1.0** it is fixed at **6.3 V**. The **roboRIO 2.0** has a software-settable level whose default is **6.75 V**.",
+        "tr": "roboRIO, motorlar aküyü aşağı çektiğinde de çalışmaya devam edebilmek için kendini düşük gerilime karşı aşamalar hâlinde korur. WPILib'in 2026 dokümanları NI roboRIO için üç aşama listeler:\n\n1. **1. aşama, 6V çıkış düşüşü (6,8 V'un altı):** PWM pinlerindeki 6 V çıkış düşmeye başlar.\n2. **2. aşama, çıkışları kapatma (6,3 V'un altı):** roboRIO [[concept:brownout|brownout]] koruma durumuna girer.\n3. **3. aşama, cihazın kararması (4,5 V'un altı):** roboRIO kapanabilir; gerçek seviye yüke bağlıdır. Gerilim **4,65 V'un** üzerine çıkınca normal açılış sırasını başlatır.\n\n2. aşamanın seviyesi donanıma bağlıdır. **roboRIO 1.0**'da **6,3 V**'ta sabittir. **roboRIO 2.0**'da yazılımla ayarlanabilir; varsayılanı **6,75 V**'tur."
+      },
+      "image": {
+        "file": "brownout-protection-stages.svg",
+        "alt": {
+          "en": "Voltage scale from 13 V down to 4 V. Above 6.8 V the robot runs normally. Below 6.8 V the 6 V PWM rail starts to drop (stage 1). Below 6.3 V on a roboRIO 1.0, or 6.75 V by default on a roboRIO 2.0, outputs are disabled (stage 2) until the voltage rises above 7.5 V. Below 4.5 V the roboRIO may black out (stage 3) and boots again above 4.65 V.",
+          "tr": "13 V'tan 4 V'a inen gerilim ölçeği. 6,8 V'un üzerinde robot normal çalışır. 6,8 V'un altında 6 V PWM hattı düşmeye başlar (1. aşama). roboRIO 1.0'da 6,3 V'un, roboRIO 2.0'da varsayılan olarak 6,75 V'un altında çıkışlar kapanır (2. aşama) ve gerilim 7,5 V'un üzerine çıkana kadar kapalı kalır. 4,5 V'un altında roboRIO kapanabilir (3. aşama) ve 4,65 V'un üzerinde yeniden açılır."
+        },
+        "caption": {
+          "en": "roboRIO brownout stages (WPILib 2026 docs). Numbers in circles are the stages.",
+          "tr": "roboRIO brownout aşamaları (WPILib 2026 dokümanları). Daire içindeki sayılar aşamalardır."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "In **Stage 2** the roboRIO keeps running your code but cuts power to the actuators:\n\n- PWM outputs are disabled (WPILib motor controllers first get one neutral pulse)\n- the 6 V, 5 V and 3.3 V user rails are turned off (for example the 5 V pins on the DIO and analog banks)\n- GPIO pins set as outputs go to high impedance and relay outputs go low\n- CAN motor controllers get an explicit disable command\n- the pneumatics module (CTRE PCM or REV Pneumatic Hub) is disabled\n\nThe roboRIO stays in this state until the voltage rises **above 7.5 V** (or falls into Stage 3). Note that sensors powered from the user rails, such as some encoders and switches, also lose power during a brownout.",
+        "tr": "**2. aşamada** roboRIO kodunu çalıştırmaya devam eder ama aktüatörlerin gücünü keser:\n\n- PWM çıkışları kapatılır (WPILib motor sürücülerine önce bir nötr darbe gönderilir)\n- 6 V, 5 V ve 3,3 V kullanıcı hatları kapatılır (örneğin DIO ve analog bloklarındaki 5 V pinleri)\n- çıkış olarak ayarlanmış GPIO pinleri yüksek empedansa geçer, röle çıkışları low olur\n- CAN motor sürücülerine açık bir disable komutu gönderilir\n- pnömatik modül (CTRE PCM veya REV Pneumatic Hub) devre dışı kalır\n\nroboRIO, gerilim **7,5 V'un üzerine** çıkana (ya da 3. aşamaya düşene) kadar bu durumda kalır. Kullanıcı hatlarından beslenen sensörlerin, örneğin bazı encoder'ların ve anahtarların, brownout sırasında güçsüz kaldığını da unutma."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "what-turns-off",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A roboRIO enters Stage 2 brownout. Which of these are disabled? Select all that apply.",
+          "tr": "Bir roboRIO 2. aşama brownout'a giriyor. Bunlardan hangileri devre dışı kalır? Uygun olanların hepsini seç."
+        },
+        "explanation": {
+          "en": "In Stage 2 WPILib lists: PWM outputs disabled, CAN motor controllers sent a disable command, pneumatics modules disabled, and the user voltage rails turned off. The roboRIO itself keeps running; that is the whole point of disabling the outputs. A blackout only happens below about 4.5 V (Stage 3).",
+          "tr": "WPILib 2. aşamada şunları listeler: PWM çıkışları kapanır, CAN motor sürücülerine disable komutu gider, pnömatik modüller devre dışı kalır, kullanıcı gerilim hatları kapanır. roboRIO'nun kendisi çalışmaya devam eder; çıkışları kapatmanın amacı da budur. Kararma ancak yaklaşık 4,5 V'un altında (3. aşama) olur."
+        },
+        "hint": {
+          "en": "Brownout protection sacrifices the things that pull current so the controller can survive.",
+          "tr": "Brownout koruması, kontrolcü ayakta kalabilsin diye akım çeken şeyleri feda eder."
+        },
+        "options": [
+          {
+            "id": "pwm",
+            "text": {
+              "en": "PWM motor controller outputs",
+              "tr": "PWM motor sürücü çıkışları"
+            }
+          },
+          {
+            "id": "can",
+            "text": {
+              "en": "CAN motor controllers",
+              "tr": "CAN motor sürücüler"
+            }
+          },
+          {
+            "id": "pneumatics",
+            "text": {
+              "en": "The pneumatics module",
+              "tr": "Pnömatik modül"
+            }
+          },
+          {
+            "id": "rio",
+            "text": {
+              "en": "The roboRIO itself, which reboots",
+              "tr": "roboRIO'nun kendisi (yeniden başlar)"
+            },
+            "feedback": {
+              "en": "Stage 2 keeps the roboRIO running. A reboot only follows a Stage 3 blackout below about 4.5 V.",
+              "tr": "2. aşama roboRIO'yu çalışır durumda tutar. Yeniden başlama ancak yaklaşık 4,5 V'un altındaki 3. aşama kararmasından sonra olur."
+            }
+          }
+        ],
+        "correct": [
+          "pwm",
+          "can",
+          "pneumatics"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "match-stages",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each voltage with what happens there (WPILib 2026 docs, roboRIO 1.0 levels).",
+          "tr": "Her gerilimi orada olan şeyle eşleştir (WPILib 2026 dokümanları, roboRIO 1.0 seviyeleri)."
+        },
+        "explanation": {
+          "en": "Below 6.8 V the 6 V PWM rail starts to drop; below 6.3 V outputs are disabled; the brownout state ends above 7.5 V; below 4.5 V the roboRIO may black out; above 4.65 V it boots again.",
+          "tr": "6,8 V'un altında 6 V PWM hattı düşmeye başlar; 6,3 V'un altında çıkışlar kapanır; brownout durumu 7,5 V'un üzerinde biter; 4,5 V'un altında roboRIO kararabilir; 4,65 V'un üzerinde yeniden açılır."
+        },
+        "hint": {
+          "en": "Two numbers are about going down, two about the device itself, and one about coming back up from brownout.",
+          "tr": "İki sayı düşüşle, ikisi cihazın kendisiyle, biri de brownout'tan geri dönüşle ilgili."
+        },
+        "pairs": [
+          {
+            "id": "v68",
+            "left": {
+              "en": "Below 6.8 V",
+              "tr": "6,8 V'un altı"
+            },
+            "right": {
+              "en": "6 V PWM rail starts to drop",
+              "tr": "6 V PWM hattı düşmeye başlar"
+            }
+          },
+          {
+            "id": "v63",
+            "left": {
+              "en": "Below 6.3 V",
+              "tr": "6,3 V'un altı"
+            },
+            "right": {
+              "en": "Outputs are disabled",
+              "tr": "Çıkışlar kapanır"
+            }
+          },
+          {
+            "id": "v75",
+            "left": {
+              "en": "Above 7.5 V",
+              "tr": "7,5 V'un üzeri"
+            },
+            "right": {
+              "en": "Brownout state ends",
+              "tr": "Brownout durumu biter"
+            }
+          },
+          {
+            "id": "v45",
+            "left": {
+              "en": "Below 4.5 V",
+              "tr": "4,5 V'un altı"
+            },
+            "right": {
+              "en": "roboRIO may black out",
+              "tr": "roboRIO kararabilir"
+            }
+          },
+          {
+            "id": "v465",
+            "left": {
+              "en": "Above 4.65 V",
+              "tr": "4,65 V'un üzeri"
+            },
+            "right": {
+              "en": "roboRIO starts booting",
+              "tr": "roboRIO açılmaya başlar"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "hysteresis",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "On a roboRIO 1.0, the voltage dips to 6.1 V during a push and the outputs are disabled. The drivers let go and the voltage climbs back to 7.2 V. What happens to the outputs?",
+          "tr": "Bir roboRIO 1.0'da itişme sırasında gerilim 6,1 V'a düşüyor ve çıkışlar kapanıyor. Sürücüler bırakıyor ve gerilim 7,2 V'a geri çıkıyor. Çıkışlara ne olur?"
+        },
+        "explanation": {
+          "en": "The roboRIO leaves the brownout state only when the voltage rises above 7.5 V. At 7.2 V it is above the 6.3 V trigger but still below 7.5 V, so the outputs stay disabled. This gap between the two levels prevents the robot from flickering on and off at the threshold.",
+          "tr": "roboRIO brownout durumundan ancak gerilim 7,5 V'un üzerine çıkınca çıkar. 7,2 V, 6,3 V tetik seviyesinin üzerinde ama hâlâ 7,5 V'un altında; bu yüzden çıkışlar kapalı kalır. İki seviye arasındaki bu boşluk, robotun eşikte sürekli açılıp kapanmasını önler."
+        },
+        "hint": {
+          "en": "The level that ends brownout is not the same as the level that starts it.",
+          "tr": "Brownout'u bitiren seviye, onu başlatan seviyeyle aynı değil."
+        },
+        "options": [
+          {
+            "id": "stay-off",
+            "text": {
+              "en": "They stay disabled until the voltage rises above 7.5 V",
+              "tr": "Gerilim 7,5 V'un üzerine çıkana kadar kapalı kalırlar"
+            }
+          },
+          {
+            "id": "back-on",
+            "text": {
+              "en": "They turn back on, because 7.2 V is above 6.3 V",
+              "tr": "7,2 V, 6,3 V'un üzerinde olduğu için yeniden açılırlar"
+            },
+            "feedback": {
+              "en": "Crossing back above 6.3 V is not enough: WPILib says brownout lasts until the voltage is above 7.5 V.",
+              "tr": "6,3 V'un üzerine geri çıkmak yetmez: WPILib'e göre brownout gerilim 7,5 V'un üzerine çıkana kadar sürer."
+            }
+          },
+          {
+            "id": "reboot",
+            "text": {
+              "en": "The roboRIO reboots and then enables them",
+              "tr": "roboRIO yeniden başlar ve sonra onları açar"
+            },
+            "feedback": {
+              "en": "The roboRIO never went below the Stage 3 blackout level of about 4.5 V, so it does not reboot.",
+              "tr": "roboRIO yaklaşık 4,5 V'luk 3. aşama kararma seviyesinin altına hiç inmedi; bu yüzden yeniden başlamaz."
+            }
+          },
+          {
+            "id": "until-disable",
+            "text": {
+              "en": "They stay off until the drivers disable and re-enable the robot",
+              "tr": "Sürücüler robotu disable edip yeniden enable edene kadar kapalı kalırlar"
+            },
+            "feedback": {
+              "en": "No driver action is needed: the roboRIO leaves brownout by itself once the voltage is high enough.",
+              "tr": "Sürücünün bir şey yapmasına gerek yok: gerilim yeterince yükselince roboRIO brownout'tan kendiliğinden çıkar."
+            }
+          }
+        ],
+        "correct": [
+          "stay-off"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "voltage-falls",
+        "type": "sequence",
+        "prompt": {
+          "en": "The battery voltage of a robot with a roboRIO 1.0 keeps falling, then recovers a little. Put the events in the order they happen.",
+          "tr": "roboRIO 1.0 kullanan bir robotun akü gerilimi düşmeye devam ediyor, sonra biraz toparlanıyor. Olayları gerçekleştikleri sıraya koy."
+        },
+        "explanation": {
+          "en": "Falling: below 6.8 V the 6 V PWM rail starts to drop, below 6.3 V the outputs are disabled, below about 4.5 V the roboRIO may black out. Recovering: once the voltage rises above 4.65 V it starts its normal boot sequence, so the robot is without code for a while.",
+          "tr": "Düşerken: 6,8 V'un altında 6 V PWM hattı düşmeye başlar, 6,3 V'un altında çıkışlar kapanır, yaklaşık 4,5 V'un altında roboRIO kararabilir. Toparlanırken: gerilim 4,65 V'un üzerine çıkınca normal açılış sırasını başlatır; bu yüzden robot bir süre kodsuz kalır."
+        },
+        "items": [
+          {
+            "en": "The 6 V PWM rail starts to drop (below 6.8 V)",
+            "tr": "6 V PWM hattı düşmeye başlar (6,8 V'un altı)"
+          },
+          {
+            "en": "Outputs are disabled (below 6.3 V)",
+            "tr": "Çıkışlar kapanır (6,3 V'un altı)"
+          },
+          {
+            "en": "The roboRIO blacks out (below about 4.5 V)",
+            "tr": "roboRIO kararır (yaklaşık 4,5 V'un altı)"
+          },
+          {
+            "en": "The roboRIO starts its boot sequence (above 4.65 V)",
+            "tr": "roboRIO açılış sırasını başlatır (4,65 V'un üzeri)"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "You can see a brownout as it happens. WPILib lists these signs: the roboRIO **power LED turns amber**, the Driver Station voltage display gets a **red background** and its status shows **\"Voltage Brownout\"**, the **12V Faults** counter on the DS CAN/Power tab goes up by one, and the event is written to the DS log (a bright orange line in the log viewer).\n\nOn a roboRIO 2.0 the level can be changed in code:\n\n```\nRobotController.setBrownoutVoltage(7.0);\n```\n\nThe roboRIO 1.0 does not support custom brownout voltages. The CTRE Phoenix 6 docs point out the other side of the problem: a **[[concept:current-limit|supply current limit]]** on motor controllers keeps the current drawn from the battery lower, so the voltage sags less in the first place.",
+        "tr": "Brownout'u gerçekleşirken görebilirsin. WPILib şu işaretleri listeler: roboRIO'nun **güç LED'i amber olur**, Driver Station'daki gerilim göstergesinin **arka planı kırmızı olur** ve durum satırında **\"Voltage Brownout\"** yazar, DS CAN/Power sekmesindeki **12V Faults** sayacı bir artar ve olay DS kaydına yazılır (kayıt görüntüleyicide parlak turuncu bir çizgi).\n\nroboRIO 2.0'da seviye kodla değiştirilebilir:\n\n```\nRobotController.setBrownoutVoltage(7.0);\n```\n\nroboRIO 1.0 özel brownout gerilimlerini desteklemez. CTRE Phoenix 6 dokümanları sorunun öbür yüzünü hatırlatır: motor sürücülerdeki bir **[[concept:current-limit|besleme akımı sınırı]]** aküden çekilen akımı düşük tutar; böylece gerilim en baştan daha az düşer."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "brownout-signs",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which of these tell you that a brownout happened? Select all that apply.",
+          "tr": "Bunlardan hangileri bir brownout yaşandığını gösterir? Uygun olanların hepsini seç."
+        },
+        "explanation": {
+          "en": "WPILib lists the amber roboRIO power LED, the red DS voltage background with \"Voltage Brownout\", and the 12V Faults counter on the CAN/Power tab. Comms Faults count communication problems, and the 6V/5V/3.3V Faults counter counts faults on the user rails, typically short circuits.",
+          "tr": "WPILib; amber roboRIO güç LED'ini, \"Voltage Brownout\" yazısıyla kırmızı DS gerilim arka planını ve CAN/Power sekmesindeki 12V Faults sayacını listeler. Comms Faults iletişim sorunlarını, 6V/5V/3.3V Faults sayacı ise kullanıcı hatlarındaki hataları, genellikle kısa devreleri sayar."
+        },
+        "hint": {
+          "en": "Brownout is about the 12 V input to the roboRIO.",
+          "tr": "Brownout, roboRIO'nun 12 V girişiyle ilgilidir."
+        },
+        "options": [
+          {
+            "id": "led",
+            "text": {
+              "en": "The roboRIO power LED turns amber",
+              "tr": "roboRIO güç LED'i amber olur"
+            }
+          },
+          {
+            "id": "ds-red",
+            "text": {
+              "en": "The DS voltage display turns red and shows \"Voltage Brownout\"",
+              "tr": "DS gerilim göstergesi kırmızı olur ve \"Voltage Brownout\" yazar"
+            }
+          },
+          {
+            "id": "12v",
+            "text": {
+              "en": "The 12V Faults counter increases",
+              "tr": "12V Faults sayacı artar"
+            }
+          },
+          {
+            "id": "comms",
+            "text": {
+              "en": "The Comms Faults counter increases",
+              "tr": "Comms Faults sayacı artar"
+            },
+            "feedback": {
+              "en": "Comms Faults count communication faults, not low voltage.",
+              "tr": "Comms Faults düşük gerilimi değil, iletişim hatalarını sayar."
+            }
+          },
+          {
+            "id": "rails",
+            "text": {
+              "en": "The 6V/5V/3.3V Faults counter increases",
+              "tr": "6V/5V/3.3V Faults sayacı artar"
+            },
+            "feedback": {
+              "en": "That counter is for faults on the user rails, typically short circuits, not for a low battery.",
+              "tr": "Bu sayaç düşük akü için değil, kullanıcı hatlarındaki hatalar (genellikle kısa devreler) içindir."
+            }
+          }
+        ],
+        "correct": [
+          "led",
+          "ds-red",
+          "12v"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "rio1-set-level",
+        "type": "true-false",
+        "prompt": {
+          "en": "On a roboRIO 1.0, the line below raises the brownout level to 7.0 V.",
+          "tr": "roboRIO 1.0'da aşağıdaki satır brownout seviyesini 7,0 V'a yükseltir."
+        },
+        "code": "RobotController.setBrownoutVoltage(7.0);",
+        "explanation": {
+          "en": "False. WPILib says the roboRIO 1.0 does not support custom brownout voltages: its level is fixed at 6.3 V. A software-settable level was added with the roboRIO 2.0.",
+          "tr": "Yanlış. WPILib'e göre roboRIO 1.0 özel brownout gerilimlerini desteklemez; seviyesi 6,3 V'ta sabittir. Yazılımla ayarlanabilen seviye roboRIO 2.0 ile geldi."
+        },
+        "hint": {
+          "en": "Which roboRIO version added a settable level?",
+          "tr": "Ayarlanabilir seviye hangi roboRIO sürümüyle geldi?"
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "custom-level-current",
+        "type": "numeric",
+        "prompt": {
+          "en": "A team with a roboRIO 2.0 calls setBrownoutVoltage(7.0). Their battery has Voc = 12.6 V and the total resistance of battery and power path is 0.028 Ω. What is the largest total current before the voltage reaches the new brownout level?",
+          "tr": "roboRIO 2.0 kullanan bir takım setBrownoutVoltage(7.0) çağırıyor. Akülerinin Voc değeri 12,6 V; akü ile güç yolunun toplam direnci 0,028 Ω. Gerilim yeni brownout seviyesine inmeden önceki en büyük toplam akım nedir?"
+        },
+        "explanation": {
+          "en": "Allowed drop = 12.6 − 7.0 = 5.6 V. I = 5.6 V / 0.028 Ω = 200 A. Raising the level to 7.0 V leaves less room than the default 6.75 V (about 209 A here): the robot reaches brownout at a lower current.",
+          "tr": "İzin verilen düşüm = 12,6 − 7,0 = 5,6 V. I = 5,6 V / 0,028 Ω = 200 A. Seviyeyi 7,0 V'a çıkarmak, varsayılan 6,75 V'a göre (burada yaklaşık 209 A) daha az pay bırakır: robot daha düşük bir akımda brownout'a girer."
+        },
+        "hint": {
+          "en": "Allowed drop = Voc − brownout level. Then I = V / R.",
+          "tr": "İzin verilen düşüm = Voc − brownout seviyesi. Sonra I = V / R."
+        },
+        "answer": 200,
+        "tolerance": 2,
+        "unit": {
+          "en": "A",
+          "tr": "A"
+        },
+        "commonMistakes": [
+          {
+            "value": 208.9,
+            "feedback": {
+              "en": "That uses the default 6.75 V. This team changed the level to 7.0 V.",
+              "tr": "Bu, varsayılan 6,75 V'u kullanıyor. Bu takım seviyeyi 7,0 V'a değiştirdi."
+            }
+          },
+          {
+            "value": 225,
+            "feedback": {
+              "en": "That uses 6.3 V, the roboRIO 1.0 level. This team set 7.0 V on a roboRIO 2.0.",
+              "tr": "Bu, roboRIO 1.0'ın seviyesi olan 6,3 V'u kullanıyor. Bu takım roboRIO 2.0'da 7,0 V ayarladı."
+            }
+          },
+          {
+            "value": 450,
+            "feedback": {
+              "en": "You divided all of Voc by the resistance. Only the drop down to 7.0 V is allowed.",
+              "tr": "Voc'un tamamını dirence böldün. Yalnızca 7,0 V'a kadarki düşüme izin var."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

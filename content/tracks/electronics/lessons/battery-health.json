@@ -1,0 +1,743 @@
+{
+  "slug": "battery-health",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/robot-battery.html",
+      "title": "Robot Battery Basics – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/roborio-info/roborio-brownouts.html",
+      "title": "roboRIO Brownout and Understanding Current Draw – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Two batteries can both read 12.9 V on a multimeter and still behave very differently in a match. The difference is mostly their **[[concept:internal-resistance|internal resistance]]**: every [[concept:sla-battery|SLA battery]] behaves like a perfect voltage source with a small resistor inside it. The more current the robot pulls, the more voltage is lost across that hidden resistor.\n\nWPILib (2026 docs) gives these guidelines for internal resistance:\n\n- the manufacturer specification for most FRC batteries is about **0.011 Ω**\n- ideally it is **below 0.015 Ω**\n- **above 0.020 Ω**, consider not using the battery in competition matches\n\nLoose connectors and fatigue damage to the battery tabs also raise the resistance.",
+        "tr": "Multimetrede ikisi de 12,9 V gösteren iki akü maçta çok farklı davranabilir. Farkın büyük kısmı **[[concept:internal-resistance|iç dirençten]]** gelir: her [[concept:sla-battery|SLA akü]], içinde küçük bir direnç bulunan kusursuz bir gerilim kaynağı gibi davranır. Robot ne kadar çok akım çekerse bu gizli dirençte o kadar çok gerilim kaybolur.\n\nWPILib (2026 dokümanları) iç direnç için şu ölçüleri verir:\n\n- çoğu FRC aküsü için üretici değeri yaklaşık **0,011 Ω**\n- ideal olanı **0,015 Ω'un altı**\n- **0,020 Ω'un üzerindeyse** aküyü resmi maçlarda kullanmamayı düşün\n\nGevşek konnektörler ve akü kutup uçlarındaki yorulma hasarı da direnci artırır."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "retire-by-resistance",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A load tester reports these internal resistances. Following WPILib's guidance, which battery should you keep out of competition matches?",
+          "tr": "Bir yük test cihazı şu iç direnç değerlerini gösteriyor. WPILib'in önerisine göre hangi aküyü resmi maçlardan uzak tutmalısın?"
+        },
+        "explanation": {
+          "en": "WPILib suggests considering not using a battery above 0.020 Ω in competition. 0.024 Ω is past that line; 0.011 Ω is the typical manufacturer value and 0.014 Ω is still under the ideal 0.015 Ω.",
+          "tr": "WPILib, 0,020 Ω'un üzerindeki bir aküyü resmi maçlarda kullanmamayı düşünmeyi önerir. 0,024 Ω bu sınırı aşmıştır; 0,011 Ω tipik üretici değeri, 0,014 Ω da hâlâ ideal sınır olan 0,015 Ω'un altındadır."
+        },
+        "hint": {
+          "en": "Higher internal resistance means more voltage lost under load. Find the value above WPILib's 0.020 Ω line.",
+          "tr": "Daha yüksek iç direnç, yük altında daha fazla gerilim kaybı demektir. WPILib'in 0,020 Ω sınırının üzerindeki değeri bul."
+        },
+        "options": [
+          {
+            "id": "r011",
+            "text": {
+              "en": "0.011 Ω",
+              "tr": "0,011 Ω"
+            },
+            "feedback": {
+              "en": "This is the typical manufacturer specification: a very healthy battery.",
+              "tr": "Bu tipik üretici değeri: çok sağlıklı bir akü."
+            }
+          },
+          {
+            "id": "r014",
+            "text": {
+              "en": "0.014 Ω",
+              "tr": "0,014 Ω"
+            },
+            "feedback": {
+              "en": "0.014 Ω is still below the ideal limit of 0.015 Ω.",
+              "tr": "0,014 Ω hâlâ ideal sınır olan 0,015 Ω'un altında."
+            }
+          },
+          {
+            "id": "r024",
+            "text": {
+              "en": "0.024 Ω",
+              "tr": "0,024 Ω"
+            }
+          }
+        ],
+        "correct": [
+          "r024"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**[[concept:battery-state-of-charge|State of charge]]** is how full the battery is. WPILib's guidelines:\n\n- a fully charged battery reads about **12.7–13.5 V** with nothing connected (open-circuit voltage)\n- if an idle, powered-on robot shows **12.5 V**, swap the battery and charge it before the match\n- keep batteries above about 50 % charge for a long life; deep discharges damage them\n- a battery loses roughly **0.1 V per month** when it sits unused\n\nA multimeter only gives a snapshot of open-circuit voltage, so WPILib does not recommend it as a health check. A **load tester** reports voltage under load, internal resistance and state of charge, which is enough to decide if a battery is ready for a match. A **battery analyzer** draws performance graphs over a full test of about two hours, so it is used away from competition, about once a year per battery. WPILib suggests competition batteries should deliver at least **11.5 Ah** at the standard 7.5 A test load; weaker ones are for practice.",
+        "tr": "**[[concept:battery-state-of-charge|Şarj durumu]]** akünün ne kadar dolu olduğudur. WPILib'in ölçüleri:\n\n- tam dolu bir akü, hiçbir şey bağlı değilken (açık devre gerilimi) yaklaşık **12,7–13,5 V** gösterir\n- açık ama boşta duran bir robot **12,5 V** gösteriyorsa aküyü değiştir ve maçtan önce şarj et\n- uzun ömür için aküleri yaklaşık %50 şarjın üzerinde tut; derin deşarj aküye zarar verir\n- kullanılmadan duran bir akü ayda yaklaşık **0,1 V** kaybeder\n\nMultimetre yalnızca açık devre geriliminin anlık bir görüntüsünü verir; bu yüzden WPILib onu sağlık kontrolü olarak önermez. **Yük test cihazı** yük altındaki gerilimi, iç direnci ve şarj durumunu gösterir; bir akünün maça hazır olup olmadığına karar vermek için bu yeterlidir. **Akü analizörü** yaklaşık iki saat süren tam bir testte performans grafikleri çıkarır; bu yüzden yarışma dışında, her akü için yılda bir kez kullanılır. WPILib'e göre yarışma aküleri standart 7,5 A test yükünde en az **11,5 Ah** vermelidir; daha zayıf olanlar antrenman içindir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "multimeter-proof",
+        "type": "true-false",
+        "prompt": {
+          "en": "A battery that reads 13.0 V on a multimeter with nothing connected is proven healthy enough for a match.",
+          "tr": "Hiçbir şey bağlı değilken multimetrede 13,0 V gösteren bir akünün maç için yeterince sağlıklı olduğu kanıtlanmıştır."
+        },
+        "explanation": {
+          "en": "False. A multimeter shows only open-circuit voltage, a snapshot with no current flowing. A battery with high internal resistance can read 13.0 V and still sag badly under load. Use a load tester (voltage under load, internal resistance) to decide.",
+          "tr": "Yanlış. Multimetre yalnızca akım akmazken ölçülen açık devre gerilimini, yani anlık bir görüntüyü gösterir. İç direnci yüksek bir akü 13,0 V gösterip yük altında yine de çok düşebilir. Karar vermek için yük test cihazı (yük altındaki gerilim, iç direnç) kullan."
+        },
+        "hint": {
+          "en": "What changes when real current starts to flow?",
+          "tr": "Gerçek akım akmaya başladığında ne değişir?"
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "match-test-tools",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each tool with what it tells you about a battery.",
+          "tr": "Her aracı, akü hakkında sana söylediği bilgiyle eşleştir."
+        },
+        "explanation": {
+          "en": "A multimeter gives an open-circuit snapshot, a load tester checks voltage under load and internal resistance for match readiness, an analyzer runs a roughly two-hour capacity test, and the charger's maintenance indicator shows the battery is charged (READY).",
+          "tr": "Multimetre açık devre geriliminin anlık görüntüsünü verir; yük test cihazı maça hazırlık için yük altındaki gerilimi ve iç direnci kontrol eder; analizör yaklaşık iki saatlik bir kapasite testi yapar; şarj cihazının bakım göstergesi ise akünün dolduğunu (READY) gösterir."
+        },
+        "pairs": [
+          {
+            "id": "multimeter",
+            "left": {
+              "en": "Multimeter",
+              "tr": "Multimetre"
+            },
+            "right": {
+              "en": "Open-circuit voltage snapshot",
+              "tr": "Açık devre geriliminin anlık görüntüsü"
+            }
+          },
+          {
+            "id": "load-tester",
+            "left": {
+              "en": "Load tester",
+              "tr": "Yük test cihazı"
+            },
+            "right": {
+              "en": "Voltage under load and internal resistance",
+              "tr": "Yük altındaki gerilim ve iç direnç"
+            }
+          },
+          {
+            "id": "analyzer",
+            "left": {
+              "en": "Battery analyzer",
+              "tr": "Akü analizörü"
+            },
+            "right": {
+              "en": "Capacity graph from a test of about two hours",
+              "tr": "Yaklaşık iki saatlik testten kapasite grafiği"
+            }
+          },
+          {
+            "id": "charger-led",
+            "left": {
+              "en": "Charger maintenance indicator",
+              "tr": "Şarj cihazının bakım göstergesi"
+            },
+            "right": {
+              "en": "Battery is charged and ready",
+              "tr": "Akü dolu ve hazır"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "self-discharge",
+        "type": "numeric",
+        "prompt": {
+          "en": "A fully charged battery was stored at 12.9 V (open circuit) and left unused for 3 months. Using WPILib's rule of thumb, about what voltage will it read now?",
+          "tr": "Tam dolu bir akü 12,9 V (açık devre) ile kaldırıldı ve 3 ay kullanılmadı. WPILib'in pratik kuralına göre şimdi yaklaşık kaç volt gösterir?"
+        },
+        "explanation": {
+          "en": "A battery loses roughly 0.1 V per month unused: 12.9 − 3 × 0.1 = 12.6 V. That is why WPILib recommends keeping stored batteries charged, for example with a charger that has a maintenance mode.",
+          "tr": "Kullanılmayan bir akü ayda yaklaşık 0,1 V kaybeder: 12,9 − 3 × 0,1 = 12,6 V. WPILib bu yüzden kaldırılan aküleri, örneğin bakım modu olan bir şarj cihazıyla, dolu tutmayı önerir."
+        },
+        "hint": {
+          "en": "Multiply the monthly loss by the number of months, then subtract.",
+          "tr": "Aylık kaybı ay sayısıyla çarp, sonra çıkar."
+        },
+        "answer": 12.6,
+        "tolerance": 0.05,
+        "unit": {
+          "en": "V",
+          "tr": "V"
+        },
+        "commonMistakes": [
+          {
+            "value": 12.8,
+            "feedback": {
+              "en": "That is only one month of loss. Count all three months.",
+              "tr": "Bu yalnızca bir aylık kayıp. Üç ayın hepsini hesaba kat."
+            }
+          },
+          {
+            "value": 12,
+            "feedback": {
+              "en": "That would be 0.3 V per month. WPILib's figure is about 0.1 V per month.",
+              "tr": "Bu, ayda 0,3 V demek olurdu. WPILib'in verdiği değer ayda yaklaşık 0,1 V."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Good teams treat batteries as a managed **fleet**. WPILib recommends permanently labeling each battery with at least the **team number, year and a unique ID**, and using removable labels for its current role (for example match or practice) and the date of its last analyzer test. Batteries are rated for about 1,200 normal charge cycles, but FRC's high currents cut this to about **400**, so buy a few new batteries every year.\n\nCharging practice from the same page: use smart chargers made for 12 V SLA batteries, **6 A or less per battery**, with a maintenance mode; after a match, wait about **15 minutes** until the case is no longer warm before charging.",
+        "tr": "İyi takımlar akülerini yönetilen bir **filo** gibi ele alır. WPILib her aküye kalıcı olarak en az **takım numarası, yıl ve benzersiz bir kimlik** yazılmasını; o anki görevi (örneğin maç ya da antrenman) ve son analizör testinin tarihi için de çıkarılabilir etiketler kullanılmasını önerir. Aküler yaklaşık 1.200 normal şarj döngüsü için tasarlanır, ancak FRC'nin yüksek akımları bunu yaklaşık **400**'e düşürür; bu yüzden her yıl birkaç yeni akü al.\n\nAynı sayfadaki şarj önerileri: 12 V SLA aküler için yapılmış, **akü başına 6 A veya daha düşük** akım veren, bakım modlu akıllı şarj cihazları kullan; maçtan sonra kasa artık ılık olmayana kadar yaklaşık **15 dakika** bekle, sonra şarja tak."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "fleet-check",
+        "type": "hotspot",
+        "prompt": {
+          "en": "Your team tested its battery fleet. Using WPILib's guidance (consider retiring above 0.020 Ω; competition batteries need at least 11.5 Ah at the 7.5 A test load), select every battery that should NOT be used in a competition match.",
+          "tr": "Takımın akü filosunu test etti. WPILib'in önerisine göre (0,020 Ω'un üzerindekileri emekliye ayırmayı düşün; yarışma aküleri 7,5 A test yükünde en az 11,5 Ah vermeli) resmi maçta KULLANILMAMASI gereken tüm aküleri seç."
+        },
+        "explanation": {
+          "en": "#2 has 0.023 Ω, above the 0.020 Ω line, so it will sag too much under load. #3 has a very low internal resistance but only 10.8 Ah, below the 11.5 Ah competition guideline: it runs out of energy, so use it for practice. #1, #4 and #5 pass both checks.",
+          "tr": "#2'nin iç direnci 0,023 Ω; 0,020 Ω sınırının üzerinde olduğu için yük altında çok fazla düşer. #3'ün iç direnci çok düşük ama kapasitesi yalnızca 10,8 Ah; yarışma için önerilen 11,5 Ah'in altında: enerjisi erken biter, antrenmanda kullan. #1, #4 ve #5 iki kontrolü de geçer."
+        },
+        "hint": {
+          "en": "Check each battery twice: once for resistance, once for capacity. A battery can fail on either one.",
+          "tr": "Her aküyü iki kez kontrol et: bir kez direnç, bir kez kapasite için. Akü ikisinden birinde bile elenebilir."
+        },
+        "diagram": {
+          "width": 620,
+          "height": 270,
+          "description": {
+            "en": "Five batteries with test results: #1 0.012 Ω and 15.9 Ah, #2 0.023 Ω and 15.1 Ah, #3 0.011 Ω and 10.8 Ah, #4 0.014 Ω and 13.2 Ah, #5 0.013 Ω and 12.0 Ah.",
+            "tr": "Test sonuçlarıyla beş akü: #1 0,012 Ω ve 15,9 Ah, #2 0,023 Ω ve 15,1 Ah, #3 0,011 Ω ve 10,8 Ah, #4 0,014 Ω ve 13,2 Ah, #5 0,013 Ω ve 12,0 Ah."
+          },
+          "elements": [
+            {
+              "kind": "text",
+              "x": 310,
+              "y": 30,
+              "text": {
+                "en": "Battery fleet test results",
+                "tr": "Akü filosu test sonuçları"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 20,
+              "y": 70,
+              "width": 96,
+              "height": 150,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 38,
+              "y": 58,
+              "width": 18,
+              "height": 12,
+              "tone": "red",
+              "fill": "solid"
+            },
+            {
+              "kind": "rect",
+              "x": 80,
+              "y": 58,
+              "width": 18,
+              "height": 12,
+              "tone": "black",
+              "fill": "solid"
+            },
+            {
+              "kind": "text",
+              "x": 68,
+              "y": 110,
+              "text": {
+                "en": "#1",
+                "tr": "#1"
+              },
+              "size": "lg",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 68,
+              "y": 160,
+              "text": {
+                "en": "0.012 Ω",
+                "tr": "0,012 Ω"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "text",
+              "x": 68,
+              "y": 190,
+              "text": {
+                "en": "15.9 Ah",
+                "tr": "15,9 Ah"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 140,
+              "y": 70,
+              "width": 96,
+              "height": 150,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 158,
+              "y": 58,
+              "width": 18,
+              "height": 12,
+              "tone": "red",
+              "fill": "solid"
+            },
+            {
+              "kind": "rect",
+              "x": 200,
+              "y": 58,
+              "width": 18,
+              "height": 12,
+              "tone": "black",
+              "fill": "solid"
+            },
+            {
+              "kind": "text",
+              "x": 188,
+              "y": 110,
+              "text": {
+                "en": "#2",
+                "tr": "#2"
+              },
+              "size": "lg",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 188,
+              "y": 160,
+              "text": {
+                "en": "0.023 Ω",
+                "tr": "0,023 Ω"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "text",
+              "x": 188,
+              "y": 190,
+              "text": {
+                "en": "15.1 Ah",
+                "tr": "15,1 Ah"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 260,
+              "y": 70,
+              "width": 96,
+              "height": 150,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 278,
+              "y": 58,
+              "width": 18,
+              "height": 12,
+              "tone": "red",
+              "fill": "solid"
+            },
+            {
+              "kind": "rect",
+              "x": 320,
+              "y": 58,
+              "width": 18,
+              "height": 12,
+              "tone": "black",
+              "fill": "solid"
+            },
+            {
+              "kind": "text",
+              "x": 308,
+              "y": 110,
+              "text": {
+                "en": "#3",
+                "tr": "#3"
+              },
+              "size": "lg",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 308,
+              "y": 160,
+              "text": {
+                "en": "0.011 Ω",
+                "tr": "0,011 Ω"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "text",
+              "x": 308,
+              "y": 190,
+              "text": {
+                "en": "10.8 Ah",
+                "tr": "10,8 Ah"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 380,
+              "y": 70,
+              "width": 96,
+              "height": 150,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 398,
+              "y": 58,
+              "width": 18,
+              "height": 12,
+              "tone": "red",
+              "fill": "solid"
+            },
+            {
+              "kind": "rect",
+              "x": 440,
+              "y": 58,
+              "width": 18,
+              "height": 12,
+              "tone": "black",
+              "fill": "solid"
+            },
+            {
+              "kind": "text",
+              "x": 428,
+              "y": 110,
+              "text": {
+                "en": "#4",
+                "tr": "#4"
+              },
+              "size": "lg",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 428,
+              "y": 160,
+              "text": {
+                "en": "0.014 Ω",
+                "tr": "0,014 Ω"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "text",
+              "x": 428,
+              "y": 190,
+              "text": {
+                "en": "13.2 Ah",
+                "tr": "13,2 Ah"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 500,
+              "y": 70,
+              "width": 96,
+              "height": 150,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 518,
+              "y": 58,
+              "width": 18,
+              "height": 12,
+              "tone": "red",
+              "fill": "solid"
+            },
+            {
+              "kind": "rect",
+              "x": 560,
+              "y": 58,
+              "width": 18,
+              "height": 12,
+              "tone": "black",
+              "fill": "solid"
+            },
+            {
+              "kind": "text",
+              "x": 548,
+              "y": 110,
+              "text": {
+                "en": "#5",
+                "tr": "#5"
+              },
+              "size": "lg",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 548,
+              "y": 160,
+              "text": {
+                "en": "0.013 Ω",
+                "tr": "0,013 Ω"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "text",
+              "x": 548,
+              "y": 190,
+              "text": {
+                "en": "12.0 Ah",
+                "tr": "12,0 Ah"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "text",
+              "x": 310,
+              "y": 255,
+              "text": {
+                "en": "Ω: internal resistance (load tester) · Ah: capacity at a 7.5 A test load (analyzer)",
+                "tr": "Ω: iç direnç (yük test cihazı) · Ah: 7,5 A test yükünde kapasite (analizör)"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "muted"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "b1",
+            "area": {
+              "kind": "rect",
+              "x": 14,
+              "y": 50,
+              "width": 108,
+              "height": 178
+            },
+            "feedback": {
+              "en": "#1 is healthy: 0.012 Ω is below the ideal 0.015 Ω and 15.9 Ah is well above 11.5 Ah.",
+              "tr": "#1 sağlıklı: 0,012 Ω ideal sınır olan 0,015 Ω'un altında, 15,9 Ah da 11,5 Ah'in epey üzerinde."
+            }
+          },
+          {
+            "id": "b2",
+            "area": {
+              "kind": "rect",
+              "x": 134,
+              "y": 50,
+              "width": 108,
+              "height": 178
+            }
+          },
+          {
+            "id": "b3",
+            "area": {
+              "kind": "rect",
+              "x": 254,
+              "y": 50,
+              "width": 108,
+              "height": 178
+            }
+          },
+          {
+            "id": "b4",
+            "area": {
+              "kind": "rect",
+              "x": 374,
+              "y": 50,
+              "width": 108,
+              "height": 178
+            },
+            "feedback": {
+              "en": "#4 is fine: 0.014 Ω is under 0.015 Ω and 13.2 Ah is above 11.5 Ah.",
+              "tr": "#4 uygun: 0,014 Ω, 0,015 Ω'un altında; 13,2 Ah de 11,5 Ah'in üzerinde."
+            }
+          },
+          {
+            "id": "b5",
+            "area": {
+              "kind": "rect",
+              "x": 494,
+              "y": 50,
+              "width": 108,
+              "height": 178
+            },
+            "feedback": {
+              "en": "#5 passes both checks: 0.013 Ω and 12.0 Ah (just above 11.5 Ah). Retest it often, but it can still play matches.",
+              "tr": "#5 iki kontrolü de geçiyor: 0,013 Ω ve 12,0 Ah (11,5 Ah'in hemen üzerinde). Sık sık yeniden test et ama hâlâ maçta kullanılabilir."
+            }
+          }
+        ],
+        "correct": [
+          "b2",
+          "b3"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pre-match-routine",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put this pre-match battery routine in order, from the pit to the charger.",
+          "tr": "Bu maç öncesi akü rutinini pitten şarj cihazına kadar doğru sıraya koy."
+        },
+        "explanation": {
+          "en": "Pick a battery labeled for matches that the charger shows as ready, confirm it under load with the load tester, then strap it in and connect it. Power the robot and check the Driver Station voltage on the idle robot (swap if it shows 12.5 V). After the match, let it cool for about 15 minutes before charging it.",
+          "tr": "Maç için etiketlenmiş ve şarj cihazında hazır görünen bir akü seç, yük test cihazıyla yük altında doğrula, sonra sabitle ve bağla. Robotu aç ve boşta duran robotta Driver Station gerilimine bak (12,5 V gösteriyorsa değiştir). Maçtan sonra şarja takmadan önce yaklaşık 15 dakika soğumasını bekle."
+        },
+        "hint": {
+          "en": "You test a battery before it is mounted, and you check the Driver Station only once the robot is powered.",
+          "tr": "Aküyü takmadan önce test edersin; Driver Station'a ise ancak robot açıldıktan sonra bakabilirsin."
+        },
+        "items": [
+          {
+            "en": "Take a match-labeled battery that the charger shows as ready",
+            "tr": "Şarj cihazında hazır görünen, maç etiketli bir akü al"
+          },
+          {
+            "en": "Check it with the load tester (voltage under load, internal resistance)",
+            "tr": "Yük test cihazıyla kontrol et (yük altındaki gerilim, iç direnç)"
+          },
+          {
+            "en": "Strap it into the robot and connect the Anderson connector",
+            "tr": "Aküyü robota sabitle ve Anderson konnektörünü bağla"
+          },
+          {
+            "en": "Power on and check the Driver Station battery voltage on the idle robot",
+            "tr": "Robotu aç ve boşta duran robotta Driver Station akü gerilimine bak"
+          },
+          {
+            "en": "After the match, let it cool for about 15 minutes",
+            "tr": "Maçtan sonra yaklaşık 15 dakika soğumasını bekle"
+          },
+          {
+            "en": "Put it on the charger and record its use",
+            "tr": "Şarja tak ve kullanımını kaydet"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "charging-practice",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which charging practices does WPILib recommend? Select all that apply.",
+          "tr": "WPILib hangi şarj uygulamalarını önerir? Uygun olanların hepsini seç."
+        },
+        "explanation": {
+          "en": "WPILib recommends smart chargers for 12 V SLA batteries at 6 A or less per battery with a maintenance mode, and waiting about 15 minutes after a match until the battery is no longer warm. Faster chargers are not the goal: chargers above 6 A are not allowed in FRC pits, and older chargers without a maintenance mode can overcharge and boil off acid.",
+          "tr": "WPILib, 12 V SLA aküler için akü başına 6 A veya daha düşük akım veren, bakım modlu akıllı şarj cihazlarını ve maçtan sonra akü ılık olmayana kadar yaklaşık 15 dakika beklemeyi önerir. Amaç hızlı şarj değildir: 6 A'in üzerindeki şarj cihazlarına FRC pitlerinde izin verilmez; bakım modu olmayan eski cihazlar ise aşırı şarj ederek asidi kaynatabilir."
+        },
+        "options": [
+          {
+            "id": "smart-6a",
+            "text": {
+              "en": "A smart SLA charger at 6 A or less per battery, with maintenance mode",
+              "tr": "Akü başına 6 A veya daha düşük, bakım modlu akıllı SLA şarj cihazı"
+            }
+          },
+          {
+            "id": "cool-first",
+            "text": {
+              "en": "Wait about 15 minutes after a match before charging",
+              "tr": "Maçtan sonra şarj etmeden önce yaklaşık 15 dakika bekle"
+            }
+          },
+          {
+            "id": "fast-10a",
+            "text": {
+              "en": "A 10 A charger so batteries are ready sooner",
+              "tr": "Aküler daha çabuk hazır olsun diye 10 A şarj cihazı"
+            },
+            "feedback": {
+              "en": "Chargers above 6 A are not allowed in FRC pits, according to WPILib.",
+              "tr": "WPILib'e göre 6 A'in üzerindeki şarj cihazlarına FRC pitlerinde izin verilmez."
+            }
+          },
+          {
+            "id": "hot-charge",
+            "text": {
+              "en": "Charge immediately while the case is still warm",
+              "tr": "Kasa hâlâ ılıkken hemen şarja tak"
+            },
+            "feedback": {
+              "en": "WPILib suggests waiting until the case is no longer warm; cool batteries perform better.",
+              "tr": "WPILib kasa ılık olmayana kadar beklemeyi önerir; soğuk aküler daha iyi performans gösterir."
+            }
+          }
+        ],
+        "correct": [
+          "smart-6a",
+          "cool-first"
+        ]
+      }
+    }
+  ]
+}

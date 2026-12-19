@@ -1,0 +1,524 @@
+{
+  "slug": "power-budget",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/roborio-info/roborio-brownouts.html",
+      "title": "roboRIO Brownout and Understanding Current Draw – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/hardware-reference/talonfx/improving-performance-with-current-limits.html",
+      "title": "Improving Performance with Current Limits – CTRE Phoenix 6 documentation",
+      "accessed": "2026-12-19",
+      "version": "Phoenix 6 (2026)"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, sections 8.6 Power Distribution (R612, R619, Tables 8-3 and 8-4)",
+      "accessed": "2026-12-19",
+      "version": "2026 season (REBUILT), manual version TU22"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/can-devices/power-distribution-module.html",
+      "title": "Power Distribution Module – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A single battery cannot feed every motor at full power at the same time. A **[[concept:power-budget|power budget]]** plans how much current each part of the robot may use. WPILib's 2026 docs describe the method:\n\n1. Pick a **sustained** current limit for the whole robot. Momentary peaks do not count. WPILib's example uses **180 A**, depending on battery health and state of charge.\n2. List every robot function (drive, intake, elevator, shooter…).\n3. Give each function a share of the current, and note which functions must not run at the same time.\n4. Enforce those exclusions in software, for example using PDH current readings to limit a mechanism while the drivetrain draws a lot.\n\nFor scale, WPILib cites the battery datasheet: a new battery holds above 7 V for more than 6 minutes at 54 A, but drawing **240 A** for more than a second or two is likely to cause problems. And a drivetrain motor geared for traction may slip its wheels at **40–50 A**, so four of them can use most of the budget alone.",
+        "tr": "Tek bir akü, tüm motorları aynı anda tam güçte besleyemez. **[[concept:power-budget|Güç bütçesi]]**, robotun her parçasının ne kadar akım kullanabileceğini planlar. WPILib'in 2026 dokümanları yöntemi şöyle anlatır:\n\n1. Tüm robot için **sürekli** bir akım sınırı seç. Anlık tepeler sayılmaz. WPILib'in örneği, akünün sağlığına ve şarj durumuna bağlı olarak **180 A** kullanır.\n2. Robotun tüm işlevlerini listele (sürüş, intake, asansör, atıcı…).\n3. Her işleve akımdan bir pay ver ve hangi işlevlerin aynı anda çalışmaması gerektiğini not et.\n4. Bu kısıtları yazılımla uygula; örneğin sürüş sistemi çok akım çekerken bir mekanizmayı PDH akım ölçümleriyle sınırla.\n\nÖlçek vermek için WPILib akünün veri sayfasını aktarır: yeni bir akü 54 A'de 6 dakikadan uzun süre 7 V'un üzerinde kalır, ama **240 A**'i bir iki saniyeden uzun çekmek büyük olasılıkla sorun çıkarır. Çekiş için dişli oranı seçilmiş bir sürüş motoru **40–50 A** civarında tekerleklerini kaydırabilir; yani dört tanesi bütçenin büyük kısmını tek başına kullanabilir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "breaker-instant",
+        "type": "true-false",
+        "prompt": {
+          "en": "A 40 A branch circuit breaker trips the instant the current goes above 40 A.",
+          "tr": "40 A'lik bir dal devresi sigortası, akım 40 A'i geçtiği anda atar."
+        },
+        "explanation": {
+          "en": "False. FRC breakers trip mainly from heat, so they tolerate brief overcurrent; the rating is for continuous current. How long a given overload takes to trip is in the breaker's datasheet. That is why a power budget looks at sustained current, and why a motor that stays near stall can still trip a breaker after a few seconds.",
+          "tr": "Yanlış. FRC sigortaları esas olarak ısıyla atar; bu yüzden kısa süreli aşırı akıma dayanırlar, değerleri sürekli akım içindir. Belirli bir aşırı yükte ne kadar sürede atacağı sigortanın veri sayfasında yazar. Güç bütçesinin sürekli akıma bakmasının ve stall'a yakın kalan bir motorun birkaç saniye sonra yine de sigortayı attırabilmesinin nedeni budur."
+        },
+        "hint": {
+          "en": "What physically makes a thermal breaker open?",
+          "tr": "Termik bir sigortayı fiziksel olarak açtıran nedir?"
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Two tools keep the plan real. **Branch circuit breakers** protect each circuit's wire: the 2026 rules (Table 8-3) allow up to 40 A and one motor controller per breaker, and Table 8-4 sets the minimum wire for each breaker size (12 AWG for 31–40 A, 14 AWG for 21–30 A, 18 AWG for 6–20 A). There is only one 120 A [[concept:main-breaker|main breaker]] for the whole robot.\n\n**[[concept:current-limit|Current limits]]** in the motor controllers keep each mechanism inside its share. The CTRE Phoenix 6 docs separate two kinds:\n\n- **stator current limit:** caps the motor's own current, which is proportional to torque. It limits torque, wheel slip and motor heating, even at [[concept:stall-current|stall]].\n- **supply current limit:** caps the current drawn from the battery. It prevents brownouts and breaker trips.\n\nIgnoring losses, **I_supply = I_stator × duty cycle**. At 100 % output with 80 A of stator current, the motor draws 80 A from the battery; at 50 % output, the same 80 A stator current needs only 40 A from the battery. CTRE's example robot uses 120 A stator / 70 A supply on swerve drive motors and 80 A stator / 30 A supply on an elevator.",
+        "tr": "Planı gerçeğe dönüştüren iki araç vardır. **Dal devresi sigortaları** her devrenin kablosunu korur: 2026 kuralları (Tablo 8-3) en fazla 40 A'e ve sigorta başına bir motor sürücüye izin verir; Tablo 8-4 de her sigorta boyutu için en ince kabloyu belirler (31–40 A için 12 AWG, 21–30 A için 14 AWG, 6–20 A için 18 AWG). Tüm robot için yalnızca bir adet 120 A [[concept:main-breaker|ana sigorta]] vardır.\n\nMotor sürücülerdeki **[[concept:current-limit|akım sınırları]]** her mekanizmayı kendi payının içinde tutar. CTRE Phoenix 6 dokümanları iki türü ayırır:\n\n- **stator akım sınırı:** motorun kendi akımını sınırlar; bu akım torkla orantılıdır. [[concept:stall-current|Stall]] durumunda bile torku, tekerlek kaymasını ve motorun ısınmasını sınırlar.\n- **besleme (supply) akım sınırı:** aküden çekilen akımı sınırlar. Brownout'u ve sigorta atmasını önler.\n\nKayıplar yok sayılırsa **I_besleme = I_stator × görev oranı (duty cycle)**. %100 çıkışta 80 A stator akımıyla motor aküden 80 A çeker; %50 çıkışta aynı 80 A stator akımı aküden yalnızca 40 A ister. CTRE'nin örnek robotu swerve sürüş motorlarında 120 A stator / 70 A besleme, bir asansörde ise 80 A stator / 30 A besleme sınırı kullanır."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "match-protection",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each tool with the job it does.",
+          "tr": "Her aracı yaptığı işle eşleştir."
+        },
+        "explanation": {
+          "en": "A stator limit caps motor current and therefore torque and heating; a supply limit caps battery current to prevent brownouts; a branch breaker protects one circuit's wire; the main breaker switches and protects the whole robot; the power budget plans sustained current across mechanisms.",
+          "tr": "Stator sınırı motor akımını, dolayısıyla torku ve ısınmayı sınırlar; besleme sınırı brownout'u önlemek için akü akımını sınırlar; dal sigortası bir devrenin kablosunu korur; ana sigorta tüm robotu açıp kapatır ve korur; güç bütçesi mekanizmalar arasında sürekli akımı planlar."
+        },
+        "pairs": [
+          {
+            "id": "stator",
+            "left": {
+              "en": "Stator current limit",
+              "tr": "Stator akım sınırı"
+            },
+            "right": {
+              "en": "Caps motor torque and heating",
+              "tr": "Motor torkunu ve ısınmasını sınırlar"
+            }
+          },
+          {
+            "id": "supply",
+            "left": {
+              "en": "Supply current limit",
+              "tr": "Besleme akım sınırı"
+            },
+            "right": {
+              "en": "Caps current drawn from the battery",
+              "tr": "Aküden çekilen akımı sınırlar"
+            }
+          },
+          {
+            "id": "branch",
+            "left": {
+              "en": "Branch circuit breaker",
+              "tr": "Dal devresi sigortası"
+            },
+            "right": {
+              "en": "Protects the wire of one circuit",
+              "tr": "Tek bir devrenin kablosunu korur"
+            }
+          },
+          {
+            "id": "main",
+            "left": {
+              "en": "Main breaker",
+              "tr": "Ana sigorta"
+            },
+            "right": {
+              "en": "Turns off and protects the whole robot",
+              "tr": "Tüm robotu kapatır ve korur"
+            }
+          },
+          {
+            "id": "budget",
+            "left": {
+              "en": "Power budget",
+              "tr": "Güç bütçesi"
+            },
+            "right": {
+              "en": "Plans sustained current per mechanism",
+              "tr": "Mekanizma başına sürekli akımı planlar"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "total-current",
+        "type": "numeric",
+        "prompt": {
+          "en": "Estimate the sustained current if everything runs at once: 4 drive motors at 45 A each, an elevator at 30 A, an intake at 20 A, and 2 shooter motors at 35 A each.",
+          "tr": "Her şey aynı anda çalışırsa sürekli akımı tahmin et: her biri 45 A çeken 4 sürüş motoru, 30 A çeken bir asansör, 20 A çeken bir intake ve her biri 35 A çeken 2 atıcı motoru."
+        },
+        "explanation": {
+          "en": "Drive 4 × 45 = 180 A, elevator 30 A, intake 20 A, shooter 2 × 35 = 70 A. Total = 180 + 30 + 20 + 70 = 300 A. That is far above WPILib's example budget of 180 A, and beyond the 240 A the battery datasheet warns about for more than a second or two. This robot needs exclusions or limits.",
+          "tr": "Sürüş 4 × 45 = 180 A, asansör 30 A, intake 20 A, atıcı 2 × 35 = 70 A. Toplam = 180 + 30 + 20 + 70 = 300 A. Bu, WPILib'in 180 A'lik örnek bütçesinin çok üzerinde ve akünün veri sayfasının bir iki saniyeden uzun süre için uyardığı 240 A'in de ötesinde. Bu robotun kısıtlara veya sınırlara ihtiyacı var."
+        },
+        "hint": {
+          "en": "Multiply each motor current by the number of motors before you add.",
+          "tr": "Toplamadan önce her motor akımını motor sayısıyla çarp."
+        },
+        "answer": 300,
+        "tolerance": 1,
+        "unit": {
+          "en": "A",
+          "tr": "A"
+        },
+        "commonMistakes": [
+          {
+            "value": 130,
+            "feedback": {
+              "en": "You counted each mechanism once. There are 4 drive motors and 2 shooter motors.",
+              "tr": "Her mekanizmayı bir kez saydın. 4 sürüş motoru ve 2 atıcı motoru var."
+            }
+          },
+          {
+            "value": 265,
+            "feedback": {
+              "en": "You counted only one shooter motor. There are two at 35 A each.",
+              "tr": "Yalnızca bir atıcı motorunu saydın. Her biri 35 A çeken iki tane var."
+            }
+          },
+          {
+            "value": 165,
+            "feedback": {
+              "en": "You counted only one drive motor. There are four at 45 A each.",
+              "tr": "Yalnızca bir sürüş motorunu saydın. Her biri 45 A çeken dört tane var."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "supply-from-stator",
+        "type": "numeric",
+        "prompt": {
+          "en": "An intake motor is pushing against a game piece at 25 % output with 60 A of stator current. Ignoring losses, how much current does it draw from the battery?",
+          "tr": "Bir intake motoru %25 çıkışta bir oyun parçasına bastırıyor ve stator akımı 60 A. Kayıpları yok sayarsak aküden ne kadar akım çeker?"
+        },
+        "explanation": {
+          "en": "I_supply = I_stator × duty cycle = 60 A × 0.25 = 15 A. Supply current is never more than stator current and is often much lower, which is why CTRE treats stator and supply limits as separate tools.",
+          "tr": "I_besleme = I_stator × görev oranı = 60 A × 0,25 = 15 A. Besleme akımı hiçbir zaman stator akımından fazla olmaz, çoğu zaman çok daha düşüktür; CTRE'nin stator ve besleme sınırlarını ayrı araçlar olarak ele almasının nedeni budur."
+        },
+        "hint": {
+          "en": "Use I_supply = I_stator × duty cycle, with 25 % written as 0.25.",
+          "tr": "I_besleme = I_stator × görev oranı formülünü kullan; %25'i 0,25 olarak yaz."
+        },
+        "answer": 15,
+        "tolerance": 0.5,
+        "unit": {
+          "en": "A",
+          "tr": "A"
+        },
+        "commonMistakes": [
+          {
+            "value": 240,
+            "feedback": {
+              "en": "You divided by the duty cycle. Supply current is smaller than stator current, so multiply.",
+              "tr": "Görev oranına böldün. Besleme akımı stator akımından küçüktür; bu yüzden çarp."
+            }
+          },
+          {
+            "value": 60,
+            "feedback": {
+              "en": "60 A is the stator current. At 25 % output the battery supplies only a quarter of it.",
+              "tr": "60 A stator akımı. %25 çıkışta akü bunun yalnızca dörtte birini sağlar."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "wire-loads-to-breakers",
+        "type": "wiring",
+        "prompt": {
+          "en": "Your team wired three loads with the wire sizes shown. Connect each load to the PDH channel whose breaker is legal for its wire (2026 rules, Table 8-4). Use every channel once.",
+          "tr": "Takımın üç yükü gösterilen kablo kesitleriyle kabloladı. Her yükü, kablosu için kurala uygun sigortası olan PDH kanalına bağla (2026 kuralları, Tablo 8-4). Her kanalı bir kez kullan."
+        },
+        "explanation": {
+          "en": "18 AWG is only legal up to 20 A, so the LED controller must go on the 10 A fuse. 14 AWG is legal up to 30 A, so the intake controller takes the 30 A breaker. 12 AWG handles 40 A, so the drive controller gets the 40 A breaker.",
+          "tr": "18 AWG yalnızca 20 A'e kadar kurala uygundur; bu yüzden LED kontrolcüsü 10 A'lik eriyen sigortaya gitmeli. 14 AWG 30 A'e kadar uygundur; intake sürücüsü 30 A sigortayı alır. 12 AWG 40 A'i kaldırır; sürüş sürücüsü 40 A sigortayı alır."
+        },
+        "hint": {
+          "en": "Start with the thinnest wire (biggest AWG number): it has only one legal option.",
+          "tr": "En ince kablodan (en büyük AWG numarası) başla: onun yalnızca bir uygun seçeneği var."
+        },
+        "board": {
+          "width": 640,
+          "height": 260,
+          "description": {
+            "en": "Three loads on the left (drive motor controller with 12 AWG wire, intake motor controller with 14 AWG wire, LED controller with 18 AWG wire) and a PDH on the right with a 40 A breaker, a 30 A breaker and a 10 A fuse.",
+            "tr": "Solda üç yük (12 AWG kablolu sürüş motor sürücüsü, 14 AWG kablolu intake motor sürücüsü, 18 AWG kablolu LED kontrolcüsü), sağda 40 A sigortası, 30 A sigortası ve 10 A eriyen sigortası olan bir PDH."
+          },
+          "elements": []
+        },
+        "components": [
+          {
+            "id": "drive",
+            "label": {
+              "en": "Drive controller · 12 AWG",
+              "tr": "Sürüş sürücüsü · 12 AWG"
+            },
+            "x": 30,
+            "y": 20,
+            "width": 230,
+            "height": 60,
+            "ports": [
+              {
+                "id": "pwr",
+                "label": {
+                  "en": "+/−",
+                  "tr": "+/−"
+                },
+                "side": "right",
+                "tone": "red"
+              }
+            ]
+          },
+          {
+            "id": "intake",
+            "label": {
+              "en": "Intake controller · 14 AWG",
+              "tr": "Intake sürücüsü · 14 AWG"
+            },
+            "x": 30,
+            "y": 100,
+            "width": 230,
+            "height": 60,
+            "ports": [
+              {
+                "id": "pwr",
+                "label": {
+                  "en": "+/−",
+                  "tr": "+/−"
+                },
+                "side": "right",
+                "tone": "red"
+              }
+            ]
+          },
+          {
+            "id": "led",
+            "label": {
+              "en": "LED controller · 18 AWG",
+              "tr": "LED kontrolcüsü · 18 AWG"
+            },
+            "x": 30,
+            "y": 180,
+            "width": 230,
+            "height": 60,
+            "ports": [
+              {
+                "id": "pwr",
+                "label": {
+                  "en": "+/−",
+                  "tr": "+/−"
+                },
+                "side": "right",
+                "tone": "red"
+              }
+            ]
+          },
+          {
+            "id": "pdh",
+            "label": {
+              "en": "PDH",
+              "tr": "PDH"
+            },
+            "x": 430,
+            "y": 30,
+            "width": 180,
+            "height": 200,
+            "tone": "accent",
+            "ports": [
+              {
+                "id": "b40",
+                "label": {
+                  "en": "40 A",
+                  "tr": "40 A"
+                },
+                "side": "left",
+                "offset": 0.25,
+                "tone": "red"
+              },
+              {
+                "id": "b30",
+                "label": {
+                  "en": "30 A",
+                  "tr": "30 A"
+                },
+                "side": "left",
+                "offset": 0.5,
+                "tone": "red"
+              },
+              {
+                "id": "f10",
+                "label": {
+                  "en": "10 A",
+                  "tr": "10 A"
+                },
+                "side": "left",
+                "offset": 0.75,
+                "tone": "red"
+              }
+            ]
+          }
+        ],
+        "connections": [
+          [
+            "drive.pwr",
+            "pdh.b40"
+          ],
+          [
+            "intake.pwr",
+            "pdh.b30"
+          ],
+          [
+            "led.pwr",
+            "pdh.f10"
+          ]
+        ],
+        "wrongConnections": [
+          {
+            "between": [
+              "intake.pwr",
+              "pdh.b40"
+            ],
+            "feedback": {
+              "en": "14 AWG is only legal up to a 30 A breaker; a 40 A breaker needs 12 AWG.",
+              "tr": "14 AWG yalnızca 30 A'e kadarki sigortalarda kurala uygun; 40 A sigorta 12 AWG ister."
+            }
+          },
+          {
+            "between": [
+              "led.pwr",
+              "pdh.b30"
+            ],
+            "feedback": {
+              "en": "18 AWG is only legal up to 20 A. A 30 A breaker would let the wire overheat before it trips.",
+              "tr": "18 AWG yalnızca 20 A'e kadar kurala uygun. 30 A sigorta, kablo aşırı ısınmadan önce atmayabilir."
+            }
+          },
+          {
+            "between": [
+              "led.pwr",
+              "pdh.b40"
+            ],
+            "feedback": {
+              "en": "18 AWG on a 40 A breaker is far too thin; Table 8-4 requires 12 AWG for 31–40 A.",
+              "tr": "40 A sigortada 18 AWG çok ince; Tablo 8-4, 31–40 A için 12 AWG ister."
+            }
+          },
+          {
+            "between": [
+              "drive.pwr",
+              "pdh.f10"
+            ],
+            "feedback": {
+              "en": "Legal for the wire, but a drive motor would trip a 10 A fuse, and the 18 AWG load would have nowhere legal to go.",
+              "tr": "Kablo için kurala uygun ama sürüş motoru 10 A'lik eriyen sigortayı attırır ve 18 AWG'lik yükün gidebileceği kurala uygun bir yer kalmaz."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "remaining-budget",
+        "type": "numeric",
+        "prompt": {
+          "en": "Your power budget is 180 A sustained. The four drive motors have a 35 A supply current limit each, and the intake (20 A) must be able to run while driving. How much current is left for every other mechanism running at the same time?",
+          "tr": "Güç bütçen 180 A sürekli akım. Dört sürüş motorunun her birinde 35 A besleme akımı sınırı var ve intake (20 A) sürüş sırasında çalışabilmeli. Aynı anda çalışan diğer tüm mekanizmalar için ne kadar akım kalır?"
+        },
+        "explanation": {
+          "en": "Drive: 4 × 35 = 140 A. Plus intake 20 A = 160 A. Remaining: 180 − 160 = 20 A. A shooter that needs more than that cannot spin up at full power while driving hard, so the software must enforce an exclusion or a lower limit.",
+          "tr": "Sürüş: 4 × 35 = 140 A. Artı intake 20 A = 160 A. Kalan: 180 − 160 = 20 A. Bundan fazlasını isteyen bir atıcı, sert sürüş sırasında tam güçte hızlanamaz; yazılım bir kısıt ya da daha düşük bir sınır uygulamalıdır."
+        },
+        "hint": {
+          "en": "Subtract everything that is already promised from the budget.",
+          "tr": "Zaten söz verilmiş her şeyi bütçeden çıkar."
+        },
+        "answer": 20,
+        "tolerance": 0.5,
+        "unit": {
+          "en": "A",
+          "tr": "A"
+        },
+        "commonMistakes": [
+          {
+            "value": 40,
+            "feedback": {
+              "en": "You forgot the intake's 20 A, which runs at the same time.",
+              "tr": "Aynı anda çalışan intake'in 20 A'ini unuttun."
+            }
+          },
+          {
+            "value": 125,
+            "feedback": {
+              "en": "You used one drive motor. All four have a 35 A limit: 140 A in total.",
+              "tr": "Tek bir sürüş motoru kullandın. Dördünün de 35 A sınırı var: toplam 140 A."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "over-budget-fix",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your budget shows the robot can draw far more than 180 A when everything runs at once. Which fixes are legal and effective? Select all that apply.",
+          "tr": "Bütçen, her şey aynı anda çalıştığında robotun 180 A'den çok daha fazla çekebileceğini gösteriyor. Hangi çözümler hem kurala uygun hem etkilidir? Uygun olanların hepsini seç."
+        },
+        "explanation": {
+          "en": "Supply current limits keep each mechanism's battery current inside its share, and software exclusions (for example using PDH readings) stop mechanisms that should not run together. A larger main breaker or bigger branch breakers are not allowed (one 120 A main breaker; PD breakers 40 A or lower) and would not reduce voltage sag anyway.",
+          "tr": "Besleme akım sınırları her mekanizmanın akü akımını kendi payında tutar; yazılım kısıtları da (örneğin PDH ölçümleriyle) birlikte çalışmaması gereken mekanizmaları durdurur. Daha büyük ana sigorta veya daha büyük dal sigortaları kurallara aykırıdır (tek bir 120 A ana sigorta; PD sigortaları 40 A veya altı) ve zaten gerilim düşümünü azaltmazlar."
+        },
+        "hint": {
+          "en": "A fix must lower the current drawn from the battery, not just let more of it flow.",
+          "tr": "Bir çözüm aküden çekilen akımı azaltmalı, sadece daha fazlasının akmasına izin vermemeli."
+        },
+        "options": [
+          {
+            "id": "supply-limits",
+            "text": {
+              "en": "Set supply current limits on the motor controllers",
+              "tr": "Motor sürücülerde besleme akım sınırları ayarla"
+            }
+          },
+          {
+            "id": "exclusions",
+            "text": {
+              "en": "Stop the shooter from spinning up while the drivetrain draws a lot, using PDH current readings",
+              "tr": "PDH akım ölçümlerini kullanarak sürüş sistemi çok akım çekerken atıcının hızlanmasını engelle"
+            }
+          },
+          {
+            "id": "main-150",
+            "text": {
+              "en": "Replace the main breaker with a 150 A one",
+              "tr": "Ana sigortayı 150 A'lik biriyle değiştir"
+            },
+            "feedback": {
+              "en": "The rules allow a single 120 A main breaker. A bigger breaker would not reduce the voltage sag either.",
+              "tr": "Kurallar tek bir 120 A ana sigortaya izin verir. Daha büyük bir sigorta gerilim düşümünü de azaltmaz."
+            }
+          },
+          {
+            "id": "branch-50",
+            "text": {
+              "en": "Use 50 A breakers on the drive motors",
+              "tr": "Sürüş motorlarında 50 A sigorta kullan"
+            },
+            "feedback": {
+              "en": "R619 (2026) only permits PD breakers of 40 A or lower, and a bigger breaker lets even more current flow.",
+              "tr": "R619 (2026) yalnızca 40 A veya daha düşük PD sigortalarına izin verir; daha büyük sigorta daha da fazla akım akmasına izin verir."
+            }
+          }
+        ],
+        "correct": [
+          "supply-limits",
+          "exclusions"
+        ]
+      }
+    }
+  ]
+}

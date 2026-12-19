@@ -1,0 +1,343 @@
+{
+  "slug": "voltage-drop",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Ohm%27s_law",
+      "title": "Ohm's law – Wikipedia (general electrical engineering)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Voltage_drop",
+      "title": "Voltage drop – Wikipedia (general electrical engineering)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/robot-battery.html",
+      "title": "Robot Battery Basics – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/roborio-info/roborio-brownouts.html",
+      "title": "roboRIO Brownout and Understanding Current Draw – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "**[[concept:ohms-law|Ohm's law]]** links three quantities: the voltage across a resistance equals the current through it times the resistance, **V = I × R** (volts = amperes × ohms). This is general electrical engineering, not an FRC rule, but it explains most power problems on a robot.\n\nWhenever current flows through a resistance, some voltage is \"used up\" there. That loss is a **[[concept:voltage-drop|voltage drop]]**. Robot wires are thick and short, so their resistance is tiny, but robot currents are huge: a drop of a few hundredths of an ohm times a few hundred amperes is several volts.",
+        "tr": "**[[concept:ohms-law|Ohm yasası]]** üç büyüklüğü birbirine bağlar: bir direncin üzerindeki gerilim, içinden geçen akım ile direncin çarpımına eşittir: **V = I × R** (volt = amper × ohm). Bu bir FRC kuralı değil, genel elektrik mühendisliğidir; ama robottaki güç sorunlarının çoğunu açıklar.\n\nBir dirençten akım geçtiğinde gerilimin bir kısmı orada \"harcanır\". Bu kayba **[[concept:voltage-drop|gerilim düşümü]]** denir. Robot kabloları kalın ve kısa olduğu için dirençleri çok küçüktür; ama robot akımları çok büyüktür: ohm'un yüzde birkaçı ile birkaç yüz amperin çarpımı birkaç volt eder."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "ohms-law-blank",
+        "type": "fill-blanks",
+        "prompt": {
+          "en": "Use V = I × R.",
+          "tr": "V = I × R formülünü kullan."
+        },
+        "explanation": {
+          "en": "V = I × R = 100 A × 0.02 Ω = 2 V. Amperes times ohms gives volts.",
+          "tr": "V = I × R = 100 A × 0,02 Ω = 2 V. Amper çarpı ohm volt verir."
+        },
+        "hint": {
+          "en": "0.02 is two hundredths; multiply 100 by it.",
+          "tr": "0,02 yüzde ikidir; 100 ile çarp."
+        },
+        "text": {
+          "en": "A current of 100 A flows through a resistance of 0.02 Ω. The voltage drop is {{v}} V.",
+          "tr": "0,02 Ω'luk bir dirençten 100 A akım geçiyor. Gerilim düşümü {{v}} V olur."
+        },
+        "blanks": {
+          "v": [
+            "2",
+            "2.0",
+            "2,0"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "double-current",
+        "type": "true-false",
+        "prompt": {
+          "en": "For the same resistance, doubling the current doubles the voltage drop.",
+          "tr": "Direnç aynı kalırken akımı iki katına çıkarmak gerilim düşümünü de iki katına çıkarır."
+        },
+        "explanation": {
+          "en": "True. V = I × R is linear in I: with R fixed, twice the current gives twice the drop. That is why sag gets much worse when several motors accelerate at the same moment.",
+          "tr": "Doğru. V = I × R, I'ya göre doğrusaldır: R sabitken iki kat akım iki kat düşüm verir. Birkaç motor aynı anda hızlandığında gerilimin çok daha fazla düşmesinin nedeni budur."
+        },
+        "answer": true
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "A battery is not a perfect 12 V source. A useful model (general engineering) is an ideal source with the open-circuit voltage **Voc** in series with the battery's **internal resistance**. Every wire, crimp, connector, the main breaker and the PDH add a little more resistance in series.\n\nThe voltage the robot sees is therefore:\n\n**V = Voc − I × R_total**\n\nwhere R_total is the internal resistance plus the resistance of the power path. With no current, V equals Voc; the harder the robot pulls, the lower V goes. This is why the Driver Station voltage sags during a pushing match and recovers when the drivers let go.",
+        "tr": "Akü kusursuz bir 12 V kaynağı değildir. Kullanışlı bir model (genel mühendislik bilgisi), açık devre gerilimi **Voc** olan ideal bir kaynağın akünün **iç direnciyle** seri bağlı olmasıdır. Her kablo, kıvırma bağlantısı, konnektör, ana sigorta ve PDH seri olarak biraz daha direnç ekler.\n\nRobotun gördüğü gerilim bu yüzden şudur:\n\n**V = Voc − I × R_toplam**\n\nBurada R_toplam, iç direnç ile güç yolunun direncinin toplamıdır. Akım yokken V, Voc'a eşittir; robot ne kadar çok çekerse V o kadar düşer. İtişme sırasında Driver Station gerilimi bu yüzden düşer, sürücüler bırakınca da geri toparlanır."
+      },
+      "image": {
+        "file": "voltage-drop-battery-model.svg",
+        "alt": {
+          "en": "Battery model: an ideal source Voc in series with the internal resistance R_int, then the wiring resistance R_wire, feeding a motor load that draws current I. The voltage at the load is Voc minus I times the sum of the resistances.",
+          "tr": "Akü modeli: ideal Voc kaynağı iç direnç R_int ile seri, ardından kablo direnci R_wire; bunlar I akımı çeken bir motor yükünü besliyor. Yükteki gerilim, Voc eksi I çarpı dirençlerin toplamıdır."
+        },
+        "caption": {
+          "en": "Every resistance in the power path takes I × R of the battery voltage.",
+          "tr": "Güç yolundaki her direnç, akü geriliminden I × R kadarını alır."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "internal-drop",
+        "type": "numeric",
+        "prompt": {
+          "en": "A battery has an internal resistance of 0.012 Ω. How much voltage is lost inside the battery when the robot draws 150 A?",
+          "tr": "Bir akünün iç direnci 0,012 Ω. Robot 150 A çektiğinde akünün içinde kaç volt kaybolur?"
+        },
+        "explanation": {
+          "en": "V = I × R = 150 A × 0.012 Ω = 1.8 V. That voltage never reaches the robot.",
+          "tr": "V = I × R = 150 A × 0,012 Ω = 1,8 V. Bu gerilim robota hiç ulaşmaz."
+        },
+        "hint": {
+          "en": "Multiply current by resistance.",
+          "tr": "Akımı dirençle çarp."
+        },
+        "answer": 1.8,
+        "tolerance": 0.05,
+        "unit": {
+          "en": "V",
+          "tr": "V"
+        },
+        "commonMistakes": [
+          {
+            "value": 12500,
+            "feedback": {
+              "en": "You divided current by resistance. Ohm's law multiplies them: V = I × R.",
+              "tr": "Akımı dirence böldün. Ohm yasası ikisini çarpar: V = I × R."
+            }
+          },
+          {
+            "value": 18,
+            "feedback": {
+              "en": "Check the decimal point: 0.012 is twelve thousandths, not twelve hundredths.",
+              "tr": "Ondalık virgüle dikkat et: 0,012 binde on ikidir, yüzde on iki değil."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "loose-lug",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A team uses a freshly charged battery that tested well, but the robot sags much more than usual when driving hard. The battery lug bolt is slightly loose. Why does this cause extra sag?",
+          "tr": "Bir takım yeni şarj edilmiş ve testi iyi çıkmış bir akü kullanıyor ama sert sürüşte robotun gerilimi normalden çok daha fazla düşüyor. Akü pabucunun cıvatası hafif gevşek. Bu neden fazladan düşüme yol açar?"
+        },
+        "explanation": {
+          "en": "A poor connection adds resistance in series with the battery. At hundreds of amperes, even a small extra resistance gives an extra I × R drop. WPILib also notes that loose connectors raise a battery's effective resistance and that moving connections can cause reboots.",
+          "tr": "Kötü bir bağlantı aküye seri bir direnç ekler. Yüzlerce amperde küçük bir ek direnç bile fazladan I × R düşümü yaratır. WPILib de gevşek konnektörlerin akünün etkin direncini artırdığını ve oynayan bağlantıların yeniden başlatmalara yol açabildiğini belirtir."
+        },
+        "hint": {
+          "en": "Think of the loose joint as one more resistor in the power path.",
+          "tr": "Gevşek bağlantıyı güç yolunda bir direnç daha gibi düşün."
+        },
+        "options": [
+          {
+            "id": "series-r",
+            "text": {
+              "en": "The loose joint adds resistance in series, so the I × R drop grows with current",
+              "tr": "Gevşek bağlantı seri direnç ekler; bu yüzden I × R düşümü akımla birlikte büyür"
+            }
+          },
+          {
+            "id": "less-current",
+            "text": {
+              "en": "A loose joint lets less current flow, so voltage rises instead",
+              "tr": "Gevşek bağlantı daha az akım geçirir, bu yüzden gerilim tersine yükselir"
+            },
+            "feedback": {
+              "en": "The voltage at the robot goes down, not up: the extra resistance takes part of the battery voltage.",
+              "tr": "Robottaki gerilim düşer, yükselmez: ek direnç akü geriliminin bir kısmını alır."
+            }
+          },
+          {
+            "id": "discharge",
+            "text": {
+              "en": "A loose lug drains the battery's charge while the robot is off",
+              "tr": "Gevşek pabuç robot kapalıyken akünün şarjını boşaltır"
+            },
+            "feedback": {
+              "en": "With the robot off, no current flows through the lug, so it cannot drain anything. The problem only shows up under load.",
+              "tr": "Robot kapalıyken pabuçtan akım geçmez, dolayısıyla bir şey boşaltamaz. Sorun yalnızca yük altında ortaya çıkar."
+            }
+          },
+          {
+            "id": "only-signal",
+            "text": {
+              "en": "Loose connections only affect CAN signals, not power",
+              "tr": "Gevşek bağlantılar gücü değil, yalnızca CAN sinyallerini etkiler"
+            },
+            "feedback": {
+              "en": "High-current power connections are exactly where extra resistance hurts most.",
+              "tr": "Ek direnç en çok yüksek akımlı güç bağlantılarında zarar verir."
+            }
+          }
+        ],
+        "correct": [
+          "series-r"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "compare-batteries",
+        "type": "numeric",
+        "prompt": {
+          "en": "Battery A has 0.011 Ω and battery B has 0.022 Ω of internal resistance. Both power the same robot drawing 200 A. How many volts lower is the robot voltage with battery B than with battery A? (Assume the same Voc and wiring.)",
+          "tr": "A aküsünün iç direnci 0,011 Ω, B aküsününki 0,022 Ω. İkisi de 200 A çeken aynı robotu besliyor. B aküsüyle robot gerilimi, A aküsüne göre kaç volt daha düşük olur? (Voc ve kablolama aynı kabul edilsin.)"
+        },
+        "explanation": {
+          "en": "Drop in A: 200 × 0.011 = 2.2 V. Drop in B: 200 × 0.022 = 4.4 V. The difference is 2.2 V, only because of the battery. That can be the difference between staying above the brownout level and not.",
+          "tr": "A'daki düşüm: 200 × 0,011 = 2,2 V. B'deki düşüm: 200 × 0,022 = 4,4 V. Fark 2,2 V; tamamen aküden kaynaklanıyor. Bu fark, brownout eşiğinin üzerinde kalmakla kalmamak arasındaki fark olabilir."
+        },
+        "hint": {
+          "en": "Compute both drops, then subtract. Or multiply the current by the difference in resistance.",
+          "tr": "İki düşümü de hesapla, sonra çıkar. Ya da akımı direnç farkıyla çarp."
+        },
+        "answer": 2.2,
+        "tolerance": 0.05,
+        "unit": {
+          "en": "V",
+          "tr": "V"
+        },
+        "commonMistakes": [
+          {
+            "value": 4.4,
+            "feedback": {
+              "en": "4.4 V is battery B's total internal drop. The question asks for the difference from battery A.",
+              "tr": "4,4 V, B aküsünün toplam iç düşümü. Soru A aküsüyle aradaki farkı soruyor."
+            }
+          },
+          {
+            "value": 6.6,
+            "feedback": {
+              "en": "You added the two drops. Subtract them to get the difference.",
+              "tr": "İki düşümü topladın. Farkı bulmak için çıkar."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "terminal-voltage",
+        "type": "numeric",
+        "prompt": {
+          "en": "Open-circuit voltage is 12.9 V. The battery's internal resistance is 0.015 Ω and the power path (leads, connector, main breaker, PDH) adds 0.010 Ω. What voltage reaches the PDH while the robot draws 220 A?",
+          "tr": "Açık devre gerilimi 12,9 V. Akünün iç direnci 0,015 Ω; güç yolu (kablolar, konnektör, ana sigorta, PDH) da 0,010 Ω ekliyor. Robot 220 A çekerken PDH'ye kaç volt ulaşır?"
+        },
+        "explanation": {
+          "en": "R_total = 0.015 + 0.010 = 0.025 Ω. Drop = 220 A × 0.025 Ω = 5.5 V. V = 12.9 − 5.5 = 7.4 V. That is only 0.65 V above the roboRIO 2.0 default brownout level of 6.75 V.",
+          "tr": "R_toplam = 0,015 + 0,010 = 0,025 Ω. Düşüm = 220 A × 0,025 Ω = 5,5 V. V = 12,9 − 5,5 = 7,4 V. Bu, roboRIO 2.0'ın varsayılan brownout eşiği olan 6,75 V'un yalnızca 0,65 V üzerinde."
+        },
+        "hint": {
+          "en": "Add the resistances in series first, then use V = Voc − I × R_total.",
+          "tr": "Önce seri dirençleri topla, sonra V = Voc − I × R_toplam formülünü kullan."
+        },
+        "answer": 7.4,
+        "tolerance": 0.1,
+        "unit": {
+          "en": "V",
+          "tr": "V"
+        },
+        "commonMistakes": [
+          {
+            "value": 5.5,
+            "feedback": {
+              "en": "5.5 V is the drop. Subtract it from Voc to get the voltage at the PDH.",
+              "tr": "5,5 V düşümün kendisi. PDH'deki gerilimi bulmak için bunu Voc'tan çıkar."
+            }
+          },
+          {
+            "value": 9.6,
+            "feedback": {
+              "en": "You only used the internal resistance. The power path resistance is in series too and adds 2.2 V of drop.",
+              "tr": "Yalnızca iç direnci kullandın. Güç yolunun direnci de seri bağlı ve 2,2 V daha düşüm ekler."
+            }
+          },
+          {
+            "value": 10.7,
+            "feedback": {
+              "en": "You only used the power path resistance. Add the battery's internal resistance as well.",
+              "tr": "Yalnızca güç yolunun direncini kullandın. Akünün iç direncini de ekle."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "max-current",
+        "type": "numeric",
+        "prompt": {
+          "en": "A robot with a roboRIO 2.0 uses the default brownout level of 6.75 V. Voc is 12.6 V and the total resistance (battery plus power path) is 0.025 Ω. What is the largest total current the robot can draw before the voltage reaches the brownout level?",
+          "tr": "roboRIO 2.0 kullanan bir robot varsayılan 6,75 V brownout eşiğini kullanıyor. Voc 12,6 V, toplam direnç (akü artı güç yolu) 0,025 Ω. Gerilim brownout eşiğine inmeden robot en fazla ne kadar toplam akım çekebilir?"
+        },
+        "explanation": {
+          "en": "Allowed drop = 12.6 − 6.75 = 5.85 V. I = V / R = 5.85 V / 0.025 Ω = 234 A. Any more and the roboRIO disables outputs. A weaker battery (higher R) or a lower Voc lowers this limit.",
+          "tr": "İzin verilen düşüm = 12,6 − 6,75 = 5,85 V. I = V / R = 5,85 V / 0,025 Ω = 234 A. Daha fazlasında roboRIO çıkışları kapatır. Daha zayıf bir akü (daha yüksek R) veya daha düşük Voc bu sınırı düşürür."
+        },
+        "hint": {
+          "en": "First find how many volts you can afford to lose, then rearrange Ohm's law to I = V / R.",
+          "tr": "Önce kaç volt kaybetmeyi göze alabileceğini bul, sonra Ohm yasasını I = V / R şeklinde düzenle."
+        },
+        "answer": 234,
+        "tolerance": 2,
+        "unit": {
+          "en": "A",
+          "tr": "A"
+        },
+        "commonMistakes": [
+          {
+            "value": 252,
+            "feedback": {
+              "en": "You used 6.3 V, the fixed level of the roboRIO 1.0. The roboRIO 2.0 default is 6.75 V.",
+              "tr": "6,3 V kullandın; bu roboRIO 1.0'ın sabit eşiği. roboRIO 2.0'ın varsayılanı 6,75 V."
+            }
+          },
+          {
+            "value": 504,
+            "feedback": {
+              "en": "You divided the whole 12.6 V by the resistance, as if the robot could run down to 0 V. Only the drop down to 6.75 V is allowed.",
+              "tr": "Tüm 12,6 V'u dirence böldün; sanki robot 0 V'a kadar çalışabilirmiş gibi. Yalnızca 6,75 V'a kadarki düşüme izin var."
+            }
+          },
+          {
+            "value": 270,
+            "feedback": {
+              "en": "6.75 V / 0.025 Ω divides the brownout level itself. Divide the allowed drop (Voc minus the level) instead.",
+              "tr": "6,75 V / 0,025 Ω brownout eşiğinin kendisini böler. Bunun yerine izin verilen düşümü (Voc eksi eşik) böl."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

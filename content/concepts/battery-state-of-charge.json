@@ -1,0 +1,41 @@
+{
+  "slug": "battery-state-of-charge",
+  "track": "electronics",
+  "title": {
+    "en": "Battery state of charge",
+    "tr": "Akü şarj durumu"
+  },
+  "summary": {
+    "en": "How full a battery is. For FRC batteries it is judged from open-circuit voltage or a load tester.",
+    "tr": "Akünün ne kadar dolu olduğu. FRC akülerinde açık devre geriliminden veya yük test cihazıyla anlaşılır."
+  },
+  "detail": {
+    "en": "WPILib (2026 docs): a fully charged battery reads about **12.7–13.5 V** open circuit. Under load the voltage is lower, so the Driver Station reads less than a multimeter on a disconnected battery. Swap a battery if an idle robot shows **12.5 V**. Keep batteries above about 50 % for a long life, use shallow cycles, and expect roughly 0.1 V of loss per month in storage.\n\nState of charge and health are different: a full battery can still have high internal resistance.",
+    "tr": "WPILib (2026 dokümanları): tam dolu bir akü açık devrede yaklaşık **12,7–13,5 V** gösterir. Yük altında gerilim daha düşüktür; bu yüzden Driver Station, bağlantısı sökülmüş aküdeki multimetreden daha düşük okur. Boşta duran robot **12,5 V** gösteriyorsa aküyü değiştir. Uzun ömür için aküleri yaklaşık %50'nin üzerinde tut, sığ döngüler kullan ve depoda ayda yaklaşık 0,1 V kayıp bekle.\n\nŞarj durumu ile sağlık farklı şeylerdir: dolu bir akünün de iç direnci yüksek olabilir."
+  },
+  "usage": {
+    "en": "Check it before every match (load tester, then the Driver Station voltage on the idle robot), keep stored batteries on a maintenance charger, and never run a battery down to brownout on purpose.",
+    "tr": "Her maçtan önce kontrol et (yük test cihazı, sonra boşta duran robotta Driver Station gerilimi), depodaki aküleri bakım modlu şarj cihazında tut ve bir aküyü bilerek brownout'a kadar boşaltma."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "An idle robot shows 12.4 V before a match: put in a fresh battery and charge this one.",
+        "tr": "Maçtan önce boşta duran robot 12,4 V gösteriyor: yeni bir akü tak ve bunu şarj et."
+      }
+    }
+  ],
+  "related": [
+    "sla-battery",
+    "internal-resistance",
+    "brownout"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/robot-battery.html",
+      "title": "Robot Battery Basics – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    }
+  ]
+}

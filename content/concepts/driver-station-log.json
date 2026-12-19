@@ -1,0 +1,48 @@
+{
+  "slug": "driver-station-log",
+  "track": "electronics",
+  "title": {
+    "en": "Driver Station log",
+    "tr": "Driver Station kaydı"
+  },
+  "summary": {
+    "en": "The log the FRC Driver Station saves every session: voltage, trip time, CPU, lost packets, robot mode and events, viewed in the Log File Viewer.",
+    "tr": "FRC Driver Station'ın her oturumda kaydettiği log: gerilim, gidiş-dönüş süresi, CPU, kayıp paketler, robot modu ve olaylar; Log File Viewer ile incelenir."
+  },
+  "detail": {
+    "en": "Logs are saved in `C:\\Users\\Public\\Documents\\FRC\\Log Files` as two files: `.dslog` (measured data) and `.dsevents` (event messages). The **Driver Station Log File Viewer** overlays both in one graph: battery voltage as a yellow line, trip time green, lost packets as blue bars, roboRIO CPU % red, and major events as vertical lines. WPILib's brownout page says brownouts show as a bright orange line.\n\nThe \"FMS Connected\" event marks a field match with its type and number (WPILib 2026 docs).",
+    "tr": "Kayıtlar `C:\\Users\\Public\\Documents\\FRC\\Log Files` klasörüne iki dosya olarak kaydedilir: `.dslog` (ölçülen veriler) ve `.dsevents` (olay mesajları). **Driver Station Log File Viewer** ikisini tek grafikte gösterir: akü gerilimi sarı çizgi, gidiş-dönüş süresi yeşil, kayıp paketler mavi çubuklar, roboRIO CPU % kırmızı, önemli olaylar dikey çizgiler. WPILib'in brownout sayfasına göre brownout'lar parlak turuncu bir çizgi olarak görünür.\n\n\"FMS Connected\" olayı bir saha maçını türü ve numarasıyla işaretler (WPILib 2026 dokümanları)."
+  },
+  "usage": {
+    "en": "After every match, open the log and check the voltage line, brownout markers, lost packets and \"Time since robot boot\". It tells you whether a stop was a brownout, a communication loss or a reboot before you change any hardware.",
+    "tr": "Her maçtan sonra kaydı aç; gerilim çizgisine, brownout işaretlerine, kayıp paketlere ve \"Time since robot boot\" mesajına bak. Herhangi bir donanımı değiştirmeden önce duruşun brownout mu, iletişim kaybı mı, yoksa yeniden başlama mı olduğunu söyler."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "The voltage line dips to 6.5 V with a brownout marker at the moment the drivers reported the robot stopping: it was a brownout, not a radio problem.",
+        "tr": "Sürücülerin robotun durduğunu söylediği anda gerilim çizgisi 6,5 V'a iniyor ve bir brownout işareti var: bu bir radyo sorunu değil, brownout'tu."
+      }
+    }
+  ],
+  "related": [
+    "brownout",
+    "data-log",
+    "robot-radio",
+    "battery-state-of-charge"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station-log-viewer.html",
+      "title": "Driver Station Log File Viewer – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/roborio-info/roborio-brownouts.html",
+      "title": "roboRIO Brownout and Understanding Current Draw – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    }
+  ]
+}

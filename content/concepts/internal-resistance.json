@@ -1,0 +1,48 @@
+{
+  "slug": "internal-resistance",
+  "track": "electronics",
+  "title": {
+    "en": "Internal resistance",
+    "tr": "İç direnç"
+  },
+  "summary": {
+    "en": "The small resistance inside a battery. The more current flows, the more voltage it takes away before power reaches the robot.",
+    "tr": "Akünün içindeki küçük direnç. Ne kadar çok akım akarsa, güç robota ulaşmadan o kadar çok gerilim alır."
+  },
+  "detail": {
+    "en": "A battery behaves like an ideal voltage source in series with a small resistor (general engineering model). Under load, the voltage at the terminals is the open-circuit voltage minus current × internal resistance.\n\nWPILib (2026 docs) gives these values for FRC batteries: the manufacturer specification for most is about **0.011 Ω**, ideally it stays **below 0.015 Ω**, and **above 0.020 Ω** you should consider not using the battery in competition. Loose connectors and fatigue damage to the tabs raise it.",
+    "tr": "Akü, küçük bir dirençle seri bağlı ideal bir gerilim kaynağı gibi davranır (genel mühendislik modeli). Yük altında kutuplardaki gerilim, açık devre gerilimi eksi akım × iç dirençtir.\n\nWPILib (2026 dokümanları) FRC aküleri için şu değerleri verir: çoğunun üretici değeri yaklaşık **0,011 Ω**'dur; ideal olarak **0,015 Ω'un altında** kalır; **0,020 Ω'un üzerinde** aküyü yarışmada kullanmamayı düşünmelisin. Gevşek konnektörler ve kutup uçlarındaki yorulma hasarı onu artırır."
+  },
+  "usage": {
+    "en": "Measure it with a load tester before matches and record it on the battery's label or log. Batteries with high internal resistance go to practice use, even if they read a good voltage on a multimeter.",
+    "tr": "Maçlardan önce yük test cihazıyla ölç ve akünün etiketine ya da kaydına yaz. İç direnci yüksek aküler, multimetrede iyi bir gerilim gösterseler bile antrenmana ayrılır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "At 200 A, a 0.011 Ω battery loses 2.2 V inside itself, while a 0.022 Ω battery loses 4.4 V.",
+        "tr": "200 A'de 0,011 Ω'luk bir akü kendi içinde 2,2 V kaybeder; 0,022 Ω'luk bir akü ise 4,4 V kaybeder."
+      }
+    }
+  ],
+  "related": [
+    "sla-battery",
+    "voltage-drop",
+    "ohms-law",
+    "battery-state-of-charge",
+    "brownout"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/robot-battery.html",
+      "title": "Robot Battery Basics – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Ohm%27s_law",
+      "title": "Ohm's law – Wikipedia (general electrical engineering)",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

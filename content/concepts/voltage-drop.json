@@ -1,0 +1,52 @@
+{
+  "slug": "voltage-drop",
+  "track": "electronics",
+  "title": {
+    "en": "Voltage drop",
+    "tr": "Gerilim düşümü"
+  },
+  "summary": {
+    "en": "The voltage lost across a resistance when current flows through it: current times resistance.",
+    "tr": "Bir dirençten akım geçtiğinde onun üzerinde kaybolan gerilim: akım çarpı direnç."
+  },
+  "detail": {
+    "en": "Every part of the power path has some resistance: the battery's internal resistance, the leads, crimps, the Anderson connector, the main breaker, the PDH and the branch wiring. By Ohm's law each one takes **I × R** of the voltage.\n\nThe voltage left for the robot is **V = Voc − I × R_total**. Because robot currents reach hundreds of amperes, even hundredths of an ohm add up to several volts (general engineering).",
+    "tr": "Güç yolunun her parçasının bir direnci vardır: akünün iç direnci, kablolar, kıvırma bağlantıları, Anderson konnektörü, ana sigorta, PDH ve dal kabloları. Ohm yasasına göre her biri gerilimin **I × R** kadarını alır.\n\nRobota kalan gerilim **V = Voc − I × R_toplam** olur. Robot akımları yüzlerce ampere ulaştığı için ohm'un yüzde birkaçı bile birkaç volt eder (genel mühendislik)."
+  },
+  "usage": {
+    "en": "Voltage sag in the Driver Station log is voltage drop. Keep it small with healthy batteries, tight connections, short thick main leads and current limits; otherwise the robot reaches the brownout level.",
+    "tr": "Driver Station kaydında görülen gerilim çöküşü gerilim düşümüdür. Sağlıklı aküler, sıkı bağlantılar, kısa ve kalın ana kablolar ve akım sınırlarıyla onu küçük tut; yoksa robot brownout seviyesine iner."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Voc 12.9 V, total resistance 0.025 Ω, current 220 A: drop = 5.5 V, so the PDH sees 7.4 V.",
+        "tr": "Voc 12,9 V, toplam direnç 0,025 Ω, akım 220 A: düşüm = 5,5 V; PDH 7,4 V görür."
+      }
+    }
+  ],
+  "related": [
+    "ohms-law",
+    "internal-resistance",
+    "wire-gauge",
+    "brownout"
+  ],
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Voltage_drop",
+      "title": "Voltage drop – Wikipedia (general electrical engineering)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Ohm%27s_law",
+      "title": "Ohm's law – Wikipedia (general electrical engineering)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/robot-battery.html",
+      "title": "Robot Battery Basics – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    }
+  ]
+}

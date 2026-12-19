@@ -1,0 +1,89 @@
+{
+  "slug": "power-management",
+  "title": {
+    "en": "Power Management",
+    "tr": "Güç Yönetimi"
+  },
+  "description": {
+    "en": "Keep the robot powered: battery health, voltage drop, brownouts, current budgets and power logs.",
+    "tr": "Robotu enerjili tut: akü sağlığı, gerilim düşümü, brownout, akım bütçesi ve güç kayıtları."
+  },
+  "requires": [
+    "frc-control-system"
+  ],
+  "stages": [
+    {
+      "slug": "battery-and-voltage",
+      "title": {
+        "en": "Battery and Voltage",
+        "tr": "Akü ve Gerilim"
+      },
+      "lessons": [
+        {
+          "slug": "battery-health",
+          "title": {
+            "en": "Battery Health",
+            "tr": "Akü Sağlığı"
+          },
+          "description": {
+            "en": "Test, label, charge and retire batteries.",
+            "tr": "Aküleri test et, etiketle, şarj et ve emekliye ayır."
+          }
+        },
+        {
+          "slug": "voltage-drop",
+          "title": {
+            "en": "Voltage Drop",
+            "tr": "Gerilim Düşümü"
+          },
+          "description": {
+            "en": "Use Ohm's law to see why voltage sags under load.",
+            "tr": "Ohm yasasıyla gerilimin yük altında neden düştüğünü gör."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "staying-powered",
+      "title": {
+        "en": "Staying Powered",
+        "tr": "Enerjili Kalmak"
+      },
+      "lessons": [
+        {
+          "slug": "brownout-protection",
+          "title": {
+            "en": "Brownout Protection",
+            "tr": "Brownout Koruması"
+          },
+          "description": {
+            "en": "What the roboRIO turns off when voltage gets too low.",
+            "tr": "Gerilim çok düştüğünde roboRIO neleri kapatır."
+          }
+        },
+        {
+          "slug": "power-budget",
+          "title": {
+            "en": "Power Budget",
+            "tr": "Güç Bütçesi"
+          },
+          "description": {
+            "en": "Share current between mechanisms with breakers and current limits.",
+            "tr": "Akımı sigortalar ve akım sınırlarıyla mekanizmalar arasında paylaştır."
+          }
+        },
+        {
+          "slug": "reading-power-logs",
+          "title": {
+            "en": "Reading Power Logs",
+            "tr": "Güç Kayıtlarını Okumak"
+          },
+          "description": {
+            "en": "Diagnose brownouts from Driver Station logs and PDH currents.",
+            "tr": "Driver Station kayıtları ve PDH akımlarıyla brownout teşhis et."
+          }
+        }
+      ]
+    }
+  ]
+}
