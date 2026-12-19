@@ -1,0 +1,369 @@
+{
+  "slug": "trigger-composition",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/binding-commands-to-triggers.html",
+      "title": "Binding Commands to Triggers – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/button/Trigger.html",
+      "title": "Trigger (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/filters/debouncer.html",
+      "title": "Debouncer – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/filter/Debouncer.DebounceType.html",
+      "title": "Debouncer.DebounceType (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/rapidreactcommandbot/subsystems/Storage.java",
+      "title": "RapidReactCommandBot example – Storage.java (allwpilib)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/rapidreactcommandbot/RapidReactCommandBot.java",
+      "title": "RapidReactCommandBot example – RapidReactCommandBot.java (allwpilib)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A [[concept:trigger|Trigger]] is just a condition that the scheduler checks every loop. In WPILib 2026 the `Trigger` class implements Java's `BooleanSupplier`, and its constructor accepts any `BooleanSupplier`: a method reference or a lambda that returns `true` or `false`. So a trigger does not have to be a button.\n\nWPILib's docs make one from a [[concept:limit-switch|limit switch]] on a [[concept:digital-input|DIO port]]. Be careful with the polarity: a normally-open switch wired between signal and ground reads `false` while it is pressed, because of the port's pull-up resistor. Invert it so that the trigger means \"pressed\".",
+        "tr": "[[concept:trigger|Trigger]], scheduler'ın her döngüde kontrol ettiği bir koşuldan ibarettir. WPILib 2026'da `Trigger` sınıfı Java'nın `BooleanSupplier` arayüzünü uygular ve constructor'ı herhangi bir `BooleanSupplier` kabul eder: `true` ya da `false` döndüren bir method reference ya da lambda. Yani bir trigger'ın tuş olması gerekmez.\n\nWPILib belgeleri bir [[concept:digital-input|DIO portundaki]] [[concept:limit-switch|limit switch]]'ten trigger oluşturur. Kutuplara dikkat et: sinyal ile toprak arasına bağlanmış normalde açık bir switch, portun pull-up direnci yüzünden basılıyken `false` okur. Trigger \"basılı\" anlamına gelsin diye değeri ters çevir."
+      },
+      "code": "// WPILib 2026 – in a subsystem or RobotContainer\nprivate final DigitalInput m_bottomLimit = new DigitalInput(0);\n\n// Normally-open switch between signal and ground: get() is false while pressed\nTrigger atBottom = new Trigger(() -> !m_bottomLimit.get());"
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Triggers can be combined into new triggers:\n\n- `a.and(b)`: active while **both** are active.\n- `a.or(b)`: active while **either** is active.\n- `a.negate()`: active while `a` is **not** active.\n\n`and` and `or` accept any `BooleanSupplier`, so you can pass another trigger or a method reference such as `m_shooter::isAtSpeed`. WPILib's own example robot goes one step further: the subsystem exposes its sensor as a public `Trigger` field, and `RobotContainer` uses it to coordinate subsystems.",
+        "tr": "Trigger'lar birleştirilip yeni trigger'lar elde edilebilir:\n\n- `a.and(b)`: **ikisi de** aktifken aktif.\n- `a.or(b)`: **herhangi biri** aktifken aktif.\n- `a.negate()`: `a` aktif **değilken** aktif.\n\n`and` ve `or` herhangi bir `BooleanSupplier` kabul eder; başka bir trigger ya da `m_shooter::isAtSpeed` gibi bir method reference verebilirsin. WPILib'in kendi örnek robotu bir adım daha ileri gider: subsystem sensörünü public bir `Trigger` alanı olarak dışarı açar ve `RobotContainer` bunu subsystem'ler arasında koordinasyon için kullanır."
+      },
+      "code": "// Inside the Intake subsystem (pattern from WPILib's RapidReactCommandBot example)\npublic final Trigger hasGamePiece = new Trigger(m_pieceSensor::get);\n\n// In RobotContainer.configureBindings()\n// Intake while A is held, but stop as soon as a game piece is in\nm_driverController.a()\n    .and(m_intake.hasGamePiece.negate())\n    .whileTrue(m_intake.intakeCommand());\n\n// Feed only when the bumper is held AND the shooter is at speed\nm_driverController.rightBumper()\n    .and(m_shooter::isAtSpeed)\n    .whileTrue(m_feeder.feedCommand());"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pick-combination",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "The climber should extend only while the operator holds **both** the back and start buttons, so that a single accidental press does nothing. Which binding does that?",
+          "tr": "Tırmanma mekanizması yalnızca operatör back **ve** start tuşlarının **ikisini birden** basılı tutarken uzasın; tek bir yanlışlıkla basış hiçbir şey yapmasın. Hangi bağlantı bunu yapar?"
+        },
+        "options": [
+          {
+            "id": "and",
+            "text": {
+              "en": "`m_operator.back().and(m_operator.start()).whileTrue(m_climber.extendCommand())`",
+              "tr": "`m_operator.back().and(m_operator.start()).whileTrue(m_climber.extendCommand())`"
+            }
+          },
+          {
+            "id": "or",
+            "text": {
+              "en": "`m_operator.back().or(m_operator.start()).whileTrue(m_climber.extendCommand())`",
+              "tr": "`m_operator.back().or(m_operator.start()).whileTrue(m_climber.extendCommand())`"
+            },
+            "feedback": {
+              "en": "`or` is active when **either** button is held, so a single press would extend the climber.",
+              "tr": "`or`, tuşlardan **herhangi biri** basılıyken aktiftir; tek bir basış tırmanıcıyı uzatır."
+            }
+          },
+          {
+            "id": "two-bindings",
+            "text": {
+              "en": "`m_operator.back().whileTrue(m_climber.extendCommand())` and `m_operator.start().whileTrue(m_climber.extendCommand())`",
+              "tr": "`m_operator.back().whileTrue(m_climber.extendCommand())` ve `m_operator.start().whileTrue(m_climber.extendCommand())`"
+            },
+            "feedback": {
+              "en": "Two separate bindings each react to their own button, so either button alone starts the command.",
+              "tr": "İki ayrı bağlantının her biri kendi tuşuna tepki verir; tuşlardan biri tek başına command'ı başlatır."
+            }
+          },
+          {
+            "id": "negate",
+            "text": {
+              "en": "`m_operator.back().and(m_operator.start().negate()).whileTrue(m_climber.extendCommand())`",
+              "tr": "`m_operator.back().and(m_operator.start().negate()).whileTrue(m_climber.extendCommand())`"
+            },
+            "feedback": {
+              "en": "This is active while back is held and start is **not** held: the opposite of what is wanted for start.",
+              "tr": "Bu, back basılıyken ve start basılı **değilken** aktiftir: start için istenenin tam tersi."
+            }
+          }
+        ],
+        "correct": [
+          "and"
+        ],
+        "explanation": {
+          "en": "`and` creates a trigger that is active only while both buttons are active. With `whileTrue`, the climber extends while both are held and the command is cancelled as soon as either button is released.",
+          "tr": "`and`, yalnızca iki tuş da aktifken aktif olan bir trigger oluşturur. `whileTrue` ile tırmanıcı ikisi basılıyken uzar ve tuşlardan biri bırakıldığı anda command iptal edilir."
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Real sensors are noisy. A beam-break sensor can flicker for a few milliseconds as a game piece bounces in, and a mechanical switch can \"bounce\" between open and closed. Each flicker is a new change, and a new change can schedule or cancel commands.\n\n[[concept:debounce|Debouncing]] fixes this: `trigger.debounce(seconds)` returns a **new** trigger that becomes active only after the original has stayed active for longer than that time. With one argument only the rising edge (`false` to `true`) is delayed. `debounce(seconds, Debouncer.DebounceType.kBoth)` delays both edges; `kFalling` delays only the falling edge.\n\nNote that `debounce` returns a new trigger, but binding methods such as `onTrue` return the trigger they were called on. Debounce first, then bind.",
+        "tr": "Gerçek sensörler gürültülüdür. Bir beam-break sensörü, oyun parçası sekerek içeri girerken birkaç milisaniye titreyebilir; mekanik bir switch açık ile kapalı arasında \"sekebilir\". Her titreme yeni bir değişimdir ve yeni bir değişim command zamanlayabilir ya da iptal edebilir.\n\n[[concept:debounce|Debounce]] bunu çözer: `trigger.debounce(seconds)`, yalnızca asıl trigger o süreden daha uzun aktif kaldıktan sonra aktif olan **yeni** bir trigger döndürür. Tek argümanla yalnızca yükselen kenar (`false`'tan `true`'ya) geciktirilir. `debounce(seconds, Debouncer.DebounceType.kBoth)` iki kenarı da geciktirir; `kFalling` yalnızca düşen kenarı geciktirir.\n\nDikkat: `debounce` yeni bir trigger döndürür, ama `onTrue` gibi bağlantı metotları çağrıldıkları trigger'ı döndürür. Önce debounce et, sonra bağla."
+      },
+      "code": "// Ignore flickers shorter than 0.1 s on both edges\nm_intake.hasGamePiece\n    .debounce(0.1, Debouncer.DebounceType.kBoth)\n    .onTrue(m_leds.showGamePieceCommand());"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "debounce-one-edge",
+        "type": "true-false",
+        "prompt": {
+          "en": "`m_intake.hasGamePiece.debounce(0.1)` (one argument) also waits 0.1 s before becoming inactive when the game piece leaves.",
+          "tr": "`m_intake.hasGamePiece.debounce(0.1)` (tek argüman), oyun parçası çıktığında da pasif olmadan önce 0,1 s bekler."
+        },
+        "answer": false,
+        "explanation": {
+          "en": "False. With one argument only rising edges are debounced, so the new trigger turns active after 0.1 s but turns inactive immediately. Use `debounce(0.1, Debouncer.DebounceType.kBoth)` to delay both edges.",
+          "tr": "Yanlış. Tek argümanla yalnızca yükselen kenarlar debounce edilir; yeni trigger 0,1 s sonra aktif olur ama hemen pasif olur. İki kenarı da geciktirmek için `debounce(0.1, Debouncer.DebounceType.kBoth)` kullan."
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "debounce-timing",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "`pieceDetected()` returns: `true` from 0 to 40 ms, `false` from 40 to 60 ms, then `true` from 60 ms on. At how many milliseconds does `pieceSeen` become active? Ignore the 20 ms loop timing and answer with a number of milliseconds.",
+          "tr": "`pieceDetected()` şunu döndürüyor: 0–40 ms arası `true`, 40–60 ms arası `false`, 60 ms'den sonra `true`. `pieceSeen` kaçıncı milisaniyede aktif olur? 20 ms'lik döngü zamanlamasını yok say ve cevabı milisaniye cinsinden bir sayı olarak yaz."
+        },
+        "code": "Trigger pieceSeen = new Trigger(m_intake::pieceDetected).debounce(0.1);",
+        "accepted": [
+          "160",
+          "160 ms",
+          "160ms"
+        ],
+        "hint": {
+          "en": "The input must stay `true` for 0.1 s without a break. When did the last unbroken `true` start?",
+          "tr": "Girişin 0,1 s boyunca kesintisiz `true` kalması gerekiyor. Son kesintisiz `true` ne zaman başladı?"
+        },
+        "explanation": {
+          "en": "The first `true` lasted only 40 ms, less than 0.1 s, so it is ignored. The input dropped to `false` at 40 ms and became `true` again at 60 ms. From there it has to stay `true` for 100 ms: 60 + 100 = 160 ms.",
+          "tr": "İlk `true` yalnızca 40 ms sürdü, 0,1 s'den kısa; bu yüzden yok sayılır. Giriş 40 ms'de `false` oldu ve 60 ms'de yeniden `true` oldu. Oradan itibaren 100 ms `true` kalması gerekir: 60 + 100 = 160 ms."
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "limit-trigger-complete",
+        "type": "code-completion",
+        "prompt": {
+          "en": "The elevator's encoder should be reset **once** each time the elevator reaches the bottom. The bottom limit switch is normally open and wired between signal and ground on DIO 0. Ignore bounces shorter than 0.05 s. Complete the code (WPILib 2026).",
+          "tr": "Asansör her alta indiğinde encoder'ı **bir kez** sıfırlansın. Alt limit switch normalde açık ve DIO 0'da sinyal ile toprak arasına bağlı. 0,05 s'den kısa sekmeleri yok say. Kodu tamamla (WPILib 2026)."
+        },
+        "code": "private final DigitalInput m_bottomLimit = new DigitalInput(0);\n\nprivate void configureBindings() {\n  Trigger atBottom = new Trigger(() -> {{neg}}m_bottomLimit.get());\n  atBottom.{{deb}}(0.05).{{bind}}(m_elevator.resetEncoderCommand());\n}",
+        "bank": [
+          "!",
+          "-",
+          "debounce",
+          "negate",
+          "onTrue",
+          "toggleOnTrue",
+          "whileFalse"
+        ],
+        "blanks": {
+          "neg": [
+            "!"
+          ],
+          "deb": [
+            "debounce"
+          ],
+          "bind": [
+            "onTrue"
+          ]
+        },
+        "hint": {
+          "en": "What does `get()` return while a normally-open switch to ground is pressed?",
+          "tr": "Toprağa bağlı normalde açık bir switch basılıyken `get()` ne döndürür?"
+        },
+        "explanation": {
+          "en": "`get()` is `false` while the switch is pressed (pull-up resistor), so `!` makes the trigger mean \"at the bottom\". `debounce(0.05)` ignores short bounces before the trigger turns active, and `onTrue` schedules the reset once on each arrival. `negate` is a method of `Trigger`, not a Java operator for a `boolean`.",
+          "tr": "Switch basılıyken `get()` `false` döner (pull-up direnci); `!` sayesinde trigger \"en altta\" anlamına gelir. `debounce(0.05)`, trigger aktif olmadan önce kısa sekmeleri yok sayar; `onTrue` da her varışta sıfırlamayı bir kez zamanlar. `negate` bir `Trigger` metodudur, `boolean` için bir Java operatörü değildir."
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "debounce-after-bind",
+        "type": "error-detection",
+        "prompt": {
+          "en": "The team added a debounce, but the LEDs still flash on and off while a game piece bounces in the intake. Find the faulty line.",
+          "tr": "Takım bir debounce ekledi, ama oyun parçası intake'te sekerken LED'ler hâlâ yanıp sönüyor. Hatalı satırı bul."
+        },
+        "code": "private void configureBindings() {\n  Trigger pieceSeen = new Trigger(m_intake::pieceDetected);\n\n  m_driverController.a().whileTrue(m_intake.intakeCommand());\n\n  pieceSeen.onTrue(m_leds.showGamePieceCommand()).debounce(0.1);\n}",
+        "errorLines": [
+          6
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "order",
+              "text": {
+                "en": "`onTrue` binds the original trigger; `debounce` then returns a new trigger that nothing is bound to.",
+                "tr": "`onTrue` asıl trigger'ı bağlar; `debounce` sonra hiçbir şeyin bağlı olmadığı yeni bir trigger döndürür."
+              }
+            },
+            {
+              "id": "too-short",
+              "text": {
+                "en": "0.1 s is too short for a debounce to have any effect.",
+                "tr": "0,1 s, debounce'un etkili olması için çok kısa."
+              },
+              "feedback": {
+                "en": "The time is not the problem: the debounced trigger is never used.",
+                "tr": "Sorun süre değil: debounce edilmiş trigger hiç kullanılmıyor."
+              }
+            },
+            {
+              "id": "whiletrue",
+              "text": {
+                "en": "`onTrue` should be `whileTrue`.",
+                "tr": "`onTrue`, `whileTrue` olmalı."
+              },
+              "feedback": {
+                "en": "Changing the binding type does not filter flickers; the binding is still on the noisy trigger.",
+                "tr": "Bağlantı türünü değiştirmek titremeleri süzmez; bağlantı hâlâ gürültülü trigger üzerinde."
+              }
+            }
+          ],
+          "correct": "order"
+        },
+        "explanation": {
+          "en": "Binding methods return the trigger they were called on, while `debounce` returns a new trigger. Here the command is bound to the raw, noisy trigger and the debounced trigger is thrown away. Write `pieceSeen.debounce(0.1).onTrue(...)` instead.",
+          "tr": "Bağlantı metotları çağrıldıkları trigger'ı döndürür, `debounce` ise yeni bir trigger döndürür. Burada command ham, gürültülü trigger'a bağlanmış ve debounce edilmiş trigger çöpe gitmiş. Bunun yerine `pieceSeen.debounce(0.1).onTrue(...)` yaz."
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "auto-stop-intake",
+        "type": "scenario",
+        "prompt": {
+          "en": "The intake runs while the driver holds A: `m_driverController.a().whileTrue(m_intake.intakeCommand())`. The intake subsystem exposes `public final Trigger hasGamePiece` from a beam-break sensor. Its default command stops the roller.",
+          "tr": "Intake, sürücü A'yı basılı tuttuğu sürece çalışıyor: `m_driverController.a().whileTrue(m_intake.intakeCommand())`. Intake subsystem'i bir beam-break sensöründen gelen `public final Trigger hasGamePiece` alanını dışarı açıyor. Default command'ı silindiri durduruyor."
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "Drivers keep holding A too long and push the game piece through. The roller should stop as soon as a piece is in, even if A is still held. What do you change?",
+              "tr": "Sürücüler A'yı fazla uzun basılı tutuyor ve oyun parçasını öbür taraftan itip çıkarıyor. Parça içeri girer girmez silindir dursun, A hâlâ basılı olsa bile. Neyi değiştirirsin?"
+            },
+            "choices": [
+              {
+                "id": "and-negate",
+                "text": {
+                  "en": "`m_driverController.a().and(m_intake.hasGamePiece.negate()).whileTrue(m_intake.intakeCommand())`",
+                  "tr": "`m_driverController.a().and(m_intake.hasGamePiece.negate()).whileTrue(m_intake.intakeCommand())`"
+                },
+                "next": "flicker"
+              },
+              {
+                "id": "if-check",
+                "text": {
+                  "en": "In `configureBindings()`: `if (!m_intake.hasGamePiece.getAsBoolean()) { m_driverController.a().whileTrue(m_intake.intakeCommand()); }`",
+                  "tr": "`configureBindings()` içinde: `if (!m_intake.hasGamePiece.getAsBoolean()) { m_driverController.a().whileTrue(m_intake.intakeCommand()); }`"
+                },
+                "next": "if-fail"
+              },
+              {
+                "id": "on-true",
+                "text": {
+                  "en": "Change `whileTrue` to `onTrue`.",
+                  "tr": "`whileTrue`'yu `onTrue` yap."
+                },
+                "next": "ontrue-fail"
+              }
+            ]
+          },
+          {
+            "id": "flicker",
+            "text": {
+              "en": "It works on the practice field. At competition, the sensor flickers for a few milliseconds as pieces bounce, and the roller stutters: it stops and restarts several times. What do you add?",
+              "tr": "Antrenman sahasında çalışıyor. Yarışmada parçalar sekerken sensör birkaç milisaniye titriyor ve silindir tekliyor: birkaç kez durup yeniden başlıyor. Ne eklersin?"
+            },
+            "choices": [
+              {
+                "id": "debounce-sensor",
+                "text": {
+                  "en": "`m_intake.hasGamePiece.debounce(0.1).negate()` in the composed trigger",
+                  "tr": "Birleşik trigger'da `m_intake.hasGamePiece.debounce(0.1).negate()`"
+                },
+                "next": "success"
+              },
+              {
+                "id": "debounce-button",
+                "text": {
+                  "en": "`m_driverController.a().debounce(0.1)` in the composed trigger",
+                  "tr": "Birleşik trigger'da `m_driverController.a().debounce(0.1)`"
+                },
+                "next": "button-fail"
+              }
+            ]
+          },
+          {
+            "id": "success",
+            "outcome": "success",
+            "text": {
+              "en": "A flicker shorter than 0.1 s no longer counts as \"has a game piece\", so the composed trigger stays active and the roller keeps running. Once the piece is really in, the sensor stays active, the composed trigger turns false and `whileTrue` cancels the intake command; the default command stops the roller.",
+              "tr": "0,1 s'den kısa bir titreme artık \"oyun parçası var\" sayılmaz; birleşik trigger aktif kalır ve silindir dönmeye devam eder. Parça gerçekten içeri girince sensör aktif kalır, birleşik trigger false olur ve `whileTrue` intake command'ını iptal eder; default command silindiri durdurur."
+            }
+          },
+          {
+            "id": "button-fail",
+            "outcome": "failure",
+            "text": {
+              "en": "The button is not the noisy signal. Each sensor flicker still makes the composed trigger fall and rise, and every rise schedules the intake command again through `whileTrue`, so the stutter remains.",
+              "tr": "Gürültülü sinyal tuş değil. Sensördeki her titreme birleşik trigger'ı yine düşürüp yükseltir ve her yükseliş `whileTrue` üzerinden intake command'ını yeniden zamanlar; teklemeler sürer."
+            }
+          },
+          {
+            "id": "if-fail",
+            "outcome": "failure",
+            "text": {
+              "en": "`configureBindings()` runs once when the robot program starts. The `if` is checked at that moment only (no piece yet), the binding is made, and the sensor is never looked at again. The roller still runs as long as A is held.",
+              "tr": "`configureBindings()`, robot programı başlarken bir kez çalışır. `if` yalnızca o anda kontrol edilir (henüz parça yok), bağlantı yapılır ve sensöre bir daha hiç bakılmaz. Silindir A basılı olduğu sürece yine çalışır."
+            }
+          },
+          {
+            "id": "ontrue-fail",
+            "outcome": "failure",
+            "text": {
+              "en": "With `onTrue` the intake command is no longer cancelled on release, and nothing cancels it when a piece arrives either: the roller now runs until another intake command interrupts it.",
+              "tr": "`onTrue` ile intake command'ı bırakınca artık iptal edilmez ve parça gelince de onu iptal eden bir şey yok: silindir artık başka bir intake command'ı onu kesene kadar çalışır."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Compose the condition into the trigger (`and` + `negate`) so that the scheduler re-checks it every loop, and debounce the noisy signal itself (the sensor), not the button.",
+          "tr": "Koşulu trigger'ın içine kat (`and` + `negate`), böylece scheduler onu her döngüde yeniden kontrol eder; ve debounce'u gürültülü sinyalin kendisine (sensöre) uygula, tuşa değil."
+        }
+      }
+    }
+  ]
+}

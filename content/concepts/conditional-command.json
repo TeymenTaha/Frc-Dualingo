@@ -1,0 +1,61 @@
+{
+  "slug": "conditional-command",
+  "track": "software",
+  "title": {
+    "en": "Conditional Command",
+    "tr": "Koşullu Command"
+  },
+  "summary": {
+    "en": "A command that chooses which command to run, or whether to run at all, by checking a condition when it starts.",
+    "tr": "Başlarken bir koşulu kontrol ederek hangi command'ın çalışacağını ya da hiç çalışıp çalışmayacağını seçen command."
+  },
+  "detail": {
+    "en": "WPILib 2026 tools:\n\n- `Commands.either(onTrue, onFalse, condition)` (`ConditionalCommand`): picks one of two commands.\n- `Commands.select(map, selector)` (`SelectCommand`): picks one command from a map by key.\n- `command.onlyIf(condition)` / `command.unless(condition)`: runs the command only if the condition is true / false.\n\nThe condition is evaluated each time the command is **initialized**, not when it is built. A change while the command runs does not stop it. Like every composition, it requires all subsystems of all its branches.",
+    "tr": "WPILib 2026 araçları:\n\n- `Commands.either(onTrue, onFalse, condition)` (`ConditionalCommand`): iki command'dan birini seçer.\n- `Commands.select(map, selector)` (`SelectCommand`): bir map'ten anahtara göre bir command seçer.\n- `command.onlyIf(condition)` / `command.unless(condition)`: command'ı yalnızca koşul true / false ise çalıştırır.\n\nKoşul, command kurulurken değil, her **başlatıldığında** değerlendirilir. Command çalışırken olan bir değişim onu durdurmaz. Her composition gibi tüm dallarının tüm subsystem'lerini gerektirir."
+  },
+  "usage": {
+    "en": "Use it instead of a Java `if` or `? :` in `configureBindings()`, which would be evaluated only once at startup. Pass the condition as a method reference such as `m_intake::hasGamePiece`, not as a call such as `m_intake.hasGamePiece()`.",
+    "tr": "`configureBindings()` içinde başlangıçta yalnızca bir kez değerlendirilecek bir Java `if`'i ya da `? :` yerine bunu kullan. Koşulu `m_intake.hasGamePiece()` gibi bir çağrı olarak değil, `m_intake::hasGamePiece` gibi bir method reference olarak ver."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Shoot if loaded, otherwise intake.",
+        "tr": "Yüklüyse at, değilse topla."
+      },
+      "code": "Commands.either(\n    m_shooter.shootCommand(),\n    m_intake.intakeCommand(),\n    m_intake::hasGamePiece);"
+    }
+  ],
+  "related": [
+    "deferred-command",
+    "command-group",
+    "command",
+    "trigger"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/command-compositions.html",
+      "title": "Command Compositions – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Commands.html",
+      "title": "Commands (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Command.html",
+      "title": "Command (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/ConditionalCommand.html",
+      "title": "ConditionalCommand (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "slug": "subsystem-encapsulation",
+  "track": "software",
+  "title": {
+    "en": "Subsystem Encapsulation",
+    "tr": "Subsystem Kapsüllemesi"
+  },
+  "summary": {
+    "en": "Designing a subsystem so that other code uses it only through command factories and state, never through its hardware.",
+    "tr": "Bir subsystem'i, diğer kodların onu donanımı üzerinden değil, yalnızca command factory'leri ve durumu üzerinden kullanacağı şekilde tasarlamak."
+  },
+  "detail": {
+    "en": "WPILib's docs describe a subsystem as an encapsulation of hardware: access is restricted to its public methods. In WPILib 2026 a well-encapsulated subsystem keeps motor controllers and sensors `private`, offers **command factories** built with its own `run`, `runOnce`, `startEnd` or `runEnd` (so they require it automatically), and exposes **state** as `boolean` methods or public `Trigger` fields, as in WPILib's RapidReactCommandBot example.\n\nCommands that use several subsystems are composed outside them, in `RobotContainer` or a factory class. The docs warn against passing other subsystems into instance factory methods.",
+    "tr": "WPILib belgeleri subsystem'i donanımın kapsüllenmesi olarak tanımlar: erişim yalnızca public metotları üzerinden olur. WPILib 2026'da iyi kapsüllenmiş bir subsystem motor kontrolcülerini ve sensörleri `private` tutar; kendi `run`, `runOnce`, `startEnd` ya da `runEnd` metotlarıyla kurulmuş **command factory'leri** sunar (böylece onu otomatik gerektirirler) ve **durumu** `boolean` metotlar ya da public `Trigger` alanları olarak dışarı açar; WPILib'in RapidReactCommandBot örneğindeki gibi.\n\nBirden fazla subsystem kullanan command'lar onların dışında, `RobotContainer`'da ya da bir factory sınıfında birleştirilir. Belgeler instance factory metotlarına başka subsystem'ler geçirmeye karşı uyarır."
+  },
+  "usage": {
+    "en": "Make one subsystem per independently moving mechanism, so commands for different mechanisms can run together. Never return a motor controller from a getter: a command that drives another subsystem's hardware bypasses requirements and fights that subsystem's commands.",
+    "tr": "Bağımsız hareket eden her mekanizma için bir subsystem yap; böylece farklı mekanizmaların command'ları birlikte çalışabilir. Bir getter'dan asla motor kontrolcüsü döndürme: başka bir subsystem'in donanımını süren bir command gereksinimleri atlar ve o subsystem'in command'larıyla çekişir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A subsystem-hosted trigger used to coordinate two subsystems (from WPILib's example robot).",
+        "tr": "İki subsystem'i koordine etmek için kullanılan, subsystem'de tutulan bir trigger (WPILib'in örnek robotundan)."
+      },
+      "code": "// In Storage: public final Trigger hasCargo = new Trigger(m_ballSensor::get);\nm_storage.hasCargo.onTrue(m_intake.retractCommand());"
+    }
+  ],
+  "related": [
+    "subsystem",
+    "command-requirements",
+    "trigger",
+    "robot-container",
+    "access-modifier"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/subsystems.html",
+      "title": "Subsystems – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/organizing-command-based.html",
+      "title": "Organizing Command-Based Robot Projects – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/rapidreactcommandbot/subsystems/Storage.java",
+      "title": "RapidReactCommandBot example – Storage.java (allwpilib)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/rapidreactcommandbot/RapidReactCommandBot.java",
+      "title": "RapidReactCommandBot example – RapidReactCommandBot.java (allwpilib)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

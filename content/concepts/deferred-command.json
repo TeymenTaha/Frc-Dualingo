@@ -1,0 +1,48 @@
+{
+  "slug": "deferred-command",
+  "track": "software",
+  "title": {
+    "en": "Deferred Command",
+    "tr": "Deferred Command"
+  },
+  "summary": {
+    "en": "A command that builds the real command only when it starts, so the command can depend on values known at that moment.",
+    "tr": "Asıl command'ı ancak başladığında kuran command; böylece command o anda bilinen değerlere bağlı olabilir."
+  },
+  "detail": {
+    "en": "`Commands.defer(supplier, requirements)` (class `DeferredCommand`, WPILib 2026) calls the supplier each time it is initialized and runs the command it returns. It ends when that command ends and cancels it if interrupted.\n\nThe supplier must return a **new** command on each call. Requirements are passed as a `Set` (for example `Set.of(m_drive)`), because they must be known before the command is built. To choose among commands that already exist, the Javadoc recommends `SelectCommand` instead.",
+    "tr": "`Commands.defer(supplier, requirements)` (`DeferredCommand` sınıfı, WPILib 2026), her başlatıldığında supplier'ı çağırır ve döndürdüğü command'ı çalıştırır. O command bitince biter; kesilirse onu iptal eder.\n\nSupplier her çağrıda **yeni** bir command döndürmelidir. Gereksinimler bir `Set` olarak verilir (örneğin `Set.of(m_drive)`), çünkü command kurulmadan önce bilinmeleri gerekir. Zaten var olan command'lar arasında seçim için Javadoc bunun yerine `SelectCommand`'ı önerir."
+  },
+  "usage": {
+    "en": "Use it when a command's parameters come from sensors or vision at the moment of the press, such as a distance or angle to a target.",
+    "tr": "Bir command'ın parametreleri basış anında sensörlerden ya da görüntü işlemeden geliyorsa kullan; örneğin hedefe olan mesafe ya da açı."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Drive the distance measured at the moment of the press. `driveDistanceCommand` and `getDistanceMeters` are team methods.",
+        "tr": "Basış anında ölçülen mesafeyi sür. `driveDistanceCommand` ve `getDistanceMeters` takımın metotları."
+      },
+      "code": "Commands.defer(\n    () -> m_drive.driveDistanceCommand(m_vision.getDistanceMeters()),\n    Set.of(m_drive));"
+    }
+  ],
+  "related": [
+    "conditional-command",
+    "command-requirements",
+    "command"
+  ],
+  "sources": [
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Commands.html",
+      "title": "Commands (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/DeferredCommand.html",
+      "title": "DeferredCommand (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

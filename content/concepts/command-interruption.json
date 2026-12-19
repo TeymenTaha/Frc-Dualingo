@@ -1,0 +1,56 @@
+{
+  "slug": "command-interruption",
+  "track": "software",
+  "title": {
+    "en": "Command Interruption",
+    "tr": "Command Kesilmesi"
+  },
+  "summary": {
+    "en": "What the scheduler does when a new command needs a subsystem that a running command already requires.",
+    "tr": "Yeni bir command, çalışan bir command'ın zaten gerektirdiği bir subsystem'e ihtiyaç duyduğunda scheduler'ın yaptığı şey."
+  },
+  "detail": {
+    "en": "In WPILib 2026, when a command is scheduled and one of its requirements is in use, the scheduler checks the running command's interruption behavior. With the default `kCancelSelf`, the running command is cancelled: its `end(true)` runs before the new command's `initialize()`. With `kCancelIncoming`, the new command is not scheduled.\n\nA composition is interrupted as a whole, even if the conflict is on only one of its subsystems. When a subsystem becomes free, its default command is scheduled at the end of the scheduler loop. An interrupted command does not come back by itself.",
+    "tr": "WPILib 2026'da bir command zamanlandığında gereksinimlerinden biri kullanımdaysa scheduler çalışan command'ın kesilme davranışına bakar. Varsayılan `kCancelSelf` ile çalışan command iptal edilir: `end(true)` metodu yeni command'ın `initialize()` metodundan önce çalışır. `kCancelIncoming` ile yeni command zamanlanmaz.\n\nÇakışma subsystem'lerinden yalnızca birinde olsa bile bir composition bütün olarak kesilir. Bir subsystem boşalınca default command'ı scheduler döngüsünün sonunda zamanlanır. Kesilen bir command kendiliğinden geri gelmez."
+  },
+  "usage": {
+    "en": "Use the `interrupted` parameter of `end()` to tell a normal finish from an interruption. Do not schedule commands that share requirements from `end()`; chain them with `andThen` instead.",
+    "tr": "Normal bitişi kesilmeden ayırmak için `end()` metodunun `interrupted` parametresini kullan. `end()` içinden gereksinim paylaşan command'lar zamanlama; bunun yerine onları `andThen` ile zincirle."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Running different code on interruption.",
+        "tr": "Kesilmede farklı kod çalıştırmak."
+      },
+      "code": "@Override\npublic void end(boolean interrupted) {\n  m_arm.stop();\n  if (interrupted) {\n    System.out.println(\"Arm move interrupted\");\n  }\n}"
+    }
+  ],
+  "related": [
+    "interruption-behavior",
+    "command-requirements",
+    "default-command",
+    "command-scheduler",
+    "command"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/command-scheduler.html",
+      "title": "The Command Scheduler – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/commands.html",
+      "title": "Commands – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Command.html",
+      "title": "Command (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

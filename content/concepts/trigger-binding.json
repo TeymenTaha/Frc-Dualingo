@@ -1,0 +1,49 @@
+{
+  "slug": "trigger-binding",
+  "track": "software",
+  "title": {
+    "en": "Trigger Binding",
+    "tr": "Trigger Bağlantısı"
+  },
+  "summary": {
+    "en": "A rule that ties a command to a trigger: when the trigger changes, the scheduler schedules or cancels the command.",
+    "tr": "Bir command'ı bir trigger'a bağlayan kural: trigger değiştiğinde scheduler command'ı zamanlar ya da iptal eder."
+  },
+  "detail": {
+    "en": "In WPILib 2026 a binding is made by calling a method on a `Trigger`. Each one reacts to a **change** of the trigger:\n\n- `onTrue` / `onFalse`: schedule on the press / release; nothing is cancelled later.\n- `whileTrue` / `whileFalse`: schedule on one change, cancel on the opposite change. A command that ends by itself is not restarted.\n- `toggleOnTrue` / `toggleOnFalse`: start the command if it is not running, cancel it if it is.\n- `onChange`: schedule on any change.\n\nBinding methods return the same trigger, so they can be chained. There is no method to remove one binding.",
+    "tr": "WPILib 2026'da bağlantı, bir `Trigger` üzerinde metot çağırarak yapılır. Her biri trigger'ın bir **değişimine** tepki verir:\n\n- `onTrue` / `onFalse`: basışta / bırakışta zamanlar; sonradan hiçbir şey iptal edilmez.\n- `whileTrue` / `whileFalse`: bir değişimde zamanlar, ters değişimde iptal eder. Kendi kendine biten command yeniden başlatılmaz.\n- `toggleOnTrue` / `toggleOnFalse`: command çalışmıyorsa başlatır, çalışıyorsa iptal eder.\n- `onChange`: her değişimde zamanlar.\n\nBağlantı metotları aynı trigger'ı döndürür, bu yüzden zincirlenebilir. Tek bir bağlantıyı kaldıran bir metot yoktur."
+  },
+  "usage": {
+    "en": "Declare every binding once, in `RobotContainer.configureBindings()`. Use `whileTrue` for \"while held\" actions, `onTrue` for actions that must finish even if the button is released, and prefer two buttons over a toggle for driver controls.",
+    "tr": "Her bağlantıyı bir kez, `RobotContainer.configureBindings()` içinde tanımla. \"Basılıyken\" eylemleri için `whileTrue`, tuş bırakılsa da bitmesi gereken eylemler için `onTrue` kullan; sürücü kontrollerinde toggle yerine iki tuşu tercih et."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A chained binding: spin up on press, stop on release.",
+        "tr": "Zincirlenmiş bağlantı: basınca hızlan, bırakınca dur."
+      },
+      "code": "m_driverController.rightBumper()\n    .onTrue(m_shooter.spinUpCommand())\n    .onFalse(m_shooter.stopCommand());"
+    }
+  ],
+  "related": [
+    "trigger",
+    "command-scheduler",
+    "robot-container",
+    "command"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/binding-commands-to-triggers.html",
+      "title": "Binding Commands to Triggers – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/button/Trigger.html",
+      "title": "Trigger (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

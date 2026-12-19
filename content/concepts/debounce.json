@@ -1,0 +1,54 @@
+{
+  "slug": "debounce",
+  "track": "software",
+  "title": {
+    "en": "Debounce",
+    "tr": "Debounce"
+  },
+  "summary": {
+    "en": "Filtering a true/false signal so that a change only counts after it has lasted for a set time.",
+    "tr": "Bir true/false sinyalini, bir değişimin ancak belirli bir süre sürdükten sonra sayılacağı şekilde süzmek."
+  },
+  "detail": {
+    "en": "Noisy sensors and mechanical switches can flicker (\"bounce\") between states. A debouncer passes a change through only after the input has held the new state for the debounce time. WPILib 2026 has the `Debouncer` class with three types: `kRising` (default, filters `false` to `true`), `kFalling` and `kBoth`.\n\nFor triggers, `trigger.debounce(seconds)` returns a new trigger that debounces rising edges only; `debounce(seconds, Debouncer.DebounceType.kBoth)` debounces both edges.",
+    "tr": "Gürültülü sensörler ve mekanik switch'ler durumlar arasında titreyebilir (\"sekebilir\"). Debouncer bir değişimi, giriş yeni durumu debounce süresi boyunca koruduktan sonra geçirir. WPILib 2026'da üç türü olan `Debouncer` sınıfı vardır: `kRising` (varsayılan, `false`'tan `true`'ya geçişi süzer), `kFalling` ve `kBoth`.\n\nTrigger'larda `trigger.debounce(seconds)` yalnızca yükselen kenarları debounce eden yeni bir trigger döndürür; `debounce(seconds, Debouncer.DebounceType.kBoth)` iki kenarı da debounce eder."
+  },
+  "usage": {
+    "en": "Debounce beam-break sensors and limit switches before they schedule commands, so a bouncing game piece does not start and stop a mechanism several times. Call `debounce` before the binding method, because binding methods return the original trigger.",
+    "tr": "Beam-break sensörlerini ve limit switch'leri command zamanlamadan önce debounce et; böylece seken bir oyun parçası bir mekanizmayı birkaç kez başlatıp durdurmaz. `debounce`'u bağlantı metodundan önce çağır, çünkü bağlantı metotları asıl trigger'ı döndürür."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A debounced game-piece trigger.",
+        "tr": "Debounce edilmiş bir oyun parçası trigger'ı."
+      },
+      "code": "new Trigger(m_intake::pieceDetected)\n    .debounce(0.1, Debouncer.DebounceType.kBoth)\n    .onTrue(m_leds.showGamePieceCommand());"
+    }
+  ],
+  "related": [
+    "trigger",
+    "limit-switch",
+    "digital-input"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/filters/debouncer.html",
+      "title": "Debouncer – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/button/Trigger.html",
+      "title": "Trigger (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/filter/Debouncer.DebounceType.html",
+      "title": "Debouncer.DebounceType (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

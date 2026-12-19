@@ -1,0 +1,98 @@
+{
+  "slug": "command-based-programming",
+  "title": {
+    "en": "Command-Based Programming",
+    "tr": "Command-Based Programlama"
+  },
+  "description": {
+    "en": "Go beyond the basics of command-based code: trigger bindings, interruptions, conditional commands and clean subsystem design.",
+    "tr": "Command-based kodun temellerinin ötesine geç: trigger bağlantıları, kesilmeler, koşullu command'lar ve temiz subsystem tasarımı."
+  },
+  "requires": [
+    "wpilib-essentials",
+    "object-oriented-programming"
+  ],
+  "stages": [
+    {
+      "slug": "triggers",
+      "title": {
+        "en": "Triggers in Depth",
+        "tr": "Derinlemesine Trigger'lar"
+      },
+      "description": {
+        "en": "How each binding reacts to presses and releases, and how to build triggers from sensors.",
+        "tr": "Her bağlantının basma ve bırakmaya nasıl tepki verdiği ve sensörlerden nasıl trigger kurulacağı."
+      },
+      "lessons": [
+        {
+          "slug": "trigger-bindings",
+          "title": {
+            "en": "Trigger Bindings",
+            "tr": "Trigger Bağlantıları"
+          },
+          "description": {
+            "en": "onTrue, onFalse, whileTrue, whileFalse and toggleOnTrue, and where bindings belong.",
+            "tr": "onTrue, onFalse, whileTrue, whileFalse ve toggleOnTrue; bağlantılar nereye yazılır."
+          }
+        },
+        {
+          "slug": "trigger-composition",
+          "title": {
+            "en": "Combining Triggers",
+            "tr": "Trigger'ları Birleştirmek"
+          },
+          "description": {
+            "en": "and, or, negate, debounce and triggers made from sensors.",
+            "tr": "and, or, negate, debounce ve sensörlerden kurulan trigger'lar."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "command-behavior",
+      "title": {
+        "en": "How Commands Behave",
+        "tr": "Command'lar Nasıl Davranır"
+      },
+      "description": {
+        "en": "Interruptions, decisions at run time and subsystems that are easy to use correctly.",
+        "tr": "Kesilmeler, çalışma anında verilen kararlar ve doğru kullanması kolay subsystem'ler."
+      },
+      "lessons": [
+        {
+          "slug": "command-interruption",
+          "title": {
+            "en": "Command Interruption",
+            "tr": "Command'ların Kesilmesi"
+          },
+          "description": {
+            "en": "What happens when two commands need the same subsystem.",
+            "tr": "İki command aynı subsystem'e ihtiyaç duyduğunda ne olur."
+          }
+        },
+        {
+          "slug": "conditional-commands",
+          "title": {
+            "en": "Conditional Commands",
+            "tr": "Koşullu Command'lar"
+          },
+          "description": {
+            "en": "either, select, onlyIf, unless and defer: deciding when the command starts.",
+            "tr": "either, select, onlyIf, unless ve defer: kararı command başlarken vermek."
+          }
+        },
+        {
+          "slug": "subsystem-design",
+          "title": {
+            "en": "Designing Subsystems",
+            "tr": "Subsystem Tasarımı"
+          },
+          "description": {
+            "en": "Expose command factories and state, not motors.",
+            "tr": "Motorları değil, command factory'lerini ve durumu dışarı aç."
+          }
+        }
+      ]
+    }
+  ]
+}

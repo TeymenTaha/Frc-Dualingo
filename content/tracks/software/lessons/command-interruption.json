@@ -1,0 +1,346 @@
+{
+  "slug": "command-interruption",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/command-scheduler.html",
+      "title": "The Command Scheduler – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/commands.html",
+      "title": "Commands – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Command.html",
+      "title": "Command (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Command.InterruptionBehavior.html",
+      "title": "Command.InterruptionBehavior (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Subsystem.html",
+      "title": "Subsystem (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/command-compositions.html",
+      "title": "Command Compositions – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Only one command can use a [[concept:subsystem|subsystem]] at a time. So what happens when a new command needs a subsystem that a running command already requires? That moment is a [[concept:command-interruption|command interruption]], and in WPILib 2026 the [[concept:command-scheduler|scheduler]] resolves it like this:\n\n1. It looks at the running command's [[concept:interruption-behavior|interruption behavior]]. The default is `kCancelSelf`.\n2. With `kCancelSelf` the running command is cancelled: its `end(true)` runs **before** the new command's `initialize()`. The `true` tells your code that it was interrupted, not finished.\n3. The new command then runs normally.\n\nThe subsystem's [[concept:default-command|default command]] is just another command: a button command interrupts it in the same way. When the button command ends, the subsystem is free again, and at the end of that scheduler loop the default command is scheduled again (its `initialize()` runs again).",
+        "tr": "Bir [[concept:subsystem|subsystem]]'i aynı anda yalnızca bir command kullanabilir. Peki çalışan bir command'ın zaten gerektirdiği subsystem'e yeni bir command ihtiyaç duyarsa ne olur? O an bir [[concept:command-interruption|command kesilmesidir]] ve WPILib 2026'da [[concept:command-scheduler|scheduler]] bunu şöyle çözer:\n\n1. Çalışan command'ın [[concept:interruption-behavior|kesilme davranışına]] bakar. Varsayılan `kCancelSelf`'tir.\n2. `kCancelSelf` ile çalışan command iptal edilir: `end(true)` metodu yeni command'ın `initialize()` metodundan **önce** çalışır. Buradaki `true`, kodunun command'ın bitmediğini, kesildiğini anlamasını sağlar.\n3. Ardından yeni command normal şekilde çalışır.\n\nSubsystem'in [[concept:default-command|default command]]'ı da sıradan bir command'dır: bir tuş command'ı onu da aynı şekilde keser. Tuş command'ı bitince subsystem yeniden boşalır ve o scheduler döngüsünün sonunda default command yeniden zamanlanır (`initialize()` metodu yeniden çalışır)."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "interruption-match",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each item (WPILib 2026) to what it means.",
+          "tr": "Her öğeyi (WPILib 2026) anlamıyla eşleştir."
+        },
+        "explanation": {
+          "en": "`kCancelSelf` (default) lets the newcomer win; `kCancelIncoming` keeps the running command. `cancel()` always ends a command with `end(true)`. `end(false)` means `isFinished()` returned `true`. `handleInterrupt` adds code that runs only on interruption.",
+          "tr": "`kCancelSelf` (varsayılan) yeni geleni kazandırır; `kCancelIncoming` çalışan command'ı korur. `cancel()` bir command'ı her zaman `end(true)` ile bitirir. `end(false)`, `isFinished()`'in `true` döndürdüğü anlamına gelir. `handleInterrupt` yalnızca kesilmede çalışan kod ekler."
+        },
+        "pairs": [
+          {
+            "id": "self",
+            "left": {
+              "en": "`kCancelSelf`",
+              "tr": "`kCancelSelf`"
+            },
+            "right": {
+              "en": "The running command ends with `end(true)`; the new one is scheduled",
+              "tr": "Çalışan command `end(true)` ile biter; yeni olan zamanlanır"
+            }
+          },
+          {
+            "id": "incoming",
+            "left": {
+              "en": "`kCancelIncoming`",
+              "tr": "`kCancelIncoming`"
+            },
+            "right": {
+              "en": "The running command continues; the new one is not scheduled",
+              "tr": "Çalışan command devam eder; yeni olan zamanlanmaz"
+            }
+          },
+          {
+            "id": "cancel",
+            "left": {
+              "en": "`cancel()`",
+              "tr": "`cancel()`"
+            },
+            "right": {
+              "en": "Ends the command with `end(true)` whatever its interruption behavior",
+              "tr": "Kesilme davranışı ne olursa olsun command'ı `end(true)` ile bitirir"
+            }
+          },
+          {
+            "id": "end-false",
+            "left": {
+              "en": "`end(false)`",
+              "tr": "`end(false)`"
+            },
+            "right": {
+              "en": "The command finished because `isFinished()` returned `true`",
+              "tr": "Command, `isFinished()` `true` döndürdüğü için bitti"
+            }
+          },
+          {
+            "id": "handle",
+            "left": {
+              "en": "`handleInterrupt(...)`",
+              "tr": "`handleInterrupt(...)`"
+            },
+            "right": {
+              "en": "Decorator: runs extra code only when the command is interrupted",
+              "tr": "Decorator: yalnızca command kesildiğinde ek kod çalıştırır"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "interrupt-print-order",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "All three commands require the arm (`m_arm.startEnd` and `m_arm.runOnce` add the requirement automatically). A `startEnd` command runs its first action when it starts, its second when it ends, and never finishes on its own; `runOnce` runs its action and finishes at once. The robot is enabled, then the driver presses **A**, then later presses **B**. What is printed?",
+          "tr": "Üç command da kolu gerektiriyor (`m_arm.startEnd` ve `m_arm.runOnce` gereksinimi otomatik ekler). Bir `startEnd` command'ı başlarken ilk eylemini, biterken ikincisini çalıştırır ve kendi kendine hiç bitmez; `runOnce` eylemini çalıştırır ve hemen biter. Robot enable ediliyor, sonra sürücü **A**'ya, daha sonra **B**'ye basıyor. Ekrana ne yazdırılır?"
+        },
+        "code": "m_arm.setDefaultCommand(m_arm.startEnd(\n    () -> System.out.println(\"default start\"),\n    () -> System.out.println(\"default end\")));\n\nm_driverController.a().onTrue(m_arm.startEnd(\n    () -> System.out.println(\"hold start\"),\n    () -> System.out.println(\"hold end\")));\n\nm_driverController.b().onTrue(m_arm.runOnce(\n    () -> System.out.println(\"score\")));",
+        "options": [
+          {
+            "id": "correct",
+            "output": "default start\ndefault end\nhold start\nhold end\nscore\ndefault start"
+          },
+          {
+            "id": "no-default-back",
+            "output": "default start\ndefault end\nhold start\nhold end\nscore",
+            "feedback": {
+              "en": "When `score` finishes, the arm is free, so the scheduler schedules the default command again at the end of that loop.",
+              "tr": "`score` bitince kol boşalır; scheduler o döngünün sonunda default command'ı yeniden zamanlar."
+            }
+          },
+          {
+            "id": "start-first",
+            "output": "default start\nhold start\ndefault end\nscore\nhold end\ndefault start",
+            "feedback": {
+              "en": "The interrupted command's `end(true)` runs before the new command's `initialize()`.",
+              "tr": "Kesilen command'ın `end(true)` metodu, yeni command'ın `initialize()` metodundan önce çalışır."
+            }
+          },
+          {
+            "id": "hold-back",
+            "output": "default start\ndefault end\nhold start\nhold end\nscore\nhold start",
+            "feedback": {
+              "en": "An interrupted command does not come back on its own. Only the default command is rescheduled when the subsystem is free.",
+              "tr": "Kesilen bir command kendiliğinden geri gelmez. Subsystem boşalınca yalnızca default command yeniden zamanlanır."
+            }
+          }
+        ],
+        "correct": "correct",
+        "explanation": {
+          "en": "On enable the arm is free, so the default command starts. Pressing A interrupts it (\"default end\") before the hold command starts (\"hold start\"). Pressing B interrupts the hold command (\"hold end\"), then `runOnce` prints \"score\" and finishes in the same loop. The arm is free again, so the default command is scheduled again: \"default start\".",
+          "tr": "Enable olunca kol boş, bu yüzden default command başlar. A'ya basmak onu keser (\"default end\"), ardından tutma command'ı başlar (\"hold start\"). B'ye basmak tutma command'ını keser (\"hold end\"), sonra `runOnce` \"score\" yazdırır ve aynı döngüde biter. Kol yeniden boş, bu yüzden default command tekrar zamanlanır: \"default start\"."
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Sometimes the running command must not be interrupted, for example a climb that would drop the robot if it stopped halfway. Give it the `kCancelIncoming` behavior: then the **incoming** command is simply not scheduled and the running one continues.\n\n- Decorator: `command.withInterruptBehavior(Command.InterruptionBehavior.kCancelIncoming)`.\n- In a command class: override `getInterruptionBehavior()`.\n\nThree details from the WPILib 2026 docs:\n\n- The behavior only matters for requirement conflicts. `cancel()` (and a `whileTrue` release, which cancels) still ends the command.\n- A composition is `kCancelIncoming` only if **all** its members are.\n- A composition is **one** scheduled command that requires all its members' subsystems. If a new command needs just one of those subsystems, the **whole** composition is interrupted, and the other subsystems become free (their default commands return).",
+        "tr": "Bazen çalışan command kesilmemelidir; örneğin yarıda durursa robotu düşürecek bir tırmanma. Ona `kCancelIncoming` davranışını ver: o zaman **gelen** command zamanlanmaz ve çalışan devam eder.\n\n- Decorator ile: `command.withInterruptBehavior(Command.InterruptionBehavior.kCancelIncoming)`.\n- Bir command sınıfında: `getInterruptionBehavior()` metodunu override et.\n\nWPILib 2026 belgelerinden üç ayrıntı:\n\n- Bu davranış yalnızca gereksinim çakışmalarında önemlidir. `cancel()` (ve iptal eden `whileTrue` bırakışı) command'ı yine de bitirir.\n- Bir composition, ancak **tüm** üyeleri `kCancelIncoming` ise `kCancelIncoming` olur.\n- Bir composition, üyelerinin tüm subsystem'lerini gerektiren **tek** bir zamanlanmış command'dır. Yeni bir command bu subsystem'lerden yalnızca birine ihtiyaç duysa bile composition'ın **tamamı** kesilir ve diğer subsystem'ler boşalır (default command'ları geri gelir)."
+      },
+      "code": "// WPILib 2026 – inside the Climber subsystem\npublic Command climbCommand() {\n  return run(() -> m_winch.set(0.8))\n      .until(this::isClimbed)\n      .finallyDo(() -> m_winch.set(0.0))\n      .withInterruptBehavior(Command.InterruptionBehavior.kCancelIncoming);\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "cancel-incoming-tf",
+        "type": "true-false",
+        "prompt": {
+          "en": "The hold command from the previous exercise is decorated with `.withInterruptBehavior(Command.InterruptionBehavior.kCancelIncoming)`. While it runs, the driver presses B. \"hold end\" and then \"score\" are printed.",
+          "tr": "Önceki alıştırmadaki tutma command'ı `.withInterruptBehavior(Command.InterruptionBehavior.kCancelIncoming)` ile süslenmiş. O çalışırken sürücü B'ye basıyor. Önce \"hold end\", sonra \"score\" yazdırılır."
+        },
+        "answer": false,
+        "explanation": {
+          "en": "False. With `kCancelIncoming` the running command continues and the incoming `score` command is not scheduled at all, so nothing is printed. The hold command keeps the arm.",
+          "tr": "Yanlış. `kCancelIncoming` ile çalışan command devam eder ve gelen `score` command'ı hiç zamanlanmaz; bu yüzden hiçbir şey yazdırılmaz. Kol, tutma command'ında kalır."
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "partial-conflict",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "The drivetrain's default command drives from the joysticks. A button runs `Commands.parallel(m_drive.aimCommand(), m_arm.raiseCommand())`, which requires the drivetrain and the arm. While it runs, the operator presses a button that schedules `m_arm.stowCommand()` (requires only the arm). All commands use the default interruption behavior. What happens to the drivetrain?",
+          "tr": "Sürüş sisteminin default command'ı joystick'lerle sürüyor. Bir tuş `Commands.parallel(m_drive.aimCommand(), m_arm.raiseCommand())` çalıştırıyor; bu, sürüş sistemini ve kolu gerektiriyor. O çalışırken operatör `m_arm.stowCommand()` (yalnızca kolu gerektirir) zamanlayan bir tuşa basıyor. Tüm command'lar varsayılan kesilme davranışını kullanıyor. Sürüş sistemine ne olur?"
+        },
+        "options": [
+          {
+            "id": "whole",
+            "text": {
+              "en": "The whole parallel group is interrupted, so aiming stops too; the drivetrain is free and its joystick default command is scheduled again.",
+              "tr": "Paralel grubun tamamı kesilir, yani nişan alma da durur; sürüş sistemi boşalır ve joystick default command'ı yeniden zamanlanır."
+            }
+          },
+          {
+            "id": "keeps-aiming",
+            "text": {
+              "en": "Only the arm part of the group stops; the drivetrain keeps aiming.",
+              "tr": "Grubun yalnızca kol kısmı durur; sürüş sistemi nişan almaya devam eder."
+            },
+            "feedback": {
+              "en": "A composition is scheduled as one command. The scheduler cannot interrupt only one member.",
+              "tr": "Bir composition tek bir command olarak zamanlanır. Scheduler yalnızca bir üyeyi kesemez."
+            }
+          },
+          {
+            "id": "rejected",
+            "text": {
+              "en": "`stowCommand()` is not scheduled, because the group also needs the drivetrain.",
+              "tr": "Grup sürüş sistemine de ihtiyaç duyduğu için `stowCommand()` zamanlanmaz."
+            },
+            "feedback": {
+              "en": "That would require `kCancelIncoming` on every member of the group. Here the default `kCancelSelf` applies.",
+              "tr": "Bu, grubun her üyesinde `kCancelIncoming` olmasını gerektirirdi. Burada varsayılan `kCancelSelf` geçerli."
+            }
+          },
+          {
+            "id": "idle",
+            "text": {
+              "en": "The drivetrain is left with no command until the driver presses the aim button again.",
+              "tr": "Sürücü nişan tuşuna yeniden basana kadar sürüş sisteminde hiç command kalmaz."
+            },
+            "feedback": {
+              "en": "A free subsystem gets its default command at the end of the scheduler loop.",
+              "tr": "Boşalan bir subsystem, scheduler döngüsünün sonunda default command'ını alır."
+            }
+          }
+        ],
+        "correct": [
+          "whole"
+        ],
+        "explanation": {
+          "en": "The parallel group is one scheduled command that requires both subsystems. `stowCommand()` conflicts with it on the arm, so the whole group is interrupted (both members end). The drivetrain is no longer required by anything, so its default command is scheduled at the end of the loop. If the aiming must survive, schedule it separately from the arm command.",
+          "tr": "Paralel grup, iki subsystem'i de gerektiren tek bir zamanlanmış command'dır. `stowCommand()` kol üzerinde onunla çakışır; bu yüzden grubun tamamı kesilir (iki üye de biter). Sürüş sistemini artık hiçbir şey gerektirmediği için default command'ı döngünün sonunda zamanlanır. Nişan almanın sürmesi gerekiyorsa onu kol command'ından ayrı zamanla."
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "climb-complete",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Complete the climber's command factory (WPILib 2026): run the winch until `isClimbed()` is true, **always** stop the winch when the command ends (finished or interrupted), and make sure no other climber command can interrupt it.",
+          "tr": "Tırmanıcının command factory metodunu tamamla (WPILib 2026): vinci `isClimbed()` true olana kadar çalıştır, command bittiğinde (bitse de kesilse de) vinci **her zaman** durdur ve başka hiçbir tırmanıcı command'ının onu kesemeyeceğinden emin ol."
+        },
+        "code": "public Command climbCommand() {\n  return run(() -> m_winch.set(0.8))\n      .until(this::isClimbed)\n      .{{cleanup}}(() -> m_winch.set(0.0))\n      .{{decorator}}(Command.InterruptionBehavior.{{behavior}});\n}",
+        "bank": [
+          "finallyDo",
+          "handleInterrupt",
+          "withInterruptBehavior",
+          "withTimeout",
+          "kCancelIncoming",
+          "kCancelSelf",
+          "ignoringDisable"
+        ],
+        "blanks": {
+          "cleanup": [
+            "finallyDo"
+          ],
+          "decorator": [
+            "withInterruptBehavior"
+          ],
+          "behavior": [
+            "kCancelIncoming"
+          ]
+        },
+        "hint": {
+          "en": "One decorator runs on both normal end and interruption; the other runs only on interruption.",
+          "tr": "Bir decorator hem normal bitişte hem kesilmede çalışır; diğeri yalnızca kesilmede."
+        },
+        "explanation": {
+          "en": "`finallyDo` runs its code when the command ends for any reason, so the winch stops both when `isClimbed()` ends the command and when it is cancelled. `handleInterrupt` would run only on interruption, leaving the winch at 0.8 after a normal finish (a `run` command does not stop its motor by itself). `withInterruptBehavior(kCancelIncoming)` makes incoming commands that need the climber be rejected instead of interrupting the climb.",
+          "tr": "`finallyDo`, command hangi nedenle biterse bitsin kodunu çalıştırır; böylece vinç hem `isClimbed()` command'ı bitirdiğinde hem de command iptal edildiğinde durur. `handleInterrupt` yalnızca kesilmede çalışırdı ve normal bitişten sonra vinç 0,8'de kalırdı (`run` command'ı motorunu kendiliğinden durdurmaz). `withInterruptBehavior(kCancelIncoming)`, tırmanıcıya ihtiyaç duyan gelen command'ların tırmanmayı kesmek yerine reddedilmesini sağlar."
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "schedule-in-end",
+        "type": "error-detection",
+        "prompt": {
+          "en": "After raising, the arm should hold its position. The team wrote this command. Which line goes against the WPILib 2026 rules for `end()`?",
+          "tr": "Kaldırdıktan sonra kol konumunu korumalı. Takım bu command'ı yazdı. Hangi satır WPILib 2026'nın `end()` kurallarına aykırı?"
+        },
+        "code": "public class RaiseArm extends Command {\n  private final Arm m_arm;\n\n  public RaiseArm(Arm arm) {\n    m_arm = arm;\n    addRequirements(m_arm);\n  }\n\n  @Override\n  public void execute() {\n    m_arm.setVoltage(4.0);\n  }\n\n  @Override\n  public boolean isFinished() {\n    return m_arm.isAtTop();\n  }\n\n  @Override\n  public void end(boolean interrupted) {\n    m_arm.setVoltage(0.0);\n    CommandScheduler.getInstance().schedule(new HoldArm(m_arm));\n  }\n}",
+        "errorLines": [
+          22
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "shared-req",
+              "text": {
+                "en": "`end()` must not schedule a command that shares requirements with this one; chain it with `andThen` instead.",
+                "tr": "`end()`, bununla gereksinim paylaşan bir command zamanlamamalı; bunun yerine `andThen` ile zincirle."
+              }
+            },
+            {
+              "id": "stop-motor",
+              "text": {
+                "en": "Setting the voltage to 0 in `end()` is not allowed.",
+                "tr": "`end()` içinde voltajı 0 yapmak yasak."
+              },
+              "feedback": {
+                "en": "Stopping outputs is exactly what `end()` is for.",
+                "tr": "Çıkışları durdurmak tam olarak `end()`'in amacı."
+              }
+            },
+            {
+              "id": "requirement",
+              "text": {
+                "en": "`addRequirements` must be called in `initialize()`.",
+                "tr": "`addRequirements`, `initialize()` içinde çağrılmalı."
+              },
+              "feedback": {
+                "en": "Requirements are declared in the constructor, as here.",
+                "tr": "Gereksinimler burada olduğu gibi constructor'da tanımlanır."
+              }
+            }
+          ],
+          "correct": "shared-req"
+        },
+        "explanation": {
+          "en": "The `Command.end` Javadoc (WPILib 2026) says not to schedule commands here that share requirements with this command and to use `andThen` instead. `end()` also runs when the command is interrupted, so even when another arm command interrupts `RaiseArm`, `HoldArm` would be scheduled and fight that command for the arm. Build `new RaiseArm(m_arm).andThen(new HoldArm(m_arm))` instead.",
+          "tr": "`Command.end` Javadoc'u (WPILib 2026), burada bu command'la gereksinim paylaşan command'ların zamanlanmamasını ve bunun yerine `andThen` kullanılmasını söyler. `end()` command kesildiğinde de çalışır; yani başka bir kol command'ı `RaiseArm`'ı kesse bile `HoldArm` zamanlanır ve kol için o command'la çekişir. Bunun yerine `new RaiseArm(m_arm).andThen(new HoldArm(m_arm))` kur."
+        }
+      }
+    }
+  ]
+}

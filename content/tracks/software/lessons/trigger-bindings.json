@@ -1,0 +1,375 @@
+{
+  "slug": "trigger-bindings",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/binding-commands-to-triggers.html",
+      "title": "Binding Commands to Triggers – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/button/Trigger.html",
+      "title": "Trigger (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/button/CommandXboxController.html",
+      "title": "CommandXboxController (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Commands.html",
+      "title": "Commands (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/command-scheduler.html",
+      "title": "The Command Scheduler – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "You already know that a [[concept:trigger|Trigger]] starts commands, for example `m_driverController.a()`. This lesson looks closely at **when** each [[concept:trigger-binding|binding]] schedules and cancels its command (WPILib 2026). The trigger itself only notices **changes**: the moment it goes from `false` to `true` (a press) or from `true` to `false` (a release).\n\n- `onTrue(cmd)`: schedules the command on the press. Releasing the button does nothing; the command runs until it ends on its own or is interrupted.\n- `onFalse(cmd)`: the same, but on the release.\n- `whileTrue(cmd)`: schedules on the press and **cancels** on the release. If the command ends by itself while the button is still held, it is **not** started again.\n- `whileFalse(cmd)`: the mirror image: schedules on the release, cancels on the next press.\n- `toggleOnTrue(cmd)`: on each press, starts the command if it is not running and cancels it if it is.\n\nThe picture shows button A pressed twice. In the `onTrue` and `onFalse` rows the command ends on its own after a fixed time; in the other rows it would run forever unless cancelled.",
+        "tr": "[[concept:trigger|Trigger]]'ın command başlattığını zaten biliyorsun, örneğin `m_driverController.a()`. Bu derste her [[concept:trigger-binding|bağlantının]] command'ını **ne zaman** zamanladığına ve iptal ettiğine yakından bakacağız (WPILib 2026). Trigger yalnızca **değişimleri** fark eder: `false`'tan `true`'ya geçtiği an (basma) ya da `true`'dan `false`'a geçtiği an (bırakma).\n\n- `onTrue(cmd)`: command'ı basıldığı anda zamanlar. Tuşu bırakmak hiçbir şey yapmaz; command kendi bitene ya da kesilene kadar çalışır.\n- `onFalse(cmd)`: aynısı, ama bırakıldığı anda.\n- `whileTrue(cmd)`: basınca zamanlar, bırakınca **iptal eder**. Tuş hâlâ basılıyken command kendi kendine biterse **yeniden başlatılmaz**.\n- `whileFalse(cmd)`: tam tersi: bırakınca zamanlar, bir sonraki basışta iptal eder.\n- `toggleOnTrue(cmd)`: her basışta command çalışmıyorsa başlatır, çalışıyorsa iptal eder.\n\nResimde A tuşuna iki kez basılıyor. `onTrue` ve `onFalse` satırlarında command belirli bir süre sonra kendi kendine bitiyor; diğer satırlarda ise iptal edilmezse sonsuza kadar çalışırdı."
+      },
+      "image": {
+        "file": "trigger-bindings-timeline.svg",
+        "alt": {
+          "en": "Timeline of button A, pressed at moment 1, released at 2, pressed again at 3 and released at 4, with one row per binding. onTrue: the command starts at 1 and at 3 and keeps running after the release until it ends on its own. onFalse: the command starts at the releases, 2 and 4. whileTrue: the command runs exactly while A is held, from 1 to 2 and from 3 to 4. toggleOnTrue: the command starts at the first press (1) and is cancelled at the second press (3); the releases change nothing.",
+          "tr": "A tuşunun zaman çizelgesi: tuşa 1 anında basılıyor, 2'de bırakılıyor, 3'te tekrar basılıyor ve 4'te bırakılıyor; her bağlantı için bir satır var. onTrue: command 1'de ve 3'te başlıyor ve bırakmadan sonra da kendi bitene kadar çalışıyor. onFalse: command bırakma anlarında, 2'de ve 4'te başlıyor. whileTrue: command tam olarak A basılı tutulduğu sürece, 1'den 2'ye ve 3'ten 4'e kadar çalışıyor. toggleOnTrue: command ilk basışta (1) başlıyor ve ikinci basışta (3) iptal ediliyor; bırakmalar hiçbir şeyi değiştirmiyor."
+        },
+        "caption": {
+          "en": "Button A: press (1), release (2), press (3), release (4).",
+          "tr": "A tuşu: bas (1), bırak (2), bas (3), bırak (4)."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "binding-match",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each binding (WPILib 2026) to what it does.",
+          "tr": "Her bağlantıyı (WPILib 2026) yaptığı işle eşleştir."
+        },
+        "explanation": {
+          "en": "`onTrue`/`onFalse` only schedule, on the press or the release. `whileTrue`/`whileFalse` also cancel when the condition changes back. `toggleOnTrue` starts or cancels on each press.",
+          "tr": "`onTrue`/`onFalse` yalnızca zamanlar; biri basışta, diğeri bırakışta. `whileTrue`/`whileFalse` ayrıca koşul geri değişince iptal eder. `toggleOnTrue` her basışta başlatır ya da iptal eder."
+        },
+        "pairs": [
+          {
+            "id": "on-true",
+            "left": {
+              "en": "`onTrue`",
+              "tr": "`onTrue`"
+            },
+            "right": {
+              "en": "Schedules on the press; the release changes nothing",
+              "tr": "Basışta zamanlar; bırakmak bir şey değiştirmez"
+            }
+          },
+          {
+            "id": "on-false",
+            "left": {
+              "en": "`onFalse`",
+              "tr": "`onFalse`"
+            },
+            "right": {
+              "en": "Schedules on the release",
+              "tr": "Bırakışta zamanlar"
+            }
+          },
+          {
+            "id": "while-true",
+            "left": {
+              "en": "`whileTrue`",
+              "tr": "`whileTrue`"
+            },
+            "right": {
+              "en": "Schedules on the press, cancels on the release",
+              "tr": "Basışta zamanlar, bırakışta iptal eder"
+            }
+          },
+          {
+            "id": "while-false",
+            "left": {
+              "en": "`whileFalse`",
+              "tr": "`whileFalse`"
+            },
+            "right": {
+              "en": "Schedules on the release, cancels on the next press",
+              "tr": "Bırakışta zamanlar, sonraki basışta iptal eder"
+            }
+          },
+          {
+            "id": "toggle",
+            "left": {
+              "en": "`toggleOnTrue`",
+              "tr": "`toggleOnTrue`"
+            },
+            "right": {
+              "en": "Each press starts it if stopped, cancels it if running",
+              "tr": "Her basış durmuşsa başlatır, çalışıyorsa iptal eder"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "while-true-no-restart",
+        "type": "true-false",
+        "prompt": {
+          "en": "A button is bound with `whileTrue(m_arm.moveToStowCommand())`. The command finishes on its own once the arm reaches the stow position. If the driver keeps holding the button, WPILib schedules the command again as soon as it finishes.",
+          "tr": "Bir tuş `whileTrue(m_arm.moveToStowCommand())` ile bağlanmış. Command, kol toplanma konumuna ulaşınca kendi kendine bitiyor. Sürücü tuşu basılı tutmaya devam ederse WPILib command'ı biter bitmez yeniden zamanlar."
+        },
+        "explanation": {
+          "en": "False. `whileTrue` schedules only on the press (the `false` to `true` change). If the command ends while the button is still held, it is not restarted. The WPILib docs suggest wrapping it in a `RepeatCommand` (or using a command that never ends) if you want it to keep running.",
+          "tr": "Yanlış. `whileTrue` yalnızca basışta (`false`'tan `true`'ya geçişte) zamanlar. Tuş hâlâ basılıyken command biterse yeniden başlatılmaz. Sürekli çalışmasını istiyorsan WPILib belgeleri onu bir `RepeatCommand` ile sarmayı (ya da hiç bitmeyen bir command kullanmayı) önerir."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Binding methods return the **same** trigger, so you can chain them: `m_driverController.a().onTrue(x).onFalse(y)` puts two bindings on button A.\n\nBindings are declared **once**, normally in `configureBindings()` of [[concept:robot-container|RobotContainer]], which runs when the robot program starts. From then on the [[concept:command-scheduler|scheduler]] checks every trigger in each loop. There is no method to remove a single binding, so a binding created inside a method that runs every 20 ms piles up: a new copy is added in every loop.",
+        "tr": "Bağlantı metotları **aynı** trigger'ı döndürür, bu yüzden zincirleyebilirsin: `m_driverController.a().onTrue(x).onFalse(y)`, A tuşuna iki bağlantı ekler.\n\nBağlantılar **bir kez** tanımlanır; genellikle robot programı başlarken çalışan [[concept:robot-container|RobotContainer]] içindeki `configureBindings()` metodunda. Ondan sonra [[concept:command-scheduler|scheduler]] her döngüde tüm trigger'ları kontrol eder. Tek bir bağlantıyı kaldıran bir metot yoktur; bu yüzden her 20 ms'de çalışan bir metodun içinde oluşturulan bağlantılar birikir: her döngüde yeni bir kopya eklenir."
+      },
+      "code": "private void configureBindings() {\n  // Chained: two bindings on the same button\n  m_driverController.rightBumper()\n      .onTrue(m_shooter.spinUpCommand())\n      .onFalse(m_shooter.stopCommand());\n\n  // Held: the intake runs only while B is held\n  m_driverController.b().whileTrue(m_intake.intakeCommand());\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "press-release-output",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "These bindings are in `configureBindings()`. `Commands.print` prints its text and finishes at once; the `startEnd` commands print when they start and when they end, and never finish on their own. The driver: presses and releases **X**, then presses and releases **A**, then presses and releases **X** again. What is printed?",
+          "tr": "Bu bağlantılar `configureBindings()` içinde. `Commands.print` metnini yazdırır ve hemen biter; `startEnd` command'ları başlarken ve biterken yazdırır, kendi kendilerine hiç bitmez. Sürücü: **X**'e basıp bırakıyor, sonra **A**'ya basıp bırakıyor, sonra yine **X**'e basıp bırakıyor. Ekrana ne yazdırılır?"
+        },
+        "code": "m_driverController.a()\n    .onTrue(Commands.print(\"A down\"))\n    .onFalse(Commands.print(\"A up\"));\n\nm_driverController.x().toggleOnTrue(\n    Commands.startEnd(\n        () -> System.out.println(\"X on\"),\n        () -> System.out.println(\"X off\")));",
+        "options": [
+          {
+            "id": "correct",
+            "output": "X on\nA down\nA up\nX off"
+          },
+          {
+            "id": "release-stops",
+            "output": "X on\nX off\nA down\nA up\nX on\nX off",
+            "feedback": {
+              "en": "That is how `whileTrue` behaves. `toggleOnTrue` ignores the release: only the second press cancels the command.",
+              "tr": "Bu `whileTrue`'nun davranışı. `toggleOnTrue` bırakmayı umursamaz: command'ı yalnızca ikinci basış iptal eder."
+            }
+          },
+          {
+            "id": "no-up",
+            "output": "X on\nA down\nX off",
+            "feedback": {
+              "en": "`onFalse` is chained onto the same trigger, so releasing A schedules `print(\"A up\")`.",
+              "tr": "`onFalse` aynı trigger'a zincirlenmiş; A'yı bırakmak `print(\"A up\")` command'ını zamanlar."
+            }
+          },
+          {
+            "id": "restart",
+            "output": "X on\nA down\nA up\nX off\nX on",
+            "feedback": {
+              "en": "The second press cancels the running command; it does not start it again in the same press.",
+              "tr": "İkinci basış çalışan command'ı iptal eder; aynı basışta onu yeniden başlatmaz."
+            }
+          }
+        ],
+        "correct": "correct",
+        "explanation": {
+          "en": "First X press: the toggled command is not running, so it starts (\"X on\"). Releasing X does nothing. A press prints \"A down\", A release prints \"A up\". The second X press finds the command running and cancels it, so its end action prints \"X off\".",
+          "tr": "İlk X basışı: toggle edilen command çalışmıyor, bu yüzden başlar (\"X on\"). X'i bırakmak bir şey yapmaz. A basışı \"A down\", A'yı bırakmak \"A up\" yazdırır. İkinci X basışı command'ı çalışır hâlde bulur ve iptal eder; bitiş eylemi \"X off\" yazdırır."
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "choose-bindings",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Complete the bindings (WPILib 2026): the intake runs only while the left bumper is held; Y moves the arm to the amp position (the command ends by itself when it gets there, and letting go of Y early must not stop it); when the right trigger is **released**, the shooter stops.",
+          "tr": "Bağlantıları tamamla (WPILib 2026): intake yalnızca sol bumper basılı tutulduğu sürece çalışsın; Y kolu amp konumuna götürsün (command oraya varınca kendi biter ve Y erken bırakılsa bile durmamalı); sağ tetik **bırakıldığında** shooter dursun."
+        },
+        "code": "private void configureBindings() {\n  m_driverController.leftBumper().{{held}}(m_intake.intakeCommand());\n  m_driverController.y().{{press}}(m_arm.toAmpCommand());\n  m_driverController.rightTrigger().{{release}}(m_shooter.stopCommand());\n}",
+        "bank": [
+          "whileTrue",
+          "onTrue",
+          "onFalse",
+          "whileFalse",
+          "toggleOnTrue",
+          "schedule"
+        ],
+        "blanks": {
+          "held": [
+            "whileTrue"
+          ],
+          "press": [
+            "onTrue"
+          ],
+          "release": [
+            "onFalse"
+          ]
+        },
+        "hint": {
+          "en": "Which binding cancels on release, and which one ignores the release?",
+          "tr": "Hangi bağlantı bırakınca iptal eder, hangisi bırakmayı umursamaz?"
+        },
+        "explanation": {
+          "en": "`whileTrue` cancels the intake on release. `onTrue` starts the arm move on the press and lets it finish even if Y is released. `onFalse` schedules the stop command when the trigger goes from pressed to released. (`rightTrigger()` with no argument uses a 0.5 threshold.) `whileFalse` would run the stop command the whole time the trigger is not pressed, which is not what was asked.",
+          "tr": "`whileTrue` bırakınca intake'i iptal eder. `onTrue` kol hareketini basışta başlatır ve Y bırakılsa bile bitmesine izin verir. `onFalse`, tetik basılıdan bırakılmışa geçtiğinde durdurma command'ını zamanlar. (Argümansız `rightTrigger()` 0,5 eşiğini kullanır.) `whileFalse` ise durdurma command'ını tetik basılı olmadığı her an çalıştırırdı; istenen bu değil."
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "binding-in-subsystem-periodic",
+        "type": "error-detection",
+        "prompt": {
+          "en": "The intake works on the first press, but after a few seconds of driving the robot code gets slower and slower. Find the faulty line.",
+          "tr": "Intake ilk basışta çalışıyor, ama birkaç saniye sürdükten sonra robot kodu giderek yavaşlıyor. Hatalı satırı bul."
+        },
+        "code": "public class Intake extends SubsystemBase {\n  private final PWMSparkMax m_roller = new PWMSparkMax(1);\n  private final CommandXboxController m_controller;\n\n  public Intake(CommandXboxController controller) {\n    m_controller = controller;\n  }\n\n  @Override\n  public void periodic() {\n    m_controller.a().whileTrue(runEnd(() -> m_roller.set(0.6), () -> m_roller.set(0.0)));\n    SmartDashboard.putNumber(\"Intake output\", m_roller.get());\n  }\n}",
+        "errorLines": [
+          11
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "piles-up",
+              "text": {
+                "en": "`periodic()` runs every loop, so a new binding (and a new command) is added every 20 ms and never removed.",
+                "tr": "`periodic()` her döngüde çalışır; her 20 ms'de yeni bir bağlantı (ve yeni bir command) eklenir ve hiç kaldırılmaz."
+              }
+            },
+            {
+              "id": "runend",
+              "text": {
+                "en": "`runEnd` cannot be used inside a subsystem.",
+                "tr": "`runEnd` bir subsystem içinde kullanılamaz."
+              },
+              "feedback": {
+                "en": "`runEnd` is an instance factory of `Subsystem`; calling it inside the subsystem is normal. The problem is where and how often the binding is made.",
+                "tr": "`runEnd`, `Subsystem`'in bir instance factory metodudur; subsystem içinde çağırmak normaldir. Sorun bağlantının nerede ve ne sıklıkla yapıldığı."
+              }
+            },
+            {
+              "id": "dashboard",
+              "text": {
+                "en": "`SmartDashboard.putNumber` must not be called in `periodic()`.",
+                "tr": "`SmartDashboard.putNumber`, `periodic()` içinde çağrılmamalı."
+              },
+              "feedback": {
+                "en": "Telemetry is exactly what `periodic()` is for.",
+                "tr": "Telemetri tam olarak `periodic()`'in amacına uygun."
+              }
+            }
+          ],
+          "correct": "piles-up"
+        },
+        "explanation": {
+          "en": "Bindings must be declared once, in `RobotContainer.configureBindings()`. Here every call to `periodic()` adds another binding with another new command. The scheduler has to poll all of them in every loop, so the work grows each loop. Move the binding to `configureBindings()` and give the subsystem an `intakeCommand()` factory instead of the controller.",
+          "tr": "Bağlantılar bir kez, `RobotContainer.configureBindings()` içinde tanımlanmalıdır. Burada `periodic()`'in her çağrısı yeni bir command'la bir bağlantı daha ekliyor. Scheduler her döngüde hepsini kontrol etmek zorunda; bu yüzden iş yükü her döngüde artar. Bağlantıyı `configureBindings()`'e taşı ve subsystem'e kumanda yerine bir `intakeCommand()` factory metodu ver."
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "toggle-or-two-buttons",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your drive team wants a button to run the intake's roller continuously while they drive around the field picking up game pieces.",
+          "tr": "Sürüş ekibin, sahada dolaşıp oyun parçası toplarken intake silindirini sürekli çalıştıracak bir tuş istiyor."
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "Holding a button the whole time tires the driver. A teammate suggests `a().toggleOnTrue(m_intake.intakeCommand())`. Another suggests one button to start and another to stop. What do you choose?",
+              "tr": "Tuşu sürekli basılı tutmak sürücüyü yoruyor. Bir takım arkadaşın `a().toggleOnTrue(m_intake.intakeCommand())` öneriyor. Bir başkası başlatmak için bir tuş, durdurmak için başka bir tuş öneriyor. Hangisini seçersin?"
+            },
+            "choices": [
+              {
+                "id": "two",
+                "text": {
+                  "en": "`a().onTrue(m_intake.intakeCommand())` and `b().onTrue(m_intake.stopCommand())`",
+                  "tr": "`a().onTrue(m_intake.intakeCommand())` ve `b().onTrue(m_intake.stopCommand())`"
+                },
+                "next": "two-buttons"
+              },
+              {
+                "id": "toggle",
+                "text": {
+                  "en": "`a().toggleOnTrue(m_intake.intakeCommand())`",
+                  "tr": "`a().toggleOnTrue(m_intake.intakeCommand())`"
+                },
+                "next": "toggle-node"
+              }
+            ]
+          },
+          {
+            "id": "toggle-node",
+            "text": {
+              "en": "In a match the driver loses count after a defensive hit and is not sure whether the intake is running. The next press might turn it off instead of on. What do you do?",
+              "tr": "Maçta bir savunma çarpışmasından sonra sürücü sayıyı şaşırıyor ve intake'in çalışıp çalışmadığından emin değil. Bir sonraki basış onu açmak yerine kapatabilir. Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "keep",
+                "text": {
+                  "en": "Keep the toggle; the driver should remember.",
+                  "tr": "Toggle'ı tut; sürücü hatırlamalı."
+                },
+                "next": "toggle-fail"
+              },
+              {
+                "id": "switch",
+                "text": {
+                  "en": "Switch to one start button and one stop button.",
+                  "tr": "Bir başlatma tuşuna ve bir durdurma tuşuna geç."
+                },
+                "next": "two-buttons"
+              }
+            ]
+          },
+          {
+            "id": "two-buttons",
+            "outcome": "success",
+            "text": {
+              "en": "A always means \"intake on\" and B always means \"intake off\", whatever the current state. This is what the WPILib docs recommend: toggles force the driver to keep track of the robot's state, so two buttons are preferred.",
+              "tr": "A her zaman \"intake açık\", B her zaman \"intake kapalı\" anlamına gelir; o anki durum ne olursa olsun. WPILib belgelerinin önerdiği de bu: toggle'lar sürücüyü robotun durumunu takip etmeye zorlar, bu yüzden iki tuş tercih edilir."
+            }
+          },
+          {
+            "id": "toggle-fail",
+            "outcome": "failure",
+            "text": {
+              "en": "The driver presses A to start the intake, but it was already running, so the press turns it off and the game piece is missed. A toggle's effect depends on a state the driver has to remember, which is why the WPILib docs advise against toggles for driver controls.",
+              "tr": "Sürücü intake'i başlatmak için A'ya basıyor, ama intake zaten çalışıyordu; basış onu kapatıyor ve oyun parçası kaçıyor. Toggle'ın etkisi sürücünün hatırlaması gereken bir duruma bağlıdır; WPILib belgelerinin sürücü kontrollerinde toggle'ı önermemesinin nedeni bu."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "WPILib's binding docs advise against toggles for driver control: the driver has to track the robot's state. Two buttons, one to turn on and one to turn off, are preferred.",
+          "tr": "WPILib'in bağlantı belgeleri sürücü kontrolünde toggle'ı önermez: sürücü robotun durumunu takip etmek zorunda kalır. Biri açan, biri kapatan iki tuş tercih edilir."
+        }
+      }
+    }
+  ]
+}

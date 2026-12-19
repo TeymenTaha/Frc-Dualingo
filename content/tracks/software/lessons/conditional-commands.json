@@ -1,0 +1,278 @@
+{
+  "slug": "conditional-commands",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/command-compositions.html",
+      "title": "Command Compositions – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Commands.html",
+      "title": "Commands (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Command.html",
+      "title": "Command (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/ConditionalCommand.html",
+      "title": "ConditionalCommand (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/DeferredCommand.html",
+      "title": "DeferredCommand (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Robots often need to decide **which** command to run: shoot if a game piece is loaded, otherwise intake. WPILib 2026 has [[concept:conditional-command|conditional commands]] for this, and the key point is **when** the condition is checked:\n\n- `Commands.either(onTrue, onFalse, condition)`: checks `condition` when the command is **initialized** (each time it starts) and runs one of the two commands.\n- `Commands.select(map, selector)`: same idea with more than two choices; the selector returns a key of the map.\n- `command.onlyIf(condition)` / `command.unless(condition)`: run the command only if the condition is true / false when it starts. If the condition changes **while** it runs, the command is not stopped.\n\nLike every [[concept:command-group|composition]], these require all the subsystems of all their branches, even the branch that is not chosen.",
+        "tr": "Robotların çoğu zaman **hangi** command'ı çalıştıracağına karar vermesi gerekir: oyun parçası yüklüyse at, değilse topla. WPILib 2026'da bunun için [[concept:conditional-command|koşullu command'lar]] vardır ve asıl önemli nokta koşulun **ne zaman** kontrol edildiğidir:\n\n- `Commands.either(onTrue, onFalse, condition)`: `condition`'ı command **başlatılırken** (her başladığında) kontrol eder ve iki command'dan birini çalıştırır.\n- `Commands.select(map, selector)`: aynı fikir, ikiden fazla seçenekle; selector, map'teki bir anahtarı döndürür.\n- `command.onlyIf(condition)` / `command.unless(condition)`: command'ı yalnızca başlarken koşul true / false ise çalıştırır. Koşul command çalışırken değişirse command durdurulmaz.\n\nHer [[concept:command-group|composition]] gibi bunlar da tüm dallarının tüm subsystem'lerini gerektirir; seçilmeyen dalınkileri bile."
+      },
+      "code": "// WPILib 2026 – in RobotContainer\nm_driverController.a().onTrue(\n    Commands.either(\n        m_shooter.shootCommand(),\n        m_intake.intakeCommand(),\n        m_intake::hasGamePiece));\n\n// Three scoring levels chosen by the operator\nenum Level { LOW, MID, HIGH }\nprivate Level m_level = Level.LOW; // changed by operator buttons\n\nCommand score = Commands.select(\n    Map.of(\n        Level.LOW, m_arm.scoreLowCommand(),\n        Level.MID, m_arm.scoreMidCommand(),\n        Level.HIGH, m_arm.scoreHighCommand()),\n    () -> m_level);"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "ternary-output",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "A student wrote this binding. When the robot starts there is no game piece. The driver presses A (still no piece), then loads a game piece, then presses A again. What is printed?",
+          "tr": "Bir öğrenci bu bağlantıyı yazdı. Robot başladığında oyun parçası yok. Sürücü A'ya basıyor (hâlâ parça yok), sonra bir oyun parçası yüklüyor, sonra yine A'ya basıyor. Ekrana ne yazdırılır?"
+        },
+        "code": "private void configureBindings() {\n  m_driverController.a().onTrue(\n      m_intake.hasGamePiece()\n          ? Commands.print(\"shoot\")\n          : Commands.print(\"intake\"));\n}",
+        "options": [
+          {
+            "id": "twice-intake",
+            "output": "intake\nintake"
+          },
+          {
+            "id": "expected",
+            "output": "intake\nshoot",
+            "feedback": {
+              "en": "That is what `Commands.either` would do. The `? :` operator is plain Java: it runs once, inside `configureBindings()`.",
+              "tr": "Bunu `Commands.either` yapardı. `? :` operatörü düz Java'dır: `configureBindings()` içinde bir kez çalışır."
+            }
+          },
+          {
+            "id": "nothing",
+            "output": "(nothing)",
+            "feedback": {
+              "en": "A command is bound; it is just always the same one.",
+              "tr": "Bir command bağlanıyor; sadece hep aynı command."
+            }
+          },
+          {
+            "id": "once",
+            "output": "intake",
+            "feedback": {
+              "en": "`onTrue` schedules the bound command on every press, so it prints twice.",
+              "tr": "`onTrue`, bağlı command'ı her basışta zamanlar; iki kez yazdırır."
+            }
+          }
+        ],
+        "correct": "twice-intake",
+        "explanation": {
+          "en": "`configureBindings()` runs once at startup. At that moment `hasGamePiece()` is `false`, so the `? :` picks `print(\"intake\")` and that single command is bound to A forever. Both presses print \"intake\". `Commands.either(..., m_intake::hasGamePiece)` would check the condition on each press.",
+          "tr": "`configureBindings()` başlangıçta bir kez çalışır. O anda `hasGamePiece()` `false`'tur; `? :` `print(\"intake\")`'i seçer ve A'ya sonsuza kadar bu tek command bağlanır. İki basış da \"intake\" yazdırır. `Commands.either(..., m_intake::hasGamePiece)` koşulu her basışta kontrol ederdi."
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "only-if-running",
+        "type": "true-false",
+        "prompt": {
+          "en": "`m_shooter.feedCommand().onlyIf(m_shooter::isAtSpeed)` is running. If the flywheel slows down and `isAtSpeed()` becomes false, the feed command stops.",
+          "tr": "`m_shooter.feedCommand().onlyIf(m_shooter::isAtSpeed)` çalışıyor. Volan yavaşlar ve `isAtSpeed()` false olursa besleme command'ı durur."
+        },
+        "answer": false,
+        "explanation": {
+          "en": "False. `onlyIf` decides only when the command starts. The Javadoc says that if the command is already running and the condition changes to false, it will not stop. To stop on a condition while running, use `onlyWhile(condition)` or `until(condition)`.",
+          "tr": "Yanlış. `onlyIf` yalnızca command başlarken karar verir. Javadoc'a göre command zaten çalışıyorsa ve koşul false olursa command durmaz. Çalışırken bir koşulla durdurmak için `onlyWhile(condition)` ya da `until(condition)` kullan."
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Some commands cannot be built in advance because they depend on a value known only when the button is pressed, for example \"drive the distance the camera measures right now\". If you write `m_drive.driveDistanceCommand(m_vision.getDistanceMeters())` in `configureBindings()`, the distance is measured **once, at startup**, and every press drives that same old distance.\n\nA [[concept:deferred-command|deferred command]] solves this. `Commands.defer(supplier, requirements)` calls the supplier (a lambda that **builds** a command) each time it is initialized and runs the new command. Two rules from the Javadoc:\n\n- The supplier must return a **new** command on every call.\n- The requirements are given as a `Set`, for example `Set.of(m_drive)`, because the scheduler needs them before the command is built.\n\nIf you only need to pick between commands that already exist, `either` or `select` is the better choice; the Javadoc recommends `select` for choosing among a preallocated set.",
+        "tr": "Bazı command'lar önceden kurulamaz, çünkü yalnızca tuşa basıldığı anda bilinen bir değere bağlıdır; örneğin \"kameranın şu an ölçtüğü mesafeyi sür\". `configureBindings()` içinde `m_drive.driveDistanceCommand(m_vision.getDistanceMeters())` yazarsan mesafe **bir kez, başlangıçta** ölçülür ve her basış o aynı eski mesafeyi sürer.\n\nBunu bir [[concept:deferred-command|deferred command]] çözer. `Commands.defer(supplier, requirements)`, her başlatıldığında supplier'ı (command **kuran** bir lambda) çağırır ve yeni command'ı çalıştırır. Javadoc'tan iki kural:\n\n- Supplier her çağrıda **yeni** bir command döndürmelidir.\n- Gereksinimler bir `Set` olarak verilir, örneğin `Set.of(m_drive)`; çünkü scheduler'ın onlara command kurulmadan önce ihtiyacı vardır.\n\nYalnızca zaten var olan command'lar arasında seçim yapman gerekiyorsa `either` ya da `select` daha iyi bir seçimdir; Javadoc önceden kurulmuş bir küme arasından seçim için `select`'i önerir."
+      },
+      "code": "// WPILib 2026. driveDistanceCommand(double meters) and getDistanceMeters()\n// are the team's own methods.\nm_driverController.b().onTrue(\n    Commands.defer(\n        () -> m_drive.driveDistanceCommand(m_vision.getDistanceMeters()),\n        Set.of(m_drive)));"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "conditional-match",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each situation to the WPILib 2026 tool that fits it best.",
+          "tr": "Her durumu en uygun WPILib 2026 aracıyla eşleştir."
+        },
+        "explanation": {
+          "en": "`either` picks between two prebuilt commands, `select` among many by key, `unless` skips a command when a condition holds at start, `defer` builds a fresh command from current values, and `until` ends a running command when a condition becomes true.",
+          "tr": "`either` önceden kurulmuş iki command arasında, `select` anahtara göre birçoğu arasında seçer; `unless` başlarken bir koşul sağlanıyorsa command'ı atlar; `defer` güncel değerlerden yeni bir command kurar; `until` ise bir koşul true olunca çalışan command'ı bitirir."
+        },
+        "pairs": [
+          {
+            "id": "either",
+            "left": {
+              "en": "Shoot if a piece is loaded, otherwise intake",
+              "tr": "Parça yüklüyse at, değilse topla"
+            },
+            "right": {
+              "en": "`Commands.either`",
+              "tr": "`Commands.either`"
+            }
+          },
+          {
+            "id": "select",
+            "left": {
+              "en": "Score at the LOW, MID or HIGH level chosen by the operator",
+              "tr": "Operatörün seçtiği LOW, MID ya da HIGH seviyede skor yap"
+            },
+            "right": {
+              "en": "`Commands.select`",
+              "tr": "`Commands.select`"
+            }
+          },
+          {
+            "id": "unless",
+            "left": {
+              "en": "Do not start the arm move if the elevator is not homed",
+              "tr": "Asansör sıfırlanmamışsa kol hareketini başlatma"
+            },
+            "right": {
+              "en": "`.unless(...)`",
+              "tr": "`.unless(...)`"
+            }
+          },
+          {
+            "id": "defer",
+            "left": {
+              "en": "Drive the distance the camera measures at the moment of the press",
+              "tr": "Basış anında kameranın ölçtüğü mesafeyi sür"
+            },
+            "right": {
+              "en": "`Commands.defer`",
+              "tr": "`Commands.defer`"
+            }
+          },
+          {
+            "id": "until",
+            "left": {
+              "en": "Stop the intake while it runs, as soon as a piece is detected",
+              "tr": "Intake çalışırken, parça algılanır algılanmaz durdur"
+            },
+            "right": {
+              "en": "`.until(...)`",
+              "tr": "`.until(...)`"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "defer-complete",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Pressing B should turn the robot to the angle the camera reports **at the moment of the press**. `turnToAngleCommand(double degrees)` is the team's drivetrain factory and `getTargetAngleDegrees()` is their vision method. Complete the code (WPILib 2026).",
+          "tr": "B'ye basınca robot, kameranın **basış anında** bildirdiği açıya dönsün. `turnToAngleCommand(double degrees)` takımın sürüş sistemi factory metodu, `getTargetAngleDegrees()` ise görüntü işleme metodu. Kodu tamamla (WPILib 2026)."
+        },
+        "code": "m_driverController.b().onTrue(\n    Commands.{{factory}}(\n        () -> m_drive.turnToAngleCommand(m_vision.getTargetAngleDegrees()),\n        {{reqs}}));",
+        "bank": [
+          "defer",
+          "either",
+          "deferredProxy",
+          "runOnce",
+          "Set.of(m_drive)",
+          "Set.of()",
+          "m_drive"
+        ],
+        "blanks": {
+          "factory": [
+            "defer"
+          ],
+          "reqs": [
+            "Set.of(m_drive)"
+          ]
+        },
+        "hint": {
+          "en": "The supplier builds the command; the second argument tells the scheduler what that command will use.",
+          "tr": "Supplier command'ı kurar; ikinci argüman scheduler'a o command'ın neyi kullanacağını söyler."
+        },
+        "explanation": {
+          "en": "`Commands.defer(supplier, Set<Subsystem> requirements)` builds a new turn command with the current angle every time it starts. The requirements must be a `Set` that contains the drivetrain: `Set.of()` would declare no requirement, so the drivetrain's default command would keep driving at the same time. `deferredProxy` takes only the supplier, and `either` needs two commands and a condition.",
+          "tr": "`Commands.defer(supplier, Set<Subsystem> requirements)`, her başladığında güncel açıyla yeni bir dönme command'ı kurar. Gereksinimler sürüş sistemini içeren bir `Set` olmalı: `Set.of()` hiç gereksinim bildirmez ve sürüş sisteminin default command'ı aynı anda sürmeye devam ederdi. `deferredProxy` yalnızca supplier alır; `either` ise iki command ve bir koşul ister."
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "evaluated-once",
+        "type": "error-detection",
+        "prompt": {
+          "en": "B is supposed to drive the robot up to the target using the camera's distance, but the robot always drives the same distance, even when the target is much closer. Find the faulty line.",
+          "tr": "B'nin, kameranın ölçtüğü mesafeyi kullanarak robotu hedefe sürmesi gerekiyor; ama hedef çok daha yakın olsa bile robot hep aynı mesafeyi gidiyor. Hatalı satırı bul."
+        },
+        "code": "private void configureBindings() {\n  m_drive.setDefaultCommand(m_drive.arcadeDriveCommand(\n      () -> -m_driverController.getLeftY(),\n      () -> -m_driverController.getRightX()));\n\n  m_driverController.a().onTrue(Commands.either(\n      m_shooter.shootCommand(), m_intake.intakeCommand(), m_intake::hasGamePiece));\n\n  m_driverController.b().onTrue(m_drive.driveDistanceCommand(m_vision.getDistanceMeters()));\n}",
+        "errorLines": [
+          9
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "once",
+              "text": {
+                "en": "`getDistanceMeters()` is called once, when `configureBindings()` runs at startup; the command is built with that value.",
+                "tr": "`getDistanceMeters()`, başlangıçta `configureBindings()` çalışırken bir kez çağrılır; command o değerle kurulur."
+              }
+            },
+            {
+              "id": "while",
+              "text": {
+                "en": "It should use `whileTrue` instead of `onTrue`.",
+                "tr": "`onTrue` yerine `whileTrue` kullanılmalı."
+              },
+              "feedback": {
+                "en": "Holding the button would not change the distance either: the command was built with a fixed number.",
+                "tr": "Tuşu basılı tutmak da mesafeyi değiştirmez: command sabit bir sayıyla kurulmuş."
+              }
+            },
+            {
+              "id": "either",
+              "text": {
+                "en": "`Commands.either` on line 6 evaluates `hasGamePiece` only once.",
+                "tr": "6. satırdaki `Commands.either`, `hasGamePiece`'i yalnızca bir kez değerlendirir."
+              },
+              "feedback": {
+                "en": "`either` checks its condition every time it is initialized. That line is correct.",
+                "tr": "`either` koşulunu her başlatıldığında kontrol eder. O satır doğru."
+              }
+            }
+          ],
+          "correct": "once"
+        },
+        "explanation": {
+          "en": "Java evaluates the argument `m_vision.getDistanceMeters()` immediately, when the binding is made at startup, so the command always drives that first distance. Wrap the construction in `Commands.defer(() -> m_drive.driveDistanceCommand(m_vision.getDistanceMeters()), Set.of(m_drive))` so it is built from a fresh measurement on each press. The `either` on line 6 is fine, because `m_intake::hasGamePiece` is a method reference that is called each time the command starts.",
+          "tr": "Java, `m_vision.getDistanceMeters()` argümanını hemen, bağlantı başlangıçta yapılırken değerlendirir; bu yüzden command hep o ilk mesafeyi sürer. Kurulumu `Commands.defer(() -> m_drive.driveDistanceCommand(m_vision.getDistanceMeters()), Set.of(m_drive))` ile sar; böylece her basışta taze bir ölçümle kurulur. 6. satırdaki `either` doğru, çünkü `m_intake::hasGamePiece` command her başladığında çağrılan bir method reference'tır."
+        }
+      }
+    }
+  ]
+}

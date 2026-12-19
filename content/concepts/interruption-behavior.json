@@ -1,0 +1,54 @@
+{
+  "slug": "interruption-behavior",
+  "track": "software",
+  "title": {
+    "en": "Interruption Behavior",
+    "tr": "Kesilme Davranışı"
+  },
+  "summary": {
+    "en": "A property of a command that decides who wins a requirement conflict: the running command or the incoming one.",
+    "tr": "Bir gereksinim çakışmasını kimin kazanacağını belirleyen command özelliği: çalışan command mı, gelen mi."
+  },
+  "detail": {
+    "en": "`Command.InterruptionBehavior` has two values in WPILib 2026:\n\n- `kCancelSelf` (default): the running command ends with `end(true)` and the incoming command is scheduled.\n- `kCancelIncoming`: the running command continues and the incoming command is not scheduled.\n\nSet it with `withInterruptBehavior(...)` or by overriding `getInterruptionBehavior()`. It only affects requirement conflicts: `cancel()` ends a command regardless. A composition is `kCancelIncoming` only if all its members are.",
+    "tr": "WPILib 2026'da `Command.InterruptionBehavior` iki değer alır:\n\n- `kCancelSelf` (varsayılan): çalışan command `end(true)` ile biter ve gelen command zamanlanır.\n- `kCancelIncoming`: çalışan command devam eder ve gelen command zamanlanmaz.\n\n`withInterruptBehavior(...)` ile ya da `getInterruptionBehavior()` metodunu override ederek ayarlanır. Yalnızca gereksinim çakışmalarını etkiler: `cancel()` command'ı her durumda bitirir. Bir composition, ancak tüm üyeleri `kCancelIncoming` ise `kCancelIncoming` olur."
+  },
+  "usage": {
+    "en": "Use `kCancelIncoming` for actions that must not stop halfway, such as a climb. Keep the default for most commands so the driver can always take over.",
+    "tr": "Tırmanma gibi yarıda durmaması gereken eylemler için `kCancelIncoming` kullan. Sürücünün her zaman kontrolü alabilmesi için command'ların çoğunda varsayılanı koru."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A climb that other climber commands cannot interrupt.",
+        "tr": "Diğer tırmanıcı command'larının kesemeyeceği bir tırmanma."
+      },
+      "code": "m_climber.climbCommand()\n    .withInterruptBehavior(Command.InterruptionBehavior.kCancelIncoming);"
+    }
+  ],
+  "related": [
+    "command-interruption",
+    "command-requirements",
+    "command"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/commands.html",
+      "title": "Commands – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Command.InterruptionBehavior.html",
+      "title": "Command.InterruptionBehavior (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Command.html",
+      "title": "Command (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

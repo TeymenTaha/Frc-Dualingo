@@ -1,0 +1,418 @@
+{
+  "slug": "subsystem-design",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/subsystems.html",
+      "title": "Subsystems – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/organizing-command-based.html",
+      "title": "Organizing Command-Based Robot Projects – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/rapidreactcommandbot/subsystems/Storage.java",
+      "title": "RapidReactCommandBot example – Storage.java (allwpilib)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/examples/rapidreactcommandbot/RapidReactCommandBot.java",
+      "title": "RapidReactCommandBot example – RapidReactCommandBot.java (allwpilib)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Subsystem.html",
+      "title": "Subsystem (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/button/Trigger.html",
+      "title": "Trigger (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/Command.html",
+      "title": "Command (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "You already write subsystems with `private` hardware. [[concept:subsystem-encapsulation|Subsystem encapsulation]] takes the idea further: decide what the **rest of the code** is allowed to see. In WPILib 2026 a well-encapsulated subsystem offers two kinds of public members:\n\n- **Command factories** that say what the mechanism can do: `intakeCommand()`, `retractCommand()`. They use the subsystem's own `run`, `runOnce` or `startEnd`, so the [[concept:command-requirements|requirement]] is always correct.\n- **State**: what the mechanism knows, as a `boolean` method or a public `Trigger` field, such as `hasGamePiece`.\n\nMotor controllers and sensors never leave the class. WPILib's docs give two reasons: outside code cannot put the hardware into an unexpected state, and you can change how the subsystem works inside (a new motor, a different sensor) without touching any other file.",
+        "tr": "Subsystem'leri zaten `private` donanımla yazıyorsun. [[concept:subsystem-encapsulation|Subsystem kapsüllemesi]] bu fikri bir adım ileri taşır: kodun **geri kalanının** neyi görebileceğine karar verirsin. WPILib 2026'da iyi kapsüllenmiş bir subsystem iki tür public üye sunar:\n\n- Mekanizmanın ne yapabildiğini söyleyen **command factory'leri**: `intakeCommand()`, `retractCommand()`. Bunlar subsystem'in kendi `run`, `runOnce` ya da `startEnd` metotlarını kullanır; böylece [[concept:command-requirements|gereksinim]] her zaman doğru olur.\n- **Durum**: mekanizmanın bildikleri; bir `boolean` metot ya da `hasGamePiece` gibi public bir `Trigger` alanı olarak.\n\nMotor kontrolcüleri ve sensörler sınıfın dışına hiç çıkmaz. WPILib belgeleri iki neden verir: dışarıdaki kod donanımı beklenmedik bir duruma sokamaz ve subsystem'in içini (yeni bir motor, farklı bir sensör) başka hiçbir dosyaya dokunmadan değiştirebilirsin."
+      },
+      "code": "// WPILib 2026 – pattern from WPILib's RapidReactCommandBot example\npublic class Storage extends SubsystemBase {\n  private final PWMSparkMax m_motor = new PWMSparkMax(2);\n  private final DigitalInput m_ballSensor = new DigitalInput(3);\n\n  /** State: whether the storage holds a game piece. */\n  public final Trigger hasCargo = new Trigger(m_ballSensor::get);\n\n  /** Command factory: runs the storage motor until interrupted. */\n  public Command runCommand() {\n    return run(() -> m_motor.set(1));\n  }\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "best-public-api",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which public API for the `Intake` subsystem follows WPILib's encapsulation advice best?",
+          "tr": "`Intake` subsystem'i için hangi public API, WPILib'in kapsülleme önerisine en iyi uyar?"
+        },
+        "options": [
+          {
+            "id": "factories",
+            "text": {
+              "en": "`intakeCommand()`, `ejectCommand()` and `public final Trigger hasGamePiece`",
+              "tr": "`intakeCommand()`, `ejectCommand()` ve `public final Trigger hasGamePiece`"
+            }
+          },
+          {
+            "id": "getter",
+            "text": {
+              "en": "`getRollerMotor()` and `getPieceSensor()`, so commands can use the hardware directly",
+              "tr": "`getRollerMotor()` ve `getPieceSensor()`; böylece command'lar donanımı doğrudan kullanabilir"
+            },
+            "feedback": {
+              "en": "Returning the hardware lets any code drive the motor without requiring the subsystem, which breaks the one-command-per-subsystem guarantee.",
+              "tr": "Donanımı döndürmek, herhangi bir kodun subsystem'i gerektirmeden motoru sürmesine izin verir; bu, her subsystem'de tek command garantisini bozar."
+            }
+          },
+          {
+            "id": "public-field",
+            "text": {
+              "en": "`public PWMSparkMax roller` so that `RobotContainer` can set the speed",
+              "tr": "`RobotContainer` hızı ayarlayabilsin diye `public PWMSparkMax roller`"
+            },
+            "feedback": {
+              "en": "A public motor field is the least encapsulated option: anything can change the output at any time.",
+              "tr": "Public bir motor alanı en az kapsüllenmiş seçenektir: her şey çıkışı her an değiştirebilir."
+            }
+          },
+          {
+            "id": "controller",
+            "text": {
+              "en": "A constructor that takes the driver's controller and reads its buttons inside `periodic()`",
+              "tr": "Sürücünün kumandasını alan ve tuşlarını `periodic()` içinde okuyan bir constructor"
+            },
+            "feedback": {
+              "en": "Button mapping belongs in `RobotContainer`; a subsystem should not know which button controls it.",
+              "tr": "Tuş eşlemesi `RobotContainer`'a aittir; bir subsystem onu hangi tuşun kontrol ettiğini bilmemeli."
+            }
+          }
+        ],
+        "correct": [
+          "factories"
+        ],
+        "explanation": {
+          "en": "Command factories describe what the intake can do and require it automatically; a `Trigger` exposes what it knows. The motor and sensor stay private, so every use of the hardware goes through a command that the scheduler controls.",
+          "tr": "Command factory'leri intake'in ne yapabildiğini anlatır ve onu otomatik olarak gerektirir; bir `Trigger` da bildiklerini dışarı açar. Motor ve sensör private kalır; böylece donanımın her kullanımı scheduler'ın kontrol ettiği bir command'dan geçer."
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "intake-api-complete",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Complete the intake subsystem (WPILib 2026). Assume the sensor's `get()` returns `true` while a game piece is present. The roller should run at 0.6 while the command runs and stop when it ends.",
+          "tr": "Intake subsystem'ini tamamla (WPILib 2026). Sensörün `get()` metodunun oyun parçası varken `true` döndürdüğünü varsay. Silindir command çalışırken 0,6'da dönsün ve command bitince dursun."
+        },
+        "code": "public class Intake extends SubsystemBase {\n  {{access}} final PWMSparkMax m_roller = new PWMSparkMax(1);\n  private final DigitalInput m_pieceSensor = new DigitalInput(2);\n\n  public final {{type}} hasGamePiece = new {{type2}}(m_pieceSensor::get);\n\n  public Command intakeCommand() {\n    return {{factory}}(() -> m_roller.set(0.6), () -> m_roller.set(0.0));\n  }\n}",
+        "bank": [
+          "private",
+          "public",
+          "Trigger",
+          "boolean",
+          "DigitalInput",
+          "startEnd",
+          "runOnce",
+          "Commands.startEnd"
+        ],
+        "blanks": {
+          "access": [
+            "private"
+          ],
+          "type": [
+            "Trigger"
+          ],
+          "type2": [
+            "Trigger"
+          ],
+          "factory": [
+            "startEnd"
+          ]
+        },
+        "hint": {
+          "en": "Which factory runs one action when the command starts and another when it ends, and requires this subsystem?",
+          "tr": "Hangi factory, command başlarken bir eylem, biterken başka bir eylem çalıştırır ve bu subsystem'i gerektirir?"
+        },
+        "explanation": {
+          "en": "The motor is `private`, so only the intake's own commands can drive it. `hasGamePiece` is a `Trigger` built from the sensor, so `RobotContainer` can bind to it or combine it. The subsystem's own `startEnd` sets 0.6 at the start, 0.0 at the end, and requires the intake automatically. `Commands.startEnd` with only two actions would have **no** requirement.",
+          "tr": "Motor `private`; yani onu yalnızca intake'in kendi command'ları sürebilir. `hasGamePiece`, sensörden kurulmuş bir `Trigger`; böylece `RobotContainer` ona bağlantı yapabilir ya da onu birleştirebilir. Subsystem'in kendi `startEnd` metodu başlangıçta 0,6, bitişte 0,0 ayarlar ve intake'i otomatik gerektirir. Yalnızca iki eylemle çağrılan `Commands.startEnd`'in **hiç** gereksinimi olmazdı."
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "How big should a subsystem be? WPILib describes a subsystem as hardware that **operates together as a unit**. A useful rule: one subsystem per mechanism that can move independently.\n\n- Two motors that always drive the same elevator belong in **one** subsystem.\n- An intake and a shooter that can run at the same time belong in **two**. If they were one subsystem, a shooter spin-up command and an intake command would require the same subsystem and interrupt each other.\n\nCommands that coordinate several mechanisms are built **outside** the subsystems. The WPILib docs warn against passing one subsystem into another subsystem's factory methods, because it can cause race conditions and circular dependencies. Instead:\n\n- compose the subsystems' own factories in [[concept:robot-container|RobotContainer]] or in a separate class of static factory methods (the docs call theirs `AutoRoutines`);\n- connect subsystems through their triggers, like WPILib's example robot: `m_storage.hasCargo.onTrue(m_intake.retractCommand())`.",
+        "tr": "Bir subsystem ne kadar büyük olmalı? WPILib subsystem'i **bir birim olarak birlikte çalışan** donanım olarak tanımlar. Kullanışlı bir kural: bağımsız hareket edebilen her mekanizma için bir subsystem.\n\n- Hep aynı asansörü süren iki motor **tek** bir subsystem'e aittir.\n- Aynı anda çalışabilen bir intake ile bir shooter **iki** ayrı subsystem'e aittir. Tek subsystem olsalardı, shooter'ı hızlandıran command ile intake command'ı aynı subsystem'i gerektirir ve birbirini keserdi.\n\nBirden fazla mekanizmayı koordine eden command'lar subsystem'lerin **dışında** kurulur. WPILib belgeleri bir subsystem'i başka bir subsystem'in factory metotlarına geçirmeye karşı uyarır; çünkü bu, race condition'lara ve döngüsel bağımlılıklara yol açabilir. Bunun yerine:\n\n- subsystem'lerin kendi factory'lerini [[concept:robot-container|RobotContainer]] içinde ya da static factory metotlarından oluşan ayrı bir sınıfta birleştir (belgelerdeki örneğin adı `AutoRoutines`);\n- subsystem'leri trigger'ları üzerinden bağla; WPILib'in örnek robotundaki gibi: `m_storage.hasCargo.onTrue(m_intake.retractCommand())`."
+      },
+      "code": "// WPILib 2026 – a multi-subsystem command, built outside both subsystems\npublic final class AutoRoutines {\n  private AutoRoutines() {}\n\n  public static Command driveAndIntake(Drive drive, Intake intake) {\n    return Commands.deadline(\n        drive.driveDistanceCommand(2.0),\n        intake.intakeCommand());\n  }\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "one-big-subsystem",
+        "type": "true-false",
+        "prompt": {
+          "en": "A team puts the intake roller and the shooter flywheel in one `Superstructure` subsystem. With `superstructure.intakeCommand()` and `superstructure.spinUpCommand()` (both built with the subsystem's own factories), they can intake while the flywheel spins up.",
+          "tr": "Bir takım intake silindirini ve shooter volanını tek bir `Superstructure` subsystem'ine koyuyor. `superstructure.intakeCommand()` ve `superstructure.spinUpCommand()` ile (ikisi de subsystem'in kendi factory'leriyle kurulmuş) volan hızlanırken parça toplayabilirler."
+        },
+        "answer": false,
+        "explanation": {
+          "en": "False. Both commands require the same `Superstructure` subsystem, so scheduling one interrupts the other: only one of them can run at a time. Split independent mechanisms into separate subsystems, or the team has to write a combined command for every mix of actions.",
+          "tr": "Yanlış. İki command da aynı `Superstructure` subsystem'ini gerektirir; birini zamanlamak diğerini keser: aynı anda yalnızca biri çalışabilir. Bağımsız mekanizmaları ayrı subsystem'lere böl; yoksa takım her eylem karışımı için birleşik bir command yazmak zorunda kalır."
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "where-it-lives",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each piece of robot code to where it belongs in a WPILib 2026 command-based project.",
+          "tr": "Her robot kodu parçasını, WPILib 2026 command-based projesinde ait olduğu yerle eşleştir."
+        },
+        "explanation": {
+          "en": "Hardware stays private in its subsystem; single-subsystem commands are instance factories of that subsystem; multi-subsystem commands are composed outside (RobotContainer or a factory class); button mappings live in `configureBindings()`; and what a mechanism knows is exposed as a boolean method or `Trigger`.",
+          "tr": "Donanım kendi subsystem'inde private kalır; tek subsystem'lik command'lar o subsystem'in instance factory'leridir; çok subsystem'lik command'lar dışarıda (RobotContainer ya da bir factory sınıfında) birleştirilir; tuş eşlemeleri `configureBindings()` içindedir; bir mekanizmanın bildikleri de bir boolean metot ya da `Trigger` olarak dışarı açılır."
+        },
+        "pairs": [
+          {
+            "id": "hardware",
+            "left": {
+              "en": "The roller motor controller object",
+              "tr": "Silindir motor kontrolcüsü nesnesi"
+            },
+            "right": {
+              "en": "A `private final` field of the subsystem",
+              "tr": "Subsystem'in `private final` alanı"
+            }
+          },
+          {
+            "id": "single",
+            "left": {
+              "en": "A command that only runs the intake",
+              "tr": "Yalnızca intake'i çalıştıran bir command"
+            },
+            "right": {
+              "en": "An instance factory method in `Intake`",
+              "tr": "`Intake` içinde bir instance factory metodu"
+            }
+          },
+          {
+            "id": "multi",
+            "left": {
+              "en": "Drive 2 m while intaking",
+              "tr": "2 m sürerken parça topla"
+            },
+            "right": {
+              "en": "A composition in `RobotContainer` or a static factory class",
+              "tr": "`RobotContainer` içinde ya da static bir factory sınıfında bir composition"
+            }
+          },
+          {
+            "id": "bindings",
+            "left": {
+              "en": "\"A runs the intake\"",
+              "tr": "\"A, intake'i çalıştırır\""
+            },
+            "right": {
+              "en": "`configureBindings()` in `RobotContainer`",
+              "tr": "`RobotContainer` içindeki `configureBindings()`"
+            }
+          },
+          {
+            "id": "state",
+            "left": {
+              "en": "\"Is a game piece loaded?\"",
+              "tr": "\"Oyun parçası yüklü mü?\""
+            },
+            "right": {
+              "en": "A public `Trigger` or `boolean` method of the subsystem",
+              "tr": "Subsystem'in public bir `Trigger` alanı ya da `boolean` metodu"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "reach-into-hardware",
+        "type": "error-detection",
+        "prompt": {
+          "en": "When the driver uses this command, the feeder sometimes jitters between two speeds. The `Shooter` subsystem owns the feeder and has its own feeder commands. Find the faulty line.",
+          "tr": "Sürücü bu command'ı kullandığında besleyici bazen iki hız arasında titriyor. Besleyici `Shooter` subsystem'ine ait ve kendi besleme command'ları var. Hatalı satırı bul."
+        },
+        "code": "public class Intake extends SubsystemBase {\n  private final PWMSparkMax m_roller = new PWMSparkMax(1);\n\n  public Command intakeAndFeedCommand(Shooter shooter) {\n    return run(() -> {\n      m_roller.set(0.6);\n      shooter.getFeederMotor().set(0.4);\n    });\n  }\n}",
+        "errorLines": [
+          7
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "no-req",
+              "text": {
+                "en": "The command drives the shooter's hardware but requires only the intake, so a shooter command can drive the same feeder at the same time.",
+                "tr": "Command, shooter'ın donanımını sürüyor ama yalnızca intake'i gerektiriyor; böylece bir shooter command'ı aynı besleyiciyi aynı anda sürebilir."
+              }
+            },
+            {
+              "id": "run",
+              "text": {
+                "en": "`run` should be `runOnce`.",
+                "tr": "`run`, `runOnce` olmalı."
+              },
+              "feedback": {
+                "en": "With `runOnce` the speeds would be set once, but the shooter's commands could still drive the feeder at the same time.",
+                "tr": "`runOnce` ile hızlar bir kez ayarlanırdı, ama shooter'ın command'ları besleyiciyi yine aynı anda sürebilirdi."
+              }
+            },
+            {
+              "id": "roller",
+              "text": {
+                "en": "`m_roller.set(0.6)` should be inside `periodic()`.",
+                "tr": "`m_roller.set(0.6)`, `periodic()` içinde olmalı."
+              },
+              "feedback": {
+                "en": "Setting outputs in a command is correct; `periodic()` would run it all the time and fight every command.",
+                "tr": "Çıkışları bir command'da ayarlamak doğru; `periodic()` bunu sürekli çalıştırır ve her command'la çekişirdi."
+              }
+            }
+          ],
+          "correct": "no-req"
+        },
+        "explanation": {
+          "en": "`run(...)` requires only `this` (the intake). Line 7 reaches into the shooter's motor, so the scheduler does not know the shooter is in use and lets a shooter command drive the feeder at the same time: two outputs fight. Keep the feeder private in `Shooter`, give it a `feedCommand()`, and compose `m_intake.intakeCommand().alongWith(m_shooter.feedCommand())` in `RobotContainer`.",
+          "tr": "`run(...)` yalnızca `this`'i (intake'i) gerektirir. 7. satır shooter'ın motoruna uzanıyor; scheduler shooter'ın kullanımda olduğunu bilmez ve bir shooter command'ının besleyiciyi aynı anda sürmesine izin verir: iki çıkış çekişir. Besleyiciyi `Shooter` içinde private tut, ona bir `feedCommand()` ver ve `RobotContainer` içinde `m_intake.intakeCommand().alongWith(m_shooter.feedCommand())` olarak birleştir."
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "feed-when-ready",
+        "type": "scenario",
+        "prompt": {
+          "en": "The feeder (its own subsystem) should push the game piece into the shooter only while the driver holds the right trigger **and** the flywheel is at its target speed. The shooter's velocity comes from its motor's encoder.",
+          "tr": "Besleyici (kendi subsystem'i var) oyun parçasını shooter'a yalnızca sürücü sağ tetiği basılı tutarken **ve** volan hedef hızındayken itsin. Shooter'ın hızı motorunun encoder'ından geliyor."
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "Where do you put the \"at target speed\" check?",
+              "tr": "\"Hedef hızda\" kontrolünü nereye koyarsın?"
+            },
+            "choices": [
+              {
+                "id": "trigger",
+                "text": {
+                  "en": "In `Shooter`, as `public final Trigger atSpeed`, built from its private encoder reading",
+                  "tr": "`Shooter` içinde, private encoder okumasından kurulan `public final Trigger atSpeed` olarak"
+                },
+                "next": "bind"
+              },
+              {
+                "id": "public-motor",
+                "text": {
+                  "en": "Make the shooter motor public so `RobotContainer` can read its velocity",
+                  "tr": "`RobotContainer` hızını okuyabilsin diye shooter motorunu public yap"
+                },
+                "next": "public-fail"
+              },
+              {
+                "id": "feeder-takes-shooter",
+                "text": {
+                  "en": "Pass the `Shooter` into `Feeder`'s factory so the feeder checks the speed itself",
+                  "tr": "Besleyici hızı kendisi kontrol etsin diye `Shooter`'ı `Feeder`'ın factory metoduna geçir"
+                },
+                "next": "coupled-fail"
+              }
+            ]
+          },
+          {
+            "id": "bind",
+            "text": {
+              "en": "Now write the binding in `RobotContainer`.",
+              "tr": "Şimdi bağlantıyı `RobotContainer` içinde yaz."
+            },
+            "choices": [
+              {
+                "id": "and",
+                "text": {
+                  "en": "`m_driverController.rightTrigger().and(m_shooter.atSpeed).whileTrue(m_feeder.feedCommand())`",
+                  "tr": "`m_driverController.rightTrigger().and(m_shooter.atSpeed).whileTrue(m_feeder.feedCommand())`"
+                },
+                "next": "success"
+              },
+              {
+                "id": "only-if",
+                "text": {
+                  "en": "`m_driverController.rightTrigger().whileTrue(m_feeder.feedCommand().onlyIf(m_shooter.atSpeed))`",
+                  "tr": "`m_driverController.rightTrigger().whileTrue(m_feeder.feedCommand().onlyIf(m_shooter.atSpeed))`"
+                },
+                "next": "onlyif-fail"
+              }
+            ]
+          },
+          {
+            "id": "success",
+            "outcome": "success",
+            "text": {
+              "en": "The composed trigger is checked every loop: feeding starts when both conditions are true and is cancelled as soon as either becomes false, for example if the flywheel drops below speed. The shooter's hardware stays private, and the two subsystems only meet in `RobotContainer`.",
+              "tr": "Birleşik trigger her döngüde kontrol edilir: iki koşul da true olunca besleme başlar ve biri false olur olmaz iptal edilir; örneğin volan hızın altına düşerse. Shooter'ın donanımı private kalır ve iki subsystem yalnızca `RobotContainer`'da buluşur."
+            }
+          },
+          {
+            "id": "onlyif-fail",
+            "outcome": "failure",
+            "text": {
+              "en": "`onlyIf` checks only when the command starts. If the driver pulls the trigger while the flywheel is still slow, the feed command is skipped and does not start later when it reaches speed (the trigger is already held). If it slows down during feeding, feeding does not stop either.",
+              "tr": "`onlyIf` yalnızca command başlarken kontrol eder. Sürücü volan henüz yavaşken tetiği çekerse besleme command'ı atlanır ve volan hıza ulaştığında da başlamaz (tetik zaten basılı). Besleme sırasında volan yavaşlarsa besleme de durmaz."
+            }
+          },
+          {
+            "id": "public-fail",
+            "outcome": "failure",
+            "text": {
+              "en": "Once the motor is public, any code can also **set** it without requiring the shooter, and changing the motor type later breaks `RobotContainer`. WPILib's subsystem docs recommend keeping hardware private and exposing higher-level methods instead.",
+              "tr": "Motor public olunca herhangi bir kod onu shooter'ı gerektirmeden **ayarlayabilir** de; ileride motor tipini değiştirmek `RobotContainer`'ı bozar. WPILib'in subsystem belgeleri donanımı private tutmayı ve bunun yerine daha üst düzey metotlar sunmayı önerir."
+            }
+          },
+          {
+            "id": "coupled-fail",
+            "outcome": "failure",
+            "text": {
+              "en": "Now `Feeder` depends on `Shooter`. WPILib's docs warn against passing other subsystems into instance factory methods, because it can lead to race conditions and circular dependencies. Combine them in `RobotContainer` instead.",
+              "tr": "Artık `Feeder`, `Shooter`'a bağımlı. WPILib belgeleri instance factory metotlarına başka subsystem'ler geçirmeye karşı uyarır; çünkü bu, race condition'lara ve döngüsel bağımlılıklara yol açabilir. Bunun yerine onları `RobotContainer`'da birleştir."
+            }
+          }
+        ],
+        "explanation": {
+          "en": "Expose state from the subsystem that owns the sensor (a `Trigger`), keep its hardware private, and combine conditions in `RobotContainer` with `and`, so the scheduler re-checks them every loop.",
+          "tr": "Durumu, sensörün sahibi olan subsystem'den (bir `Trigger` olarak) dışarı aç, donanımını private tut ve koşulları `RobotContainer`'da `and` ile birleştir; böylece scheduler onları her döngüde yeniden kontrol eder."
+        }
+      }
+    }
+  ]
+}
