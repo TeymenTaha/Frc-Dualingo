@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 280" width="800" height="280" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="800" height="280" fill="#ffffff"/>
+  <text x="400" y="30" font-size="18" font-weight="bold" fill="#1f2937" text-anchor="middle">$20,000 − $12,000 = $8,000</text>
+  <rect x="150" y="60" width="195" height="62" fill="#fecaca" stroke="#475569" stroke-width="2"/>
+  <text x="247.5" y="78" font-size="13" font-weight="bold" fill="#111827" text-anchor="middle">Registration</text>
+  <text x="247.5" y="94" font-size="12" fill="#374151" text-anchor="middle">Kayıt</text>
+  <text x="247.5" y="112" font-size="13" fill="#111827" text-anchor="middle">6,500</text>
+  <rect x="345" y="60" width="150" height="62" fill="#fed7aa" stroke="#475569" stroke-width="2"/>
+  <text x="420" y="78" font-size="13" font-weight="bold" fill="#111827" text-anchor="middle">Parts</text>
+  <text x="420" y="94" font-size="12" fill="#374151" text-anchor="middle">Parçalar</text>
+  <text x="420" y="112" font-size="13" fill="#111827" text-anchor="middle">5,000</text>
+  <rect x="495" y="60" width="180" height="62" fill="#fde68a" stroke="#475569" stroke-width="2"/>
+  <text x="585" y="78" font-size="13" font-weight="bold" fill="#111827" text-anchor="middle">Travel</text>
+  <text x="585" y="94" font-size="12" fill="#374151" text-anchor="middle">Seyahat</text>
+  <text x="585" y="112" font-size="13" fill="#111827" text-anchor="middle">6,000</text>
+  <rect x="675" y="60" width="75" height="62" fill="#e5e7eb" stroke="#475569" stroke-width="2"/>
+  <text x="712.5" y="78" font-size="13" font-weight="bold" fill="#111827" text-anchor="middle">Other</text>
+  <text x="712.5" y="94" font-size="12" fill="#374151" text-anchor="middle">Diğer</text>
+  <text x="712.5" y="112" font-size="13" fill="#111827" text-anchor="middle">2,500</text>
+  <rect x="150" y="160" width="120" height="62" fill="#bbf7d0" stroke="#475569" stroke-width="2"/>
+  <text x="210" y="178" font-size="13" font-weight="bold" fill="#111827" text-anchor="middle">School</text>
+  <text x="210" y="194" font-size="12" fill="#374151" text-anchor="middle">Okul</text>
+  <text x="210" y="212" font-size="13" fill="#111827" text-anchor="middle">4,000</text>
+  <rect x="270" y="160" width="60" height="62" fill="#a7f3d0" stroke="#475569" stroke-width="2"/>
+  <text x="300" y="178" font-size="13" font-weight="bold" fill="#111827" text-anchor="middle">Sale</text>
+  <text x="300" y="194" font-size="12" fill="#374151" text-anchor="middle">Satış</text>
+  <text x="300" y="212" font-size="13" fill="#111827" text-anchor="middle">2,000</text>
+  <rect x="330" y="160" width="180" height="62" fill="#99f6e4" stroke="#475569" stroke-width="2"/>
+  <text x="420" y="178" font-size="13" font-weight="bold" fill="#111827" text-anchor="middle">Sponsors</text>
+  <text x="420" y="194" font-size="12" fill="#374151" text-anchor="middle">Sponsorlar</text>
+  <text x="420" y="212" font-size="13" fill="#111827" text-anchor="middle">6,000</text>
+  <rect x="510" y="160" width="240" height="62" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="8 5"/>
+  <text x="630" y="185" font-size="15" font-weight="bold" fill="#1d4ed8" text-anchor="middle">Gap / Açık</text>
+  <text x="630" y="205" font-size="15" font-weight="bold" fill="#1d4ed8" text-anchor="middle">8,000</text>
+  <g font-size="15" font-weight="bold" fill="#111827" text-anchor="end">
+    <text x="138" y="88">Expenses</text>
+    <text x="138" y="188">Income</text>
+  </g>
+  <g font-size="13" fill="#374151" text-anchor="end">
+    <text x="138" y="106">Giderler</text>
+    <text x="138" y="206">Gelir</text>
+  </g>
+  <g stroke="#6b7280" stroke-width="1">
+    <line x1="150" y1="245" x2="750" y2="245"/>
+    <line x1="150" y1="240" x2="150" y2="250"/>
+    <line x1="450" y1="240" x2="450" y2="250"/>
+    <line x1="750" y1="240" x2="750" y2="250"/>
+  </g>
+  <g font-size="12" fill="#4b5563" text-anchor="middle">
+    <text x="150" y="266">0</text>
+    <text x="450" y="266">10,000</text>
+    <text x="740" y="266">20,000 $</text>
+  </g>
+</svg>

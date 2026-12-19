@@ -1,0 +1,54 @@
+{
+  "slug": "grant-application",
+  "track": "pr",
+  "title": {
+    "en": "Grant application",
+    "tr": "Hibe başvurusu"
+  },
+  "summary": {
+    "en": "A written request for funds from a foundation or other grant-making organization, judged against its published criteria through a selection process.",
+    "tr": "Bir vakıftan veya başka bir hibe veren kurumdan, yayımlanmış kriterlerine göre bir seçim süreciyle değerlendirilen yazılı fon talebi."
+  },
+  "detail": {
+    "en": "FIRST's Fundraising Guide (Rev. July 2026) separates a **sponsorship** (a contribution the team asked for directly, outside an application process) from a **grant** (from a foundation or grant-making organization, with an application and selection process), while admitting the words are often used interchangeably.\n\nMost funders spell out criteria such as area of focus, geographic area, legal or non-profit status, size of organization and deadline. Read all questions first and decide whether you have the data and the time. Keep short and long answers to common questions (mission, history, budget, how you measure success and impact) and customize them for each funder. Save every application and record links, deadlines and outcomes; some grants require a report on how funds were used.",
+    "tr": "FIRST'ün Fundraising Guide'ı (Rev. Temmuz 2026) **sponsorluğu** (takımın başvuru süreci dışında doğrudan istediği katkı) **hibeden** (bir vakıf veya hibe veren kurumdan, başvuru ve seçim süreciyle gelen katkı) ayırır; ama bu kelimelerin sık sık birbirinin yerine kullanıldığını da kabul eder.\n\nÇoğu fon veren odak alanı, coğrafi alan, hukuki veya kâr amacı gütmeyen statü, kurum büyüklüğü ve son başvuru tarihi gibi kriterleri açıkça yazar. Önce tüm soruları oku; verin ve zamanın olup olmadığına karar ver. Sık sorulan sorulara (misyon, geçmiş, bütçe, başarıyı ve etkiyi nasıl ölçtüğün) kısa ve uzun cevaplar hazırla ve her fon verene göre uyarla. Her başvuruyu sakla; bağlantıları, son tarihleri ve sonuçları kaydet. Bazı hibeler fonların nasıl kullanıldığına dair rapor ister."
+  },
+  "usage": {
+    "en": "Check FIRST's Team Grant Opportunities page, which is updated during the year and whose restrictions are set by each sponsor, and ask your Program Delivery Partner about local options. Eligibility rules such as legal status differ by country: ask your mentor or school which organization can apply for your team.",
+    "tr": "Yıl içinde güncellenen ve kısıtlamalarını her sponsorun belirlediği FIRST Team Grant Opportunities sayfasını kontrol et; yerel seçenekleri Program Delivery Partner'ına sor. Hukuki statü gibi uygunluk kuralları ülkeye göre değişir: takımın adına hangi kurumun başvurabileceğini mentoruna veya okuluna sor."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A local bank's community foundation funds youth STEM programs in its city. The team checks the criteria, reuses its standard answers about mission and budget, adds real outreach numbers, and records the deadline and result in its fundraising sheet.",
+        "tr": "Yerel bir bankanın toplum vakfı kendi şehrindeki gençlere yönelik STEM programlarını destekliyor. Takım kriterleri kontrol ediyor, misyon ve bütçeyle ilgili hazır cevaplarını yeniden kullanıyor, gerçek outreach sayılarını ekliyor ve son tarihi ve sonucu kaynak tablosuna kaydediyor."
+      }
+    }
+  ],
+  "related": [
+    "team-budget",
+    "impact-evidence",
+    "impact-report",
+    "sponsorship-tiers"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/programs/team-grant-opportunities",
+      "title": "Team Grant Opportunities – FIRST",
+      "version": "Listings change during the year; read December 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/sponsor-relations.pdf",
+      "title": "How To: Sponsor Relations (The Compass Alliance, with FIRST)",
+      "version": "Rev. 1.0, Dec. 2018",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

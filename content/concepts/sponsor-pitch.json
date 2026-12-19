@@ -1,0 +1,50 @@
+{
+  "slug": "sponsor-pitch",
+  "track": "pr",
+  "title": {
+    "en": "Sponsor pitch",
+    "tr": "Sponsor sunumu"
+  },
+  "summary": {
+    "en": "A short, prepared conversation or presentation in which team members introduce the team to a potential sponsor and make a specific request.",
+    "tr": "Takım üyelerinin takımı potansiyel bir sponsora tanıttığı ve somut bir istekte bulunduğu kısa, hazırlıklı bir görüşme veya sunum."
+  },
+  "detail": {
+    "en": "FIRST's Fundraising Guide (Rev. July 2026) says a team should be able to tell its key story in **2–3 minutes**, like an elevator pitch, using five parts: hook, problem, solution, brag and call to action. Before a pitch: research the company, personalize the story to the audience, know your key points and practise out loud.\n\nDuring it: make a **specific ask** tied to a real need while leaving room for other kinds of help, keep detailed data for follow-up questions rather than reciting statistics, and avoid insider FIRST language. The Compass Alliance guide (2018) suggests offering a presentation with a robot demo to the company's decision makers, and sending a short email summarizing next steps afterwards.",
+    "tr": "FIRST'ün Fundraising Guide'ı (Rev. Temmuz 2026), bir takımın ana hikâyesini bir asansör konuşması gibi **2–3 dakikada** anlatabilmesi gerektiğini söyler ve beş bölüm kullanır: dikkat çekme, sorun, çözüm, başarılar ve harekete geçirme çağrısı. Sunumdan önce: şirketi araştır, hikâyeyi dinleyiciye göre uyarla, ana noktalarını bil ve sesli prova yap.\n\nSunum sırasında: başka yardım türlerine de yer bırakarak gerçek bir ihtiyaca bağlı **somut bir istekte** bulun, istatistik sıralamak yerine ayrıntılı verileri sonraki sorular için sakla ve FIRST'e özgü iç jargondan kaçın. Compass Alliance rehberi (2018), şirketin karar vericilerine robot gösterili bir sunum teklif etmeyi ve ardından sonraki adımları özetleyen kısa bir e-posta göndermeyi önerir."
+  },
+  "usage": {
+    "en": "Students, not only adults, lead the pitch; the Fundraising Guide notes sponsors can be more receptive to an ask from students. Role-play the meeting with teammates, bring the sponsor packet and the budget, and log the outcome in the team's sponsor spreadsheet.",
+    "tr": "Sunumu yalnızca yetişkinler değil, öğrenciler yönetir; Fundraising Guide, sponsorların öğrencilerden gelen isteğe daha açık olabildiğini belirtir. Görüşmeyi takım arkadaşlarınla canlandırarak prova et, sponsor dosyasını ve bütçeyi yanında götür ve sonucu takımın sponsor tablosuna kaydet."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A three-minute pitch to a machine shop: a short hook about students building a robot, how the team teaches real engineering, one checkable result, and the ask: \"Could you cut our 12 drivetrain plates this season?\"",
+        "tr": "Bir talaşlı imalat atölyesine üç dakikalık sunum: robot yapan öğrencilerle ilgili kısa bir giriş, takımın gerçek mühendisliği nasıl öğrettiği, kontrol edilebilir tek bir sonuç ve istek: \"Bu sezon 12 şasi plakamızı kesebilir misiniz?\""
+      }
+    }
+  ],
+  "related": [
+    "call-to-action",
+    "sponsor-packet",
+    "team-budget",
+    "impact-evidence",
+    "gracious-professionalism",
+    "elevator-pitch"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/sponsor-relations.pdf",
+      "title": "How To: Sponsor Relations (The Compass Alliance, with FIRST)",
+      "version": "Rev. 1.0, Dec. 2018",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "team-budget",
+  "track": "pr",
+  "title": {
+    "en": "Team budget",
+    "tr": "Takım bütçesi"
+  },
+  "summary": {
+    "en": "A plan of the season's expected expenses and income; the difference between them is how much the team must raise.",
+    "tr": "Sezonun beklenen giderlerini ve gelirlerini gösteren plan; aradaki fark, takımın bulması gereken kaynaktır."
+  },
+  "detail": {
+    "en": "FIRST's Fundraising Guide (Rev. July 2026) separates **bare-minimum expenses**, **nice-to-have (wish list) expenses** and **expected income**. Typical expense lines: event registration, robot and prototyping parts, field elements, travel and shipping, outreach, machinery and supplies, administration. Income questions: what the school or host organization pays for, existing fundraisers, activity fees.\n\nThe guide's sample budget is **for example purposes only**: confirm registration fees with your Regional Director or Program Delivery Partner, and expect very different travel and shipping costs outside North America. It also recommends planning a **surplus** so the next season can start before new fundraising pays off, and marking which expenses could be covered by in-kind donations.",
+    "tr": "FIRST'ün Fundraising Guide'ı (Rev. Temmuz 2026) **asgari zorunlu giderleri**, **olsa iyi olur (dilek listesi) giderlerini** ve **beklenen geliri** ayırır. Tipik gider kalemleri: etkinlik kaydı, robot ve prototip parçaları, saha elemanları, seyahat ve nakliye, outreach, makine ve malzemeler, yönetim. Gelir soruları: okulun veya bağlı olunan kurumun neyi karşıladığı, mevcut bağış etkinlikleri, aidatlar.\n\nRehberdeki örnek bütçe **yalnızca örnek amaçlıdır**: kayıt ücretlerini Regional Director'ın veya Program Delivery Partner'ınla doğrula ve Kuzey Amerika dışında seyahat ve nakliye maliyetlerinin çok farklı olmasını bekle. Rehber ayrıca yeni sezonun yeni kaynaklar gelmeden başlayabilmesi için bir **artı bakiye** planlamayı ve hangi giderlerin ayni bağışla karşılanabileceğini işaretlemeyi önerir."
+  },
+  "usage": {
+    "en": "The budget drives every ask: the sponsor packet shows its breakdown, a pitch links the request to a budget line, grant applications ask for it, and the end-of-season report shows how each sponsorship was used. Follow your school's or organization's financial rules for handling money.",
+    "tr": "Bütçe her isteğin temelidir: sponsor dosyası dökümünü gösterir, sunum isteği bir bütçe kalemine bağlar, hibe başvuruları bütçeyi ister ve sezon sonu raporu her sponsorluğun nasıl kullanıldığını gösterir. Parayla ilgili işlerde okulunun veya kurumunun mali kurallarına uy."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Made-up numbers: expenses $20,000, expected income $12,000, so the gap is $8,000. Adding a 10% surplus ($2,000) gives a fundraising target of $10,000.",
+        "tr": "Uydurma rakamlar: giderler 20.000 $, beklenen gelir 12.000 $, yani açık 8.000 $. %10'luk artı bakiye (2.000 $) eklenince kaynak bulma hedefi 10.000 $ olur."
+      }
+    }
+  ],
+  "related": [
+    "sponsor-packet",
+    "in-kind-donation",
+    "sponsorship-tiers",
+    "grant-application",
+    "sponsor-pitch"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/sponsor-relations.pdf",
+      "title": "How To: Sponsor Relations (The Compass Alliance, with FIRST)",
+      "version": "Rev. 1.0, Dec. 2018",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

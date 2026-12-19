@@ -1,0 +1,506 @@
+{
+  "slug": "grants-and-applications",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/programs/team-grant-opportunities",
+      "title": "Team Grant Opportunities – FIRST",
+      "version": "Listings change during the year; read December 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/sponsor-relations.pdf",
+      "title": "How To: Sponsor Relations (The Compass Alliance, with FIRST)",
+      "version": "Rev. 1.0, Dec. 2018",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "FIRST's Fundraising Guide (Rev. July 2026) admits that the line between \"sponsorship\" and \"grant\" is blurry, and people use the words interchangeably. In the guide:\n\n- A **sponsorship** is a contribution from a company or organization that the team asked directly, **outside** an application process.\n- A **grant** is a contribution from a foundation or other grant-making organization that requires an **application and selection process**.\n\nSo a **[[concept:grant-application|grant application]]** is written work judged against the funder's rules. Some applications are short; others are long, with extensive budget and data requirements. The guide's advice: **read all the questions before you start**, to see whether you have the data and whether it is worth your time.\n\nThe Compass Alliance guide (2018) notes one advantage of company grant programs: the eligibility criteria are clearly written, and you do not have to search for a contact person.",
+        "tr": "FIRST'ün Fundraising Guide'ı (Rev. Temmuz 2026), \"sponsorluk\" ile \"hibe\" arasındaki çizginin bulanık olduğunu ve insanların bu kelimeleri birbirinin yerine kullandığını kabul eder. Rehberde:\n\n- **Sponsorluk**, takımın bir başvuru sürecinin **dışında**, doğrudan istediği bir şirket veya kurumun katkısıdır.\n- **Hibe**, bir vakıf veya başka bir hibe veren kurumun, **başvuru ve seçim süreci** gerektiren katkısıdır.\n\nYani bir **[[concept:grant-application|hibe başvurusu]]**, fon verenin kurallarına göre değerlendirilen yazılı bir çalışmadır. Bazı başvurular kısadır; bazıları uzundur ve kapsamlı bütçe ve veri ister. Rehberin tavsiyesi: **başlamadan önce tüm soruları oku**, böylece verilerin olup olmadığını ve buna zaman ayırmaya değip değmeyeceğini görürsün.\n\nCompass Alliance rehberi (2018), şirketlerin hibe programlarının bir avantajına dikkat çeker: uygunluk kriterleri açıkça yazılıdır ve bir iletişim kişisi aramak zorunda kalmazsın."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "grant-or-sponsor",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Using the Fundraising Guide's definitions, which of these is a grant?",
+          "tr": "Fundraising Guide'ın tanımlarına göre bunlardan hangisi bir hibedir?"
+        },
+        "explanation": {
+          "en": "The guide calls a contribution a grant when it comes from a foundation or other grant-making organization and requires an application and selection process. The other options are contributions the team asked for directly: sponsorships, in the guide's terms.",
+          "tr": "Rehber, bir vakıftan veya başka bir hibe veren kurumdan gelen ve başvuru ile seçim süreci gerektiren katkıya hibe der. Diğer seçenekler takımın doğrudan istediği katkılardır; yani rehberin terimleriyle sponsorluklardır."
+        },
+        "hint": {
+          "en": "Look for an application and a selection.",
+          "tr": "Başvuru ve seçim olan seçeneği ara."
+        },
+        "options": [
+          {
+            "id": "foundation",
+            "text": {
+              "en": "A local foundation's youth-education fund that picks recipients from written applications",
+              "tr": "Alıcılarını yazılı başvurular arasından seçen yerel bir vakfın gençlik eğitimi fonu"
+            }
+          },
+          {
+            "id": "parent",
+            "text": {
+              "en": "A parent's company that gives $500 after a student's email",
+              "tr": "Bir öğrencinin e-postasından sonra 500 $ veren bir velinin şirketi"
+            },
+            "feedback": {
+              "en": "The team asked directly and there was no application: a sponsorship.",
+              "tr": "Takım doğrudan istedi ve başvuru yoktu: bu bir sponsorluk."
+            }
+          },
+          {
+            "id": "shop",
+            "text": {
+              "en": "A print shop that prints banners for free after a visit",
+              "tr": "Bir ziyaretten sonra afişleri ücretsiz basan bir matbaa"
+            },
+            "feedback": {
+              "en": "This is an in-kind sponsorship the team asked for directly.",
+              "tr": "Bu, takımın doğrudan istediği ayni bir sponsorluktur."
+            }
+          },
+          {
+            "id": "bake",
+            "text": {
+              "en": "Money raised at the team's bake sale",
+              "tr": "Takımın kek satışında toplanan para"
+            },
+            "feedback": {
+              "en": "That is a fundraiser run by the team, not a grant.",
+              "tr": "Bu, takımın düzenlediği bir bağış etkinliğidir; hibe değil."
+            }
+          }
+        ],
+        "correct": [
+          "foundation"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Read the criteria first**\n\nThe Fundraising Guide says most grant-makers spell out their criteria in some of these areas:\n\n- **Area of focus**: education, youth development, STEM/STEAM…\n- **Geographic area**: many fund only where they operate.\n- **Legal status**: the guide (written for US teams) asks about non-profit status. Outside the US the rules differ: ask your mentor or school which organization can receive grants for your team.\n- **Size of organization**: some prefer small local programs, others large ones.\n- **Deadline**: is there time to write a strong application?\n\n**Where to look.** FIRST's **Team Grant Opportunities** page lists grants offered by FIRST's sponsors. It says new opportunities are posted throughout the year, that availability and restrictions are set by the sponsor's intent, and that your Program Delivery Partner can point you to local opportunities. Listings change every season, so check the page itself instead of trusting an old list. The guide also suggests local banks' community foundations, service clubs, the school district, government STEM programs and the donor lists of local museums or libraries.\n\n**Do not reinvent the wheel.** Keep short and long answers to common questions (mission, program history, budget, how you measure success, impact), then customize them for each funder. Save a copy of every application, and record links, deadlines and results. Some grants also require a **report** on how the money was used, so track spending and [[concept:impact-evidence|impact evidence]] from day one. And like sponsorships, grants generally do not renew automatically: you apply again each season.",
+        "tr": "**Önce kriterleri oku**\n\nFundraising Guide, çoğu hibe verenin kriterlerini şu alanların bazılarında açıkça yazdığını söyler:\n\n- **Odak alanı**: eğitim, gençlik gelişimi, STEM/STEAM…\n- **Coğrafi alan**: birçoğu yalnızca faaliyet gösterdiği yerlerde fon verir.\n- **Hukuki statü**: rehber (ABD'deki takımlar için yazılmıştır) kâr amacı gütmeyen kuruluş statüsünü sorar. ABD dışında kurallar farklıdır: takımın adına hangi kurumun hibe alabileceğini mentoruna veya okuluna sor.\n- **Kurum büyüklüğü**: bazıları küçük yerel programları, bazıları büyük programları tercih eder.\n- **Son başvuru tarihi**: güçlü bir başvuru yazmak için zaman var mı?\n\n**Nereye bakmalı.** FIRST'ün **Team Grant Opportunities** sayfası, FIRST sponsorlarının sunduğu hibeleri listeler. Sayfa yeni fırsatların yıl boyunca eklendiğini, uygunluk ve kısıtlamaları sponsorun amacının belirlediğini ve Program Delivery Partner'ının seni yerel fırsatlara yönlendirebileceğini söyler. Liste her sezon değişir; eski bir listeye güvenmek yerine sayfanın kendisine bak. Rehber ayrıca yerel bankaların toplum vakıflarını, hizmet kulüplerini, okul yönetimini, kamu STEM programlarını ve yerel müze ya da kütüphanelerin bağışçı listelerini önerir.\n\n**Tekerleği yeniden icat etme.** Sık sorulan sorulara (misyon, programın geçmişi, bütçe, başarıyı nasıl ölçtüğün, etki) kısa ve uzun cevaplar hazırla, sonra her fon veren için uyarla. Her başvurunun bir kopyasını sakla; bağlantıları, son tarihleri ve sonuçları kaydet. Bazı hibeler paranın nasıl kullanıldığına dair bir **rapor** da ister; bu yüzden harcamaları ve [[concept:impact-evidence|etki kanıtlarını]] ilk günden takip et. Sponsorluklar gibi hibeler de genellikle kendiliğinden yenilenmez: her sezon yeniden başvurursun."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "auto-renew-grant",
+        "type": "true-false",
+        "prompt": {
+          "en": "If the team spends a grant well, the funder will normally renew it automatically next season.",
+          "tr": "Takım bir hibeyi iyi harcarsa, fon veren normalde gelecek sezon onu kendiliğinden yeniler."
+        },
+        "explanation": {
+          "en": "False. The Fundraising Guide says sponsorships and grants generally do not renew automatically; teams must reapply each season. Good use of the money and a clear report make the next application stronger, but you still have to apply.",
+          "tr": "Yanlış. Fundraising Guide, sponsorlukların ve hibelerin genellikle kendiliğinden yenilenmediğini, takımların her sezon yeniden başvurması gerektiğini söyler. Paranın iyi kullanılması ve net bir rapor sonraki başvuruyu güçlendirir ama yine de başvurman gerekir."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "criteria-match",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each grant criterion to the question your team should ask itself.",
+          "tr": "Her hibe kriterini, takımının kendine sorması gereken soruyla eşleştir."
+        },
+        "explanation": {
+          "en": "These are the criteria areas listed in FIRST's Fundraising Guide. Checking them before writing saves the team from spending days on an application it cannot win.",
+          "tr": "Bunlar FIRST'ün Fundraising Guide'ında sayılan kriter alanlarıdır. Yazmaya başlamadan önce bunları kontrol etmek, takımı kazanamayacağı bir başvuruya günlerini harcamaktan kurtarır."
+        },
+        "pairs": [
+          {
+            "id": "focus",
+            "left": {
+              "en": "Area of focus",
+              "tr": "Odak alanı"
+            },
+            "right": {
+              "en": "Does the funder support youth STEM education?",
+              "tr": "Fon veren gençlere yönelik STEM eğitimini destekliyor mu?"
+            }
+          },
+          {
+            "id": "geo",
+            "left": {
+              "en": "Geographic area",
+              "tr": "Coğrafi alan"
+            },
+            "right": {
+              "en": "Does it fund teams in our city or region?",
+              "tr": "Bizim şehrimizdeki veya bölgemizdeki takımlara fon veriyor mu?"
+            }
+          },
+          {
+            "id": "status",
+            "left": {
+              "en": "Legal status",
+              "tr": "Hukuki statü"
+            },
+            "right": {
+              "en": "Can our school or organization legally receive the money?",
+              "tr": "Okulumuz veya kurumumuz bu parayı yasal olarak alabilir mi?"
+            }
+          },
+          {
+            "id": "size",
+            "left": {
+              "en": "Size of organization",
+              "tr": "Kurum büyüklüğü"
+            },
+            "right": {
+              "en": "Does it prefer small local programs or large ones?",
+              "tr": "Küçük yerel programları mı yoksa büyükleri mi tercih ediyor?"
+            }
+          },
+          {
+            "id": "deadline",
+            "left": {
+              "en": "Deadline",
+              "tr": "Son başvuru tarihi"
+            },
+            "right": {
+              "en": "Do we have time to write a strong application?",
+              "tr": "Güçlü bir başvuru yazacak zamanımız var mı?"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "grant-steps",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the steps of a grant application in order.",
+          "tr": "Bir hibe başvurusunun adımlarını sıraya koy."
+        },
+        "explanation": {
+          "en": "The Fundraising Guide's order: check the criteria, review all the questions to decide whether it is worth applying, gather budget and data, then customize your standard answers for this funder. Have a mentor review it before the deadline, save a copy and record the result, and if the grant is awarded, track spending so you can report how the funds were used.",
+          "tr": "Fundraising Guide'ın sırası: kriterleri kontrol et, başvurmaya değip değmediğine karar vermek için tüm soruları gözden geçir, bütçe ve verileri topla, sonra hazır cevaplarını bu fon verene göre uyarla. Son tarihten önce bir mentora okut, kopyasını sakla ve sonucu kaydet; hibe verilirse, fonların nasıl kullanıldığını raporlayabilmek için harcamaları takip et."
+        },
+        "hint": {
+          "en": "You decide whether to apply before writing anything.",
+          "tr": "Bir şey yazmadan önce başvurup başvurmayacağına karar verirsin."
+        },
+        "items": [
+          {
+            "en": "Check the funder's criteria: focus, area, legal status, size, deadline",
+            "tr": "Fon verenin kriterlerini kontrol et: odak, bölge, hukuki statü, büyüklük, son tarih"
+          },
+          {
+            "en": "Read every question and decide whether it is worth applying",
+            "tr": "Her soruyu oku ve başvurmaya değip değmediğine karar ver"
+          },
+          {
+            "en": "Gather the budget and impact data the questions ask for",
+            "tr": "Soruların istediği bütçe ve etki verilerini topla"
+          },
+          {
+            "en": "Customize your standard answers for this funder",
+            "tr": "Hazır cevaplarını bu fon verene göre uyarla"
+          },
+          {
+            "en": "Have a mentor review it, then submit before the deadline",
+            "tr": "Bir mentora okut, sonra son tarihten önce gönder"
+          },
+          {
+            "en": "Save a copy and record the deadline and outcome",
+            "tr": "Bir kopyasını sakla; son tarihi ve sonucu kaydet"
+          },
+          {
+            "en": "If awarded, track spending and report how the funds were used",
+            "tr": "Hibe verilirse harcamaları takip et ve fonların nasıl kullanıldığını raporla"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "grant-list",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A teammate found a two-year-old forum post listing \"all FIRST team grants\" with deadlines. What is the best way to use it?",
+          "tr": "Bir takım arkadaşın, \"tüm FIRST takım hibelerini\" son tarihleriyle listeleyen iki yıllık bir forum gönderisi buldu. Bunu kullanmanın en iyi yolu nedir?"
+        },
+        "explanation": {
+          "en": "FIRST's Team Grant Opportunities page says new opportunities are posted throughout the year and that availability and restrictions are set by each sponsor. An old list can contain closed grants and wrong deadlines, so use it only as a lead and confirm on the official page, or ask your Program Delivery Partner about local options.",
+          "tr": "FIRST'ün Team Grant Opportunities sayfası yeni fırsatların yıl boyunca eklendiğini ve uygunluk ile kısıtlamaları her sponsorun belirlediğini söyler. Eski bir liste kapanmış hibeler ve yanlış tarihler içerebilir; onu yalnızca bir ipucu olarak kullan ve resmî sayfada doğrula ya da yerel seçenekleri Program Delivery Partner'ına sor."
+        },
+        "hint": {
+          "en": "Grant listings change during the year.",
+          "tr": "Hibe listeleri yıl içinde değişir."
+        },
+        "options": [
+          {
+            "id": "verify",
+            "text": {
+              "en": "Use it as a starting point, but confirm each grant and deadline on FIRST's current Team Grant Opportunities page",
+              "tr": "Başlangıç noktası olarak kullan ama her hibeyi ve son tarihi FIRST'ün güncel Team Grant Opportunities sayfasında doğrula"
+            }
+          },
+          {
+            "id": "trust",
+            "text": {
+              "en": "Apply using the deadlines in the post; FIRST grants are the same every year",
+              "tr": "Gönderideki son tarihlerle başvur; FIRST hibeleri her yıl aynıdır"
+            },
+            "feedback": {
+              "en": "FIRST says new grants are posted throughout the year and restrictions are set by each sponsor; they change.",
+              "tr": "FIRST yeni hibelerin yıl boyunca eklendiğini ve kısıtlamaları her sponsorun belirlediğini söyler; değişirler."
+            }
+          },
+          {
+            "id": "ignore",
+            "text": {
+              "en": "Ignore grants completely; they are only for US teams",
+              "tr": "Hibeleri tamamen boş ver; sadece ABD'deki takımlar içindir"
+            },
+            "feedback": {
+              "en": "Eligibility differs for each grant. Check the criteria instead of assuming.",
+              "tr": "Uygunluk her hibede farklıdır. Varsaymak yerine kriterleri kontrol et."
+            }
+          },
+          {
+            "id": "all",
+            "text": {
+              "en": "Apply to every grant on the list without reading the criteria, to maximize chances",
+              "tr": "Şansı artırmak için kriterleri okumadan listedeki her hibeye başvur"
+            },
+            "feedback": {
+              "en": "The guide asks you to check criteria and whether an application is worth your time first.",
+              "tr": "Rehber önce kriterleri ve başvurunun zamanına değip değmeyeceğini kontrol etmeni ister."
+            }
+          }
+        ],
+        "correct": [
+          "verify"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "weak-answer",
+        "type": "error-detection",
+        "prompt": {
+          "en": "A student drafted this answer for a local foundation's application. Which line weakens it?",
+          "tr": "Bir öğrenci, yerel bir vakfın başvurusu için bu cevabı yazdı. Hangi satır cevabı zayıflatıyor?"
+        },
+        "code": "Question: How would funding help your organization?\nTeam 0000 is a high school robotics team serving three schools in our district.\nWe are asking for support to buy robot parts and run four free STEM workshops.\nOur robot was easily the best at every event, and everyone loves our team.\nLast season we ran 6 workshops for 140 primary school students (sign-in sheets kept).\nWe will send you a short report on how the funds were used at the end of the season.",
+        "errorLines": [
+          4
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "unproven",
+              "text": {
+                "en": "It is a boastful claim with no evidence that a reviewer can check",
+                "tr": "Değerlendiricinin kontrol edebileceği hiçbir kanıt içermeyen, böbürlenen bir iddia"
+              }
+            },
+            {
+              "id": "too-short",
+              "text": {
+                "en": "It is too short; every line should be a long paragraph",
+                "tr": "Çok kısa; her satır uzun bir paragraf olmalı"
+              },
+              "feedback": {
+                "en": "Length is not the problem. A short, checkable fact is stronger than a long boast.",
+                "tr": "Sorun uzunluk değil. Kısa ve kontrol edilebilir bir bilgi, uzun bir övünmeden daha güçlüdür."
+              }
+            },
+            {
+              "id": "numbers",
+              "text": {
+                "en": "It should mention the robot's exact weight",
+                "tr": "Robotun tam ağırlığını belirtmeli"
+              },
+              "feedback": {
+                "en": "Robot specs do not answer how funding would help the community.",
+                "tr": "Robotun teknik özellikleri, fonun topluluğa nasıl yardım edeceği sorusunu yanıtlamaz."
+              }
+            }
+          ],
+          "correct": "unproven"
+        },
+        "explanation": {
+          "en": "Line 4 makes claims a reviewer cannot verify (\"easily the best\", \"everyone loves\"). Grant questions such as \"How do you define and measure success?\" reward measurable facts, like line 5's workshop numbers backed by sign-in sheets. Line 6 is a strength: many grants require a report on how funds were used.",
+          "tr": "4. satır, değerlendiricinin doğrulayamayacağı iddialarda bulunuyor (\"açık ara en iyisi\", \"herkes bayılıyor\"). \"Başarıyı nasıl tanımlıyor ve ölçüyorsunuz?\" gibi hibe soruları, 5. satırdaki imza listeleriyle desteklenen atölye sayıları gibi ölçülebilir bilgileri ödüllendirir. 6. satır bir güçlü yan: birçok hibe, fonların nasıl kullanıldığına dair rapor ister."
+        },
+        "hint": {
+          "en": "Which line could a reviewer not check?",
+          "tr": "Değerlendirici hangi satırı kontrol edemez?"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "deadline-scenario",
+        "type": "scenario",
+        "prompt": {
+          "en": "A bank's community foundation in your city funds youth STEM programs. The application is due in 10 days and asks for your annual budget and how you measure success.",
+          "tr": "Şehrindeki bir bankanın toplum vakfı gençlere yönelik STEM programlarını destekliyor. Başvurunun son günü 10 gün sonra ve yıllık bütçeni ve başarıyı nasıl ölçtüğünü soruyor."
+        },
+        "explanation": {
+          "en": "The Fundraising Guide: review the questions first, check you have the data and time, customize standard answers for each funder, and save a copy of every application with its deadline and outcome. Inventing numbers is never acceptable: funders may check, and grants may require a report later.",
+          "tr": "Fundraising Guide: önce soruları gözden geçir, verin ve zamanın olduğundan emin ol, hazır cevapları her fon verene göre uyarla ve her başvurunun kopyasını son tarihi ve sonucuyla birlikte sakla. Rakam uydurmak asla kabul edilemez: fon verenler kontrol edebilir ve hibeler daha sonra rapor isteyebilir."
+        },
+        "hint": {
+          "en": "Plan first, write honestly, and keep records.",
+          "tr": "Önce planla, dürüst yaz ve kayıt tut."
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "How do you begin?",
+              "tr": "Nasıl başlarsın?"
+            },
+            "choices": [
+              {
+                "id": "review",
+                "text": {
+                  "en": "Read every question, list the data you need and split the work with a mentor's help",
+                  "tr": "Her soruyu oku, gereken verileri listele ve işi bir mentorun yardımıyla paylaştır"
+                },
+                "next": "data"
+              },
+              {
+                "id": "copy",
+                "text": {
+                  "en": "Paste last month's application to a different foundation and send it unchanged today",
+                  "tr": "Geçen ay başka bir vakfa yapılan başvuruyu yapıştırıp bugün değiştirmeden gönder"
+                },
+                "next": "generic"
+              },
+              {
+                "id": "later",
+                "text": {
+                  "en": "Wait until the last evening; it is only a form",
+                  "tr": "Son akşama kadar bekle; nasılsa sadece bir form"
+                },
+                "next": "rushed"
+              }
+            ]
+          },
+          {
+            "id": "generic",
+            "text": {
+              "en": "The reviewers see answers about another funder's priorities and nothing about youth STEM in their city. The guide says to customize standard answers to show how your team supports this funder's mission.",
+              "tr": "Değerlendiriciler başka bir fon verenin önceliklerinden söz eden ve kendi şehirlerindeki gençlere yönelik STEM hakkında hiçbir şey söylemeyen cevaplar görüyor. Rehber, takımının bu fon verenin misyonunu nasıl desteklediğini göstermek için hazır cevapları uyarlamayı söyler."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "rushed",
+            "text": {
+              "en": "On the last evening you discover the form needs a budget signed off by the school, and there is no time to get it. The guide asks you to check the deadline and whether you have time for a strong application before starting.",
+              "tr": "Son akşam, formun okul tarafından onaylanmış bir bütçe istediğini ve bunu almaya zaman kalmadığını fark ediyorsun. Rehber başlamadan önce son tarihi ve güçlü bir başvuru için zamanın olup olmadığını kontrol etmeni ister."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "data",
+            "text": {
+              "en": "You find that the team never counted outreach attendees properly. What do you write under \"How do you measure success?\"",
+              "tr": "Takımın outreach katılımcılarını hiç düzgün saymadığını fark ediyorsun. \"Başarıyı nasıl ölçüyorsunuz?\" sorusuna ne yazarsın?"
+            },
+            "choices": [
+              {
+                "id": "honest",
+                "text": {
+                  "en": "Use the records you do have (event dates, sign-in sheets from two events) and explain the tracking you are starting now",
+                  "tr": "Elindeki kayıtları (etkinlik tarihleri, iki etkinliğin imza listeleri) kullan ve şimdi başlattığın takip sistemini açıkla"
+                },
+                "next": "submit"
+              },
+              {
+                "id": "invent",
+                "text": {
+                  "en": "Estimate a big round number and present it as a fact",
+                  "tr": "Büyük, yuvarlak bir sayı tahmin et ve bunu kesin bilgi gibi sun"
+                },
+                "next": "invented"
+              }
+            ]
+          },
+          {
+            "id": "invented",
+            "text": {
+              "en": "The foundation asks for the source of the number in its follow-up, and the team cannot give one. An invented figure can disqualify the application and harm the team's reputation with a local funder.",
+              "tr": "Vakıf, takip yazışmasında sayının kaynağını soruyor ve takım bir kaynak gösteremiyor. Uydurulmuş bir rakam başvurunun elenmesine yol açabilir ve takımın yerel bir fon veren nezdindeki itibarına zarar verir."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "submit",
+            "text": {
+              "en": "A mentor reviews it and you submit two days early. What now?",
+              "tr": "Bir mentor okuyor ve iki gün erken gönderiyorsun. Şimdi ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "record",
+                "text": {
+                  "en": "Save a copy and record the link, deadline and outcome in the team's fundraising sheet",
+                  "tr": "Bir kopyasını sakla; bağlantıyı, son tarihi ve sonucu takımın kaynak tablosuna kaydet"
+                },
+                "next": "recorded"
+              },
+              {
+                "id": "forget",
+                "text": {
+                  "en": "Close the tab; the work is done",
+                  "tr": "Sekmeyi kapat; iş bitti"
+                },
+                "next": "forgotten"
+              }
+            ]
+          },
+          {
+            "id": "recorded",
+            "text": {
+              "en": "Next season, a new student reuses your answers as a starting point and knows exactly when to reapply. The guide recommends saving every application and recording links, deadlines and results, because grants generally do not renew automatically.",
+              "tr": "Gelecek sezon yeni bir öğrenci cevaplarını başlangıç noktası olarak kullanıyor ve ne zaman yeniden başvuracağını tam olarak biliyor. Rehber, hibeler genellikle kendiliğinden yenilenmediği için her başvuruyu saklamayı ve bağlantıları, son tarihleri ve sonuçları kaydetmeyi önerir."
+            },
+            "outcome": "success"
+          },
+          {
+            "id": "forgotten",
+            "text": {
+              "en": "The grant is awarded, but nobody remembers what was promised in the application, and the required spending report is late. Saving a copy and recording deadlines prevents this.",
+              "tr": "Hibe veriliyor ama kimse başvuruda ne söz verildiğini hatırlamıyor ve istenen harcama raporu gecikiyor. Bir kopya saklamak ve son tarihleri kaydetmek bunu önler."
+            },
+            "outcome": "failure"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "sponsor-stewardship",
+  "track": "pr",
+  "title": {
+    "en": "Sponsor stewardship",
+    "tr": "Sponsor ilişkisi yönetimi"
+  },
+  "summary": {
+    "en": "The ongoing care of a sponsor relationship after the \"yes\": delivering every promised benefit, keeping in touch and showing the impact of their support.",
+    "tr": "\"Evet\"ten sonra sponsor ilişkisine gösterilen sürekli özen: vaat edilen her ayrıcalığı vermek, iletişimde kalmak ve desteğin etkisini göstermek."
+  },
+  "detail": {
+    "en": "FIRST's Fundraising Guide (Rev. July 2026) calls sponsor retention a key to team sustainability: keeping an existing sponsor is more efficient than finding a new one, and sponsors want to feel like true partners. Its three habits: track each sponsor and what they give every year, communicate the impact of their support, and cultivate the relationship all year with updates, invitations, thank-you notes and visits.\n\nRecognition is part of it: deliver every tier benefit (logos, tagged shout-outs with links, thank-you cards, demos, competition tours), use sponsor logos as supplied, and keep sponsor lists current. The Compass Alliance guide (2018) adds newsletters, design reviews with sponsor engineers and robot demos at sponsor events.",
+    "tr": "FIRST'ün Fundraising Guide'ı (Rev. Temmuz 2026) sponsorları elde tutmayı takımın sürdürülebilirliğinin anahtarı olarak görür: mevcut bir sponsoru tutmak yenisini bulmaktan daha verimlidir ve sponsorlar kendilerini gerçek bir ortak gibi hissetmek ister. Üç alışkanlık: her sponsoru ve her yıl ne verdiğini takip et, desteğin etkisini anlat ve ilişkiyi tüm yıl boyunca güncellemeler, davetler, teşekkür notları ve ziyaretlerle besle.\n\nTeşekkür ve görünürlük de bunun bir parçasıdır: her seviye ayrıcalığını ver (logolar, bağlantılı ve etiketli teşekkürler, teşekkür kartları, gösteriler, yarışma turları), sponsor logolarını verildiği gibi kullan ve sponsor listelerini güncel tut. Compass Alliance rehberi (2018) buna bültenleri, sponsor mühendisleriyle tasarım incelemelerini ve sponsor etkinliklerinde robot gösterilerini ekler."
+  },
+  "usage": {
+    "en": "Assign one student to each sponsor for the season, keep a shared sheet of what was promised and delivered, and put update dates in the team's calendar so communication does not stop after the first thank-you.",
+    "tr": "Sezon boyunca her sponsor için bir öğrenci sorumlu olsun; vaat edilenlerin ve verilenlerin ortak bir tablosunu tut ve güncelleme tarihlerini takım takvimine ekle ki iletişim ilk teşekkürden sonra kesilmesin."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A Silver sponsor gets its logo on the website and shirts as promised, a build-season update with an invitation to a design review, a message after each event and an impact report at the end of the season.",
+        "tr": "Bir Gümüş sponsor, vaat edildiği gibi logosunu web sitesinde ve tişörtlerde görüyor; yapım sezonunda tasarım incelemesine davetli bir güncelleme, her etkinlikten sonra bir mesaj ve sezon sonunda bir etki raporu alıyor."
+      }
+    }
+  ],
+  "related": [
+    "sponsorship-tiers",
+    "impact-report",
+    "gracious-professionalism",
+    "logo-clear-space",
+    "team-brand"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/sponsor-relations.pdf",
+      "title": "How To: Sponsor Relations (The Compass Alliance, with FIRST)",
+      "version": "Rev. 1.0, Dec. 2018",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

@@ -1,0 +1,413 @@
+{
+  "slug": "sponsor-reports",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/sponsor-relations.pdf",
+      "title": "How To: Sponsor Relations (The Compass Alliance, with FIRST)",
+      "version": "Rev. 1.0, Dec. 2018",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/about/policy/FIRST-YPP-ProgramGuide.pdf",
+      "title": "FIRST Youth Protection Program Guide",
+      "version": "Last updated August 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/about/vision-and-mission",
+      "title": "FIRST Vision and Mission (Core Values, Gracious Professionalism)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "FIRST's Fundraising Guide (Rev. July 2026) calls sponsor retention a key to team sustainability, and gives three habits:\n\n1. **Keep track** of your sponsors and what they donate each year.\n2. **Communicate the impact** of their sponsorship: what the team could do with it and how it changed the season.\n3. **Cultivate the relationship all year**: short email updates, updates before and after competitions, invitations to outreach events, thank-you notes from students, a workshop visit, a tour at a local competition. Some teams host a sponsor open house once or twice a year.\n\nThe Compass Alliance guide (2018) adds team newsletters a company can share with its employees, invitations to competitions or an end-of-year banquet, a design review where sponsor engineers see the students' work, and robot demos at the sponsor's events.\n\nThis is [[concept:sponsor-stewardship|sponsor stewardship]] across the whole year. Its high point is the end-of-season **[[concept:impact-report|impact report]]**.",
+        "tr": "FIRST'ün Fundraising Guide'ı (Rev. Temmuz 2026) sponsorları elde tutmayı takımın sürdürülebilirliğinin anahtarı olarak görür ve üç alışkanlık önerir:\n\n1. Sponsorlarını ve her yıl ne bağışladıklarını **takip et**.\n2. Sponsorluklarının **etkisini anlat**: takım bununla ne yapabildi ve sezonu nasıl değiştirdi.\n3. **İlişkiyi tüm yıl boyunca besle**: kısa e-posta güncellemeleri, yarışmalardan önce ve sonra haberler, outreach etkinliklerine davetler, öğrencilerden teşekkür notları, atölye ziyareti, yerel bir yarışmada tur. Bazı takımlar yılda bir ya da iki kez sponsorlar için açık ev etkinliği düzenler.\n\nCompass Alliance rehberi (2018) buna şirketin çalışanlarıyla paylaşabileceği takım bültenlerini, yarışmalara veya yıl sonu yemeğine davetleri, sponsorun mühendislerinin öğrencilerin çalışmasını gördüğü bir tasarım incelemesini ve sponsorun etkinliklerinde robot gösterilerini ekler.\n\nBu, tüm yıla yayılan [[concept:sponsor-stewardship|sponsor ilişkisi yönetimidir]]. Doruk noktası ise sezon sonundaki **[[concept:impact-report|etki raporudur]]**."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "why-retain",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Why does the Fundraising Guide focus so much on keeping existing sponsors?",
+          "tr": "Fundraising Guide neden mevcut sponsorları tutmaya bu kadar odaklanır?"
+        },
+        "explanation": {
+          "en": "The guide says it is more efficient and effective to keep a sponsor year after year than to find a new one, because you have already shown them the benefit of your program. It also reminds teams that sponsorships generally do not renew automatically, so the relationship is what earns the next \"yes\".",
+          "tr": "Rehber, bir sponsoru yıllarca tutmanın yenisini bulmaktan daha verimli ve etkili olduğunu, çünkü programının faydasını onlara zaten gösterdiğini söyler. Ayrıca sponsorlukların genellikle kendiliğinden yenilenmediğini hatırlatır; bir sonraki \"evet\"i kazandıran şey ilişkidir."
+        },
+        "hint": {
+          "en": "Compare starting from zero with building on a relationship.",
+          "tr": "Sıfırdan başlamayı bir ilişkinin üzerine inşa etmekle karşılaştır."
+        },
+        "options": [
+          {
+            "id": "efficient",
+            "text": {
+              "en": "Keeping a sponsor is more efficient than finding a new one, and sponsorships rarely renew on their own",
+              "tr": "Bir sponsoru tutmak yenisini bulmaktan daha verimlidir ve sponsorluklar nadiren kendiliğinden yenilenir"
+            }
+          },
+          {
+            "id": "rule",
+            "text": {
+              "en": "FIRST forbids teams from changing sponsors between seasons",
+              "tr": "FIRST, takımların sezonlar arasında sponsor değiştirmesini yasaklar"
+            },
+            "feedback": {
+              "en": "There is no such rule. Retention is advice about efficiency, not a requirement.",
+              "tr": "Böyle bir kural yok. Sponsoru elde tutmak bir zorunluluk değil, verimlilikle ilgili bir tavsiyedir."
+            }
+          },
+          {
+            "id": "contract",
+            "text": {
+              "en": "Sponsors sign multi-year contracts, so the team must report to them",
+              "tr": "Sponsorlar çok yıllık sözleşme imzalar, bu yüzden takım onlara rapor vermek zorundadır"
+            },
+            "feedback": {
+              "en": "The guide says the opposite: sponsorships generally do not renew automatically.",
+              "tr": "Rehber tam tersini söyler: sponsorluklar genellikle kendiliğinden yenilenmez."
+            }
+          },
+          {
+            "id": "new-bad",
+            "text": {
+              "en": "New sponsors usually give less money than existing ones",
+              "tr": "Yeni sponsorlar genellikle mevcut olanlardan daha az para verir"
+            },
+            "feedback": {
+              "en": "The guide makes no such claim; its point is the effort of starting from scratch every year.",
+              "tr": "Rehber böyle bir iddiada bulunmaz; vurguladığı şey her yıl sıfırdan başlamanın zahmetidir."
+            }
+          }
+        ],
+        "correct": [
+          "efficient"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "stewardship-year",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put one sponsor's year with the team in order.",
+          "tr": "Bir sponsorun takımla geçen yılını sıraya koy."
+        },
+        "explanation": {
+          "en": "Recognition starts as soon as support arrives, updates continue through build and competition season (the Compass Alliance guide highlights these periods), the impact report closes the season, and the renewal conversation uses it before the next season's budget is fixed. Sponsorships generally do not renew automatically, so the cycle repeats every year.",
+          "tr": "Teşekkür, destek gelir gelmez başlar; güncellemeler yapım ve yarışma sezonu boyunca sürer (Compass Alliance rehberi bu dönemleri özellikle vurgular); etki raporu sezonu kapatır ve yenileme görüşmesi bir sonraki sezonun bütçesi kesinleşmeden önce bu rapordan yararlanır. Sponsorluklar genellikle kendiliğinden yenilenmediği için döngü her yıl tekrarlanır."
+        },
+        "hint": {
+          "en": "Follow the calendar from the first \"yes\" to the next one.",
+          "tr": "İlk \"evet\"ten bir sonrakine kadar takvimi izle."
+        },
+        "items": [
+          {
+            "en": "Thank-you card and sponsor added to the tracking sheet",
+            "tr": "Teşekkür kartı ve sponsorun takip tablosuna eklenmesi"
+          },
+          {
+            "en": "Logo placed on the website and shirts as the tier promised",
+            "tr": "Logonun seviyenin vaat ettiği şekilde web sitesine ve tişörtlere eklenmesi"
+          },
+          {
+            "en": "Build-season update and invitation to a design review",
+            "tr": "Yapım sezonu güncellemesi ve tasarım incelemesine davet"
+          },
+          {
+            "en": "Competition updates and an invitation to watch an event",
+            "tr": "Yarışma güncellemeleri ve bir etkinliği izlemeye davet"
+          },
+          {
+            "en": "End-of-season impact report",
+            "tr": "Sezon sonu etki raporu"
+          },
+          {
+            "en": "Renewal conversation before next season's budget is final",
+            "tr": "Gelecek sezonun bütçesi kesinleşmeden önce yenileme görüşmesi"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Writing the impact report**\n\nAn impact report answers the sponsor's real question: \"What did our support make possible?\" The structure below is general communication practice built on the Fundraising Guide's advice:\n\n- **Thank them for their specific support**, using your tracking sheet.\n- **Show concrete results** of their support (\"the plates you cut let us finish the drivetrain three weeks earlier\").\n- **Season highlights beyond rankings.** The guide reminds teams that event success is not only standings and awards: a new technology, a new organizational process, a robot that was reliable in every match, a new scouting system.\n- **Outreach with [[concept:impact-evidence|evidence]]**: dates, numbers, sign-in sheets.\n- **Photos only with [[concept:photo-consent|consent]].** FIRST's Youth Protection Program Guide (updated August 2026) says to obtain appropriate consent before posting photos or videos of youth participants. Follow your team's and school's rules, and leave out anyone without consent.\n- **Next season and a polite renewal ask**, with an invitation to see the team.\n\nIf a sponsor decides to leave, [[concept:gracious-professionalism|Gracious Professionalism]] still applies: thank them, ask whether they would like to stay in touch, and keep the door open.",
+        "tr": "**Etki raporunu yazmak**\n\nEtki raporu sponsorun asıl sorusunu yanıtlar: \"Desteğimiz neyi mümkün kıldı?\" Aşağıdaki yapı, Fundraising Guide'ın tavsiyelerine dayanan genel bir iletişim uygulamasıdır:\n\n- Takip tablonu kullanarak **somut desteği için teşekkür et**.\n- Desteğin **somut sonuçlarını göster** (\"kestiğiniz plakalar sayesinde şasiyi üç hafta erken bitirdik\").\n- **Sıralamanın ötesinde sezonun öne çıkanları.** Rehber, etkinlik başarısının yalnızca sıralama ve ödül olmadığını hatırlatır: yeni bir teknoloji, yeni bir organizasyon süreci, her maçta güvenilir çalışan bir robot, yeni bir scouting sistemi.\n- **[[concept:impact-evidence|Kanıtlı]] outreach**: tarihler, sayılar, imza listeleri.\n- **Fotoğraflar yalnızca [[concept:photo-consent|izinle]].** FIRST'ün Youth Protection Program Guide'ı (Ağustos 2026 güncellemesi), genç katılımcıların fotoğraf veya videolarını paylaşmadan önce uygun izin alınmasını söyler. Takımının ve okulunun kurallarına uy; izni olmayan kimseyi rapora koyma.\n- **Gelecek sezon ve kibar bir yenileme isteği**, takımı görmeye davetle birlikte.\n\nBir sponsor ayrılmaya karar verirse de [[concept:gracious-professionalism|Gracious Professionalism]] geçerlidir: teşekkür et, iletişimde kalmak isteyip istemediklerini sor ve kapıyı açık bırak."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "public-photo",
+        "type": "true-false",
+        "prompt": {
+          "en": "A photo taken at a public competition can go into the sponsor report without checking consent, because everyone at the event could see the students anyway.",
+          "tr": "Herkese açık bir yarışmada çekilmiş bir fotoğraf, izin kontrol edilmeden sponsor raporuna konabilir; çünkü etkinlikteki herkes öğrencileri zaten görebiliyordu."
+        },
+        "explanation": {
+          "en": "False. FIRST's Youth Protection Program Guide says to obtain appropriate consent before posting photos or videos of youth participants, and a report sent to a company may be shared further inside it. Check your team's consent list and your school's rules before any photo of a student leaves the team.",
+          "tr": "Yanlış. FIRST'ün Youth Protection Program Guide'ı, genç katılımcıların fotoğraf veya videolarını paylaşmadan önce uygun izin alınmasını söyler; bir şirkete gönderilen rapor da şirket içinde başkalarıyla paylaşılabilir. Bir öğrencinin fotoğrafı takımın dışına çıkmadan önce takımın izin listesini ve okulunun kurallarını kontrol et."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "non-award-success",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "The team won no awards this season. Which of these can the report honestly present as successes? Select all that apply.",
+          "tr": "Takım bu sezon hiç ödül kazanmadı. Rapor bunlardan hangilerini dürüstçe başarı olarak sunabilir? Uyanların hepsini seç."
+        },
+        "explanation": {
+          "en": "The Fundraising Guide says event success is not just final standings and awards: working with a new technology, implementing a new organizational process and a robot that was reliable in each match all count. Blaming referees is neither a success nor gracious.",
+          "tr": "Fundraising Guide, etkinlik başarısının yalnızca final sıralaması ve ödüller olmadığını söyler: yeni bir teknolojiyle çalışmak, yeni bir organizasyon süreci uygulamak ve her maçta güvenilir çalışan bir robot da başarıdır. Hakemleri suçlamak ne başarıdır ne de nazik bir davranış."
+        },
+        "hint": {
+          "en": "Three options match.",
+          "tr": "Üç seçenek uyuyor."
+        },
+        "options": [
+          {
+            "id": "reliable",
+            "text": {
+              "en": "The robot worked in every one of its matches",
+              "tr": "Robot maçlarının hepsinde çalıştı"
+            }
+          },
+          {
+            "id": "new-tech",
+            "text": {
+              "en": "Students learned to use a new type of motor controller",
+              "tr": "Öğrenciler yeni bir motor sürücü türünü kullanmayı öğrendi"
+            }
+          },
+          {
+            "id": "process",
+            "text": {
+              "en": "The team started a new scouting system run by first-year students",
+              "tr": "Takım, birinci yıl öğrencilerinin yürüttüğü yeni bir scouting sistemi başlattı"
+            }
+          },
+          {
+            "id": "referees",
+            "text": {
+              "en": "\"We would have won if the referees had been fair\"",
+              "tr": "\"Hakemler adil olsaydı kazanırdık\""
+            },
+            "feedback": {
+              "en": "This is not a success, and complaining about volunteers in a report to a sponsor reflects badly on the team.",
+              "tr": "Bu bir başarı değil; bir sponsora verilen raporda gönüllülerden şikâyet etmek takımı kötü gösterir."
+            }
+          }
+        ],
+        "correct": [
+          "reliable",
+          "new-tech",
+          "process"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "outreach-growth",
+        "type": "numeric",
+        "prompt": {
+          "en": "Your sign-in sheets show 240 attendees at outreach events last season and 300 this season. By what percentage did attendance grow? (Illustrative numbers.)",
+          "tr": "İmza listelerin, geçen sezon outreach etkinliklerinde 240, bu sezon 300 katılımcı olduğunu gösteriyor. Katılım yüzde kaç arttı? (Örnek rakamlar.)"
+        },
+        "explanation": {
+          "en": "Growth = (300 − 240) ÷ 240 × 100 = 60 ÷ 240 × 100 = 25%. Always divide by the starting value. A number like this, backed by sign-in sheets, is the kind of checkable evidence an impact report needs.",
+          "tr": "Artış = (300 − 240) ÷ 240 × 100 = 60 ÷ 240 × 100 = %25. Her zaman başlangıç değerine böl. İmza listeleriyle desteklenen böyle bir sayı, bir etki raporunun ihtiyaç duyduğu türden kontrol edilebilir bir kanıttır."
+        },
+        "hint": {
+          "en": "Find the difference, then divide by last season's number.",
+          "tr": "Farkı bul, sonra geçen sezonun sayısına böl."
+        },
+        "answer": 25,
+        "tolerance": 0.5,
+        "unit": {
+          "en": "%",
+          "tr": "%"
+        },
+        "commonMistakes": [
+          {
+            "value": 20,
+            "feedback": {
+              "en": "You divided by this season's 300. Percentage growth divides by the starting value, 240.",
+              "tr": "Bu sezonun 300'üne böldün. Yüzde artışta başlangıç değerine, yani 240'a bölünür."
+            }
+          },
+          {
+            "value": 60,
+            "feedback": {
+              "en": "60 is the number of extra attendees, not the percentage.",
+              "tr": "60, fazladan gelen katılımcı sayısıdır; yüzde değil."
+            }
+          },
+          {
+            "value": 125,
+            "feedback": {
+              "en": "That is this season as a percentage of last season. The growth is the part above 100%.",
+              "tr": "Bu, bu sezonun geçen sezona oranı. Artış, %100'ün üzerindeki kısımdır."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "weak-report",
+        "type": "error-detection",
+        "prompt": {
+          "en": "Review this draft impact report. Select the three lines that need to be fixed.",
+          "tr": "Bu taslak etki raporunu incele. Düzeltilmesi gereken üç satırı seç."
+        },
+        "code": "Dear Ms. Kaya,\nThank you for supporting Team 0000 this season.\nWe had a great season and did lots of cool stuff.\nWith your 14 water-jet cut plates, our drivetrain was ready in 2 weeks instead of 5.\nWe reached 300 people at 8 outreach events (sign-in sheets attached).\nAttached: 20 photos from our pit, including close-ups of visiting children.\nPlease transfer next season's money by September.",
+        "errorLines": [
+          3,
+          6,
+          7
+        ],
+        "explanation": {
+          "en": "Line 3 is vague: it tells the sponsor nothing they can see. Line 6 sends close-up photos of children without any mention of consent; FIRST's Youth Protection Program Guide says to obtain appropriate consent before posting photos of youth participants, and visiting children are not even team members. Line 7 treats renewal as automatic and sounds like a demand; the Fundraising Guide says sponsorships must be requested again each season, so ask politely. Lines 4 and 5 are strong: specific, measurable and backed by evidence.",
+          "tr": "3. satır belirsiz: sponsora görebileceği hiçbir şey söylemiyor. 6. satır, izinden hiç söz etmeden çocukların yakın çekim fotoğraflarını gönderiyor; FIRST'ün Youth Protection Program Guide'ı genç katılımcıların fotoğraflarını paylaşmadan önce uygun izin alınmasını söyler ve ziyaretçi çocuklar takım üyesi bile değil. 7. satır yenilemeyi kendiliğinden olacakmış gibi ele alıyor ve bir talimat gibi duruyor; Fundraising Guide sponsorlukların her sezon yeniden istenmesi gerektiğini söyler, bu yüzden kibarca iste. 4. ve 5. satırlar güçlü: somut, ölçülebilir ve kanıtlı."
+        },
+        "hint": {
+          "en": "Look for one vague line, one privacy problem and one line about money.",
+          "tr": "Bir belirsiz satır, bir gizlilik sorunu ve parayla ilgili bir satır ara."
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "sponsor-leaving",
+        "type": "scenario",
+        "prompt": {
+          "en": "After reading your impact report, a three-year sponsor writes: \"Our budget has been cut, so we will not be able to renew next season.\"",
+          "tr": "Etki raporunu okuduktan sonra üç yıllık bir sponsor şöyle yazıyor: \"Bütçemiz kesildi, bu yüzden gelecek sezon yenileyemeyeceğiz.\""
+        },
+        "explanation": {
+          "en": "Gracious Professionalism, which the Fundraising Guide applies to sponsor relations, means taking a \"no\" with grace. The guide also suggests leaving room for other kinds of support and keeping contacts for future seasons. Listing a former sponsor as current would be misleading; a past-supporter thank-you, if they agree, keeps the goodwill honest.",
+          "tr": "Fundraising Guide'ın sponsor ilişkilerine uyguladığı Gracious Professionalism, bir \"hayır\"ı nezaketle karşılamak demektir. Rehber ayrıca başka türlü desteklere yer bırakmayı ve iletişim bilgilerini gelecek sezonlar için saklamayı önerir. Eski bir sponsoru mevcut sponsor gibi göstermek yanıltıcı olur; kabul ederlerse bir \"geçmiş destekçi\" teşekkürü iyi niyeti dürüst biçimde korur."
+        },
+        "hint": {
+          "en": "Thank, keep the door open, and stay honest in public.",
+          "tr": "Teşekkür et, kapıyı açık bırak ve herkese açık alanda dürüst kal."
+        },
+        "start": "reply",
+        "nodes": [
+          {
+            "id": "reply",
+            "text": {
+              "en": "How do you reply?",
+              "tr": "Nasıl yanıt verirsin?"
+            },
+            "choices": [
+              {
+                "id": "thank",
+                "text": {
+                  "en": "Thank them for three years of support, say you understand, and ask whether they would like to keep receiving updates or help in another way, such as a mentor visit",
+                  "tr": "Üç yıllık destekleri için teşekkür et, anlayışla karşıladığını söyle ve güncellemeleri almaya devam etmek ya da başka bir şekilde (örneğin bir mühendis ziyaretiyle) yardım etmek isteyip istemediklerini sor"
+                },
+                "next": "listing"
+              },
+              {
+                "id": "guilt",
+                "text": {
+                  "en": "Explain that students will suffer without their money and ask them to reconsider",
+                  "tr": "Paraları olmadan öğrencilerin zor durumda kalacağını anlat ve yeniden düşünmelerini iste"
+                },
+                "next": "guilt-end"
+              },
+              {
+                "id": "silent",
+                "text": {
+                  "en": "Do not reply and delete them from the contact list",
+                  "tr": "Yanıt verme ve onları iletişim listesinden sil"
+                },
+                "next": "silent-end"
+              }
+            ]
+          },
+          {
+            "id": "guilt-end",
+            "text": {
+              "en": "The contact feels pressured for a decision that was not theirs to make, and the relationship ends badly. Pressure after a \"no\" goes against Gracious Professionalism.",
+              "tr": "İletişim kişisi, kendi vermediği bir karar için baskı altında hissediyor ve ilişki kötü bitiyor. Bir \"hayır\"dan sonra baskı yapmak Gracious Professionalism'e aykırıdır."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "silent-end",
+            "text": {
+              "en": "Two years later the company's budget recovers, but nobody on the team has their contact any more. The guide asks you to record outcomes and keep contacts for future seasons.",
+              "tr": "İki yıl sonra şirketin bütçesi düzeliyor ama takımda artık kimsede iletişim bilgileri yok. Rehber sonuçları kaydetmeni ve iletişim bilgilerini gelecek sezonlar için saklamanı ister."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "listing",
+            "text": {
+              "en": "They thank you and say they would love to stay on the newsletter. Next season, what do you do with their logo on the website's sponsor page?",
+              "tr": "Teşekkür ediyorlar ve bültende kalmayı çok istediklerini söylüyorlar. Gelecek sezon, web sitesinin sponsor sayfasındaki logolarıyla ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "past",
+                "text": {
+                  "en": "Move them from \"current sponsors\" to a \"past supporters\" thank-you, after checking that they are happy with it",
+                  "tr": "Bundan memnun olduklarını teyit ettikten sonra onları \"mevcut sponsorlar\"dan \"geçmiş destekçilerimiz\" teşekkür bölümüne taşı"
+                },
+                "next": "past-end"
+              },
+              {
+                "id": "keep",
+                "text": {
+                  "en": "Leave them under \"current sponsors\" so the list looks longer",
+                  "tr": "Liste daha uzun görünsün diye onları \"mevcut sponsorlar\" altında bırak"
+                },
+                "next": "keep-end"
+              }
+            ]
+          },
+          {
+            "id": "past-end",
+            "text": {
+              "en": "The company stays connected through the newsletter, sees the team's progress and, when its budget recovers, the renewal conversation starts from an existing relationship. Gracious Professionalism and honest recognition kept the door open.",
+              "tr": "Şirket bülten aracılığıyla bağlantıda kalıyor, takımın ilerlemesini görüyor ve bütçesi düzeldiğinde yenileme görüşmesi var olan bir ilişkiden başlıyor. Gracious Professionalism ve dürüst teşekkür kapıyı açık tuttu."
+            },
+            "outcome": "success"
+          },
+          {
+            "id": "keep-end",
+            "text": {
+              "en": "Another company sees the list and assumes the former sponsor is still paying; the former sponsor's staff notice too. Listing a sponsor that has left misleads the public and other sponsors.",
+              "tr": "Başka bir şirket listeyi görüp eski sponsorun hâlâ ödeme yaptığını sanıyor; eski sponsorun çalışanları da bunu fark ediyor. Ayrılmış bir sponsoru listede tutmak kamuoyunu ve diğer sponsorları yanıltır."
+            },
+            "outcome": "failure"
+          }
+        ]
+      }
+    }
+  ]
+}

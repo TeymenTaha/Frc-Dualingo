@@ -1,0 +1,97 @@
+{
+  "slug": "sponsor-relations",
+  "title": {
+    "en": "Sponsor Relations",
+    "tr": "Sponsor İlişkileri"
+  },
+  "description": {
+    "en": "Win support with pitches, budgets and grant applications, then keep sponsors with recognition and impact reports.",
+    "tr": "Sunumlar, bütçeler ve hibe başvurularıyla destek kazan; teşekkür ve etki raporlarıyla sponsorlarını koru."
+  },
+  "requires": [
+    "team-communication"
+  ],
+  "stages": [
+    {
+      "slug": "winning-support",
+      "title": {
+        "en": "Winning Support",
+        "tr": "Destek Kazanmak"
+      },
+      "description": {
+        "en": "Pitch to sponsors, build a season budget and apply for grants.",
+        "tr": "Sponsorlara sunum yap, sezon bütçesi hazırla ve hibelere başvur."
+      },
+      "lessons": [
+        {
+          "slug": "sponsor-pitch-meeting",
+          "title": {
+            "en": "The Sponsor Pitch Meeting",
+            "tr": "Sponsor Sunumu Görüşmesi"
+          },
+          "description": {
+            "en": "Prepare and run an in-person pitch, including questions and \"no\".",
+            "tr": "Yüz yüze bir sunumu hazırla ve yürüt; sorular ve \"hayır\" dahil."
+          }
+        },
+        {
+          "slug": "team-budget",
+          "title": {
+            "en": "Building a Team Budget",
+            "tr": "Takım Bütçesi Hazırlama"
+          },
+          "description": {
+            "en": "Plan expenses and income, and turn the gap into a fundraising goal.",
+            "tr": "Giderleri ve geliri planla, aradaki farkı kaynak hedefine dönüştür."
+          }
+        },
+        {
+          "slug": "grants-and-applications",
+          "title": {
+            "en": "Grants and Applications",
+            "tr": "Hibeler ve Başvurular"
+          },
+          "description": {
+            "en": "Read grant criteria, write honest answers and keep records.",
+            "tr": "Hibe kriterlerini oku, dürüst cevaplar yaz ve kayıt tut."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "keeping-sponsors",
+      "title": {
+        "en": "Keeping Sponsors",
+        "tr": "Sponsorları Korumak"
+      },
+      "description": {
+        "en": "Deliver what you promised and show sponsors their impact.",
+        "tr": "Verdiğin sözleri tut ve sponsorlara etkilerini göster."
+      },
+      "lessons": [
+        {
+          "slug": "sponsor-recognition",
+          "title": {
+            "en": "Recognizing Sponsors",
+            "tr": "Sponsorlara Teşekkür"
+          },
+          "description": {
+            "en": "Logos, posts and benefits that match the promised tiers.",
+            "tr": "Vaat edilen seviyelere uyan logolar, gönderiler ve ayrıcalıklar."
+          }
+        },
+        {
+          "slug": "sponsor-reports",
+          "title": {
+            "en": "Sponsor Impact Reports",
+            "tr": "Sponsor Etki Raporları"
+          },
+          "description": {
+            "en": "Report the season's impact and ask for renewal with care.",
+            "tr": "Sezonun etkisini raporla ve yenilemeyi özenle iste."
+          }
+        }
+      ]
+    }
+  ]
+}

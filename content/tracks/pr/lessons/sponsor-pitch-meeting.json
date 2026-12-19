@@ -1,0 +1,466 @@
+{
+  "slug": "sponsor-pitch-meeting",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/sponsor-relations.pdf",
+      "title": "How To: Sponsor Relations (The Compass Alliance, with FIRST)",
+      "version": "Rev. 1.0, Dec. 2018",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/about/vision-and-mission",
+      "title": "FIRST Vision and Mission (Core Values, Gracious Professionalism)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Your first email worked: a company manager agreed to meet. Now comes the **[[concept:sponsor-pitch|sponsor pitch]]**, a short conversation in which students present the team and make a clear request.\n\nThe Compass Alliance guide shared by FIRST (\"How To: Sponsor Relations\", 2018) suggests offering a presentation to the company's decision makers, ideally with a robot demonstration: once they see what you do and hear from team members, they are often more inclined to sponsor. FIRST's Fundraising Guide (Rev. July 2026) adds that sponsors are often more receptive to an ask that comes from students than from adults.\n\n**Before the meeting**\n\n- **Research the company**: what it makes or does, where it works, and what it already supports. The Fundraising Guide's first campaign step is literally \"research, research, and more research\".\n- **Personalize the story** to this audience: why would this company, and this person, care?\n- **Know your key points** so you can steer the conversation, and **practise out loud** with teammates; the guide recommends role play before calls and in-person visits.\n- Bring your [[concept:sponsor-packet|sponsor packet]] and, if possible, the robot.",
+        "tr": "İlk e-postan işe yaradı: bir şirket yöneticisi görüşmeyi kabul etti. Sırada **[[concept:sponsor-pitch|sponsor sunumu]]** var: öğrencilerin takımı tanıttığı ve net bir istekte bulunduğu kısa bir görüşme.\n\nFIRST'ün paylaştığı Compass Alliance rehberi (\"How To: Sponsor Relations\", 2018), şirketin karar vericilerine, mümkünse robot gösterisiyle birlikte bir sunum yapmayı teklif etmeyi önerir: ne yaptığınızı görüp takım üyelerini dinlediklerinde sponsor olmaya çoğu zaman daha istekli olurlar. FIRST'ün Fundraising Guide'ı (Rev. Temmuz 2026) da sponsorların, yetişkinlerden çok öğrencilerden gelen bir isteğe daha açık olabildiğini ekler.\n\n**Görüşmeden önce**\n\n- **Şirketi araştır**: ne ürettiğini veya ne yaptığını, nerede çalıştığını ve şu an neleri desteklediğini. Fundraising Guide'daki kampanyanın ilk adımı kelimenin tam anlamıyla \"araştır, araştır, yine araştır\"dır.\n- **Hikâyeni bu dinleyiciye göre uyarla**: bu şirket ve bu kişi neden önemsesin?\n- **Ana noktalarını bil** ki görüşmeyi yönlendirebilesin ve takım arkadaşlarınla **sesli prova yap**; rehber telefon görüşmelerinden ve yüz yüze ziyaretlerden önce canlandırma (role play) yapmayı önerir.\n- [[concept:sponsor-packet|Sponsor dosyanı]] ve mümkünse robotu yanında getir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "before-meeting",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "The meeting with a local manufacturing company is in three days. Which preparation matters most?",
+          "tr": "Yerel bir imalat şirketiyle görüşmeye üç gün var. En önemli hazırlık hangisi?"
+        },
+        "explanation": {
+          "en": "The Fundraising Guide puts research first and asks you to personalize the story to the audience, then practise it out loud. Knowing what the company does lets you connect your request to its interests, for example its products or its need for future engineers.",
+          "tr": "Fundraising Guide araştırmayı ilk sıraya koyar; hikâyeyi dinleyiciye göre uyarlamanı ve sonra sesli prova yapmanı ister. Şirketin ne yaptığını bilmek, isteğini şirketin ilgi alanlarına bağlamanı sağlar; örneğin ürünlerine veya geleceğin mühendislerine olan ihtiyacına."
+        },
+        "hint": {
+          "en": "Who are you talking to, and why would they care?",
+          "tr": "Kiminle konuşuyorsun ve neden önemsesinler?"
+        },
+        "options": [
+          {
+            "id": "research",
+            "text": {
+              "en": "Research what the company does and plan how your story connects to it, then rehearse with teammates",
+              "tr": "Şirketin ne yaptığını araştırmak, hikâyenin buna nasıl bağlanacağını planlamak, sonra takım arkadaşlarıyla prova yapmak"
+            }
+          },
+          {
+            "id": "slides",
+            "text": {
+              "en": "Make a 40-slide presentation covering every season since the team was founded",
+              "tr": "Takımın kuruluşundan bu yana her sezonu anlatan 40 slaytlık bir sunum hazırlamak"
+            },
+            "feedback": {
+              "en": "A meeting is a conversation. The guide says the key story should fit in 2–3 minutes; long histories bury the point.",
+              "tr": "Görüşme bir sohbettir. Rehber ana hikâyenin 2–3 dakikaya sığması gerektiğini söyler; uzun bir geçmiş anlatımı asıl mesajı gömer."
+            }
+          },
+          {
+            "id": "memorize",
+            "text": {
+              "en": "Memorize a script word for word so nothing can go wrong",
+              "tr": "Hiçbir şey ters gitmesin diye metni kelimesi kelimesine ezberlemek"
+            },
+            "feedback": {
+              "en": "Practice helps, but the guide talks about knowing your key points so you can steer a real conversation, not reciting a script.",
+              "tr": "Prova faydalıdır; ama rehber metin okumaktan değil, gerçek bir sohbeti yönlendirebilmek için ana noktaları bilmekten söz eder."
+            }
+          },
+          {
+            "id": "adults",
+            "text": {
+              "en": "Let a mentor do all the talking so the team looks more professional",
+              "tr": "Takım daha profesyonel görünsün diye bütün konuşmayı bir mentorun yapması"
+            },
+            "feedback": {
+              "en": "The guide notes sponsors can be more receptive to an ask from students, and the campaign is a learning opportunity for them.",
+              "tr": "Rehber, sponsorların öğrencilerden gelen isteğe daha açık olabildiğini ve kampanyanın öğrenciler için bir öğrenme fırsatı olduğunu belirtir."
+            }
+          }
+        ],
+        "correct": [
+          "research"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**During the meeting**\n\nUse the same five-part story you know from the first email (hook, problem, solution, brag, [[concept:call-to-action|call to action]]), told in about 2–3 minutes. Then stop and let the other person talk.\n\n- **The ask is specific.** The Fundraising Guide's example: \"A $200 sponsorship could provide XYZ for the team this season. Are you able to help?\" Tie the request to a real need, and leave room for another kind of help (an [[concept:in-kind-donation|in-kind donation]], an introduction, volunteering).\n- **Evidence on demand.** The guide warns against reciting lists of statistics in a first short story. Mention one strong, true example, and keep your [[concept:impact-evidence|impact evidence]] and budget ready for follow-up questions.\n- **No insider language.** \"We were Impact finalists\" means nothing to someone outside FIRST unless you explain it.\n- **Questions you cannot answer**: say you will check and reply in writing. Do not guess. The guide notes that one of the first questions donors often ask is whether a donation is tax-deductible, which depends on how your team is organized (school, foundation, association); ask your mentor what to say.",
+        "tr": "**Görüşme sırasında**\n\nİlk e-postadan bildiğin beş parçalı hikâyeyi (dikkat çekme, sorun, çözüm, başarılar, [[concept:call-to-action|harekete geçirme çağrısı]]) yaklaşık 2–3 dakikada anlat. Sonra dur ve karşındakinin konuşmasına izin ver.\n\n- **İstek somuttur.** Fundraising Guide'ın örneği: \"200 dolarlık bir sponsorluk bu sezon takım için şunu sağlayabilir. Yardımcı olabilir misiniz?\" İsteği gerçek bir ihtiyaca bağla ve başka türlü bir yardıma da yer bırak ([[concept:in-kind-donation|ayni bağış]], bir tanıştırma, gönüllülük).\n- **Kanıt hazırda.** Rehber, ilk kısa hikâyede istatistik listeleri sıralamamayı öğütler. Güçlü ve doğru tek bir örnekten söz et; [[concept:impact-evidence|etki kanıtlarını]] ve bütçeni sonraki sorular için hazır tut.\n- **İç jargon yok.** \"Impact finalistiydik\" cümlesi, açıklamazsan FIRST dışındaki biri için hiçbir şey ifade etmez.\n- **Cevaplayamadığın sorular**: kontrol edip yazılı olarak döneceğini söyle. Tahmin yürütme. Rehber, bağışçıların ilk sorduğu sorulardan birinin bağışın vergiden düşülüp düşülemeyeceği olduğunu belirtir; bu, takımının nasıl örgütlendiğine (okul, vakıf, dernek) bağlıdır. Ne söyleyeceğini mentoruna sor."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pitch-order",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the steps of a sponsor pitch meeting in order.",
+          "tr": "Bir sponsor sunumu görüşmesinin adımlarını sıraya koy."
+        },
+        "explanation": {
+          "en": "Open politely, then follow the Fundraising Guide's story order: hook, problem and solution, brag, and the specific call to action. After the ask comes listening: questions and next steps. The Compass Alliance guide adds that after any call you should send a short email summarizing the next steps; the same applies after a meeting.",
+          "tr": "Kibar bir açılış yap, sonra Fundraising Guide'daki hikâye sırasını izle: dikkat çekme, sorun ve çözüm, başarılar ve somut harekete geçirme çağrısı. İstekten sonra dinleme gelir: sorular ve sonraki adımlar. Compass Alliance rehberi, her görüşmeden sonra sonraki adımları özetleyen kısa bir e-posta gönderilmesini önerir; bu yüz yüze görüşme için de geçerlidir."
+        },
+        "hint": {
+          "en": "The ask comes after the story, and the written summary comes last.",
+          "tr": "İstek hikâyeden sonra gelir; yazılı özet en sondadır."
+        },
+        "items": [
+          {
+            "en": "Thank them for their time and introduce yourselves",
+            "tr": "Zaman ayırdıkları için teşekkür et ve kendinizi tanıtın"
+          },
+          {
+            "en": "Hook: a short picture that makes them care",
+            "tr": "Dikkat çekme: önemsemelerini sağlayacak kısa bir tablo"
+          },
+          {
+            "en": "Problem and how the team solves it",
+            "tr": "Sorun ve takımın bunu nasıl çözdüğü"
+          },
+          {
+            "en": "One strong, true example of the team's impact",
+            "tr": "Takımın etkisine dair güçlü ve doğru tek bir örnek"
+          },
+          {
+            "en": "The specific ask, linked to a real need",
+            "tr": "Gerçek bir ihtiyaca bağlanmış somut istek"
+          },
+          {
+            "en": "Answer their questions and agree on next steps",
+            "tr": "Sorularını yanıtla ve sonraki adımlarda anlaş"
+          },
+          {
+            "en": "Send a short email summarizing the next steps",
+            "tr": "Sonraki adımları özetleyen kısa bir e-posta gönder"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "best-ask",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "You are meeting a sheet-metal shop. Your budget shows the team still needs the drivetrain plates. Which ask is best?",
+          "tr": "Bir sac metal atölyesiyle görüşüyorsun. Bütçen, takımın hâlâ şasi plakalarına ihtiyacı olduğunu gösteriyor. En iyi istek hangisi?"
+        },
+        "explanation": {
+          "en": "The Fundraising Guide asks for specific details while leaving room for the sponsor to offer something else. This ask names exactly what is needed, fits what the shop already does (an in-kind donation) and offers an alternative.",
+          "tr": "Fundraising Guide, sponsorun başka bir şey önerebilmesine yer bırakırken ayrıntıları net vermeyi ister. Bu istek tam olarak neye ihtiyaç olduğunu söylüyor, atölyenin zaten yaptığı işe uyuyor (ayni bağış) ve bir alternatif sunuyor."
+        },
+        "hint": {
+          "en": "Look for the ask that is specific and still flexible.",
+          "tr": "Hem somut hem de esnek olan isteği ara."
+        },
+        "options": [
+          {
+            "id": "specific",
+            "text": {
+              "en": "\"Could your shop cut our 12 drivetrain plates this season? If that is not possible, cutting at material cost would also help a lot.\"",
+              "tr": "\"Atölyeniz bu sezon 12 şasi plakamızı kesebilir mi? Mümkün değilse, yalnızca malzeme bedeline kesim de çok yardımcı olur.\""
+            }
+          },
+          {
+            "id": "vague",
+            "text": {
+              "en": "\"Any help at all would be great.\"",
+              "tr": "\"Herhangi bir yardım harika olur.\""
+            },
+            "feedback": {
+              "en": "Without a clear ask the listener has to guess what you need, and a guessing listener usually does nothing.",
+              "tr": "Net bir istek olmadan dinleyici neye ihtiyacın olduğunu tahmin etmek zorunda kalır; tahmin eden dinleyici de çoğu zaman hiçbir şey yapmaz."
+            }
+          },
+          {
+            "id": "everything",
+            "text": {
+              "en": "\"Could you cover our whole season budget?\"",
+              "tr": "\"Tüm sezon bütçemizi karşılayabilir misiniz?\""
+            },
+            "feedback": {
+              "en": "Asking a small shop for everything ignores what it can realistically give and what it does best.",
+              "tr": "Küçük bir atölyeden her şeyi istemek, gerçekçi olarak ne verebileceğini ve en iyi ne yaptığını görmezden gelir."
+            }
+          },
+          {
+            "id": "unrelated",
+            "text": {
+              "en": "\"Could you pay for our team hoodies?\"",
+              "tr": "\"Takım sweatshirtlerimizin parasını öder misiniz?\""
+            },
+            "feedback": {
+              "en": "It may be a real expense, but it ignores what this shop does and the need your budget shows.",
+              "tr": "Gerçek bir gider olabilir ama bu atölyenin ne yaptığını ve bütçenin gösterdiği ihtiyacı göz ardı eder."
+            }
+          }
+        ],
+        "correct": [
+          "specific"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "statistics",
+        "type": "true-false",
+        "prompt": {
+          "en": "In the first minutes of a pitch, the strongest approach is to list as many team statistics as possible.",
+          "tr": "Bir sunumun ilk dakikalarında en güçlü yaklaşım, olabildiğince çok takım istatistiğini sıralamaktır."
+        },
+        "explanation": {
+          "en": "False. The Fundraising Guide's cautions say not to recite lists of statistics in an initial contact, when you need to get your points across quickly. Statistics have their place: keep the data ready for follow-up conversations once the person has shown interest.",
+          "tr": "Yanlış. Fundraising Guide'ın uyarıları, mesajını hızlıca iletmen gereken ilk temasta istatistik listeleri sıralamamayı söyler. İstatistiklerin de yeri vardır: kişi ilgi gösterdikten sonraki konuşmalar için verileri hazır tut."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "sponsor-questions",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each question a manager might ask to the material you should have ready.",
+          "tr": "Bir yöneticinin sorabileceği her soruyu, hazır tutman gereken materyalle eşleştir."
+        },
+        "explanation": {
+          "en": "The Compass Alliance guide says a sponsor package should show a breakdown of expenses so businesses see where their money would go, and list what the team offers in return. Linking the company's goals to yours and offering a demo at their site are also in its recommendations.",
+          "tr": "Compass Alliance rehberi, sponsor dosyasının işletmelerin paralarının nereye gideceğini görebilmesi için giderlerin dökümünü göstermesini ve takımın karşılığında ne sunduğunu listelemesini söyler. Şirketin hedeflerini sizinkilere bağlamak ve kendi tesislerinde gösteri teklif etmek de önerileri arasındadır."
+        },
+        "pairs": [
+          {
+            "id": "money",
+            "left": {
+              "en": "Where would our money go?",
+              "tr": "Paramız nereye gidecek?"
+            },
+            "right": {
+              "en": "A breakdown of the season budget",
+              "tr": "Sezon bütçesinin dökümü"
+            }
+          },
+          {
+            "id": "benefits",
+            "left": {
+              "en": "What do we get in return?",
+              "tr": "Karşılığında ne alırız?"
+            },
+            "right": {
+              "en": "Your sponsorship tiers and their benefits",
+              "tr": "Sponsorluk seviyelerin ve ayrıcalıkları"
+            }
+          },
+          {
+            "id": "why-us",
+            "left": {
+              "en": "Why did you come to us?",
+              "tr": "Neden bize geldiniz?"
+            },
+            "right": {
+              "en": "How the team's goals connect to the company's",
+              "tr": "Takımın hedeflerinin şirketinkilerle bağlantısı"
+            }
+          },
+          {
+            "id": "see",
+            "left": {
+              "en": "Can our staff see what you build?",
+              "tr": "Çalışanlarımız ne yaptığınızı görebilir mi?"
+            },
+            "right": {
+              "en": "An offer of a robot demo at their site",
+              "tr": "Kendi tesislerinde robot gösterisi teklifi"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "tough-questions",
+        "type": "scenario",
+        "prompt": {
+          "en": "You are pitching to the owner of a local engineering firm. Things are going well, then come two hard moments.",
+          "tr": "Yerel bir mühendislik firmasının sahibine sunum yapıyorsun. Her şey iyi gidiyor, sonra iki zor an geliyor."
+        },
+        "explanation": {
+          "en": "Never guess at facts you are unsure of; promise to check and follow up in writing. The Fundraising Guide applies Gracious Professionalism to sponsor outreach: take a \"no\" with grace, thank the person for their time, record the outcome and keep the contact for future seasons. Its advice to leave room for other kinds of help gives a natural, polite question.",
+          "tr": "Emin olmadığın bilgiler hakkında asla tahmin yürütme; kontrol edip yazılı olarak döneceğine söz ver. Fundraising Guide, Gracious Professionalism'i sponsor çalışmalarına da uygular: \"hayır\"ı nezaketle karşıla, kişiye zaman ayırdığı için teşekkür et, sonucu kaydet ve iletişim bilgisini gelecek sezonlar için sakla. Rehberin başka türlü yardımlara yer bırakma tavsiyesi de doğal ve kibar bir soru sağlar."
+        },
+        "hint": {
+          "en": "Honesty first, and a \"no\" today is not the end of the relationship.",
+          "tr": "Önce dürüstlük; bugünkü bir \"hayır\" ilişkinin sonu değildir."
+        },
+        "start": "question",
+        "nodes": [
+          {
+            "id": "question",
+            "text": {
+              "en": "The owner asks: \"Can our company deduct this donation from its taxes?\" Nobody on the team knows the answer.",
+              "tr": "Firma sahibi soruyor: \"Bu bağışı vergiden düşebilir miyiz?\" Takımda kimse cevabı bilmiyor."
+            },
+            "choices": [
+              {
+                "id": "check",
+                "text": {
+                  "en": "\"Good question. Our mentor handles that; we will check and email you the answer this week.\"",
+                  "tr": "\"Güzel soru. Bu konuyla mentorumuz ilgileniyor; kontrol edip bu hafta size e-postayla cevap vereceğiz.\""
+                },
+                "next": "budget"
+              },
+              {
+                "id": "guess",
+                "text": {
+                  "en": "\"Yes, definitely, everything is deductible.\"",
+                  "tr": "\"Evet, kesinlikle, hepsi düşülebilir.\""
+                },
+                "next": "wrong-info"
+              }
+            ]
+          },
+          {
+            "id": "wrong-info",
+            "text": {
+              "en": "The firm's accountant later finds the answer was wrong for your team's legal structure. The owner now doubts everything else you said. A confident guess about money or law can cost more than \"I will check\".",
+              "tr": "Firmanın muhasebecisi sonradan cevabın takımının yasal yapısı için yanlış olduğunu fark ediyor. Firma sahibi artık söylediğin her şeyden şüphe ediyor. Para veya hukukla ilgili kendinden emin bir tahmin, \"kontrol edeceğim\" demekten daha pahalıya patlayabilir."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "budget",
+            "text": {
+              "en": "At the end the owner says: \"I like what you do, but we have no sponsorship budget this year.\"",
+              "tr": "Sonunda firma sahibi şöyle diyor: \"Yaptığınız işi beğendim ama bu yıl sponsorluk bütçemiz yok.\""
+            },
+            "choices": [
+              {
+                "id": "graceful",
+                "text": {
+                  "en": "Thank them, ask whether help in another form (for example machining time or a mentor's visit) could be possible, and record the answer",
+                  "tr": "Teşekkür et; başka bir biçimde yardımın (örneğin makine zamanı veya bir mühendisin ziyareti) mümkün olup olmayacağını sor ve cevabı kaydet"
+                },
+                "next": "graceful-end"
+              },
+              {
+                "id": "push",
+                "text": {
+                  "en": "Keep explaining how much the team needs the money until they change their mind",
+                  "tr": "Fikrini değiştirene kadar takımın paraya ne kadar ihtiyacı olduğunu anlatmaya devam et"
+                },
+                "next": "pushy-end"
+              },
+              {
+                "id": "leave",
+                "text": {
+                  "en": "Say \"OK\" and leave quickly without writing anything down",
+                  "tr": "\"Tamam\" deyip hiçbir şey not almadan hızla ayrıl"
+                },
+                "next": "lost-end"
+              }
+            ]
+          },
+          {
+            "id": "graceful-end",
+            "text": {
+              "en": "The owner offers two afternoons of machining time and asks you to get in touch again before next season. Your spreadsheet records both. This is the Fundraising Guide's advice in action: a gracious \"thank you for your time\", room for another kind of help, and a contact saved for the future.",
+              "tr": "Firma sahibi iki öğleden sonralık makine zamanı teklif ediyor ve gelecek sezondan önce tekrar iletişime geçmeni istiyor. Tablon ikisini de kaydediyor. Fundraising Guide'ın tavsiyesi uygulamada: nazik bir \"zaman ayırdığınız için teşekkürler\", başka türlü bir yardıma yer bırakmak ve gelecek için saklanan bir iletişim bilgisi."
+            },
+            "outcome": "success"
+          },
+          {
+            "id": "pushy-end",
+            "text": {
+              "en": "The owner becomes uncomfortable and ends the meeting. Pressure after a clear \"no\" goes against Gracious Professionalism, which the Fundraising Guide applies to sponsor outreach, and it closes the door for future seasons too.",
+              "tr": "Firma sahibi rahatsız oluyor ve görüşmeyi bitiriyor. Net bir \"hayır\"dan sonra baskı yapmak, Fundraising Guide'ın sponsor çalışmalarına uyguladığı Gracious Professionalism'e aykırıdır ve gelecek sezonların kapısını da kapatır."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "lost-end",
+            "text": {
+              "en": "Next season nobody remembers the meeting, and a new student emails the same firm as a stranger. The guide asks you to note every outcome and save contacts for future seasons; a polite \"no\" today can be a \"yes\" next year.",
+              "tr": "Gelecek sezon kimse bu görüşmeyi hatırlamıyor ve yeni bir öğrenci aynı firmaya yabancı biri gibi e-posta atıyor. Rehber her sonucu not etmeni ve iletişim bilgilerini gelecek sezonlar için saklamanı ister; bugünkü kibar bir \"hayır\", gelecek yıl \"evet\" olabilir."
+            },
+            "outcome": "failure"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "after-meeting",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "The meeting ended with \"Send me your budget and we will decide next week.\" What should the team do? Select all that apply.",
+          "tr": "Görüşme \"Bütçenizi gönderin, gelecek hafta karar vereceğiz\" sözüyle bitti. Takım ne yapmalı? Uyanların hepsini seç."
+        },
+        "explanation": {
+          "en": "The Compass Alliance guide recommends a short email summarizing the next steps after any call, so both sides agree on how to move forward; here it carries the promised budget. The Fundraising Guide's shared spreadsheet records dates, methods of contact and outcome. Posting a photo of the manager without asking, or emailing every day, damages the relationship you just started.",
+          "tr": "Compass Alliance rehberi, her görüşmeden sonra iki tarafın nasıl ilerleneceği konusunda hemfikir olması için sonraki adımları özetleyen kısa bir e-posta önerir; burada bu e-posta söz verilen bütçeyi de taşır. Fundraising Guide'daki ortak tablo iletişim tarihlerini, yöntemlerini ve sonucu kaydeder. Yöneticinin fotoğrafını izinsiz paylaşmak veya her gün e-posta atmak, yeni başlayan ilişkiye zarar verir."
+        },
+        "hint": {
+          "en": "Two options match.",
+          "tr": "İki seçenek uyuyor."
+        },
+        "options": [
+          {
+            "id": "summary",
+            "text": {
+              "en": "Send a short thank-you email the same day with the budget attached and the agreed next step",
+              "tr": "Aynı gün, bütçenin ekte olduğu ve kararlaştırılan sonraki adımı içeren kısa bir teşekkür e-postası gönder"
+            }
+          },
+          {
+            "id": "log",
+            "text": {
+              "en": "Update the team's sponsor spreadsheet with the date, what was discussed and the next step",
+              "tr": "Takımın sponsor tablosunu tarih, konuşulanlar ve sonraki adımla güncelle"
+            }
+          },
+          {
+            "id": "post",
+            "text": {
+              "en": "Post a photo of the manager on social media saying the company is \"our new sponsor\"",
+              "tr": "Yöneticinin fotoğrafını \"yeni sponsorumuz\" diyerek sosyal medyada paylaş"
+            },
+            "feedback": {
+              "en": "Nothing has been agreed yet, and you have no permission to post the photo or to name the company as a sponsor.",
+              "tr": "Henüz hiçbir şey kararlaştırılmadı; fotoğrafı paylaşmak veya şirketi sponsor olarak göstermek için iznin de yok."
+            }
+          },
+          {
+            "id": "daily",
+            "text": {
+              "en": "Email every day until they decide, so they do not forget",
+              "tr": "Unutmasınlar diye karar verene kadar her gün e-posta at"
+            },
+            "feedback": {
+              "en": "They gave you a timeline. Daily emails are pushy; a polite follow-up after the agreed week is enough.",
+              "tr": "Sana bir zaman çizelgesi verdiler. Günlük e-postalar ısrarcıdır; kararlaştırılan haftadan sonra kibar bir hatırlatma yeterlidir."
+            }
+          }
+        ],
+        "correct": [
+          "summary",
+          "log"
+        ]
+      }
+    }
+  ]
+}

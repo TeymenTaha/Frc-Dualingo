@@ -1,0 +1,633 @@
+{
+  "slug": "sponsor-recognition",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/sponsor-relations.pdf",
+      "title": "How To: Sponsor Relations (The Compass Alliance, with FIRST)",
+      "version": "Rev. 1.0, Dec. 2018",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/about/vision-and-mission",
+      "title": "FIRST Vision and Mission (Core Values, Gracious Professionalism)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A \"yes\" starts the second half of sponsorship: keeping your promises. This ongoing care is **[[concept:sponsor-stewardship|sponsor stewardship]]**. FIRST's Fundraising Guide (Rev. July 2026) says sponsors want to feel like true partners, and that keeping an existing sponsor is more efficient than finding a new one.\n\nRecognition is where it starts: every benefit in your [[concept:sponsorship-tiers|sponsorship tiers]] must actually be delivered. Common benefits in the guide:\n\n- logos and shout-outs on social media, the website, team apparel and the robot (online, **include website links and tag the sponsor's accounts**)\n- thank-you cards from the team\n- robot demos and presentations at the sponsor's facility\n- an invitation to visit with a tour at a competition\n\nThe guide also says to keep track of every sponsor and what they donate each year: knowing their contribution is itself a way to show appreciation.",
+        "tr": "Bir \"evet\", sponsorluğun ikinci yarısını başlatır: sözlerini tutmak. Bu sürekli özen **[[concept:sponsor-stewardship|sponsor ilişkisi yönetimidir]]**. FIRST'ün Fundraising Guide'ı (Rev. Temmuz 2026), sponsorların kendilerini gerçek bir ortak gibi hissetmek istediklerini ve mevcut bir sponsoru tutmanın yenisini bulmaktan daha verimli olduğunu söyler.\n\nİşe teşekkür ve görünürlükle başlanır: [[concept:sponsorship-tiers|sponsorluk seviyelerindeki]] her ayrıcalık gerçekten verilmelidir. Rehberdeki yaygın ayrıcalıklar:\n\n- sosyal medyada, web sitesinde, takım kıyafetlerinde ve robotta logo ve teşekkür (çevrim içinde **web sitesi bağlantısı ekle ve sponsorun hesaplarını etiketle**)\n- takımdan teşekkür kartları\n- sponsorun tesisinde robot gösterileri ve sunumlar\n- bir yarışmada rehberli tur ile ziyaret daveti\n\nRehber ayrıca her sponsoru ve her yıl ne bağışladığını takip etmeyi söyler: katkılarını bilmek, başlı başına bir takdir göstergesidir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "common-benefits",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which of these does FIRST's Fundraising Guide list as common sponsor benefits? Select all that apply.",
+          "tr": "Bunlardan hangilerini FIRST'ün Fundraising Guide'ı yaygın sponsor ayrıcalıkları olarak sayar? Uyanların hepsini seç."
+        },
+        "explanation": {
+          "en": "The guide lists logos and shout-outs (with links and tagged accounts), thank-you cards, robot demos at the sponsor's facility and a tour at a competition. A promise to win an award is something no team can guarantee, and the guide says to promise only what the team can truly deliver.",
+          "tr": "Rehber logo ve teşekkürleri (bağlantılar ve etiketlenmiş hesaplarla), teşekkür kartlarını, sponsorun tesisinde robot gösterilerini ve bir yarışmada turu sayar. Bir ödül kazanma sözü hiçbir takımın garanti edemeyeceği bir şeydir; rehber yalnızca takımın gerçekten yerine getirebileceği şeylerin vaat edilmesini söyler."
+        },
+        "hint": {
+          "en": "Three options are in the guide; one is a promise nobody can keep.",
+          "tr": "Üç seçenek rehberde var; biri kimsenin tutamayacağı bir söz."
+        },
+        "options": [
+          {
+            "id": "shoutout",
+            "text": {
+              "en": "A social media shout-out that tags the sponsor and links to its website",
+              "tr": "Sponsoru etiketleyen ve web sitesine bağlantı veren bir sosyal medya teşekkürü"
+            }
+          },
+          {
+            "id": "demo",
+            "text": {
+              "en": "A robot demo at the sponsor's facility",
+              "tr": "Sponsorun tesisinde bir robot gösterisi"
+            }
+          },
+          {
+            "id": "cards",
+            "text": {
+              "en": "Thank-you cards from the team",
+              "tr": "Takımdan teşekkür kartları"
+            }
+          },
+          {
+            "id": "award",
+            "text": {
+              "en": "A guarantee that the team will win an award with the sponsor's name on it",
+              "tr": "Takımın, üzerinde sponsorun adı olan bir ödül kazanacağının garantisi"
+            },
+            "feedback": {
+              "en": "Nobody can guarantee results. The guide says only promise what the team can truly deliver.",
+              "tr": "Kimse sonucu garanti edemez. Rehber yalnızca takımın gerçekten yerine getirebileceği şeylerin vaat edilmesini söyler."
+            }
+          }
+        ],
+        "correct": [
+          "shoutout",
+          "demo",
+          "cards"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "robot-for-all",
+        "type": "true-false",
+        "prompt": {
+          "en": "To be fair, every sponsor, whatever its tier, should get a logo on the robot.",
+          "tr": "Adil olmak için her sponsor, seviyesi ne olursa olsun, robotta logo almalıdır."
+        },
+        "explanation": {
+          "en": "False. The Fundraising Guide recommends reserving the most appealing benefits, such as the name on the robot, for higher tiers. Robot space is limited, and higher tiers need a clear reason to exist. Fairness means delivering exactly what each tier promised.",
+          "tr": "Yanlış. Fundraising Guide, robotta isim gibi en cazip ayrıcalıkları üst seviyelere ayırmayı önerir. Robotta yer sınırlıdır ve üst seviyelerin var olması için net bir neden gerekir. Adalet, her seviyenin vaat ettiğini tam olarak vermektir."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Using a sponsor's logo**\n\nA company's name and logo are its trademarks, so treat them with the same care you learned for the FIRST logo. The steps below are general brand practice, not FIRST rules:\n\n- **Ask for the official logo file** and any brand guidelines instead of copying a low-resolution image from the web.\n- **Use it as supplied**: no recoloring to team colors, no stretching, no cropping; keep [[concept:logo-clear-space|clear space]] around it.\n- **Confirm placement and wording** before anything is printed, especially on the robot and shirts, which cannot be fixed later.\n- **Size follows the tier**: a higher tier never appears smaller than a lower one.\n- **Keep the list current**: remove sponsors who did not renew from \"current sponsors\" (a separate \"past supporters\" thank-you is fine if they agree).\n\nIn thank-you posts, be specific about what the support made possible, tag the sponsor, and never describe the relationship as more than it is. Follow the team's [[concept:team-brand|brand]] so the sponsor wall looks like it belongs to your team.",
+        "tr": "**Sponsor logosunu kullanmak**\n\nBir şirketin adı ve logosu onun ticari markasıdır; bu yüzden FIRST logosu için öğrendiğin özeni onlara da göster. Aşağıdaki adımlar FIRST kuralı değil, genel marka uygulamasıdır:\n\n- İnternetten düşük çözünürlüklü bir görsel kopyalamak yerine **resmî logo dosyasını** ve varsa marka kılavuzunu **iste**.\n- **Verildiği gibi kullan**: takım renklerine boyama, esnetme, kırpma yok; çevresinde [[concept:logo-clear-space|boş alan]] bırak.\n- Bir şey basılmadan önce, özellikle sonradan düzeltilemeyen robot ve tişörtlerde, **yerleşimi ve ifadeyi onaylat**.\n- **Boyut seviyeyi izler**: üst seviye bir sponsor asla alt seviyedekinden küçük görünmez.\n- **Listeyi güncel tut**: yenilemeyen sponsorları \"mevcut sponsorlar\"dan çıkar (kabul ederlerse ayrı bir \"geçmiş destekçilerimiz\" teşekkürü olabilir).\n\nTeşekkür gönderilerinde desteğin neyi mümkün kıldığını somut olarak yaz, sponsoru etiketle ve ilişkiyi asla olduğundan büyük gösterme. Sponsor alanının takımına ait görünmesi için takımının [[concept:team-brand|marka]] kurallarını izle."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "channel-practice",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each recognition channel to good practice for it.",
+          "tr": "Her teşekkür kanalını, onun için doğru uygulamayla eşleştir."
+        },
+        "explanation": {
+          "en": "The Fundraising Guide asks for website links and tagged accounts in online shout-outs and lists thank-you cards from students; the name on the robot belongs to higher tiers. Keeping the website list current is general practice that prevents misleading anyone about who supports the team.",
+          "tr": "Fundraising Guide, çevrim içi teşekkürlerde web sitesi bağlantısı ve etiketlenmiş hesaplar ister ve öğrencilerden teşekkür kartlarını sayar; robotta isim üst seviyelere aittir. Web sitesindeki listeyi güncel tutmak, takımı kimin desteklediği konusunda kimseyi yanıltmamayı sağlayan genel bir uygulamadır."
+        },
+        "pairs": [
+          {
+            "id": "social",
+            "left": {
+              "en": "Social media post",
+              "tr": "Sosyal medya gönderisi"
+            },
+            "right": {
+              "en": "Tag the sponsor's account and link to its website",
+              "tr": "Sponsorun hesabını etiketle ve web sitesine bağlantı ver"
+            }
+          },
+          {
+            "id": "website",
+            "left": {
+              "en": "Team website",
+              "tr": "Takım web sitesi"
+            },
+            "right": {
+              "en": "Logos of this season's sponsors, updated when tiers change",
+              "tr": "Bu sezonun sponsorlarının logoları, seviyeler değişince güncellenir"
+            }
+          },
+          {
+            "id": "robot",
+            "left": {
+              "en": "Robot",
+              "tr": "Robot"
+            },
+            "right": {
+              "en": "Only tiers that were promised it, from the official logo file",
+              "tr": "Yalnızca bunun vaat edildiği seviyeler, resmî logo dosyasından"
+            }
+          },
+          {
+            "id": "card",
+            "left": {
+              "en": "Thank-you card",
+              "tr": "Teşekkür kartı"
+            },
+            "right": {
+              "en": "Signed by students, saying what the support made possible",
+              "tr": "Öğrencilerce imzalanmış, desteğin neyi mümkün kıldığını söyleyen"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "thank-you-post",
+        "type": "error-detection",
+        "prompt": {
+          "en": "Review this draft thank-you post. Which line should not be published?",
+          "tr": "Bu teşekkür gönderisi taslağını incele. Hangi satır yayımlanmamalı?"
+        },
+        "code": "Huge thanks to Alfa Machining (@alfamachining) for supporting our season!\nThey water-jet cut all 14 drivetrain plates for this year's robot.\nThanks to them, our drivetrain was ready two weeks earlier than last year.\nAlfa Machining is now the official engineering partner of all robotics in our city.\nLearn more about their work: alfamachining.example",
+        "errorLines": [
+          4
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "overclaim",
+              "text": {
+                "en": "It describes a relationship the sponsor never agreed to",
+                "tr": "Sponsorun hiç kabul etmediği bir ilişkiyi anlatıyor"
+              }
+            },
+            {
+              "id": "tag",
+              "text": {
+                "en": "The sponsor's account should not be tagged",
+                "tr": "Sponsorun hesabı etiketlenmemeli"
+              },
+              "feedback": {
+                "en": "Tagging is recommended by the Fundraising Guide; it is on line 1 and is fine.",
+                "tr": "Etiketleme Fundraising Guide'ın önerisidir; 1. satırda ve doğru."
+              }
+            },
+            {
+              "id": "specific",
+              "text": {
+                "en": "It is too specific about what the sponsor did",
+                "tr": "Sponsorun yaptığı şey hakkında fazla ayrıntılı"
+              },
+              "feedback": {
+                "en": "Specific details are the strength of lines 2 and 3; they show what the support made possible.",
+                "tr": "Somut ayrıntılar 2. ve 3. satırların güçlü yanıdır; desteğin neyi mümkün kıldığını gösterir."
+              }
+            }
+          ],
+          "correct": "overclaim"
+        },
+        "explanation": {
+          "en": "Line 4 invents a title (\"official engineering partner of all robotics in our city\") that the sponsor never agreed to. It could embarrass the sponsor and misleads readers. The rest is good recognition: a tag and a link, as the Fundraising Guide suggests, and a specific result of their support.",
+          "tr": "4. satır, sponsorun hiç kabul etmediği bir unvan uyduruyor (\"şehrimizdeki tüm robotik çalışmalarının resmî mühendislik ortağı\"). Bu, sponsoru zor durumda bırakabilir ve okuyanları yanıltır. Gerisi iyi bir teşekkür: Fundraising Guide'ın önerdiği gibi etiket ve bağlantı ile desteklerinin somut bir sonucu."
+        },
+        "hint": {
+          "en": "Which line claims something the team cannot back up?",
+          "tr": "Hangi satır takımın kanıtlayamayacağı bir şey iddia ediyor?"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "shirt-check",
+        "type": "hotspot",
+        "prompt": {
+          "en": "Your sponsor packet promised: Gold, a large logo at the top; Silver, a medium logo; Bronze, the name in small text at the bottom. This season Gold is Alfa, Silver is Beta and Gama, Bronze is Delta and Epsilon. Zeta sponsored last season but did not renew. Select every problem on the draft shirt back.",
+          "tr": "Sponsor dosyan şunu vaat ediyordu: Altın, üstte büyük bir logo; Gümüş, orta boy bir logo; Bronz, altta küçük yazıyla ad. Bu sezon Altın Alfa, Gümüş Beta ve Gama, Bronz Delta ve Epsilon. Zeta geçen sezon sponsordu ama yenilemedi. Taslak tişört arka yüzündeki her sorunu seç."
+        },
+        "diagram": {
+          "width": 480,
+          "height": 330,
+          "description": {
+            "en": "Draft of the back of a team shirt with sponsor names. At the top a large box labelled ALFA. In the middle a medium box labelled BETA and a box labelled GAMA that is slightly larger than ALFA. At the bottom three names in small text: Delta, Epsilon and Zeta.",
+            "tr": "Sponsor adları bulunan bir takım tişörtünün arka yüzü taslağı. En üstte ALFA yazan büyük bir kutu. Ortada BETA yazan orta boy bir kutu ve ALFA'dan biraz daha büyük, GAMA yazan bir kutu. En altta küçük yazıyla üç ad: Delta, Epsilon ve Zeta."
+          },
+          "elements": [
+            {
+              "kind": "rect",
+              "x": 15,
+              "y": 10,
+              "width": 450,
+              "height": 310,
+              "tone": "muted"
+            },
+            {
+              "kind": "text",
+              "x": 240,
+              "y": 36,
+              "text": {
+                "en": "Thank you to our sponsors",
+                "tr": "Sponsorlarımıza teşekkürler"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "tone": "default",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 140,
+              "y": 52,
+              "width": 200,
+              "height": 70,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 240,
+              "y": 92,
+              "text": {
+                "en": "ALFA",
+                "tr": "ALFA"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "tone": "accent",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 45,
+              "y": 150,
+              "width": 160,
+              "height": 50,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 125,
+              "y": 180,
+              "text": {
+                "en": "BETA",
+                "tr": "BETA"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "tone": "accent",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 240,
+              "y": 140,
+              "width": 212,
+              "height": 76,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 346,
+              "y": 183,
+              "text": {
+                "en": "GAMA",
+                "tr": "GAMA"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "tone": "accent",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 105,
+              "y": 285,
+              "text": {
+                "en": "Delta",
+                "tr": "Delta"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "default"
+            },
+            {
+              "kind": "text",
+              "x": 240,
+              "y": 285,
+              "text": {
+                "en": "Epsilon",
+                "tr": "Epsilon"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "default"
+            },
+            {
+              "kind": "text",
+              "x": 375,
+              "y": 285,
+              "text": {
+                "en": "Zeta",
+                "tr": "Zeta"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "default"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "alfa",
+            "area": {
+              "kind": "rect",
+              "x": 130,
+              "y": 45,
+              "width": 220,
+              "height": 84
+            },
+            "feedback": {
+              "en": "Alfa is the Gold sponsor and has the large top position it was promised.",
+              "tr": "Alfa Altın sponsor ve kendisine vaat edilen büyük üst konumda."
+            }
+          },
+          {
+            "id": "beta",
+            "area": {
+              "kind": "rect",
+              "x": 35,
+              "y": 140,
+              "width": 180,
+              "height": 70
+            },
+            "feedback": {
+              "en": "Beta is Silver and has a medium logo, as promised.",
+              "tr": "Beta Gümüş ve vaat edildiği gibi orta boy bir logosu var."
+            }
+          },
+          {
+            "id": "gama",
+            "area": {
+              "kind": "rect",
+              "x": 232,
+              "y": 132,
+              "width": 228,
+              "height": 92
+            }
+          },
+          {
+            "id": "delta",
+            "area": {
+              "kind": "rect",
+              "x": 55,
+              "y": 262,
+              "width": 100,
+              "height": 34
+            },
+            "feedback": {
+              "en": "Delta is Bronze and appears in small text at the bottom, as promised.",
+              "tr": "Delta Bronz ve vaat edildiği gibi altta küçük yazıyla yer alıyor."
+            }
+          },
+          {
+            "id": "epsilon",
+            "area": {
+              "kind": "rect",
+              "x": 190,
+              "y": 262,
+              "width": 100,
+              "height": 34
+            },
+            "feedback": {
+              "en": "Epsilon is Bronze and appears in small text at the bottom, as promised.",
+              "tr": "Epsilon Bronz ve vaat edildiği gibi altta küçük yazıyla yer alıyor."
+            }
+          },
+          {
+            "id": "zeta",
+            "area": {
+              "kind": "rect",
+              "x": 325,
+              "y": 262,
+              "width": 100,
+              "height": 34
+            }
+          }
+        ],
+        "correct": [
+          "gama",
+          "zeta"
+        ],
+        "explanation": {
+          "en": "Gama is a Silver sponsor but its logo is larger than Alfa's Gold logo, so the Gold sponsor does not get what its tier promised. Zeta did not renew, so listing it among this season's sponsors is misleading. Each sponsor should get exactly what its tier promised, and only current sponsors appear as current.",
+          "tr": "Gama Gümüş sponsor ama logosu Alfa'nın Altın logosundan büyük; yani Altın sponsor seviyesinin vaat ettiğini alamıyor. Zeta yenilemedi; onu bu sezonun sponsorları arasında göstermek yanıltıcıdır. Her sponsor seviyesinin vaat ettiğini tam olarak almalı ve yalnızca mevcut sponsorlar mevcut olarak görünmelidir."
+        },
+        "hint": {
+          "en": "Compare each name with the tier list in the prompt, including who is no longer a sponsor.",
+          "tr": "Her adı sorudaki seviye listesiyle karşılaştır; artık sponsor olmayanı da unutma."
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "in-kind-tier",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A workshop gave water-jet cutting that would have cost the team about as much as your top tier. It gave no cash. How should the team recognize it?",
+          "tr": "Bir atölye, takıma yaklaşık en üst seviye kadar mal olacak su jeti kesimi yaptı. Nakit vermedi. Takım ona nasıl teşekkür etmeli?"
+        },
+        "explanation": {
+          "en": "The Fundraising Guide asks teams to plan how they will track and acknowledge the value of in-kind donations, and treats them as just as helpful as money. Agreeing the value with the sponsor and placing them in the matching tier keeps the tier system fair and honest.",
+          "tr": "Fundraising Guide, takımlardan ayni bağışların değerini nasıl takip edip takdir edeceklerini planlamalarını ister ve onları para kadar faydalı sayar. Değeri sponsorla birlikte belirleyip onu karşılık gelen seviyeye yerleştirmek, seviye sistemini adil ve dürüst tutar."
+        },
+        "hint": {
+          "en": "In-kind help has real value.",
+          "tr": "Ayni yardımın gerçek bir değeri vardır."
+        },
+        "options": [
+          {
+            "id": "value",
+            "text": {
+              "en": "Agree the value of the work with the workshop, place it in the matching tier and mention what it made",
+              "tr": "İşin değerini atölyeyle birlikte belirle, onu karşılık gelen seviyeye yerleştir ve neyi ürettiğini belirt"
+            }
+          },
+          {
+            "id": "lowest",
+            "text": {
+              "en": "Put it in the lowest tier, because only cash counts",
+              "tr": "Yalnızca nakit sayıldığı için en alt seviyeye koy"
+            },
+            "feedback": {
+              "en": "In-kind donations replace costs the team would otherwise pay; the guide treats them as just as helpful as money.",
+              "tr": "Ayni bağışlar takımın aksi hâlde ödeyeceği maliyetlerin yerini alır; rehber onları para kadar faydalı sayar."
+            }
+          },
+          {
+            "id": "top-plus",
+            "text": {
+              "en": "Give it every benefit of every tier, plus extras nobody else gets",
+              "tr": "Her seviyenin tüm ayrıcalıklarını, üstüne kimsenin almadığı ekstraları ver"
+            },
+            "feedback": {
+              "en": "Recognition should match the agreed tier. Extras promised to one sponsor create unfairness and extra work.",
+              "tr": "Teşekkür, kararlaştırılan seviyeye uymalı. Tek bir sponsora vaat edilen ekstralar adaletsizlik ve ek iş yaratır."
+            }
+          },
+          {
+            "id": "none",
+            "text": {
+              "en": "Nothing official; just say thanks in person",
+              "tr": "Resmî bir şey yapma; sadece yüz yüze teşekkür et"
+            },
+            "feedback": {
+              "en": "A personal thank-you is good, but the workshop also earned the public recognition of its tier.",
+              "tr": "Yüz yüze teşekkür güzeldir ama atölye seviyesinin sağladığı herkese açık teşekkürü de hak etti."
+            }
+          }
+        ],
+        "correct": [
+          "value"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "logo-file",
+        "type": "scenario",
+        "prompt": {
+          "en": "A new Silver sponsor joined this week. The shirt order closes in three days, and you only have a small, blurry copy of their logo from their website.",
+          "tr": "Bu hafta yeni bir Gümüş sponsor katıldı. Tişört siparişi üç gün sonra kapanıyor ve elinde yalnızca web sitelerinden alınmış küçük, bulanık bir logo kopyası var."
+        },
+        "explanation": {
+          "en": "General brand practice: request the official file and any guidelines, use the logo unchanged and confirm placement before printing. If the deadline cannot be met properly, tell the sponsor and deliver the benefit honestly (for example on the website now and on the next print run) instead of printing something they would not approve.",
+          "tr": "Genel marka uygulaması: resmî dosyayı ve varsa kılavuzu iste, logoyu değiştirmeden kullan ve basımdan önce yerleşimi onaylat. Son tarih doğru şekilde yetiştirilemiyorsa sponsora haber ver ve ayrıcalığı dürüstçe sağla (örneğin şimdi web sitesinde, bir sonraki baskıda tişörtte); onaylamayacakları bir şeyi basma."
+        },
+        "hint": {
+          "en": "A printed shirt cannot be undone.",
+          "tr": "Basılmış bir tişört geri alınamaz."
+        },
+        "start": "logo",
+        "nodes": [
+          {
+            "id": "logo",
+            "text": {
+              "en": "What do you do first?",
+              "tr": "İlk olarak ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "request",
+                "text": {
+                  "en": "Email your contact asking for the official logo file and any brand guidelines, and mention the shirt deadline",
+                  "tr": "İletişim kişine e-posta at; resmî logo dosyasını ve varsa marka kılavuzunu iste, tişört son tarihini de belirt"
+                },
+                "next": "waiting"
+              },
+              {
+                "id": "recolor",
+                "text": {
+                  "en": "Redraw the logo in team colors so it matches the shirt",
+                  "tr": "Tişörte uysun diye logoyu takım renkleriyle yeniden çiz"
+                },
+                "next": "recolored"
+              },
+              {
+                "id": "stretch",
+                "text": {
+                  "en": "Enlarge the blurry copy and send it to the printer",
+                  "tr": "Bulanık kopyayı büyütüp matbaaya gönder"
+                },
+                "next": "blurry"
+              }
+            ]
+          },
+          {
+            "id": "recolored",
+            "text": {
+              "en": "The sponsor sees their logo in someone else's colors and asks for the shirts to be reprinted. Changing a company's logo is the same mistake as changing the FIRST logo: use it as supplied.",
+              "tr": "Sponsor, logosunu başka birinin renkleriyle görüyor ve tişörtlerin yeniden basılmasını istiyor. Bir şirketin logosunu değiştirmek, FIRST logosunu değiştirmekle aynı hatadır: verildiği gibi kullan."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "blurry",
+            "text": {
+              "en": "The printed logo is fuzzy and the colors are off. The sponsor is polite, but its marketing team is unhappy with how the company looks on 40 shirts that will be photographed all season.",
+              "tr": "Basılan logo bulanık ve renkleri yanlış. Sponsor kibar davranıyor ama pazarlama ekibi, sezon boyunca fotoğraflanacak 40 tişörtte şirketin nasıl göründüğünden memnun değil."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "waiting",
+            "text": {
+              "en": "Two days later there is still no reply, and the order closes tomorrow.",
+              "tr": "İki gün sonra hâlâ yanıt yok ve sipariş yarın kapanıyor."
+            },
+            "choices": [
+              {
+                "id": "honest",
+                "text": {
+                  "en": "Tell the sponsor that their logo will go on the website now and on the next shirt print run, and ask them to confirm",
+                  "tr": "Sponsora logolarının şimdi web sitesine, bir sonraki tişört baskısında da tişörte ekleneceğini söyle ve onaylamalarını iste"
+                },
+                "next": "honest-end"
+              },
+              {
+                "id": "print-anyway",
+                "text": {
+                  "en": "Print the blurry copy anyway; something is better than nothing",
+                  "tr": "Yine de bulanık kopyayı bas; hiç yoktan iyidir"
+                },
+                "next": "blurry"
+              }
+            ]
+          },
+          {
+            "id": "honest-end",
+            "text": {
+              "en": "The sponsor replies with the official file the next week and thanks you for asking. The promised benefit is delivered correctly, just later, and the relationship starts on trust.",
+              "tr": "Sponsor ertesi hafta resmî dosyayla yanıt veriyor ve sorduğun için teşekkür ediyor. Vaat edilen ayrıcalık doğru şekilde, sadece biraz geç veriliyor ve ilişki güven üzerine başlıyor."
+            },
+            "outcome": "success"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,439 @@
+{
+  "slug": "team-budget",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/sponsor-relations.pdf",
+      "title": "How To: Sponsor Relations (The Compass Alliance, with FIRST)",
+      "version": "Rev. 1.0, Dec. 2018",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Every ask in a pitch rests on one document: the **[[concept:team-budget|team budget]]**. FIRST's Fundraising Guide (Rev. July 2026) calls creating it crucial: you need to understand the **bare-minimum expenses**, the **nice-to-have (wish list) expenses** and the **expected sources of income**. The difference between expenses and income tells you how much to raise. Are you looking for $1,000 or $40,000?\n\nTypical expense lines in the guide: registration fees, robot parts, tools and supplies, facilities and overhead, outreach supplies and travel. Ask also whether you will buy capital equipment (a machine the team keeps for years).\n\nTypical income questions: what does your school or host organization pay for, which fundraisers do you already run, and do members pay any activity fees?\n\nAs you list expenses, mark which ones an [[concept:in-kind-donation|in-kind donation]] could cover. That list tells you which businesses to approach.",
+        "tr": "Bir sunumdaki her istek tek bir belgeye dayanır: **[[concept:team-budget|takım bütçesi]]**. FIRST'ün Fundraising Guide'ı (Rev. Temmuz 2026) bütçe hazırlamayı hayati olarak tanımlar: **asgari zorunlu giderleri**, **olsa iyi olur (dilek listesi) giderleri** ve **beklenen gelir kaynaklarını** anlaman gerekir. Giderlerle gelir arasındaki fark, ne kadar kaynak bulman gerektiğini söyler. 1.000 dolar mı arıyorsun, 40.000 dolar mı?\n\nRehberdeki tipik gider kalemleri: kayıt ücretleri, robot parçaları, alet ve malzemeler, mekân ve genel giderler, outreach malzemeleri ve seyahat. Ayrıca demirbaş (takımın yıllarca kullanacağı bir makine) alıp almayacağını da sor.\n\nTipik gelir soruları: okulun veya bağlı olduğunuz kurum neyi karşılıyor, hangi bağış etkinliklerini zaten yapıyorsunuz ve üyeler aidat ödüyor mu?\n\nGiderleri listelerken hangilerinin [[concept:in-kind-donation|ayni bağışla]] karşılanabileceğini işaretle. Bu liste hangi işletmelere gitmen gerektiğini gösterir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "budget-lines",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each expense to its budget line.",
+          "tr": "Her gideri bütçedeki kalemiyle eşleştir."
+        },
+        "explanation": {
+          "en": "These lines follow the sample budget categories in FIRST's Fundraising Guide. Keeping expenses in clear lines lets a sponsor see where their money would go, which the Compass Alliance guide recommends showing in the sponsor package.",
+          "tr": "Bu kalemler FIRST'ün Fundraising Guide'ındaki örnek bütçe kategorilerini izler. Giderleri net kalemlerde tutmak, Compass Alliance rehberinin sponsor dosyasında gösterilmesini önerdiği gibi, sponsorun parasının nereye gideceğini görmesini sağlar."
+        },
+        "pairs": [
+          {
+            "id": "reg",
+            "left": {
+              "en": "Entry fee for a regional event",
+              "tr": "Bir regional etkinliğin katılım ücreti"
+            },
+            "right": {
+              "en": "Event registration",
+              "tr": "Etkinlik kaydı"
+            }
+          },
+          {
+            "id": "parts",
+            "left": {
+              "en": "Motors, aluminium tube and bearings",
+              "tr": "Motorlar, alüminyum profil ve rulmanlar"
+            },
+            "right": {
+              "en": "Robot and prototyping parts",
+              "tr": "Robot ve prototip parçaları"
+            }
+          },
+          {
+            "id": "travel",
+            "left": {
+              "en": "Bus tickets and the robot's crate shipment",
+              "tr": "Otobüs biletleri ve robot sandığının nakliyesi"
+            },
+            "right": {
+              "en": "Travel and shipping",
+              "tr": "Seyahat ve nakliye"
+            }
+          },
+          {
+            "id": "outreach",
+            "left": {
+              "en": "Craft materials for a library STEM workshop",
+              "tr": "Kütüphanedeki STEM atölyesi için el işi malzemeleri"
+            },
+            "right": {
+              "en": "Outreach programs",
+              "tr": "Outreach programları"
+            }
+          },
+          {
+            "id": "machinery",
+            "left": {
+              "en": "A new drill press the team will use for years",
+              "tr": "Takımın yıllarca kullanacağı yeni bir sütunlu matkap"
+            },
+            "right": {
+              "en": "Machinery (capital equipment)",
+              "tr": "Makine (demirbaş)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Real numbers come from your own region**\n\nThe Fundraising Guide includes a sample budget in US dollars. Its totals are $31,000 for a sample district team and $33,000 for a sample regional team in North America, and its sample for a regional team outside North America lists travel and robot shipping at $30,000, by far its largest line. The guide is clear that these numbers are **for example purposes only**: always confirm the registration fees for your events with your Regional Director or Program Delivery Partner. It also says many teams operate with a minimum of $15,000–20,000 in expenses, often significantly more, while some operate with less.\n\nTwo more habits from the guide:\n\n- **Plan a surplus.** Try to end the season with some money left over so the next season can start before new fundraising pays off.\n- **Use a template.** The guide links a FIRST budget template; your mentor or school may also have its own format.\n\nThe exercises below use the made-up budget shown in the picture, not real fees.",
+        "tr": "**Gerçek rakamlar kendi bölgenden gelir**\n\nFundraising Guide, ABD doları cinsinden örnek bir bütçe içerir. Toplamlar, örnek bir district takımı için 31.000 $, Kuzey Amerika'daki örnek bir regional takımı için 33.000 $'dır; Kuzey Amerika dışındaki bir regional takımı örneğinde ise seyahat ve robot nakliyesi 30.000 $ ile açık ara en büyük kalemdir. Rehber bu rakamların **yalnızca örnek amaçlı** olduğunu açıkça söyler: etkinliklerinin kayıt ücretlerini her zaman Regional Director'ın veya Program Delivery Partner'ınla doğrula. Rehber ayrıca birçok takımın en az 15.000–20.000 $ giderle, çoğu zaman çok daha fazlasıyla çalıştığını, bazılarının ise daha azıyla idare ettiğini belirtir.\n\nRehberden iki alışkanlık daha:\n\n- **Fazla (artı bakiye) planla.** Sezonu biraz para artırarak bitirmeye çalış ki yeni sezon, yeni kaynaklar gelmeden başlayabilsin.\n- **Şablon kullan.** Rehber FIRST'ün bir bütçe şablonuna bağlantı verir; mentorunun veya okulunun da kendi formatı olabilir.\n\nAşağıdaki alıştırmalar gerçek ücretleri değil, resimdeki uydurma bütçeyi kullanır."
+      },
+      "image": {
+        "file": "team-budget-gap.svg",
+        "alt": {
+          "en": "Two horizontal bars. The expenses bar totals 20,000 dollars, split into registration 6,500, parts 5,000, travel 6,000 and other 2,500. The income bar totals 12,000 dollars, split into school 4,000, fundraiser 2,000 and returning sponsors 6,000. A dashed box after the income bar marks the 8,000 dollar gap the team must raise.",
+          "tr": "İki yatay çubuk. Gider çubuğunun toplamı 20.000 dolar: kayıt 6.500, parçalar 5.000, seyahat 6.000 ve diğer 2.500. Gelir çubuğunun toplamı 12.000 dolar: okul 4.000, bağış etkinliği 2.000 ve geri dönen sponsorlar 6.000. Gelir çubuğundan sonraki kesik çizgili kutu, takımın bulması gereken 8.000 dolarlık açığı gösteriyor."
+        },
+        "caption": {
+          "en": "A made-up team budget: the gap between expenses and expected income is the fundraising goal.",
+          "tr": "Uydurma bir takım bütçesi: giderler ile beklenen gelir arasındaki fark, kaynak bulma hedefidir."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "sample-fees",
+        "type": "true-false",
+        "prompt": {
+          "en": "The registration fees in the Fundraising Guide's sample budget can be copied straight into your team's budget as the official fees.",
+          "tr": "Fundraising Guide'daki örnek bütçenin kayıt ücretleri, resmî ücretler olarak doğrudan takımının bütçesine kopyalanabilir."
+        },
+        "explanation": {
+          "en": "False. The guide says its numbers are for example purposes only and not comprehensive, and tells teams to confirm registration fees for their events with their Regional Director or Program Delivery Partner. Costs outside North America can differ even more, mainly because of shipping and travel distance.",
+          "tr": "Yanlış. Rehber rakamlarının yalnızca örnek amaçlı olduğunu ve her şeyi kapsamadığını söyler; takımlara etkinliklerinin kayıt ücretlerini Regional Director veya Program Delivery Partner ile doğrulamalarını söyler. Kuzey Amerika dışındaki maliyetler, özellikle nakliye ve seyahat mesafesi nedeniyle, çok daha farklı olabilir."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "funding-gap",
+        "type": "numeric",
+        "prompt": {
+          "en": "Illustrative budget of an imaginary team (made-up numbers, US dollars):\n\n- Event registration: $6,500\n- Robot and prototyping parts: $5,000\n- Travel and robot shipping: $6,000\n- Outreach programs: $500\n- Tools and shop supplies: $1,000\n- Administration and other: $1,000\n\nExpected income: school support $4,000, the team's existing bake-sale fundraiser $2,000, two returning sponsors $6,000 in total.\n\nHow much money does the team still need to raise to cover the must-have expenses?",
+          "tr": "Hayali bir takımın örnek bütçesi (uydurma rakamlar, ABD doları):\n\n- Etkinlik kaydı: 6.500 $\n- Robot ve prototip parçaları: 5.000 $\n- Seyahat ve robot nakliyesi: 6.000 $\n- Outreach programları: 500 $\n- Alet ve atölye malzemeleri: 1.000 $\n- Yönetim ve diğer: 1.000 $\n\nBeklenen gelir: okul desteği 4.000 $, takımın hâlihazırdaki kek satışı etkinliği 2.000 $, geri dönen iki sponsordan toplam 6.000 $.\n\nZorunlu giderleri karşılamak için takımın daha ne kadar kaynak bulması gerekiyor?"
+        },
+        "explanation": {
+          "en": "Expenses: 6,500 + 5,000 + 6,000 + 500 + 1,000 + 1,000 = $20,000. Income: 4,000 + 2,000 + 6,000 = $12,000. Gap: 20,000 − 12,000 = $8,000. That gap, not the whole budget, is the fundraising goal.",
+          "tr": "Giderler: 6.500 + 5.000 + 6.000 + 500 + 1.000 + 1.000 = 20.000 $. Gelir: 4.000 + 2.000 + 6.000 = 12.000 $. Açık: 20.000 − 12.000 = 8.000 $. Kaynak bulma hedefi bütçenin tamamı değil, bu açıktır."
+        },
+        "hint": {
+          "en": "Add all expenses, add all income, then subtract.",
+          "tr": "Tüm giderleri topla, tüm geliri topla, sonra çıkar."
+        },
+        "answer": 8000,
+        "tolerance": 0,
+        "unit": {
+          "en": "$",
+          "tr": "$"
+        },
+        "commonMistakes": [
+          {
+            "value": 20000,
+            "feedback": {
+              "en": "That is the total expense. Subtract the income the team already expects.",
+              "tr": "Bu toplam gider. Takımın zaten beklediği geliri çıkar."
+            }
+          },
+          {
+            "value": 32000,
+            "feedback": {
+              "en": "You added income to expenses. Income reduces what you still need to raise.",
+              "tr": "Geliri giderlere ekledin. Gelir, daha bulman gereken miktarı azaltır."
+            }
+          },
+          {
+            "value": 14000,
+            "feedback": {
+              "en": "Check the income: the two returning sponsors give $6,000 in total, not each.",
+              "tr": "Geliri kontrol et: geri dönen iki sponsor her biri değil, toplamda 6.000 $ veriyor."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "travel-share",
+        "type": "numeric",
+        "prompt": {
+          "en": "In the same budget, what percentage of total expenses is travel and robot shipping?",
+          "tr": "Aynı bütçede seyahat ve robot nakliyesi toplam giderlerin yüzde kaçıdır?"
+        },
+        "explanation": {
+          "en": "6,000 ÷ 20,000 = 0.30, so 30%. Showing shares like this helps a sponsor see where money goes. For teams far from events, travel and shipping can be the biggest line; in the Fundraising Guide's sample for a team outside North America it is the largest one.",
+          "tr": "6.000 ÷ 20.000 = 0,30, yani %30. Payları böyle göstermek, sponsorun paranın nereye gittiğini görmesine yardım eder. Etkinliklere uzak takımlarda seyahat ve nakliye en büyük kalem olabilir; Fundraising Guide'ın Kuzey Amerika dışındaki takım örneğinde en büyük kalem budur."
+        },
+        "hint": {
+          "en": "Part ÷ total × 100.",
+          "tr": "Parça ÷ toplam × 100."
+        },
+        "answer": 30,
+        "tolerance": 0.5,
+        "unit": {
+          "en": "%",
+          "tr": "%"
+        },
+        "commonMistakes": [
+          {
+            "value": 50,
+            "feedback": {
+              "en": "You divided by the income ($12,000). The question asks for a share of total expenses ($20,000).",
+              "tr": "Gelire (12.000 $) böldün. Soru toplam giderlerin payını (20.000 $) soruyor."
+            }
+          },
+          {
+            "value": 75,
+            "feedback": {
+              "en": "You divided by the funding gap ($8,000). Use total expenses.",
+              "tr": "Kaynak açığına (8.000 $) böldün. Toplam giderleri kullan."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "in-kind-effect",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A machine shop agrees to cut parts worth $1,500 that were in the robot parts line, at no cost. What is the team's new cash funding gap? (Start from the $8,000 gap.)",
+          "tr": "Bir talaşlı imalat atölyesi, robot parçaları kaleminde yer alan 1.500 $ değerindeki parçaları ücretsiz kesmeyi kabul ediyor. Takımın yeni nakit açığı nedir? (8.000 $'lık açıktan başla.)"
+        },
+        "explanation": {
+          "en": "The in-kind donation removes $1,500 of expenses the team would otherwise pay in cash: 8,000 − 1,500 = $6,500. Record the in-kind value too: the Fundraising Guide asks teams to think about how they will track and acknowledge the value of in-kind donations.",
+          "tr": "Ayni bağış, takımın aksi hâlde nakit ödeyeceği 1.500 $'lık gideri ortadan kaldırır: 8.000 − 1.500 = 6.500 $. Ayni bağışın değerini de kaydet: Fundraising Guide, takımlardan ayni bağışların değerini nasıl takip edip teşekkür edeceklerini düşünmelerini ister."
+        },
+        "hint": {
+          "en": "An in-kind gift replaces something you would have bought.",
+          "tr": "Ayni bağış, satın alacağın bir şeyin yerini alır."
+        },
+        "options": [
+          {
+            "id": "6500",
+            "text": {
+              "en": "$6,500",
+              "tr": "6.500 $"
+            }
+          },
+          {
+            "id": "8000",
+            "text": {
+              "en": "$8,000: in-kind help does not count in a budget",
+              "tr": "8.000 $: ayni yardım bütçede sayılmaz"
+            },
+            "feedback": {
+              "en": "It does count: the team no longer has to pay for those parts.",
+              "tr": "Sayılır: takım artık o parçalar için ödeme yapmak zorunda değil."
+            }
+          },
+          {
+            "id": "9500",
+            "text": {
+              "en": "$9,500",
+              "tr": "9.500 $"
+            },
+            "feedback": {
+              "en": "You added the donation to the gap. It reduces what you must raise.",
+              "tr": "Bağışı açığa ekledin. Bağış, bulman gereken miktarı azaltır."
+            }
+          },
+          {
+            "id": "3500",
+            "text": {
+              "en": "$3,500",
+              "tr": "3.500 $"
+            },
+            "feedback": {
+              "en": "That removes the whole parts line ($5,000), but the shop only covers $1,500 of it.",
+              "tr": "Bu tüm parça kalemini (5.000 $) siler; oysa atölye bunun yalnızca 1.500 $'ını karşılıyor."
+            }
+          }
+        ],
+        "correct": [
+          "6500"
+        ],
+        "fixedOrder": true
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "surplus-target",
+        "type": "numeric",
+        "prompt": {
+          "en": "Back to the original budget (expenses $20,000, income $12,000). Following the Fundraising Guide's advice to plan a surplus, the team wants to end the season with an extra 10% of total expenses in the bank. What is the fundraising target?",
+          "tr": "Asıl bütçeye dön (giderler 20.000 $, gelir 12.000 $). Fundraising Guide'ın artı bakiye planlama tavsiyesine uyarak takım, sezonu kasada toplam giderlerin %10'u kadar fazla parayla bitirmek istiyor. Kaynak bulma hedefi nedir?"
+        },
+        "explanation": {
+          "en": "Surplus: 10% × 20,000 = $2,000. Target: gap 8,000 + surplus 2,000 = $10,000. The guide recommends building this surplus into the budget so the next season can start before new fundraising pays off.",
+          "tr": "Artı bakiye: %10 × 20.000 = 2.000 $. Hedef: açık 8.000 + artı bakiye 2.000 = 10.000 $. Rehber, yeni sezonun yeni kaynaklar gelmeden başlayabilmesi için bu artı bakiyenin bütçeye eklenmesini önerir."
+        },
+        "hint": {
+          "en": "Work out 10% of the expenses, then add it to the gap.",
+          "tr": "Giderlerin %10'unu hesapla, sonra açığa ekle."
+        },
+        "answer": 10000,
+        "tolerance": 0,
+        "unit": {
+          "en": "$",
+          "tr": "$"
+        },
+        "commonMistakes": [
+          {
+            "value": 8000,
+            "feedback": {
+              "en": "That is the gap without the surplus.",
+              "tr": "Bu, artı bakiye olmadan açık."
+            }
+          },
+          {
+            "value": 8800,
+            "feedback": {
+              "en": "You took 10% of the gap. The team wants 10% of total expenses.",
+              "tr": "Açığın %10'unu aldın. Takım toplam giderlerin %10'unu istiyor."
+            }
+          },
+          {
+            "value": 22000,
+            "feedback": {
+              "en": "You forgot to subtract the expected income.",
+              "tr": "Beklenen geliri çıkarmayı unuttun."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "promised-use",
+        "type": "scenario",
+        "prompt": {
+          "en": "A sponsor gave $2,000 after your pitch showed it would pay for robot parts. In mid-season some students suggest spending part of it on new team hoodies.",
+          "tr": "Bir sponsor, sunumun bu paranın robot parçalarına gideceğini gösterdiği için 2.000 $ verdi. Sezon ortasında bazı öğrenciler bunun bir kısmını yeni takım sweatshirtlerine harcamayı öneriyor."
+        },
+        "explanation": {
+          "en": "A budget is also a promise. The Compass Alliance guide recommends showing sponsors a breakdown of expenses so they know where their money would go; spending it elsewhere without asking breaks that trust. If plans really change, tell the sponsor and ask, and track every sponsorship so the end-of-season report is accurate. Follow your school's or organization's financial rules too.",
+          "tr": "Bütçe aynı zamanda bir sözdür. Compass Alliance rehberi, sponsorlara paralarının nereye gideceğini bilmeleri için gider dökümü göstermeyi önerir; parayı sormadan başka bir yere harcamak bu güveni bozar. Planlar gerçekten değişirse sponsora haber ver ve sor; sezon sonu raporu doğru olsun diye her sponsorluğu takip et. Okulunun veya kurumunun mali kurallarına da uy."
+        },
+        "hint": {
+          "en": "What did the sponsor agree to pay for?",
+          "tr": "Sponsor neyin ödenmesini kabul etmişti?"
+        },
+        "start": "choice",
+        "nodes": [
+          {
+            "id": "choice",
+            "text": {
+              "en": "What does the team do?",
+              "tr": "Takım ne yapar?"
+            },
+            "choices": [
+              {
+                "id": "keep",
+                "text": {
+                  "en": "Keep the money for robot parts as promised, and look for hoodie funding separately",
+                  "tr": "Parayı söz verildiği gibi robot parçalarına ayır, sweatshirtler için ayrı kaynak ara"
+                },
+                "next": "kept"
+              },
+              {
+                "id": "ask",
+                "text": {
+                  "en": "Write to the sponsor, explain the situation and ask whether part of it may go to hoodies",
+                  "tr": "Sponsora yaz, durumu açıkla ve bir kısmının sweatshirtlere gidip gidemeyeceğini sor"
+                },
+                "next": "asked"
+              },
+              {
+                "id": "spend",
+                "text": {
+                  "en": "Buy the hoodies; the sponsor will never check",
+                  "tr": "Sweatshirtleri al; sponsor nasılsa kontrol etmez"
+                },
+                "next": "spent"
+              }
+            ]
+          },
+          {
+            "id": "asked",
+            "text": {
+              "en": "The sponsor replies that they would rather keep the money for robot parts, but they would be happy to see their logo on the hoodies if another sponsor pays for them. What now?",
+              "tr": "Sponsor, paranın robot parçalarına kalmasını tercih ettiğini ama sweatshirtleri başka bir sponsor öderse logolarını üzerinde görmekten memnun olacağını yazıyor. Şimdi ne olacak?"
+            },
+            "choices": [
+              {
+                "id": "respect",
+                "text": {
+                  "en": "Thank them, keep the money for parts and note their logo request for the hoodie order",
+                  "tr": "Teşekkür et, parayı parçalara ayır ve sweatshirt siparişi için logo isteklerini not al"
+                },
+                "next": "asked-ok"
+              },
+              {
+                "id": "ignore",
+                "text": {
+                  "en": "Buy the hoodies anyway, since you did ask",
+                  "tr": "Nasılsa sordun, yine de sweatshirtleri al"
+                },
+                "next": "spent"
+              }
+            ]
+          },
+          {
+            "id": "kept",
+            "text": {
+              "en": "At the end of the season your report can say exactly which parts their $2,000 bought. The sponsor sees that the team keeps its word, which makes the renewal conversation easier.",
+              "tr": "Sezon sonunda raporun, onların 2.000 $'ının tam olarak hangi parçaları aldığını söyleyebiliyor. Sponsor takımın sözünü tuttuğunu görüyor; bu da yenileme görüşmesini kolaylaştırıyor."
+            },
+            "outcome": "success"
+          },
+          {
+            "id": "asked-ok",
+            "text": {
+              "en": "Asking first kept the trust: the sponsor answered honestly and the team followed the answer. Their logo request is now on the hoodie checklist.",
+              "tr": "Önce sormak güveni korudu: sponsor dürüstçe yanıt verdi ve takım bu yanıta uydu. Logo istekleri artık sweatshirt kontrol listesinde."
+            },
+            "outcome": "success"
+          },
+          {
+            "id": "spent",
+            "text": {
+              "en": "In the end-of-season report the parts line does not add up, and the sponsor asks where their money went. Using a sponsorship for something other than what was presented, against the sponsor's wishes, damages trust and can break your school's or organization's financial rules.",
+              "tr": "Sezon sonu raporunda parça kalemi tutmuyor ve sponsor parasının nereye gittiğini soruyor. Bir sponsorluğu sunulandan başka bir şeye, sponsorun isteğine rağmen harcamak güveni zedeler ve okulunun veya kurumunun mali kurallarını çiğneyebilir."
+            },
+            "outcome": "failure"
+          }
+        ]
+      }
+    }
+  ]
+}

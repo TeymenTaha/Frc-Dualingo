@@ -1,0 +1,55 @@
+{
+  "slug": "impact-report",
+  "track": "pr",
+  "title": {
+    "en": "Impact report",
+    "tr": "Etki raporu"
+  },
+  "summary": {
+    "en": "An end-of-season message to a sponsor or funder showing what their support made possible, backed by evidence, and inviting them to continue.",
+    "tr": "Bir sponsora veya fon verene, desteğinin neyi mümkün kıldığını kanıtlarla gösteren ve devam etmeye davet eden sezon sonu mesajı."
+  },
+  "detail": {
+    "en": "FIRST's Fundraising Guide (Rev. July 2026) asks teams to communicate the impact of each sponsorship directly to the sponsor, and notes that some grants require a report on how funds were used. A useful structure (general communication practice): a thank-you for the specific support, concrete results of that support, season highlights beyond rankings, outreach backed by evidence, photos only with consent, next season's plans and a polite renewal ask.\n\nThe guide reminds teams that event success is not only standings and awards: new technology, a new process, a reliable robot or a new scouting system also count. FIRST's Youth Protection Program Guide (updated August 2026) says to obtain appropriate consent before posting photos or videos of youth participants.",
+    "tr": "FIRST'ün Fundraising Guide'ı (Rev. Temmuz 2026) takımlardan her sponsorluğun etkisini doğrudan sponsora anlatmalarını ister ve bazı hibelerin fonların nasıl kullanıldığına dair rapor istediğini belirtir. Faydalı bir yapı (genel iletişim uygulaması): somut destek için teşekkür, o desteğin somut sonuçları, sıralamanın ötesinde sezonun öne çıkanları, kanıtlı outreach, yalnızca izinli fotoğraflar, gelecek sezon planları ve kibar bir yenileme isteği.\n\nRehber, etkinlik başarısının yalnızca sıralama ve ödül olmadığını hatırlatır: yeni bir teknoloji, yeni bir süreç, güvenilir bir robot veya yeni bir scouting sistemi de sayılır. FIRST'ün Youth Protection Program Guide'ı (Ağustos 2026 güncellemesi) genç katılımcıların fotoğraf veya videolarını paylaşmadan önce uygun izin alınmasını söyler."
+  },
+  "usage": {
+    "en": "Send it soon after the season while results are fresh, personalize it for each sponsor using the tracking sheet, and use it as the start of the renewal conversation, since sponsorships generally do not renew automatically.",
+    "tr": "Sonuçlar tazeyken, sezondan kısa süre sonra gönder; takip tablosunu kullanarak her sponsora göre kişiselleştir ve sponsorluklar genellikle kendiliğinden yenilenmediği için onu yenileme görüşmesinin başlangıcı olarak kullan."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "\"Thanks to the 14 plates you cut, our drivetrain was ready three weeks earlier, and the robot worked in every match. We reached 300 people at 8 events (sign-in sheets attached). We would love to show you next season's plans at our open house.\"",
+        "tr": "\"Kestiğiniz 14 plaka sayesinde şasimiz üç hafta erken hazır oldu ve robot her maçta çalıştı. 8 etkinlikte 300 kişiye ulaştık (imza listeleri ekte). Gelecek sezonun planlarını açık ev etkinliğimizde size göstermekten mutluluk duyarız.\""
+      }
+    }
+  ],
+  "related": [
+    "impact-evidence",
+    "photo-consent",
+    "sponsor-stewardship",
+    "grant-application",
+    "call-to-action"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/sponsor-relations.pdf",
+      "title": "How To: Sponsor Relations (The Compass Alliance, with FIRST)",
+      "version": "Rev. 1.0, Dec. 2018",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/about/policy/FIRST-YPP-ProgramGuide.pdf",
+      "title": "FIRST Youth Protection Program Guide",
+      "version": "Last updated August 2026",
+      "accessed": "2026-12-19"
+    }
+  ]
+}
