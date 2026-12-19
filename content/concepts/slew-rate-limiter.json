@@ -1,0 +1,47 @@
+{
+  "slug": "slew-rate-limiter",
+  "track": "software",
+  "title": {
+    "en": "Slew rate limiter",
+    "tr": "Slew rate limiter (değişim hızı sınırlayıcı)"
+  },
+  "summary": {
+    "en": "A filter that caps how fast a value may change, in units per second.",
+    "tr": "Bir değerin ne kadar hızlı değişebileceğini saniye başına birim olarak sınırlayan filtre."
+  },
+  "detail": {
+    "en": "WPILib's `SlewRateLimiter` (WPILib 2026) caps the rate of change of a signal. `new SlewRateLimiter(rate)` allows at most `rate` units per second in both directions; another constructor takes a positive limit, a negative limit and an initial value.\n\n`calculate(input)` measures the time since its previous call and moves toward the input by at most rate × elapsed time. At a 20 ms loop and a rate of 2.0, that is 0.04 per loop. `reset(value)` jumps straight to a value.",
+    "tr": "WPILib'in `SlewRateLimiter` sınıfı (WPILib 2026) bir sinyalin değişim hızını sınırlar. `new SlewRateLimiter(rate)` iki yönde de saniyede en fazla `rate` birim değişime izin verir; başka bir constructor pozitif sınır, negatif sınır ve başlangıç değeri alır.\n\n`calculate(input)`, önceki çağrıdan bu yana geçen süreyi ölçer ve girdiye doğru en fazla hız × geçen süre kadar ilerler. 20 ms döngüde ve 2,0 hızla bu döngü başına 0,04 eder. `reset(value)` doğrudan bir değere atlar."
+  },
+  "usage": {
+    "en": "Teams use it on driver inputs to limit acceleration, so a tall robot does not tip and the wheels do not slip. Each input stream needs its own limiter object.",
+    "tr": "Takımlar onu sürücü girdilerinde ivmeyi sınırlamak için kullanır; böylece yüksek bir robot devrilmez ve tekerlekler kaymaz. Her girdi akışının kendi limiter nesnesi olmalıdır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Limit forward speed changes to 3.0 per second:",
+        "tr": "İleri hız değişimini saniyede 3,0 ile sınırla:"
+      },
+      "code": "private final SlewRateLimiter m_speedLimiter = new SlewRateLimiter(3.0);\n\ndouble speed = m_speedLimiter.calculate(-m_driver.getLeftY());"
+    }
+  ],
+  "related": [
+    "deadband",
+    "default-command"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/filters/slew-rate-limiter.html",
+      "title": "Slew Rate Limiter – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpimath/src/main/java/edu/wpi/first/math/filter/SlewRateLimiter.java",
+      "title": "SlewRateLimiter.java – allwpilib source",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "current-limit",
+  "track": "software",
+  "title": {
+    "en": "Current limit",
+    "tr": "Akım sınırı"
+  },
+  "summary": {
+    "en": "A motor controller setting that caps motor current to limit torque, heat and battery draw.",
+    "tr": "Torku, ısınmayı ve akü tüketimini sınırlamak için motor akımını kısan motor sürücü ayarı."
+  },
+  "detail": {
+    "en": "CTRE (Phoenix 6) distinguishes two currents:\n\n- **Stator current** is the motor's output current and is proportional to torque. A stator limit can prevent wheel slip or damage when a mechanism hits a hard stop.\n- **Supply current** is drawn from the battery. A supply limit can avoid brownouts and breaker trips.\n\nCTRE recommends setting stator limits first, then supply limits if needed. In Phoenix 6 26.x the defaults are a 120 A stator limit and a 70 A supply limit that drops to 40 A after 1 s at the limit, both enabled.\n\nREVLib 2026 uses `smartCurrentLimit(amps)` in the SPARK configuration.",
+    "tr": "CTRE (Phoenix 6) iki akımı ayırır:\n\n- **Stator akımı** motorun çıkış akımıdır ve torkla orantılıdır. Stator sınırı tekerlek kaymasını ya da mekanizma mekanik sona çarptığında hasarı önleyebilir.\n- **Supply akımı** aküden çekilir. Supply sınırı brownout'ları ve sigorta atmalarını önleyebilir.\n\nCTRE önce stator, gerekirse sonra supply sınırlarını ayarlamayı önerir. Phoenix 6 26.x'te varsayılanlar 120 A stator sınırı ve sınırda 1 s kaldıktan sonra 40 A'e düşen 70 A supply sınırıdır; ikisi de açıktır.\n\nREVLib 2026, SPARK yapılandırmasında `smartCurrentLimit(amper)` kullanır."
+  },
+  "usage": {
+    "en": "Set limits per mechanism in the start-up configuration. CTRE suggests logging each mechanism's supply current over a match and lowering the limit until performance suffers, then raising it slightly.",
+    "tr": "Sınırları her mekanizma için açılış yapılandırmasında ayarla. CTRE, her mekanizmanın supply akımını maç boyunca loglamayı, performans düşene kadar sınırı azaltmayı ve sonra biraz artırmayı önerir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A 60 A stator limit in Phoenix 6 (2026), and a 40 A smart current limit in REVLib 2026:",
+        "tr": "Phoenix 6'da (2026) 60 A stator sınırı ve REVLib 2026'da 40 A smart current limit:"
+      },
+      "code": "talonConfig.CurrentLimits.StatorCurrentLimit = 60;\ntalonConfig.CurrentLimits.StatorCurrentLimitEnable = true;\n\nsparkConfig.smartCurrentLimit(40);"
+    }
+  ],
+  "related": [
+    "brownout",
+    "motor-inversion",
+    "branch-circuit-breaker"
+  ],
+  "sources": [
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/hardware-reference/talonfx/improving-performance-with-current-limits.html",
+      "title": "Improving Performance with Current Limits – CTRE Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/configs/CurrentLimitsConfigs.html",
+      "title": "CurrentLimitsConfigs (CTRE Phoenix 6 Java 26.3.1)",
+      "version": "Phoenix 6 26.3.1",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.revrobotics.com/revlib/spark/configuring-a-spark",
+      "title": "Configuring a SPARK – REV Robotics documentation",
+      "version": "REVLib 2026",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

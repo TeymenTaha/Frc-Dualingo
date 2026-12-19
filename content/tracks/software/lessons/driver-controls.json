@@ -1,0 +1,412 @@
+{
+  "slug": "driver-controls",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/basic-programming/joystick.html",
+      "title": "Joysticks – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/XboxController.html",
+      "title": "XboxController (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj2/command/button/CommandXboxController.html",
+      "title": "CommandXboxController (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/motors/wpi-drive-classes.html",
+      "title": "Using the WPILib Classes to Drive your Robot – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpilibj/src/main/java/edu/wpi/first/wpilibj/drive/DifferentialDrive.java",
+      "title": "DifferentialDrive.java – allwpilib source",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/MathUtil.html",
+      "title": "MathUtil (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/filters/slew-rate-limiter.html",
+      "title": "Slew Rate Limiter – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpimath/src/main/java/edu/wpi/first/math/filter/SlewRateLimiter.java",
+      "title": "SlewRateLimiter.java – allwpilib source",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/REVrobotics/REVLib-Examples",
+      "title": "REVLib-Examples – Open Loop Arcade Drive (Java)",
+      "version": "REVLib 2026.0.0, GradleRIO 2026.1.1",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/latest/docs/yearly-overview/yearly-changelog.html",
+      "title": "New for 2027 – WPILib documentation (latest)",
+      "version": "WPILib 2027 pre-release (alpha)",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "WPILib 2026 has two classes for an Xbox-style controller. Both take the USB port index shown in the Driver Station, and every axis goes from -1 to 1.\n\n- `XboxController` (`edu.wpi.first.wpilibj`) reads the hardware directly: `getLeftY()`, `getAButton()` (is it held now?), `getAButtonPressed()` (was it pressed since the last check?).\n- `CommandXboxController` (`edu.wpi.first.wpilibj2.command.button`) is the command-based version. `a()`, `rightBumper()` and the others return a [[concept:trigger|Trigger]] that you bind to commands. It reads axes too, with the same `getLeftY()`, and `getHID()` gives you the underlying `XboxController`.\n\nIn a command-based project, use `CommandXboxController` for bindings and read the axes inside the drivetrain's [[concept:default-command|default command]].",
+        "tr": "WPILib 2026'da Xbox tarzı kumanda için iki sınıf vardır. İkisi de Driver Station'da görünen USB port numarasını alır ve her eksen -1 ile 1 arasında değer verir.\n\n- `XboxController` (`edu.wpi.first.wpilibj`) donanımı doğrudan okur: `getLeftY()`, `getAButton()` (şu an basılı mı?), `getAButtonPressed()` (son kontrolden beri basıldı mı?).\n- `CommandXboxController` (`edu.wpi.first.wpilibj2.command.button`) command-based sürümdür. `a()`, `rightBumper()` ve diğerleri command'lara bağlayacağın bir [[concept:trigger|Trigger]] döndürür. Eksenleri de aynı `getLeftY()` ile okur; `getHID()` ise alttaki `XboxController` nesnesini verir.\n\nCommand-based bir projede bağlantılar için `CommandXboxController` kullan, eksenleri ise sürüş sisteminin [[concept:default-command|default command]]'ı içinde oku."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "which-returns-trigger",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "`m_driver` is a `CommandXboxController`. Which expression gives you something you can call `.whileTrue(...)` on?",
+          "tr": "`m_driver` bir `CommandXboxController`. Hangi ifade sana `.whileTrue(...)` çağırabileceğin bir şey verir?"
+        },
+        "explanation": {
+          "en": "`a()` on `CommandXboxController` returns a `Trigger`, and `whileTrue` is a `Trigger` method. The `get...` methods return plain `boolean` or `double` values.",
+          "tr": "`CommandXboxController` üzerindeki `a()` bir `Trigger` döndürür ve `whileTrue` bir `Trigger` metodudur. `get...` metotları düz `boolean` ya da `double` değer döndürür."
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": {
+              "en": "`m_driver.a()`",
+              "tr": "`m_driver.a()`"
+            }
+          },
+          {
+            "id": "get-a",
+            "text": {
+              "en": "`m_driver.getHID().getAButton()`",
+              "tr": "`m_driver.getHID().getAButton()`"
+            },
+            "feedback": {
+              "en": "This is a `boolean`: whether A is held right now. It has no `whileTrue`.",
+              "tr": "Bu bir `boolean`: A'nın şu an basılı olup olmadığı. `whileTrue` metodu yoktur."
+            }
+          },
+          {
+            "id": "pressed",
+            "text": {
+              "en": "`m_driver.getHID().getAButtonPressed()`",
+              "tr": "`m_driver.getHID().getAButtonPressed()`"
+            },
+            "feedback": {
+              "en": "Also a `boolean`, true once after each press.",
+              "tr": "Bu da bir `boolean`; her basıştan sonra bir kez true olur."
+            }
+          },
+          {
+            "id": "lefty",
+            "text": {
+              "en": "`m_driver.getLeftY()`",
+              "tr": "`m_driver.getLeftY()`"
+            },
+            "feedback": {
+              "en": "That is the stick's position as a `double`.",
+              "tr": "Bu, çubuğun konumunu veren bir `double`."
+            }
+          }
+        ],
+        "correct": [
+          "a"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Axis signs.** The Javadoc of `getLeftY()` says: \"Back is positive.\" So pushing the stick **forward gives a negative value**. WPILib's drive classes use the NWU convention: +X is forward, +Y is left, and counterclockwise rotation is positive. `DifferentialDrive.arcadeDrive(xSpeed, zRotation)` documents \"Forward is positive\" for `xSpeed` and \"Counterclockwise is positive\" for `zRotation`.\n\nThat is why the WPILib docs say teams usually negate joystick values: `-m_driver.getLeftY()` gives a positive (forward) speed when the stick is pushed forward. Check every axis you use: if pushing the stick right should turn the robot clockwise, the rotation value must be negative.",
+        "tr": "**Eksen işaretleri.** `getLeftY()` Javadoc'u \"Back is positive\" der, yani geri pozitiftir. Bu yüzden çubuğu **ileri itmek negatif değer verir**. WPILib'in sürüş sınıfları NWU kuralını kullanır: +X ileri, +Y sol ve saat yönünün tersine dönüş pozitiftir. `DifferentialDrive.arcadeDrive(xSpeed, zRotation)` belgesi `xSpeed` için ileriyi, `zRotation` için saat yönünün tersini pozitif olarak tanımlar.\n\nWPILib belgelerinin, takımların joystick değerlerini genellikle eksiyle çarptığını söylemesi bu yüzdendir: `-m_driver.getLeftY()`, çubuk ileri itildiğinde pozitif (ileri) bir hız verir. Kullandığın her ekseni kontrol et: çubuğu sağa itmek robotu saat yönünde döndürecekse dönüş değeri negatif olmalıdır."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "drives-backwards",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your robot drives **backwards** when the driver pushes the left stick forward. Turning works. Earlier, on blocks, the drivetrain drove forward for `arcadeDrive(0.3, 0.0)`.",
+          "tr": "Sürücü sol çubuğu ileri ittiğinde robotun **geri** gidiyor. Dönüş doğru çalışıyor. Daha önce takozdayken sürüş sistemi `arcadeDrive(0.3, 0.0)` için ileri gitmişti."
+        },
+        "explanation": {
+          "en": "Because +0.3 already drives forward, the motors are configured correctly. The bug is in the input: `getLeftY()` is negative when the stick is pushed forward, so it must be negated before it is used as a forward speed.",
+          "tr": "+0.3 zaten ileri sürdüğüne göre motorlar doğru yapılandırılmış. Hata girdide: çubuk ileri itildiğinde `getLeftY()` negatiftir; ileri hız olarak kullanılmadan önce eksiyle çarpılmalıdır."
+        },
+        "start": "look",
+        "nodes": [
+          {
+            "id": "look",
+            "text": {
+              "en": "The default command calls `m_drive.arcadeDrive(m_driver.getLeftY(), -m_driver.getRightX())`. What do you change?",
+              "tr": "Default command `m_drive.arcadeDrive(m_driver.getLeftY(), -m_driver.getRightX())` çağırıyor. Neyi değiştirirsin?"
+            },
+            "choices": [
+              {
+                "id": "negate",
+                "text": {
+                  "en": "Use `-m_driver.getLeftY()` for the speed",
+                  "tr": "Hız için `-m_driver.getLeftY()` kullan"
+                },
+                "next": "fixed"
+              },
+              {
+                "id": "invert-all",
+                "text": {
+                  "en": "Invert all four drive motors in their configuration",
+                  "tr": "Dört sürüş motorunu da yapılandırmalarında ters çevir"
+                },
+                "next": "auto-broken"
+              },
+              {
+                "id": "swap",
+                "text": {
+                  "en": "Swap the left and right motor CAN IDs",
+                  "tr": "Sol ve sağ motorların CAN ID'lerini yer değiştir"
+                },
+                "next": "spins"
+              }
+            ]
+          },
+          {
+            "id": "fixed",
+            "outcome": "success",
+            "text": {
+              "en": "Pushing forward now gives a positive speed, and the robot drives forward. Motor configuration, autonomous code and sensors were already right and stay untouched.",
+              "tr": "İleri itmek artık pozitif hız veriyor ve robot ileri gidiyor. Motor yapılandırması, otonom kod ve sensörler zaten doğruydu ve dokunulmadan kalıyor."
+            }
+          },
+          {
+            "id": "auto-broken",
+            "outcome": "failure",
+            "text": {
+              "en": "Teleop now looks right, but `arcadeDrive(0.3, 0.0)` drives backwards: every autonomous routine and controller that uses positive for forward is now reversed. The motors were never the problem.",
+              "tr": "Teleop artık doğru görünüyor ama `arcadeDrive(0.3, 0.0)` geri gidiyor: ileriyi pozitif kabul eden her otonom rutin ve kontrolcü artık ters çalışıyor. Sorun hiç motorlarda değildi."
+            }
+          },
+          {
+            "id": "spins",
+            "outcome": "failure",
+            "text": {
+              "en": "Swapping sides does not change the sign of the stick. The left side now gets the right side's output, so turns are mirrored, and the robot still drives backwards.",
+              "tr": "Tarafları değiştirmek çubuğun işaretini değiştirmez. Sol taraf artık sağın çıkışını alıyor; dönüşler aynalanıyor ve robot hâlâ geri gidiyor."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Deadband.** A stick rarely returns exactly to 0; it may rest at 0.03 and make the robot creep. A [[concept:deadband|deadband]] treats small values as zero. `MathUtil.applyDeadband(value, deadband)` returns 0.0 inside the deadband, and the Javadoc says the remaining range from the deadband to 1.0 is scaled to 0.0…1.0, so there is no jump at the edge:\n\noutput = (|value| − deadband) / (1 − deadband), with the sign of `value`.\n\n`DifferentialDrive` already applies a 0.02 deadband by default. The WPILib 2027 pre-release adds a default deadband to all gamepads, so check the docs for your season.",
+        "tr": "**Deadband.** Bir çubuk nadiren tam 0'a döner; 0,03'te kalıp robotu yavaşça kaydırabilir. [[concept:deadband|Deadband]] küçük değerleri sıfır kabul eder. `MathUtil.applyDeadband(value, deadband)` deadband içinde 0.0 döndürür; Javadoc'a göre deadband'den 1.0'a kadar kalan aralık 0.0…1.0'a ölçeklenir, böylece sınırda ani bir sıçrama olmaz:\n\nçıkış = (|value| − deadband) / (1 − deadband), işareti `value` ile aynı.\n\n`DifferentialDrive` varsayılan olarak zaten 0,02'lik bir deadband uygular. WPILib 2027 ön sürümü tüm gamepad'lere varsayılan bir deadband ekliyor; kendi sezonunun belgelerini kontrol et."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "deadband-value",
+        "type": "numeric",
+        "prompt": {
+          "en": "What does `MathUtil.applyDeadband(0.5, 0.1)` return (WPILib 2026)? Give 3 decimal places.",
+          "tr": "`MathUtil.applyDeadband(0.5, 0.1)` ne döndürür (WPILib 2026)? 3 ondalık basamakla yaz."
+        },
+        "explanation": {
+          "en": "0.5 is outside the deadband, so it is rescaled: (0.5 − 0.1) / (1 − 0.1) = 0.4 / 0.9 ≈ 0.444.",
+          "tr": "0,5 deadband'in dışında, bu yüzden yeniden ölçeklenir: (0,5 − 0,1) / (1 − 0,1) = 0,4 / 0,9 ≈ 0,444."
+        },
+        "hint": {
+          "en": "The range 0.1…1.0 is stretched to 0.0…1.0.",
+          "tr": "0,1…1,0 aralığı 0,0…1,0'a genişletilir."
+        },
+        "answer": 0.444,
+        "tolerance": 0.002,
+        "commonMistakes": [
+          {
+            "value": 0.4,
+            "feedback": {
+              "en": "Subtracting the deadband is only half of it; WPILib also rescales the remaining range.",
+              "tr": "Deadband'i çıkarmak işin yarısı; WPILib kalan aralığı da yeniden ölçekler."
+            }
+          },
+          {
+            "value": 0.5,
+            "feedback": {
+              "en": "The value is outside the deadband, but it is still rescaled, not passed through.",
+              "tr": "Değer deadband'in dışında ama olduğu gibi geçmez, yeniden ölçeklenir."
+            }
+          },
+          {
+            "value": 0,
+            "feedback": {
+              "en": "Only values within ±0.1 become 0.",
+              "tr": "Yalnızca ±0,1 içindeki değerler 0 olur."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Slew rate limiting.** A driver who slams the stick from 0 to full can tip a tall robot or make the wheels slip. A [[concept:slew-rate-limiter|slew rate limiter]] caps how fast a value may change. `new SlewRateLimiter(3.0)` lets the value change by at most 3.0 units per second, up or down; another constructor takes separate positive and negative limits and an initial value.\n\n`calculate(input)` measures the time since its previous call and moves toward the input by at most rate × elapsed time. At the 20 ms loop and a limit of 3.0, that is 0.06 per loop. The WPILib docs say each input stream needs its own limiter object.",
+        "tr": "**Slew rate sınırlama.** Çubuğu bir anda 0'dan sonuna kadar iten bir sürücü, yüksek bir robotu devirebilir ya da tekerlekleri kaydırabilir. [[concept:slew-rate-limiter|Slew rate limiter]] bir değerin ne kadar hızlı değişebileceğini sınırlar. `new SlewRateLimiter(3.0)`, değerin artarken ya da azalırken saniyede en çok 3,0 birim değişmesine izin verir; başka bir constructor ayrı pozitif ve negatif sınırlar ile bir başlangıç değeri alır.\n\n`calculate(input)` önceki çağrıdan bu yana geçen süreyi ölçer ve girdiye doğru en fazla hız × geçen süre kadar ilerler. 20 ms döngüde ve 3,0 sınırla bu döngü başına 0,06 eder. WPILib belgeleri her girdi akışının kendi limiter nesnesine ihtiyaç duyduğunu söyler."
+      },
+      "code": "// WPILib 2026 – in RobotContainer\nprivate final CommandXboxController m_driver = new CommandXboxController(0);\nprivate final SlewRateLimiter m_speedLimiter = new SlewRateLimiter(3.0); // units per second\n\nm_drive.setDefaultCommand(m_drive.run(() -> m_drive.arcadeDrive(\n    m_speedLimiter.calculate(MathUtil.applyDeadband(-m_driver.getLeftY(), 0.1)),\n    MathUtil.applyDeadband(-m_driver.getRightX(), 0.1))));"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "slew-loops",
+        "type": "numeric",
+        "prompt": {
+          "en": "A `SlewRateLimiter(2.0)` starts at 0. The driver pushes the stick fully forward (input 1.0) and holds it. `calculate` is called once every 20 ms. How many loops until the output reaches 1.0?",
+          "tr": "Bir `SlewRateLimiter(2.0)` 0'dan başlıyor. Sürücü çubuğu tamamen ileri itip tutuyor (girdi 1.0). `calculate` her 20 ms'de bir kez çağrılıyor. Çıkışın 1.0'a ulaşması kaç döngü sürer?"
+        },
+        "explanation": {
+          "en": "The output may change by 2.0 per second, so going from 0 to 1.0 takes 0.5 s. With one call every 0.02 s that is 0.5 / 0.02 = 25 loops (0.04 per loop).",
+          "tr": "Çıkış saniyede 2,0 değişebilir; 0'dan 1,0'a gitmek 0,5 s sürer. Her 0,02 s'de bir çağrıyla bu 0,5 / 0,02 = 25 döngüdür (döngü başına 0,04)."
+        },
+        "hint": {
+          "en": "First find the time in seconds, then divide by the loop period.",
+          "tr": "Önce süreyi saniye olarak bul, sonra döngü periyoduna böl."
+        },
+        "answer": 25,
+        "tolerance": 0,
+        "unit": {
+          "en": "loops",
+          "tr": "döngü"
+        },
+        "commonMistakes": [
+          {
+            "value": 50,
+            "feedback": {
+              "en": "50 loops is 1 s; at 2.0 units per second, 1.0 unit takes only half a second.",
+              "tr": "50 döngü 1 s eder; saniyede 2,0 birimle 1,0 birim yalnızca yarım saniye sürer."
+            }
+          },
+          {
+            "value": 0.5,
+            "feedback": {
+              "en": "0.5 is the time in seconds; the question asks for loops.",
+              "tr": "0,5 saniye cinsinden süredir; soru döngü sayısını soruyor."
+            }
+          },
+          {
+            "value": 100,
+            "feedback": {
+              "en": "Check the units: the rate is per second, and one loop is 0.02 s.",
+              "tr": "Birimleri kontrol et: hız saniye başınadır ve bir döngü 0,02 s'dir."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "shared-limiter",
+        "type": "error-detection",
+        "prompt": {
+          "en": "Since the slew rate limiting was added, the robot barely turns while driving and drives forward when it should only turn. Find the faulty line.",
+          "tr": "Slew rate sınırlama eklendiğinden beri robot sürerken zar zor dönüyor ve yalnızca dönmesi gerekirken ileri gidiyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "Line 6 feeds the rotation into the same limiter as the speed. The limiter keeps one previous value, so the two inputs fight over it and each output depends on the other. WPILib says each input stream needs its own `SlewRateLimiter` object.",
+          "tr": "6. satır dönüşü hızla aynı limiter'a veriyor. Limiter tek bir önceki değer tutar; iki girdi bu değer için çekişir ve her çıkış diğerine bağlı hale gelir. WPILib her girdi akışının kendi `SlewRateLimiter` nesnesine ihtiyaç duyduğunu söyler."
+        },
+        "code": "private final SlewRateLimiter m_limiter = new SlewRateLimiter(3.0);\n\nm_drive.setDefaultCommand(m_drive.run(() -> {\n  double speed = MathUtil.applyDeadband(-m_driver.getLeftY(), 0.1);\n  double turn = MathUtil.applyDeadband(-m_driver.getRightX(), 0.1);\n  m_drive.arcadeDrive(m_limiter.calculate(speed), m_limiter.calculate(turn));\n}));",
+        "errorLines": [
+          6
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "shared",
+              "text": {
+                "en": "One limiter is shared by two different inputs",
+                "tr": "Tek bir limiter iki farklı girdi tarafından paylaşılıyor"
+              }
+            },
+            {
+              "id": "order",
+              "text": {
+                "en": "The deadband must be applied after the slew rate limiter",
+                "tr": "Deadband, slew rate limiter'dan sonra uygulanmalı"
+              },
+              "feedback": {
+                "en": "Applying the deadband to the raw stick first is fine; the problem is that two signals use one limiter.",
+                "tr": "Deadband'i önce ham çubuk değerine uygulamak sorun değil; sorun iki sinyalin tek limiter kullanması."
+              }
+            },
+            {
+              "id": "sign",
+              "text": {
+                "en": "`getRightX()` must not be negated",
+                "tr": "`getRightX()` eksiyle çarpılmamalı"
+              },
+              "feedback": {
+                "en": "A wrong sign would turn the robot the wrong way, not make the speed depend on the turn.",
+                "tr": "Yanlış işaret robotu ters yöne döndürürdü; hızın dönüşe bağlı olmasına yol açmazdı."
+              }
+            }
+          ],
+          "correct": "shared"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "smooth-drive",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Complete the drive default command: forward speed from the left stick with the right sign, a 0.1 deadband and its own slew rate limiter (WPILib 2026).",
+          "tr": "Sürüş default command'ını tamamla: sol çubuktan doğru işaretli ileri hız, 0.1 deadband ve kendi slew rate limiter'ı (WPILib 2026)."
+        },
+        "explanation": {
+          "en": "`getLeftY()` is negative when pushed forward, so it is negated. `MathUtil.applyDeadband` removes the small values near zero, and the speed limiter's `calculate` caps how fast the result can change.",
+          "tr": "`getLeftY()` ileri itilince negatiftir, bu yüzden eksiyle çarpılır. `MathUtil.applyDeadband` sıfıra yakın küçük değerleri atar; hız limiter'ının `calculate` metodu da sonucun ne kadar hızlı değişebileceğini sınırlar."
+        },
+        "code": "m_drive.setDefaultCommand(m_drive.run(() -> m_drive.arcadeDrive(\n    m_speedLimiter.{{calc}}(MathUtil.{{dead}}({{axis}}, 0.1)),\n    MathUtil.applyDeadband(-m_driver.getRightX(), 0.1))));",
+        "bank": [
+          "calculate",
+          "reset",
+          "applyDeadband",
+          "clamp",
+          "-m_driver.getLeftY()",
+          "m_driver.getLeftY()",
+          "m_driver.a()"
+        ],
+        "blanks": {
+          "calc": [
+            "calculate"
+          ],
+          "dead": [
+            "applyDeadband"
+          ],
+          "axis": [
+            "-m_driver.getLeftY()"
+          ]
+        }
+      }
+    }
+  ]
+}

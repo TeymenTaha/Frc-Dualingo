@@ -1,0 +1,60 @@
+{
+  "slug": "gradlerio",
+  "track": "software",
+  "title": {
+    "en": "GradleRIO",
+    "tr": "GradleRIO"
+  },
+  "summary": {
+    "en": "The Gradle plugin that builds WPILib robot projects and deploys them to the roboRIO.",
+    "tr": "WPILib robot projelerini derleyen ve roboRIO'ya yükleyen Gradle eklentisi."
+  },
+  "detail": {
+    "en": "Gradle is a widely used build and dependency management tool. GradleRIO is WPILib's plugin for it: the WPILib docs call it the mechanism that powers the deployment of robot code to the roboRIO.\n\n- `build.gradle` names the GradleRIO version, which matches the WPILib release (e.g. `2026.1.1`).\n- The build cross-compiles your code for the roboRIO.\n- The `deploy` task also copies `src/main/deploy/` to `/home/lvuser/deploy` on the roboRIO.\n- Vendor libraries listed in `vendordeps/` are added as dependencies.",
+    "tr": "Gradle yaygın kullanılan bir derleme ve bağımlılık yönetim aracıdır. GradleRIO, WPILib'in bu araç için yazdığı eklentidir; WPILib belgeleri onu robot kodunun roboRIO'ya yüklenmesini sağlayan mekanizma olarak tanımlar.\n\n- `build.gradle`, WPILib sürümüyle eşleşen GradleRIO sürümünü belirtir (örneğin `2026.1.1`).\n- Derleme, kodunu roboRIO için cross-compile eder.\n- `deploy` görevi ayrıca `src/main/deploy/` klasörünü roboRIO'da `/home/lvuser/deploy` konumuna kopyalar.\n- `vendordeps/` içinde listelenen vendor kütüphaneleri bağımlılık olarak eklenir."
+  },
+  "usage": {
+    "en": "You rarely edit GradleRIO directly. You use it through the VS Code commands **WPILib: Build Robot Code** and **WPILib: Deploy Robot Code**, or through `gradlew` tasks in a terminal (for example in CI).",
+    "tr": "GradleRIO'yu nadiren doğrudan düzenlersin. Onu VS Code'daki **WPILib: Build Robot Code** ve **WPILib: Deploy Robot Code** komutlarıyla ya da terminalde `gradlew` görevleriyle (örneğin CI'da) kullanırsın."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "The `plugins` block at the top of `build.gradle` (WPILib 2026):",
+        "tr": "`build.gradle` dosyasının başındaki `plugins` bloğu (WPILib 2026):"
+      },
+      "code": "plugins {\n    id \"java\"\n    id \"edu.wpi.first.GradleRIO\" version \"2026.1.1\"\n}"
+    }
+  ],
+  "related": [
+    "wpilib",
+    "vendor-library",
+    "roborio"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-gradlerio/index.html",
+      "title": "Advanced GradleRIO – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/basic-programming/deploy-directory.html",
+      "title": "Robot Project Deploy Directory – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/vscode-overview/wpilib-commands-vscode.html",
+      "title": "WPILib Commands in Visual Studio Code – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/REVrobotics/REVLib-Examples",
+      "title": "REVLib-Examples – Open Loop Arcade Drive (Java)",
+      "version": "REVLib 2026.0.0, GradleRIO 2026.1.1",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

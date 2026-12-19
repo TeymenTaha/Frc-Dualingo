@@ -12,6 +12,7 @@
   "paths": [
     "java-fundamentals",
     "object-oriented-programming",
+    "wpilib-essentials",
     "robot-control",
     "autonomous-programming"
   ]

@@ -1,0 +1,420 @@
+{
+  "slug": "robot-project-structure",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-gradlerio/index.html",
+      "title": "Advanced GradleRIO – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/vscode-overview/creating-robot-program.html",
+      "title": "Creating a Robot Program – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpilibjExamples/src/main/java/edu/wpi/first/wpilibj/templates/commandbased/Main.java",
+      "title": "Command-based template Main.java – allwpilib source",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/vscode-overview/deploying-robot-code.html",
+      "title": "Building and Deploying Robot Code – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/vscode-overview/wpilib-commands-vscode.html",
+      "title": "WPILib Commands in Visual Studio Code – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/basic-programming/deploy-directory.html",
+      "title": "Robot Project Deploy Directory – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/vscode-overview/3rd-party-libraries.html",
+      "title": "3rd Party Libraries – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/REVrobotics/REVLib-Examples",
+      "title": "REVLib-Examples – Open Loop Arcade Drive (Java)",
+      "version": "REVLib 2026.0.0, GradleRIO 2026.1.1",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.revrobotics.com/revlib/install",
+      "title": "REVLib Installation – REV Robotics documentation",
+      "version": "REVLib 2026.0.5",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/yearly-changes/yearly-changelog.html",
+      "title": "New for 2026 – CTRE Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "In the first course you met the files inside `src/main/java/frc/robot`. Now look at the whole project. A WPILib robot project is a Gradle project, and the WPILib docs call [[concept:gradlerio|GradleRIO]] \"the mechanism that powers the deployment of robot code to the roboRIO\". It is a plugin for Gradle, a widely used build and dependency tool.\n\nThe main parts of a project (WPILib 2026):\n\n- `build.gradle`: the build script. Its `plugins` block names the GradleRIO version, and that version is the WPILib year, e.g. `2026.1.1`.\n- `gradlew` / `gradlew.bat`: the Gradle wrapper, used to run build tasks from a terminal.\n- `src/main/java/frc/robot/`: your Java code.\n- `src/main/deploy/`: extra files (paths, configuration) that are copied to the roboRIO with your code.\n- `vendordeps/`: one JSON file per [[concept:vendor-library|vendor library]].",
+        "tr": "İlk kursta `src/main/java/frc/robot` içindeki dosyaları tanıdın. Şimdi projenin tamamına bakalım. Bir WPILib robot projesi bir Gradle projesidir; WPILib belgeleri [[concept:gradlerio|GradleRIO]]'yu robot kodunun roboRIO'ya yüklenmesini sağlayan mekanizma olarak tanımlar. GradleRIO, yaygın bir derleme ve bağımlılık aracı olan Gradle için bir eklentidir.\n\nBir projenin ana parçaları (WPILib 2026):\n\n- `build.gradle`: derleme betiği. `plugins` bloğu GradleRIO sürümünü belirtir; bu sürüm WPILib yılıdır, örneğin `2026.1.1`.\n- `gradlew` / `gradlew.bat`: Gradle wrapper; derleme görevlerini terminalden çalıştırmak için.\n- `src/main/java/frc/robot/`: Java kodun.\n- `src/main/deploy/`: kodla birlikte roboRIO'ya kopyalanan ek dosyalar (rotalar, yapılandırma).\n- `vendordeps/`: her [[concept:vendor-library|vendor kütüphanesi]] için bir JSON dosyası."
+      },
+      "code": "MyRobot/\n├── build.gradle            // plugins { id \"edu.wpi.first.GradleRIO\" version \"2026.1.1\" }\n├── gradlew  /  gradlew.bat\n├── vendordeps/\n│   ├── WPILibNewCommands.json\n│   └── REVLib.json\n└── src/main/\n    ├── deploy/             // copied to /home/lvuser/deploy\n    └── java/frc/robot/\n        ├── Main.java\n        ├── Robot.java\n        └── RobotContainer.java"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "project-folders",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each part of a WPILib 2026 project to what it holds.",
+          "tr": "WPILib 2026 projesinin her parçasını içerdiği şeyle eşleştir."
+        },
+        "explanation": {
+          "en": "`build.gradle` configures the build and names the GradleRIO (WPILib) version, `vendordeps/` lists the vendor libraries, `src/main/deploy/` holds files copied to the roboRIO, and `src/main/java/frc/robot/` holds the Java code.",
+          "tr": "`build.gradle` derlemeyi yapılandırır ve GradleRIO (WPILib) sürümünü belirtir, `vendordeps/` vendor kütüphanelerini listeler, `src/main/deploy/` roboRIO'ya kopyalanan dosyaları tutar, `src/main/java/frc/robot/` ise Java kodunu tutar."
+        },
+        "pairs": [
+          {
+            "id": "gradle",
+            "left": {
+              "en": "`build.gradle`",
+              "tr": "`build.gradle`"
+            },
+            "right": {
+              "en": "Build script; names the GradleRIO version",
+              "tr": "Derleme betiği; GradleRIO sürümünü belirtir"
+            }
+          },
+          {
+            "id": "vendordeps",
+            "left": {
+              "en": "`vendordeps/`",
+              "tr": "`vendordeps/`"
+            },
+            "right": {
+              "en": "One JSON file per vendor library",
+              "tr": "Her vendor kütüphanesi için bir JSON dosyası"
+            }
+          },
+          {
+            "id": "deploy",
+            "left": {
+              "en": "`src/main/deploy/`",
+              "tr": "`src/main/deploy/`"
+            },
+            "right": {
+              "en": "Extra files copied to the roboRIO on deploy",
+              "tr": "Deploy sırasında roboRIO'ya kopyalanan ek dosyalar"
+            }
+          },
+          {
+            "id": "java",
+            "left": {
+              "en": "`src/main/java/frc/robot/`",
+              "tr": "`src/main/java/frc/robot/`"
+            },
+            "right": {
+              "en": "The robot's Java source code",
+              "tr": "Robotun Java kaynak kodu"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "`Main.java` is tiny: it hands your `Robot` class to WPILib, which then creates it and runs the robot loop. The template's comment says not to add any initialization there. If you rename the `Robot` class, change the class named in `startRobot` too.\n\nTo run code on the robot, use the WPILib commands in VS Code (Command Palette):\n\n- **WPILib: Build Robot Code** compiles the project with GradleRIO. Robot code is **cross-compiled**: it is built on your laptop for the roboRIO.\n- **WPILib: Deploy Robot Code** builds the project and sends it to the roboRIO, together with the contents of `src/main/deploy/` (placed in `/home/lvuser/deploy`). By default the RioLog then opens and shows the program's console output.\n\nThe WPILib docs warn: **do not power off the robot while deploying**. An interrupted deploy can corrupt the roboRIO's file system, and the roboRIO may need to be re-imaged.",
+        "tr": "`Main.java` çok küçüktür: `Robot` sınıfını WPILib'e verir; WPILib de onu oluşturup robot döngüsünü çalıştırır. Şablondaki yorum buraya hiçbir başlangıç kodu eklememeni söyler. `Robot` sınıfının adını değiştirirsen `startRobot` içindeki sınıf adını da değiştir.\n\nKodu robotta çalıştırmak için VS Code'daki WPILib komutlarını (Command Palette) kullan:\n\n- **WPILib: Build Robot Code** projeyi GradleRIO ile derler. Robot kodu **cross-compile** edilir: dizüstü bilgisayarında roboRIO için derlenir.\n- **WPILib: Deploy Robot Code** projeyi derler ve `src/main/deploy/` içeriğiyle birlikte (roboRIO'da `/home/lvuser/deploy` klasörüne) roboRIO'ya gönderir. Varsayılan olarak ardından RioLog açılır ve programın konsol çıktısını gösterir.\n\nWPILib belgeleri uyarır: **deploy sırasında robotun gücünü kesme**. Yarıda kalan bir deploy roboRIO'nun dosya sistemini bozabilir ve roboRIO'ya yeniden imaj yüklemek gerekebilir."
+      },
+      "code": "// Main.java – Command Robot template (WPILib 2026)\npublic final class Main {\n  private Main() {}\n\n  public static void main(String... args) {\n    RobotBase.startRobot(Robot::new);\n  }\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "main-start-robot",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Complete `Main.java` so that WPILib starts your robot class (WPILib 2026).",
+          "tr": "WPILib'in robot sınıfını başlatması için `Main.java`'yı tamamla (WPILib 2026)."
+        },
+        "explanation": {
+          "en": "`RobotBase.startRobot(Robot::new)` gives WPILib a way to create your `Robot` object; WPILib creates it and runs its loop. `main` is the Java entry point, so it is `public static void`.",
+          "tr": "`RobotBase.startRobot(Robot::new)`, WPILib'e `Robot` nesneni oluşturmanın yolunu verir; WPILib nesneyi oluşturur ve döngüsünü çalıştırır. `main` Java'nın giriş noktasıdır, bu yüzden `public static void` olur."
+        },
+        "hint": {
+          "en": "You pass a way to create the robot, not a robot object.",
+          "tr": "Bir robot nesnesi değil, robotu oluşturmanın bir yolunu veriyorsun."
+        },
+        "code": "public final class Main {\n  private Main() {}\n\n  public {{mod}} void main(String... args) {\n    RobotBase.{{call}}({{arg}});\n  }\n}",
+        "bank": [
+          "static",
+          "final",
+          "startRobot",
+          "robotInit",
+          "Robot::new",
+          "new Robot()",
+          "TimedRobot"
+        ],
+        "blanks": {
+          "mod": [
+            "static"
+          ],
+          "call": [
+            "startRobot"
+          ],
+          "arg": [
+            "Robot::new"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "deploy-power-off",
+        "type": "true-false",
+        "prompt": {
+          "en": "If a deploy seems to hang, it is fine to switch off the robot's main breaker and try again.",
+          "tr": "Deploy takılmış gibi görünürse robotun ana sigortasını kapatıp yeniden denemekte sakınca yoktur."
+        },
+        "explanation": {
+          "en": "WPILib warns against powering off the robot while deploying: an interrupted deploy can corrupt the roboRIO's file system, which may then need to be re-imaged. Cancel the task from VS Code instead and check the connection.",
+          "tr": "WPILib, deploy sırasında robotun gücünü kesmemeyi söyler: yarıda kalan bir deploy roboRIO'nun dosya sistemini bozabilir ve yeniden imaj yüklemek gerekebilir. Bunun yerine görevi VS Code'dan iptal et ve bağlantıyı kontrol et."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "deploy-directory",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your autonomous code reads a path file at runtime. Where should the file go in the project, and how does the code find it on the roboRIO?",
+          "tr": "Otonom kodun çalışırken bir rota dosyası okuyor. Dosya projede nereye konmalı ve kod onu roboRIO'da nasıl bulur?"
+        },
+        "explanation": {
+          "en": "Files in `src/main/deploy/` are packaged by GradleRIO on deploy and placed in `/home/lvuser/deploy` on the roboRIO. `Filesystem.getDeployDirectory()` returns that folder's path, so the code does not hard-code it.",
+          "tr": "`src/main/deploy/` içindeki dosyalar deploy sırasında GradleRIO tarafından paketlenip roboRIO'da `/home/lvuser/deploy` klasörüne konur. `Filesystem.getDeployDirectory()` bu klasörün yolunu döndürür; böylece kod yolu sabit yazmak zorunda kalmaz."
+        },
+        "options": [
+          {
+            "id": "deploy",
+            "text": {
+              "en": "In `src/main/deploy/`; read it via `Filesystem.getDeployDirectory()`",
+              "tr": "`src/main/deploy/` içine; `Filesystem.getDeployDirectory()` ile okunur"
+            }
+          },
+          {
+            "id": "java",
+            "text": {
+              "en": "Next to `Robot.java`; Java finds it automatically",
+              "tr": "`Robot.java`'nın yanına; Java onu otomatik bulur"
+            },
+            "feedback": {
+              "en": "`src/main/java` is for source code that gets compiled; other files there are not copied to the deploy folder.",
+              "tr": "`src/main/java` derlenen kaynak kod içindir; oradaki diğer dosyalar deploy klasörüne kopyalanmaz."
+            }
+          },
+          {
+            "id": "vendordeps",
+            "text": {
+              "en": "In `vendordeps/`, like other JSON files",
+              "tr": "Diğer JSON dosyaları gibi `vendordeps/` içine"
+            },
+            "feedback": {
+              "en": "`vendordeps/` only describes vendor libraries for the build; it is not copied to the roboRIO as data.",
+              "tr": "`vendordeps/` yalnızca derleme için vendor kütüphanelerini tanımlar; veri olarak roboRIO'ya kopyalanmaz."
+            }
+          },
+          {
+            "id": "usb",
+            "text": {
+              "en": "On a USB stick that you plug into the roboRIO before each match",
+              "tr": "Her maçtan önce roboRIO'ya taktığın bir USB belleğe"
+            },
+            "feedback": {
+              "en": "That works around the build system and is easy to forget; the deploy directory is copied with every deploy.",
+              "tr": "Bu derleme sistemini atlatır ve kolayca unutulur; deploy klasörü her deploy'da kodla birlikte kopyalanır."
+            }
+          }
+        ],
+        "correct": [
+          "deploy"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "WPILib only covers the basics of hardware. To use a vendor's CAN devices with all their features you add its [[concept:vendor-library|vendor library]] (vendordep). The WPILib docs explain:\n\n- Vendordeps are installed **per project**. The vendor's JSON file is copied into the project's `vendordeps/` folder and adds the library as a dependency.\n- Install them with the WPILib Dependency Manager in VS Code, the **WPILib: Manage Vendor Libraries** command, or `gradlew vendordep --url=<url>`.\n- **Online** installs download the library during the first build, so that computer needs internet then. Vendors recommend their **offline** installers when available.\n- The JSON file names the season it is for (`\"frcYear\": \"2026\"`). Use the files for your WPILib year, e.g. the 2026 URLs below.\n\nIf your code imports `com.ctre.phoenix6...` but the project has no Phoenix 6 vendordep, the build fails because the package does not exist.",
+        "tr": "WPILib donanım için yalnızca temel desteği verir. Bir üreticinin CAN cihazlarını tüm özellikleriyle kullanmak için onun [[concept:vendor-library|vendor kütüphanesini]] (vendordep) eklersin. WPILib belgelerine göre:\n\n- Vendordep'ler **proje başına** kurulur. Üreticinin JSON dosyası projenin `vendordeps/` klasörüne kopyalanır ve kütüphaneyi bağımlılık olarak ekler.\n- Kurmak için VS Code'daki WPILib Dependency Manager'ı, **WPILib: Manage Vendor Libraries** komutunu ya da `gradlew vendordep --url=<url>` komutunu kullan.\n- **Online** kurulumda kütüphane ilk derlemede indirilir; o anda bilgisayarın internete bağlı olması gerekir. Üreticiler mümkünse **offline** kurulum dosyalarını önerir.\n- JSON dosyası hangi sezon için olduğunu belirtir (`\"frcYear\": \"2026\"`). WPILib yılına uygun dosyaları kullan; örneğin aşağıdaki 2026 adresleri.\n\nKodun `com.ctre.phoenix6...` paketini import ediyor ama projede Phoenix 6 vendordep'i yoksa, paket bulunamadığı için derleme başarısız olur."
+      },
+      "code": "// Online vendordep URLs for the 2026 season\n// CTRE Phoenix 6:\nhttps://maven.ctr-electronics.com/release/com/ctre/phoenix6/latest/Phoenix6-frc2026-latest.json\n// REVLib:\nhttps://software-metadata.revrobotics.com/REVLib-2026.json"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "missing-vendordep",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "You copy a working `Shooter.java` that uses a Talon FX from last week's test project into a new project. The build now fails with `package com.ctre.phoenix6.hardware does not exist`. What is the fix?",
+          "tr": "Geçen haftaki test projesinden Talon FX kullanan, çalışan bir `Shooter.java` dosyasını yeni bir projeye kopyaladın. Derleme artık `package com.ctre.phoenix6.hardware does not exist` hatasıyla başarısız oluyor. Çözüm ne?"
+        },
+        "explanation": {
+          "en": "Vendordeps are per project. The new project has no Phoenix 6 JSON in `vendordeps/`, so Gradle never adds the library. Install the Phoenix 6 vendordep for the current season into this project and build again.",
+          "tr": "Vendordep'ler proje başınadır. Yeni projenin `vendordeps/` klasöründe Phoenix 6 JSON'u olmadığı için Gradle kütüphaneyi hiç eklemez. Bu projeye güncel sezonun Phoenix 6 vendordep'ini kur ve yeniden derle."
+        },
+        "options": [
+          {
+            "id": "install",
+            "text": {
+              "en": "Install the Phoenix 6 vendordep in the new project",
+              "tr": "Yeni projeye Phoenix 6 vendordep'ini kur"
+            }
+          },
+          {
+            "id": "tuner",
+            "text": {
+              "en": "Update the Talon FX firmware with Phoenix Tuner X",
+              "tr": "Talon FX yazılımını (firmware) Phoenix Tuner X ile güncelle"
+            },
+            "feedback": {
+              "en": "Firmware lives on the device; this is a compile error on your laptop, before anything talks to the robot.",
+              "tr": "Firmware cihazın üzerindedir; bu hata ise robotla hiçbir iletişim kurulmadan, bilgisayarında derleme sırasında oluşuyor."
+            }
+          },
+          {
+            "id": "can-id",
+            "text": {
+              "en": "Change the CAN ID in `Shooter.java`",
+              "tr": "`Shooter.java` içindeki CAN ID'yi değiştir"
+            },
+            "feedback": {
+              "en": "A wrong CAN ID compiles fine; it only shows up when the code runs on the robot.",
+              "tr": "Yanlış CAN ID sorunsuz derlenir; sorun ancak kod robotta çalışınca ortaya çıkar."
+            }
+          },
+          {
+            "id": "main",
+            "text": {
+              "en": "Add `import com.ctre.phoenix6.*;` to `Main.java`",
+              "tr": "`Main.java` dosyasına `import com.ctre.phoenix6.*;` ekle"
+            },
+            "feedback": {
+              "en": "An import cannot find a library that is not part of the project; and `Main.java` should not be changed.",
+              "tr": "Bir import, projede olmayan bir kütüphaneyi bulamaz; ayrıca `Main.java` değiştirilmemeli."
+            }
+          }
+        ],
+        "correct": [
+          "install"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pit-laptop",
+        "type": "scenario",
+        "prompt": {
+          "en": "It is the evening before an event. A teammate clones the robot code onto a brand-new laptop that has WPILib 2026 installed. The project uses REVLib, installed online. Tomorrow the pit has no internet.",
+          "tr": "Etkinlikten önceki akşam. Bir takım arkadaşın robot kodunu WPILib 2026 kurulu, yepyeni bir dizüstü bilgisayara klonluyor. Proje REVLib kullanıyor ve kütüphane online kurulmuş. Yarın pitte internet yok."
+        },
+        "explanation": {
+          "en": "Online vendordeps are downloaded during the first build, so a new computer must build once while connected (or use the vendor's offline installer). WPILib also recommends reconnecting and rebuilding about every 30 days so the cache is not cleared.",
+          "tr": "Online vendordep'ler ilk derlemede indirilir; bu yüzden yeni bir bilgisayar internete bağlıyken bir kez derlenmeli (ya da üreticinin offline kurulum dosyası kullanılmalı). WPILib ayrıca önbelleğin silinmemesi için yaklaşık 30 günde bir internete bağlanıp yeniden derlemeyi önerir."
+        },
+        "start": "tonight",
+        "nodes": [
+          {
+            "id": "tonight",
+            "text": {
+              "en": "What do you do tonight?",
+              "tr": "Bu akşam ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "build-now",
+                "text": {
+                  "en": "Build the project once on that laptop while it is online",
+                  "tr": "Bilgisayar internete bağlıyken projeyi bir kez derle"
+                },
+                "next": "built"
+              },
+              {
+                "id": "skip",
+                "text": {
+                  "en": "Nothing; the JSON file is already in `vendordeps/`",
+                  "tr": "Hiçbir şey; JSON dosyası zaten `vendordeps/` içinde"
+                },
+                "next": "no-cache"
+              }
+            ]
+          },
+          {
+            "id": "built",
+            "text": {
+              "en": "The build succeeds. At the event a REVLib update is announced. What do you do?",
+              "tr": "Derleme başarılı. Etkinlikte bir REVLib güncellemesi duyuruluyor. Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "keep",
+                "text": {
+                  "en": "Keep the working version until you are back online and can test",
+                  "tr": "İnternete dönüp test edebilene kadar çalışan sürümle devam et"
+                },
+                "next": "win"
+              },
+              {
+                "id": "delete-json",
+                "text": {
+                  "en": "Delete `REVLib.json` to install the update later",
+                  "tr": "Güncellemeyi sonra kurmak için `REVLib.json` dosyasını sil"
+                },
+                "next": "deleted"
+              }
+            ]
+          },
+          {
+            "id": "win",
+            "outcome": "success",
+            "text": {
+              "en": "The laptop builds and deploys offline all weekend: the first online build downloaded REVLib into the local cache, and you did not change working code in the pit.",
+              "tr": "Bilgisayar tüm hafta sonu internetsiz derleyip deploy ediyor: ilk online derleme REVLib'i yerel önbelleğe indirdi ve pitte çalışan kodu değiştirmedin."
+            }
+          },
+          {
+            "id": "no-cache",
+            "outcome": "failure",
+            "text": {
+              "en": "In the pit the build fails: the JSON only says where to download REVLib, and an online-installed library is fetched during the first build, which needs internet.",
+              "tr": "Pitte derleme başarısız oluyor: JSON yalnızca REVLib'in nereden indirileceğini söyler; online kurulan kütüphane ilk derlemede indirilir ve bunun için internet gerekir."
+            }
+          },
+          {
+            "id": "deleted",
+            "outcome": "failure",
+            "text": {
+              "en": "Without the JSON, REVLib is no longer a dependency, so every `com.revrobotics` import fails to compile and you cannot deploy at all.",
+              "tr": "JSON olmadan REVLib artık bir bağımlılık değil; her `com.revrobotics` import'u derlenemez ve hiç deploy edemezsin."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

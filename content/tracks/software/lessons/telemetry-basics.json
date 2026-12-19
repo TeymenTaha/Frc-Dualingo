@@ -1,0 +1,384 @@
+{
+  "slug": "telemetry-basics",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/networktables/networktables-intro.html",
+      "title": "What is NetworkTables – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/smartdashboard/SmartDashboard.html",
+      "title": "SmartDashboard (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/dashboards/smartdashboard/smartdashboard-intro.html",
+      "title": "SmartDashboard Introduction – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/dashboards/dashboard-intro.html",
+      "title": "Choosing a Dashboard – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/telemetry/datalog.html",
+      "title": "On-Robot Telemetry Recording into Data Logs – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/latest/docs/yearly-overview/yearly-changelog.html",
+      "title": "New for 2027 – WPILib documentation (latest)",
+      "version": "WPILib 2027 pre-release (alpha)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpilibj/src/main/java/edu/wpi/first/wpilibj/DataLogManager.java",
+      "title": "DataLogManager.java – allwpilib source",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "When the robot misbehaves, you need to see what the code thinks: sensor values, setpoints, which command is running. That is **telemetry**.\n\nIn WPILib it travels over [[concept:networktables|NetworkTables]], a publish-subscribe system. Values are published to named **topics**. The roboRIO runs the server; dashboards and coprocessors are clients and talk only through the server. A topic has a fixed data type, and slashes in a name create nested tables, e.g. `Arm/Angle`.\n\nThe simplest way to publish is the `SmartDashboard` class (WPILib 2026). It writes under the `/SmartDashboard` table, which SmartDashboard, Shuffleboard and other dashboards can show:\n\n- `putNumber(key, double)`, `putBoolean(key, boolean)`, `putString(key, String)`\n- `getNumber(key, defaultValue)` returns the default if the key does not exist or holds a different type.\n\nPublish from code that runs every loop, such as a subsystem's `periodic()`.",
+        "tr": "Robot yanlış davrandığında kodun ne düşündüğünü görmen gerekir: sensör değerleri, hedef değerler, hangi command'ın çalıştığı. Buna **telemetri** denir.\n\nWPILib'de telemetri [[concept:networktables|NetworkTables]] üzerinden taşınır; bu bir yayınla-abone ol (publish-subscribe) sistemidir. Değerler adlandırılmış **topic**'lere yayınlanır. Sunucuyu roboRIO çalıştırır; dashboard'lar ve yardımcı işlemciler istemcidir ve yalnızca sunucu üzerinden haberleşir. Bir topic'in veri tipi sabittir; addaki eğik çizgiler iç içe tablolar oluşturur, örneğin `Arm/Angle`.\n\nYayınlamanın en kolay yolu `SmartDashboard` sınıfıdır (WPILib 2026). Değerleri `/SmartDashboard` tablosuna yazar; bu tabloyu SmartDashboard, Shuffleboard ve diğer dashboard'lar gösterebilir:\n\n- `putNumber(key, double)`, `putBoolean(key, boolean)`, `putString(key, String)`\n- `getNumber(key, defaultValue)`, anahtar yoksa ya da farklı tipte bir değer tutuyorsa varsayılan değeri döndürür.\n\nYayını her döngüde çalışan bir yerden yap, örneğin bir subsystem'in `periodic()` metodundan."
+      },
+      "code": "// WPILib 2026 – inside the Arm subsystem\n@Override\npublic void periodic() {\n  SmartDashboard.putNumber(\"Arm/Angle\", getAngleDegrees());\n  SmartDashboard.putBoolean(\"Arm/AtTarget\", atTarget());\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "publish-values",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Publish the elevator height (a `double`) and whether it holds a game piece (a `boolean`) every loop (WPILib 2026).",
+          "tr": "Asansör yüksekliğini (`double`) ve oyun parçası tutup tutmadığını (`boolean`) her döngüde yayınla (WPILib 2026)."
+        },
+        "explanation": {
+          "en": "`periodic()` runs every loop, so the dashboard always shows fresh values. Numbers use `putNumber` and booleans `putBoolean`; the slash groups both under an `Elevator` table.",
+          "tr": "`periodic()` her döngüde çalışır; dashboard her zaman güncel değerleri gösterir. Sayılar için `putNumber`, boolean'lar için `putBoolean` kullanılır; eğik çizgi ikisini bir `Elevator` tablosunda toplar."
+        },
+        "code": "@Override\npublic void {{method}}() {\n  SmartDashboard.{{num}}(\"Elevator/Height\", getHeightMeters());\n  SmartDashboard.{{bool}}(\"Elevator/HasPiece\", hasGamePiece());\n}",
+        "bank": [
+          "periodic",
+          "initialize",
+          "putNumber",
+          "getNumber",
+          "putBoolean",
+          "putString",
+          "putData"
+        ],
+        "blanks": {
+          "method": [
+            "periodic"
+          ],
+          "num": [
+            "putNumber"
+          ],
+          "bool": [
+            "putBoolean"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "wrong-type-default",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "What does this print (WPILib 2026)?",
+          "tr": "Bu kod ne yazdırır (WPILib 2026)?"
+        },
+        "explanation": {
+          "en": "`Shooter/Ready` holds a boolean. The Javadoc of `getNumber` says it returns the default value if the key does not exist or has a different type, so the result is -1.0. Read a value with the getter that matches its type.",
+          "tr": "`Shooter/Ready` bir boolean tutuyor. `getNumber` Javadoc'una göre anahtar yoksa ya da farklı tipteyse varsayılan değer döner; sonuç -1.0'dır. Bir değeri tipine uyan getter ile oku."
+        },
+        "code": "SmartDashboard.putBoolean(\"Shooter/Ready\", true);\ndouble ready = SmartDashboard.getNumber(\"Shooter/Ready\", -1.0);\nSystem.out.println(ready);",
+        "options": [
+          {
+            "id": "default",
+            "output": "-1.0"
+          },
+          {
+            "id": "one",
+            "output": "1.0",
+            "feedback": {
+              "en": "NetworkTables does not convert a boolean into a number; a different type gives the default.",
+              "tr": "NetworkTables bir boolean'ı sayıya çevirmez; farklı tip varsayılan değeri verir."
+            }
+          },
+          {
+            "id": "zero",
+            "output": "0.0",
+            "feedback": {
+              "en": "The default you pass is -1.0, and that is what comes back.",
+              "tr": "Verdiğin varsayılan değer -1.0 ve dönen de o."
+            }
+          },
+          {
+            "id": "true",
+            "output": "true",
+            "feedback": {
+              "en": "`ready` is a `double`, so it cannot print `true`.",
+              "tr": "`ready` bir `double`; `true` yazdıramaz."
+            }
+          }
+        ],
+        "correct": "default"
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Which dashboard?** WPILib's \"Choosing a Dashboard\" page (2026) lists:\n\n- From WPILib: **Glass** (a programmer's tool with fast real-time plots), **SmartDashboard** and **Shuffleboard** (both deprecated), and the **LabVIEW Dashboard**.\n- Third-party: **AdvantageScope** (diagnostics, log review and live data; reads WPILib data logs), **Elastic** (by Team 353, a modern driver dashboard), plus FRC Web Components, QDash and Reflect.\n\nVersion note: the WPILib docs say SmartDashboard and Shuffleboard \"will be removed for the 2027 season\", and the 2027 pre-release changelog lists both apps as removed. It also says the `SmartDashboard`, `SendableChooser` and `Sendable` APIs are replaced by new Telemetry and Tunables APIs. The `SmartDashboard` class in this lesson is the WPILib 2026 API.",
+        "tr": "**Hangi dashboard?** WPILib'in \"Choosing a Dashboard\" sayfası (2026) şunları listeler:\n\n- WPILib'den: **Glass** (hızlı gerçek zamanlı grafikleri olan bir programcı aracı), **SmartDashboard** ve **Shuffleboard** (ikisi de deprecated) ve **LabVIEW Dashboard**.\n- Üçüncü taraf: **AdvantageScope** (tanılama, log inceleme ve canlı veri; WPILib veri loglarını okur), **Elastic** (Team 353'ün modern sürücü dashboard'u), ayrıca FRC Web Components, QDash ve Reflect.\n\nSürüm notu: WPILib belgeleri SmartDashboard ve Shuffleboard'un 2027 sezonu için kaldırılacağını söylüyor; 2027 ön sürüm değişiklik listesi de iki uygulamayı kaldırılmış olarak gösteriyor. Aynı listeye göre `SmartDashboard`, `SendableChooser` ve `Sendable` API'lerinin yerini yeni Telemetry ve Tunables API'leri alıyor. Bu dersteki `SmartDashboard` sınıfı WPILib 2026 API'sidir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "dashboards",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each dashboard tool with its description from the WPILib docs (2026).",
+          "tr": "Her dashboard aracını WPILib belgelerindeki (2026) tanımıyla eşleştir."
+        },
+        "explanation": {
+          "en": "Glass is WPILib's plotting tool for programmers; AdvantageScope is a third-party tool for log review and live data; Elastic is Team 353's driver dashboard; Shuffleboard is WPILib's older dashboard, deprecated and removed for 2027.",
+          "tr": "Glass, WPILib'in programcılar için grafik aracıdır; AdvantageScope log inceleme ve canlı veri için üçüncü taraf bir araçtır; Elastic, Team 353'ün sürücü dashboard'udur; Shuffleboard ise WPILib'in deprecated olan ve 2027 için kaldırılan eski dashboard'udur."
+        },
+        "pairs": [
+          {
+            "id": "glass",
+            "left": {
+              "en": "Glass",
+              "tr": "Glass"
+            },
+            "right": {
+              "en": "WPILib programmer's tool with real-time plots",
+              "tr": "Gerçek zamanlı grafikleri olan WPILib programcı aracı"
+            }
+          },
+          {
+            "id": "advscope",
+            "left": {
+              "en": "AdvantageScope",
+              "tr": "AdvantageScope"
+            },
+            "right": {
+              "en": "Third-party: log review and live data, reads WPILib data logs",
+              "tr": "Üçüncü taraf: log inceleme ve canlı veri, WPILib veri loglarını okur"
+            }
+          },
+          {
+            "id": "elastic",
+            "left": {
+              "en": "Elastic",
+              "tr": "Elastic"
+            },
+            "right": {
+              "en": "Third-party driver dashboard by Team 353",
+              "tr": "Team 353'ün üçüncü taraf sürücü dashboard'u"
+            }
+          },
+          {
+            "id": "shuffle",
+            "left": {
+              "en": "Shuffleboard",
+              "tr": "Shuffleboard"
+            },
+            "right": {
+              "en": "WPILib dashboard, deprecated and removed for 2027",
+              "tr": "Deprecated olan ve 2027 için kaldırılan WPILib dashboard'u"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "A dashboard shows data only while it is connected and watching. To find out what happened in a match afterwards, record a [[concept:data-log|data log]] on the robot. With WPILib 2026:\n\n- Call `DataLogManager.start()`, typically in the `Robot` constructor. From then on **all NetworkTables changes** are recorded, so everything you publish with `SmartDashboard` ends up in the log.\n- Driver Station and joystick data are not recorded by default; add `DriverStation.startDataLog(DataLogManager.getLog())`.\n- Logs are binary `.wpilog` files. They go to a `logs` folder on a USB drive plugged into the roboRIO, or to `/home/lvuser/logs` otherwise. The USB drive must be FAT32; NTFS and exFAT will not work.\n\nAdvantageScope can open `.wpilog` files.",
+        "tr": "Bir dashboard veriyi yalnızca bağlıyken ve izlerken gösterir. Bir maçta ne olduğunu sonradan anlamak için robotta bir [[concept:data-log|veri logu]] kaydet. WPILib 2026 ile:\n\n- `DataLogManager.start()` çağır; genellikle `Robot` constructor'ında. O andan itibaren **tüm NetworkTables değişiklikleri** kaydedilir; yani `SmartDashboard` ile yayınladığın her şey log'a girer.\n- Driver Station ve joystick verileri varsayılan olarak kaydedilmez; `DriverStation.startDataLog(DataLogManager.getLog())` ekle.\n- Loglar ikili (binary) `.wpilog` dosyalarıdır. roboRIO'ya takılı bir USB belleğin `logs` klasörüne, yoksa `/home/lvuser/logs` klasörüne yazılır. USB bellek FAT32 olmalı; NTFS ve exFAT çalışmaz.\n\nAdvantageScope `.wpilog` dosyalarını açabilir."
+      },
+      "code": "// WPILib 2026 – Robot.java\npublic Robot() {\n  DataLogManager.start();                               // records all NetworkTables changes\n  DriverStation.startDataLog(DataLogManager.getLog());  // also DS and joystick data\n  m_robotContainer = new RobotContainer();\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "joystick-logging",
+        "type": "true-false",
+        "prompt": {
+          "en": "After `DataLogManager.start()` alone, the log also contains the driver's joystick inputs (WPILib 2026).",
+          "tr": "Yalnızca `DataLogManager.start()` çağrıldıktan sonra log, sürücünün joystick girdilerini de içerir (WPILib 2026)."
+        },
+        "explanation": {
+          "en": "`DataLogManager.start()` records NetworkTables changes. Driver Station and joystick data are only added after `DriverStation.startDataLog(DataLogManager.getLog())`.",
+          "tr": "`DataLogManager.start()` NetworkTables değişikliklerini kaydeder. Driver Station ve joystick verileri ancak `DriverStation.startDataLog(DataLogManager.getLog())` çağrısından sonra eklenir."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "after-match",
+        "type": "scenario",
+        "prompt": {
+          "en": "In a qualification match your arm suddenly dropped. Nobody had a dashboard open. Your code publishes the arm angle and setpoint with `SmartDashboard` and calls `DataLogManager.start()` in the `Robot` constructor. A USB stick is plugged into the roboRIO.",
+          "tr": "Bir eleme maçında kolunuz aniden düştü. Kimsede dashboard açık değildi. Kodunuz kol açısını ve hedef değeri `SmartDashboard` ile yayınlıyor ve `Robot` constructor'ında `DataLogManager.start()` çağırıyor. roboRIO'ya bir USB bellek takılı."
+        },
+        "explanation": {
+          "en": "DataLogManager records every NetworkTables change on the robot, whether or not a dashboard is connected, so the published values are in the `.wpilog` file, as long as the USB drive is FAT32 (or the file is in `/home/lvuser/logs`).",
+          "tr": "DataLogManager, bir dashboard bağlı olsun ya da olmasın robottaki her NetworkTables değişikliğini kaydeder; USB bellek FAT32 olduğu sürece (ya da dosya `/home/lvuser/logs` içindeyse) yayınlanan değerler `.wpilog` dosyasındadır."
+        },
+        "start": "where",
+        "nodes": [
+          {
+            "id": "where",
+            "text": {
+              "en": "Where do you look for the arm data?",
+              "tr": "Kol verisini nerede ararsın?"
+            },
+            "choices": [
+              {
+                "id": "log",
+                "text": {
+                  "en": "Copy the `.wpilog` file from the USB stick and open it in AdvantageScope",
+                  "tr": "USB bellekteki `.wpilog` dosyasını kopyala ve AdvantageScope'ta aç"
+                },
+                "next": "usb"
+              },
+              {
+                "id": "shuffle",
+                "text": {
+                  "en": "Open Shuffleboard and look at the arm graph",
+                  "tr": "Shuffleboard'u aç ve kol grafiğine bak"
+                },
+                "next": "live-only"
+              }
+            ]
+          },
+          {
+            "id": "usb",
+            "text": {
+              "en": "The stick's `logs` folder is empty. The stick is formatted as exFAT. What now?",
+              "tr": "Belleğin `logs` klasörü boş. Bellek exFAT olarak biçimlendirilmiş. Şimdi ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "rio",
+                "text": {
+                  "en": "Look in `/home/lvuser/logs` on the roboRIO, and reformat the stick as FAT32 for the next match",
+                  "tr": "roboRIO'da `/home/lvuser/logs` klasörüne bak ve bir sonraki maç için belleği FAT32 olarak biçimlendir"
+                },
+                "next": "found"
+              },
+              {
+                "id": "give-up",
+                "text": {
+                  "en": "Conclude that nothing was logged and add more `System.out.println` calls",
+                  "tr": "Hiçbir şeyin kaydedilmediğine karar ver ve daha fazla `System.out.println` ekle"
+                },
+                "next": "lost"
+              }
+            ]
+          },
+          {
+            "id": "found",
+            "outcome": "success",
+            "text": {
+              "en": "The exFAT stick could not be used, so DataLogManager fell back to the roboRIO's internal `/home/lvuser/logs` folder. In AdvantageScope you see the setpoint jump at the moment the arm fell, which points to a bug in your command logic.",
+              "tr": "exFAT bellek kullanılamadığı için DataLogManager log'u roboRIO'nun dahili `/home/lvuser/logs` klasörüne yazdı. AdvantageScope'ta kolun düştüğü anda hedef değerin sıçradığını görüyorsun; bu da command mantığında bir hataya işaret ediyor."
+            }
+          },
+          {
+            "id": "lost",
+            "outcome": "failure",
+            "text": {
+              "en": "The data was there all along in `/home/lvuser/logs`. Console prints are not a replacement: you still cannot see the values from the match that already happened.",
+              "tr": "Veri başından beri `/home/lvuser/logs` içindeydi. Konsol çıktıları bunun yerini tutmaz: zaten oynanmış maçın değerlerini yine göremezsin."
+            }
+          },
+          {
+            "id": "live-only",
+            "outcome": "failure",
+            "text": {
+              "en": "Shuffleboard only shows data while it is connected, and nobody had it open during the match. The record of the match is in the data log.",
+              "tr": "Shuffleboard veriyi yalnızca bağlıyken gösterir ve maç sırasında kimsede açık değildi. Maçın kaydı veri logunda."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "plan-2027",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your team's driver dashboard is built in Shuffleboard. According to the WPILib documentation, what should you plan for the 2027 season?",
+          "tr": "Takımınızın sürücü dashboard'u Shuffleboard ile yapılmış. WPILib belgelerine göre 2027 sezonu için ne planlamalısınız?"
+        },
+        "explanation": {
+          "en": "The WPILib docs mark SmartDashboard and Shuffleboard as deprecated and say they will be removed for 2027; the 2027 pre-release changelog lists both as removed. Move to a maintained dashboard such as Elastic, AdvantageScope or Glass, and check the 2027 docs for the new Telemetry API.",
+          "tr": "WPILib belgeleri SmartDashboard ve Shuffleboard'u deprecated olarak işaretliyor ve 2027 için kaldırılacaklarını söylüyor; 2027 ön sürüm değişiklik listesi ikisini de kaldırılmış gösteriyor. Elastic, AdvantageScope ya da Glass gibi bakımı yapılan bir dashboard'a geç ve yeni Telemetry API'si için 2027 belgelerine bak."
+        },
+        "options": [
+          {
+            "id": "migrate",
+            "text": {
+              "en": "Move to another dashboard: Shuffleboard is removed for 2027",
+              "tr": "Başka bir dashboard'a geçmek: Shuffleboard 2027 için kaldırılıyor"
+            }
+          },
+          {
+            "id": "nothing",
+            "text": {
+              "en": "Nothing: Shuffleboard is the recommended WPILib dashboard",
+              "tr": "Hiçbir şey: Shuffleboard önerilen WPILib dashboard'u"
+            },
+            "feedback": {
+              "en": "The 2026 docs already mark it as deprecated.",
+              "tr": "2026 belgeleri onu zaten deprecated olarak işaretliyor."
+            }
+          },
+          {
+            "id": "smartdash",
+            "text": {
+              "en": "Switch to the SmartDashboard app",
+              "tr": "SmartDashboard uygulamasına geçmek"
+            },
+            "feedback": {
+              "en": "SmartDashboard is deprecated too and removed for 2027, because it uses NetworkTables v3.",
+              "tr": "SmartDashboard da deprecated ve NetworkTables v3 kullandığı için 2027'de kaldırılıyor."
+            }
+          },
+          {
+            "id": "labview",
+            "text": {
+              "en": "Rewrite the robot code in LabVIEW to keep Shuffleboard",
+              "tr": "Shuffleboard'u korumak için robot kodunu LabVIEW ile yeniden yazmak"
+            },
+            "feedback": {
+              "en": "The programming language has nothing to do with the dashboard being removed.",
+              "tr": "Programlama dilinin dashboard'un kaldırılmasıyla ilgisi yok."
+            }
+          }
+        ],
+        "correct": [
+          "migrate"
+        ]
+      }
+    }
+  ]
+}

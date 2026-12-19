@@ -1,0 +1,407 @@
+{
+  "slug": "robot-modes-and-loop",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station.html",
+      "title": "FRC Driver Station Software – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/IterativeRobotBase.html",
+      "title": "IterativeRobotBase (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpilibj/src/main/java/edu/wpi/first/wpilibj/IterativeRobotBase.java",
+      "title": "IterativeRobotBase.java – allwpilib source",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpilibj/src/main/java/edu/wpi/first/wpilibj/TimedRobot.java",
+      "title": "TimedRobot.java – allwpilib source",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/vscode-overview/creating-robot-program.html",
+      "title": "Creating a Robot Program – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/motors/wpi-drive-classes.html",
+      "title": "Using the WPILib Classes to Drive your Robot – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpilibj/src/main/java/edu/wpi/first/wpilibj/MotorSafety.java",
+      "title": "MotorSafety.java – allwpilib source",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpilibj/src/main/java/edu/wpi/first/wpilibj/Timer.java",
+      "title": "Timer.java – allwpilib source",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/api-reference/api-usage/configuration.html",
+      "title": "Configuration – CTRE Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/latest/docs/yearly-overview/yearly-changelog.html",
+      "title": "New for 2027 – WPILib documentation (latest)",
+      "version": "WPILib 2027 pre-release (alpha)",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "The Driver Station (DS) decides which [[concept:robot-mode|robot mode]] the robot is in. Its Operation tab offers **Teleoperated**, **Autonomous**, **Practice** (runs through the match modes with timing from the Setup tab) and **Test**. Before it is enabled, and between modes, the robot is **disabled**.\n\nKeyboard shortcuts on the DS (WPILib 2026 docs):\n\n- `[` `]` `\\` pressed together: enable.\n- `Enter`: disable.\n- `Space`: emergency stop (E-Stop), even if the DS window does not have focus. After an E-Stop the roboRIO must be **rebooted** before it can be enabled again.\n\nAt an event the Field Management System (FMS) controls the modes. The DS then shows \"FMS Connected\", its enable/disable and E-Stop shortcuts are ignored, and you E-Stop with the Team Station E-Stop button.",
+        "tr": "Robotun hangi [[concept:robot-mode|robot modunda]] olduğuna Driver Station (DS) karar verir. Operation sekmesinde **Teleoperated**, **Autonomous**, **Practice** (maç modlarını Setup sekmesindeki sürelerle sırayla çalıştırır) ve **Test** seçenekleri vardır. Enable edilmeden önce ve modlar arasında robot **disabled** durumdadır.\n\nDS klavye kısayolları (WPILib 2026 belgeleri):\n\n- `[` `]` `\\` birlikte: enable.\n- `Enter`: disable.\n- `Space`: acil durdurma (E-Stop); DS penceresi odakta olmasa bile çalışır. E-Stop'tan sonra roboRIO yeniden enable edilebilmek için **yeniden başlatılmalıdır**.\n\nEtkinlikte modları Field Management System (FMS) yönetir. DS'de \"FMS Connected\" yazar, DS'nin enable/disable ve E-Stop kısayolları yok sayılır ve acil durdurma Team Station'daki E-Stop düğmesiyle yapılır."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "ds-shortcuts",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each Driver Station key (not connected to FMS) with what it does.",
+          "tr": "Her Driver Station tuşunu (FMS'e bağlı değilken) yaptığı işle eşleştir."
+        },
+        "explanation": {
+          "en": "`[` `]` `\\` together enable, `Enter` disables, and `Space` E-Stops the robot even when the DS window is not focused. After an E-Stop the roboRIO must be rebooted.",
+          "tr": "`[` `]` `\\` birlikte enable eder, `Enter` disable eder, `Space` ise DS penceresi odakta olmasa bile robotu E-Stop yapar. E-Stop'tan sonra roboRIO yeniden başlatılmalıdır."
+        },
+        "pairs": [
+          {
+            "id": "enable",
+            "left": {
+              "en": "`[` + `]` + `\\`",
+              "tr": "`[` + `]` + `\\`"
+            },
+            "right": {
+              "en": "Enable the robot",
+              "tr": "Robotu enable eder"
+            }
+          },
+          {
+            "id": "disable",
+            "left": {
+              "en": "`Enter`",
+              "tr": "`Enter`"
+            },
+            "right": {
+              "en": "Disable the robot",
+              "tr": "Robotu disable eder"
+            }
+          },
+          {
+            "id": "estop",
+            "left": {
+              "en": "`Space`",
+              "tr": "`Space`"
+            },
+            "right": {
+              "en": "Emergency stop; needs a roboRIO reboot afterwards",
+              "tr": "Acil durdurma; sonrasında roboRIO yeniden başlatılmalı"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "You know `...Init()` and `...Periodic()`. `TimedRobot` also has `...Exit()` methods (`disabledExit()`, `autonomousExit()`, `teleopExit()`, `testExit()`), called when the robot **leaves** a mode. An init method runs **every time** its mode is entered from another mode, so `disabledInit()` runs at start-up and again whenever the robot is disabled.\n\nIn WPILib 2026 one loop iteration does this, in order:\n\n1. If the mode changed: the old mode's `...Exit()`, then the new mode's `...Init()`.\n2. The current mode's `...Periodic()`.\n3. `robotPeriodic()` (in command-based code, the scheduler runs here).\n4. Dashboard updates, and `simulationPeriodic()` in simulation.\n\nVersion note: the WPILib 2027 pre-release renames the Test mode to **Utility**.",
+        "tr": "`...Init()` ve `...Periodic()` metotlarını biliyorsun. `TimedRobot`'ta bir de `...Exit()` metotları vardır (`disabledExit()`, `autonomousExit()`, `teleopExit()`, `testExit()`); robot bir moddan **çıkarken** çağrılırlar. Bir init metodu, robot o moda başka bir moddan **her girdiğinde** çalışır; yani `disabledInit()` açılışta ve robot her disable edildiğinde yeniden çalışır.\n\nWPILib 2026'da döngünün bir turu sırasıyla şunları yapar:\n\n1. Mod değiştiyse: eski modun `...Exit()` metodu, sonra yeni modun `...Init()` metodu.\n2. Geçerli modun `...Periodic()` metodu.\n3. `robotPeriodic()` (command-based kodda scheduler burada çalışır).\n4. Dashboard güncellemeleri; simülasyondaysa `simulationPeriodic()`.\n\nSürüm notu: WPILib 2027 ön sürümü Test modunun adını **Utility** olarak değiştiriyor."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "mode-change-output",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "The robot is disabled. The drive team enables it in teleop. What is printed during the **first** loop iteration in teleop (WPILib 2026)?",
+          "tr": "Robot disabled durumda. Sürüş ekibi onu teleop'ta enable ediyor. Teleop'taki **ilk** döngü turunda ne yazdırılır (WPILib 2026)?"
+        },
+        "explanation": {
+          "en": "On a mode change the loop first calls the old mode's exit method, then the new mode's init method. Then it runs the current mode's periodic method, and `robotPeriodic()` comes last.",
+          "tr": "Mod değişince döngü önce eski modun exit metodunu, sonra yeni modun init metodunu çağırır. Ardından geçerli modun periodic metodu çalışır; `robotPeriodic()` en sona gelir."
+        },
+        "code": "@Override public void disabledExit()   { System.out.println(\"disabledExit\"); }\n@Override public void teleopInit()     { System.out.println(\"teleopInit\"); }\n@Override public void teleopPeriodic() { System.out.println(\"teleopPeriodic\"); }\n@Override public void robotPeriodic()  { System.out.println(\"robotPeriodic\"); }",
+        "options": [
+          {
+            "id": "right",
+            "output": "disabledExit\nteleopInit\nteleopPeriodic\nrobotPeriodic"
+          },
+          {
+            "id": "robot-first",
+            "output": "disabledExit\nteleopInit\nrobotPeriodic\nteleopPeriodic",
+            "feedback": {
+              "en": "In WPILib 2026 the mode's periodic method runs before `robotPeriodic()`.",
+              "tr": "WPILib 2026'da modun periodic metodu `robotPeriodic()`'ten önce çalışır."
+            }
+          },
+          {
+            "id": "no-exit",
+            "output": "teleopInit\nteleopPeriodic\nrobotPeriodic",
+            "feedback": {
+              "en": "Leaving disabled mode calls `disabledExit()` first.",
+              "tr": "Disabled modundan çıkmak önce `disabledExit()`'i çağırır."
+            }
+          },
+          {
+            "id": "init-last",
+            "output": "teleopPeriodic\nrobotPeriodic\nteleopInit\ndisabledExit",
+            "feedback": {
+              "en": "The exit and init methods are handled at the start of the iteration, before any periodic method.",
+              "tr": "Exit ve init metotları turun başında, herhangi bir periodic metottan önce işlenir."
+            }
+          }
+        ],
+        "correct": "right"
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "All of this has to fit in one **20 ms** period: your mode code, `robotPeriodic()`, the command scheduler and every subsystem's `periodic()`. They run one after another on the same thread.\n\nIf an iteration takes longer, that is a [[concept:loop-overrun|loop overrun]]. A watchdog in `TimedRobot` prints `Loop time of 0.02s overrun` to the DS console, followed by a list of how long each part took, so you can find the slow part. The next iteration starts late, and missed periods are skipped, not made up.",
+        "tr": "Bunların hepsi tek bir **20 ms**'lik periyoda sığmalıdır: mod kodun, `robotPeriodic()`, command scheduler ve her subsystem'in `periodic()` metodu. Hepsi aynı thread üzerinde art arda çalışır.\n\nBir tur daha uzun sürerse buna [[concept:loop-overrun|döngü taşması (loop overrun)]] denir. `TimedRobot` içindeki bir watchdog DS konsoluna `Loop time of 0.02s overrun` yazar; ardından her bölümün ne kadar sürdüğünü listeler, böylece yavaş bölümü bulabilirsin. Sonraki tur geç başlar ve kaçırılan periyotlar telafi edilmez, atlanır."
+      },
+      "image": {
+        "file": "robot-modes-and-loop-overrun.svg",
+        "alt": {
+          "en": "Timeline from 0 to 100 ms with dashed lines every 20 ms. Loop 1 starts at 0 and finishes well within its 20 ms slot. Loop 2 starts at 20 ms and takes 45 ms, crossing the 40 ms and 60 ms lines. Loop 3 therefore starts late, at about 65 ms, right after loop 2. Loop 4 starts on time at 80 ms. The slots at 40 and 60 ms get no separate run of their own.",
+          "tr": "0'dan 100 ms'ye kadar, her 20 ms'de kesikli çizgi olan bir zaman çizelgesi. 1. tur 0'da başlar ve 20 ms'lik diliminin içinde rahatça biter. 2. tur 20 ms'de başlar ve 45 ms sürer; 40 ms ve 60 ms çizgilerini geçer. Bu yüzden 3. tur geç, yaklaşık 65 ms'de, 2. turun hemen ardından başlar. 4. tur zamanında, 80 ms'de başlar. 40 ve 60 ms dilimleri için ayrı bir tur çalışmaz."
+        },
+        "caption": {
+          "en": "Loop 2 overruns: the next loop starts late and the missed periods are skipped.",
+          "tr": "2. tur taşıyor: sonraki tur geç başlıyor ve kaçırılan periyotlar atlanıyor."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "delay-loops-per-second",
+        "type": "numeric",
+        "prompt": {
+          "en": "A student puts `Timer.delay(0.5);` at the end of `teleopPeriodic()`. The rest of the loop takes only a few milliseconds. About how many loop iterations per second does the robot now run?",
+          "tr": "Bir öğrenci `teleopPeriodic()` metodunun sonuna `Timer.delay(0.5);` ekliyor. Döngünün geri kalanı yalnızca birkaç milisaniye sürüyor. Robot artık saniyede yaklaşık kaç döngü turu çalıştırır?"
+        },
+        "explanation": {
+          "en": "Each iteration now takes about 0.5 s, so only about 1 / 0.5 = 2 iterations run per second instead of 50. Missed periods are skipped, not made up, and every iteration prints a loop overrun warning.",
+          "tr": "Her tur artık yaklaşık 0,5 s sürüyor; yani saniyede 50 yerine yalnızca yaklaşık 1 / 0,5 = 2 tur çalışır. Kaçırılan periyotlar telafi edilmez, atlanır ve her tur bir döngü taşması uyarısı yazdırır."
+        },
+        "hint": {
+          "en": "How long does one iteration take now?",
+          "tr": "Bir tur artık ne kadar sürüyor?"
+        },
+        "answer": 2,
+        "tolerance": 0.3,
+        "unit": {
+          "en": "loops/s",
+          "tr": "tur/s"
+        },
+        "commonMistakes": [
+          {
+            "value": 50,
+            "feedback": {
+              "en": "50 per second is the normal rate with the default 20 ms period; the delay makes each iteration last 0.5 s.",
+              "tr": "Saniyede 50, varsayılan 20 ms periyotla normal hızdır; gecikme her turu 0,5 s'ye uzatıyor."
+            }
+          },
+          {
+            "value": 25,
+            "feedback": {
+              "en": "The timer does not replay missed periods; each iteration simply takes 0.5 s.",
+              "tr": "Zamanlayıcı kaçırılan periyotları yeniden çalıştırmaz; her tur basitçe 0,5 s sürer."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Why blocking code is dangerous.** WPILib's `Timer.delay()` pauses the whole thread; its documentation says motors keep running at their last assigned values. While the loop waits:\n\n- the robot ignores the driver, because no new joystick values are read;\n- no commands, triggers or subsystem `periodic()` methods run;\n- WPILib's **Motor Safety** may step in. `DifferentialDrive` and `MecanumDrive` have it on by default with a 100 ms timeout. If their output is not updated in time while enabled, WPILib reports `Output not updated often enough` and stops the motors.\n\nOther blocking calls hide in vendor APIs too: CTRE says Phoenix 6 `getConfigurator().apply()` waits for the device and should not be called periodically.\n\nInstead of waiting, remember when something started and check the time on each loop, for example with a WPILib `Timer`.",
+        "tr": "**Bekleten (blocking) kod neden tehlikelidir?** WPILib'in `Timer.delay()` metodu bütün thread'i durdurur; belgesi, motorların son verilen değerle dönmeye devam ettiğini söyler. Döngü beklerken:\n\n- yeni joystick değerleri okunmadığı için robot sürücüyü dinlemez;\n- hiçbir command, trigger ya da subsystem `periodic()` metodu çalışmaz;\n- WPILib'in **Motor Safety** özelliği devreye girebilir. `DifferentialDrive` ve `MecanumDrive` için varsayılan olarak açıktır ve süresi 100 ms'dir. Robot enable iken çıkışları zamanında güncellenmezse WPILib `Output not updated often enough` hatası verir ve motorları durdurur.\n\nVendor API'lerinde de bekleten çağrılar vardır: CTRE, Phoenix 6'daki `getConfigurator().apply()` çağrısının cihazı beklediğini ve periyodik olarak çağrılmaması gerektiğini söyler.\n\nBeklemek yerine bir işin ne zaman başladığını kaydet ve her döngüde zamanı kontrol et; örneğin WPILib'in `Timer` sınıfıyla."
+      },
+      "code": "// Non-blocking: drive forward for 2 s in autonomous (WPILib 2026)\nprivate final Timer m_timer = new Timer();\n\n@Override\npublic void autonomousInit() {\n  m_timer.restart();\n}\n\n@Override\npublic void autonomousPeriodic() {\n  if (m_timer.get() < 2.0) {\n    m_drive.arcadeDrive(0.5, 0.0);\n  } else {\n    m_drive.arcadeDrive(0.0, 0.0);\n  }\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "blocking-auto",
+        "type": "error-detection",
+        "prompt": {
+          "en": "This autonomous code should drive forward for 2 s and stop. Instead the robot lurches, the DS shows loop overruns and `Output not updated often enough`. Find the faulty line.",
+          "tr": "Bu otonom kod robotu 2 s ileri sürüp durdurmalı. Bunun yerine robot sarsılarak gidiyor, DS'de döngü taşmaları ve `Output not updated often enough` görünüyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "`Timer.delay(2.0)` blocks the loop for 2 s on every call. The iteration overruns, and the `DifferentialDrive` output is not updated within its 100 ms Motor Safety timeout, so WPILib stops the motors. Then the next iteration starts the motors again. Use a `Timer` and check `get()` each loop instead.",
+          "tr": "`Timer.delay(2.0)` her çağrıda döngüyü 2 s boyunca bekletir. Tur taşar ve `DifferentialDrive` çıkışı 100 ms'lik Motor Safety süresi içinde güncellenmediği için WPILib motorları durdurur. Sonraki tur motorları yeniden çalıştırır. Bunun yerine bir `Timer` kullan ve her döngüde `get()` ile kontrol et."
+        },
+        "code": "@Override\npublic void autonomousPeriodic() {\n  m_drive.arcadeDrive(0.5, 0.0);\n  Timer.delay(2.0);\n  m_drive.arcadeDrive(0.0, 0.0);\n}",
+        "errorLines": [
+          4
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "blocks",
+              "text": {
+                "en": "It blocks the loop for 2 s on every call",
+                "tr": "Her çağrıda döngüyü 2 s bekletiyor"
+              }
+            },
+            {
+              "id": "units",
+              "text": {
+                "en": "`Timer.delay` takes milliseconds, so it waits only 2 ms",
+                "tr": "`Timer.delay` milisaniye alır, yani yalnızca 2 ms bekler"
+              },
+              "feedback": {
+                "en": "The `double` version takes seconds.",
+                "tr": "`double` alan sürümü saniye cinsindendir."
+              }
+            },
+            {
+              "id": "init",
+              "text": {
+                "en": "Driving must happen in `autonomousInit()`, not in the periodic method",
+                "tr": "Sürüş periodic metotta değil, `autonomousInit()` içinde yapılmalı"
+              },
+              "feedback": {
+                "en": "Outputs belong in periodic code; init runs only once and would not keep Motor Safety fed.",
+                "tr": "Çıkışlar periodic kodda verilmeli; init yalnızca bir kez çalışır ve Motor Safety'yi beslemeye devam etmez."
+              }
+            }
+          ],
+          "correct": "blocks"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "overrun-hunt",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your robot stutters in teleop. The DS console keeps printing `Loop time of 0.02s overrun`, and the timing list after it shows `robotPeriodic()` taking about 60 ms.",
+          "tr": "Robotun teleop'ta takılarak hareket ediyor. DS konsolu sürekli `Loop time of 0.02s overrun` yazıyor ve ardından gelen süre listesinde `robotPeriodic()` yaklaşık 60 ms sürüyor."
+        },
+        "explanation": {
+          "en": "The command scheduler runs inside `robotPeriodic()`, so slow code in a subsystem's `periodic()` or a command shows up there. Blocking calls such as Phoenix 6 `apply()` belong in the constructor, where they run once.",
+          "tr": "Command scheduler `robotPeriodic()` içinde çalışır; bu yüzden bir subsystem'in `periodic()` metodundaki ya da bir command'daki yavaş kod orada görünür. Phoenix 6 `apply()` gibi bekleten çağrılar bir kez çalıştıkları constructor'a aittir."
+        },
+        "start": "first",
+        "nodes": [
+          {
+            "id": "first",
+            "text": {
+              "en": "What do you do first?",
+              "tr": "İlk olarak ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "search",
+                "text": {
+                  "en": "Look for slow or blocking calls in code that runs every loop: subsystem `periodic()` methods and commands",
+                  "tr": "Her döngüde çalışan kodda yavaş ya da bekleten çağrıları ara: subsystem `periodic()` metotları ve command'lar"
+                },
+                "next": "found"
+              },
+              {
+                "id": "period",
+                "text": {
+                  "en": "Pass a longer period, `super(0.1)`, to `TimedRobot`",
+                  "tr": "`TimedRobot`'a daha uzun bir periyot ver: `super(0.1)`"
+                },
+                "next": "slow"
+              }
+            ]
+          },
+          {
+            "id": "found",
+            "text": {
+              "en": "In `Shooter.periodic()` you find `m_motor.getConfigurator().apply(m_config);`. What now?",
+              "tr": "`Shooter.periodic()` içinde `m_motor.getConfigurator().apply(m_config);` satırını buluyorsun. Şimdi ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "ctor",
+                "text": {
+                  "en": "Move it to the `Shooter` constructor so it runs once",
+                  "tr": "Bir kez çalışması için `Shooter` constructor'ına taşı"
+                },
+                "next": "fixed"
+              },
+              {
+                "id": "robotp",
+                "text": {
+                  "en": "Move it to `robotPeriodic()` in `Robot.java`",
+                  "tr": "`Robot.java` içindeki `robotPeriodic()` metoduna taşı"
+                },
+                "next": "still"
+              }
+            ]
+          },
+          {
+            "id": "fixed",
+            "outcome": "success",
+            "text": {
+              "en": "The overruns stop. `apply()` waits for the device to answer, so calling it every 20 ms filled the loop; CTRE recommends applying the configuration once during initialization.",
+              "tr": "Taşmalar duruyor. `apply()` cihazın cevabını beklediği için onu her 20 ms'de çağırmak döngüyü dolduruyordu; CTRE yapılandırmayı başlangıçta bir kez uygulamayı önerir."
+            }
+          },
+          {
+            "id": "still",
+            "outcome": "failure",
+            "text": {
+              "en": "Nothing changes: `robotPeriodic()` also runs every loop, so the blocking call still runs 50 times per second.",
+              "tr": "Hiçbir şey değişmiyor: `robotPeriodic()` de her döngüde çalışır; bekleten çağrı hâlâ saniyede 50 kez çalışıyor."
+            }
+          },
+          {
+            "id": "slow",
+            "outcome": "failure",
+            "text": {
+              "en": "The warning may go away, but the robot now reacts to the driver only 10 times per second, and controllers tuned for 20 ms behave differently. WPILib warns that changing the period can cause unintended behaviour; the slow code is still there.",
+              "tr": "Uyarı kaybolabilir ama robot artık sürücüye saniyede yalnızca 10 kez tepki veriyor ve 20 ms için ayarlanmış kontrolcüler farklı davranıyor. WPILib, periyodu değiştirmenin beklenmedik davranışlara yol açabileceğini söyler; yavaş kod da hâlâ yerinde."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "estop-reenable",
+        "type": "true-false",
+        "prompt": {
+          "en": "On the practice field (no FMS) you press `Space` to E-Stop the robot. Once it is safe, you can enable it again right away with `[` `]` `\\`.",
+          "tr": "Antrenman sahasında (FMS yok) robotu E-Stop yapmak için `Space` tuşuna bastın. Güvenli olduğunda `[` `]` `\\` ile hemen yeniden enable edebilirsin."
+        },
+        "explanation": {
+          "en": "After an emergency stop the roboRIO must be rebooted before the robot can be enabled again. Use `Enter` (disable) for a normal stop and keep E-Stop for real emergencies.",
+          "tr": "Acil durdurmadan sonra robotun yeniden enable edilebilmesi için roboRIO'nun yeniden başlatılması gerekir. Normal durdurma için `Enter` (disable) kullan, E-Stop'u gerçek acil durumlara sakla."
+        },
+        "answer": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "slug": "data-log",
+  "track": "software",
+  "title": {
+    "en": "Data log",
+    "tr": "Veri logu (data log)"
+  },
+  "summary": {
+    "en": "A file recorded on the robot during operation, so you can review values after a match.",
+    "tr": "Robot çalışırken üzerinde kaydedilen dosya; değerleri maçtan sonra incelemeni sağlar."
+  },
+  "detail": {
+    "en": "In WPILib 2026, `DataLogManager.start()` (usually in the `Robot` constructor) starts recording all NetworkTables changes to a binary `.wpilog` file. `DriverStation.startDataLog(DataLogManager.getLog())` adds Driver Station and joystick data.\n\nFiles go to a `logs` folder on a FAT32 USB drive in the roboRIO (NTFS and exFAT do not work), otherwise to `/home/lvuser/logs`. They are named `FRC_TBD_…` until the DS connects, then renamed with the date and time (UTC).",
+    "tr": "WPILib 2026'da `DataLogManager.start()` (genellikle `Robot` constructor'ında) tüm NetworkTables değişikliklerini ikili bir `.wpilog` dosyasına kaydetmeye başlar. `DriverStation.startDataLog(DataLogManager.getLog())` Driver Station ve joystick verilerini ekler.\n\nDosyalar roboRIO'daki FAT32 USB belleğin `logs` klasörüne (NTFS ve exFAT çalışmaz), yoksa `/home/lvuser/logs` klasörüne yazılır. DS bağlanana kadar `FRC_TBD_…` adını taşırlar, sonra tarih ve saatle (UTC) yeniden adlandırılırlar."
+  },
+  "usage": {
+    "en": "A dashboard only shows data while it is watching; a log keeps the whole match. Open `.wpilog` files in a tool such as AdvantageScope (third-party) to plot setpoints and sensor values after a problem.",
+    "tr": "Bir dashboard veriyi yalnızca izlerken gösterir; log ise maçın tamamını saklar. Bir sorundan sonra hedef değerleri ve sensör değerlerini çizdirmek için `.wpilog` dosyalarını AdvantageScope (üçüncü taraf) gibi bir araçta aç."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Start logging in the `Robot` constructor:",
+        "tr": "`Robot` constructor'ında loglamayı başlat:"
+      },
+      "code": "public Robot() {\n  DataLogManager.start();\n  DriverStation.startDataLog(DataLogManager.getLog());\n  m_robotContainer = new RobotContainer();\n}"
+    }
+  ],
+  "related": [
+    "networktables",
+    "roborio"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/telemetry/datalog.html",
+      "title": "On-Robot Telemetry Recording into Data Logs – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/dashboards/dashboard-intro.html",
+      "title": "Choosing a Dashboard – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

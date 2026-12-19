@@ -1,0 +1,53 @@
+{
+  "slug": "deadband",
+  "track": "software",
+  "title": {
+    "en": "Deadband",
+    "tr": "Deadband (ölü bölge)"
+  },
+  "summary": {
+    "en": "A small range around zero in which an input is treated as exactly zero.",
+    "tr": "Bir girdinin tam sıfır kabul edildiği, sıfır çevresindeki küçük aralık."
+  },
+  "detail": {
+    "en": "Joystick axes rarely return exactly to 0, so a released stick can make the robot creep. `MathUtil.applyDeadband(value, deadband)` (WPILib 2026) returns 0.0 inside the deadband and scales the remaining range from the deadband to 1.0 back to 0.0…1.0:\n\noutput = (|value| − deadband) / (1 − deadband), with the sign of `value`.\n\nThe rescaling avoids a jump at the edge of the deadband. `DifferentialDrive` applies a 0.02 deadband by default; the WPILib 2027 pre-release adds a default deadband to all gamepads.",
+    "tr": "Joystick eksenleri nadiren tam 0'a döner; bırakılan bir çubuk robotu yavaşça kaydırabilir. `MathUtil.applyDeadband(value, deadband)` (WPILib 2026) deadband içinde 0.0 döndürür ve deadband'den 1.0'a kadar kalan aralığı yeniden 0.0…1.0'a ölçekler:\n\nçıkış = (|value| − deadband) / (1 − deadband), işareti `value` ile aynı.\n\nYeniden ölçekleme, deadband sınırında ani bir sıçramayı önler. `DifferentialDrive` varsayılan olarak 0,02'lik bir deadband uygular; WPILib 2027 ön sürümü tüm gamepad'lere varsayılan bir deadband ekliyor."
+  },
+  "usage": {
+    "en": "Apply a deadband to every driver axis before using it, typically 0.05–0.1 depending on how worn the controller is. Check the value by watching the raw axis on a dashboard with the stick released.",
+    "tr": "Her sürücü eksenine kullanmadan önce deadband uygula; kumandanın ne kadar yıprandığına göre genellikle 0,05–0,1. Değeri, çubuk bırakılmışken ham ekseni bir dashboard'da izleyerek kontrol et."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "With a deadband of 0.1, 0.05 becomes 0.0 and 0.5 becomes about 0.444:",
+        "tr": "0,1 deadband ile 0,05 değeri 0,0 olur, 0,5 ise yaklaşık 0,444 olur:"
+      },
+      "code": "MathUtil.applyDeadband(0.05, 0.1); // 0.0\nMathUtil.applyDeadband(0.5, 0.1);  // 0.4444…"
+    }
+  ],
+  "related": [
+    "slew-rate-limiter",
+    "motor-inversion"
+  ],
+  "sources": [
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/math/MathUtil.html",
+      "title": "MathUtil (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/motors/wpi-drive-classes.html",
+      "title": "Using the WPILib Classes to Drive your Robot – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/latest/docs/yearly-overview/yearly-changelog.html",
+      "title": "New for 2027 – WPILib documentation (latest)",
+      "version": "WPILib 2027 pre-release (alpha)",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

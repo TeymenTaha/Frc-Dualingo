@@ -1,0 +1,60 @@
+{
+  "slug": "vendor-library",
+  "track": "software",
+  "title": {
+    "en": "Vendor library (vendordep)",
+    "tr": "Vendor kütüphanesi (vendordep)"
+  },
+  "summary": {
+    "en": "A hardware maker's software library added to a robot project through a JSON file in `vendordeps/`.",
+    "tr": "Bir donanım üreticisinin, `vendordeps/` içindeki bir JSON dosyasıyla robot projesine eklenen yazılım kütüphanesi."
+  },
+  "detail": {
+    "en": "WPILib covers the basics; vendors such as CTRE (Phoenix 6) and REV (REVLib) ship libraries that use all features of their CAN devices.\n\n- Vendordeps are installed **per project**: the JSON is copied to the project's `vendordeps/` folder and adds the library as a dependency.\n- Install with the WPILib Dependency Manager, **WPILib: Manage Vendor Libraries**, or `gradlew vendordep --url=<url>`.\n- Online installs download the library during the first build, so that computer needs internet; vendors recommend their offline installers when available.\n- The JSON states its season (`frcYear`); use the files for your WPILib year.",
+    "tr": "WPILib temel desteği verir; CTRE (Phoenix 6) ve REV (REVLib) gibi üreticiler, CAN cihazlarının tüm özelliklerini kullanan kütüphaneler sunar.\n\n- Vendordep'ler **proje başına** kurulur: JSON dosyası projenin `vendordeps/` klasörüne kopyalanır ve kütüphaneyi bağımlılık olarak ekler.\n- WPILib Dependency Manager, **WPILib: Manage Vendor Libraries** ya da `gradlew vendordep --url=<url>` ile kurulur.\n- Online kurulumda kütüphane ilk derlemede indirilir, bu yüzden o bilgisayarın internete bağlı olması gerekir; üreticiler mümkünse offline kurulum dosyalarını önerir.\n- JSON dosyası sezonunu belirtir (`frcYear`); WPILib yılına uygun dosyaları kullan."
+  },
+  "usage": {
+    "en": "Before an event, build every laptop's copy of the project once while online, and keep the vendordeps at versions you have tested. A missing vendordep shows up as a compile error such as `package com.ctre.phoenix6.hardware does not exist`.",
+    "tr": "Bir etkinlikten önce her bilgisayardaki proje kopyasını internete bağlıyken bir kez derle ve vendordep'leri test ettiğin sürümlerde tut. Eksik bir vendordep, `package com.ctre.phoenix6.hardware does not exist` gibi bir derleme hatası olarak görünür."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "2026 online vendordep URLs for Phoenix 6 and REVLib:",
+        "tr": "Phoenix 6 ve REVLib için 2026 online vendordep adresleri:"
+      },
+      "code": "https://maven.ctr-electronics.com/release/com/ctre/phoenix6/latest/Phoenix6-frc2026-latest.json\nhttps://software-metadata.revrobotics.com/REVLib-2026.json"
+    }
+  ],
+  "related": [
+    "gradlerio",
+    "wpilib",
+    "can-bus"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/vscode-overview/3rd-party-libraries.html",
+      "title": "3rd Party Libraries – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/yearly-changes/yearly-changelog.html",
+      "title": "New for 2026 – CTRE Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.revrobotics.com/revlib/install",
+      "title": "REVLib Installation – REV Robotics documentation",
+      "version": "REVLib 2026.0.5",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/REVrobotics/REVLib-Examples",
+      "title": "REVLib-Examples – Open Loop Arcade Drive (Java)",
+      "version": "REVLib 2026.0.0, GradleRIO 2026.1.1",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

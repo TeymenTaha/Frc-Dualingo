@@ -1,0 +1,60 @@
+{
+  "slug": "robot-mode",
+  "track": "software",
+  "title": {
+    "en": "Robot mode",
+    "tr": "Robot modu"
+  },
+  "summary": {
+    "en": "The state the Driver Station puts the robot in: disabled, autonomous, teleoperated or test.",
+    "tr": "Driver Station'ın robotu soktuğu durum: disabled, autonomous, teleoperated ya da test."
+  },
+  "detail": {
+    "en": "The Driver Station selects the mode and enables or disables the robot; at events the FMS does this. In `TimedRobot` code each mode has methods WPILib calls for you:\n\n- `...Init()` every time the mode is entered from another mode,\n- `...Periodic()` every loop while in the mode,\n- `...Exit()` when the mode is left.\n\nOn a mode change, the old mode's exit method runs first, then the new mode's init method. The robot is disabled at start-up and between match periods. The WPILib 2027 pre-release renames Test mode to Utility.",
+    "tr": "Modu Driver Station seçer ve robotu enable ya da disable eder; etkinliklerde bunu FMS yapar. `TimedRobot` kodunda her modun WPILib'in senin yerine çağırdığı metotları vardır:\n\n- `...Init()`: moda başka bir moddan her girildiğinde,\n- `...Periodic()`: o moddayken her döngüde,\n- `...Exit()`: moddan çıkılırken.\n\nMod değişince önce eski modun exit metodu, sonra yeni modun init metodu çalışır. Robot açılışta ve maç bölümleri arasında disabled durumdadır. WPILib 2027 ön sürümü Test modunun adını Utility olarak değiştiriyor."
+  },
+  "usage": {
+    "en": "Put one-time setup for a mode in its init method (e.g. reset a timer in `autonomousInit()`), and clean-up in its exit method. On the DS, `Enter` disables, `Space` E-Stops (the roboRIO must then be rebooted).",
+    "tr": "Bir mod için tek seferlik hazırlığı init metoduna (örneğin `autonomousInit()` içinde bir zamanlayıcıyı sıfırlamak), temizliği exit metoduna koy. DS'de `Enter` disable eder, `Space` E-Stop yapar (sonrasında roboRIO yeniden başlatılmalıdır)."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Going from disabled to teleop, the first loop calls these in order:",
+        "tr": "Disabled'dan teleop'a geçerken ilk döngü bunları sırayla çağırır:"
+      },
+      "code": "disabledExit()\nteleopInit()\nteleopPeriodic()\nrobotPeriodic()"
+    }
+  ],
+  "related": [
+    "timed-robot",
+    "loop-overrun",
+    "command-scheduler"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station.html",
+      "title": "FRC Driver Station Software – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/IterativeRobotBase.html",
+      "title": "IterativeRobotBase (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpilibj/src/main/java/edu/wpi/first/wpilibj/IterativeRobotBase.java",
+      "title": "IterativeRobotBase.java – allwpilib source",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/latest/docs/yearly-overview/yearly-changelog.html",
+      "title": "New for 2027 – WPILib documentation (latest)",
+      "version": "WPILib 2027 pre-release (alpha)",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

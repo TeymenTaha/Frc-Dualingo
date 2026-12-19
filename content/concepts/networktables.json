@@ -1,0 +1,59 @@
+{
+  "slug": "networktables",
+  "track": "software",
+  "title": {
+    "en": "NetworkTables",
+    "tr": "NetworkTables"
+  },
+  "summary": {
+    "en": "WPILib's publish-subscribe system that shares named values between the robot, dashboards and coprocessors.",
+    "tr": "Robot, dashboard'lar ve yardımcı işlemciler arasında adlandırılmış değerleri paylaşan WPILib yayınla-abone ol sistemi."
+  },
+  "detail": {
+    "en": "Values are published to named **topics**. The roboRIO is the server; dashboards and coprocessors are clients that communicate only through the server. Each topic has a fixed data type, and slashes in a name create nested tables (`Arm/Angle`).\n\nThe `SmartDashboard` class writes under the `/SmartDashboard` table; `getNumber(key, default)` returns the default if the key is missing or has another type. The WPILib 2027 pre-release removes NetworkTables v3 support and replaces the `SmartDashboard` API with new Telemetry and Tunables APIs.",
+    "tr": "Değerler adlandırılmış **topic**'lere yayınlanır. roboRIO sunucudur; dashboard'lar ve yardımcı işlemciler yalnızca sunucu üzerinden haberleşen istemcilerdir. Her topic'in veri tipi sabittir ve addaki eğik çizgiler iç içe tablolar oluşturur (`Arm/Angle`).\n\n`SmartDashboard` sınıfı `/SmartDashboard` tablosuna yazar; `getNumber(key, default)` anahtar yoksa ya da başka tipteyse varsayılan değeri döndürür. WPILib 2027 ön sürümü NetworkTables v3 desteğini kaldırıyor ve `SmartDashboard` API'sinin yerine yeni Telemetry ve Tunables API'lerini getiriyor."
+  },
+  "usage": {
+    "en": "Publish sensor readings, setpoints and states from subsystem `periodic()` methods so the drive team and programmers can see them on a dashboard.",
+    "tr": "Sensör okumalarını, hedef değerleri ve durumları subsystem `periodic()` metotlarından yayınla; böylece sürüş ekibi ve programcılar bunları bir dashboard'da görebilir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Publishing two values in one table (WPILib 2026):",
+        "tr": "İki değeri tek bir tabloda yayınlamak (WPILib 2026):"
+      },
+      "code": "SmartDashboard.putNumber(\"Arm/Angle\", getAngleDegrees());\nSmartDashboard.putBoolean(\"Arm/AtTarget\", atTarget());"
+    }
+  ],
+  "related": [
+    "data-log",
+    "roborio"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/networktables/networktables-intro.html",
+      "title": "What is NetworkTables – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/wpilibj/smartdashboard/SmartDashboard.html",
+      "title": "SmartDashboard (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/dashboards/dashboard-intro.html",
+      "title": "Choosing a Dashboard – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/latest/docs/yearly-overview/yearly-changelog.html",
+      "title": "New for 2027 – WPILib documentation (latest)",
+      "version": "WPILib 2027 pre-release (alpha)",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

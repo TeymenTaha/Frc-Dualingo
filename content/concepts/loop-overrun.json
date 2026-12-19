@@ -1,0 +1,66 @@
+{
+  "slug": "loop-overrun",
+  "track": "software",
+  "title": {
+    "en": "Loop overrun",
+    "tr": "Döngü taşması (loop overrun)"
+  },
+  "summary": {
+    "en": "A robot loop iteration that takes longer than its period (20 ms by default), reported as `Loop time of 0.02s overrun`.",
+    "tr": "Periyodundan (varsayılan 20 ms) uzun süren bir robot döngüsü turu; `Loop time of 0.02s overrun` olarak bildirilir."
+  },
+  "detail": {
+    "en": "In `TimedRobot`, the mode's periodic method, `robotPeriodic()` (with the command scheduler and all subsystem `periodic()` methods) and dashboard updates run one after another on one thread. A watchdog measures the iteration. If it exceeds the period, WPILib prints `Loop time of 0.02s overrun` to the DS console, followed by how long each part took.\n\nThe next iteration starts late, and missed periods are skipped rather than made up, so the robot reacts less often.",
+    "tr": "`TimedRobot`'ta modun periodic metodu, `robotPeriodic()` (command scheduler ve tüm subsystem `periodic()` metotlarıyla birlikte) ve dashboard güncellemeleri tek bir thread'de art arda çalışır. Bir watchdog turun süresini ölçer. Tur periyodu aşarsa WPILib DS konsoluna `Loop time of 0.02s overrun` yazar ve ardından her bölümün ne kadar sürdüğünü listeler.\n\nSonraki tur geç başlar ve kaçırılan periyotlar telafi edilmez, atlanır; robot daha seyrek tepki verir."
+  },
+  "usage": {
+    "en": "Common causes are blocking calls inside loop code: `Timer.delay()`, `while` loops that wait for a sensor, or vendor calls that wait for a device such as Phoenix 6 `getConfigurator().apply()` or REVLib `configure(...)` with persisted parameters. Move them to start-up code or make the logic non-blocking.",
+    "tr": "Sık görülen nedenler döngü kodundaki bekleten çağrılardır: `Timer.delay()`, bir sensörü bekleyen `while` döngüleri ya da Phoenix 6 `getConfigurator().apply()` veya kalıcı kaydeden REVLib `configure(...)` gibi cihazı bekleyen vendor çağrıları. Bunları açılış koduna taşı ya da mantığı beklemeyen hale getir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "This line in a periodic method causes an overrun on every loop:",
+        "tr": "Periodic bir metottaki bu satır her döngüde taşmaya yol açar:"
+      },
+      "code": "Timer.delay(0.5); // blocks the loop for 0.5 s"
+    }
+  ],
+  "related": [
+    "timed-robot",
+    "robot-mode",
+    "command-scheduler"
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpilibj/src/main/java/edu/wpi/first/wpilibj/IterativeRobotBase.java",
+      "title": "IterativeRobotBase.java – allwpilib source",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpilibj/src/main/java/edu/wpi/first/wpilibj/TimedRobot.java",
+      "title": "TimedRobot.java – allwpilib source",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/wpilibsuite/allwpilib/blob/v2026.2.2/wpilibj/src/main/java/edu/wpi/first/wpilibj/Timer.java",
+      "title": "Timer.java – allwpilib source",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/api-reference/api-usage/configuration.html",
+      "title": "Configuration – CTRE Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.revrobotics.com/revlib/spark/configuring-a-spark",
+      "title": "Configuring a SPARK – REV Robotics documentation",
+      "version": "REVLib 2026",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

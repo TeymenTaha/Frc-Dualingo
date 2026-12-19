@@ -1,0 +1,398 @@
+{
+  "slug": "motor-controllers-in-code",
+  "sources": [
+    {
+      "url": "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/hardware/TalonFX.html",
+      "title": "TalonFX (CTRE Phoenix 6 Java 26.3.1)",
+      "version": "Phoenix 6 26.3.1",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/yearly-changes/yearly-changelog.html",
+      "title": "New for 2026 – CTRE Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/api-reference/api-usage/control-requests.html",
+      "title": "Control Requests – CTRE Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/api-reference/api-usage/configuration.html",
+      "title": "Configuration – CTRE Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/hardware-reference/talonfx/improving-performance-with-current-limits.html",
+      "title": "Improving Performance with Current Limits – CTRE Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/configs/CurrentLimitsConfigs.html",
+      "title": "CurrentLimitsConfigs (CTRE Phoenix 6 Java 26.3.1)",
+      "version": "Phoenix 6 26.3.1",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/signals/InvertedValue.html",
+      "title": "InvertedValue (CTRE Phoenix 6 Java 26.3.1)",
+      "version": "Phoenix 6 26.3.1",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/CrossTheRoadElec/Phoenix6-Examples",
+      "title": "Phoenix6-Examples – ArcadeDrive and CurrentLimits (Java)",
+      "version": "Phoenix 6 26.3.1",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.revrobotics.com/revlib/spark/configuring-a-spark",
+      "title": "Configuring a SPARK – REV Robotics documentation",
+      "version": "REVLib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.revrobotics.com/revlib/configuring-devices",
+      "title": "Configuring Devices – REV Robotics documentation",
+      "version": "REVLib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.revrobotics.com/revlib/install/changelog",
+      "title": "REVLib Changelog – REV Robotics documentation",
+      "version": "REVLib 2026.0.0–2026.0.5",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/REVrobotics/REVLib-Examples",
+      "title": "REVLib-Examples – Open Loop Arcade Drive (Java)",
+      "version": "REVLib 2026.0.0, GradleRIO 2026.1.1",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/motors/wpi-drive-classes.html",
+      "title": "Using the WPILib Classes to Drive your Robot – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Smart motor controllers on the [[concept:can-bus|CAN bus]] are programmed through their [[concept:vendor-library|vendor libraries]], not through WPILib's PWM classes. The pattern is the same for every vendor:\n\n1. Create one object per device with its [[concept:can-id|CAN ID]]. The ID in code must match the ID set on the device.\n2. Build a **configuration object** and send it to the device **once**, at start-up.\n3. Every loop, send an output request.\n\n**CTRE Talon FX, Phoenix 6 (2026)**. The Phoenix 6 2026 changelog deprecates the `new TalonFX(id)` and `new TalonFX(id, \"name\")` constructors (removed in 2027): pass a `CANBus` object instead. `CANBus.roboRIO()` is the roboRIO's own CAN bus.\n\nOutputs are **control requests**. `DutyCycleOut` sets the output as a fraction from -1.0 to 1.0. CTRE says Java users should create a request once and reuse it, changing it with `withOutput(...)`, so the garbage collector is not called too often.",
+        "tr": "[[concept:can-bus|CAN bus]] üzerindeki akıllı motor sürücüler, WPILib'in PWM sınıflarıyla değil, kendi [[concept:vendor-library|vendor kütüphaneleriyle]] programlanır. Kalıp her üreticide aynıdır:\n\n1. Her cihaz için [[concept:can-id|CAN ID]]'siyle bir nesne oluştur. Koddaki ID, cihaza ayarlanan ID ile aynı olmalı.\n2. Bir **yapılandırma (configuration) nesnesi** hazırla ve açılışta cihaza **bir kez** gönder.\n3. Her döngüde bir çıkış isteği gönder.\n\n**CTRE Talon FX, Phoenix 6 (2026)**. Phoenix 6'nın 2026 değişiklik listesi `new TalonFX(id)` ve `new TalonFX(id, \"ad\")` constructor'larını kullanımdan kaldırılacak (deprecated) olarak işaretliyor (2027'de kaldırılıyor): bunun yerine bir `CANBus` nesnesi ver. `CANBus.roboRIO()`, roboRIO'nun kendi CAN bus'ıdır.\n\nÇıkışlar **control request** nesneleridir. `DutyCycleOut` çıkışı -1.0 ile 1.0 arasında bir oran olarak ayarlar. CTRE, Java kullanıcılarının bir isteği bir kez oluşturup `withOutput(...)` ile değiştirerek yeniden kullanmasını önerir; böylece çöp toplayıcı (garbage collector) gereksiz yere çalışmaz."
+      },
+      "code": "// CTRE Phoenix 6 (2026)\nimport com.ctre.phoenix6.CANBus;\nimport com.ctre.phoenix6.controls.DutyCycleOut;\nimport com.ctre.phoenix6.hardware.TalonFX;\n\npublic class Intake extends SubsystemBase {\n  private final TalonFX m_motor = new TalonFX(10, CANBus.roboRIO()); // CAN ID 10\n  private final DutyCycleOut m_request = new DutyCycleOut(0);         // created once\n\n  public void setOutput(double output) {\n    m_motor.setControl(m_request.withOutput(output)); // -1.0 … 1.0\n  }\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "talonfx-duty-cycle",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Complete the shooter subsystem: a Talon FX with CAN ID 7 on the roboRIO bus, commanded with a reused duty cycle request (Phoenix 6, 2026).",
+          "tr": "Shooter subsystem'ini tamamla: roboRIO bus'ında CAN ID 7 olan bir Talon FX, yeniden kullanılan bir duty cycle isteğiyle sürülüyor (Phoenix 6, 2026)."
+        },
+        "explanation": {
+          "en": "The 2026 constructor takes the CAN ID and a `CANBus`. A `DutyCycleOut` request is created once as a field; each call changes its output with `withOutput` and sends it with `setControl`.",
+          "tr": "2026 constructor'ı CAN ID'yi ve bir `CANBus` alır. `DutyCycleOut` isteği bir alan olarak bir kez oluşturulur; her çağrıda çıkışı `withOutput` ile değiştirilir ve `setControl` ile gönderilir."
+        },
+        "hint": {
+          "en": "Phoenix 6 sends control requests, it does not use a plain `set` here.",
+          "tr": "Phoenix 6 burada düz bir `set` değil, control request gönderir."
+        },
+        "code": "private final TalonFX m_shooter = new TalonFX(7, {{bus}});\nprivate final DutyCycleOut m_request = new DutyCycleOut(0);\n\npublic void spin(double output) {\n  m_shooter.{{send}}(m_request.{{with}}(output));\n}",
+        "bank": [
+          "CANBus.roboRIO()",
+          "\"rio\"",
+          "setControl",
+          "set",
+          "withOutput",
+          "new DutyCycleOut",
+          "configure"
+        ],
+        "blanks": {
+          "bus": [
+            "CANBus.roboRIO()"
+          ],
+          "send": [
+            "setControl"
+          ],
+          "with": [
+            "withOutput"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Configuration objects.** In Phoenix 6 you fill in a `TalonFXConfiguration` and send it with `getConfigurator().apply(config)`:\n\n- [[concept:motor-inversion|Inversion]]: `MotorOutput.Inverted` is `InvertedValue.CounterClockwise_Positive` or `InvertedValue.Clockwise_Positive`, as seen from the front of the motor.\n- [[concept:current-limit|Current limits]]: **stator** current is the motor's output current and is proportional to torque. A stator limit can prevent wheel slip or damage at a hard stop. **Supply** current is what the motor draws from the battery. A supply limit can avoid [[concept:brownout|brownouts]] and breaker trips. CTRE recommends choosing stator limits first, then supply limits if needed.\n\nIn Phoenix 6 26.x, a new configuration already enables a 120 A stator limit and a 70 A supply limit that drops to 40 A after 1 s at the limit.\n\nCTRE notes: `apply()` is **blocking**, so call it at start-up, not periodically. Applying a configuration also resets every setting you did not set to the factory default, so put all settings in one object.",
+        "tr": "**Yapılandırma nesneleri.** Phoenix 6'da bir `TalonFXConfiguration` doldurursun ve `getConfigurator().apply(config)` ile gönderirsin:\n\n- [[concept:motor-inversion|Ters çevirme (inversion)]]: `MotorOutput.Inverted`, motorun önünden bakıldığında `InvertedValue.CounterClockwise_Positive` ya da `InvertedValue.Clockwise_Positive` olur.\n- [[concept:current-limit|Akım sınırları]]: **stator** akımı motorun çıkış akımıdır ve torkla orantılıdır. Stator sınırı tekerlek kaymasını ya da mekanik sona çarpınca hasarı önleyebilir. **Supply** akımı ise motorun aküden çektiği akımdır. Supply sınırı [[concept:brownout|brownout]]'ları ve sigorta atmalarını önleyebilir. CTRE önce stator sınırını, gerekirse sonra supply sınırını belirlemeyi önerir.\n\nPhoenix 6 26.x'te yeni bir yapılandırma zaten 120 A stator sınırını ve 70 A supply sınırını açık getirir; supply sınırı, sınırda 1 s kaldıktan sonra 40 A'e düşer.\n\nCTRE'nin uyarısı: `apply()` **bekletir (blocking)**, bu yüzden periyodik olarak değil, açılışta çağır. Bir yapılandırmayı uygulamak, ayarlamadığın her değeri de fabrika değerine döndürür; bu yüzden tüm ayarları tek bir nesnede topla."
+      },
+      "code": "// CTRE Phoenix 6 (2026) – in the subsystem constructor\nvar config = new TalonFXConfiguration();\nconfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;\nconfig.CurrentLimits.StatorCurrentLimit = 60;      // amps\nconfig.CurrentLimits.StatorCurrentLimitEnable = true;\nm_motor.getConfigurator().apply(config);          // blocking: once, at start-up"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "config-match",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each Phoenix 6 (2026) setting or call with what it does.",
+          "tr": "Her Phoenix 6 (2026) ayarını ya da çağrısını yaptığı işle eşleştir."
+        },
+        "explanation": {
+          "en": "The stator limit caps torque (wheel slip, hard stops), the supply limit caps battery current (brownouts, breakers), `Inverted` chooses which rotation is positive, and `apply()` sends the whole configuration and waits for the device, so it belongs in start-up code.",
+          "tr": "Stator sınırı torku sınırlar (tekerlek kayması, mekanik sonlar), supply sınırı akü akımını sınırlar (brownout, sigortalar), `Inverted` hangi dönüş yönünün pozitif olduğunu seçer, `apply()` ise tüm yapılandırmayı gönderip cihazı bekler; bu yüzden açılış koduna aittir."
+        },
+        "pairs": [
+          {
+            "id": "stator",
+            "left": {
+              "en": "`StatorCurrentLimit`",
+              "tr": "`StatorCurrentLimit`"
+            },
+            "right": {
+              "en": "Caps motor torque, e.g. against wheel slip",
+              "tr": "Motor torkunu sınırlar, örneğin tekerlek kaymasına karşı"
+            }
+          },
+          {
+            "id": "supply",
+            "left": {
+              "en": "`SupplyCurrentLimit`",
+              "tr": "`SupplyCurrentLimit`"
+            },
+            "right": {
+              "en": "Caps current drawn from the battery, against brownouts",
+              "tr": "Aküden çekilen akımı sınırlar, brownout'a karşı"
+            }
+          },
+          {
+            "id": "inverted",
+            "left": {
+              "en": "`MotorOutput.Inverted`",
+              "tr": "`MotorOutput.Inverted`"
+            },
+            "right": {
+              "en": "Chooses which rotation positive output gives",
+              "tr": "Pozitif çıkışın hangi dönüş yönünü vereceğini seçer"
+            }
+          },
+          {
+            "id": "apply",
+            "left": {
+              "en": "`getConfigurator().apply(config)`",
+              "tr": "`getConfigurator().apply(config)`"
+            },
+            "right": {
+              "en": "Sends the configuration and waits; call it once at start-up",
+              "tr": "Yapılandırmayı gönderir ve bekler; açılışta bir kez çağrılır"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "apply-resets",
+        "type": "true-false",
+        "prompt": {
+          "en": "In Phoenix 6 (2026), applying a fresh `TalonFXConfiguration` in which you only set `MotorOutput.Inverted` keeps the current limits you applied earlier in another call.",
+          "tr": "Phoenix 6'da (2026), yalnızca `MotorOutput.Inverted` ayarladığın yeni bir `TalonFXConfiguration` uygulamak, daha önce başka bir çağrıyla uyguladığın akım sınırlarını korur."
+        },
+        "explanation": {
+          "en": "Applying a full `TalonFXConfiguration` sets every config in it; anything you did not change goes back to its factory default. CTRE recommends applying one complete configuration during initialization.",
+          "tr": "Tam bir `TalonFXConfiguration` uygulamak içindeki her ayarı yazar; değiştirmediğin her şey fabrika değerine döner. CTRE başlangıçta tek ve eksiksiz bir yapılandırma uygulamayı önerir."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**REV SPARK MAX / SPARK Flex, REVLib 2026.** Create the controller with its CAN ID and motor type, build a `SparkMaxConfig` (or `SparkFlexConfig`) with chained methods, and send it with `configure(...)`:\n\n- `inverted(true)` inverts the motor. The old `setInverted()` method is deprecated since REVLib 2025.\n- `smartCurrentLimit(amps)` sets the current limit. REV's examples use values such as 50 A for drive motors.\n- `idleMode(IdleMode.kBrake)` or `kCoast` sets what the motor does at zero output.\n- `ResetMode.kResetSafeParameters` puts the controller in a known state first (useful when a controller is replaced). `PersistMode.kPersistParameters` saves the settings so they survive a power cycle, such as after a brownout. In REVLib 2026 both are shared enums in `com.revrobotics`.\n\nREV warns that persisting is time-intensive and blocks communication with the device, so do it at start-up only. During a match, `set(output)` from -1.0 to 1.0 commands the duty cycle.",
+        "tr": "**REV SPARK MAX / SPARK Flex, REVLib 2026.** Sürücüyü CAN ID'si ve motor tipiyle oluştur, zincirleme metotlarla bir `SparkMaxConfig` (ya da `SparkFlexConfig`) hazırla ve `configure(...)` ile gönder:\n\n- `inverted(true)` motoru ters çevirir. Eski `setInverted()` metodu REVLib 2025'ten beri deprecated.\n- `smartCurrentLimit(amper)` akım sınırını ayarlar. REV'in örnekleri sürüş motorları için 50 A gibi değerler kullanır.\n- `idleMode(IdleMode.kBrake)` ya da `kCoast`, çıkış sıfırken motorun ne yapacağını belirler.\n- `ResetMode.kResetSafeParameters` önce sürücüyü bilinen bir duruma getirir (sürücü değiştirildiğinde işe yarar). `PersistMode.kPersistParameters` ayarları kaydeder; böylece örneğin bir brownout sonrası güç gidip gelse de ayarlar kaybolmaz. REVLib 2026'da ikisi de `com.revrobotics` içinde ortak enum'lardır.\n\nREV, kalıcı kaydetmenin (persist) zaman aldığını ve cihazla iletişimi beklettiğini söyler; bu yüzden yalnızca açılışta yap. Maç sırasında -1.0 ile 1.0 arasındaki `set(output)` duty cycle çıkışını verir."
+      },
+      "code": "// REVLib 2026 – based on REV's Open Loop Arcade Drive example\nprivate final SparkMax m_motor = new SparkMax(4, MotorType.kBrushless); // CAN ID 4\n\npublic Arm() {\n  SparkMaxConfig config = new SparkMaxConfig();\n  config\n      .inverted(true)\n      .smartCurrentLimit(40)\n      .idleMode(IdleMode.kBrake);\n  m_motor.configure(config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);\n}\n\npublic void setOutput(double output) {\n  m_motor.set(output); // -1.0 … 1.0\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "persist-in-periodic",
+        "type": "error-detection",
+        "prompt": {
+          "en": "Since this intake was added, the robot shows loop overruns and the intake responds late. Find the faulty line (REVLib 2026).",
+          "tr": "Bu intake eklendiğinden beri robotta döngü taşmaları var ve intake geç tepki veriyor. Hatalı satırı bul (REVLib 2026)."
+        },
+        "explanation": {
+          "en": "Line 11 reconfigures the SPARK MAX and persists the parameters every 20 ms. REV says persisting is time-intensive and blocks communication with the device. Move the `configure` call into the constructor so it runs once.",
+          "tr": "11. satır SPARK MAX'i her 20 ms'de yeniden yapılandırıyor ve parametreleri kalıcı kaydediyor. REV, kalıcı kaydetmenin zaman aldığını ve cihazla iletişimi beklettiğini söyler. `configure` çağrısını bir kez çalışması için constructor'a taşı."
+        },
+        "code": "public class Intake extends SubsystemBase {\n  private final SparkMax m_motor = new SparkMax(5, MotorType.kBrushless);\n  private final SparkMaxConfig m_config = new SparkMaxConfig();\n\n  public Intake() {\n    m_config.smartCurrentLimit(30).idleMode(IdleMode.kBrake);\n  }\n\n  @Override\n  public void periodic() {\n    m_motor.configure(m_config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);\n  }\n\n  public void setOutput(double output) {\n    m_motor.set(output);\n  }\n}",
+        "errorLines": [
+          11
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "every-loop",
+              "text": {
+                "en": "It configures and persists the controller every loop; that blocks and belongs in the constructor",
+                "tr": "Sürücüyü her döngüde yapılandırıp kalıcı kaydediyor; bu bekletir ve constructor'a aittir"
+              }
+            },
+            {
+              "id": "limit",
+              "text": {
+                "en": "30 A is too low for `smartCurrentLimit`",
+                "tr": "`smartCurrentLimit` için 30 A çok düşük"
+              },
+              "feedback": {
+                "en": "The value is a design choice for the mechanism; it does not cause loop overruns.",
+                "tr": "Değer mekanizmaya göre seçilen bir tasarım kararıdır; döngü taşmasına yol açmaz."
+              }
+            },
+            {
+              "id": "brushed",
+              "text": {
+                "en": "The motor type must be `kBrushed`",
+                "tr": "Motor tipi `kBrushed` olmalı"
+              },
+              "feedback": {
+                "en": "A NEO-family motor is brushless; the type does not explain slow loops.",
+                "tr": "NEO ailesi motorlar fırçasızdır (brushless); motor tipi yavaş döngüleri açıklamaz."
+              }
+            }
+          ],
+          "correct": "every-loop"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "spins-in-place",
+        "type": "scenario",
+        "prompt": {
+          "en": "A new tank-drive robot: two Talon FX on each side, the right motors mirrored to the left ones. In teleop, pushing both sticks forward makes the robot **spin in place**.",
+          "tr": "Yeni bir tank sürüşlü robot: her tarafta iki Talon FX var, sağ motorlar sol motorların ayna görüntüsü olarak takılmış. Teleop'ta iki çubuğu da ileri itince robot **olduğu yerde dönüyor**."
+        },
+        "explanation": {
+          "en": "Motors on opposite sides of a drivetrain face opposite directions, so the same positive output turns the wheels opposite ways. The WPILib docs say it is the user's job to set inversions, and usually one side is inverted. Fix it once in the configuration so that positive output means forward everywhere.",
+          "tr": "Sürüş sisteminin iki yanındaki motorlar ters yönlere bakar; aynı pozitif çıkış tekerlekleri ters yönlere çevirir. WPILib belgeleri ters çevirmeyi ayarlamanın kullanıcının işi olduğunu ve genellikle bir tarafın ters çevrildiğini söyler. Sorunu yapılandırmada bir kez düzelt; böylece her yerde pozitif çıkış ileri anlamına gelir."
+        },
+        "start": "diagnose",
+        "nodes": [
+          {
+            "id": "diagnose",
+            "text": {
+              "en": "You put the robot on blocks and send +0.2 to both sides. The left wheels roll forward, the right wheels backward. What do you change?",
+              "tr": "Robotu takozlara koyup iki tarafa da +0.2 gönderiyorsun. Sol tekerlekler ileri, sağ tekerlekler geri dönüyor. Neyi değiştirirsin?"
+            },
+            "choices": [
+              {
+                "id": "config",
+                "text": {
+                  "en": "Set `MotorOutput.Inverted` to the opposite value in the right side's configuration",
+                  "tr": "Sağ tarafın yapılandırmasında `MotorOutput.Inverted` değerini tersine çevir"
+                },
+                "next": "done"
+              },
+              {
+                "id": "negate",
+                "text": {
+                  "en": "Negate the right stick value in `RobotContainer`",
+                  "tr": "`RobotContainer` içinde sağ çubuk değerini eksiyle çarp"
+                },
+                "next": "auto-breaks"
+              }
+            ]
+          },
+          {
+            "id": "done",
+            "outcome": "success",
+            "text": {
+              "en": "All four wheels now roll forward for +0.2. Positive output means forward on both sides everywhere in the code: teleop, autonomous commands and closed-loop control.",
+              "tr": "Artık +0.2 için dört tekerlek de ileri dönüyor. Kodun her yerinde, teleop'ta, otonom command'larda ve kapalı döngü kontrolde, pozitif çıkış iki tarafta da ileri anlamına geliyor."
+            }
+          },
+          {
+            "id": "auto-breaks",
+            "outcome": "failure",
+            "text": {
+              "en": "Teleop looks fixed, but the right motors are still backwards: every autonomous command and closed-loop controller that sends +output to the right side drives it backwards. Inversion belongs in the motor configuration, not in one input path.",
+              "tr": "Teleop düzelmiş gibi görünüyor ama sağ motorlar hâlâ ters: sağ tarafa pozitif çıkış gönderen her otonom command ve kapalı döngü kontrolcü onu geri sürüyor. Ters çevirme tek bir girdi yolunda değil, motor yapılandırmasında yapılmalı."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "reuse-request",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Why does CTRE recommend storing a `DutyCycleOut` in a field and calling `withOutput(...)` instead of writing `new DutyCycleOut(output)` in every loop?",
+          "tr": "CTRE neden her döngüde `new DutyCycleOut(output)` yazmak yerine bir `DutyCycleOut`'u alanda saklayıp `withOutput(...)` çağırmayı öneriyor?"
+        },
+        "explanation": {
+          "en": "Control requests are mutable objects. Creating a new one every 20 ms produces garbage that Java's garbage collector must clean up; CTRE says Java users should reuse requests to avoid excessive garbage collection.",
+          "tr": "Control request'ler değiştirilebilir nesnelerdir. Her 20 ms'de yenisini oluşturmak, Java'nın çöp toplayıcısının temizlemesi gereken çöp üretir; CTRE, Java kullanıcılarının aşırı çöp toplamayı önlemek için istekleri yeniden kullanmasını söyler."
+        },
+        "options": [
+          {
+            "id": "gc",
+            "text": {
+              "en": "To avoid creating garbage that makes the garbage collector run too often",
+              "tr": "Çöp toplayıcıyı çok sık çalıştıracak çöp üretmemek için"
+            }
+          },
+          {
+            "id": "can",
+            "text": {
+              "en": "A new request object uses a new CAN ID",
+              "tr": "Yeni bir istek nesnesi yeni bir CAN ID kullanır"
+            },
+            "feedback": {
+              "en": "The CAN ID belongs to the `TalonFX` object, not to the request.",
+              "tr": "CAN ID istek nesnesine değil, `TalonFX` nesnesine aittir."
+            }
+          },
+          {
+            "id": "once",
+            "text": {
+              "en": "A request can only be sent once, so a new one would be ignored",
+              "tr": "Bir istek yalnızca bir kez gönderilebilir, yenisi yok sayılır"
+            },
+            "feedback": {
+              "en": "Requests can be sent again and again; that is exactly how the reused field works.",
+              "tr": "İstekler tekrar tekrar gönderilebilir; yeniden kullanılan alan tam da böyle çalışır."
+            }
+          },
+          {
+            "id": "persist",
+            "text": {
+              "en": "Every new request is saved to the device's flash memory",
+              "tr": "Her yeni istek cihazın flash belleğine kaydedilir"
+            },
+            "feedback": {
+              "en": "Control requests are outputs, not configuration; nothing is persisted.",
+              "tr": "Control request'ler yapılandırma değil, çıkıştır; hiçbir şey kalıcı kaydedilmez."
+            }
+          }
+        ],
+        "correct": [
+          "gc"
+        ]
+      }
+    }
+  ]
+}

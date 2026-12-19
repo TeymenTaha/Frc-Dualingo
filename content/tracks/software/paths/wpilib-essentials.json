@@ -1,0 +1,89 @@
+{
+  "slug": "wpilib-essentials",
+  "title": {
+    "en": "WPILib Essentials",
+    "tr": "WPILib Temelleri"
+  },
+  "description": {
+    "en": "Go from a template to a robot you can drive: the project, the robot loop, motor controllers, driver input and telemetry.",
+    "tr": "Şablondan sürülebilen bir robota: proje yapısı, robot döngüsü, motor sürücüler, sürücü girdisi ve telemetri."
+  },
+  "requires": [
+    "java-fundamentals"
+  ],
+  "stages": [
+    {
+      "slug": "robot-project",
+      "title": {
+        "en": "The Robot Project",
+        "tr": "Robot Projesi"
+      },
+      "lessons": [
+        {
+          "slug": "robot-project-structure",
+          "title": {
+            "en": "Robot Project Structure",
+            "tr": "Robot Projesinin Yapısı"
+          },
+          "description": {
+            "en": "GradleRIO, the project folders, building, deploying and vendor libraries.",
+            "tr": "GradleRIO, proje klasörleri, derleme, yükleme ve vendor kütüphaneleri."
+          }
+        },
+        {
+          "slug": "robot-modes-and-loop",
+          "title": {
+            "en": "Robot Modes and the Loop",
+            "tr": "Robot Modları ve Döngü"
+          },
+          "description": {
+            "en": "Driver Station modes, the 20 ms loop, loop overruns and enabling safely.",
+            "tr": "Driver Station modları, 20 ms döngü, döngü taşmaları ve güvenli enable."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "hardware-in-code",
+      "title": {
+        "en": "Hardware in Code",
+        "tr": "Kodda Donanım"
+      },
+      "lessons": [
+        {
+          "slug": "motor-controllers-in-code",
+          "title": {
+            "en": "Motor Controllers in Code",
+            "tr": "Kodda Motor Sürücüler"
+          },
+          "description": {
+            "en": "Create, configure and command a Talon FX and a SPARK MAX.",
+            "tr": "Bir Talon FX ve bir SPARK MAX oluştur, yapılandır ve komut ver."
+          }
+        },
+        {
+          "slug": "driver-controls",
+          "title": {
+            "en": "Driver Controls",
+            "tr": "Sürücü Kontrolleri"
+          },
+          "description": {
+            "en": "Read a controller correctly: axis signs, deadband and slew rate limiting.",
+            "tr": "Kumandayı doğru oku: eksen işaretleri, deadband ve slew rate sınırlama."
+          }
+        },
+        {
+          "slug": "telemetry-basics",
+          "title": {
+            "en": "Telemetry Basics",
+            "tr": "Telemetri Temelleri"
+          },
+          "description": {
+            "en": "Send values to a dashboard and record data logs.",
+            "tr": "Değerleri dashboard'a gönder ve veri kaydı (log) tut."
+          }
+        }
+      ]
+    }
+  ]
+}

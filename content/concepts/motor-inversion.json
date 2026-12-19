@@ -1,0 +1,66 @@
+{
+  "slug": "motor-inversion",
+  "track": "software",
+  "title": {
+    "en": "Motor inversion",
+    "tr": "Motor ters çevirme (inversion)"
+  },
+  "summary": {
+    "en": "A motor controller setting that chooses which direction of rotation a positive output produces.",
+    "tr": "Pozitif çıkışın hangi dönüş yönünü üreteceğini seçen motor sürücü ayarı."
+  },
+  "detail": {
+    "en": "Motors are often mounted facing each other, for example on the two sides of a drivetrain, so the same output turns them in opposite directions. Inversion fixes this in the controller, so that positive output means \"forward\" for the mechanism everywhere in the code. The WPILib docs say setting inversions is the user's job; on a differential drive usually one side is inverted.\n\n- Phoenix 6 (2026): `MotorOutput.Inverted = InvertedValue.Clockwise_Positive` or `CounterClockwise_Positive`, as seen from the front of the motor.\n- REVLib 2026: `config.inverted(true)` in a `SparkMaxConfig`; `setInverted()` is deprecated since 2025.",
+    "tr": "Motorlar sık sık birbirine bakacak şekilde takılır, örneğin sürüş sisteminin iki yanında; aynı çıkış onları ters yönlere çevirir. Ters çevirme bunu sürücüde düzeltir; böylece kodun her yerinde pozitif çıkış mekanizma için \"ileri\" anlamına gelir. WPILib belgeleri ters çevirmeyi ayarlamanın kullanıcının işi olduğunu söyler; diferansiyel sürüşte genellikle bir taraf ters çevrilir.\n\n- Phoenix 6 (2026): motorun önünden bakıldığında `MotorOutput.Inverted = InvertedValue.Clockwise_Positive` ya da `CounterClockwise_Positive`.\n- REVLib 2026: bir `SparkMaxConfig` içinde `config.inverted(true)`; `setInverted()` 2025'ten beri deprecated."
+  },
+  "usage": {
+    "en": "Test on blocks with a small positive output and invert in the motor configuration, not by negating values in one place in the code. Joystick sign problems are a separate issue: fix those where the axis is read.",
+    "tr": "Takozdayken küçük bir pozitif çıkışla test et ve ters çevirmeyi koddaki tek bir yerde değeri eksiyle çarparak değil, motor yapılandırmasında yap. Joystick işaret sorunları ayrı bir konudur: onları eksenin okunduğu yerde düzelt."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Right side of a drivetrain, Phoenix 6 (2026):",
+        "tr": "Sürüş sisteminin sağ tarafı, Phoenix 6 (2026):"
+      },
+      "code": "var config = new TalonFXConfiguration();\nconfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;\nm_rightLeader.getConfigurator().apply(config);"
+    }
+  ],
+  "related": [
+    "current-limit",
+    "can-id",
+    "deadband"
+  ],
+  "sources": [
+    {
+      "url": "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/signals/InvertedValue.html",
+      "title": "InvertedValue (CTRE Phoenix 6 Java 26.3.1)",
+      "version": "Phoenix 6 26.3.1",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/CrossTheRoadElec/Phoenix6-Examples",
+      "title": "Phoenix6-Examples – ArcadeDrive and CurrentLimits (Java)",
+      "version": "Phoenix 6 26.3.1",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://github.com/REVrobotics/REVLib-Examples",
+      "title": "REVLib-Examples – Open Loop Arcade Drive (Java)",
+      "version": "REVLib 2026.0.0, GradleRIO 2026.1.1",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.revrobotics.com/revlib/install/changelog",
+      "title": "REVLib Changelog – REV Robotics documentation",
+      "version": "REVLib 2026.0.0–2026.0.5",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/motors/wpi-drive-classes.html",
+      "title": "Using the WPILib Classes to Drive your Robot – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    }
+  ]
+}
