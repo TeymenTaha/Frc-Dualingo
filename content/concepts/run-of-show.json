@@ -1,0 +1,48 @@
+{
+  "slug": "run-of-show",
+  "track": "pr",
+  "title": {
+    "en": "Run-of-show",
+    "tr": "Akış planı (run-of-show)"
+  },
+  "summary": {
+    "en": "A minute-by-minute schedule for the event day that says what happens when, where, and who is responsible, including backups.",
+    "tr": "Etkinlik günü için neyin ne zaman, nerede olacağını ve kimin sorumlu olduğunu, yedek planlarla birlikte gösteren dakika dakika bir program."
+  },
+  "detail": {
+    "en": "Where the event plan describes what the team will do, the run-of-show describes the day itself as a table: time, activity, responsible person and backup, location, and notes such as what to do if the robot breaks or a volunteer is missing.\n\nIt covers setup, the safety briefing, doors opening, hands-on rounds with resets between them, breaks, the closing with its call to action, teardown and a short debrief. Every volunteer gets a copy before the event.\n\nThe run-of-show is general event-management practice; FIRST does not prescribe a format.",
+    "tr": "Etkinlik planı takımın ne yapacağını anlatırken akış planı günün kendisini bir tablo olarak anlatır: saat, etkinlik, sorumlu kişi ve yedeği, yer ve robot bozulursa ya da bir gönüllü gelmezse ne yapılacağı gibi notlar.\n\nKurulumu, güvenlik brifingini, kapıların açılmasını, aralarında hazırlık molası olan uygulama turlarını, araları, eylem çağrısıyla kapanışı, toplamayı ve kısa bir değerlendirmeyi kapsar. Her gönüllü etkinlikten önce bir kopyasını alır.\n\nAkış planı genel etkinlik yönetimi pratiğidir; FIRST belirli bir format öngörmez."
+  },
+  "usage": {
+    "en": "The event lead prints the run-of-show for the volunteers and checks it at each block change; the notes column holds the backup activity for when the robot cannot run.",
+    "tr": "Etkinlik sorumlusu akış planını gönüllüler için basar ve her bölüm değişiminde kontrol eder; notlar sütunu robot çalışamadığında uygulanacak yedek etkinliği içerir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "\"09:00–09:45 setup and barrier (safety lead, backup: Ali). 09:45 safety briefing (safety lead). 10:00 doors open, visitor count starts (data). 10:15–11:45 hands-on rounds of 15 minutes plus 5-minute reset (activity hosts). Note: if the robot fails, switch to the static display.\" (Illustrative.)",
+        "tr": "\"09:00–09:45 kurulum ve bariyer (güvenlik sorumlusu, yedek: Ali). 09:45 güvenlik brifingi (güvenlik sorumlusu). 10:00 kapılar açılır, ziyaretçi sayımı başlar (veri). 10:15–11:45 15 dakikalık uygulama turları ve 5 dakikalık hazırlık molası (etkinlik görevlileri). Not: Robot arızalanırsa sabit sergiye geç.\" (Örnektir.)"
+      }
+    }
+  ],
+  "related": [
+    "event-plan",
+    "robot-demo-safety",
+    "call-to-action",
+    "photo-consent"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/community-engagement-worksheet.pdf",
+      "title": "Community Engagement Worksheet",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf",
+      "title": "FIRST Robotics Competition and FIRST Tech Challenge Safety Manual",
+      "version": "Rev. Sep. 2026",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

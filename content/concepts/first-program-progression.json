@@ -1,0 +1,60 @@
+{
+  "slug": "first-program-progression",
+  "track": "pr",
+  "title": {
+    "en": "FIRST program progression",
+    "tr": "FIRST program basamakları"
+  },
+  "summary": {
+    "en": "The path from FIRST's K-8 program to FIRST Tech Challenge and FIRST Robotics Competition, which lets FRC teams build lasting outreach by starting, sustaining or mentoring teams for younger students.",
+    "tr": "FIRST'ün K-8 programından FIRST Tech Challenge'a ve FIRST Robotics Competition'a uzanan yol; FRC takımlarının küçük öğrenciler için takım kurarak, sürdürerek ya da onlara mentorluk yaparak kalıcı outreach oluşturmasını sağlar."
+  },
+  "detail": {
+    "en": "FIRST's programs page lists for the 2026-2027 season: FIRST LEGO League (ages 5–16, grades K-8), FIRST Tech Challenge (ages 12–18, grades 7–12) and FIRST Robotics Competition (ages 14–18, grades 9–12). Ages may vary by region.\n\nVersion note: FIRST states that 2026-2027 (BIOGLOW) is the final FIRST LEGO League season. New FIRST K-8 programs are planned from the 2027-2028 season, with one experience for ages 5–7 (grades K-2) and one for ages 8–14 (grades 3–8); in December 2026 their names had not yet been announced.\n\nFor the FIRST Impact Award (2027 season), FIRST's Definitions say precisely what a team may claim: Started (foundation or at least 50% of the registration fee, plus agreement, an official event and support through the first season), Sustained (the team would likely not have continued without you) and Mentored (consistent, ongoing communication that the other team confirms).",
+    "tr": "FIRST'ün programlar sayfası 2026-2027 sezonu için şunları listeler: FIRST LEGO League (5–16 yaş, K-8. sınıflar), FIRST Tech Challenge (12–18 yaş, 7–12. sınıflar) ve FIRST Robotics Competition (14–18 yaş, 9–12. sınıflar). Yaşlar bölgeye göre değişebilir.\n\nSürüm notu: FIRST, 2026-2027'nin (BIOGLOW) son FIRST LEGO League sezonu olduğunu belirtiyor. Yeni FIRST K-8 programları 2027-2028 sezonundan itibaren planlanıyor: biri 5–7 yaş (anaokulu–2. sınıf), biri 8–14 yaş (3–8. sınıf) için; Aralık 2026'da isimleri henüz duyurulmamıştı.\n\nFIRST Impact Award (2027 sezonu) için FIRST'ün Tanımları bir takımın tam olarak neyi iddia edebileceğini söyler: Started (bir temel ya da kayıt ücretinin en az %50'si; ayrıca kabul, resmî bir etkinlik ve ilk sezon boyunca destek), Sustained (takım sizin olmadan büyük ihtimalle devam edemezdi) ve Mentored (diğer takımın doğruladığı düzenli ve süregelen iletişim)."
+  },
+  "usage": {
+    "en": "An FRC team agrees a weekly visit with a nearby middle school's K-8 team, keeps a log of the sessions, and asks the coach for a confirming letter at the end of the season.",
+    "tr": "Bir FRC takımı yakındaki bir ortaokulun K-8 takımıyla haftalık bir ziyaret saati belirler, oturumları kaydeder ve sezon sonunda koçtan doğrulayan bir mektup ister."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A team helps a primary school form a K-8 team: it finds a teacher-coach, trains the students, helps raise the registration fee, meets them every two weeks, and supports them at their first official event. With the new team's agreement and letter, this meets the Started definition (2027 season).",
+        "tr": "Bir takım bir ilkokulun K-8 takımı kurmasına yardım eder: Öğretmen-koç bulur, öğrencileri eğitir, kayıt ücretini toplamaya yardım eder, iki haftada bir buluşur ve ilk resmî etkinliklerinde onları destekler. Yeni takımın kabulü ve mektubuyla bu, Started tanımını (2027 sezonu) karşılar."
+      }
+    }
+  ],
+  "related": [
+    "outreach",
+    "first-impact-award",
+    "gracious-professionalism",
+    "impact-evidence"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/programs",
+      "title": "FIRST Programs (2026-2027 FIRST Season Program Options)",
+      "version": "2026-2027 season",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/fll",
+      "title": "FIRST LEGO League",
+      "version": "2026-2027 season (BIOGLOW, final season)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/programs/k-8",
+      "title": "FIRST K-8 Programs: 2027 and Beyond",
+      "version": "Planned for the 2027-2028 season",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/fia-definitions.pdf",
+      "title": "FIRST Impact Award Definitions",
+      "version": "Rev. Aug. 2026 (2027 season)",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

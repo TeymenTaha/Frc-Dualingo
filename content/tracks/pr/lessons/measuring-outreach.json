@@ -1,0 +1,420 @@
+{
+  "slug": "measuring-outreach",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/fia-definitions.pdf",
+      "title": "FIRST Impact Award Definitions",
+      "version": "Rev. Aug. 2026 (2027 season)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.pewresearch.org/writing-survey-questions/",
+      "title": "Writing Survey Questions (Pew Research Center)",
+      "version": "General survey practice",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/community-engagement-worksheet.pdf",
+      "title": "Community Engagement Worksheet",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "\"We reached 5,000 people\" says how **wide** your outreach was. It says nothing about how **deep** it went. Good **[[concept:outreach-metrics|outreach metrics]]** describe both:\n\n- **Breadth**: how many people observed or interacted with the team. For the Impact Award this is **Reach**, and FIRST's Definitions (2027 season) count only people who actually observed or interacted with the team.\n- **Depth**: how much time each person spent with you (sessions, contact hours), whether they came back, and what changed for them (what they can do, what they think about STEM).\n- **Lasting results**: what continued after you left, for example students who joined a team or a club that now runs on its own.\n\nSocial media has the same idea: **[[concept:engagement-metrics|engagement metrics]]** (people who interacted) say more than follower counts. All of these become **[[concept:impact-evidence|impact evidence]]** only when they are counted honestly and documented.\n\nThe breadth/depth split is general program-evaluation practice; the Reach rules come from FIRST.",
+        "tr": "\"5.000 kişiye ulaştık\" cümlesi outreach'inin ne kadar **geniş** olduğunu söyler. Ne kadar **derin** olduğu hakkında hiçbir şey söylemez. İyi **[[concept:outreach-metrics|outreach ölçütleri]]** ikisini de anlatır:\n\n- **Genişlik**: Takımı kaç kişinin gördüğü ya da takımla etkileşime girdiği. Impact Award için bu **Reach**'tir (erişim) ve FIRST'ün Tanımları (2027 sezonu) yalnızca takımı gerçekten gören ya da takımla etkileşime giren kişileri sayar.\n- **Derinlik**: Her kişinin sizinle ne kadar zaman geçirdiği (oturumlar, temas saatleri), geri gelip gelmediği ve onlar için neyin değiştiği (neyi yapabildikleri, STEM hakkında ne düşündükleri).\n- **Kalıcı sonuçlar**: Siz ayrıldıktan sonra devam eden şeyler; örneğin bir takıma katılan öğrenciler ya da artık kendi kendine yürüyen bir kulüp.\n\nSosyal medyada da aynı fikir geçerlidir: **[[concept:engagement-metrics|etkileşim ölçütleri]]** (etkileşime giren kişiler) takipçi sayısından fazlasını söyler. Bunların hepsi ancak dürüstçe sayıldığında ve belgelendiğinde **[[concept:impact-evidence|etki kanıtına]]** dönüşür.\n\nGenişlik/derinlik ayrımı genel program değerlendirme pratiğidir; Reach kuralları FIRST'ten gelir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "metric-types",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each number from your outreach log to what it tells you.",
+          "tr": "Outreach kaydındaki her sayıyı sana söylediği şeyle eşleştir."
+        },
+        "explanation": {
+          "en": "Visitors at the stand measure breadth (Reach). Hours per student measure depth. Before/after answers show change, and students who joined a team after the program show a lasting result. A strong impact story uses more than one kind.",
+          "tr": "Standdaki ziyaretçiler genişliği (Reach) ölçer. Öğrenci başına saat derinliği ölçer. Önce/sonra cevapları değişimi, programdan sonra bir takıma katılan öğrenciler de kalıcı bir sonucu gösterir. Güçlü bir etki hikâyesi birden fazla türü kullanır."
+        },
+        "hint": {
+          "en": "Ask: is it about how many, how long, what changed or what continued?",
+          "tr": "Sor: Bu ne kadar çok, ne kadar uzun, ne değişti ya da ne devam etti sorularından hangisiyle ilgili?"
+        },
+        "pairs": [
+          {
+            "id": "breadth",
+            "left": {
+              "en": "620 people visited our stand at the festival (organizer's count)",
+              "tr": "Festivalde standımızı 620 kişi ziyaret etti (organizatörün sayımı)"
+            },
+            "right": {
+              "en": "Breadth: how many people the team reached",
+              "tr": "Genişlik: Takımın kaç kişiye ulaştığı"
+            }
+          },
+          {
+            "id": "depth",
+            "left": {
+              "en": "Each club member spent 16 hours with us over 8 weeks",
+              "tr": "Her kulüp üyesi 8 hafta boyunca bizimle 16 saat geçirdi"
+            },
+            "right": {
+              "en": "Depth: how much time each person spent with the team",
+              "tr": "Derinlik: Her kişinin takımla ne kadar zaman geçirdiği"
+            }
+          },
+          {
+            "id": "change",
+            "left": {
+              "en": "The share of children choosing \"I could build a robot\" rose from the first to the last session",
+              "tr": "\"Ben de robot yapabilirim\" diyen çocukların oranı ilk oturumdan son oturuma arttı"
+            },
+            "right": {
+              "en": "Change: what is different for participants",
+              "tr": "Değişim: Katılımcılar için neyin farklı olduğu"
+            }
+          },
+          {
+            "id": "lasting",
+            "left": {
+              "en": "Six club members joined an FTC team the following season",
+              "tr": "Kulüp üyelerinden altısı bir sonraki sezon bir FTC takımına katıldı"
+            },
+            "right": {
+              "en": "Lasting result: what continued after the program",
+              "tr": "Kalıcı sonuç: Programdan sonra devam eden şey"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Before and after surveys**\n\nTo show change, ask the same short questions at the start and at the end of a workshop or club. Pew Research Center's guidance on writing survey questions (general survey practice) gives rules that apply to a four-question card for children too:\n\n- **Same wording both times**: to measure change, the question must be asked the same way, in a similar place in the survey.\n- **No loaded words**: emotionally loaded or biased words change the answers.\n- **One idea per question**: a question that asks about two things at once cannot be answered or interpreted clearly.\n- **Prefer a choice between statements** over \"agree / disagree\", which some people tend to agree with regardless.\n\nKeep it anonymous, and get the organizer's or school's approval before surveying children; follow your school's, team's and mentor's rules.",
+        "tr": "**Önce ve sonra anketleri**\n\nDeğişimi göstermek için bir atölyenin ya da kulübün başında ve sonunda aynı kısa soruları sor. Pew Research Center'ın anket sorusu yazma rehberi (genel anket pratiği), çocuklar için dört soruluk bir karta da uyan kurallar verir:\n\n- **İki seferde de aynı ifade**: Değişimi ölçmek için soru aynı şekilde ve anketin benzer bir yerinde sorulmalıdır.\n- **Yüklü kelime yok**: Duygusal olarak yüklü ya da taraflı kelimeler cevapları değiştirir.\n- **Soru başına tek fikir**: Aynı anda iki şeyi soran bir soru açıkça cevaplanamaz ve yorumlanamaz.\n- **İfadeler arasında seçimi tercih et**: Bazı insanlar \"katılıyorum / katılmıyorum\" sorularında ne olursa olsun katılmaya yatkındır.\n\nAnketi anonim tut ve çocuklara anket yapmadan önce organizatörün ya da okulun onayını al; okulunun, takımının ve mentorunun kurallarına uy."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "survey-check",
+        "type": "error-detection",
+        "prompt": {
+          "en": "Here is a draft before/after survey for a coding workshop. Select the three questions that break the survey rules from the lesson.",
+          "tr": "Bir kodlama atölyesi için önce/sonra anketi taslağı. Dersteki anket kurallarını çiğneyen üç soruyu seç."
+        },
+        "explanation": {
+          "en": "Line 5 uses loaded words (\"love\", \"amazing\") that push children toward a positive answer. Line 6 asks two things at once: a child who had fun but did not learn to code cannot answer it. Line 7 is leading and is worded differently from line 2, so the before and after answers cannot be compared. Lines 2, 3 and 8 are neutral, and line 8 repeats line 3 word for word, which is what makes a comparison possible.",
+          "tr": "5. satır çocukları olumlu cevaba iten yüklü kelimeler (\"sevmek\", \"muhteşem\") kullanıyor. 6. satır aynı anda iki şey soruyor: Eğlenen ama kodlamayı öğrenmeyen bir çocuk bunu cevaplayamaz. 7. satır yönlendirici ve 2. satırdan farklı ifade edilmiş; bu yüzden önceki ve sonraki cevaplar karşılaştırılamaz. 2, 3 ve 8. satırlar tarafsız; 8. satır 3. satırı kelimesi kelimesine tekrarlıyor ve karşılaştırmayı mümkün kılan da bu."
+        },
+        "hint": {
+          "en": "Compare the after questions with the before questions, word by word.",
+          "tr": "Sonraki soruları önceki sorularla kelime kelime karşılaştır."
+        },
+        "code": "BEFORE THE WORKSHOP / ATÖLYEDEN ÖNCE\nWould you like to join a robotics club? (yes / maybe / no) / Bir robotik kulübüne katılmak ister misin? (evet / belki / hayır)\nWhich is closer to you: \"I could build a robot\" or \"Robots are only for experts\"? / Hangisi sana daha yakın: \"Ben de robot yapabilirim\" mi, \"Robotlar sadece uzmanlar içindir\" mi?\nAFTER THE WORKSHOP / ATÖLYEDEN SONRA\nHow much did you love our amazing robot? / Muhteşem robotumuzu ne kadar sevdin?\nWas the workshop fun and did you learn to code? / Atölye eğlenceli miydi ve kodlamayı öğrendin mi?\nNow that you have seen how cool robots are, you want to join a club, right? / Robotların ne kadar havalı olduğunu gördüğüne göre bir kulübe katılmak istiyorsun, değil mi?\nWhich is closer to you: \"I could build a robot\" or \"Robots are only for experts\"? / Hangisi sana daha yakın: \"Ben de robot yapabilirim\" mi, \"Robotlar sadece uzmanlar içindir\" mi?",
+        "errorLines": [
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "percentage-points",
+        "type": "numeric",
+        "prompt": {
+          "en": "At the start of a four-week club, **24 of 40** children choose \"I could build a robot\". At the end, **34 of the same 40** children choose it. By how many **percentage points** did the share rise? (Illustrative data.)",
+          "tr": "Dört haftalık bir kulübün başında **40 çocuğun 24'ü** \"Ben de robot yapabilirim\" ifadesini seçiyor. Sonunda **aynı 40 çocuğun 34'ü** bunu seçiyor. Oran kaç **yüzde puan** arttı? (Örnek veri.)"
+        },
+        "explanation": {
+          "en": "Before: 24 / 40 = 60%. After: 34 / 40 = 85%. The difference is 85 − 60 = 25 percentage points. Saying \"a 42% increase\" (25 / 60) is also true as a relative change, but mixing the two up is a common way to make results sound bigger; say which one you mean and give the raw numbers.",
+          "tr": "Önce: 24 / 40 = %60. Sonra: 34 / 40 = %85. Fark 85 − 60 = 25 yüzde puandır. \"%42 artış\" (25 / 60) demek göreli değişim olarak doğrudur ama ikisini karıştırmak sonuçları büyük göstermenin yaygın bir yoludur; hangisini kastettiğini söyle ve ham sayıları da ver."
+        },
+        "hint": {
+          "en": "First turn both counts into percentages, then subtract.",
+          "tr": "Önce iki sayıyı da yüzdeye çevir, sonra çıkar."
+        },
+        "answer": 25,
+        "tolerance": 0.5,
+        "unit": {
+          "en": "percentage points",
+          "tr": "yüzde puan"
+        },
+        "commonMistakes": [
+          {
+            "value": 41.7,
+            "feedback": {
+              "en": "That is the relative increase (25 / 60). The question asks for the difference in percentage points: 85% − 60%.",
+              "tr": "Bu göreli artış (25 / 60). Soru yüzde puan farkını soruyor: %85 − %60."
+            }
+          },
+          {
+            "value": 10,
+            "feedback": {
+              "en": "10 is the difference in children (34 − 24), not in percentage points. Divide each count by 40 first.",
+              "tr": "10, çocuk sayısındaki fark (34 − 24); yüzde puan değil. Önce her sayıyı 40'a böl."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "respondent-share",
+        "type": "numeric",
+        "prompt": {
+          "en": "120 children attended your science-day workshop (organizer's count). 30 returned the feedback card, and 27 of those chose the most positive answer. A teammate wants to write \"90% of attendees loved it\". What percentage of all **attendees** do you actually know gave the most positive answer? (Illustrative data.)",
+          "tr": "Bilim günü atölyenize 120 çocuk katıldı (organizatörün sayımı). 30'u geri bildirim kartını doldurdu ve bunların 27'si en olumlu cevabı seçti. Bir takım arkadaşın \"Katılımcıların %90'ı çok sevdi\" yazmak istiyor. Tüm **katılımcıların** yüzde kaçının en olumlu cevabı verdiğini gerçekten biliyorsun? (Örnek veri.)"
+        },
+        "explanation": {
+          "en": "27 / 120 = 22.5%. The 90% (27 / 30) describes only the 30 who answered; the other 90 children did not answer, so you cannot assume they felt the same. An honest sentence is: \"27 of the 30 children who returned a card (25% of the 120 attendees) chose the most positive answer.\" FIRST's Definitions ask teams not to embellish numbers.",
+          "tr": "27 / 120 = %22,5. %90 (27 / 30) yalnızca cevap veren 30 kişiyi anlatır; diğer 90 çocuk cevap vermedi, yani onların da aynı şeyi hissettiğini varsayamazsın. Dürüst bir cümle şudur: \"Kartı dolduran 30 çocuğun 27'si (120 katılımcının %25'i kart doldurdu) en olumlu cevabı seçti.\" FIRST'ün Tanımları takımlardan sayıları abartmamalarını ister."
+        },
+        "hint": {
+          "en": "Divide by the number of attendees, not the number of cards.",
+          "tr": "Kart sayısına değil, katılımcı sayısına böl."
+        },
+        "answer": 22.5,
+        "tolerance": 0.5,
+        "unit": {
+          "en": "%",
+          "tr": "%"
+        },
+        "commonMistakes": [
+          {
+            "value": 90,
+            "feedback": {
+              "en": "90% is 27 out of the 30 who answered. You only know the answers of those 30, not of all 120 attendees.",
+              "tr": "%90, cevap veren 30 kişiden 27'si. Yalnızca o 30 kişinin cevabını biliyorsun, 120 katılımcının hepsini değil."
+            }
+          },
+          {
+            "value": 25,
+            "feedback": {
+              "en": "25% is the response rate (30 / 120): how many returned a card, not how many gave the most positive answer.",
+              "tr": "%25 yanıt oranı (30 / 120): Kaç kişinin kart doldurduğunu gösterir, kaç kişinin en olumlu cevabı verdiğini değil."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "best-claim",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which sentence is the strongest piece of impact evidence for an essay or a sponsor report? (Numbers are examples.)",
+          "tr": "Hangi cümle bir yazı ya da sponsor raporu için en güçlü etki kanıtıdır? (Sayılar örnektir.)"
+        },
+        "explanation": {
+          "en": "The strongest claim gives breadth and depth, says how the numbers were collected, and reports a measured change with its sample size. Judges and sponsors can check it and compare it. Big unexplained numbers or feelings cannot be checked.",
+          "tr": "En güçlü iddia hem genişliği hem derinliği verir, sayıların nasıl toplandığını söyler ve ölçülen değişimi örneklem büyüklüğüyle birlikte bildirir. Hakemler ve sponsorlar bunu kontrol edip karşılaştırabilir. Açıklanmamış büyük sayılar ya da duygular kontrol edilemez."
+        },
+        "hint": {
+          "en": "Which sentence could a judge verify?",
+          "tr": "Hangi cümleyi bir hakem doğrulayabilir?"
+        },
+        "options": [
+          {
+            "id": "measured",
+            "text": {
+              "en": "\"Over 8 weekly sessions, 25 students (school's attendance list) spent 16 hours each with us; the share choosing 'I could build a robot' rose from 60% to 85% (same 25 students, same question).\"",
+              "tr": "\"8 haftalık oturumda 25 öğrenci (okulun yoklama listesi) her biri bizimle 16 saat geçirdi; 'Ben de robot yapabilirim' diyenlerin oranı %60'tan %85'e çıktı (aynı 25 öğrenci, aynı soru).\""
+            }
+          },
+          {
+            "id": "big",
+            "text": {
+              "en": "\"Our outreach reached over 100,000 people this year.\"",
+              "tr": "\"Outreach çalışmalarımız bu yıl 100.000'den fazla kişiye ulaştı.\""
+            },
+            "feedback": {
+              "en": "A big number with no source or breakdown. FIRST's Definitions say documented breakdowns of Reach are far more compelling than a stated estimate.",
+              "tr": "Kaynağı ve dökümü olmayan büyük bir sayı. FIRST'ün Tanımları, belgelenmiş Reach dökümlerinin belirtilmiş bir tahminden çok daha ikna edici olduğunu söyler."
+            }
+          },
+          {
+            "id": "feeling",
+            "text": {
+              "en": "\"Everyone at our workshops was clearly inspired.\"",
+              "tr": "\"Atölyelerimizdeki herkesin ilham aldığı açıktı.\""
+            },
+            "feedback": {
+              "en": "A feeling, not a measurement. Who said so, how many, compared with what?",
+              "tr": "Bir ölçüm değil, bir his. Bunu kim söyledi, kaç kişi, neye göre?"
+            }
+          },
+          {
+            "id": "events",
+            "text": {
+              "en": "\"We did 40 outreach events.\"",
+              "tr": "\"40 outreach etkinliği yaptık.\""
+            },
+            "feedback": {
+              "en": "A count of activities, not of their effect: 40 events could have reached 40 or 4,000 people, for 5 minutes or for weeks.",
+              "tr": "Etkinliklerin etkisinin değil, sayısının ölçümü: 40 etkinlik 40 kişiye de 4.000 kişiye de, 5 dakikalığına da haftalarca da ulaşmış olabilir."
+            }
+          }
+        ],
+        "correct": [
+          "measured"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "club-count",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your team ran an 8-week coding club at a middle school. The same 25 students came every week. At the end of the season a teammate writes the outreach summary.",
+          "tr": "Takımınız bir ortaokulda 8 haftalık bir kodlama kulübü yürüttü. Her hafta aynı 25 öğrenci geldi. Sezon sonunda bir takım arkadaşın outreach özetini yazıyor."
+        },
+        "explanation": {
+          "en": "Reach counts people, so 25 students attending 8 times is 25 people reached, not 200; the 200 attendances are a depth measure and should be labelled as such. FIRST's Definitions ask teams not to embellish or exaggerate and to estimate on the low end when in doubt, and they note that documented breakdowns are far more compelling than estimates.",
+          "tr": "Reach kişileri sayar; 8 kez gelen 25 öğrenci 200 değil 25 kişiye ulaşmaktır; 200 katılım bir derinlik ölçüsüdür ve öyle etiketlenmelidir. FIRST'ün Tanımları takımlardan sayıları süslememelerini ya da abartmamalarını, emin olmadıklarında düşük tarafta tahmin etmelerini ister ve belgelenmiş dökümlerin tahminlerden çok daha ikna edici olduğunu belirtir."
+        },
+        "hint": {
+          "en": "Are you counting people or visits?",
+          "tr": "Kişileri mi sayıyorsun, ziyaretleri mi?"
+        },
+        "start": "count",
+        "nodes": [
+          {
+            "id": "count",
+            "text": {
+              "en": "The teammate's draft says: \"Coding club: Reached 200 students (25 students × 8 weeks).\" What do you change?",
+              "tr": "Takım arkadaşının taslağında şöyle yazıyor: \"Kodlama kulübü: 200 öğrenciye ulaştı (25 öğrenci × 8 hafta).\" Neyi değiştirirsin?"
+            },
+            "choices": [
+              {
+                "id": "keep",
+                "text": {
+                  "en": "Nothing; 200 is the total attendance",
+                  "tr": "Hiçbir şeyi; 200 toplam katılım"
+                },
+                "next": "double"
+              },
+              {
+                "id": "split",
+                "text": {
+                  "en": "Write \"Reached 25 students; 8 sessions, 200 student attendances, 2 hours each\"",
+                  "tr": "\"25 öğrenciye ulaştı; 8 oturum, 200 öğrenci katılımı, her biri 2 saat\" yaz"
+                },
+                "next": "proof"
+              }
+            ]
+          },
+          {
+            "id": "double",
+            "text": {
+              "en": "A judge reads \"Reached 200\" for a club the school says had 25 members. Counting the same students eight times inflates Reach, and once one number looks inflated, every other number in the essay is doubted too.",
+              "tr": "Bir hakem, okulun 25 üyesi olduğunu söylediği bir kulüp için \"200 kişiye ulaştı\" ifadesini okuyor. Aynı öğrencileri sekiz kez saymak Reach'i şişirir; bir sayı şişirilmiş görününce yazıdaki diğer bütün sayılar da şüpheli hâle gelir."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "proof",
+            "text": {
+              "en": "Good: breadth and depth are now separate. How do you back up the numbers?",
+              "tr": "Güzel: Genişlik ve derinlik artık ayrı. Sayıları nasıl desteklersin?"
+            },
+            "choices": [
+              {
+                "id": "letter",
+                "text": {
+                  "en": "Ask the teacher for a short letter confirming the dates, the 25 members and their attendance, and list it in the log with an ID",
+                  "tr": "Öğretmenden tarihleri, 25 üyeyi ve katılımlarını doğrulayan kısa bir mektup iste ve bunu kayıtlara bir numarayla ekle"
+                },
+                "next": "documented"
+              },
+              {
+                "id": "round-up",
+                "text": {
+                  "en": "Round up to 30 students to allow for visitors who might have come once",
+                  "tr": "Bir kez gelmiş olabilecek ziyaretçileri de hesaba katmak için 30 öğrenciye yuvarla"
+                },
+                "next": "rounded"
+              }
+            ]
+          },
+          {
+            "id": "rounded",
+            "text": {
+              "en": "Nobody counted those possible visitors, so the 5 extra students are a guess pushed upward. The Definitions say the opposite: when in doubt, estimate on the low end.",
+              "tr": "O olası ziyaretçileri kimse saymadı; yani fazladan 5 öğrenci yukarı itilmiş bir tahmin. Tanımlar tam tersini söyler: Emin olmadığında düşük tarafta tahmin et."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "documented",
+            "text": {
+              "en": "The summary now shows 25 students reached, 200 attendances and 16 hours per student, backed by the teacher's letter. The numbers are smaller than \"200 reached\", but every one of them can be checked, which is what makes them believable.",
+              "tr": "Özet artık öğretmenin mektubuyla desteklenen 25 ulaşılan öğrenci, 200 katılım ve öğrenci başına 16 saat gösteriyor. Sayılar \"200 kişiye ulaştı\"dan küçük ama her biri kontrol edilebilir; onları inandırıcı yapan da bu."
+            },
+            "outcome": "success"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "data-to-evidence",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the steps of turning a workshop into impact evidence in order.",
+          "tr": "Bir atölyeyi etki kanıtına dönüştürme adımlarını sıraya koy."
+        },
+        "explanation": {
+          "en": "Metrics and questions are chosen before the workshop, otherwise there is no baseline. The baseline survey comes before the activity, attendance is counted during it, the same questions are asked at the end, and only then can you calculate the change with its sample size. The claim is written from the numbers, and the proof is filed in the log.",
+          "tr": "Ölçütler ve sorular atölyeden önce seçilir; aksi hâlde başlangıç verisi olmaz. Başlangıç anketi etkinlikten önce yapılır, katılım etkinlik sırasında sayılır, sonunda aynı sorular sorulur ve ancak o zaman değişimi örneklem büyüklüğüyle hesaplayabilirsin. İddia sayılardan yazılır ve kanıt kayıtlara eklenir."
+        },
+        "hint": {
+          "en": "You cannot measure change without a starting point.",
+          "tr": "Bir başlangıç noktası olmadan değişimi ölçemezsin."
+        },
+        "items": [
+          {
+            "en": "Decide what to measure and write the survey questions",
+            "tr": "Neyi ölçeceğine karar ver ve anket sorularını yaz"
+          },
+          {
+            "en": "Run the short survey at the start",
+            "tr": "Kısa anketi başta uygula"
+          },
+          {
+            "en": "Run the workshop and count attendance",
+            "tr": "Atölyeyi yürüt ve katılımı say"
+          },
+          {
+            "en": "Ask the same questions, worded the same way, at the end",
+            "tr": "Sonunda aynı soruları aynı ifadelerle sor"
+          },
+          {
+            "en": "Calculate the change and note how many people answered",
+            "tr": "Değişimi hesapla ve kaç kişinin cevap verdiğini not et"
+          },
+          {
+            "en": "Write the claim with the numbers and their source",
+            "tr": "İddiayı sayılarla ve kaynaklarıyla birlikte yaz"
+          },
+          {
+            "en": "File the survey results and the organizer's confirmation in the log",
+            "tr": "Anket sonuçlarını ve organizatörün doğrulamasını kayıtlara ekle"
+          }
+        ]
+      }
+    }
+  ]
+}

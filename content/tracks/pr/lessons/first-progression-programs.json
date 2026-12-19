@@ -1,0 +1,371 @@
+{
+  "slug": "first-progression-programs",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/programs",
+      "title": "FIRST Programs (2026-2027 FIRST Season Program Options)",
+      "version": "2026-2027 season",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/fll",
+      "title": "FIRST LEGO League",
+      "version": "2026-2027 season (BIOGLOW, final season)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/programs/k-8",
+      "title": "FIRST K-8 Programs: 2027 and Beyond",
+      "version": "Planned for the 2027-2028 season",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/fia-definitions.pdf",
+      "title": "FIRST Impact Award Definitions",
+      "version": "Rev. Aug. 2026 (2027 season)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/resource/ypp/ypp-guide_safety-requirements-for-team-actvities.pdf",
+      "title": "FIRST Youth Protection Program Guide – Appendix C: Safety Requirements for Team Activities",
+      "version": "2026 Guide",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstinspires.org/start-a-team",
+      "title": "Start a Team – FIRST",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "One-off demos inspire for an afternoon. Lasting **[[concept:outreach|outreach]]** gives young people somewhere to go next, and FIRST is built as a **[[concept:first-program-progression|program progression]]**: younger students start in a K-8 program and can move on to FIRST Tech Challenge and FIRST Robotics Competition.\n\nFIRST's programs page lists these options for the **2026-2027 season** (ages may vary by region):\n\n- **FIRST LEGO League**: ages 5–16, grades K-8.\n- **FIRST Tech Challenge**: ages 12–18, grades 7–12.\n- **FIRST Robotics Competition**: ages 14–18, grades 9–12.\n\n**Version note**: FIRST states that the 2026-2027 season (BIOGLOW) is the **final season of FIRST LEGO League**. New FIRST K-8 programs are planned to launch with the **2027-2028 season**, with one experience for ages 5–7 (grades K-2) and one for ages 8–14 (grades 3–8). As of December 2026 FIRST says their names will be announced ahead of that season. Always check firstinspires.org before you plan a new K-8 team.",
+        "tr": "Tek seferlik gösteriler bir öğleden sonra boyunca ilham verir. Kalıcı **[[concept:outreach|outreach]]** ise gençlere bir sonraki adımda gidebilecekleri bir yer sunar; FIRST de bir **[[concept:first-program-progression|program basamakları]]** yapısı olarak kurulmuştur: Küçük öğrenciler bir K-8 programıyla başlar, sonra FIRST Tech Challenge'a ve FIRST Robotics Competition'a geçebilir.\n\nFIRST'ün programlar sayfası **2026-2027 sezonu** için şu seçenekleri listeler (yaşlar bölgeye göre değişebilir):\n\n- **FIRST LEGO League**: 5–16 yaş, K-8. sınıflar (anaokulu–8. sınıf).\n- **FIRST Tech Challenge**: 12–18 yaş, 7–12. sınıflar.\n- **FIRST Robotics Competition**: 14–18 yaş, 9–12. sınıflar.\n\n**Sürüm notu**: FIRST, 2026-2027 sezonunun (BIOGLOW) **FIRST LEGO League'in son sezonu** olduğunu belirtiyor. Yeni FIRST K-8 programlarının **2027-2028 sezonuyla** başlaması planlanıyor: biri 5–7 yaş (anaokulu–2. sınıf), biri 8–14 yaş (3–8. sınıf) için. Aralık 2026 itibarıyla FIRST, isimlerin o sezondan önce duyurulacağını söylüyor. Yeni bir K-8 takımı planlamadan önce her zaman firstinspires.org'u kontrol et."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "program-ages",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each FIRST program to its age and grade range as FIRST lists it.",
+          "tr": "Her FIRST programını FIRST'ün listelediği yaş ve sınıf aralığıyla eşleştir."
+        },
+        "explanation": {
+          "en": "From FIRST's programs page for the 2026-2027 season: FIRST LEGO League ages 5–16 (grades K-8), FIRST Tech Challenge ages 12–18 (grades 7–12), FIRST Robotics Competition ages 14–18 (grades 9–12). The new K-8 program for the youngest students is planned for 2027-2028, for ages 5–7 (grades K-2). Ages may vary by region.",
+          "tr": "FIRST'ün 2026-2027 sezonu programlar sayfasına göre: FIRST LEGO League 5–16 yaş (K-8. sınıflar), FIRST Tech Challenge 12–18 yaş (7–12. sınıflar), FIRST Robotics Competition 14–18 yaş (9–12. sınıflar). En küçük öğrenciler için yeni K-8 programı 2027-2028 için planlanıyor: 5–7 yaş (anaokulu–2. sınıf). Yaşlar bölgeye göre değişebilir."
+        },
+        "hint": {
+          "en": "FRC is the program for high school students.",
+          "tr": "FRC lise öğrencileri için olan programdır."
+        },
+        "pairs": [
+          {
+            "id": "fll",
+            "left": {
+              "en": "FIRST LEGO League (2026-2027)",
+              "tr": "FIRST LEGO League (2026-2027)"
+            },
+            "right": {
+              "en": "Ages 5–16, grades K-8",
+              "tr": "5–16 yaş, K-8. sınıflar"
+            }
+          },
+          {
+            "id": "ftc",
+            "left": {
+              "en": "FIRST Tech Challenge (2026-2027)",
+              "tr": "FIRST Tech Challenge (2026-2027)"
+            },
+            "right": {
+              "en": "Ages 12–18, grades 7–12",
+              "tr": "12–18 yaş, 7–12. sınıflar"
+            }
+          },
+          {
+            "id": "frc",
+            "left": {
+              "en": "FIRST Robotics Competition (2026-2027)",
+              "tr": "FIRST Robotics Competition (2026-2027)"
+            },
+            "right": {
+              "en": "Ages 14–18, grades 9–12",
+              "tr": "14–18 yaş, 9–12. sınıflar"
+            }
+          },
+          {
+            "id": "k8",
+            "left": {
+              "en": "Planned FIRST K-8 experience for the youngest students (from 2027-2028)",
+              "tr": "En küçük öğrenciler için planlanan FIRST K-8 deneyimi (2027-2028'den itibaren)"
+            },
+            "right": {
+              "en": "Ages 5–7, grades K-2",
+              "tr": "5–7 yaş, anaokulu–2. sınıf"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "fll-next-season",
+        "type": "true-false",
+        "prompt": {
+          "en": "A middle school asks your team for help starting a team for the 2027-2028 season. You can plan on registering it as a FIRST LEGO League team, just as in previous years.",
+          "tr": "Bir ortaokul, 2027-2028 sezonu için bir takım kurmak üzere takımınızdan yardım istiyor. Onu önceki yıllarda olduğu gibi bir FIRST LEGO League takımı olarak kaydetmeyi planlayabilirsiniz."
+        },
+        "explanation": {
+          "en": "False. FIRST says 2026-2027 is the final FIRST LEGO League season and that new FIRST K-8 programs launch with 2027-2028; for grades 3–8 the planned experience is for ages 8–14. Their names and details were not yet published in December 2026, so check firstinspires.org before you promise the school anything specific.",
+          "tr": "Yanlış. FIRST, 2026-2027'nin son FIRST LEGO League sezonu olduğunu ve yeni FIRST K-8 programlarının 2027-2028 ile başlayacağını söylüyor; 3–8. sınıflar için planlanan deneyim 8–14 yaş içindir. İsimleri ve ayrıntıları Aralık 2026'da henüz yayımlanmamıştı; okula belirli bir şey söz vermeden önce firstinspires.org'u kontrol et."
+        },
+        "hint": {
+          "en": "Read the version note in the lesson again.",
+          "tr": "Dersteki sürüm notunu yeniden oku."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Start, Sustain or Mentor: say what you really did (2027 season)**\n\nIn the Collecting Evidence lesson you used FIRST's Impact Award Definitions to turn activities into **[[concept:impact-evidence|impact evidence]]**. For lasting programs, three of them matter most:\n\n- **Started**: the team helped the new team form and gave it a foundation (or funded or sourced at least 50% of its registration fee), **and** the new team agrees, competes in an official FIRST event that season, and gets guidance through its first season. A foundation can mean organizing the team, training students or mentors, teaching fundraising basics, or helping recruit. Simply pointing a team to an online forum is not a foundation.\n- **Sustained**: the other team would likely not have continued to exist without your efforts, agrees that you sustained it, and competes in an official event.\n- **Mentored**: consistent, ongoing communication that helps with FIRST program issues, and the mentored team agrees. The Definitions give the example of a team regularly sending students to a nearby school to help its K-8 teams with robot design and presentations.\n\nThe Definitions also encourage teams to involve local FIRST support when starting new teams, and to collect a letter from each team as proof. For the **[[concept:first-impact-award|FIRST Impact Award]]**, accurate words matter more than big ones. And whatever the label, mentoring in the spirit of **[[concept:gracious-professionalism|Gracious Professionalism]]** means helping the younger team do and learn its own work, not doing it for them.",
+        "tr": "**Started, Sustained ya da Mentored: gerçekte ne yaptığını söyle (2027 sezonu)**\n\nKanıt Toplama dersinde etkinlikleri **[[concept:impact-evidence|etki kanıtına]]** dönüştürmek için FIRST'ün Impact Award Tanımlarını kullandın. Kalıcı programlar için en önemli üçü şunlar:\n\n- **Started** (kurdu): Takım, yeni takımın oluşmasına yardım etti ve ona bir temel sağladı (ya da kayıt ücretinin en az %50'sini karşıladı veya bunun için kaynak buldu), **ve** yeni takım bunu kabul ediyor, o sezon resmî bir FIRST etkinliğinde yarışıyor ve ilk sezonu boyunca rehberlik alıyor. Temel; takımı organize etmek, öğrencileri ya da mentorları eğitmek, bağış toplamanın temellerini öğretmek veya üye bulmaya yardım etmek olabilir. Bir takımı sadece bir çevrim içi foruma yönlendirmek temel sağlamak değildir.\n- **Sustained** (sürdürdü): Diğer takım sizin çabanız olmadan büyük ihtimalle var olmaya devam edemezdi, onu sürdürdüğünüzü kabul ediyor ve resmî bir etkinlikte yarışıyor.\n- **Mentored** (mentorluk yaptı): FIRST programıyla ilgili konularda yardımcı olan düzenli ve süregelen iletişim; mentorluk alan takım da bunu kabul ediyor. Tanımlar, yakındaki bir okula K-8 takımlarına robot tasarımı ve sunumlarda yardım etmek için düzenli olarak öğrenci gönderen bir takımı örnek verir.\n\nTanımlar ayrıca takımları yeni takım kurarken yerel FIRST desteğini sürece katmaya ve kanıt olarak her takımdan bir mektup almaya teşvik eder. **[[concept:first-impact-award|FIRST Impact Award]]** için doğru kelimeler büyük kelimelerden daha önemlidir. Adı ne olursa olsun, **[[concept:gracious-professionalism|Gracious Professionalism]]** ruhuyla mentorluk yapmak, küçük takımın işi kendisinin yapmasına ve öğrenmesine yardım etmek demektir; işi onların yerine yapmak değil."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "which-started",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Under the FIRST Impact Award Definitions (2027 season), which situation shows that your team **Started** a team?",
+          "tr": "FIRST Impact Award Tanımlarına (2027 sezonu) göre hangi durum takımınızın bir takımı **kurduğunu (Started)** gösterir?"
+        },
+        "explanation": {
+          "en": "Started needs a foundation (or at least 50% of the registration fee funded or sourced) plus all three: the new team agrees, competes in an official event that season, and is supported through its first season. Only the first option has all of these.",
+          "tr": "Started için bir temel (ya da kayıt ücretinin en az %50'sinin karşılanması veya kaynak bulunması) ve ayrıca üç şartın hepsi gerekir: Yeni takım kabul eder, o sezon resmî bir etkinlikte yarışır ve ilk sezonu boyunca desteklenir. Bunların hepsi yalnızca ilk seçenekte var."
+        },
+        "hint": {
+          "en": "Check every condition: foundation, agreement, official event, support through the first season.",
+          "tr": "Her şartı kontrol et: temel, kabul, resmî etkinlik, ilk sezon boyunca destek."
+        },
+        "options": [
+          {
+            "id": "full",
+            "text": {
+              "en": "You trained the new coach and students, helped them find a sponsor, met them every two weeks all season, they competed at an official event, and their coach wrote you a letter confirming it",
+              "tr": "Yeni koçu ve öğrencileri eğittiniz, sponsor bulmalarına yardım ettiniz, bütün sezon iki haftada bir buluştunuz, resmî bir etkinlikte yarıştılar ve koçları bunu doğrulayan bir mektup yazdı"
+            }
+          },
+          {
+            "id": "forum",
+            "text": {
+              "en": "You sent a school a link to an online FRC forum and they later formed a team",
+              "tr": "Bir okula çevrim içi bir FRC forumunun bağlantısını gönderdiniz ve daha sonra bir takım kurdular"
+            },
+            "feedback": {
+              "en": "The Definitions say that simply pointing a team to a forum is not providing a foundation.",
+              "tr": "Tanımlar, bir takımı sadece bir foruma yönlendirmenin temel sağlamak olmadığını söyler."
+            }
+          },
+          {
+            "id": "no-event",
+            "text": {
+              "en": "You helped a club form and trained them, but they decided not to register for any official event this season",
+              "tr": "Bir kulübün oluşmasına yardım edip onları eğittiniz ama bu sezon hiçbir resmî etkinliğe kaydolmamaya karar verdiler"
+            },
+            "feedback": {
+              "en": "The Started team must compete in an official FIRST event during the season.",
+              "tr": "Kurulan takımın sezon içinde resmî bir FIRST etkinliğinde yarışması gerekir."
+            }
+          },
+          {
+            "id": "donation",
+            "text": {
+              "en": "You gave a new team two spare motors at their first event",
+              "tr": "Yeni bir takıma ilk etkinliklerinde iki yedek motor verdiniz"
+            },
+            "feedback": {
+              "en": "Generous and in the spirit of Gracious Professionalism, but a part is not a foundation; the Definitions even list giving a robot part as an example that is not Mentoring.",
+              "tr": "Cömert ve Gracious Professionalism ruhuna uygun ama bir parça temel değildir; Tanımlar robot parçası vermeyi Mentoring sayılmayan bir örnek olarak bile listeler."
+            }
+          }
+        ],
+        "correct": [
+          "full"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "start-steps",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the steps of helping a school start a new K-8 team in order.",
+          "tr": "Bir okulun yeni bir K-8 takımı kurmasına yardım etme adımlarını sıraya koy."
+        },
+        "explanation": {
+          "en": "First agree with the school and involve local FIRST support, as the Definitions encourage. A coach and students are needed before training makes sense; training and fundraising help build the foundation; the team then competes at an official event with your support through the season, and a letter from the new team documents it.",
+          "tr": "Önce okulla anlaş ve Tanımların teşvik ettiği gibi yerel FIRST desteğini sürece kat. Eğitimin anlamlı olması için önce bir koç ve öğrenciler gerekir; eğitim ve bağış toplama temeli kurar; ardından takım sezon boyunca sizin desteğinizle resmî bir etkinlikte yarışır ve yeni takımdan gelen bir mektup bunu belgeler."
+        },
+        "hint": {
+          "en": "Who must exist before anyone can be trained?",
+          "tr": "Birinin eğitilebilmesi için önce kimin var olması gerekir?"
+        },
+        "items": [
+          {
+            "en": "Meet the school and contact your local FIRST support partner",
+            "tr": "Okulla görüş ve yerel FIRST destek ortağınla iletişime geç"
+          },
+          {
+            "en": "Help the school find an adult coach and recruit students",
+            "tr": "Okulun yetişkin bir koç bulmasına ve öğrenci toplamasına yardım et"
+          },
+          {
+            "en": "Train the coach and students and teach fundraising basics",
+            "tr": "Koçu ve öğrencileri eğit, bağış toplamanın temellerini öğret"
+          },
+          {
+            "en": "Meet regularly through their first season",
+            "tr": "İlk sezonları boyunca düzenli olarak buluş"
+          },
+          {
+            "en": "Support them at their first official FIRST event",
+            "tr": "İlk resmî FIRST etkinliklerinde onları destekle"
+          },
+          {
+            "en": "Ask the new team for a letter confirming your role",
+            "tr": "Yeni takımdan rolünüzü doğrulayan bir mektup iste"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "mentoring-visits",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your FRC team has agreed to mentor a middle school K-8 team this season. Their teacher is the coach; your students will visit after school.",
+          "tr": "FRC takımınız bu sezon bir ortaokulun K-8 takımına mentorluk yapmayı kabul etti. Öğretmenleri koç; sizin öğrencileriniz okul sonrası ziyarete gidecek."
+        },
+        "explanation": {
+          "en": "Good mentoring is consistent (which is also what the Mentored definition requires) and leaves the work and the learning with the younger team. The YPP Guide (Appendix C, 2026) asks that interactions with youth be appropriate, observable and interruptible, and that non-members join team activities only with the lead coach's approval and appropriate supervision; visits organized with the coach in a supervised classroom meet that.",
+          "tr": "İyi mentorluk düzenlidir (Mentored tanımının istediği de budur) ve işi ve öğrenmeyi küçük takımda bırakır. YPP Guide (Ek C, 2026), gençlerle etkileşimlerin uygun, gözlemlenebilir ve kesintiye uğratılabilir olmasını ve takım üyesi olmayanların takım etkinliklerine yalnızca baş koçun onayı ve uygun gözetimle katılmasını ister; koçla planlanan, gözetimli bir sınıftaki ziyaretler bunu karşılar."
+        },
+        "hint": {
+          "en": "Think about who is learning, and who is supervising.",
+          "tr": "Kimin öğrendiğini ve kimin gözettiğini düşün."
+        },
+        "start": "plan",
+        "nodes": [
+          {
+            "id": "plan",
+            "text": {
+              "en": "How do you organize the visits?",
+              "tr": "Ziyaretleri nasıl düzenlersin?"
+            },
+            "choices": [
+              {
+                "id": "schedule",
+                "text": {
+                  "en": "Agree a fixed weekly slot with the coach, in their classroom, with the coach and one of your mentors present",
+                  "tr": "Koçla sınıflarında, koç ve sizin mentorlarınızdan biri hazır bulunarak sabit bir haftalık saat belirle"
+                },
+                "next": "visiting"
+              },
+              {
+                "id": "dm",
+                "text": {
+                  "en": "Your students message the children directly on social media and drop by whenever they have time",
+                  "tr": "Öğrencileriniz çocuklara doğrudan sosyal medyadan mesaj atsın ve vakit buldukça uğrasın"
+                },
+                "next": "unsafe"
+              }
+            ]
+          },
+          {
+            "id": "unsafe",
+            "text": {
+              "en": "The coach stops the arrangement: visits are unannounced, communication with the children bypasses the coach and parents, and help arrives irregularly. This conflicts with the YPP guidance on observable interactions and approval by the lead coach, and irregular help would not meet the Mentored definition anyway.",
+              "tr": "Koç düzenlemeyi durduruyor: Ziyaretler habersiz, çocuklarla iletişim koçu ve velileri atlıyor, yardım düzensiz geliyor. Bu, gözlemlenebilir etkileşimler ve baş koç onayı hakkındaki YPP rehberiyle çelişir; düzensiz yardım zaten Mentored tanımını da karşılamaz."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "visiting",
+            "text": {
+              "en": "Two weeks before their event, the children's robot keeps failing its mission. One of your members offers to rebuild it over the weekend. What do you do?",
+              "tr": "Etkinliklerinden iki hafta önce çocukların robotu görevinde sürekli başarısız oluyor. Üyelerinizden biri hafta sonu robotu baştan yapmayı teklif ediyor. Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "rebuild",
+                "text": {
+                  "en": "Accept: a working robot will make the children happy",
+                  "tr": "Kabul et: Çalışan bir robot çocukları mutlu eder"
+                },
+                "next": "rebuilt"
+              },
+              {
+                "id": "guide",
+                "text": {
+                  "en": "Ask the children questions that help them find the problem, and let them make the fix",
+                  "tr": "Çocuklara sorunu bulmalarına yardım edecek sorular sor ve düzeltmeyi onlar yapsın"
+                },
+                "next": "learned"
+              }
+            ]
+          },
+          {
+            "id": "rebuilt",
+            "text": {
+              "en": "The robot works, but the children cannot explain it to the judges and the coach is uncomfortable. FIRST describes Gracious Professionalism as valuing others and respecting individuals; taking over their project takes away what they came to learn.",
+              "tr": "Robot çalışıyor ama çocuklar onu hakemlere anlatamıyor ve koç bu durumdan rahatsız. FIRST, Gracious Professionalism'i başkalarına değer vermek ve bireylere saygı duymak olarak tanımlar; projelerini devralmak, öğrenmeye geldikleri şeyi ellerinden alır."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "learned",
+            "text": {
+              "en": "It takes two sessions, but the children find a loose attachment themselves and proudly explain it at their event. At the end of the season the coach writes a letter confirming your weekly mentoring, which is the documentation the Definitions encourage.",
+              "tr": "İki oturum sürüyor ama çocuklar gevşek bir parçayı kendileri buluyor ve etkinliklerinde gururla anlatıyorlar. Sezon sonunda koç, haftalık mentorluğunuzu doğrulayan bir mektup yazıyor; bu da Tanımların teşvik ettiği belgedir."
+            },
+            "outcome": "success"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "essay-claims",
+        "type": "error-detection",
+        "prompt": {
+          "en": "These lines come from a draft Impact Award essay (2027 season). Select the two claims that use FIRST's Definitions incorrectly.",
+          "tr": "Bu satırlar bir Impact Award yazısı taslağından (2027 sezonu). FIRST'ün Tanımlarını yanlış kullanan iki iddiayı seç."
+        },
+        "explanation": {
+          "en": "Line 2 is Published Resources, not Mentoring: the Definitions created that category exactly because published resources lack the consistent communication of Mentoring, and they ask teams to report how much the resources are used. Line 4 is Supported, not Hosted: volunteering for the whole event, even with many members, does not give the team primary accountability. The other claims match their definitions, assuming the documentation exists.",
+          "tr": "2. satır Mentoring değil Published Resources'tır: Tanımlar bu kategoriyi tam da yayımlanan kaynaklarda Mentoring'in düzenli iletişimi olmadığı için oluşturmuştur ve takımlardan kaynakların ne kadar kullanıldığını belirtmelerini ister. 4. satır Hosted değil Supported'dır: Çok üyeyle bile olsa bütün etkinlik boyunca gönüllü çalışmak takıma birincil sorumluluk vermez. Diğer iddialar, belgeleri olduğu varsayılırsa tanımlarına uyuyor."
+        },
+        "hint": {
+          "en": "Which claims describe one-way help or someone else's event?",
+          "tr": "Hangi iddialar tek yönlü yardımı ya da başkasının etkinliğini anlatıyor?"
+        },
+        "code": "We Started two K-8 teams, supported them all season; both competed and wrote us letters. / İki K-8 takımı kurduk (Started), bütün sezon destekledik; ikisi de yarıştı ve bize mektup yazdı.\nWe Mentored 40 teams by publishing our CAD tutorials online. / CAD eğitimlerimizi internette yayımlayarak 40 takıma mentorluk yaptık (Mentored).\nWe Mentored an FTC team through weekly video calls all season; they confirmed it. / Bir FTC takımına bütün sezon haftalık görüntülü görüşmelerle mentorluk yaptık (Mentored); bunu doğruladılar.\nWe Hosted the regional K-8 event because 15 of our members volunteered all day. / Üyelerimizden 15'i bütün gün gönüllü çalıştığı için bölgesel K-8 etkinliğine ev sahipliği yaptık (Hosted).\nWe Sustained a local team that would have folded without our funding; they agree and competed. / Finansmanımız olmadan dağılacak yerel bir takımı sürdürdük (Sustained); kabul ediyorlar ve yarıştılar.",
+        "errorLines": [
+          2,
+          4
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,907 @@
+{
+  "slug": "robot-demo-safety",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf",
+      "title": "FIRST Robotics Competition and FIRST Tech Challenge Safety Manual",
+      "version": "Rev. Sep. 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station.html",
+      "title": "FRC Driver Station Powered by NI LabVIEW (WPILib docs)",
+      "version": "WPILib docs, stable (2026 season)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://wpilib.org/blog/the-2027-first-driver-station",
+      "title": "The 2027 FIRST Driver Station (WPILib blog)",
+      "version": "April 24, 2026; 2027 season, Systemcore",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/community-blog/2016-rogue-robots",
+      "title": "Rogue Robots (FIRST Robotics Competition blog)",
+      "version": "March 10, 2016",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/resource/ypp/ypp-guide_safety-requirements-for-team-actvities.pdf",
+      "title": "FIRST Youth Protection Program Guide – Appendix C: Safety Requirements for Team Activities",
+      "version": "2026 Guide",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A demo puts a heavy, fast machine next to people who have never seen one, often children. **[[concept:robot-demo-safety|Robot demo safety]]** is planned like any other part of the event.\n\nThe FIRST Robotics Competition and FIRST Tech Challenge **Safety Manual** (Rev. Sep. 2026) applies to anyone involved with FIRST, including spectators. It has no separate chapter for demos, but its rules for workshops, practice fields and transport carry straight over:\n\n- \"Participants must be behind shielding or in a marked-off safety area when robots are actively operating.\" (section 6.1)\n- Keep enough open space between humans and robots, also for people walking past who may not notice the robot moving (section 7.4).\n- When you enable a robot, keep safe space for any mechanism to move unexpectedly to its full extent (section 5.1).\n- Everyone near a robot that is running must wear rated safety glasses (section 4.1.2).\n\nFIRST's Youth Protection Program Guide (Appendix C, 2026) adds that teams must follow the applicable FIRST safety manuals, that qualified adults oversee the use of robots, and that team activities should be supervised by at least two Youth Protection cleared adults.",
+        "tr": "Bir gösteri, ağır ve hızlı bir makineyi onu hiç görmemiş insanların, çoğu zaman çocukların yanına getirir. **[[concept:robot-demo-safety|Robot gösterisi güvenliği]]** etkinliğin diğer parçaları gibi planlanır.\n\nFIRST Robotics Competition ve FIRST Tech Challenge **Safety Manual** (Rev. Sep. 2026), seyirciler dâhil FIRST'le ilgili herkes için geçerlidir. Gösteriler için ayrı bir bölümü yok ama atölye, antrenman sahası ve taşıma kuralları doğrudan gösterilere de uyar:\n\n- Robotlar aktif olarak çalışırken katılımcılar bir koruyucunun arkasında ya da işaretlenmiş bir güvenlik alanının dışında olmalıdır (bölüm 6.1).\n- İnsanlarla robotlar arasında yeterli açık alan bırak; robotun hareket ettiğini fark etmeyebilecek, yanından geçen kişiler için de (bölüm 7.4).\n- Robotu etkinleştirdiğinde, herhangi bir mekanizmanın beklenmedik şekilde tam açıklığına kadar hareket edebileceği güvenli bir alan bırak (bölüm 5.1).\n- Çalışan bir robotun yakınındaki herkes standartlara uygun koruyucu gözlük takmalıdır (bölüm 4.1.2).\n\nFIRST Youth Protection Program Guide (Ek C, 2026), takımların ilgili FIRST güvenlik kılavuzlarına uyması, robot kullanımını yetkin yetişkinlerin denetlemesi ve takım etkinliklerinin en az iki Youth Protection onaylı yetişkin tarafından gözetilmesi gerektiğini ekler."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "demo-layout",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "You have a school sports hall for a demo. Which setup follows the Safety Manual's principles best?",
+          "tr": "Gösteri için bir okul spor salonunuz var. Hangi düzen Safety Manual'ın ilkelerine en iyi uyar?"
+        },
+        "explanation": {
+          "en": "The Safety Manual asks for people to be behind shielding or outside a marked-off area while a robot operates, with enough open space around it. A barrier with the audience outside and room for mechanisms to move fully does exactly that.",
+          "tr": "Safety Manual, robot çalışırken insanların bir koruyucunun arkasında ya da işaretli bir alanın dışında olmasını ve robotun çevresinde yeterli açık alan bırakılmasını ister. Seyircinin dışarıda kaldığı ve mekanizmaların tam hareket edebileceği kadar yer bırakan bir bariyer tam olarak bunu yapar."
+        },
+        "hint": {
+          "en": "Where are the visitors while the robot is enabled?",
+          "tr": "Robot etkinken ziyaretçiler nerede?"
+        },
+        "options": [
+          {
+            "id": "barrier",
+            "text": {
+              "en": "A drive area marked off with a barrier, the audience outside it, and enough space inside for the arm to swing fully out",
+              "tr": "Bariyerle ayrılmış bir sürüş alanı, seyirci dışarıda ve içeride kolun tamamen açılabileceği kadar yer"
+            }
+          },
+          {
+            "id": "circle",
+            "text": {
+              "en": "Children stand in a circle around the robot so everyone has a close view",
+              "tr": "Herkes yakından görsün diye çocuklar robotun etrafında halka olur"
+            },
+            "feedback": {
+              "en": "A circle of people is the opposite of a marked-off area: anyone in the circle is inside the robot's reach.",
+              "tr": "İnsanlardan oluşan bir halka işaretli bir alanın tam tersidir: Halkadaki herkes robotun erişimindedir."
+            }
+          },
+          {
+            "id": "tape-only",
+            "text": {
+              "en": "A line of tape on the floor, with the robot driving right up to it at full speed",
+              "tr": "Yerde bir bant çizgisi; robot tam hızla çizgiye kadar sürülüyor"
+            },
+            "feedback": {
+              "en": "Marking helps, but driving up to the line leaves no open space if the robot or a mechanism goes further than planned.",
+              "tr": "İşaretleme yardımcı olur ama çizgiye kadar sürmek, robot ya da bir mekanizma planlanandan fazla giderse hiç açık alan bırakmaz."
+            }
+          },
+          {
+            "id": "auto",
+            "text": {
+              "en": "Run the competition autonomous routine in the middle of the audience to show what the robot can do",
+              "tr": "Robotun neler yapabildiğini göstermek için yarışma otonom rutinini seyircinin ortasında çalıştır"
+            },
+            "feedback": {
+              "en": "FIRST's \"Rogue Robots\" post describes an autonomous robot that broke through a field border into a crowd. An autonomous routine does not react to people.",
+              "tr": "FIRST'ün \"Rogue Robots\" yazısı, saha sınırını aşıp kalabalığa giren otonom bir robotu anlatır. Otonom rutin insanlara tepki vermez."
+            }
+          }
+        ],
+        "correct": [
+          "barrier"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Everyone can stop the robot**\n\nKnow exactly how your Driver Station disables and emergency-stops the robot, because this depends on the control system:\n\n- **roboRIO robots with the FRC Driver Station (2026 season and earlier)**: **Enter** disables the robot and the **space bar** is an emergency stop (E-Stop). The space bar works even when the Driver Station window does not have focus. After an E-Stop the roboRIO must be rebooted before the robot can be enabled again (WPILib docs).\n- **Systemcore robots with the new FIRST Driver Station (required for the 2027 FRC season)**: WPILib's blog (April 2026) says E-Stop keyboard handling works even while the app is in the background, and that holding Escape and I for one second resets the E-Stop. Check the current WPILib documentation for the exact keys before your demo.\n\nFIRST's \"Rogue Robots\" blog post (2016) tells teams to label the E-Stop key, make sure everyone on the team knows it, and that **everyone has permission to disable the robot**.\n\nUseful habits (general practice, agree them with your mentor): one trained driver, one spotter whose only job is to watch the barrier, slow driving, and no autonomous routines near people. If visitors try driving, decide beforehand under which conditions, and keep a team member at the Driver Station ready to disable.",
+        "tr": "**Robotu herkes durdurabilir**\n\nDriver Station'ının robotu nasıl devre dışı bıraktığını ve acil durdurduğunu tam olarak bil; çünkü bu, kontrol sistemine bağlıdır:\n\n- **FRC Driver Station kullanan roboRIO'lu robotlar (2026 sezonu ve öncesi)**: **Enter** robotu devre dışı bırakır, **boşluk tuşu** ise acil durdurmadır (E-Stop). Boşluk tuşu, Driver Station penceresi odakta olmasa bile çalışır. E-Stop'tan sonra robotun yeniden etkinleştirilebilmesi için roboRIO'nun yeniden başlatılması gerekir (WPILib belgeleri).\n- **Yeni FIRST Driver Station kullanan Systemcore'lu robotlar (2027 FRC sezonunda zorunlu)**: WPILib blogu (Nisan 2026), E-Stop klavye işlemenin uygulama arka plandayken bile çalıştığını ve Escape ile I tuşlarını bir saniye basılı tutmanın E-Stop'u sıfırladığını söyler. Gösteriden önce tam tuşları güncel WPILib belgelerinden kontrol et.\n\nFIRST'ün \"Rogue Robots\" blog yazısı (2016), takımlara E-Stop tuşunu etiketlemelerini, takımdaki herkesin bunu bildiğinden emin olmalarını ve **herkesin robotu devre dışı bırakma izni olduğunu** söyler.\n\nİşe yarayan alışkanlıklar (genel pratik; mentorunla birlikte karar verin): bir eğitimli sürücü, tek işi bariyeri izlemek olan bir gözcü, yavaş sürüş ve insanların yakınında otonom rutin yok. Ziyaretçiler de sürecekse hangi koşullarda süreceklerine önceden karar verin ve Driver Station başında robotu devre dışı bırakmaya hazır bir takım üyesi bulundurun."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "stop-actions",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each action to what it does. (Keys: roboRIO robots with the FRC Driver Station, 2026 season.)",
+          "tr": "Her işlemi yaptığı şeyle eşleştir. (Tuşlar: FRC Driver Station kullanan roboRIO'lu robotlar, 2026 sezonu.)"
+        },
+        "explanation": {
+          "en": "On the 2026 FRC Driver Station, Enter disables the robot and the space bar is an E-Stop that needs a roboRIO reboot before enabling again (WPILib docs). The Safety Manual's FIRST Best Practice for working on an FRC robot is to open the main breaker and unplug the battery, and to vent all compressed air before touching a pneumatic system.",
+          "tr": "2026 FRC Driver Station'da Enter robotu devre dışı bırakır, boşluk tuşu ise yeniden etkinleştirmeden önce roboRIO'nun yeniden başlatılmasını gerektiren bir E-Stop'tur (WPILib belgeleri). Safety Manual'ın FRC robotunda çalışmak için FIRST Best Practice'i ana sigortayı açmak ve bataryayı çıkarmaktır; pnömatik sisteme dokunmadan önce de tüm basınçlı hava boşaltılır."
+        },
+        "hint": {
+          "en": "One of them needs a reboot afterwards.",
+          "tr": "Biri sonrasında yeniden başlatma gerektirir."
+        },
+        "pairs": [
+          {
+            "id": "enter",
+            "left": {
+              "en": "Pressing Enter in the Driver Station",
+              "tr": "Driver Station'da Enter'a basmak"
+            },
+            "right": {
+              "en": "Disables the robot",
+              "tr": "Robotu devre dışı bırakır"
+            }
+          },
+          {
+            "id": "space",
+            "left": {
+              "en": "Pressing the space bar in the Driver Station",
+              "tr": "Driver Station'da boşluk tuşuna basmak"
+            },
+            "right": {
+              "en": "Emergency stop; the roboRIO must be rebooted before enabling again",
+              "tr": "Acil durdurma; yeniden etkinleştirmeden önce roboRIO yeniden başlatılmalı"
+            }
+          },
+          {
+            "id": "breaker",
+            "left": {
+              "en": "Opening the main breaker and unplugging the battery",
+              "tr": "Ana sigortayı açmak ve bataryayı çıkarmak"
+            },
+            "right": {
+              "en": "De-energizes the robot before anyone works on it",
+              "tr": "Biri robotta çalışmadan önce robotun enerjisini keser"
+            }
+          },
+          {
+            "id": "vent",
+            "left": {
+              "en": "Opening the main vent valve until all gauges read zero",
+              "tr": "Tüm göstergeler sıfırı gösterene kadar ana tahliye vanasını açmak"
+            },
+            "right": {
+              "en": "Releases stored air pressure",
+              "tr": "Depolanmış hava basıncını boşaltır"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "estop-focus",
+        "type": "true-false",
+        "prompt": {
+          "en": "On the 2026 FRC Driver Station, the space bar E-Stop only works when the Driver Station window is the active window, so the spotter must click on it first.",
+          "tr": "2026 FRC Driver Station'da boşluk tuşuyla E-Stop yalnızca Driver Station penceresi etkin pencereyken çalışır; bu yüzden gözcü önce pencereye tıklamalıdır."
+        },
+        "explanation": {
+          "en": "False. The WPILib docs note that the space bar E-Stops the robot whether or not the Driver Station window has focus, so nobody should waste time clicking first. (The 2027 FIRST Driver Station also handles E-Stop while the app is in the background, according to WPILib's blog.)",
+          "tr": "Yanlış. WPILib belgeleri, Driver Station penceresi odakta olsun ya da olmasın boşluk tuşunun robotu E-Stop ile durdurduğunu belirtir; yani kimse önce tıklayarak zaman kaybetmemeli. (WPILib bloguna göre 2027 FIRST Driver Station da uygulama arka plandayken E-Stop'u işler.)"
+        },
+        "hint": {
+          "en": "An emergency stop that needed an extra click would not be much of an emergency stop.",
+          "tr": "Ekstra bir tıklama gerektiren acil durdurma pek acil sayılmazdı."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Batteries and the space around the demo**\n\nThe Safety Manual (section 3.5) reminds teams that FRC batteries contain acid. For a demo that means:\n\n- Never carry or transport a battery by its power leads.\n- Cover all exposed battery terminals and connections with insulating material such as electrical tape or tubing; the manual calls this a requirement, because metal touching both terminals can cause a short and the battery could explode.\n- Do not use a visibly damaged battery; a dropped battery may be cracked without it showing.\n- Put the charger where air can circulate freely around it; chargers can fail without ventilation.\n\nPlan for people, too. At FIRST events, children 12 and under in the pits must always have a person 18 or older with them (section 7.3.2); a similar rule for your demo area is easy to explain to families. The YPP Guide asks teams to be prepared for emergencies with a well-stocked first-aid kit and emergency procedures.",
+        "tr": "**Bataryalar ve gösterinin çevresi**\n\nSafety Manual (bölüm 3.5), FRC bataryalarının asit içerdiğini hatırlatır. Bir gösteri için bunun anlamı:\n\n- Bataryayı asla güç kablolarından tutarak taşıma.\n- Açıktaki tüm batarya kutup uçlarını ve bağlantılarını elektrik bandı ya da makaron gibi yalıtkan bir malzemeyle kapat; kılavuz bunu zorunlu tutar, çünkü iki ucuna birden değen bir metal kısa devreye yol açabilir ve batarya patlayabilir.\n- Gözle görülür hasarı olan bataryayı kullanma; düşmüş bir batarya dışarıdan görünmeden çatlamış olabilir.\n- Şarj cihazını çevresinde havanın serbestçe dolaşabileceği bir yere koy; havalandırma olmazsa şarj cihazları arızalanabilir.\n\nİnsanlar için de plan yap. FIRST etkinliklerinde pit alanındaki 12 yaş ve altı çocukların yanında her zaman 18 yaş veya üstü biri bulunmalıdır (bölüm 7.3.2); gösteri alanın için benzer bir kuralı ailelere anlatmak kolaydır. YPP Guide da takımlardan iyi donatılmış bir ilk yardım çantası ve acil durum prosedürleriyle hazırlıklı olmalarını ister."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "floor-plan",
+        "type": "hotspot",
+        "prompt": {
+          "en": "Select every spot on this demo floor plan that breaks a Safety Manual rule.",
+          "tr": "Bu gösteri yerleşim planında Safety Manual kuralına aykırı olan her noktayı seç."
+        },
+        "explanation": {
+          "en": "Three spots are unsafe: the aisle leads through an opening straight into the drive area, so people walking past end up inside the marked-off area; the battery on the visitor table has bare terminals, which the Safety Manual requires to be insulated; and the charger is in a closed box, but chargers need free air circulation. The driver station, taped spare batteries, first-aid kit and seated audience are all as they should be.",
+          "tr": "Üç nokta güvensiz: Koridor bir açıklıktan doğrudan sürüş alanına giriyor, yani yanından geçen insanlar işaretli alanın içine düşüyor; ziyaretçi masasındaki bataryanın uçları açıkta, oysa Safety Manual bunların yalıtılmasını zorunlu tutar; şarj cihazı kapalı bir kutuda, oysa şarj cihazlarının çevresinde hava serbestçe dolaşmalı. Sürücü istasyonu, bantlı yedek bataryalar, ilk yardım çantası ve oturan seyirciler olması gerektiği gibi."
+        },
+        "hint": {
+          "en": "There are three. Think about walking routes, metal touching terminals and heat.",
+          "tr": "Üç tane var. Yürüme yollarını, uçlara değen metali ve ısıyı düşün."
+        },
+        "diagram": {
+          "width": 600,
+          "height": 380,
+          "description": {
+            "en": "Floor plan of a robot demo. A dashed barrier surrounds the drive area with the robot. The bottom edge of the barrier has an opening where a walking aisle leads in. Outside the barrier: a charger in a closed box, the driver station with a labeled E-Stop key, a visitor table with a battery whose terminals are bare, a cart of spare batteries with taped terminals, a first-aid kit, and two groups of audience seats.",
+            "tr": "Bir robot gösterisinin yerleşim planı. Kesik çizgili bir bariyer, robotun bulunduğu sürüş alanını çevreliyor. Bariyerin alt kenarında bir yürüme koridorunun girdiği bir açıklık var. Bariyerin dışında: kapalı bir kutunun içinde şarj cihazı, E-Stop tuşu etiketli sürücü istasyonu, uçları açıkta bir bataryanın durduğu ziyaretçi masası, uçları bantlı yedek bataryaların olduğu bir araba, bir ilk yardım çantası ve iki grup seyirci yeri."
+          },
+          "elements": [
+            {
+              "kind": "text",
+              "x": 350,
+              "y": 22,
+              "text": {
+                "en": "Demo floor plan",
+                "tr": "Gösteri yerleşim planı"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "tone": "muted",
+              "bold": true
+            },
+            {
+              "kind": "line",
+              "x1": 180,
+              "y1": 50,
+              "x2": 520,
+              "y2": 50,
+              "tone": "warning",
+              "width": 3,
+              "dashed": true
+            },
+            {
+              "kind": "line",
+              "x1": 180,
+              "y1": 50,
+              "x2": 180,
+              "y2": 250,
+              "tone": "warning",
+              "width": 3,
+              "dashed": true
+            },
+            {
+              "kind": "line",
+              "x1": 520,
+              "y1": 50,
+              "x2": 520,
+              "y2": 250,
+              "tone": "warning",
+              "width": 3,
+              "dashed": true
+            },
+            {
+              "kind": "line",
+              "x1": 180,
+              "y1": 250,
+              "x2": 320,
+              "y2": 250,
+              "tone": "warning",
+              "width": 3,
+              "dashed": true
+            },
+            {
+              "kind": "line",
+              "x1": 380,
+              "y1": 250,
+              "x2": 520,
+              "y2": 250,
+              "tone": "warning",
+              "width": 3,
+              "dashed": true
+            },
+            {
+              "kind": "text",
+              "x": 350,
+              "y": 74,
+              "text": {
+                "en": "Drive area",
+                "tr": "Sürüş alanı"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "muted"
+            },
+            {
+              "kind": "rect",
+              "x": 320,
+              "y": 130,
+              "width": 60,
+              "height": 60,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 350,
+              "y": 165,
+              "text": {
+                "en": "Robot",
+                "tr": "Robot"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "line",
+              "x1": 350,
+              "y1": 372,
+              "x2": 350,
+              "y2": 262,
+              "tone": "muted",
+              "dashed": true,
+              "arrow": true
+            },
+            {
+              "kind": "text",
+              "x": 358,
+              "y": 368,
+              "text": {
+                "en": "Aisle",
+                "tr": "Koridor"
+              },
+              "size": "sm",
+              "anchor": "start",
+              "tone": "muted"
+            },
+            {
+              "kind": "rect",
+              "x": 20,
+              "y": 40,
+              "width": 140,
+              "height": 55
+            },
+            {
+              "kind": "text",
+              "x": 90,
+              "y": 62,
+              "text": {
+                "en": "Charger",
+                "tr": "Şarj cihazı"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 90,
+              "y": 82,
+              "text": {
+                "en": "in a closed box",
+                "tr": "kapalı kutunun içinde"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 20,
+              "y": 112,
+              "width": 140,
+              "height": 70
+            },
+            {
+              "kind": "text",
+              "x": 90,
+              "y": 136,
+              "text": {
+                "en": "Driver station",
+                "tr": "Sürücü istasyonu"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 90,
+              "y": 158,
+              "text": {
+                "en": "E-Stop key labeled",
+                "tr": "E-Stop tuşu etiketli"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 20,
+              "y": 228,
+              "width": 140,
+              "height": 60
+            },
+            {
+              "kind": "text",
+              "x": 90,
+              "y": 251,
+              "text": {
+                "en": "Visitor table",
+                "tr": "Ziyaretçi masası"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 90,
+              "y": 273,
+              "text": {
+                "en": "battery: terminals bare",
+                "tr": "batarya: uçlar açıkta"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 20,
+              "y": 308,
+              "width": 140,
+              "height": 58
+            },
+            {
+              "kind": "text",
+              "x": 90,
+              "y": 331,
+              "text": {
+                "en": "Spare batteries",
+                "tr": "Yedek bataryalar"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 90,
+              "y": 352,
+              "text": {
+                "en": "terminals taped",
+                "tr": "uçlar bantlı"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 532,
+              "y": 115,
+              "width": 60,
+              "height": 60,
+              "tone": "success",
+              "fill": "soft"
+            },
+            {
+              "kind": "path",
+              "d": "M 556 145 L 568 145 M 562 139 L 562 151",
+              "tone": "success"
+            },
+            {
+              "kind": "text",
+              "x": 562,
+              "y": 192,
+              "text": {
+                "en": "First aid",
+                "tr": "İlk yardım"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "success"
+            },
+            {
+              "kind": "circle",
+              "cx": 200,
+              "cy": 295,
+              "r": 10,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 230,
+              "cy": 295,
+              "r": 10,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 260,
+              "cy": 295,
+              "r": 10,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 290,
+              "cy": 295,
+              "r": 10,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 410,
+              "cy": 295,
+              "r": 10,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 440,
+              "cy": 295,
+              "r": 10,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 470,
+              "cy": 295,
+              "r": 10,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 500,
+              "cy": 295,
+              "r": 10,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 245,
+              "y": 325,
+              "text": {
+                "en": "Audience",
+                "tr": "Seyirciler"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "accent"
+            },
+            {
+              "kind": "text",
+              "x": 455,
+              "y": 325,
+              "text": {
+                "en": "Audience",
+                "tr": "Seyirciler"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "accent"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "gap",
+            "area": {
+              "kind": "rect",
+              "x": 305,
+              "y": 232,
+              "width": 90,
+              "height": 42
+            }
+          },
+          {
+            "id": "bare-battery",
+            "area": {
+              "kind": "rect",
+              "x": 15,
+              "y": 222,
+              "width": 150,
+              "height": 72
+            }
+          },
+          {
+            "id": "charger",
+            "area": {
+              "kind": "rect",
+              "x": 15,
+              "y": 34,
+              "width": 150,
+              "height": 68
+            }
+          },
+          {
+            "id": "driver",
+            "area": {
+              "kind": "rect",
+              "x": 15,
+              "y": 106,
+              "width": 150,
+              "height": 82
+            },
+            "feedback": {
+              "en": "A labeled E-Stop key is exactly what FIRST's \"Rogue Robots\" post recommends, so everyone can stop the robot.",
+              "tr": "Etiketli E-Stop tuşu, herkes robotu durdurabilsin diye FIRST'ün \"Rogue Robots\" yazısının önerdiği şeydir."
+            }
+          },
+          {
+            "id": "spares",
+            "area": {
+              "kind": "rect",
+              "x": 15,
+              "y": 302,
+              "width": 150,
+              "height": 70
+            },
+            "feedback": {
+              "en": "Taped terminals are what the Safety Manual requires for exposed battery terminals.",
+              "tr": "Bantlı uçlar, Safety Manual'ın açıktaki batarya uçları için istediği şeydir."
+            }
+          },
+          {
+            "id": "first-aid",
+            "area": {
+              "kind": "rect",
+              "x": 527,
+              "y": 108,
+              "width": 70,
+              "height": 92
+            },
+            "feedback": {
+              "en": "A first-aid kit is part of the emergency preparation the YPP Guide asks for.",
+              "tr": "İlk yardım çantası, YPP Guide'ın istediği acil durum hazırlığının bir parçasıdır."
+            }
+          },
+          {
+            "id": "audience",
+            "area": {
+              "kind": "rect",
+              "x": 185,
+              "y": 280,
+              "width": 145,
+              "height": 52
+            },
+            "feedback": {
+              "en": "The audience sits outside the marked-off area, which is what the Safety Manual asks for.",
+              "tr": "Seyirciler işaretli alanın dışında oturuyor; Safety Manual'ın istediği de budur."
+            }
+          },
+          {
+            "id": "audience-right",
+            "area": {
+              "kind": "rect",
+              "x": 395,
+              "y": 280,
+              "width": 120,
+              "height": 52
+            },
+            "feedback": {
+              "en": "The audience sits outside the marked-off area, which is what the Safety Manual asks for.",
+              "tr": "Seyirciler işaretli alanın dışında oturuyor; Safety Manual'ın istediği de budur."
+            }
+          }
+        ],
+        "correct": [
+          "gap",
+          "bare-battery",
+          "charger"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "checklist",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which items belong on your pre-demo safety checklist? Select all that apply.",
+          "tr": "Gösteri öncesi güvenlik kontrol listene hangileri girmeli? Uygun olanların hepsini seç."
+        },
+        "explanation": {
+          "en": "Each correct item traces to a source: everyone may disable the robot and the E-Stop key should be labeled (FIRST \"Rogue Robots\"), batteries are inspected and exposed terminals insulated (Safety Manual 3.5), people near a running robot wear rated safety glasses (Safety Manual 4.1.2), and emergency preparation includes a first-aid kit and emergency procedures (YPP Guide, Appendix C).",
+          "tr": "Her doğru madde bir kaynağa dayanır: Robotu herkes devre dışı bırakabilir ve E-Stop tuşu etiketlenmelidir (FIRST \"Rogue Robots\"), bataryalar incelenir ve açıktaki uçlar yalıtılır (Safety Manual 3.5), çalışan bir robotun yakınındakiler standartlara uygun koruyucu gözlük takar (Safety Manual 4.1.2) ve acil durum hazırlığı bir ilk yardım çantası ile acil durum prosedürlerini içerir (YPP Guide, Ek C)."
+        },
+        "hint": {
+          "en": "Two of the options make the demo more impressive, not safer.",
+          "tr": "Seçeneklerden ikisi gösteriyi daha etkileyici yapar, daha güvenli değil."
+        },
+        "options": [
+          {
+            "id": "label",
+            "text": {
+              "en": "Label the E-Stop key and tell every team member they may disable the robot",
+              "tr": "E-Stop tuşunu etiketle ve her takım üyesine robotu devre dışı bırakabileceğini söyle"
+            }
+          },
+          {
+            "id": "batteries",
+            "text": {
+              "en": "Inspect every battery for damage and tape any exposed terminals",
+              "tr": "Her bataryayı hasar için incele ve açıktaki uçları bantla"
+            }
+          },
+          {
+            "id": "glasses",
+            "text": {
+              "en": "Rated safety glasses for everyone who will be near the running robot",
+              "tr": "Çalışan robotun yakında olacak herkes için standartlara uygun koruyucu gözlük"
+            }
+          },
+          {
+            "id": "first-aid",
+            "text": {
+              "en": "First-aid kit and the emergency contacts and procedures for the venue",
+              "tr": "İlk yardım çantası, mekânın acil durum iletişim bilgileri ve prosedürleri"
+            }
+          },
+          {
+            "id": "full-speed",
+            "text": {
+              "en": "Unlock full speed so the robot looks as fast as in competition",
+              "tr": "Robot yarışmadaki kadar hızlı görünsün diye tam hızı aç"
+            },
+            "feedback": {
+              "en": "Speed makes a demo exciting, but it also shrinks the time anyone has to react. Slow driving is the safer default near visitors.",
+              "tr": "Hız gösteriyi heyecanlı yapar ama herkesin tepki verme süresini de kısaltır. Ziyaretçilerin yakınında yavaş sürüş daha güvenli varsayılandır."
+            }
+          },
+          {
+            "id": "no-barrier",
+            "text": {
+              "en": "Skip the barrier so children can touch the robot while it drives",
+              "tr": "Çocuklar robot sürülürken ona dokunabilsin diye bariyeri kaldır"
+            },
+            "feedback": {
+              "en": "Touching a moving robot is exactly what the marked-off area prevents. Let visitors look closely while the robot is disabled instead.",
+              "tr": "Hareket eden bir robota dokunmak, işaretli alanın önlediği şeyin ta kendisidir. Bunun yerine ziyaretçiler robota devre dışıyken yakından baksın."
+            }
+          }
+        ],
+        "correct": [
+          "label",
+          "batteries",
+          "glasses",
+          "first-aid"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "briefing-check",
+        "type": "error-detection",
+        "prompt": {
+          "en": "A teammate wrote this safety briefing for the demo volunteers. Select the two lines that are wrong.",
+          "tr": "Bir takım arkadaşın gösteri gönüllüleri için bu güvenlik brifingini yazdı. Yanlış olan iki satırı seç."
+        },
+        "explanation": {
+          "en": "Line 2 contradicts FIRST's advice that everyone has permission to disable the robot: the person who sees the danger first must be allowed to stop it. Line 4 breaks the Safety Manual rule never to carry or transport a battery by its power leads. The other lines match the Safety Manual (marked-off area, insulated terminals, eye protection, de-energizing before work) and the WPILib Driver Station shortcuts for the 2026 season.",
+          "tr": "2. satır, FIRST'ün herkesin robotu devre dışı bırakma izni olduğu tavsiyesiyle çelişir: Tehlikeyi ilk gören kişi robotu durdurabilmelidir. 4. satır, bataryayı asla güç kablolarından tutarak taşımama kuralını (Safety Manual) çiğner. Diğer satırlar Safety Manual (işaretli alan, yalıtılmış uçlar, göz koruması, çalışmadan önce enerjiyi kesme) ve 2026 sezonu WPILib Driver Station kısayollarıyla uyumlu."
+        },
+        "hint": {
+          "en": "One line is about who may stop the robot, the other about how to carry something.",
+          "tr": "Bir satır robotu kimin durdurabileceğiyle, diğeri bir şeyin nasıl taşınacağıyla ilgili."
+        },
+        "code": "Everyone stays outside the barrier while the robot is enabled. / Robot etkinken herkes bariyerin dışında kalır.\nOnly the driver may disable the robot. / Robotu yalnızca sürücü devre dışı bırakabilir.\nOur 2026 Driver Station: space bar = E-Stop, Enter = disable. / 2026 Driver Station'ımız: boşluk = E-Stop, Enter = devre dışı.\nCarry batteries by their leads to keep one hand free. / Bir elin boş kalsın diye bataryaları kablolarından taşı.\nExposed battery terminals stay taped. / Açıktaki batarya uçları bantlı kalır.\nSafety glasses for everyone near the running robot. / Çalışan robotun yakınındaki herkes koruyucu gözlük takar.\nBefore working on the robot: open the main breaker, unplug the battery. / Robotta çalışmadan önce: ana sigortayı aç, bataryayı çıkar.",
+        "errorLines": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "child-at-barrier",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your robot is driving slowly inside the barrier at a school fair. A small child ducks under the rope and runs toward it.",
+          "tr": "Robotunuz bir okul şenliğinde bariyerin içinde yavaşça sürülüyor. Küçük bir çocuk ipin altından geçip robota doğru koşuyor."
+        },
+        "explanation": {
+          "en": "Stopping the robot first removes the hazard no matter what the child does next, and FIRST's advice is that everyone may disable the robot. The E-Stop forces a pause, which the team should use to fix the cause (here the unsupervised gap in attention) before restarting. Blaming the child or the parents does not make the next run safer.",
+          "tr": "Önce robotu durdurmak, çocuk ne yaparsa yapsın tehlikeyi ortadan kaldırır; FIRST'ün tavsiyesi de robotu herkesin devre dışı bırakabileceğidir. E-Stop zorunlu bir ara verdirir; takım bunu yeniden başlamadan önce nedeni (burada gözetimsiz kalan alan) düzeltmek için kullanmalıdır. Çocuğu ya da aileyi suçlamak bir sonraki sürüşü daha güvenli yapmaz."
+        },
+        "hint": {
+          "en": "What removes the danger fastest, whatever the child does?",
+          "tr": "Çocuk ne yaparsa yapsın tehlikeyi en hızlı ne ortadan kaldırır?"
+        },
+        "start": "react",
+        "nodes": [
+          {
+            "id": "react",
+            "text": {
+              "en": "You are the spotter, standing next to the Driver Station laptop. What do you do first?",
+              "tr": "Gözcüsün ve Driver Station dizüstü bilgisayarının yanında duruyorsun. İlk ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "stop",
+                "text": {
+                  "en": "Press the E-Stop key immediately",
+                  "tr": "Hemen E-Stop tuşuna bas"
+                },
+                "next": "stopped"
+              },
+              {
+                "id": "steer",
+                "text": {
+                  "en": "Tell the driver to steer away from the child",
+                  "tr": "Sürücüye çocuktan uzağa dönmesini söyle"
+                },
+                "next": "steered"
+              },
+              {
+                "id": "ask",
+                "text": {
+                  "en": "Wait and ask the driver whether you should stop",
+                  "tr": "Bekle ve sürücüye durdurup durdurmaman gerektiğini sor"
+                },
+                "next": "waited"
+              }
+            ]
+          },
+          {
+            "id": "steered",
+            "text": {
+              "en": "The child changes direction too and the robot's bumper hits their foot. Steering depends on guessing where a child will run; stopping does not. The demo ends with an injured visitor.",
+              "tr": "Çocuk da yön değiştiriyor ve robotun tamponu ayağına çarpıyor. Yön değiştirmek, çocuğun nereye koşacağını tahmin etmeye dayanır; durdurmak buna dayanmaz. Gösteri yaralı bir ziyaretçiyle bitiyor."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "waited",
+            "text": {
+              "en": "The seconds spent asking are the seconds the robot keeps moving. FIRST's advice is that everyone has permission to disable the robot, precisely so nobody has to ask first.",
+              "tr": "Sormakla geçen saniyeler, robotun hareket etmeye devam ettiği saniyelerdir. FIRST'ün herkesin robotu devre dışı bırakma izni olduğunu söylemesinin nedeni de tam olarak kimsenin önce sormak zorunda kalmamasıdır."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "stopped",
+            "text": {
+              "en": "The robot stops; a volunteer gently walks the child back to their parent. The robot is now E-Stopped and has to be reset before it can be enabled again. What do you do before restarting?",
+              "tr": "Robot duruyor; bir gönüllü çocuğu nazikçe ailesine götürüyor. Robot artık E-Stop durumunda ve yeniden etkinleştirilmeden önce sıfırlanması gerekiyor. Yeniden başlamadan önce ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "fix",
+                "text": {
+                  "en": "Put a volunteer at the low part of the rope and tell families that children stay with an adult behind the barrier",
+                  "tr": "İpin alçak kısmına bir gönüllü yerleştir ve ailelere çocukların bariyerin arkasında bir yetişkinle kalacağını söyle"
+                },
+                "next": "fixed"
+              },
+              {
+                "id": "restart",
+                "text": {
+                  "en": "Reboot and continue exactly as before; it was a one-off",
+                  "tr": "Yeniden başlat ve aynen devam et; bir kereye mahsus oldu"
+                },
+                "next": "again"
+              }
+            ]
+          },
+          {
+            "id": "fixed",
+            "text": {
+              "en": "The gap in supervision is closed, families know the rule, and the demo continues safely. The Safety Manual asks everyone to identify and report unsafe conditions; the team also notes the incident in its debrief so the next demo plan includes a barrier watcher from the start.",
+              "tr": "Gözetimdeki boşluk kapandı, aileler kuralı biliyor ve gösteri güvenle devam ediyor. Safety Manual herkesin güvensiz durumları fark edip bildirmesini ister; takım da olayı değerlendirme toplantısına not ediyor, böylece bir sonraki gösteri planında baştan bir bariyer gözcüsü oluyor."
+            },
+            "outcome": "success"
+          },
+          {
+            "id": "again",
+            "text": {
+              "en": "Twenty minutes later another child slips under the same low part of the rope. Nothing about the cause changed, so the same hazard came back.",
+              "tr": "Yirmi dakika sonra başka bir çocuk ipin aynı alçak kısmının altından geçiyor. Nedene dair hiçbir şey değişmediği için aynı tehlike geri geldi."
+            },
+            "outcome": "failure"
+          }
+        ]
+      }
+    }
+  ]
+}

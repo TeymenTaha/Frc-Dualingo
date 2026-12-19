@@ -1,0 +1,97 @@
+{
+  "slug": "events-and-programs",
+  "title": {
+    "en": "Events and Outreach Programs",
+    "tr": "Etkinlikler ve Outreach Programları"
+  },
+  "description": {
+    "en": "Plan safe outreach events, follow up, build lasting programs and measure their impact honestly.",
+    "tr": "Güvenli outreach etkinlikleri planla, takip et, kalıcı programlar kur ve etkilerini dürüstçe ölç."
+  },
+  "requires": [
+    "team-communication"
+  ],
+  "stages": [
+    {
+      "slug": "planning-events",
+      "title": {
+        "en": "Planning Events",
+        "tr": "Etkinlik Planlama"
+      },
+      "description": {
+        "en": "From the goal to the follow-up email.",
+        "tr": "Amaçtan takip e-postasına."
+      },
+      "lessons": [
+        {
+          "slug": "event-planning",
+          "title": {
+            "en": "Event Planning",
+            "tr": "Etkinlik Planlama"
+          },
+          "description": {
+            "en": "Goal, audience, venue, roles and a timeline planned backwards.",
+            "tr": "Amaç, hedef kitle, mekân, görevler ve geriye doğru planlanan zaman çizelgesi."
+          }
+        },
+        {
+          "slug": "robot-demo-safety",
+          "title": {
+            "en": "Robot Demo Safety",
+            "tr": "Robot Gösterisi Güvenliği"
+          },
+          "description": {
+            "en": "Run a robot safely in front of the public.",
+            "tr": "Halkın önünde robotu güvenle çalıştır."
+          }
+        },
+        {
+          "slug": "event-day-and-follow-up",
+          "title": {
+            "en": "Event Day and Follow-up",
+            "tr": "Etkinlik Günü ve Takip"
+          },
+          "description": {
+            "en": "Run-of-show, photos, contacts and follow-up within days.",
+            "tr": "Akış planı, fotoğraflar, iletişim bilgileri ve birkaç gün içinde takip."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "lasting-programs",
+      "title": {
+        "en": "Lasting Programs",
+        "tr": "Kalıcı Programlar"
+      },
+      "description": {
+        "en": "Outreach that continues after the event.",
+        "tr": "Etkinlikten sonra da devam eden outreach."
+      },
+      "lessons": [
+        {
+          "slug": "first-progression-programs",
+          "title": {
+            "en": "FIRST Program Progression",
+            "tr": "FIRST Program Basamakları"
+          },
+          "description": {
+            "en": "Start, sustain and mentor teams for younger students.",
+            "tr": "Küçük öğrenciler için takım kur, sürdür ve mentorluk yap."
+          }
+        },
+        {
+          "slug": "measuring-outreach",
+          "title": {
+            "en": "Measuring Outreach",
+            "tr": "Outreach'i Ölçmek"
+          },
+          "description": {
+            "en": "Breadth, depth, surveys and honest numbers.",
+            "tr": "Genişlik, derinlik, anketler ve dürüst sayılar."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,407 @@
+{
+  "slug": "event-day-and-follow-up",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/fia-definitions.pdf",
+      "title": "FIRST Impact Award Definitions",
+      "version": "Rev. Aug. 2026 (2027 season)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/resource/ypp/ypp-guice_best-practices-for-online-communication-platforms-and-digital-interaction.pdf",
+      "title": "FIRST Youth Protection Program Guide – Appendix D: Best Practices for Online Communication Platforms and Digital Interaction",
+      "version": "2026 Guide",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf",
+      "title": "FIRST Robotics Competition and FIRST Tech Challenge Safety Manual",
+      "version": "Rev. Sep. 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/community-engagement-worksheet.pdf",
+      "title": "Community Engagement Worksheet",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "The event plan says **what** will happen; the **[[concept:run-of-show|run-of-show]]** says **when, where and by whom**, minute by minute, on the day itself. It is a simple table that every volunteer gets before the event:\n\n- **Time**: start and end of each block, including setup and teardown.\n- **What**: arrival, safety briefing, doors open, demo rounds, breaks, closing.\n- **Who**: the named person responsible, plus a backup.\n- **Where**: the area or table.\n- **Notes**: what to do if something goes wrong (backup activity, who to call).\n\nPlan the hands-on activity in rounds with a reset between them: the robot needs a check, the table needs tidying, and volunteers need short breaks. End with a clear **[[concept:call-to-action|call to action]]**, such as where families can learn about joining a team.\n\nA run-of-show is general event-management practice; FIRST does not prescribe a format.",
+        "tr": "Etkinlik planı **ne** olacağını söyler; **[[concept:run-of-show|akış planı]]** (run-of-show) ise etkinlik günü **ne zaman, nerede ve kimin** yapacağını dakika dakika söyler. Etkinlikten önce her gönüllüye verilen basit bir tablodur:\n\n- **Saat**: Kurulum ve toplama dâhil her bölümün başlangıcı ve bitişi.\n- **Ne**: Varış, güvenlik brifingi, kapıların açılması, gösteri turları, aralar, kapanış.\n- **Kim**: Sorumlu kişinin adı ve bir yedek.\n- **Nerede**: Alan ya da masa.\n- **Notlar**: Bir şey ters giderse ne yapılacağı (yedek etkinlik, kim aranacak).\n\nUygulamalı etkinliği aralarında hazırlık molası olan turlar hâlinde planla: Robotun kontrol edilmesi, masanın toparlanması, gönüllülerin kısa bir mola vermesi gerekir. Etkinliği açık bir **[[concept:call-to-action|eylem çağrısıyla]]** bitir; örneğin ailelerin bir takıma katılmayı nereden öğrenebileceği.\n\nAkış planı genel etkinlik yönetimi pratiğidir; FIRST belirli bir format öngörmez."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "run-order",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the blocks of this demo day's run-of-show in order.",
+          "tr": "Bu gösteri gününün akış planındaki bölümleri sıraya koy."
+        },
+        "explanation": {
+          "en": "Setup and the safety briefing happen before any visitor arrives, so the robot area is safe from the first minute. Visitors are welcomed and counted as they come in, the demo rounds run next, and the closing carries the call to action while the audience is still there. Teardown includes the battery check, and the debrief happens the same day while details are fresh.",
+          "tr": "Kurulum ve güvenlik brifingi ilk ziyaretçi gelmeden yapılır; böylece robot alanı ilk dakikadan güvenlidir. Ziyaretçiler gelirken karşılanır ve sayılır, ardından gösteri turları yapılır; kapanış, seyirci hâlâ oradayken eylem çağrısını içerir. Toplama batarya kontrolünü de kapsar ve değerlendirme, ayrıntılar tazeyken aynı gün yapılır."
+        },
+        "hint": {
+          "en": "What must be in place before the first visitor arrives?",
+          "tr": "İlk ziyaretçi gelmeden önce ne hazır olmalı?"
+        },
+        "items": [
+          {
+            "en": "Set up the barrier, robot area and hands-on table",
+            "tr": "Bariyeri, robot alanını ve uygulama masasını kur"
+          },
+          {
+            "en": "Safety briefing for all team volunteers",
+            "tr": "Tüm takım gönüllüleri için güvenlik brifingi"
+          },
+          {
+            "en": "Doors open: greet visitors and start the visitor count",
+            "tr": "Kapılar açılır: Ziyaretçileri karşıla ve saymaya başla"
+          },
+          {
+            "en": "Demo rounds with a reset between them",
+            "tr": "Aralarında hazırlık molası olan gösteri turları"
+          },
+          {
+            "en": "Closing: thank the hosts and give the call to action",
+            "tr": "Kapanış: Ev sahiplerine teşekkür et ve eylem çağrısını yap"
+          },
+          {
+            "en": "Teardown, including the battery check",
+            "tr": "Batarya kontrolü dâhil toplama"
+          },
+          {
+            "en": "Short team debrief: what to keep, what to change",
+            "tr": "Kısa takım değerlendirmesi: Neyi koruyalım, neyi değiştirelim"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "round-capacity",
+        "type": "numeric",
+        "prompt": {
+          "en": "Your hands-on robot table is open for **90 minutes**. Each round takes **15 minutes** for a group of **8 children**, followed by a **5-minute** reset before the next group. Only complete rounds are run. How many children can try the activity?",
+          "tr": "Uygulamalı robot masanız **90 dakika** açık. Her tur **8 çocuktan** oluşan bir grup için **15 dakika** sürüyor ve sonraki gruptan önce **5 dakikalık** bir hazırlık molası var. Yalnızca tam turlar yapılıyor. Kaç çocuk etkinliği deneyebilir?"
+        },
+        "explanation": {
+          "en": "One round plus its reset takes 15 + 5 = 20 minutes. 90 / 20 = 4.5, so 4 complete rounds fit (the fourth round ends at 75 minutes, and a fifth would need until 95). 4 × 8 = 32 children. Knowing this before the event tells you whether you need a second table or a sign-up list for time slots.",
+          "tr": "Bir tur ve hazırlık molası 15 + 5 = 20 dakika sürer. 90 / 20 = 4,5; yani 4 tam tur sığar (dördüncü tur 75. dakikada biter, beşinci tur 95. dakikaya kadar sürerdi). 4 × 8 = 32 çocuk. Bunu etkinlikten önce bilmek, ikinci bir masaya ya da saatli bir kayıt listesine ihtiyaç olup olmadığını gösterir."
+        },
+        "hint": {
+          "en": "How long is one round including its reset, and how many whole rounds fit?",
+          "tr": "Hazırlık molası dâhil bir tur ne kadar sürer ve kaç tam tur sığar?"
+        },
+        "answer": 32,
+        "tolerance": 0,
+        "unit": {
+          "en": "children",
+          "tr": "çocuk"
+        },
+        "commonMistakes": [
+          {
+            "value": 48,
+            "feedback": {
+              "en": "You left out the 5-minute resets: 90 / 15 = 6 rounds would only work with no time between groups.",
+              "tr": "5 dakikalık hazırlık molalarını unuttun: 90 / 15 = 6 tur ancak gruplar arasında hiç zaman olmasaydı mümkündü."
+            }
+          },
+          {
+            "value": 36,
+            "feedback": {
+              "en": "4.5 rounds is not possible: half a round does not give anyone a full turn. Count only complete rounds.",
+              "tr": "4,5 tur mümkün değil: Yarım bir tur kimseye tam bir sıra vermez. Yalnızca tam turları say."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**During the event: photos, contacts and feedback**\n\n- **Photos**: FIRST's Youth Protection Program guidance says to obtain appropriate consent before posting photos or videos of youth participants. The **[[concept:photo-consent|photo consent]]** arrangement for visitors is agreed with the organizer beforehand; the media volunteer works only within it.\n- **Contacts**: collect only what you need for a stated purpose (for example a parent's email to send club information), say what you will send, and follow your school's, team's and mentor's rules for personal data.\n- **Counting**: the data volunteer counts people who actually visit the table or watch the demo. Under FIRST's Reach definition (2027 season), people who merely pass through the venue do not count, and teams should estimate on the low end when in doubt.\n- **Feedback**: two or three quick questions, from visitors and from the organizer.",
+        "tr": "**Etkinlik sırasında: fotoğraf, iletişim bilgisi ve geri bildirim**\n\n- **Fotoğraf**: FIRST'ün Youth Protection Program rehberi, genç katılımcıların fotoğraf veya videolarını paylaşmadan önce uygun onay alınmasını söyler. Ziyaretçiler için **[[concept:photo-consent|fotoğraf onayı]]** düzenlemesi organizatörle önceden kararlaştırılır; medya gönüllüsü yalnızca bu çerçevede çalışır.\n- **İletişim bilgisi**: Yalnızca belirttiğin bir amaç için gerekeni topla (örneğin kulüp bilgisi göndermek için bir velinin e-postası), ne göndereceğini söyle ve kişisel veriler konusunda okulunun, takımının ve mentorunun kurallarına uy.\n- **Sayım**: Veri gönüllüsü masayı gerçekten ziyaret eden ya da gösteriyi izleyen kişileri sayar. FIRST'ün Reach tanımına (2027 sezonu) göre mekândan yalnızca geçen kişiler sayılmaz; emin olunmadığında takımlar düşük tarafta tahmin etmelidir.\n- **Geri bildirim**: Ziyaretçilerden ve organizatörden iki üç kısa soru."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "sign-up-sheet",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Families ask how their children can join a robotics club. Which sign-up sheet is the best choice?",
+          "tr": "Aileler çocuklarının bir robotik kulübüne nasıl katılabileceğini soruyor. Hangi kayıt formu en iyi seçimdir?"
+        },
+        "explanation": {
+          "en": "Ask only for what you need for the stated purpose, from the parent or guardian, and say what you will send. Everything else is data the team then has to protect without needing it. Check the sheet with your mentor and follow your school's rules.",
+          "tr": "Yalnızca belirtilen amaç için gerekeni, veliden iste ve ne göndereceğini söyle. Geri kalan her şey, takımın ihtiyaç duymadığı hâlde korumak zorunda kalacağı veridir. Formu mentorunla kontrol et ve okulunun kurallarına uy."
+        },
+        "hint": {
+          "en": "What is the purpose of the list, and who should give the details for a child?",
+          "tr": "Listenin amacı ne ve bir çocuk için bilgileri kim vermeli?"
+        },
+        "options": [
+          {
+            "id": "parent-email",
+            "text": {
+              "en": "Parent or guardian name and email, a line saying \"We will email you club dates once; nothing else\", and a tick box to agree",
+              "tr": "Veli adı ve e-postası, \"Size bir kez kulüp tarihlerini göndereceğiz; başka bir şey değil\" yazan bir satır ve onay kutusu"
+            }
+          },
+          {
+            "id": "child-phone",
+            "text": {
+              "en": "Each child's name, mobile number and school, filled in by the children themselves",
+              "tr": "Her çocuğun adı, cep telefonu ve okulu; çocukların kendileri dolduruyor"
+            },
+            "feedback": {
+              "en": "This collects children's personal details directly from them, more than the purpose needs. Ask the parent or guardian instead.",
+              "tr": "Bu, çocukların kişisel bilgilerini doğrudan onlardan ve amacın gerektirdiğinden fazla topluyor. Bunun yerine veliye sor."
+            }
+          },
+          {
+            "id": "everything",
+            "text": {
+              "en": "Full address, birth date and phone numbers of the whole family, \"just in case\"",
+              "tr": "\"Ne olur ne olmaz\" diye bütün ailenin açık adresi, doğum tarihi ve telefonları"
+            },
+            "feedback": {
+              "en": "\"Just in case\" is not a purpose. Every extra detail is something the team must protect.",
+              "tr": "\"Ne olur ne olmaz\" bir amaç değildir. Her fazla bilgi, takımın korumak zorunda olduğu bir şeydir."
+            }
+          },
+          {
+            "id": "no-list",
+            "text": {
+              "en": "No list; tell families to follow the team on social media",
+              "tr": "Liste yok; ailelere takımı sosyal medyada takip etmelerini söyle"
+            },
+            "feedback": {
+              "en": "Not wrong, but families who asked for information leave without any way for you to follow up. Interest at the event is the easiest time to get a clear yes.",
+              "tr": "Yanlış değil ama bilgi isteyen aileler, senin onlara geri dönebileceğin bir yol olmadan ayrılıyor. Etkinlikteki ilgi, açık bir onay almanın en kolay anıdır."
+            }
+          }
+        ],
+        "correct": [
+          "parent-email"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "robot-breaks",
+        "type": "scenario",
+        "prompt": {
+          "en": "Forty minutes into a three-hour demo at a city science day, the robot's drivetrain stops responding. A crowd is waiting.",
+          "tr": "Bir şehir bilim gününde üç saatlik gösterinin kırkıncı dakikasında robotun sürüş sistemi tepki vermeyi bırakıyor. Bir kalabalık bekliyor."
+        },
+        "explanation": {
+          "en": "A good run-of-show has a backup activity in the notes column for exactly this moment. The Safety Manual's FIRST Best Practice is to de-energize the robot before working on it (open the main breaker, unplug the battery), and a repair in a crowd breaks the rule of keeping people out of the area of a robot that may move. The organizer should hear about changes from you, not discover them.",
+          "tr": "İyi bir akış planının notlar sütununda tam bu an için bir yedek etkinlik bulunur. Safety Manual'ın FIRST Best Practice'i, robotta çalışmadan önce enerjisini kesmektir (ana sigortayı aç, bataryayı çıkar); kalabalığın ortasında tamir, hareket edebilecek bir robotun alanından insanları uzak tutma kuralını çiğner. Organizatör değişiklikleri senden duymalı, kendisi keşfetmemeli."
+        },
+        "hint": {
+          "en": "Look at what the run-of-show planned for this case.",
+          "tr": "Akış planının bu durum için neyi öngördüğüne bak."
+        },
+        "start": "broken",
+        "nodes": [
+          {
+            "id": "broken",
+            "text": {
+              "en": "Your run-of-show notes say: \"Backup: robot on display (powered off), hands-on table with the small classroom robot.\" What do you do?",
+              "tr": "Akış planındaki not şöyle: \"Yedek: robot sergide (kapalı), küçük sınıf robotuyla uygulama masası.\" Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "fix-live",
+                "text": {
+                  "en": "Open the robot on the spot with the battery still connected so the crowd can watch the repair",
+                  "tr": "Kalabalık tamiri izlesin diye batarya hâlâ takılıyken robotu orada aç"
+                },
+                "next": "hurt"
+              },
+              {
+                "id": "backup",
+                "text": {
+                  "en": "Disable the robot, open the main breaker and unplug the battery, then switch to the backup activity",
+                  "tr": "Robotu devre dışı bırak, ana sigortayı aç ve bataryayı çıkar, sonra yedek etkinliğe geç"
+                },
+                "next": "switched"
+              },
+              {
+                "id": "leave",
+                "text": {
+                  "en": "Pack up and leave early",
+                  "tr": "Toparlan ve erken ayrıl"
+                },
+                "next": "left"
+              }
+            ]
+          },
+          {
+            "id": "hurt",
+            "text": {
+              "en": "While someone checks the wiring, a loose connection makes the drivetrain jerk forward toward the children watching. Working on an energized robot in a crowd ignores both the de-energize best practice and the marked-off area rule.",
+              "tr": "Biri kabloları kontrol ederken gevşek bir bağlantı sürüş sisteminin aniden izleyen çocuklara doğru hareket etmesine yol açıyor. Kalabalığın içinde enerjili bir robot üzerinde çalışmak hem enerjiyi kesme pratiğini hem de işaretli alan kuralını yok sayar."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "left",
+            "text": {
+              "en": "The organizer had the team in the printed program until the end. Leaving early without a word damages the relationship, and the remaining two hours of possible reach are lost, even though the backup plan would have worked.",
+              "tr": "Organizatör takımı basılı programda sonuna kadar göstermişti. Haber vermeden erken ayrılmak ilişkiye zarar verir ve yedek plan işe yarayacakken kalan iki saatlik olası erişim kaybolur."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "switched",
+            "text": {
+              "en": "The backup is running and visitors are happy. What about the organizer?",
+              "tr": "Yedek etkinlik yürüyor ve ziyaretçiler memnun. Peki organizatör?"
+            },
+            "choices": [
+              {
+                "id": "tell",
+                "text": {
+                  "en": "The event lead tells the organizer what changed and that the team stays until the end",
+                  "tr": "Etkinlik sorumlusu organizatöre neyin değiştiğini ve takımın sonuna kadar kalacağını söyler"
+                },
+                "next": "trusted"
+              },
+              {
+                "id": "hide",
+                "text": {
+                  "en": "Say nothing; it might look bad",
+                  "tr": "Hiçbir şey söyleme; kötü görünebilir"
+                },
+                "next": "surprise"
+              }
+            ]
+          },
+          {
+            "id": "trusted",
+            "text": {
+              "en": "The organizer updates the announcement at the info desk and later writes that the team \"handled a breakdown calmly and professionally\". Honest communication under pressure is Gracious Professionalism in action, and it is the kind of comment worth asking to use in your follow-up.",
+              "tr": "Organizatör danışmadaki duyuruyu güncelliyor ve daha sonra takımın \"bir arızayı sakin ve profesyonelce yönettiğini\" yazıyor. Baskı altında dürüst iletişim, uygulamadaki Gracious Professionalism'dir; etkinlik sonrasında kullanmak için izin istemeye değer bir yorumdur."
+            },
+            "outcome": "success"
+          },
+          {
+            "id": "surprise",
+            "text": {
+              "en": "The organizer keeps sending visitors to \"the driving robot show\" and finds out from complaints. The backup worked, but the organizer now trusts the team less than if they had simply been told.",
+              "tr": "Organizatör ziyaretçileri \"robot sürüş gösterisine\" göndermeye devam ediyor ve durumu şikâyetlerden öğreniyor. Yedek plan işe yaradı ama organizatör artık takıma, kendisine söylenmiş olsaydı olacağından daha az güveniyor."
+            },
+            "outcome": "failure"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Follow up within days**\n\nThe event is not finished when the robot is packed. As general practice, do the follow-up within a few days, while everyone still remembers:\n\n- **Thank** the organizer and your volunteers.\n- Ask the organizer to **confirm the numbers in writing**. FIRST's Impact Award Definitions (2027 season) encourage documentation such as letters from event organizers stating event attendance and the attendance at your area.\n- Add the entry to the outreach log as **[[concept:impact-evidence|impact evidence]]**.\n- Send what you promised to the people who signed up, with one clear call to action.\n- Post about the event, using only consented photos, at the time planned in the content calendar.\n- Write down the debrief: what to keep and what to change next time.",
+        "tr": "**Birkaç gün içinde takip et**\n\nRobot toplandığında etkinlik bitmiş olmaz. Genel pratik olarak takibi, herkes hâlâ hatırlarken birkaç gün içinde yap:\n\n- Organizatöre ve gönüllülerine **teşekkür et**.\n- Organizatörden **sayıları yazılı olarak doğrulamasını** iste. FIRST'ün Impact Award Tanımları (2027 sezonu), etkinlik katılımını ve sizin alanınızdaki katılımı belirten organizatör mektupları gibi belgeleri teşvik eder.\n- Kaydı outreach kayıtlarına **[[concept:impact-evidence|etki kanıtı]]** olarak ekle.\n- Kayıt olan kişilere söz verdiğin bilgiyi tek ve açık bir eylem çağrısıyla gönder.\n- Etkinlik hakkındaki paylaşımı, yalnızca onaylı fotoğraflarla ve içerik takviminde planlanan zamanda yap.\n- Değerlendirmeyi yazıya dök: Bir dahaki sefere neyi koruyacağız, neyi değiştireceğiz?"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "follow-up-purpose",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each follow-up task to what it achieves.",
+          "tr": "Her takip görevini sağladığı sonuçla eşleştir."
+        },
+        "explanation": {
+          "en": "Each task has a different job: a written confirmation from the organizer is documentation of Reach, the sign-up email turns interest into action, the debrief improves the next event, and thanking the hosts keeps the door open for future events.",
+          "tr": "Her görevin farklı bir işi var: Organizatörden gelen yazılı doğrulama Reach'in belgesidir, kayıt e-postası ilgiyi eyleme dönüştürür, değerlendirme bir sonraki etkinliği iyileştirir, ev sahiplerine teşekkür etmek de gelecekteki etkinliklerin kapısını açık tutar."
+        },
+        "hint": {
+          "en": "Which task produces something you could show a judge?",
+          "tr": "Hangi görev bir hakeme gösterebileceğin bir şey üretir?"
+        },
+        "pairs": [
+          {
+            "id": "confirm",
+            "left": {
+              "en": "Ask the librarian to confirm by email how many people visited the team's table",
+              "tr": "Kütüphane görevlisinden takımın masasını kaç kişinin ziyaret ettiğini e-postayla doğrulamasını iste"
+            },
+            "right": {
+              "en": "Documented evidence for the reach number",
+              "tr": "Erişim sayısı için belgelenmiş kanıt"
+            }
+          },
+          {
+            "id": "email",
+            "left": {
+              "en": "Email the parents who signed up with the club's first meeting date",
+              "tr": "Kayıt olan velilere kulübün ilk toplantı tarihini e-postayla gönder"
+            },
+            "right": {
+              "en": "Turns interest at the event into a next step",
+              "tr": "Etkinlikteki ilgiyi bir sonraki adıma dönüştürür"
+            }
+          },
+          {
+            "id": "debrief",
+            "left": {
+              "en": "Note that the queue at the hands-on table was too long",
+              "tr": "Uygulama masasındaki sıranın çok uzun olduğunu not et"
+            },
+            "right": {
+              "en": "Improves the plan for the next event",
+              "tr": "Bir sonraki etkinliğin planını iyileştirir"
+            }
+          },
+          {
+            "id": "thanks",
+            "left": {
+              "en": "Send a thank-you note to the library staff",
+              "tr": "Kütüphane çalışanlarına bir teşekkür notu gönder"
+            },
+            "right": {
+              "en": "Keeps the relationship for future events",
+              "tr": "Gelecekteki etkinlikler için ilişkiyi korur"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "thank-you-check",
+        "type": "error-detection",
+        "prompt": {
+          "en": "A teammate drafted this thank-you email to the library. Select the two lines that must be fixed before it is sent.",
+          "tr": "Bir takım arkadaşın kütüphaneye bu teşekkür e-postasının taslağını yazdı. Gönderilmeden önce düzeltilmesi gereken iki satırı seç."
+        },
+        "explanation": {
+          "en": "Line 3 inflates the numbers: Reach counts people who observed or interacted with the team, not everyone in the building, and the Definitions ask teams not to exaggerate. Ask the library to confirm the 140 visitors at your table instead. Line 5 offers photos of all children without any consent; FIRST's Youth Protection guidance asks for appropriate consent before photos or videos of youth participants are posted, so share only photos covered by the agreed consent.",
+          "tr": "3. satır sayıları şişiriyor: Reach, binadaki herkesi değil, takımı gören ya da takımla etkileşime giren kişileri sayar ve Tanımlar takımlardan abartmamalarını ister. Bunun yerine kütüphaneden masanızdaki 140 ziyaretçiyi doğrulamasını iste. 5. satır hiçbir onay olmadan bütün çocukların fotoğraflarını sunuyor; FIRST'ün Youth Protection rehberi genç katılımcıların fotoğraf veya videoları paylaşılmadan önce uygun onay alınmasını ister; yalnızca kararlaştırılan onayın kapsadığı fotoğrafları paylaş."
+        },
+        "hint": {
+          "en": "Check every number and every photo against the rules you learned.",
+          "tr": "Her sayıyı ve her fotoğrafı öğrendiğin kurallarla karşılaştır."
+        },
+        "code": "Dear Ms. Demir, / Sayın Demir Hanım,\nThank you for hosting our robot demo last Saturday. / Geçen cumartesi robot gösterimize ev sahipliği yaptığınız için teşekkür ederiz.\nThanks to you we reached all 2,000 library visitors that day. / Sayenizde o gün kütüphanenin 2.000 ziyaretçisinin hepsine ulaştık.\nWe counted 140 visitors at our table; could you confirm this by email? / Masamızda 140 ziyaretçi saydık; bunu e-postayla doğrulayabilir misiniz?\nWe attached photos of all the children who drove the robot for your newsletter. / Bülteniniz için robotu süren bütün çocukların fotoğraflarını ekledik.\nWe would be happy to come back during the summer holiday. / Yaz tatilinde yeniden gelmekten memnuniyet duyarız.\nBest regards, Team PR lead / Saygılarımızla, Takım PR sorumlusu",
+        "errorLines": [
+          3,
+          5
+        ]
+      }
+    }
+  ]
+}

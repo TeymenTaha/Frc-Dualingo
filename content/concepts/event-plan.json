@@ -1,0 +1,55 @@
+{
+  "slug": "event-plan",
+  "track": "pr",
+  "title": {
+    "en": "Event plan",
+    "tr": "Etkinlik planı"
+  },
+  "summary": {
+    "en": "One shared document that sets an event's goal, audience, venue, date, timeline, roles and checklist, so the whole team works from the same plan.",
+    "tr": "Bir etkinliğin amacını, hedef kitlesini, mekânını, tarihini, zaman çizelgesini, görevlerini ve kontrol listesini belirleyen; bütün takımın aynı plandan çalışmasını sağlayan tek bir ortak belge."
+  },
+  "detail": {
+    "en": "An event plan turns an outreach idea into tasks. It starts with a goal that names the audience and what should change for them, then covers the venue (permission, space, power, accessibility), the date, a timeline planned backwards from that date, one named person per role, and a checklist.\n\nFIRST's Outreach Plan and Community Engagement worksheets supply the questions behind the goal and audience: what to share, what the community needs, which opportunities are accessible, how to contact organizers, how to advertise and how to collect feedback. Planning backwards and assigning named roles are general project-planning practice.\n\nFor the FIRST Impact Award (2027 season), the plan also shows who did the work: a team Hosted an event only when its members did the majority of planning and on-site execution and took primary accountability, with both mentors and students involved.",
+    "tr": "Etkinlik planı bir outreach fikrini görevlere dönüştürür. Hedef kitleyi ve onlar için neyin değişmesi gerektiğini söyleyen bir amaçla başlar; sonra mekânı (izin, alan, elektrik, erişilebilirlik), tarihi, o tarihten geriye doğru planlanan zaman çizelgesini, her görev için adı belli bir kişiyi ve bir kontrol listesini kapsar.\n\nFIRST'ün Outreach Plan ve Community Engagement çalışma kâğıtları amaç ve hedef kitlenin arkasındaki soruları verir: Neyi paylaşacağız, çevrenin neye ihtiyacı var, hangi fırsatlar erişilebilir, organizatörlerle nasıl iletişim kurulur, nasıl duyurulur, geri bildirim nasıl toplanır. Geriye doğru planlama ve adı belli görevler genel proje planlama pratiğidir.\n\nFIRST Impact Award (2027 sezonu) için plan işi kimin yaptığını da gösterir: Bir takım bir etkinliğe ancak üyeleri planlamanın ve sahadaki yürütmenin çoğunu yaptıysa, birincil sorumluluğu üstlendiyse ve hem mentorlar hem öğrenciler katıldıysa ev sahipliği yapmış (Hosted) sayılır."
+  },
+  "usage": {
+    "en": "The event lead keeps the plan in a shared folder, updates it whenever the organizer changes something, and copies its deadlines into the team's content calendar.",
+    "tr": "Etkinlik sorumlusu planı ortak bir klasörde tutar, organizatör bir şeyi değiştirdiğinde günceller ve son tarihlerini takımın içerik takvimine aktarır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Goal: \"About 30 children aged 8–12 each drive a small robot and take home information about the local club.\" Venue: library reading room, confirmed by email. Timeline: request 8 weeks before, flyer 5 weeks before, announcement 4 weeks before, robot and battery check 2 days before. (Illustrative.)",
+        "tr": "Amaç: \"8–12 yaş arası yaklaşık 30 çocuk küçük bir robotu sürsün ve yerel kulüp hakkında bilgiyle eve gitsin.\" Mekân: kütüphane okuma odası, e-postayla onaylandı. Zaman çizelgesi: talep 8 hafta önce, broşür 5 hafta önce, duyuru 4 hafta önce, robot ve batarya kontrolü 2 gün önce. (Örnektir.)"
+      }
+    }
+  ],
+  "related": [
+    "outreach",
+    "run-of-show",
+    "content-calendar",
+    "robot-demo-safety",
+    "first-impact-award"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/tca-outreach-worksheet.pdf",
+      "title": "Outreach Plan Worksheet (The Compass Alliance)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/community-engagement-worksheet.pdf",
+      "title": "Community Engagement Worksheet",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/fia-definitions.pdf",
+      "title": "FIRST Impact Award Definitions",
+      "version": "Rev. Aug. 2026 (2027 season)",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

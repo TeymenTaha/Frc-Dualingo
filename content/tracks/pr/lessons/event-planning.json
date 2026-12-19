@@ -1,0 +1,402 @@
+{
+  "slug": "event-planning",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/tca-outreach-worksheet.pdf",
+      "title": "Outreach Plan Worksheet (The Compass Alliance)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/community-engagement-worksheet.pdf",
+      "title": "Community Engagement Worksheet",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/fia-definitions.pdf",
+      "title": "FIRST Impact Award Definitions",
+      "version": "Rev. Aug. 2026 (2027 season)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf",
+      "title": "FIRST Robotics Competition and FIRST Tech Challenge Safety Manual",
+      "version": "Rev. Sep. 2026",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "In the Outreach Basics lesson you saw the questions FIRST's **[[concept:outreach|outreach]]** worksheets ask: what to share, where, with which organizer, how to advertise and how to collect feedback. This lesson turns those answers into an **[[concept:event-plan|event plan]]**: one shared document that the whole team works from.\n\nA useful event plan answers:\n\n- **Goal**: what should change for the audience? \"Children aged 8–12 drive a robot and leave knowing how to join a robotics club\" is a goal; \"do a demo\" is not.\n- **Audience**: who, how many, what age, and what they already know.\n- **Venue**: permission from the venue, enough space for a safe robot area, power outlets, accessibility for visitors.\n- **Date and timeline**: the date first, then every task planned backwards from it.\n- **Roles**: one named person for each job.\n- **Checklist**: equipment, documents and consent forms, so nothing depends on someone's memory.\n\nThe goal and audience come from FIRST's Outreach Plan and Community Engagement worksheets; the rest is general event-planning practice.",
+        "tr": "Outreach Temelleri dersinde FIRST'ün **[[concept:outreach|outreach]]** çalışma kâğıtlarının sorduğu soruları gördün: neyi paylaşacağız, nerede, hangi organizatörle, nasıl duyuracağız, geri bildirimi nasıl toplayacağız. Bu ders o cevapları bir **[[concept:event-plan|etkinlik planına]]** dönüştürüyor: bütün takımın üzerinden çalıştığı tek bir ortak belge.\n\nİşe yarayan bir etkinlik planı şunları cevaplar:\n\n- **Amaç**: Katılımcılar için ne değişmeli? \"8–12 yaş arası çocuklar bir robot sürüyor ve bir robotik kulübüne nasıl katılacaklarını öğrenerek ayrılıyor\" bir amaçtır; \"gösteri yapalım\" değildir.\n- **Hedef kitle**: Kim, kaç kişi, hangi yaşta ve ne biliyorlar?\n- **Mekân**: Mekândan izin, güvenli bir robot alanı için yeterli yer, prizler, ziyaretçiler için erişilebilirlik.\n- **Tarih ve zaman çizelgesi**: Önce tarih, sonra her görev o tarihten geriye doğru planlanır.\n- **Görevler**: Her iş için adı belli bir kişi.\n- **Kontrol listesi**: Ekipman, belgeler ve onay formları; hiçbir şey birinin hafızasına kalmasın.\n\nAmaç ve hedef kitle FIRST'ün Outreach Plan ve Community Engagement çalışma kâğıtlarından gelir; geri kalanı genel etkinlik planlama pratiğidir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "goal-statement",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your team is planning an afternoon at a neighborhood community center. Which goal statement gives the team the most useful direction?",
+          "tr": "Takımın bir mahalle toplum merkezinde bir öğleden sonra etkinliği planlıyor. Hangi amaç cümlesi takıma en işe yarar yönü verir?"
+        },
+        "explanation": {
+          "en": "A good goal names the audience, what they will do and what should be different when they leave. That tells the team which activities to prepare, how much space is needed and what to measure afterwards.",
+          "tr": "İyi bir amaç hedef kitleyi, ne yapacaklarını ve ayrılırken neyin farklı olması gerektiğini söyler. Bu da takıma hangi etkinlikleri hazırlayacağını, ne kadar alana ihtiyaç olduğunu ve sonra neyi ölçeceğini gösterir."
+        },
+        "hint": {
+          "en": "Could you check after the event whether the goal was met?",
+          "tr": "Etkinlikten sonra amaca ulaşılıp ulaşılmadığını kontrol edebilir misin?"
+        },
+        "options": [
+          {
+            "id": "specific",
+            "text": {
+              "en": "\"About 30 children aged 8–12 each drive the robot for a few minutes and take home a flyer about the local robotics club.\"",
+              "tr": "\"8–12 yaş arası yaklaşık 30 çocuk robotu birkaç dakika sürsün ve yerel robotik kulübü hakkında bir broşürle eve gitsin.\""
+            }
+          },
+          {
+            "id": "vague",
+            "text": {
+              "en": "\"Show people our robot.\"",
+              "tr": "\"İnsanlara robotumuzu gösterelim.\""
+            },
+            "feedback": {
+              "en": "This is an activity, not a goal: it does not say for whom or what should change.",
+              "tr": "Bu bir amaç değil, bir etkinlik: kimin için olduğunu ve neyin değişmesi gerektiğini söylemiyor."
+            }
+          },
+          {
+            "id": "big",
+            "text": {
+              "en": "\"Make the whole city love robotics.\"",
+              "tr": "\"Bütün şehre robotiği sevdirelim.\""
+            },
+            "feedback": {
+              "en": "Inspiring, but no one can plan or measure it in one afternoon.",
+              "tr": "İlham verici ama bir öğleden sonrada kimse bunu planlayamaz ya da ölçemez."
+            }
+          },
+          {
+            "id": "team",
+            "text": {
+              "en": "\"Get as many photos as possible for our social media.\"",
+              "tr": "\"Sosyal medya için olabildiğince çok fotoğraf çekelim.\""
+            },
+            "feedback": {
+              "en": "This serves the team, not the audience, and photos of children need consent anyway.",
+              "tr": "Bu katılımcılara değil takıma hizmet ediyor; üstelik çocukların fotoğrafları zaten onay gerektirir."
+            }
+          }
+        ],
+        "correct": [
+          "specific"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Plan backwards from the date**\n\nOnce the date is fixed, list every task and ask: how long does it take, and what must be finished before it can start? Then count back from the event day. For example, you cannot print a flyer before the venue has confirmed the room, and you cannot announce the event before the flyer exists.\n\nPut the resulting deadlines into the team's **[[concept:content-calendar|content calendar]]** so the announcements, reminders and the post-event report are scheduled together with the event itself. Every announcement needs a clear **[[concept:call-to-action|call to action]]**: what should the reader do, by when?\n\nPlanning backwards is general project-planning practice, not a FIRST rule, but it is the easiest way to see early that a date is too close.",
+        "tr": "**Tarihten geriye doğru planla**\n\nTarih belli olunca her görevi listele ve sor: Ne kadar sürer, başlamadan önce ne bitmiş olmalı? Sonra etkinlik gününden geriye doğru say. Örneğin mekân salonu onaylamadan broşür basamazsın, broşür hazır olmadan da etkinliği duyuramazsın.\n\nÇıkan son tarihleri takımın **[[concept:content-calendar|içerik takvimine]]** ekle; böylece duyurular, hatırlatmalar ve etkinlik sonrası paylaşım etkinlikle birlikte planlanır. Her duyurunun açık bir **[[concept:call-to-action|eylem çağrısı]]** olmalı: okuyucu neyi, ne zamana kadar yapmalı?\n\nGeriye doğru planlama bir FIRST kuralı değil, genel proje planlama pratiğidir; ama bir tarihin çok yakın olduğunu erkenden görmenin en kolay yoludur."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "backward-order",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put these tasks for a library robot demo in the order they must be done.",
+          "tr": "Bir kütüphane robot gösterisi için bu görevleri yapılması gereken sıraya koy."
+        },
+        "explanation": {
+          "en": "The venue's confirmation comes first because everything else depends on the room and date. The flyer needs the confirmed details, the announcement needs the flyer, volunteers are confirmed once the format is fixed, and the robot and batteries are checked shortly before the event so they are in their final state.",
+          "tr": "Mekânın onayı önce gelir çünkü her şey salona ve tarihe bağlıdır. Broşür kesinleşmiş bilgilere, duyuru broşüre ihtiyaç duyar; format netleşince gönüllüler kesinleştirilir; robot ve bataryalar da son hâllerinde olsunlar diye etkinlikten kısa süre önce kontrol edilir."
+        },
+        "hint": {
+          "en": "Ask for each task: what must already be finished before it can start?",
+          "tr": "Her görev için sor: Başlamadan önce ne bitmiş olmalı?"
+        },
+        "items": [
+          {
+            "en": "Get written confirmation of the date and room from the library",
+            "tr": "Kütüphaneden tarih ve salon için yazılı onay al"
+          },
+          {
+            "en": "Design the flyer with the confirmed date, place and sign-up link",
+            "tr": "Kesinleşen tarih, yer ve kayıt bağlantısıyla broşürü tasarla"
+          },
+          {
+            "en": "Publish the announcement and schedule reminders in the content calendar",
+            "tr": "Duyuruyu yayınla ve hatırlatmaları içerik takvimine ekle"
+          },
+          {
+            "en": "Confirm the volunteer roles and the run-of-show with the team",
+            "tr": "Gönüllü görevlerini ve akış planını takımla kesinleştir"
+          },
+          {
+            "en": "Check the robot, charge and inspect the batteries, pack the checklist items",
+            "tr": "Robotu kontrol et, bataryaları şarj edip incele, kontrol listesindekileri topla"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "latest-request",
+        "type": "numeric",
+        "prompt": {
+          "en": "You want to run a demo at a shopping center. The center needs up to **21 days** to approve a request. After approval, your PR members need **7 days** to design and print the flyer, and the center asks that the event be advertised for at least **28 days** before it happens. At the latest, how many days before the event must you send the request?",
+          "tr": "Bir alışveriş merkezinde gösteri yapmak istiyorsunuz. Merkezin bir talebi onaylaması **21 güne** kadar sürüyor. Onaydan sonra PR üyelerinin broşürü tasarlayıp bastırması **7 gün** sürüyor ve merkez, etkinliğin en az **28 gün** önceden duyurulmasını istiyor. Talebi en geç etkinlikten kaç gün önce göndermelisiniz?"
+        },
+        "explanation": {
+          "en": "Count backwards: the advertising must start 28 days before the event, the flyer must be ready 7 days before that (35), and the approval can take 21 days before the flyer work starts: 28 + 7 + 21 = 56 days. In practice, add a few days of buffer.",
+          "tr": "Geriye doğru say: Duyuru etkinlikten 28 gün önce başlamalı, broşür bundan 7 gün önce hazır olmalı (35) ve onay, broşür çalışması başlamadan önce 21 gün sürebilir: 28 + 7 + 21 = 56 gün. Uygulamada birkaç günlük pay da ekle."
+        },
+        "hint": {
+          "en": "The tasks happen one after another, so their durations add up.",
+          "tr": "Görevler art arda geliyor; süreleri toplanır."
+        },
+        "answer": 56,
+        "tolerance": 0,
+        "unit": {
+          "en": "days",
+          "tr": "gün"
+        },
+        "commonMistakes": [
+          {
+            "value": 49,
+            "feedback": {
+              "en": "You left out the 7 days for the flyer, which can only start after approval.",
+              "tr": "Yalnızca onaydan sonra başlayabilen 7 günlük broşür süresini unuttun."
+            }
+          },
+          {
+            "value": 35,
+            "feedback": {
+              "en": "You left out the approval time: the center may need 21 days before you can even design the flyer.",
+              "tr": "Onay süresini unuttun: Merkez, broşürü tasarlayabilmen için önce 21 güne ihtiyaç duyabilir."
+            }
+          },
+          {
+            "value": 28,
+            "feedback": {
+              "en": "28 days is only the advertising period; approval and flyer design come before it.",
+              "tr": "28 gün yalnızca duyuru süresi; onay ve broşür tasarımı ondan önce gelir."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**One name per job**\n\n\"Everyone helps\" usually means nobody is sure who does what. Give each role to a named person, with a backup. Typical roles for a demo:\n\n- **Event lead**: the organizer's single contact person, owns the plan and the timeline.\n- **Robot and safety lead**: robot area, batteries, safety briefing (next lesson).\n- **Greeters and activity hosts**: welcome visitors, run the hands-on table.\n- **Media**: photos and video, only within the consent arrangements.\n- **Data**: counts visitors and collects feedback, so the event can be reported later.\n\nThe team, not one member, must be involved: for the **[[concept:first-impact-award|FIRST Impact Award]]**, FIRST's Definitions (2027 season) say a team **Hosted** an event only when its members did the majority of the planning and on-site execution, took primary accountability, and both mentors and students were involved. Sending many volunteers to someone else's event is **Supported**, not Hosted.",
+        "tr": "**Her işe bir isim**\n\n\"Herkes yardım eder\" çoğu zaman kimin ne yapacağından kimsenin emin olmadığı anlamına gelir. Her görevi adı belli bir kişiye ve bir yedeğe ver. Bir gösteri için tipik görevler:\n\n- **Etkinlik sorumlusu**: Organizatörün tek muhatabı; planın ve zaman çizelgesinin sahibi.\n- **Robot ve güvenlik sorumlusu**: Robot alanı, bataryalar, güvenlik brifingi (bir sonraki ders).\n- **Karşılama ve etkinlik görevlileri**: Ziyaretçileri karşılar, uygulama masasını yürütür.\n- **Medya**: Fotoğraf ve video; yalnızca onay düzenlemesi çerçevesinde.\n- **Veri**: Ziyaretçileri sayar ve geri bildirim toplar; etkinlik sonradan raporlanabilsin.\n\nİşi tek bir üye değil takım yapmalı: **[[concept:first-impact-award|FIRST Impact Award]]** için FIRST'ün Tanımları (2027 sezonu), bir takımın bir etkinliği ancak üyeleri planlamanın ve sahadaki yürütmenin çoğunu yaptıysa, birincil sorumluluğu üstlendiyse ve hem mentorlar hem öğrenciler katıldıysa **Hosted** (ev sahipliği yaptı) saydığını söyler. Başkasının etkinliğine çok sayıda gönüllü göndermek **Hosted** değil **Supported**'dır (destek verdi)."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "roles",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each task on the event day to the role that owns it.",
+          "tr": "Etkinlik günündeki her görevi ondan sorumlu rolle eşleştir."
+        },
+        "explanation": {
+          "en": "Each task belongs to the person whose job it is in the plan: the event lead speaks to the organizer, the safety lead owns the robot area and batteries, media works within the consent arrangements, and the data role keeps the counts that will later become evidence.",
+          "tr": "Her görev, plandaki işi o olan kişiye aittir: Organizatörle etkinlik sorumlusu konuşur, robot alanı ve bataryalar güvenlik sorumlusundadır, medya onay düzenlemesi çerçevesinde çalışır, veri görevlisi de sonradan kanıta dönüşecek sayıları tutar."
+        },
+        "hint": {
+          "en": "Who would the organizer expect to call if the room changes?",
+          "tr": "Salon değişirse organizatör kimi aramayı bekler?"
+        },
+        "pairs": [
+          {
+            "id": "lead",
+            "left": {
+              "en": "Tells the librarian that the team has arrived and agrees on any last-minute change",
+              "tr": "Kütüphane görevlisine takımın geldiğini söyler ve son dakika değişikliklerinde anlaşır"
+            },
+            "right": {
+              "en": "Event lead",
+              "tr": "Etkinlik sorumlusu"
+            }
+          },
+          {
+            "id": "safety",
+            "left": {
+              "en": "Sets up the barrier around the drive area and checks every battery before it goes in the robot",
+              "tr": "Sürüş alanının çevresine bariyeri kurar ve her bataryayı robota takılmadan önce kontrol eder"
+            },
+            "right": {
+              "en": "Robot and safety lead",
+              "tr": "Robot ve güvenlik sorumlusu"
+            }
+          },
+          {
+            "id": "media",
+            "left": {
+              "en": "Takes photos only of the people on the consent list",
+              "tr": "Yalnızca onay listesindeki kişilerin fotoğrafını çeker"
+            },
+            "right": {
+              "en": "Media",
+              "tr": "Medya"
+            }
+          },
+          {
+            "id": "data",
+            "left": {
+              "en": "Keeps a tally of visitors at the table and hands out the feedback cards",
+              "tr": "Masadaki ziyaretçileri sayar ve geri bildirim kartlarını dağıtır"
+            },
+            "right": {
+              "en": "Data",
+              "tr": "Veri"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "hosted-or-supported",
+        "type": "true-false",
+        "prompt": {
+          "en": "Your regional FIRST partner organizes a K-8 robotics event. Twelve of your students volunteer for the whole day. Under the FIRST Impact Award Definitions (2027 season), your team may describe this as having **Hosted** the event.",
+          "tr": "Bölgenizdeki FIRST ortağı bir K-8 robotik etkinliği düzenliyor. On iki öğrenciniz bütün gün gönüllü çalışıyor. FIRST Impact Award Tanımlarına (2027 sezonu) göre takımınız bunu etkinliğe **ev sahipliği yaptı (Hosted)** diye anlatabilir."
+        },
+        "explanation": {
+          "en": "False. Hosting requires the team to do the majority of the planning and on-site execution and to hold primary accountability, with both mentors and students involved. The Definitions say that providing more volunteers than other teams is not enough. Multiple members volunteering for the entire event fits **Supported**.",
+          "tr": "Yanlış. Ev sahipliği için takımın planlamanın ve sahadaki yürütmenin çoğunu yapması ve birincil sorumluluğu üstlenmesi, ayrıca hem mentorların hem öğrencilerin katılması gerekir. Tanımlar, diğer takımlardan daha çok gönüllü göndermenin yeterli olmadığını söyler. Birden fazla üyenin etkinliğin tamamında gönüllü çalışması **Supported** tanımına uyar."
+        },
+        "hint": {
+          "en": "Who planned the event and who was accountable for it?",
+          "tr": "Etkinliği kim planladı ve sorumluluğu kimdeydi?"
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "room-change",
+        "type": "scenario",
+        "prompt": {
+          "en": "Ten days before your library demo, the librarian writes that the large hall is no longer available. You can have a smaller reading room instead: about 6 × 5 meters, with tables that cannot be moved.",
+          "tr": "Kütüphane gösterinizden on gün önce kütüphane görevlisi büyük salonun artık müsait olmadığını yazıyor. Bunun yerine daha küçük bir okuma odası verebilir: yaklaşık 6 × 5 metre, masaları taşınamıyor."
+        },
+        "explanation": {
+          "en": "A plan is a tool, not a promise to run it unchanged. When the venue changes, the event lead checks the goal (children try robotics and learn about the club) and changes the format to one that is safe in the new space, then tells the audience. The FIRST Safety Manual (Rev. Sep. 2026) asks for open space between people and robots and for people to be behind shielding or a marked-off area while robots operate, which a small room full of fixed tables cannot provide for a full-size robot driving.",
+          "tr": "Plan bir araçtır; olduğu gibi uygulanacağına dair bir söz değildir. Mekân değişince etkinlik sorumlusu amaca (çocuklar robotiği denesin ve kulübü öğrensin) bakar, formatı yeni alanda güvenli olacak şekilde değiştirir ve sonra katılımcılara haber verir. FIRST Safety Manual (Rev. Sep. 2026), insanlarla robotlar arasında açık alan bırakılmasını ve robotlar çalışırken insanların bir koruyucunun arkasında ya da işaretli bir alanın dışında olmasını ister; sabit masalarla dolu küçük bir oda, tam boyutlu bir robotun sürülmesi için bunu sağlayamaz."
+        },
+        "hint": {
+          "en": "Go back to the goal: does it require the full robot to drive?",
+          "tr": "Amaca geri dön: Amaç tam boyutlu robotun sürülmesini gerektiriyor mu?"
+        },
+        "start": "choose",
+        "nodes": [
+          {
+            "id": "choose",
+            "text": {
+              "en": "What do you do with the plan?",
+              "tr": "Planla ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "same",
+                "text": {
+                  "en": "Keep the plan: the robot will drive between the tables, the drivers will be careful",
+                  "tr": "Planı koru: Robot masaların arasında sürülecek, sürücüler dikkatli olur"
+                },
+                "next": "crowded"
+              },
+              {
+                "id": "adapt",
+                "text": {
+                  "en": "Change the format: the robot is shown powered off on a table, and children drive a small classroom robot inside a taped-off area",
+                  "tr": "Formatı değiştir: Robot kapalı hâlde masada sergilensin, çocuklar bantla ayrılmış bir alanda küçük bir sınıf robotu sürsün"
+                },
+                "next": "tell"
+              },
+              {
+                "id": "cancel",
+                "text": {
+                  "en": "Cancel the event without offering an alternative",
+                  "tr": "Alternatif önermeden etkinliği iptal et"
+                },
+                "next": "cancelled"
+              }
+            ]
+          },
+          {
+            "id": "crowded",
+            "text": {
+              "en": "With children standing between fixed tables there is no marked-off area and no open space around the robot. During the first run a child steps into its path and the driver has to stop it centimeters away. The librarian ends the demo; the Safety Manual's rule of keeping people out of the area of an operating robot could not be met in this room.",
+              "tr": "Sabit masaların arasında duran çocuklarla ne işaretli bir alan ne de robotun çevresinde açık alan var. İlk sürüşte bir çocuk robotun önüne çıkıyor ve sürücü robotu birkaç santim kala durduruyor. Kütüphane görevlisi gösteriyi bitiriyor; Safety Manual'ın çalışan bir robotun alanından insanları uzak tutma kuralı bu odada karşılanamazdı."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "cancelled",
+            "text": {
+              "en": "The library had already announced the event to families. Cancelling without an alternative leaves the librarian with disappointed visitors, and the team loses a partner that wanted to work with it. The goal could still have been reached in a different format.",
+              "tr": "Kütüphane etkinliği ailelere zaten duyurmuştu. Alternatif sunmadan iptal etmek, kütüphane görevlisini hayal kırıklığına uğramış ziyaretçilerle baş başa bırakır ve takım, kendisiyle çalışmak isteyen bir ortağı kaybeder. Amaca farklı bir formatla yine ulaşılabilirdi."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "tell",
+            "text": {
+              "en": "The new format fits the room. What else must change?",
+              "tr": "Yeni format odaya uyuyor. Başka ne değişmeli?"
+            },
+            "choices": [
+              {
+                "id": "update",
+                "text": {
+                  "en": "Agree the new format with the librarian in writing, update the announcement and the checklist, and brief the volunteers",
+                  "tr": "Yeni formatı kütüphane görevlisiyle yazılı olarak netleştir, duyuruyu ve kontrol listesini güncelle, gönüllüleri bilgilendir"
+                },
+                "next": "good"
+              },
+              {
+                "id": "silent",
+                "text": {
+                  "en": "Nothing; the visitors will see the change when they arrive",
+                  "tr": "Hiçbir şey; ziyaretçiler değişikliği geldiklerinde görür"
+                },
+                "next": "surprised"
+              }
+            ]
+          },
+          {
+            "id": "good",
+            "text": {
+              "en": "Families arrive knowing what to expect, every child gets a turn at the small robot, and the team's robot draws questions on its table. The librarian invites the team back for the next school holiday because the change was handled professionally.",
+              "tr": "Aileler ne bekleyeceklerini bilerek geliyor, her çocuk küçük robotu sürme sırası alıyor ve takımın robotu masasında soru topluyor. Değişiklik profesyonelce yönetildiği için kütüphane görevlisi takımı bir sonraki okul tatilinde yeniden davet ediyor."
+            },
+            "outcome": "success"
+          },
+          {
+            "id": "surprised",
+            "text": {
+              "en": "The old announcement still promised a \"driving robot show in the main hall\". Families go to the wrong room, some leave, and the volunteers bring equipment that does not fit. Changing the plan without updating everyone who relies on it causes most of the damage a cancellation would.",
+              "tr": "Eski duyuru hâlâ \"ana salonda robot sürüş gösterisi\" vaat ediyordu. Aileler yanlış salona gidiyor, bazıları ayrılıyor, gönüllüler de odaya sığmayan ekipman getiriyor. Plana güvenen herkesi bilgilendirmeden planı değiştirmek, iptalin vereceği zararın çoğunu verir."
+            },
+            "outcome": "failure"
+          }
+        ]
+      }
+    }
+  ]
+}

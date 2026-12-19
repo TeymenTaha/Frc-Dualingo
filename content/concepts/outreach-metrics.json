@@ -1,0 +1,54 @@
+{
+  "slug": "outreach-metrics",
+  "track": "pr",
+  "title": {
+    "en": "Outreach metrics",
+    "tr": "Outreach ölçütleri"
+  },
+  "summary": {
+    "en": "Numbers that describe outreach honestly: how many people were reached (breadth), how much time and engagement each received (depth), what changed for them, and what continued afterwards.",
+    "tr": "Outreach'i dürüstçe anlatan sayılar: Kaç kişiye ulaşıldığı (genişlik), her birinin ne kadar zaman ve etkileşim aldığı (derinlik), onlar için neyin değiştiği ve sonrasında neyin devam ettiği."
+  },
+  "detail": {
+    "en": "Breadth is Reach. FIRST's Impact Award Definitions (2027 season) count people who observed or interacted with the team, not everyone at a venue, ask teams not to embellish numbers, and to estimate on the low end when in doubt.\n\nDepth counts sessions, contact hours and returning participants. Change is measured with short before/after surveys that ask the same questions in the same words; general survey practice (Pew Research Center) warns against loaded words and questions that ask two things at once.\n\nReport percentages with their base: say how many people answered, keep percentage points and relative change apart, and do not count the same person once per visit as separate people reached.",
+    "tr": "Genişlik, Reach'tir. FIRST'ün Impact Award Tanımları (2027 sezonu) mekândaki herkesi değil, takımı gören ya da takımla etkileşime giren kişileri sayar; takımlardan sayıları süslememelerini ve emin olmadıklarında düşük tarafta tahmin etmelerini ister.\n\nDerinlik; oturumları, temas saatlerini ve geri gelen katılımcıları sayar. Değişim, aynı soruları aynı kelimelerle soran kısa önce/sonra anketleriyle ölçülür; genel anket pratiği (Pew Research Center) yüklü kelimelere ve aynı anda iki şey soran sorulara karşı uyarır.\n\nYüzdeleri tabanlarıyla birlikte bildir: Kaç kişinin cevap verdiğini söyle, yüzde puanı ve göreli değişimi birbirinden ayır ve aynı kişiyi her ziyareti için ayrı bir ulaşılan kişi olarak sayma."
+  },
+  "usage": {
+    "en": "The data volunteer records each activity's reach, hours and survey results in the outreach log, so the essay and sponsor reports can quote breadth and depth with their sources.",
+    "tr": "Veri gönüllüsü her etkinliğin erişimini, saatlerini ve anket sonuçlarını outreach kayıtlarına işler; böylece yazılar ve sponsor raporları genişliği ve derinliği kaynaklarıyla birlikte aktarabilir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "\"Coding club: 25 students reached (school's list), 8 sessions, 200 attendances, 16 hours per student; 'I could build a robot' rose from 60% to 85% among the same students.\" (Illustrative.)",
+        "tr": "\"Kodlama kulübü: 25 öğrenciye ulaşıldı (okulun listesi), 8 oturum, 200 katılım, öğrenci başına 16 saat; 'Ben de robot yapabilirim' diyenler aynı öğrenciler arasında %60'tan %85'e çıktı.\" (Örnektir.)"
+      }
+    },
+    {
+      "text": {
+        "en": "\"27 of the 30 children who returned a card chose the most positive answer\" is honest; \"90% of our 120 attendees loved it\" is not, because 90 children did not answer.",
+        "tr": "\"Kartı dolduran 30 çocuğun 27'si en olumlu cevabı seçti\" dürüsttür; \"120 katılımcımızın %90'ı çok sevdi\" değildir, çünkü 90 çocuk cevap vermedi."
+      }
+    }
+  ],
+  "related": [
+    "impact-evidence",
+    "engagement-metrics",
+    "first-impact-award",
+    "outreach"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/fia-definitions.pdf",
+      "title": "FIRST Impact Award Definitions",
+      "version": "Rev. Aug. 2026 (2027 season)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.pewresearch.org/writing-survey-questions/",
+      "title": "Writing Survey Questions (Pew Research Center)",
+      "version": "General survey practice",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "slug": "robot-demo-safety",
+  "track": "pr",
+  "title": {
+    "en": "Robot demo safety",
+    "tr": "Robot gösterisi güvenliği"
+  },
+  "summary": {
+    "en": "The precautions for running a robot in front of the public: a marked-off drive area, a trained driver and spotter, everyone able to stop the robot, safe battery handling and emergency preparation.",
+    "tr": "Halkın önünde robot çalıştırırken alınan önlemler: işaretli bir sürüş alanı, eğitimli bir sürücü ve gözcü, robotu herkesin durdurabilmesi, güvenli batarya kullanımı ve acil durum hazırlığı."
+  },
+  "detail": {
+    "en": "The FIRST Robotics Competition and FIRST Tech Challenge Safety Manual (Rev. Sep. 2026) has no separate demo chapter, but it applies to anyone involved with FIRST, including spectators, and its rules carry over: participants must be behind shielding or in a marked-off safety area when robots are actively operating; keep open space between humans and robots; when a robot is enabled, leave room for any mechanism to move unexpectedly to its full extent; everyone near a running robot wears rated safety glasses; cover exposed battery terminals with insulating material; never carry a battery by its leads; give chargers free air circulation.\n\nFIRST's \"Rogue Robots\" post (2016) adds that the E-Stop key should be labeled and that everyone has permission to disable the robot. How to disable and E-Stop depends on the control system: on the 2026 FRC Driver Station (roboRIO), Enter disables and the space bar E-Stops; the 2027 season uses Systemcore with a new FIRST Driver Station, so check the current WPILib documentation.\n\nThe Youth Protection Program Guide (2026) asks teams to follow the FIRST safety manuals, to have qualified adults oversee robot use and to be prepared for emergencies, including a first-aid kit.",
+    "tr": "FIRST Robotics Competition ve FIRST Tech Challenge Safety Manual'ın (Rev. Sep. 2026) gösteriler için ayrı bir bölümü yoktur; ama seyirciler dâhil FIRST'le ilgili herkes için geçerlidir ve kuralları gösterilere de uyar: Robotlar aktif olarak çalışırken katılımcılar bir koruyucunun arkasında ya da işaretli bir güvenlik alanının dışında olmalıdır; insanlarla robotlar arasında açık alan bırakılmalıdır; robot etkinken herhangi bir mekanizmanın beklenmedik şekilde tam açıklığına kadar hareket edebileceği yer bırakılmalıdır; çalışan bir robotun yakınındaki herkes standartlara uygun koruyucu gözlük takar; açıktaki batarya uçları yalıtkan malzemeyle kapatılır; batarya asla kablolarından taşınmaz; şarj cihazlarının çevresinde hava serbestçe dolaşmalıdır.\n\nFIRST'ün \"Rogue Robots\" yazısı (2016), E-Stop tuşunun etiketlenmesi gerektiğini ve herkesin robotu devre dışı bırakma izni olduğunu ekler. Devre dışı bırakma ve E-Stop yöntemi kontrol sistemine bağlıdır: 2026 FRC Driver Station'da (roboRIO) Enter devre dışı bırakır, boşluk tuşu E-Stop yapar; 2027 sezonunda yeni bir FIRST Driver Station ile Systemcore kullanılır, bu yüzden güncel WPILib belgelerini kontrol et.\n\nYouth Protection Program Guide (2026), takımlardan FIRST güvenlik kılavuzlarına uymalarını, robot kullanımını yetkin yetişkinlerin denetlemesini ve ilk yardım çantası dâhil acil durumlara hazırlıklı olmalarını ister."
+  },
+  "usage": {
+    "en": "Before every demo the safety lead sets up the barrier, labels the E-Stop key, inspects and tapes the batteries, and briefs all volunteers, including that anyone may stop the robot.",
+    "tr": "Her gösteriden önce güvenlik sorumlusu bariyeri kurar, E-Stop tuşunu etiketler, bataryaları inceleyip bantlar ve bütün gönüllülere, robotu herkesin durdurabileceği de dâhil olmak üzere brifing verir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A school hall demo: rope barrier with the audience seated outside, one driver at the Driver Station, a spotter whose only job is to watch the rope, slow driving, no autonomous routines, spare batteries with taped terminals in a cart, the charger on an open shelf, and a first-aid kit at the entrance.",
+        "tr": "Bir okul salonu gösterisi: Seyircinin dışarıda oturduğu bir ip bariyer, Driver Station başında bir sürücü, tek işi ipi izlemek olan bir gözcü, yavaş sürüş, otonom rutin yok, bir arabada uçları bantlı yedek bataryalar, açık bir rafta şarj cihazı ve girişte bir ilk yardım çantası."
+      }
+    }
+  ],
+  "related": [
+    "event-plan",
+    "run-of-show",
+    "outreach"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf",
+      "title": "FIRST Robotics Competition and FIRST Tech Challenge Safety Manual",
+      "version": "Rev. Sep. 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/community-blog/2016-rogue-robots",
+      "title": "Rogue Robots (FIRST Robotics Competition blog)",
+      "version": "March 10, 2016",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station.html",
+      "title": "FRC Driver Station Powered by NI LabVIEW (WPILib docs)",
+      "version": "WPILib docs, stable (2026 season)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://wpilib.org/blog/the-2027-first-driver-station",
+      "title": "The 2027 FIRST Driver Station (WPILib blog)",
+      "version": "April 24, 2026; 2027 season, Systemcore",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/resource/ypp/ypp-guide_safety-requirements-for-team-actvities.pdf",
+      "title": "FIRST Youth Protection Program Guide – Appendix C: Safety Requirements for Team Activities",
+      "version": "2026 Guide",
+      "accessed": "2026-12-19"
+    }
+  ]
+}
