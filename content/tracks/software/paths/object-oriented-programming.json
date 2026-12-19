@@ -1,0 +1,108 @@
+{
+  "slug": "object-oriented-programming",
+  "title": {
+    "en": "Object-Oriented Programming",
+    "tr": "Nesne Yönelimli Programlama"
+  },
+  "description": {
+    "en": "Loops, collections, enums, interfaces, polymorphism and lambdas: the Java behind real robot code.",
+    "tr": "Döngüler, koleksiyonlar, enum'lar, interface'ler, polimorfizm ve lambda'lar: gerçek robot kodunun arkasındaki Java."
+  },
+  "requires": [
+    "java-fundamentals"
+  ],
+  "stages": [
+    {
+      "slug": "java-collections",
+      "title": {
+        "en": "Loops and Collections",
+        "tr": "Döngüler ve Koleksiyonlar"
+      },
+      "description": {
+        "en": "Repeat work and keep many values together.",
+        "tr": "İşleri tekrarla ve birçok değeri bir arada tut."
+      },
+      "lessons": [
+        {
+          "slug": "java-loops",
+          "title": {
+            "en": "Loops",
+            "tr": "Döngüler"
+          },
+          "description": {
+            "en": "for, while, the enhanced for, break and continue.",
+            "tr": "for, while, gelişmiş for, break ve continue."
+          }
+        },
+        {
+          "slug": "java-arrays-and-lists",
+          "title": {
+            "en": "Arrays and Lists",
+            "tr": "Diziler ve Listeler"
+          },
+          "description": {
+            "en": "Fixed-length arrays, growing ArrayLists and index bounds.",
+            "tr": "Sabit uzunluklu diziler, büyüyen ArrayList'ler ve indeks sınırları."
+          }
+        },
+        {
+          "slug": "java-enums",
+          "title": {
+            "en": "Enums",
+            "tr": "Enum'lar"
+          },
+          "description": {
+            "en": "Model robot states and modes with enums.",
+            "tr": "Robot durumlarını ve modlarını enum'larla modelle."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "java-abstraction",
+      "title": {
+        "en": "Abstraction",
+        "tr": "Soyutlama"
+      },
+      "description": {
+        "en": "Write code that depends on contracts, not on concrete classes.",
+        "tr": "Somut sınıflara değil, sözleşmelere bağlı kod yaz."
+      },
+      "lessons": [
+        {
+          "slug": "java-interfaces",
+          "title": {
+            "en": "Interfaces",
+            "tr": "Interface'ler"
+          },
+          "description": {
+            "en": "Define contracts with interface and fulfil them with implements.",
+            "tr": "interface ile sözleşme tanımla, implements ile yerine getir."
+          }
+        },
+        {
+          "slug": "java-polymorphism",
+          "title": {
+            "en": "Polymorphism",
+            "tr": "Polimorfizm"
+          },
+          "description": {
+            "en": "One reference type, many objects: dynamic dispatch.",
+            "tr": "Tek referans tipi, birçok nesne: dinamik bağlama."
+          }
+        },
+        {
+          "slug": "java-lambdas",
+          "title": {
+            "en": "Lambdas",
+            "tr": "Lambda'lar"
+          },
+          "description": {
+            "en": "Pass behaviour as data, the way WPILib does.",
+            "tr": "Davranışı, WPILib'in yaptığı gibi veri olarak aktar."
+          }
+        }
+      ]
+    }
+  ]
+}

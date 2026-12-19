@@ -1,0 +1,50 @@
+{
+  "slug": "array-list",
+  "track": "software",
+  "title": {
+    "en": "`ArrayList`",
+    "tr": "`ArrayList`"
+  },
+  "summary": {
+    "en": "A list from `java.util` that grows and shrinks as you add and remove elements.",
+    "tr": "Eleman ekleyip çıkardıkça büyüyen ve küçülen, `java.util` paketindeki bir liste."
+  },
+  "detail": {
+    "en": "`ArrayList<String> steps = new ArrayList<>();` creates an empty list. `add(x)` appends, `get(i)` reads, `set(i, x)` replaces and `remove(i)` deletes the element at index `i`, shifting later elements left. `size()` returns the number of elements. An index outside 0 to `size() - 1` throws an `IndexOutOfBoundsException`.\n\nThe element type in angle brackets must be a class type, so use `Integer`, `Double` or `Boolean` instead of `int`, `double` or `boolean`; Java converts between them automatically.",
+    "tr": "`ArrayList<String> steps = new ArrayList<>();` boş bir liste oluşturur. `add(x)` sona ekler, `get(i)` okur, `set(i, x)` değiştirir ve `remove(i)`, `i` indeksindeki elemanı silip sonraki elemanları sola kaydırır. `size()` eleman sayısını döndürür. 0 ile `size() - 1` aralığı dışındaki bir indeks `IndexOutOfBoundsException` fırlatır.\n\nKöşeli parantez içindeki eleman tipi bir sınıf tipi olmalıdır; bu yüzden `int`, `double` ya da `boolean` yerine `Integer`, `Double` ya da `Boolean` kullan. Java aralarında otomatik dönüşüm yapar."
+  },
+  "usage": {
+    "en": "Use an `ArrayList` when the number of items changes while the program runs: targets seen by a camera, steps of an autonomous plan, events logged during a match, or a list of mechanisms to stop.",
+    "tr": "Program çalışırken eleman sayısı değişiyorsa `ArrayList` kullan: kameranın gördüğü hedefler, bir otonom planın adımları, maç sırasında kaydedilen olaylar ya da durdurulacak mekanizmaların listesi."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "After `remove(0)`, the next element moves to index 0.",
+        "tr": "`remove(0)`'dan sonra bir sonraki eleman 0. indekse geçer."
+      },
+      "code": "ArrayList<String> steps = new ArrayList<>();\nsteps.add(\"drive\");\nsteps.add(\"shoot\");\nsteps.remove(0);\nSystem.out.println(steps.get(0));   // shoot\nSystem.out.println(steps.size());   // 1"
+    }
+  ],
+  "related": [
+    "array",
+    "for-loop",
+    "primitive-type",
+    "object",
+    "polymorphism"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/ArrayList.html",
+      "title": "ArrayList (Java SE 17 API)",
+      "version": "Java SE 17",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/generics/restrictions.html",
+      "title": "Restrictions on Generics – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "lambda-expression",
+  "track": "software",
+  "title": {
+    "en": "Lambda expression",
+    "tr": "Lambda ifadesi"
+  },
+  "summary": {
+    "en": "A short, unnamed function written inline, such as `() -> controller.getLeftY()`, used where a functional interface is expected.",
+    "tr": "Satır içinde yazılan kısa, isimsiz bir fonksiyon; örneğin `() -> controller.getLeftY()`. Fonksiyonel interface beklenen yerlerde kullanılır."
+  },
+  "detail": {
+    "en": "Syntax: parameters in parentheses, the arrow `->`, then a body. A single expression is returned automatically; several statements need braces `{ }` (and `return` if a value is returned). Parentheses can be left out for a single parameter.\n\nCreating a lambda does not run it; the body runs each time the interface method is called. A lambda may use local variables only if they are final or effectively final.\n\nA **method reference** such as `m_intake::stop` is a shorter form of a lambda that only calls one existing method (`() -> m_intake.stop()`).",
+    "tr": "Söz dizimi: parantez içinde parametreler, `->` oku, ardından gövde. Tek bir ifade otomatik olarak döndürülür; birden fazla ifade süslü parantez `{ }` (değer döndürülüyorsa `return`) gerektirir. Tek parametrede parantez yazılmayabilir.\n\nLambda oluşturmak onu çalıştırmaz; gövde, interface metodu her çağrıldığında çalışır. Lambda, yerel değişkenleri yalnızca final ya da fiilen final iseler kullanabilir.\n\n`m_intake::stop` gibi bir **metot referansı**, yalnızca var olan tek bir metodu çağıran bir lambda'nın kısa biçimidir (`() -> m_intake.stop()`)."
+  },
+  "usage": {
+    "en": "WPILib command-based code is full of lambdas: inline commands (`m_intake.run(() -> m_intake.setSpeed(0.6))`), default drive commands that read the joystick every loop (`() -> -m_driverController.getLeftY()`), and end conditions.",
+    "tr": "WPILib command-based kodu lambda'larla doludur: satır içi command'lar (`m_intake.run(() -> m_intake.setSpeed(0.6))`), joystick'i her döngüde okuyan varsayılan sürüş command'ları (`() -> -m_driverController.getLeftY()`) ve bitiş koşulları."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Passing functions, not values: the command reads the stick every loop.",
+        "tr": "Değer değil fonksiyon vermek: command çubuğu her döngüde okur."
+      },
+      "code": "new DefaultDrive(\n    m_robotDrive,\n    () -> -m_driverController.getLeftY(),\n    () -> -m_driverController.getRightX());"
+    },
+    {
+      "text": {
+        "en": "A lambda and the equivalent method reference.",
+        "tr": "Bir lambda ve ona eşdeğer metot referansı."
+      },
+      "code": "Command stop1 = m_intake.runOnce(() -> m_intake.stop());\nCommand stop2 = m_intake.runOnce(m_intake::stop);"
+    }
+  ],
+  "related": [
+    "functional-interface",
+    "interface",
+    "method",
+    "command"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html",
+      "title": "Lambda Expressions – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/methodreferences.html",
+      "title": "Method References – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/basic-programming/functions-as-data.html",
+      "title": "Treating Functions as Data – WPILib docs",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/commands.html",
+      "title": "Commands – WPILib docs",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "slug": "for-loop",
+  "track": "software",
+  "title": {
+    "en": "`for` loop",
+    "tr": "`for` döngüsü"
+  },
+  "summary": {
+    "en": "Repeats a block a counted number of times, or visits every element of an array or collection.",
+    "tr": "Bir bloğu sayılı sayıda tekrarlar ya da bir dizinin veya koleksiyonun her elemanını dolaşır."
+  },
+  "detail": {
+    "en": "The counting form has three parts: `for (start; condition; update)`. The start runs once, the condition is checked before every repetition and the update runs after every repetition. `for (int i = 0; i < n; i++)` runs `n` times with `i` = 0 to n - 1.\n\nThe enhanced form `for (Type x : items)` visits every element of an array or collection in order, without an index. `break` ends the loop; `continue` skips to the next repetition.",
+    "tr": "Sayaçlı biçimin üç bölümü vardır: `for (başlangıç; koşul; güncelleme)`. Başlangıç bir kez çalışır, koşul her tekrardan önce kontrol edilir, güncelleme her tekrardan sonra çalışır. `for (int i = 0; i < n; i++)`, `i` 0'dan n - 1'e kadar olmak üzere `n` kez çalışır.\n\nGelişmiş biçim `for (Tip x : elemanlar)`, bir dizinin ya da koleksiyonun her elemanını indeks kullanmadan sırayla dolaşır. `break` döngüyü bitirir; `continue` bir sonraki tekrara geçer."
+  },
+  "usage": {
+    "en": "Robot code uses `for` loops for quick work over a known set of items, such as configuring four swerve modules or going through the targets a camera reports. In WPILib periodic code and commands, loops must finish quickly; they must not wait for something to happen.",
+    "tr": "Robot kodu `for` döngülerini, dört swerve modülünü yapılandırmak ya da kameranın bildirdiği hedefleri dolaşmak gibi bilinen bir eleman kümesi üzerindeki hızlı işler için kullanır. WPILib periyodik kodunda ve command'larda döngüler hızlıca bitmelidir; bir şeyin olmasını beklememelidir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Counting form: runs 4 times.",
+        "tr": "Sayaçlı biçim: 4 kez çalışır."
+      },
+      "code": "for (int i = 0; i < 4; i++) {\n    System.out.println(\"Module \" + i);\n}"
+    },
+    {
+      "text": {
+        "en": "Enhanced form: one repetition per element.",
+        "tr": "Gelişmiş biçim: her eleman için bir tekrar."
+      },
+      "code": "int[] canIds = {11, 12, 13, 14};\nfor (int id : canIds) {\n    System.out.println(\"CAN \" + id);\n}"
+    }
+  ],
+  "related": [
+    "while-loop",
+    "array",
+    "array-list",
+    "int-type",
+    "variable"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html",
+      "title": "The for Statement – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/branch.html",
+      "title": "Branching Statements – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/commands.html",
+      "title": "Commands – WPILib docs",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

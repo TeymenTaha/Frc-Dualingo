@@ -1,0 +1,303 @@
+{
+  "slug": "java-polymorphism",
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html",
+      "title": "Polymorphism – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/IandI/interfaceAsType.html",
+      "title": "Using an Interface as a Type – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/ArrayList.html",
+      "title": "ArrayList (Java SE 17 API)",
+      "version": "Java SE 17",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/2024/docs/yearly-overview/yearly-changelog.html",
+      "title": "New for 2024 – WPILib docs (\"Projects now default to supporting Java 17 features\")",
+      "version": "WPILib 2024",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "In the Inheritance lesson you saw `Mechanism m = new Arm();`: a variable of the parent type can refer to an object of a subclass. The same works with interfaces: a `SafeStop` variable can refer to any object whose class implements `SafeStop`.\n\nThis is [[concept:polymorphism|polymorphism]] (\"many forms\"): one reference type, many kinds of objects behind it. Its real power shows in a collection. Put different mechanisms into one `ArrayList<SafeStop>` and stop them all with one loop. For each element, Java runs the `stop()` of **that object's class**.",
+        "tr": "Kalıtım dersinde `Mechanism m = new Arm();` ifadesini görmüştün: üst tipteki bir değişken, bir alt sınıfın nesnesini gösterebilir. Aynısı interface'lerle de çalışır: `SafeStop` tipindeki bir değişken, sınıfı `SafeStop`'u uygulayan herhangi bir nesneyi gösterebilir.\n\nBuna [[concept:polymorphism|polimorfizm (çok biçimlilik)]] denir: tek bir referans tipi, arkasında birçok nesne türü. Asıl gücü bir koleksiyonda ortaya çıkar. Farklı mekanizmaları tek bir `ArrayList<SafeStop>` içine koy ve hepsini tek bir döngüyle durdur. Java her eleman için **o nesnenin sınıfına ait** `stop()` metodunu çalıştırır."
+      },
+      "code": "public interface SafeStop {\n    void stop();\n}\n\npublic class Intake implements SafeStop {\n    @Override\n    public void stop() {\n        System.out.println(\"Intake: rollers off\");\n    }\n}\n\npublic class Arm implements SafeStop {\n    @Override\n    public void stop() {\n        System.out.println(\"Arm: hold angle\");\n    }\n\n    public void setAngle(double degrees) {\n        // move the arm\n    }\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "loop-dispatch",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "`Shooter` also implements `SafeStop`; its `stop()` prints `Shooter: flywheel coast`. What does this print?",
+          "tr": "`Shooter` da `SafeStop`'u uyguluyor; onun `stop()` metodu `Shooter: flywheel coast` yazdırıyor. Bu kod ne yazdırır?"
+        },
+        "explanation": {
+          "en": "The list keeps the order of `add`. Every element has the type `SafeStop`, but each call runs the `stop()` of the actual object: `Intake`, then `Arm`, then `Shooter`.",
+          "tr": "Liste `add` sırasını korur. Her elemanın tipi `SafeStop`'tur ama her çağrı gerçek nesnenin `stop()` metodunu çalıştırır: önce `Intake`, sonra `Arm`, sonra `Shooter`."
+        },
+        "code": "ArrayList<SafeStop> mechanisms = new ArrayList<>();\nmechanisms.add(new Intake());\nmechanisms.add(new Arm());\nmechanisms.add(new Shooter());\n\nfor (SafeStop m : mechanisms) {\n    m.stop();\n}",
+        "options": [
+          {
+            "id": "correct",
+            "output": "Intake: rollers off\nArm: hold angle\nShooter: flywheel coast"
+          },
+          {
+            "id": "interface",
+            "output": "stop\nstop\nstop",
+            "feedback": {
+              "en": "The interface has no body to run. Java always runs the method of the object's own class.",
+              "tr": "Interface'te çalıştırılacak bir gövde yoktur. Java her zaman nesnenin kendi sınıfının metodunu çalıştırır."
+            }
+          },
+          {
+            "id": "first-only",
+            "output": "Intake: rollers off\nIntake: rollers off\nIntake: rollers off",
+            "feedback": {
+              "en": "Each element is a different object, so each call is decided again by that element's class.",
+              "tr": "Her eleman farklı bir nesnedir; bu yüzden her çağrı, o elemanın sınıfına göre yeniden belirlenir."
+            }
+          },
+          {
+            "id": "error",
+            "output": "Compile error: a list cannot hold different classes",
+            "feedback": {
+              "en": "All three objects are `SafeStop`s, so an `ArrayList<SafeStop>` can hold them together.",
+              "tr": "Üç nesnenin üçü de `SafeStop`'tur; bu yüzden bir `ArrayList<SafeStop>` hepsini birlikte tutabilir."
+            }
+          }
+        ],
+        "correct": "correct"
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Two different types play a role in every call:\n\n- The **variable's type** decides what you are **allowed** to call. The compiler only looks at this type. Through a `SafeStop` variable you can call `stop()`, but not `setAngle()`, even if the object is an `Arm`.\n- The **object's class** decides **which version runs**. This choice is made while the program runs; it is called **dynamic dispatch**.\n\nDynamic dispatch also works inside a superclass: when a method of the parent calls another method that a subclass has [[concept:method-overriding|overridden]], the subclass version runs.",
+        "tr": "Her çağrıda iki farklı tip rol oynar:\n\n- **Değişkenin tipi**, neyi çağırmana **izin verildiğini** belirler. Derleyici yalnızca bu tipe bakar. `SafeStop` tipindeki bir değişken üzerinden `stop()` çağrılabilir ama nesne bir `Arm` olsa bile `setAngle()` çağrılamaz.\n- **Nesnenin sınıfı**, **hangi sürümün çalışacağını** belirler. Bu seçim program çalışırken yapılır; buna **dinamik bağlama (dynamic dispatch)** denir.\n\nDinamik bağlama bir üst sınıfın içinde de çalışır: üst sınıfın bir metodu, bir alt sınıfın [[concept:method-overriding|yeniden tanımladığı]] başka bir metodu çağırdığında alt sınıfın sürümü çalışır."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "declared-type-limits",
+        "type": "error-detection",
+        "prompt": {
+          "en": "This code does not compile. Find the faulty line.",
+          "tr": "Bu kod derlenmiyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "The variable `m` has the type `SafeStop`, and `SafeStop` only promises `stop()`. The compiler does not look at the object behind it, so `m.setAngle(45.0)` is rejected. To call `setAngle`, use a variable of type `Arm`.",
+          "tr": "`m` değişkeninin tipi `SafeStop`'tur ve `SafeStop` yalnızca `stop()` sözü verir. Derleyici arkasındaki nesneye bakmaz; bu yüzden `m.setAngle(45.0)` reddedilir. `setAngle`'ı çağırmak için `Arm` tipinde bir değişken kullan."
+        },
+        "hint": {
+          "en": "Which methods does the compiler know about for the type `SafeStop`?",
+          "tr": "Derleyici `SafeStop` tipi için hangi metotları biliyor?"
+        },
+        "code": "SafeStop m = new Arm();\nm.stop();\nm.setAngle(45.0);",
+        "errorLines": [
+          3
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "declared",
+              "text": {
+                "en": "`setAngle` is not part of `SafeStop`, the type of the variable",
+                "tr": "`setAngle`, değişkenin tipi olan `SafeStop`'un bir parçası değil"
+              }
+            },
+            {
+              "id": "new-interface",
+              "text": {
+                "en": "`new Arm()` cannot be stored in a `SafeStop` variable",
+                "tr": "`new Arm()`, `SafeStop` tipindeki bir değişkende saklanamaz"
+              },
+              "feedback": {
+                "en": "`Arm` implements `SafeStop`, so line 1 is fine.",
+                "tr": "`Arm`, `SafeStop`'u uyguladığı için 1. satır doğrudur."
+              }
+            },
+            {
+              "id": "stop",
+              "text": {
+                "en": "`m.stop()` is ambiguous because several classes implement it",
+                "tr": "Birden fazla sınıf uyguladığı için `m.stop()` belirsizdir"
+              },
+              "feedback": {
+                "en": "There is nothing ambiguous: at run time the object's own `stop()` is chosen.",
+                "tr": "Belirsiz bir şey yok: çalışma anında nesnenin kendi `stop()` metodu seçilir."
+              }
+            },
+            {
+              "id": "double",
+              "text": {
+                "en": "`setAngle` needs an `int`, not `45.0`",
+                "tr": "`setAngle` `45.0` değil, bir `int` ister"
+              },
+              "feedback": {
+                "en": "`setAngle(double degrees)` takes a `double`; the problem is the variable's type.",
+                "tr": "`setAngle(double degrees)` bir `double` alır; sorun değişkenin tipindedir."
+              }
+            }
+          ],
+          "correct": "declared"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "compile-time-tf",
+        "type": "true-false",
+        "prompt": {
+          "en": "In `SafeStop m = new Intake(); m.stop();`, the compiler decides which `stop()` runs by looking at the type `SafeStop`.",
+          "tr": "`SafeStop m = new Intake(); m.stop();` ifadesinde hangi `stop()` metodunun çalışacağına derleyici `SafeStop` tipine bakarak karar verir."
+        },
+        "explanation": {
+          "en": "The compiler only checks that `stop()` exists in `SafeStop`. Which body runs is decided at run time by the object, here an `Intake`. That is dynamic dispatch.",
+          "tr": "Derleyici yalnızca `stop()` metodunun `SafeStop`'ta var olduğunu kontrol eder. Hangi gövdenin çalışacağına çalışma anında nesne karar verir; burada bu bir `Intake`'tir. Dinamik bağlama budur."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "dispatch-inside-parent",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "Type exactly what this prints.",
+          "tr": "Bu kodun yazdırdığını aynen yaz."
+        },
+        "explanation": {
+          "en": "`describe()` is only written in `Light`, but inside it `color()` is called on the same object, which is a `TeamLight`. Dynamic dispatch picks `TeamLight`'s `color()`, which returns \"blue\".",
+          "tr": "`describe()` yalnızca `Light` içinde yazılmıştır; ama onun içinde `color()`, aynı nesne üzerinde çağrılır ve bu nesne bir `TeamLight`'tır. Dinamik bağlama `TeamLight`'ın `color()` metodunu seçer; o da \"blue\" döndürür."
+        },
+        "hint": {
+          "en": "Which object is `light`? Every call on that object, even from inside `Light`, uses its class.",
+          "tr": "`light` hangi nesne? O nesne üzerindeki her çağrı, `Light`'ın içinden yapılsa bile, nesnenin sınıfını kullanır."
+        },
+        "code": "class Light {\n    String color() {\n        return \"off\";\n    }\n\n    String describe() {\n        return \"Light is \" + color();\n    }\n}\n\nclass TeamLight extends Light {\n    @Override\n    String color() {\n        return \"blue\";\n    }\n}\n\n// in main:\nLight light = new TeamLight();\nSystem.out.println(light.describe());",
+        "accepted": [
+          "Light is blue"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "stop-all",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Complete `stopAll` so it works for every mechanism that implements `SafeStop`, including ones written later.",
+          "tr": "`stopAll` metodunu, sonradan yazılacaklar dahil `SafeStop`'u uygulayan her mekanizmayla çalışacak şekilde tamamla."
+        },
+        "explanation": {
+          "en": "Using the interface type for the list and the loop variable makes the method accept any `SafeStop`. The enhanced `for` uses `:`, and the only method the loop can call through `SafeStop` is `stop()`.",
+          "tr": "Liste ve döngü değişkeni için interface tipini kullanmak, metodun her `SafeStop`'u kabul etmesini sağlar. Gelişmiş `for` `:` kullanır ve döngünün `SafeStop` üzerinden çağırabileceği tek metot `stop()`'tur."
+        },
+        "hint": {
+          "en": "Use the most general type that still has `stop()`.",
+          "tr": "Hâlâ `stop()` metoduna sahip olan en genel tipi kullan."
+        },
+        "code": "public static void stopAll(ArrayList<{{list-type}}> mechanisms) {\n    for ({{elem-type}} m {{sep}} mechanisms) {\n        m.{{call}}();\n    }\n}",
+        "bank": [
+          "SafeStop",
+          "SafeStop",
+          "Intake",
+          ":",
+          ";",
+          "stop",
+          "setAngle"
+        ],
+        "blanks": {
+          "list-type": [
+            "SafeStop"
+          ],
+          "elem-type": [
+            "SafeStop"
+          ],
+          "sep": [
+            ":"
+          ],
+          "call": [
+            "stop"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "add-climber",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your team adds a new `Climber implements SafeStop`. What has to change in `stopAll` so the climber is stopped too?",
+          "tr": "Takımın yeni bir `Climber implements SafeStop` sınıfı ekliyor. Tırmanıcının da durdurulması için `stopAll` içinde ne değişmeli?"
+        },
+        "explanation": {
+          "en": "Nothing. `stopAll` only depends on the `SafeStop` contract. Add the climber to the list, and dynamic dispatch runs `Climber`'s `stop()`. New classes extend the program without editing old code.",
+          "tr": "Hiçbir şey. `stopAll` yalnızca `SafeStop` sözleşmesine bağlıdır. Tırmanıcıyı listeye ekle; dinamik bağlama `Climber`'ın `stop()` metodunu çalıştırır. Yeni sınıflar, eski kodu düzenlemeden programı genişletir."
+        },
+        "options": [
+          {
+            "id": "nothing",
+            "text": {
+              "en": "Nothing: add the climber to the list and the loop calls its `stop()`",
+              "tr": "Hiçbir şey: tırmanıcıyı listeye ekle, döngü onun `stop()` metodunu çağırır"
+            }
+          },
+          {
+            "id": "if",
+            "text": {
+              "en": "Add `if (m instanceof Climber)` with special code for the climber",
+              "tr": "Tırmanıcı için özel kod içeren bir `if (m instanceof Climber)` ekle"
+            },
+            "feedback": {
+              "en": "The climber's own `stop()` already contains its special code; the loop does not need to know the class.",
+              "tr": "Tırmanıcının kendi `stop()` metodu özel kodunu zaten içerir; döngünün sınıfı bilmesine gerek yoktur."
+            }
+          },
+          {
+            "id": "overload",
+            "text": {
+              "en": "Write a second method `stopAll(ArrayList<Climber> climbers)`",
+              "tr": "İkinci bir `stopAll(ArrayList<Climber> climbers)` metodu yaz"
+            },
+            "feedback": {
+              "en": "That duplicates the loop for every new class, which is what polymorphism avoids.",
+              "tr": "Bu, döngüyü her yeni sınıf için kopyalar; polimorfizmin önlediği şey de budur."
+            }
+          },
+          {
+            "id": "extends-arm",
+            "text": {
+              "en": "Make `Climber extends Arm` so it is accepted",
+              "tr": "Kabul edilmesi için `Climber extends Arm` yap"
+            },
+            "feedback": {
+              "en": "A climber is not an arm. Implementing `SafeStop` is all that `stopAll` needs.",
+              "tr": "Tırmanıcı bir kol değildir. `stopAll`'un tek ihtiyacı `SafeStop`'un uygulanmasıdır."
+            }
+          }
+        ],
+        "correct": [
+          "nothing"
+        ]
+      }
+    }
+  ]
+}

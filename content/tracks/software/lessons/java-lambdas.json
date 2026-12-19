@@ -1,0 +1,387 @@
+{
+  "slug": "java-lambdas",
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html",
+      "title": "Lambda Expressions – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/methodreferences.html",
+      "title": "Method References – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Runnable.html",
+      "title": "Runnable (Java SE 17 API)",
+      "version": "Java SE 17",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Supplier.html",
+      "title": "Supplier (Java SE 17 API)",
+      "version": "Java SE 17",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/DoubleSupplier.html",
+      "title": "DoubleSupplier (Java SE 17 API)",
+      "version": "Java SE 17",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/BooleanSupplier.html",
+      "title": "BooleanSupplier (Java SE 17 API)",
+      "version": "Java SE 17",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/basic-programming/functions-as-data.html",
+      "title": "Treating Functions as Data – WPILib docs",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/commands.html",
+      "title": "Commands – WPILib docs",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/2024/docs/yearly-overview/yearly-changelog.html",
+      "title": "New for 2024 – WPILib docs (\"Projects now default to supporting Java 17 features\")",
+      "version": "WPILib 2024",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Sometimes you want to hand a piece of **behaviour** to other code, not a value: \"run this when the button is pressed\", \"read the joystick whenever you need it\". Java does this with interfaces.\n\nA [[concept:functional-interface|functional interface]] is an [[concept:interface|interface]] with exactly **one** abstract method. Java has ready-made ones:\n\n- `Runnable`: `void run()`, takes nothing and returns nothing.\n- `Supplier<T>`: `T get()`, returns a value of type `T`.\n- `DoubleSupplier`: `double getAsDouble()`, returns a `double`.\n- `BooleanSupplier`: `boolean getAsBoolean()`, returns a `boolean`.\n\nA [[concept:lambda-expression|lambda expression]] implements that single method on the spot, without writing a class: parameters in parentheses, the arrow `->`, then the body. `() -> 12.5` is a function with no parameters that returns 12.5.\n\nCreating a lambda does **not** run it. Its body runs each time someone calls the interface's method, such as `run()` or `getAsDouble()`.",
+        "tr": "Bazen başka bir koda bir değer değil, bir **davranış** vermek istersin: \"butona basılınca bunu çalıştır\", \"joystick'i her ihtiyaç duyduğunda oku\". Java bunu interface'lerle yapar.\n\n[[concept:functional-interface|Fonksiyonel interface]], tam olarak **bir** soyut metodu olan bir [[concept:interface|interface]]'tir. Java'da hazır olanlar vardır:\n\n- `Runnable`: `void run()`; hiçbir şey almaz, hiçbir şey döndürmez.\n- `Supplier<T>`: `T get()`; `T` tipinde bir değer döndürür.\n- `DoubleSupplier`: `double getAsDouble()`; bir `double` döndürür.\n- `BooleanSupplier`: `boolean getAsBoolean()`; bir `boolean` döndürür.\n\n[[concept:lambda-expression|Lambda ifadesi]], bu tek metodu bir sınıf yazmadan, olduğu yerde uygular: parantez içinde parametreler, `->` oku ve ardından gövde. `() -> 12.5`, parametresi olmayan ve 12.5 döndüren bir fonksiyondur.\n\nBir lambda oluşturmak onu **çalıştırmaz**. Gövdesi, birisi interface'in metodunu (örneğin `run()` ya da `getAsDouble()`) her çağırdığında çalışır."
+      },
+      "code": "import java.util.function.DoubleSupplier;\n\nRunnable sayHi = () -> System.out.println(\"Hi\");\nDoubleSupplier batteryVolts = () -> 12.5;\n\nsayHi.run();                                    // prints Hi\nSystem.out.println(batteryVolts.getAsDouble()); // prints 12.5"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "interface-shapes",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each functional interface with its single method.",
+          "tr": "Her fonksiyonel interface'i tek metoduyla eşleştir."
+        },
+        "explanation": {
+          "en": "The name tells you the result: `Runnable` returns nothing, `Supplier<T>` returns a `T`, and the primitive versions say their type in the method name: `getAsDouble()`, `getAsBoolean()`.",
+          "tr": "İsim sonucu söyler: `Runnable` hiçbir şey döndürmez, `Supplier<T>` bir `T` döndürür; primitive sürümler ise tiplerini metot adında söyler: `getAsDouble()`, `getAsBoolean()`."
+        },
+        "pairs": [
+          {
+            "id": "runnable",
+            "left": {
+              "en": "`Runnable`",
+              "tr": "`Runnable`"
+            },
+            "right": {
+              "en": "`void run()`",
+              "tr": "`void run()`"
+            }
+          },
+          {
+            "id": "supplier",
+            "left": {
+              "en": "`Supplier<String>`",
+              "tr": "`Supplier<String>`"
+            },
+            "right": {
+              "en": "`String get()`",
+              "tr": "`String get()`"
+            }
+          },
+          {
+            "id": "double",
+            "left": {
+              "en": "`DoubleSupplier`",
+              "tr": "`DoubleSupplier`"
+            },
+            "right": {
+              "en": "`double getAsDouble()`",
+              "tr": "`double getAsDouble()`"
+            }
+          },
+          {
+            "id": "boolean",
+            "left": {
+              "en": "`BooleanSupplier`",
+              "tr": "`BooleanSupplier`"
+            },
+            "right": {
+              "en": "`boolean getAsBoolean()`",
+              "tr": "`boolean getAsBoolean()`"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "two-methods-tf",
+        "type": "true-false",
+        "prompt": {
+          "en": "A lambda can implement an interface that has two abstract methods.",
+          "tr": "Bir lambda, iki soyut metodu olan bir interface'i uygulayabilir."
+        },
+        "explanation": {
+          "en": "A lambda has only one body, so it can only implement an interface with exactly one abstract method, a functional interface. That is why the method name can be left out.",
+          "tr": "Lambda'nın yalnızca bir gövdesi vardır; bu yüzden yalnızca tam olarak bir soyut metodu olan bir interface'i, yani fonksiyonel bir interface'i uygulayabilir. Metot adının yazılmamasının nedeni de budur."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pass-not-call",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "What does this print?",
+          "tr": "Bu kod ne yazdırır?"
+        },
+        "explanation": {
+          "en": "Line 1 only stores the function; nothing is printed yet. Then \"B\" is printed, and each `r.run()` runs the body once, printing \"A\" twice.",
+          "tr": "1. satır yalnızca fonksiyonu saklar; henüz hiçbir şey yazdırılmaz. Sonra \"B\" yazdırılır ve her `r.run()` gövdeyi bir kez çalıştırarak iki kez \"A\" yazdırır."
+        },
+        "code": "Runnable r = () -> System.out.println(\"A\");\nSystem.out.println(\"B\");\nr.run();\nr.run();",
+        "options": [
+          {
+            "id": "correct",
+            "output": "B\nA\nA"
+          },
+          {
+            "id": "created-runs",
+            "output": "A\nB\nA\nA",
+            "feedback": {
+              "en": "Creating a lambda does not run it; the body runs only when `run()` is called.",
+              "tr": "Lambda oluşturmak onu çalıştırmaz; gövde yalnızca `run()` çağrıldığında çalışır."
+            }
+          },
+          {
+            "id": "once",
+            "output": "B\nA",
+            "feedback": {
+              "en": "A lambda can be called as many times as you like; each `run()` runs the body again.",
+              "tr": "Bir lambda istediğin kadar çağrılabilir; her `run()` gövdeyi yeniden çalıştırır."
+            }
+          },
+          {
+            "id": "none",
+            "output": "B",
+            "feedback": {
+              "en": "`r.run()` calls the method of the functional interface, which runs the lambda's body.",
+              "tr": "`r.run()`, fonksiyonel interface'in metodunu çağırır; bu da lambda'nın gövdesini çalıştırır."
+            }
+          }
+        ],
+        "correct": "correct"
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "WPILib uses functions as data everywhere, because the library calls **your** code later, at the right moment: when a command is scheduled, or in every 20 ms loop.\n\nA typical example from the WPILib 2026 documentation is a drive command that takes its joystick inputs as `DoubleSupplier`s. `RobotContainer` passes **lambdas**, not numbers. The command calls `getAsDouble()` in every loop, so it always gets the **current** stick position.\n\nWhen a lambda would only call one existing method, a **method reference** says the same thing shorter: `m_intake::stop` means `() -> m_intake.stop()`. You have already seen both forms in the command factories, such as `m_intake.runEnd(() -> m_intake.setSpeed(0.6), m_intake::stop)`.",
+        "tr": "WPILib, fonksiyonları her yerde veri olarak kullanır; çünkü kütüphane **senin** kodunu daha sonra, doğru anda çağırır: bir command planlandığında ya da her 20 ms'lik döngüde.\n\nWPILib 2026 belgelerinden tipik bir örnek, joystick girişlerini `DoubleSupplier` olarak alan bir sürüş command'ıdır. `RobotContainer` sayı değil **lambda** verir. Command her döngüde `getAsDouble()`'ı çağırır; böylece her zaman çubuğun **o anki** konumunu alır.\n\nBir lambda yalnızca var olan tek bir metodu çağıracaksa, **metot referansı (method reference)** aynı şeyi daha kısa söyler: `m_intake::stop`, `() -> m_intake.stop()` anlamına gelir. İki biçimi de command factory'lerde zaten görmüştün; örneğin `m_intake.runEnd(() -> m_intake.setSpeed(0.6), m_intake::stop)`."
+      },
+      "code": "// The command stores the functions and calls them in every loop\npublic DefaultDrive(DriveSubsystem subsystem, DoubleSupplier forward, DoubleSupplier rotation) {\n    m_drive = subsystem;\n    m_forward = forward;\n    m_rotation = rotation;\n    addRequirements(m_drive);\n}\n\n@Override\npublic void execute() {\n    m_drive.arcadeDrive(m_forward.getAsDouble(), m_rotation.getAsDouble());\n}\n\n// In RobotContainer: pass functions, not numbers\nm_robotDrive.setDefaultCommand(\n    new DefaultDrive(\n        m_robotDrive,\n        () -> -m_driverController.getLeftY(),\n        () -> -m_driverController.getRightX()));"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "double-instead-of-supplier",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A teammate changes `DefaultDrive` to take `double forward` instead of `DoubleSupplier forward`, and passes `-m_driverController.getLeftY()` once in `RobotContainer`. What happens when the driver pushes the stick?",
+          "tr": "Bir takım arkadaşın `DefaultDrive`'ı `DoubleSupplier forward` yerine `double forward` alacak şekilde değiştiriyor ve `RobotContainer`'da bir kez `-m_driverController.getLeftY()` veriyor. Sürücü çubuğu ittiğinde ne olur?"
+        },
+        "explanation": {
+          "en": "`-m_driverController.getLeftY()` is evaluated once, when `RobotContainer` builds the command at startup, while the stick is usually centred. The command keeps that single number forever. A `DoubleSupplier` instead lets the command read the stick again in every loop.",
+          "tr": "`-m_driverController.getLeftY()`, `RobotContainer` command'ı açılışta oluştururken, çubuk genellikle ortadayken bir kez hesaplanır. Command bu tek sayıyı sonsuza kadar tutar. `DoubleSupplier` ise command'ın çubuğu her döngüde yeniden okumasını sağlar."
+        },
+        "options": [
+          {
+            "id": "frozen",
+            "text": {
+              "en": "The robot ignores the stick: the command only has the value read once at startup",
+              "tr": "Robot çubuğu dikkate almaz: command'ın elinde yalnızca açılışta bir kez okunan değer vardır"
+            }
+          },
+          {
+            "id": "same",
+            "text": {
+              "en": "Nothing changes; a `double` is read again in every loop too",
+              "tr": "Hiçbir şey değişmez; bir `double` da her döngüde yeniden okunur"
+            },
+            "feedback": {
+              "en": "A `double` is just a number. Nothing re-reads it; only a function can be called again.",
+              "tr": "`double` yalnızca bir sayıdır. Onu kimse yeniden okumaz; yalnızca bir fonksiyon tekrar çağrılabilir."
+            }
+          },
+          {
+            "id": "faster",
+            "text": {
+              "en": "The robot responds faster, because no function has to be called",
+              "tr": "Hiçbir fonksiyon çağrılmadığı için robot daha hızlı tepki verir"
+            },
+            "feedback": {
+              "en": "It does not respond at all to new stick positions, so speed is not the issue.",
+              "tr": "Robot yeni çubuk konumlarına hiç tepki vermez; yani konu hız değildir."
+            }
+          },
+          {
+            "id": "compile",
+            "text": {
+              "en": "It does not compile, because `getLeftY()` can only be used inside a lambda",
+              "tr": "Derlenmez, çünkü `getLeftY()` yalnızca bir lambda içinde kullanılabilir"
+            },
+            "feedback": {
+              "en": "`getLeftY()` is a normal method and can be called anywhere; the bug is a logic error, not a compile error.",
+              "tr": "`getLeftY()` sıradan bir metottur ve her yerde çağrılabilir; hata derleme hatası değil, mantık hatasıdır."
+            }
+          }
+        ],
+        "correct": [
+          "frozen"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "lambda-or-reference",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Pass the intake's `stop()` method as a method reference, and a lambda that drives slowly forward.",
+          "tr": "Intake'in `stop()` metodunu bir metot referansı olarak, yavaşça ileri süren bir lambda'yı da diğer boşluğa ver."
+        },
+        "explanation": {
+          "en": "`runOnce` and `run` take a `Runnable`. `m_intake::stop` refers to the method without calling it. `() -> m_drive.arcadeDrive(0.3, 0.0)` wraps the call in a function. Writing `m_intake.stop()` or `m_drive.arcadeDrive(0.3, 0.0)` without the lambda would call the method immediately and pass its `void` result, which does not compile.",
+          "tr": "`runOnce` ve `run` bir `Runnable` alır. `m_intake::stop`, metodu çağırmadan ona başvurur. `() -> m_drive.arcadeDrive(0.3, 0.0)` ise çağrıyı bir fonksiyonun içine sarar. Lambda olmadan `m_intake.stop()` ya da `m_drive.arcadeDrive(0.3, 0.0)` yazmak metodu hemen çağırır ve `void` sonucunu vermeye çalışır; bu derlenmez."
+        },
+        "hint": {
+          "en": "A method reference has no parentheses after the method name.",
+          "tr": "Metot referansında metot adından sonra parantez yoktur."
+        },
+        "code": "Command stopIntake = m_intake.runOnce({{ref}});\nCommand driveSlow = m_drive.run({{lambda}});",
+        "bank": [
+          "m_intake::stop",
+          "m_intake.stop()",
+          "m_intake::stop()",
+          "() -> m_drive.arcadeDrive(0.3, 0.0)",
+          "m_drive.arcadeDrive(0.3, 0.0)"
+        ],
+        "blanks": {
+          "ref": [
+            "m_intake::stop"
+          ],
+          "lambda": [
+            "() -> m_drive.arcadeDrive(0.3, 0.0)"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "effectively-final",
+        "type": "error-detection",
+        "prompt": {
+          "en": "This code does not compile. Find the faulty line.",
+          "tr": "Bu kod derlenmiyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "A lambda may use local variables of the surrounding code only if they are final or effectively final (never changed). `shots++` changes `shots`, so the compiler rejects line 2. Keep the counter in a field of an object instead, which the lambda may change.",
+          "tr": "Lambda, çevresindeki kodun yerel değişkenlerini yalnızca final ya da fiilen final (hiç değişmeyen) iseler kullanabilir. `shots++`, `shots`'u değiştirdiği için derleyici 2. satırı reddeder. Bunun yerine sayacı, lambda'nın değiştirebileceği bir nesnenin field'ında tut."
+        },
+        "hint": {
+          "en": "Which local variable does the lambda try to change?",
+          "tr": "Lambda hangi yerel değişkeni değiştirmeye çalışıyor?"
+        },
+        "code": "int shots = 0;\nRunnable countShot = () -> shots++;\ncountShot.run();\nSystem.out.println(shots);",
+        "errorLines": [
+          2
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "final",
+              "text": {
+                "en": "A lambda cannot change a local variable of the surrounding code",
+                "tr": "Lambda, çevresindeki kodun yerel bir değişkenini değiştiremez"
+              }
+            },
+            {
+              "id": "return",
+              "text": {
+                "en": "A `Runnable` lambda must return a value",
+                "tr": "Bir `Runnable` lambda'sı değer döndürmelidir"
+              },
+              "feedback": {
+                "en": "`Runnable.run()` returns `void`; the lambda's expression result is simply ignored.",
+                "tr": "`Runnable.run()` `void` döndürür; lambda ifadesinin sonucu yalnızca yok sayılır."
+              }
+            },
+            {
+              "id": "braces",
+              "text": {
+                "en": "The body needs braces: `() -> { shots++; }`",
+                "tr": "Gövdede süslü parantez olmalı: `() -> { shots++; }`"
+              },
+              "feedback": {
+                "en": "With braces the same capture rule applies, so it still does not compile.",
+                "tr": "Süslü parantezle de aynı yakalama kuralı geçerlidir; kod yine derlenmez."
+              }
+            },
+            {
+              "id": "run",
+              "text": {
+                "en": "`countShot.run()` must be `countShot()`",
+                "tr": "`countShot.run()`, `countShot()` olmalı"
+              },
+              "feedback": {
+                "en": "A lambda is called through its interface method, here `run()`.",
+                "tr": "Lambda, interface metodu üzerinden çağrılır; burada bu `run()`'dır."
+              }
+            }
+          ],
+          "correct": "final"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "fresh-value",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "Type exactly what this prints.",
+          "tr": "Bu kodun yazdırdığını aynen yaz."
+        },
+        "explanation": {
+          "en": "The lambda does not store a number; it reads `stick.y` each time `getAsDouble()` is called. The first call sees -0.5 and returns 0.5; the second sees 0.25 and returns -0.25. (`stick` itself never changes, so the lambda may use it; only the field inside the object changes.)",
+          "tr": "Lambda bir sayı saklamaz; `getAsDouble()` her çağrıldığında `stick.y`'yi okur. İlk çağrı -0.5 görür ve 0.5 döndürür; ikincisi 0.25 görür ve -0.25 döndürür. (`stick` değişkeninin kendisi hiç değişmez, bu yüzden lambda onu kullanabilir; değişen yalnızca nesnenin içindeki field'dır.)"
+        },
+        "hint": {
+          "en": "Evaluate the lambda body at the moment of each `getAsDouble()` call.",
+          "tr": "Lambda gövdesini her `getAsDouble()` çağrısı anında hesapla."
+        },
+        "code": "class Stick {\n    double y = 0.0;\n}\n\n// in main:\nStick stick = new Stick();\nDoubleSupplier forward = () -> -stick.y;\nstick.y = -0.5;\nSystem.out.println(forward.getAsDouble());\nstick.y = 0.25;\nSystem.out.println(forward.getAsDouble());",
+        "accepted": [
+          "0.5\n-0.25"
+        ]
+      }
+    }
+  ]
+}

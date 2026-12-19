@@ -1,0 +1,50 @@
+{
+  "slug": "array",
+  "track": "software",
+  "title": {
+    "en": "Array",
+    "tr": "Dizi (array)"
+  },
+  "summary": {
+    "en": "A fixed-length sequence of values of one type, accessed by an index that starts at 0.",
+    "tr": "Aynı tipte, sabit uzunluklu bir değer dizisi; elemanlarına 0'dan başlayan bir indeksle erişilir."
+  },
+  "detail": {
+    "en": "`new double[4]` creates an array with 4 elements; `{11, 12, 13}` creates and fills one. The length is fixed at creation and is read with the field `length` (no parentheses). Valid indexes are 0 to `length - 1`; any other index throws an `ArrayIndexOutOfBoundsException` at run time.\n\nElements of a new array start with default values: `0` / `0.0` for numbers, `false` for `boolean` and `null` for object references.",
+    "tr": "`new double[4]`, 4 elemanlı bir dizi oluşturur; `{11, 12, 13}` ise diziyi oluşturup doldurur. Uzunluk oluşturulurken sabitlenir ve `length` field'ı (parantezsiz) ile okunur. Geçerli indeksler 0'dan `length - 1`'e kadardır; başka bir indeks çalışma anında `ArrayIndexOutOfBoundsException` fırlatır.\n\nYeni bir dizinin elemanları varsayılan değerlerle başlar: sayılar için `0` / `0.0`, `boolean` için `false`, nesne referansları için `null`."
+  },
+  "usage": {
+    "en": "Use arrays when the number of items is fixed and known, such as the four modules of a swerve drive or a fixed list of CAN IDs. When the count changes while the robot runs, an `ArrayList` is usually a better fit.",
+    "tr": "Eleman sayısı sabit ve biliniyorsa dizi kullan; örneğin bir swerve sürüşün dört modülü ya da sabit bir CAN ID listesi. Sayı robot çalışırken değişiyorsa genellikle `ArrayList` daha uygundur."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Index 3 is the last element of a 4-element array.",
+        "tr": "4 elemanlı bir dizide 3. indeks son elemandır."
+      },
+      "code": "int[] canIds = {11, 12, 13, 14};\nSystem.out.println(canIds.length);  // 4\nSystem.out.println(canIds[3]);      // 14"
+    }
+  ],
+  "related": [
+    "array-list",
+    "for-loop",
+    "int-type",
+    "primitive-type",
+    "null-reference"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html",
+      "title": "Arrays – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/specs/jls/se17/html/jls-4.html#jls-4.12.5",
+      "title": "Java Language Specification §4.12.5 Initial Values of Variables",
+      "version": "Java SE 17",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

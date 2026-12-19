@@ -1,0 +1,394 @@
+{
+  "slug": "java-arrays-and-lists",
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html",
+      "title": "Arrays – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/specs/jls/se17/html/jls-4.html#jls-4.12.5",
+      "title": "Java Language Specification §4.12.5 Initial Values of Variables",
+      "version": "Java SE 17",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/ArrayList.html",
+      "title": "ArrayList (Java SE 17 API)",
+      "version": "Java SE 17",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/generics/restrictions.html",
+      "title": "Restrictions on Generics – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html",
+      "title": "String (Java SE 17 API)",
+      "version": "Java SE 17",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/2024/docs/yearly-overview/yearly-changelog.html",
+      "title": "New for 2024 – WPILib docs (\"Projects now default to supporting Java 17 features\")",
+      "version": "WPILib 2024",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "An [[concept:array|array]] stores a fixed number of values of one type under a single name:\n\n- `new double[4]` creates 4 elements. The length is set when the array is created and **cannot change** afterwards.\n- Elements are numbered from **0**. In an array of length 4 the indexes are 0 to 3, so the last element is `canIds[canIds.length - 1]`.\n- `length` is a field of the array, written **without** parentheses: `canIds.length`.\n- `{11, 12, 13, 14}` creates an array and fills it in one step; its length is the number of values.\n- Elements of a new array start with a default value: `0` / `0.0` for numbers, `false` for `boolean`, [[concept:null-reference|`null`]] for objects.\n\nReading or writing an index outside 0 to `length - 1` compiles, but throws an `ArrayIndexOutOfBoundsException` when that line runs.",
+        "tr": "Bir [[concept:array|dizi (array)]], aynı tipteki sabit sayıda değeri tek bir isim altında saklar:\n\n- `new double[4]` 4 eleman oluşturur. Uzunluk dizi oluşturulurken belirlenir ve sonradan **değişmez**.\n- Elemanlar **0**'dan başlayarak numaralanır. Uzunluğu 4 olan bir dizide indeksler 0'dan 3'e kadardır; yani son eleman `canIds[canIds.length - 1]`'dir.\n- `length` dizinin bir field'ıdır ve parantez **olmadan** yazılır: `canIds.length`.\n- `{11, 12, 13, 14}`, diziyi tek adımda oluşturur ve doldurur; uzunluğu, yazılan değer sayısıdır.\n- Yeni bir dizinin elemanları varsayılan bir değerle başlar: sayılar için `0` / `0.0`, `boolean` için `false`, nesneler için [[concept:null-reference|`null`]].\n\n0 ile `length - 1` aralığı dışındaki bir indeksi okumak ya da ona yazmak derlenir ama o satır çalıştığında `ArrayIndexOutOfBoundsException` fırlatır."
+      },
+      "code": "double[] wheelSpeeds = new double[4];  // 4 elements, all 0.0\nint[] canIds = {11, 12, 13, 14};\n\nwheelSpeeds[0] = 1.5;\nSystem.out.println(canIds.length);     // 4\nSystem.out.println(canIds[3]);         // 14, the last element",
+      "image": {
+        "file": "java-arrays-and-lists-indices.svg",
+        "alt": {
+          "en": "The array canIds holds 11, 12, 13 and 14 in four boxes labelled with the indexes [0] to [3]. A bracket under the four boxes reads canIds.length == 4. A fifth dashed red box labelled [4] holds a question mark and the word Exception: index 4 does not exist, because the last index is length minus 1.",
+          "tr": "canIds dizisi, [0]'dan [3]'e kadar indekslerle etiketlenmiş dört kutuda 11, 12, 13 ve 14 değerlerini tutuyor. Dört kutunun altındaki ayraçta canIds.length == 4 yazıyor. [4] etiketli, kesik çizgili kırmızı beşinci kutuda bir soru işareti ve Exception kelimesi var: son indeks uzunluk eksi 1 olduğu için 4. indeks yoktur."
+        },
+        "caption": {
+          "en": "Four elements: indexes 0 to 3. Index 4 is outside the array.",
+          "tr": "Dört eleman: indeksler 0'dan 3'e. 4. indeks dizinin dışındadır."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "index-and-length",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "What does this print?",
+          "tr": "Bu kod ne yazdırır?"
+        },
+        "explanation": {
+          "en": "Indexes start at 0, so `canIds[1]` is the second element, 12. `canIds.length` is 4. Both are `int`, so `+` adds them: 12 + 4 = 16.",
+          "tr": "İndeksler 0'dan başlar; bu yüzden `canIds[1]` ikinci eleman olan 12'dir. `canIds.length` 4'tür. İkisi de `int` olduğu için `+` onları toplar: 12 + 4 = 16."
+        },
+        "code": "int[] canIds = {11, 12, 13, 14};\nSystem.out.println(canIds[1] + canIds.length);",
+        "options": [
+          {
+            "id": "correct",
+            "output": "16"
+          },
+          {
+            "id": "one-based",
+            "output": "15",
+            "feedback": {
+              "en": "`canIds[1]` is not the first element: indexes start at 0, so it is 12. And `length` is the number of elements (4), not the last index (3).",
+              "tr": "`canIds[1]` ilk eleman değildir: indeksler 0'dan başlar, yani bu 12'dir. Ayrıca `length` son indeks (3) değil, eleman sayısıdır (4)."
+            }
+          },
+          {
+            "id": "concat",
+            "output": "124",
+            "feedback": {
+              "en": "Both operands are `int`, so `+` is addition. It only joins text when one side is a `String`.",
+              "tr": "İki taraf da `int` olduğu için `+` toplama yapar. Yalnızca bir taraf `String` olduğunda metinleri birleştirir."
+            }
+          }
+        ],
+        "correct": "correct"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "off-by-one",
+        "type": "error-detection",
+        "prompt": {
+          "en": "This code compiles, but it crashes when it runs. Find the faulty line.",
+          "tr": "Bu kod derleniyor ama çalışırken çöküyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "With `<=`, the loop also runs for `i == 3`, but the last index of a 3-element array is 2. `speeds[3]` throws an `ArrayIndexOutOfBoundsException`. The condition must be `i < speeds.length`.",
+          "tr": "`<=` ile döngü `i == 3` için de çalışır; ama 3 elemanlı bir dizinin son indeksi 2'dir. `speeds[3]`, `ArrayIndexOutOfBoundsException` fırlatır. Koşul `i < speeds.length` olmalıdır."
+        },
+        "hint": {
+          "en": "Write down the last value of `i` the loop uses, and the last valid index.",
+          "tr": "Döngünün kullandığı son `i` değerini ve geçerli son indeksi yaz."
+        },
+        "code": "double[] speeds = {0.5, 0.6, 0.7};\ndouble total = 0.0;\nfor (int i = 0; i <= speeds.length; i++) {\n    total += speeds[i];\n}",
+        "errorLines": [
+          3
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "bounds",
+              "text": {
+                "en": "`<=` lets `i` reach 3, an index that does not exist",
+                "tr": "`<=`, `i`'nin var olmayan 3 indeksine ulaşmasına izin veriyor"
+              }
+            },
+            {
+              "id": "parens",
+              "text": {
+                "en": "It must be `speeds.length()` with parentheses",
+                "tr": "Parantezli `speeds.length()` olmalı"
+              },
+              "feedback": {
+                "en": "For arrays, `length` is a field without parentheses. `length()` is the `String` method.",
+                "tr": "Dizilerde `length` parantezsiz bir field'dır. `length()` ise `String` metodudur."
+              }
+            },
+            {
+              "id": "start-one",
+              "text": {
+                "en": "`i` must start at 1",
+                "tr": "`i` 1'den başlamalı"
+              },
+              "feedback": {
+                "en": "Index 0 is the first element; starting at 1 would skip it and still overrun the end.",
+                "tr": "0. indeks ilk elemandır; 1'den başlamak onu atlar ve sonunu yine aşar."
+              }
+            },
+            {
+              "id": "int-total",
+              "text": {
+                "en": "`total` must be an `int`",
+                "tr": "`total` bir `int` olmalı"
+              },
+              "feedback": {
+                "en": "The elements are `double`, so a `double` total is right.",
+                "tr": "Elemanlar `double` olduğu için toplamın `double` olması doğrudur."
+              }
+            }
+          ],
+          "correct": "bounds"
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "An array cannot grow. When the number of items changes while the program runs, such as targets seen by a camera or steps planned for autonomous, use an [[concept:array-list|`ArrayList`]] from `java.util`:\n\n- `add(x)` appends to the end; `size()` returns the number of elements.\n- `get(i)` reads and `set(i, x)` replaces the element at index `i`, again counted from 0.\n- `remove(i)` deletes the element at `i` and **shifts the later elements left**.\n- An index outside 0 to `size() - 1` throws an `IndexOutOfBoundsException`.\n\nThe element type is written in angle brackets and must be a class type: `ArrayList<String>`, `ArrayList<Integer>` or `ArrayList<Double>`, never a [[concept:primitive-type|primitive]] like `int`. `new ArrayList<>()` lets the compiler fill in the type.",
+        "tr": "Dizi büyüyemez. Program çalışırken eleman sayısı değişiyorsa, örneğin kameranın gördüğü hedefler ya da otonom için planlanan adımlar gibi, `java.util` paketindeki [[concept:array-list|`ArrayList`]]'i kullan:\n\n- `add(x)` sona ekler; `size()` eleman sayısını döndürür.\n- `get(i)`, `i` indeksindeki elemanı okur; `set(i, x)` onu değiştirir. Sayım yine 0'dan başlar.\n- `remove(i)`, `i` indeksindeki elemanı siler ve **sonraki elemanları sola kaydırır**.\n- 0 ile `size() - 1` aralığı dışındaki bir indeks `IndexOutOfBoundsException` fırlatır.\n\nEleman tipi köşeli parantez içinde yazılır ve bir sınıf tipi olmalıdır: `ArrayList<String>`, `ArrayList<Integer>` ya da `ArrayList<Double>`; asla `int` gibi bir [[concept:primitive-type|primitive tip]] olamaz. `new ArrayList<>()` yazınca tipi derleyici tamamlar."
+      },
+      "code": "import java.util.ArrayList;\n\nArrayList<String> autoSteps = new ArrayList<>();\nautoSteps.add(\"drive\");\nautoSteps.add(\"shoot\");\nautoSteps.add(\"park\");\nSystem.out.println(autoSteps.size());  // 3\nSystem.out.println(autoSteps.get(0));  // drive\nautoSteps.remove(0);                   // \"shoot\" is now at index 0"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "length-vs-size",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each task with the code that does it.",
+          "tr": "Her görevi, onu yapan kodla eşleştir."
+        },
+        "explanation": {
+          "en": "Arrays use the field `length` and square brackets. `ArrayList` uses methods: `size()` and `get(i)`. `String` has a method `length()`, with parentheses. Mixing these up is a classic compile error.",
+          "tr": "Diziler `length` field'ını ve köşeli parantezi kullanır. `ArrayList` metotlar kullanır: `size()` ve `get(i)`. `String`'in ise parantezli bir `length()` metodu vardır. Bunları karıştırmak klasik bir derleme hatasıdır."
+        },
+        "pairs": [
+          {
+            "id": "arr-count",
+            "left": {
+              "en": "Number of elements in the array `ids`",
+              "tr": "`ids` dizisindeki eleman sayısı"
+            },
+            "right": {
+              "en": "`ids.length`",
+              "tr": "`ids.length`"
+            }
+          },
+          {
+            "id": "list-count",
+            "left": {
+              "en": "Number of elements in the ArrayList `steps`",
+              "tr": "`steps` ArrayList'indeki eleman sayısı"
+            },
+            "right": {
+              "en": "`steps.size()`",
+              "tr": "`steps.size()`"
+            }
+          },
+          {
+            "id": "str-count",
+            "left": {
+              "en": "Number of characters in the String `name`",
+              "tr": "`name` String'indeki karakter sayısı"
+            },
+            "right": {
+              "en": "`name.length()`",
+              "tr": "`name.length()`"
+            }
+          },
+          {
+            "id": "arr-first",
+            "left": {
+              "en": "First element of the array `ids`",
+              "tr": "`ids` dizisinin ilk elemanı"
+            },
+            "right": {
+              "en": "`ids[0]`",
+              "tr": "`ids[0]`"
+            }
+          },
+          {
+            "id": "list-first",
+            "left": {
+              "en": "First element of the ArrayList `steps`",
+              "tr": "`steps` ArrayList'inin ilk elemanı"
+            },
+            "right": {
+              "en": "`steps.get(0)`",
+              "tr": "`steps.get(0)`"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "remove-shifts",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "Type exactly what this prints.",
+          "tr": "Bu kodun yazdırdığını aynen yaz."
+        },
+        "explanation": {
+          "en": "`remove(0)` deletes \"drive\" and shifts the others left: \"intake\" moves to index 0 and \"shoot\" to index 1. So `get(0)` is \"intake\" and `size()` is 2.",
+          "tr": "`remove(0)`, \"drive\"ı siler ve diğerlerini sola kaydırır: \"intake\" 0. indekse, \"shoot\" 1. indekse geçer. Bu yüzden `get(0)` \"intake\", `size()` ise 2'dir."
+        },
+        "hint": {
+          "en": "After a removal, the list has no gap: everything after it moves one place forward.",
+          "tr": "Silmeden sonra listede boşluk kalmaz: arkasındaki her şey bir yer öne kayar."
+        },
+        "code": "ArrayList<String> steps = new ArrayList<>();\nsteps.add(\"drive\");\nsteps.add(\"intake\");\nsteps.add(\"shoot\");\nsteps.remove(0);\nSystem.out.println(steps.get(0) + \" \" + steps.size());",
+        "accepted": [
+          "intake 2"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "primitive-type-arg",
+        "type": "error-detection",
+        "prompt": {
+          "en": "This code does not compile. Find the faulty line.",
+          "tr": "Bu kod derlenmiyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "The type in angle brackets must be a class type. Use the wrapper class `Integer`: `ArrayList<Integer> readings = new ArrayList<>();`. Then `readings.add(42)` works, because Java converts the `int` 42 to an `Integer` automatically.",
+          "tr": "Köşeli parantez içindeki tip bir sınıf tipi olmalıdır. `Integer` sarmalayıcı (wrapper) sınıfını kullan: `ArrayList<Integer> readings = new ArrayList<>();`. O zaman `readings.add(42)` çalışır; çünkü Java `int` 42 değerini otomatik olarak `Integer`'a çevirir."
+        },
+        "code": "import java.util.ArrayList;\n\nArrayList<int> readings = new ArrayList<>();\nreadings.add(42);",
+        "errorLines": [
+          3
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "primitive",
+              "text": {
+                "en": "The element type cannot be a primitive type such as `int`",
+                "tr": "Eleman tipi `int` gibi bir primitive tip olamaz"
+              }
+            },
+            {
+              "id": "size",
+              "text": {
+                "en": "An `ArrayList` needs a size, like `new ArrayList<>(10)`",
+                "tr": "`ArrayList` bir boyut ister, örneğin `new ArrayList<>(10)`"
+              },
+              "feedback": {
+                "en": "An `ArrayList` grows by itself; a starting capacity is optional.",
+                "tr": "`ArrayList` kendi kendine büyür; başlangıç kapasitesi isteğe bağlıdır."
+              }
+            },
+            {
+              "id": "diamond",
+              "text": {
+                "en": "`<>` must repeat the type: `new ArrayList<int>()`",
+                "tr": "`<>` tipi tekrar etmeli: `new ArrayList<int>()`"
+              },
+              "feedback": {
+                "en": "`<>` is fine and lets the compiler fill in the type; the problem is `int` itself.",
+                "tr": "`<>` doğrudur ve tipi derleyicinin tamamlamasını sağlar; sorun `int`'in kendisidir."
+              }
+            },
+            {
+              "id": "add",
+              "text": {
+                "en": "`add` cannot take a number literal",
+                "tr": "`add` bir sayı değeri alamaz"
+              },
+              "feedback": {
+                "en": "With `ArrayList<Integer>`, `add(42)` compiles: the `int` is converted to `Integer` automatically.",
+                "tr": "`ArrayList<Integer>` ile `add(42)` derlenir: `int` otomatik olarak `Integer`'a çevrilir."
+              }
+            }
+          ],
+          "correct": "primitive"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "array-or-list",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which of these fit an `ArrayList` better than an array? Select all that apply.",
+          "tr": "Bunlardan hangileri diziden çok `ArrayList`'e uygundur? Uyanların hepsini seç."
+        },
+        "explanation": {
+          "en": "Use an `ArrayList` when the number of elements changes while the program runs. When the count is fixed and known, such as four swerve modules, an array is simpler.",
+          "tr": "Eleman sayısı program çalışırken değişiyorsa `ArrayList` kullan. Sayı sabit ve biliniyorsa, örneğin dört swerve modülü gibi, dizi daha basittir."
+        },
+        "options": [
+          {
+            "id": "targets",
+            "text": {
+              "en": "The targets the camera sees in the current frame",
+              "tr": "Kameranın o anki karede gördüğü hedefler"
+            }
+          },
+          {
+            "id": "events",
+            "text": {
+              "en": "A log of events that grows during a match",
+              "tr": "Maç boyunca büyüyen bir olay kaydı"
+            }
+          },
+          {
+            "id": "modules",
+            "text": {
+              "en": "The speeds of the robot's four swerve modules",
+              "tr": "Robotun dört swerve modülünün hızları"
+            },
+            "feedback": {
+              "en": "There are always exactly four modules, so a fixed-length array fits.",
+              "tr": "Her zaman tam dört modül vardır; bu yüzden sabit uzunluklu bir dizi uygundur."
+            }
+          },
+          {
+            "id": "doubles",
+            "text": {
+              "en": "Any data whose values are `double`",
+              "tr": "Değerleri `double` olan her veri"
+            },
+            "feedback": {
+              "en": "Both can hold decimals (`double[]` or `ArrayList<Double>`); the type does not decide it, a changing count does.",
+              "tr": "İkisi de ondalık sayı tutabilir (`double[]` ya da `ArrayList<Double>`); kararı tip değil, değişen eleman sayısı belirler."
+            }
+          }
+        ],
+        "correct": [
+          "targets",
+          "events"
+        ]
+      }
+    }
+  ]
+}

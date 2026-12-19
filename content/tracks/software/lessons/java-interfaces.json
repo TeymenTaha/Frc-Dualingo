@@ -1,0 +1,377 @@
+{
+  "slug": "java-interfaces",
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html",
+      "title": "Interfaces – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/IandI/interfaceDef.html",
+      "title": "Defining an Interface – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/IandI/usinginterface.html",
+      "title": "Implementing an Interface – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/IandI/interfaceAsType.html",
+      "title": "Using an Interface as a Type – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/subsystems.html",
+      "title": "Subsystems – WPILib docs",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/2024/docs/yearly-overview/yearly-changelog.html",
+      "title": "New for 2024 – WPILib docs (\"Projects now default to supporting Java 17 features\")",
+      "version": "WPILib 2024",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "An [[concept:interface|interface]] is a contract: a list of [[concept:method|methods]] a class promises to have, without saying how they work.\n\n- Declare it with `interface`. An abstract method has no body; it ends with a semicolon.\n- Interface methods are automatically `public`, so you can leave the word out there.\n- A class signs the contract with `implements` and must give a body for **every** method of the interface. Otherwise it does not compile.\n- You cannot create an interface object: `new LimitSensor()` does not compile. You create an object of a class that implements it.\n\nBelow, two very different sensors fulfil the same contract.",
+        "tr": "[[concept:interface|Interface]] bir sözleşmedir: bir sınıfın sahip olacağına söz verdiği, ama nasıl çalıştıkları söylenmeyen bir [[concept:method|metot]] listesidir.\n\n- `interface` ile tanımlanır. Soyut (abstract) bir metodun gövdesi yoktur; noktalı virgülle biter.\n- Interface metotları otomatik olarak `public`'tir; bu yüzden orada bu kelimeyi yazmayabilirsin.\n- Bir sınıf sözleşmeyi `implements` ile imzalar ve interface'in **her** metoduna bir gövde vermek zorundadır. Aksi halde derlenmez.\n- Interface'ten nesne oluşturamazsın: `new LimitSensor()` derlenmez. Onu uygulayan (implement eden) bir sınıfın nesnesini oluşturursun.\n\nAşağıda birbirinden çok farklı iki sensör aynı sözleşmeyi yerine getiriyor."
+      },
+      "code": "public interface LimitSensor {\n    boolean isTriggered();\n}\n\npublic class LimitSwitchSensor implements LimitSensor {\n    private boolean pressed;\n\n    @Override\n    public boolean isTriggered() {\n        return pressed;\n    }\n}\n\npublic class BeamBreakSensor implements LimitSensor {\n    private boolean beamBlocked;\n\n    @Override\n    public boolean isTriggered() {\n        return beamBlocked;\n    }\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "interface-words",
+        "type": "fill-blanks",
+        "prompt": {
+          "en": "Complete the sentences about interfaces.",
+          "tr": "Interface'lerle ilgili cümleleri tamamla."
+        },
+        "explanation": {
+          "en": "A class uses `implements` for an interface (`extends` is for a superclass). It must provide a method body for each interface method, and an interface cannot be created with `new`.",
+          "tr": "Bir sınıf interface için `implements` kullanır (`extends` üst sınıf içindir). Her interface metodu için bir metot gövdesi vermek zorundadır ve bir interface `new` ile oluşturulamaz."
+        },
+        "text": {
+          "en": "A class uses the keyword {{kw}} to fulfil an interface. It must give a {{body}} for every method of the interface. An interface itself cannot be created with {{create}}.",
+          "tr": "Bir sınıf, bir interface'i yerine getirmek için {{kw}} anahtar kelimesini kullanır. Interface'in her metodu için bir {{body}} vermek zorundadır. Interface'in kendisi {{create}} ile oluşturulamaz."
+        },
+        "bank": [
+          {
+            "id": "implements",
+            "text": {
+              "en": "`implements`",
+              "tr": "`implements`"
+            }
+          },
+          {
+            "id": "extends",
+            "text": {
+              "en": "`extends`",
+              "tr": "`extends`"
+            }
+          },
+          {
+            "id": "body",
+            "text": {
+              "en": "method body",
+              "tr": "metot gövdesi"
+            }
+          },
+          {
+            "id": "name",
+            "text": {
+              "en": "new name",
+              "tr": "yeni isim"
+            }
+          },
+          {
+            "id": "new",
+            "text": {
+              "en": "`new`",
+              "tr": "`new`"
+            }
+          },
+          {
+            "id": "super",
+            "text": {
+              "en": "`super`",
+              "tr": "`super`"
+            }
+          }
+        ],
+        "blanks": {
+          "kw": [
+            "implements"
+          ],
+          "body": [
+            "body"
+          ],
+          "create": [
+            "new"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "write-interface",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Complete the interface and the class that fulfils it.",
+          "tr": "Interface'i ve onu yerine getiren sınıfı tamamla."
+        },
+        "explanation": {
+          "en": "The contract is declared with `interface`, and its abstract method ends with `;` instead of a body. The class signs the contract with `implements` and provides the body.",
+          "tr": "Sözleşme `interface` ile tanımlanır ve soyut metodu gövde yerine `;` ile biter. Sınıf sözleşmeyi `implements` ile imzalar ve gövdeyi verir."
+        },
+        "hint": {
+          "en": "Which part has a body: the contract or the class?",
+          "tr": "Hangi kısmın gövdesi var: sözleşmenin mi, sınıfın mı?"
+        },
+        "code": "public {{kind}} GamePieceDetector {\n    boolean hasGamePiece(){{end}}\n}\n\npublic class DistanceDetector {{kw}} GamePieceDetector {\n    private double distanceMeters;\n\n    @Override\n    public boolean hasGamePiece() {\n        return distanceMeters < 0.1;\n    }\n}",
+        "bank": [
+          "interface",
+          "class",
+          ";",
+          "{ }",
+          "implements",
+          "extends"
+        ],
+        "blanks": {
+          "kind": [
+            "interface"
+          ],
+          "end": [
+            ";"
+          ],
+          "kw": [
+            "implements"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Why do teams use interfaces? Because other code can depend on the **contract** instead of on one class. An intake that stores a `LimitSensor` field works with a limit switch, a beam break or a fake sensor for testing, and its code does not change when the hardware does.\n\nTwo more rules:\n\n- A class can extend only **one** class, but it can implement **several** interfaces: `class Elevator extends Mechanism implements LimitSensor, Resettable`.\n- Because interface methods are `public`, the implementing method must also be `public`.\n\nWPILib uses this idea too. In WPILib 2026 command-based code, subsystems are represented by the `Subsystem` interface. The `SubsystemBase` class you [[concept:inheritance|extend]] is an abstract class that implements it and adds convenience features.",
+        "tr": "Takımlar interface'leri neden kullanır? Çünkü diğer kodlar tek bir sınıfa değil **sözleşmeye** bağlı olabilir. `LimitSensor` tipinde bir field tutan bir intake; limit switch, beam break ya da test için sahte bir sensörle çalışır ve donanım değiştiğinde kodu değişmez.\n\nİki kural daha:\n\n- Bir sınıf yalnızca **bir** sınıfı genişletebilir ama **birden fazla** interface'i uygulayabilir: `class Elevator extends Mechanism implements LimitSensor, Resettable`.\n- Interface metotları `public` olduğundan, onları uygulayan metot da `public` olmalıdır.\n\nWPILib de bu fikri kullanır. WPILib 2026 command-based kodunda subsystem'ler `Subsystem` interface'i ile temsil edilir. [[concept:inheritance|Genişlettiğin]] `SubsystemBase` sınıfı, bu interface'i uygulayan ve üzerine kolaylık özellikleri ekleyen soyut bir sınıftır."
+      },
+      "code": "public class Intake {\n    private final LimitSensor sensor;\n\n    // Any LimitSensor works: limit switch, beam break, fake sensor for tests\n    public Intake(LimitSensor sensor) {\n        this.sensor = sensor;\n    }\n\n    public boolean isFull() {\n        return sensor.isTriggered();\n    }\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "missing-public",
+        "type": "error-detection",
+        "prompt": {
+          "en": "This code does not compile. Find the faulty line.",
+          "tr": "Bu kod derlenmiyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "`isTriggered()` in the interface is implicitly `public`. Without a modifier, line 8 would be package-private, which gives weaker access than the contract promises. Write `public boolean isTriggered()`.",
+          "tr": "Interface'teki `isTriggered()` örtük olarak `public`'tir. Erişim belirteci olmadan 8. satır package-private olur; bu da sözleşmenin söz verdiğinden daha zayıf bir erişimdir. `public boolean isTriggered()` yaz."
+        },
+        "hint": {
+          "en": "What access does an interface method have, even when nothing is written before it?",
+          "tr": "Önüne hiçbir şey yazılmasa bile bir interface metodunun erişimi nedir?"
+        },
+        "code": "interface LimitSensor {\n    boolean isTriggered();\n}\n\nclass BeamBreak implements LimitSensor {\n    private boolean blocked;\n\n    boolean isTriggered() {\n        return blocked;\n    }\n}",
+        "errorLines": [
+          8
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "public",
+              "text": {
+                "en": "The implementing method must be `public`, like the interface method",
+                "tr": "Uygulayan metot, interface metodu gibi `public` olmalı"
+              }
+            },
+            {
+              "id": "private-field",
+              "text": {
+                "en": "A class that implements an interface cannot have `private` fields",
+                "tr": "Interface uygulayan bir sınıfın `private` field'ı olamaz"
+              },
+              "feedback": {
+                "en": "Implementing classes can have any fields they need; the interface only fixes the methods.",
+                "tr": "Uygulayan sınıflar ihtiyaç duydukları her field'a sahip olabilir; interface yalnızca metotları belirler."
+              }
+            },
+            {
+              "id": "interface-public",
+              "text": {
+                "en": "Line 2 needs the word `public`",
+                "tr": "2. satıra `public` kelimesi gerekiyor"
+              },
+              "feedback": {
+                "en": "Interface methods are `public` even without the word, so line 2 is fine.",
+                "tr": "Interface metotları kelime yazılmasa bile `public`'tir; bu yüzden 2. satır doğrudur."
+              }
+            },
+            {
+              "id": "extends",
+              "text": {
+                "en": "It must be `extends LimitSensor`",
+                "tr": "`extends LimitSensor` olmalı"
+              },
+              "feedback": {
+                "en": "A class uses `implements` for an interface; `extends` is for a superclass.",
+                "tr": "Bir sınıf interface için `implements` kullanır; `extends` üst sınıf içindir."
+              }
+            }
+          ],
+          "correct": "public"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "several-interfaces-tf",
+        "type": "true-false",
+        "prompt": {
+          "en": "`class Elevator extends Mechanism implements LimitSensor, Resettable` is valid Java, as long as `Elevator` provides every method of both interfaces.",
+          "tr": "`Elevator`, iki interface'in de tüm metotlarını sağladığı sürece `class Elevator extends Mechanism implements LimitSensor, Resettable` geçerli bir Java kodudur."
+        },
+        "explanation": {
+          "en": "A class has one superclass but can implement any number of interfaces, listed with commas after `implements`. By convention `implements` comes after `extends`.",
+          "tr": "Bir sınıfın tek bir üst sınıfı olur ama `implements`ten sonra virgülle listelenen istediği sayıda interface'i uygulayabilir. Geleneksel olarak `implements`, `extends`ten sonra gelir."
+        },
+        "answer": true
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "swap-sensor",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Mid-season your team replaces the intake's limit switch with a beam break sensor. Which design lets the `Intake` class stay unchanged?",
+          "tr": "Sezon ortasında takımın intake'teki limit switch'i bir beam break sensörüyle değiştiriyor. Hangi tasarım `Intake` sınıfının değişmeden kalmasını sağlar?"
+        },
+        "explanation": {
+          "en": "If `Intake` only knows the `LimitSensor` contract, you just pass a `BeamBreakSensor` instead of a `LimitSwitchSensor` when you create it. Nothing inside `Intake` depends on the concrete class.",
+          "tr": "`Intake` yalnızca `LimitSensor` sözleşmesini biliyorsa, onu oluştururken `LimitSwitchSensor` yerine bir `BeamBreakSensor` vermen yeterlidir. `Intake` içindeki hiçbir şey somut sınıfa bağlı değildir."
+        },
+        "options": [
+          {
+            "id": "contract",
+            "text": {
+              "en": "`Intake` stores a `LimitSensor` field and receives the sensor in its constructor",
+              "tr": "`Intake`, `LimitSensor` tipinde bir field tutar ve sensörü constructor'ında alır"
+            }
+          },
+          {
+            "id": "extends",
+            "text": {
+              "en": "`Intake extends LimitSwitchSensor`",
+              "tr": "`Intake extends LimitSwitchSensor`"
+            },
+            "feedback": {
+              "en": "That ties the intake to one sensor class forever, and an intake is not a kind of sensor.",
+              "tr": "Bu, intake'i sonsuza kadar tek bir sensör sınıfına bağlar; üstelik intake bir sensör türü değildir."
+            }
+          },
+          {
+            "id": "string",
+            "text": {
+              "en": "`Intake` stores a `String sensorType` and uses `if` to pick the code for each sensor",
+              "tr": "`Intake` bir `String sensorType` tutar ve her sensörün kodunu `if` ile seçer"
+            },
+            "feedback": {
+              "en": "Every new sensor would need another branch inside `Intake`; that is exactly the change you want to avoid.",
+              "tr": "Her yeni sensör `Intake` içinde yeni bir dal gerektirir; kaçınmak istediğin değişiklik tam olarak budur."
+            }
+          },
+          {
+            "id": "concrete",
+            "text": {
+              "en": "`Intake` stores a `LimitSwitchSensor` field",
+              "tr": "`Intake`, `LimitSwitchSensor` tipinde bir field tutar"
+            },
+            "feedback": {
+              "en": "A `BeamBreakSensor` is not a `LimitSwitchSensor`, so the field type would have to change.",
+              "tr": "`BeamBreakSensor` bir `LimitSwitchSensor` değildir; bu yüzden field tipinin değişmesi gerekir."
+            }
+          }
+        ],
+        "correct": [
+          "contract"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "keyword-match",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each keyword with what it does.",
+          "tr": "Her anahtar kelimeyi yaptığı işle eşleştir."
+        },
+        "explanation": {
+          "en": "`interface` declares a contract and `implements` fulfils it. `extends` (for classes) inherits from one superclass. `@Override` asks the compiler to check that a method really overrides or implements one from a supertype.",
+          "tr": "`interface` bir sözleşme tanımlar, `implements` onu yerine getirir. `extends` (sınıflarda) tek bir üst sınıftan kalıtım alır. `@Override`, derleyiciden bir metodun üst tipteki bir metodu gerçekten yeniden tanımladığını ya da uyguladığını kontrol etmesini ister."
+        },
+        "pairs": [
+          {
+            "id": "interface",
+            "left": {
+              "en": "`interface`",
+              "tr": "`interface`"
+            },
+            "right": {
+              "en": "Declares a list of methods without saying how they work",
+              "tr": "Nasıl çalıştıklarını söylemeden bir metot listesi tanımlar"
+            }
+          },
+          {
+            "id": "implements",
+            "left": {
+              "en": "`implements`",
+              "tr": "`implements`"
+            },
+            "right": {
+              "en": "A class promises to provide every method of a contract",
+              "tr": "Bir sınıf, bir sözleşmenin tüm metotlarını sağlayacağına söz verir"
+            }
+          },
+          {
+            "id": "extends",
+            "left": {
+              "en": "`extends` (on a class)",
+              "tr": "`extends` (bir sınıfta)"
+            },
+            "right": {
+              "en": "Inherits fields and methods from exactly one superclass",
+              "tr": "Tam olarak bir üst sınıftan field ve metotları devralır"
+            }
+          },
+          {
+            "id": "override",
+            "left": {
+              "en": "`@Override`",
+              "tr": "`@Override`"
+            },
+            "right": {
+              "en": "Makes the compiler check that the method matches one in a supertype",
+              "tr": "Derleyicinin, metodun üst tipteki bir metotla eşleştiğini kontrol etmesini sağlar"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

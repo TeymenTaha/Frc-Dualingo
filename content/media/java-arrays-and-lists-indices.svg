@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220" font-family="sans-serif">
+  <rect x="0" y="0" width="560" height="220" fill="#ffffff"/>
+  <text x="20" y="34" font-size="18" font-family="monospace" fill="#1f2933">int[] canIds = {11, 12, 13, 14};</text>
+  <g font-family="monospace" text-anchor="middle">
+    <rect x="40" y="70" width="90" height="56" fill="#e6f0fa" stroke="#1f4e79" stroke-width="2"/>
+    <rect x="130" y="70" width="90" height="56" fill="#e6f0fa" stroke="#1f4e79" stroke-width="2"/>
+    <rect x="220" y="70" width="90" height="56" fill="#e6f0fa" stroke="#1f4e79" stroke-width="2"/>
+    <rect x="310" y="70" width="90" height="56" fill="#e6f0fa" stroke="#1f4e79" stroke-width="2"/>
+    <rect x="400" y="70" width="90" height="56" fill="#fdecea" stroke="#b42318" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="85" y="106" font-size="22" fill="#1f2933">11</text>
+    <text x="175" y="106" font-size="22" fill="#1f2933">12</text>
+    <text x="265" y="106" font-size="22" fill="#1f2933">13</text>
+    <text x="355" y="106" font-size="22" fill="#1f2933">14</text>
+    <text x="445" y="106" font-size="22" fill="#b42318">?</text>
+    <text x="85" y="152" font-size="16" fill="#1f4e79">[0]</text>
+    <text x="175" y="152" font-size="16" fill="#1f4e79">[1]</text>
+    <text x="265" y="152" font-size="16" fill="#1f4e79">[2]</text>
+    <text x="355" y="152" font-size="16" fill="#1f4e79">[3]</text>
+    <text x="445" y="152" font-size="16" fill="#b42318">[4] ✗</text>
+  </g>
+  <line x1="40" y1="178" x2="400" y2="178" stroke="#1f2933" stroke-width="2"/>
+  <line x1="40" y1="172" x2="40" y2="184" stroke="#1f2933" stroke-width="2"/>
+  <line x1="400" y1="172" x2="400" y2="184" stroke="#1f2933" stroke-width="2"/>
+  <text x="220" y="204" font-size="16" font-family="monospace" text-anchor="middle" fill="#1f2933">canIds.length == 4</text>
+  <text x="445" y="204" font-size="13" font-family="monospace" text-anchor="middle" fill="#b42318">Exception</text>
+</svg>

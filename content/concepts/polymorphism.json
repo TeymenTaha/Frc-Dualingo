@@ -1,0 +1,50 @@
+{
+  "slug": "polymorphism",
+  "track": "software",
+  "title": {
+    "en": "Polymorphism",
+    "tr": "Polimorfizm (çok biçimlilik)"
+  },
+  "summary": {
+    "en": "One reference type, many kinds of objects: the method that runs is chosen by the object's class at run time.",
+    "tr": "Tek bir referans tipi, birçok nesne türü: çalışan metodu çalışma anında nesnenin sınıfı seçer."
+  },
+  "detail": {
+    "en": "A variable of a superclass or interface type can refer to an object of any subclass or implementing class: `SafeStop m = new Arm();`.\n\n- The **variable's type** decides which methods you may call; the compiler checks only this type.\n- The **object's class** decides which version runs. This is dynamic dispatch, and it also applies when a superclass method calls a method that a subclass overrides.",
+    "tr": "Bir üst sınıf ya da interface tipindeki değişken, herhangi bir alt sınıfın ya da uygulayan sınıfın nesnesini gösterebilir: `SafeStop m = new Arm();`.\n\n- **Değişkenin tipi**, hangi metotları çağırabileceğini belirler; derleyici yalnızca bu tipi kontrol eder.\n- **Nesnenin sınıfı**, hangi sürümün çalışacağını belirler. Buna dinamik bağlama (dynamic dispatch) denir; bir üst sınıf metodu, alt sınıfın yeniden tanımladığı bir metodu çağırdığında da geçerlidir."
+  },
+  "usage": {
+    "en": "Teams use it to treat different mechanisms the same way, for example a list of every mechanism that can be stopped safely, or one method that accepts any sensor implementing a contract. New classes can be added without editing the code that uses them.",
+    "tr": "Takımlar bunu farklı mekanizmalara aynı şekilde davranmak için kullanır; örneğin güvenle durdurulabilen tüm mekanizmaların listesi ya da bir sözleşmeyi uygulayan her sensörü kabul eden tek bir metot. Yeni sınıflar, onları kullanan kodu düzenlemeden eklenebilir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Each element runs its own `stop()`.",
+        "tr": "Her eleman kendi `stop()` metodunu çalıştırır."
+      },
+      "code": "ArrayList<SafeStop> mechanisms = new ArrayList<>();\nmechanisms.add(new Intake());\nmechanisms.add(new Arm());\nfor (SafeStop m : mechanisms) {\n    m.stop();\n}"
+    }
+  ],
+  "related": [
+    "interface",
+    "inheritance",
+    "method-overriding",
+    "object",
+    "array-list"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html",
+      "title": "Polymorphism – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/IandI/interfaceAsType.html",
+      "title": "Using an Interface as a Type – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

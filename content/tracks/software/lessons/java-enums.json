@@ -1,0 +1,311 @@
+{
+  "slug": "java-enums",
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/enum.html",
+      "title": "Enum Types – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.9",
+      "title": "Java Language Specification §8.9 Enum Classes",
+      "version": "Java SE 17",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/17/language/switch-expressions-and-statements.html",
+      "title": "Switch Expressions – Java Language Updates",
+      "version": "Java SE 17",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.11.1",
+      "title": "Java Language Specification §14.11.1 Switch Blocks",
+      "version": "Java SE 17",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/2024/docs/yearly-overview/yearly-changelog.html",
+      "title": "New for 2024 – WPILib docs (\"Projects now default to supporting Java 17 features\")",
+      "version": "WPILib 2024",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A robot mechanism is usually in one of a few known states: an intake is idle, intaking, holding a game piece or ejecting it. You could store the state as a `String` or as an `int` code, but then `\"intkae\"` or `7` would compile without complaint.\n\nAn [[concept:enum-type|enum]] is a type with a fixed list of named constants:\n\n- Declare it with `enum`; by convention the constants are written in UPPERCASE.\n- A variable of the enum type can only hold one of those constants (or `null`). A misspelled constant is a compile error.\n- Compare constants with `==`: each constant exists exactly once.\n- `IntakeState.values()` returns an array of all constants in declaration order, and printing a constant prints its name.\n\nAn enum is a special kind of [[concept:class|class]]; you will see below that it can have fields and methods.",
+        "tr": "Bir robot mekanizması genellikle bilinen birkaç durumdan birindedir: intake boştadır, parça alıyordur, bir oyun parçası tutuyordur ya da onu dışarı atıyordur. Durumu bir `String` ya da bir `int` kod olarak saklayabilirsin; ama o zaman `\"intkae\"` ya da `7` hiç uyarı vermeden derlenir.\n\n[[concept:enum-type|Enum]], isimlendirilmiş sabitlerden oluşan sabit bir listeye sahip bir tiptir:\n\n- `enum` ile tanımlanır; sabitler geleneksel olarak BÜYÜK HARFLE yazılır.\n- Enum tipindeki bir değişken yalnızca bu sabitlerden birini (ya da `null`) tutabilir. Yanlış yazılmış bir sabit derleme hatasıdır.\n- Sabitleri `==` ile karşılaştır: her sabitten tam olarak bir tane vardır.\n- `IntakeState.values()`, tüm sabitleri tanımlandıkları sırayla bir dizi olarak döndürür; bir sabiti yazdırmak onun adını yazdırır.\n\nEnum özel bir tür [[concept:class|sınıftır]]; aşağıda field ve metot da içerebildiğini göreceksin."
+      },
+      "code": "public enum IntakeState {\n    IDLE, INTAKING, HOLDING, EJECTING\n}\n\n// Somewhere in the intake code\nIntakeState state = IntakeState.IDLE;\nif (state == IntakeState.HOLDING) {\n    System.out.println(\"Ready to score\");\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "why-enum",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Why is `enum ArmPosition { STOW, LOW, HIGH }` a better choice than storing the target as a `String` such as `\"stow\"`?",
+          "tr": "Hedefi `\"stow\"` gibi bir `String` olarak saklamak yerine `enum ArmPosition { STOW, LOW, HIGH }` kullanmak neden daha iyi bir seçimdir?"
+        },
+        "explanation": {
+          "en": "With an enum, the compiler knows every allowed value. `ArmPosition.HGIH` does not compile, while the String `\"hgih\"` compiles and silently matches nothing at run time.",
+          "tr": "Enum'da derleyici izin verilen her değeri bilir. `ArmPosition.HGIH` derlenmez; `\"hgih\"` String'i ise derlenir ve çalışma anında sessizce hiçbir şeyle eşleşmez."
+        },
+        "options": [
+          {
+            "id": "compiler",
+            "text": {
+              "en": "The compiler rejects values that are not in the list, such as a typo",
+              "tr": "Derleyici, yazım hatası gibi listede olmayan değerleri reddeder"
+            }
+          },
+          {
+            "id": "runtime-add",
+            "text": {
+              "en": "New positions can be added to an enum while the robot is running",
+              "tr": "Robot çalışırken enum'a yeni pozisyonlar eklenebilir"
+            },
+            "feedback": {
+              "en": "The opposite: the list of constants is fixed in the code. That is exactly what makes it safe.",
+              "tr": "Tam tersi: sabitlerin listesi kodda sabittir. Onu güvenli yapan da tam olarak budur."
+            }
+          },
+          {
+            "id": "switch",
+            "text": {
+              "en": "A `String` cannot be used in a `switch`",
+              "tr": "Bir `String`, `switch` içinde kullanılamaz"
+            },
+            "feedback": {
+              "en": "A `switch` works with `String` too. The advantage of an enum is that wrong values cannot be written at all.",
+              "tr": "`switch`, `String` ile de çalışır. Enum'un avantajı, yanlış değerlerin hiç yazılamamasıdır."
+            }
+          },
+          {
+            "id": "numbers",
+            "text": {
+              "en": "An enum stores each position as an angle automatically",
+              "tr": "Enum her pozisyonu otomatik olarak bir açı olarak saklar"
+            },
+            "feedback": {
+              "en": "A plain enum stores only names. You can add an angle yourself with a field, as shown later in this lesson.",
+              "tr": "Sade bir enum yalnızca isimleri saklar. Bu dersin ilerisinde gösterildiği gibi, açıyı bir field ile kendin ekleyebilirsin."
+            }
+          }
+        ],
+        "correct": [
+          "compiler"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "values-loop",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "What does this print?",
+          "tr": "Bu kod ne yazdırır?"
+        },
+        "explanation": {
+          "en": "`values()` returns the constants in the order they are declared, and printing a constant prints its name, without the type name or a number.",
+          "tr": "`values()` sabitleri tanımlandıkları sırayla döndürür; bir sabiti yazdırmak, tip adı ya da bir sayı olmadan onun adını yazdırır."
+        },
+        "code": "enum Mode { DISABLED, AUTO, TELEOP }\n\nfor (Mode m : Mode.values()) {\n    System.out.println(m);\n}",
+        "options": [
+          {
+            "id": "names",
+            "output": "DISABLED\nAUTO\nTELEOP"
+          },
+          {
+            "id": "numbers",
+            "output": "0\n1\n2",
+            "feedback": {
+              "en": "Enum constants are objects, not `int` codes. Printing one prints its name.",
+              "tr": "Enum sabitleri `int` kodlar değil, nesnelerdir. Birini yazdırmak adını yazdırır."
+            }
+          },
+          {
+            "id": "qualified",
+            "output": "Mode.DISABLED\nMode.AUTO\nMode.TELEOP",
+            "feedback": {
+              "en": "By default the printed text is only the constant's name, without the type.",
+              "tr": "Varsayılan olarak yazdırılan metin, tip olmadan yalnızca sabitin adıdır."
+            }
+          },
+          {
+            "id": "sorted",
+            "output": "AUTO\nDISABLED\nTELEOP",
+            "feedback": {
+              "en": "`values()` keeps the declaration order; it does not sort alphabetically.",
+              "tr": "`values()` tanımlama sırasını korur; alfabetik olarak sıralamaz."
+            }
+          }
+        ],
+        "correct": "names"
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Enums work naturally with the [[concept:switch-statement|`switch`]] you already know. The arrow form below is a switch **expression** that turns each state into a motor output.\n\n- `case IDLE, HOLDING ->` handles several constants in one branch.\n- In Java 17, which WPILib 2026 robot projects use, a case label is the **bare** constant name: `case INTAKING`, not `case IntakeState.INTAKING`. (Newer Java versions accept the qualified name, but Java 17 does not compile it.)\n- When a switch expression covers **every** constant of the enum, it needs no `default`. If you later add a constant and forget to handle it, the expression stops compiling, which is a useful reminder.",
+        "tr": "Enum'lar, zaten bildiğin [[concept:switch-statement|`switch`]] ile doğal olarak çalışır. Aşağıdaki ok biçimi, her durumu bir motor çıkışına çeviren bir switch **ifadesidir (expression)**.\n\n- `case IDLE, HOLDING ->` birden fazla sabiti tek bir dalda karşılar.\n- WPILib 2026 robot projelerinin kullandığı Java 17'de case etiketi sabitin **yalın** adıdır: `case IntakeState.INTAKING` değil, `case INTAKING`. (Daha yeni Java sürümleri nitelikli adı kabul eder ama Java 17 onu derlemez.)\n- Bir switch ifadesi enum'un **tüm** sabitlerini karşılıyorsa `default` gerekmez. Sonradan bir sabit ekleyip onu karşılamayı unutursan ifade derlenmez; bu da faydalı bir hatırlatmadır."
+      },
+      "code": "double speed = switch (state) {\n    case IDLE, HOLDING -> 0.0;\n    case INTAKING -> 0.6;\n    case EJECTING -> -0.4;\n};"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "led-switch",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Complete the switch expression that picks an LED color for each `IntakeState`.",
+          "tr": "Her `IntakeState` için bir LED rengi seçen switch ifadesini tamamla."
+        },
+        "explanation": {
+          "en": "The switch looks at the variable `state`, not at the type `IntakeState`. In Java 17 a case label is the bare constant `HOLDING`, not `IntakeState.HOLDING` and not the String `\"HOLDING\"`. The arrow form uses `->` in every branch; mixing in `:` does not compile.",
+          "tr": "Switch, `IntakeState` tipine değil `state` değişkenine bakar. Java 17'de case etiketi, `IntakeState.HOLDING` ya da `\"HOLDING\"` String'i değil, yalın `HOLDING` sabitidir. Ok biçiminde her dal `->` kullanır; araya `:` karıştırmak derlenmez."
+        },
+        "hint": {
+          "en": "A case label of an enum switch is just the constant's name.",
+          "tr": "Enum switch'inde case etiketi yalnızca sabitin adıdır."
+        },
+        "code": "String led = switch ({{subject}}) {\n    case INTAKING -> \"yellow\";\n    case {{constant}} {{arrow}} \"green\";\n    case IDLE, EJECTING -> \"off\";\n};",
+        "bank": [
+          "state",
+          "IntakeState",
+          "HOLDING",
+          "IntakeState.HOLDING",
+          "\"HOLDING\"",
+          "->",
+          ":"
+        ],
+        "blanks": {
+          "subject": [
+            "state"
+          ],
+          "constant": [
+            "HOLDING"
+          ],
+          "arrow": [
+            "->"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "qualified-case",
+        "type": "error-detection",
+        "prompt": {
+          "en": "A WPILib 2026 project (Java 17) refuses to compile this code. Find the faulty line.",
+          "tr": "Bir WPILib 2026 projesi (Java 17) bu kodu derlemiyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "In Java 17, a case label in a switch on an enum must be the unqualified constant name. Line 2 must be `case INTAKING -> ...`, like line 3. Java 21 and later accept the qualified form, so code copied from a newer project can fail here.",
+          "tr": "Java 17'de enum üzerindeki bir switch'in case etiketi, nitelenmemiş sabit adı olmalıdır. 2. satır, 3. satır gibi `case INTAKING -> ...` olmalıdır. Java 21 ve sonrası nitelikli biçimi kabul eder; bu yüzden daha yeni bir projeden kopyalanan kod burada hata verebilir."
+        },
+        "code": "switch (state) {\n    case IntakeState.INTAKING -> intake.setSpeed(0.6);\n    case EJECTING -> intake.setSpeed(-0.4);\n    default -> intake.stop();\n}",
+        "errorLines": [
+          2
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "qualified",
+              "text": {
+                "en": "In Java 17 an enum case label must be the bare name `INTAKING`",
+                "tr": "Java 17'de enum case etiketi yalın `INTAKING` adı olmalı"
+              }
+            },
+            {
+              "id": "default",
+              "text": {
+                "en": "A switch on an enum may not have a `default` branch",
+                "tr": "Enum üzerindeki bir switch'te `default` dalı olamaz"
+              },
+              "feedback": {
+                "en": "`default` is allowed. It is only unnecessary in a switch expression that already covers every constant.",
+                "tr": "`default`a izin verilir. Yalnızca tüm sabitleri zaten karşılayan bir switch ifadesinde gereksizdir."
+              }
+            },
+            {
+              "id": "equals",
+              "text": {
+                "en": "Enums must be compared with `equals()`, so `switch` cannot be used",
+                "tr": "Enum'lar `equals()` ile karşılaştırılmalı; bu yüzden `switch` kullanılamaz"
+              },
+              "feedback": {
+                "en": "A `switch` works directly on enums, and `==` is also safe for enum constants.",
+                "tr": "`switch` doğrudan enum'larla çalışır; enum sabitleri için `==` de güvenlidir."
+              }
+            },
+            {
+              "id": "negative",
+              "text": {
+                "en": "`setSpeed` cannot take a negative value",
+                "tr": "`setSpeed` negatif bir değer alamaz"
+              },
+              "feedback": {
+                "en": "A negative output just runs the motor the other way; the compile error is in the case label.",
+                "tr": "Negatif çıkış motoru yalnızca ters yönde döndürür; derleme hatası case etiketindedir."
+              }
+            }
+          ],
+          "correct": "qualified"
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "An enum can also carry data. Each constant passes values to the enum's [[concept:constructor|constructor]], which stores them in `private final` fields:\n\n- The constants come **first**, and the list ends with a semicolon when fields or methods follow.\n- The constructor must be `private` or package-private. You never call it yourself; Java creates exactly the constants listed. `new ArmPosition(45.0)` does not compile.\n- Add getter methods to read the data.\n\nThis keeps a setpoint next to the name it belongs to, instead of in a separate table of numbers.",
+        "tr": "Enum veri de taşıyabilir. Her sabit, değerleri enum'un [[concept:constructor|constructor'ına]] iletir; constructor da onları `private final` field'larda saklar:\n\n- Sabitler **önce** gelir; ardından field ya da metot geliyorsa liste noktalı virgülle biter.\n- Constructor `private` ya da package-private olmalıdır. Onu hiçbir zaman kendin çağırmazsın; Java tam olarak listelenen sabitleri oluşturur. `new ArmPosition(45.0)` derlenmez.\n- Veriyi okumak için getter metotları ekle.\n\nBöylece bir setpoint, ayrı bir sayı tablosunda değil, ait olduğu ismin yanında durur."
+      },
+      "code": "public enum ArmPosition {\n    STOW(0.0),\n    LOW(30.0),\n    HIGH(95.0);\n\n    private final double angleDegrees;\n\n    ArmPosition(double angleDegrees) {\n        this.angleDegrees = angleDegrees;\n    }\n\n    public double getAngleDegrees() {\n        return angleDegrees;\n    }\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "enum-field-output",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "Using the `ArmPosition` enum above, type exactly what this prints.",
+          "tr": "Yukarıdaki `ArmPosition` enum'unu kullanarak bu kodun yazdırdığını aynen yaz."
+        },
+        "explanation": {
+          "en": "`target` is the constant `LOW`. Printing it gives its name, `LOW`. `LOW` was created with `30.0`, so `getAngleDegrees()` returns 30.0, printed as `30.0`.",
+          "tr": "`target`, `LOW` sabitidir. Onu yazdırmak adını, yani `LOW`'u verir. `LOW`, `30.0` ile oluşturulduğu için `getAngleDegrees()` 30.0 döndürür ve bu `30.0` olarak yazdırılır."
+        },
+        "hint": {
+          "en": "A `double` always prints with a decimal point.",
+          "tr": "Bir `double` her zaman ondalık noktayla yazdırılır."
+        },
+        "code": "ArmPosition target = ArmPosition.LOW;\nSystem.out.println(target + \" \" + target.getAngleDegrees());",
+        "accepted": [
+          "LOW 30.0"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "new-enum-tf",
+        "type": "true-false",
+        "prompt": {
+          "en": "To add a 45° position while the robot is running, you can write `ArmPosition custom = new ArmPosition(45.0);`.",
+          "tr": "Robot çalışırken 45°'lik bir pozisyon eklemek için `ArmPosition custom = new ArmPosition(45.0);` yazabilirsin."
+        },
+        "explanation": {
+          "en": "It is a compile-time error to create an enum object with `new`. The only `ArmPosition` objects are the constants in the declaration. To add a position, add a constant such as `MID(45.0)` to the enum.",
+          "tr": "Bir enum nesnesini `new` ile oluşturmak derleme hatasıdır. Var olan `ArmPosition` nesneleri yalnızca tanımdaki sabitlerdir. Pozisyon eklemek için enum'a `MID(45.0)` gibi bir sabit ekle."
+        },
+        "answer": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "enum-type",
+  "track": "software",
+  "title": {
+    "en": "Enum",
+    "tr": "Enum"
+  },
+  "summary": {
+    "en": "A type with a fixed set of named constants, such as the states of a mechanism.",
+    "tr": "Bir mekanizmanın durumları gibi, isimlendirilmiş sabitlerden oluşan sabit bir kümeye sahip tip."
+  },
+  "detail": {
+    "en": "Declared with `enum`, for example `enum IntakeState { IDLE, INTAKING, HOLDING }`. A variable of this type can only hold one of the constants (or `null`), so typos are compile errors. Each constant exists exactly once, so `==` is safe for comparing them. `values()` returns all constants in declaration order, and printing a constant prints its name.\n\nAn enum is a special class: constants can pass values to a `private` or package-private constructor and store them in fields. You cannot create enum objects with `new`. In a `switch` on an enum, Java 17 requires the bare constant name as the case label (`case IDLE`).",
+    "tr": "`enum` ile tanımlanır; örneğin `enum IntakeState { IDLE, INTAKING, HOLDING }`. Bu tipteki bir değişken yalnızca sabitlerden birini (ya da `null`) tutabilir; bu yüzden yazım hataları derleme hatasıdır. Her sabitten tam olarak bir tane vardır; bu yüzden onları karşılaştırmak için `==` güvenlidir. `values()` tüm sabitleri tanımlama sırasıyla döndürür; bir sabiti yazdırmak adını yazdırır.\n\nEnum özel bir sınıftır: sabitler `private` ya da package-private bir constructor'a değer iletebilir ve bunları field'larda saklayabilir. Enum nesneleri `new` ile oluşturulamaz. Enum üzerindeki bir `switch`'te Java 17, case etiketi olarak yalın sabit adını ister (`case IDLE`)."
+  },
+  "usage": {
+    "en": "Teams use enums for robot states (intake, shooter, LEDs), for preset positions with their setpoints (`STOW(0.0)`, `HIGH(95.0)`), and for selectable modes. They make state machines readable and catch invalid states at compile time.",
+    "tr": "Takımlar enum'ları robot durumları (intake, shooter, LED'ler), setpoint'leriyle birlikte hazır pozisyonlar (`STOW(0.0)`, `HIGH(95.0)`) ve seçilebilir modlar için kullanır. Durum makinelerini okunur kılar ve geçersiz durumları derleme sırasında yakalar."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "An enum whose constants carry a setpoint.",
+        "tr": "Sabitleri bir setpoint taşıyan bir enum."
+      },
+      "code": "public enum ArmPosition {\n    STOW(0.0),\n    HIGH(95.0);\n\n    private final double angleDegrees;\n\n    ArmPosition(double angleDegrees) {\n        this.angleDegrees = angleDegrees;\n    }\n\n    public double getAngleDegrees() {\n        return angleDegrees;\n    }\n}"
+    },
+    {
+      "text": {
+        "en": "A switch expression that covers every constant needs no `default`.",
+        "tr": "Tüm sabitleri karşılayan bir switch ifadesi `default` gerektirmez."
+      },
+      "code": "double speed = switch (state) {\n    case IDLE, HOLDING -> 0.0;\n    case INTAKING -> 0.6;\n};"
+    }
+  ],
+  "related": [
+    "switch-statement",
+    "class",
+    "constructor",
+    "final-constant"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/enum.html",
+      "title": "Enum Types – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.9",
+      "title": "Java Language Specification §8.9 Enum Classes",
+      "version": "Java SE 17",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.11.1",
+      "title": "Java Language Specification §14.11.1 Switch Blocks",
+      "version": "Java SE 17",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/17/language/switch-expressions-and-statements.html",
+      "title": "Switch Expressions – Java Language Updates",
+      "version": "Java SE 17",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

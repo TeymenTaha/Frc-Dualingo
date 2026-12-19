@@ -1,0 +1,55 @@
+{
+  "slug": "while-loop",
+  "track": "software",
+  "title": {
+    "en": "`while` loop",
+    "tr": "`while` döngüsü"
+  },
+  "summary": {
+    "en": "Repeats a block as long as a condition is `true`; useful when the number of repetitions is not known in advance.",
+    "tr": "Bir koşul `true` olduğu sürece bir bloğu tekrarlar; tekrar sayısı önceden bilinmediğinde kullanışlıdır."
+  },
+  "detail": {
+    "en": "The condition is checked before every repetition, so the body may run zero times. Something in the body must eventually make the condition `false`; otherwise the loop never ends (an infinite loop).\n\nThe `do { ... } while (condition);` form checks the condition after the body, so the body runs at least once.",
+    "tr": "Koşul her tekrardan önce kontrol edilir; bu yüzden gövde hiç çalışmayabilir. Gövdedeki bir şey koşulu eninde sonunda `false` yapmalıdır; aksi halde döngü hiç bitmez (sonsuz döngü).\n\n`do { ... } while (koşul);` biçimi koşulu gövdeden sonra kontrol eder; bu yüzden gövde en az bir kez çalışır."
+  },
+  "usage": {
+    "en": "In WPILib robot code, your periodic methods and commands are already called again and again by the robot loop. Never use a `while` loop there to wait for a sensor or a timer: it blocks the whole robot program. Check the condition once per call instead (for example in a command's `isFinished()`).",
+    "tr": "WPILib robot kodunda periyodik metotların ve command'ların zaten robot döngüsü tarafından tekrar tekrar çağrılır. Orada bir sensörü ya da zamanlayıcıyı beklemek için asla `while` döngüsü kullanma: bütün robot programını kilitler. Bunun yerine koşulu her çağrıda bir kez kontrol et (örneğin bir command'ın `isFinished()` metodunda)."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Runs three times, then the condition becomes false.",
+        "tr": "Üç kez çalışır, sonra koşul yanlış olur."
+      },
+      "code": "int attempts = 0;\nwhile (attempts < 3) {\n    System.out.println(\"Try \" + attempts);\n    attempts++;\n}"
+    }
+  ],
+  "related": [
+    "for-loop",
+    "boolean-type",
+    "if-statement",
+    "command"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/while.html",
+      "title": "The while and do-while Statements – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/branch.html",
+      "title": "Branching Statements – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/commands.html",
+      "title": "Commands – WPILib docs",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

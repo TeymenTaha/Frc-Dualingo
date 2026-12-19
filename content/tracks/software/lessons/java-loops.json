@@ -1,0 +1,314 @@
+{
+  "slug": "java-loops",
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html",
+      "title": "The for Statement – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/while.html",
+      "title": "The while and do-while Statements – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/branch.html",
+      "title": "Branching Statements – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/commands.html",
+      "title": "Commands – WPILib docs",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/2024/docs/yearly-overview/yearly-changelog.html",
+      "title": "New for 2024 – WPILib docs (\"Projects now default to supporting Java 17 features\")",
+      "version": "WPILib 2024",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "When code must run many times, do not copy it: use a loop. A [[concept:for-loop|`for` loop]] fits best when you know how many times to repeat. Its header has three parts separated by semicolons:\n\n1. **Start**: `int i = 0` creates the counter, once, before the loop.\n2. **Condition**: `i < 4` is checked **before every** repetition; when it is `false`, the loop ends.\n3. **Update**: `i++` runs **after every** repetition.\n\nCounting from `0` while `i < 4` runs the body 4 times, with `i` = 0, 1, 2, 3. The counter is a normal [[concept:int-type|`int`]] variable that exists only inside the loop.",
+        "tr": "Kodun birçok kez çalışması gerektiğinde onu kopyalama, döngü kullan. Kaç kez tekrar edeceğini biliyorsan en uygunu [[concept:for-loop|`for` döngüsü]]dür. Başlığında noktalı virgülle ayrılmış üç bölüm vardır:\n\n1. **Başlangıç**: `int i = 0` sayacı döngüden önce bir kez oluşturur.\n2. **Koşul**: `i < 4` **her** tekrardan **önce** kontrol edilir; `false` olduğunda döngü biter.\n3. **Güncelleme**: `i++` **her** tekrardan **sonra** çalışır.\n\n`0`dan başlayıp `i < 4` olduğu sürece saymak, gövdeyi 4 kez çalıştırır; `i` sırasıyla 0, 1, 2, 3 olur. Sayaç, yalnızca döngünün içinde var olan sıradan bir [[concept:int-type|`int`]] değişkendir."
+      },
+      "code": "for (int i = 0; i < 4; i++) {\n    System.out.println(\"Checking swerve module \" + i);\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "count-from-zero",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "What does this print?",
+          "tr": "Bu kod ne yazdırır?"
+        },
+        "explanation": {
+          "en": "`i` starts at 0. The body runs for 0, 1 and 2; after the third run `i` becomes 3, `3 < 3` is false and the loop ends. So there are 3 lines, starting with `Motor 0`.",
+          "tr": "`i`, 0'dan başlar. Gövde 0, 1 ve 2 için çalışır; üçüncü çalışmadan sonra `i` 3 olur, `3 < 3` yanlıştır ve döngü biter. Yani `Motor 0` ile başlayan 3 satır yazdırılır."
+        },
+        "code": "for (int i = 0; i < 3; i++) {\n    System.out.println(\"Motor \" + i);\n}",
+        "options": [
+          {
+            "id": "correct",
+            "output": "Motor 0\nMotor 1\nMotor 2"
+          },
+          {
+            "id": "from-one",
+            "output": "Motor 1\nMotor 2\nMotor 3",
+            "feedback": {
+              "en": "The counter starts with the value written in the header: `int i = 0`.",
+              "tr": "Sayaç, başlıkta yazan değerle başlar: `int i = 0`."
+            }
+          },
+          {
+            "id": "four",
+            "output": "Motor 0\nMotor 1\nMotor 2\nMotor 3",
+            "feedback": {
+              "en": "The condition is `i < 3`, not `i <= 3`: when `i` is 3 the loop has already ended.",
+              "tr": "Koşul `i <= 3` değil, `i < 3`: `i` 3 olduğunda döngü çoktan bitmiştir."
+            }
+          },
+          {
+            "id": "once",
+            "output": "Motor 2",
+            "feedback": {
+              "en": "`println` is inside the loop body, so it runs on every repetition, not only after the loop.",
+              "tr": "`println` döngü gövdesinin içinde; bu yüzden yalnızca döngüden sonra değil, her tekrarda çalışır."
+            }
+          }
+        ],
+        "correct": "correct"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "one-to-five",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Complete the loop so it prints the numbers 1 to 5, each on its own line.",
+          "tr": "Döngüyü, 1'den 5'e kadar sayıları her biri ayrı satırda yazdıracak şekilde tamamla."
+        },
+        "explanation": {
+          "en": "Start at 1, keep going while `i <= 5` (so 5 is included) and increase with `i++`. With `i < 5` the last number would be 4; with `i--` the counter would move away from 5.",
+          "tr": "1'den başla, `i <= 5` olduğu sürece devam et (böylece 5 de dahil olur) ve `i++` ile artır. `i < 5` ile son sayı 4 olurdu; `i--` ile sayaç 5'ten uzaklaşırdı."
+        },
+        "hint": {
+          "en": "The first printed number is the start value. Should 5 itself pass the condition?",
+          "tr": "Yazdırılan ilk sayı başlangıç değeridir. 5'in kendisi koşulu geçmeli mi?"
+        },
+        "code": "for (int i = {{start}}; i {{cmp}} 5; {{step}}) {\n    System.out.println(i);\n}",
+        "bank": [
+          "1",
+          "0",
+          "<=",
+          "<",
+          "i++",
+          "i--"
+        ],
+        "blanks": {
+          "start": [
+            "1"
+          ],
+          "cmp": [
+            "<="
+          ],
+          "step": [
+            "i++"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "A [[concept:while-loop|`while` loop]] has only a condition. Use it when you do not know in advance how many repetitions you need. The condition is checked before each repetition, so if it is `false` at the start, the body never runs.\n\nSomething inside the body must eventually make the condition `false`. If nothing changes it, the loop never ends: an **infinite loop**.\n\nIn robot code there is one more rule. WPILib already calls your periodic code and commands again and again (normally every 20 ms), and each call must return quickly. A `while` loop that **waits** for a sensor inside that code freezes the whole robot program, as you saw in the Commands lesson. Use loops there only for quick work, such as going through a list of values.",
+        "tr": "[[concept:while-loop|`while` döngüsünün]] yalnızca bir koşulu vardır. Kaç tekrar gerektiğini önceden bilmediğinde onu kullan. Koşul her tekrardan önce kontrol edilir; başta `false` ise gövde hiç çalışmaz.\n\nGövdenin içindeki bir şey, koşulu eninde sonunda `false` yapmalıdır. Hiçbir şey onu değiştirmiyorsa döngü hiç bitmez: buna **sonsuz döngü** denir.\n\nRobot kodunda bir kural daha var. WPILib, periyodik kodunu ve command'ları zaten tekrar tekrar (normalde 20 ms'de bir) çağırır ve her çağrı hızlıca geri dönmelidir. Bu kodun içinde bir sensörü **bekleyen** bir `while` döngüsü bütün robot programını dondurur; bunu Command'lar dersinde görmüştün. Orada döngüleri yalnızca bir değer listesini dolaşmak gibi hızlı işler için kullan."
+      },
+      "code": "int attempts = 0;\nwhile (attempts < 3) {\n    System.out.println(\"Try \" + attempts);\n    attempts++;\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "never-ends",
+        "type": "error-detection",
+        "prompt": {
+          "en": "This countdown should print 3, 2, 1 and then \"Go!\", but it never reaches \"Go!\". Find the faulty line.",
+          "tr": "Bu geri sayım 3, 2, 1 ve ardından \"Go!\" yazdırmalı ama hiçbir zaman \"Go!\"ya ulaşmıyor. Hatalı satırı bul."
+        },
+        "explanation": {
+          "en": "Nothing in the body changes `countdown`, so `countdown > 0` stays true and the loop prints 3 forever. Line 5 must update the variable the condition checks: `countdown--;`.",
+          "tr": "Gövdedeki hiçbir şey `countdown`'ı değiştirmiyor; bu yüzden `countdown > 0` hep doğru kalır ve döngü sonsuza kadar 3 yazdırır. 5. satır, koşulun kontrol ettiği değişkeni güncellemeli: `countdown--;`."
+        },
+        "hint": {
+          "en": "Which variable does the condition check, and where does it change?",
+          "tr": "Koşul hangi değişkeni kontrol ediyor ve bu değişken nerede değişiyor?"
+        },
+        "code": "int countdown = 3;\nint elapsed = 0;\nwhile (countdown > 0) {\n    System.out.println(countdown);\n    elapsed++;\n}\nSystem.out.println(\"Go!\");",
+        "errorLines": [
+          5
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "wrong-var",
+              "text": {
+                "en": "The body changes `elapsed` instead of `countdown`, so the condition never becomes false",
+                "tr": "Gövde `countdown` yerine `elapsed`'i değiştiriyor; bu yüzden koşul hiç yanlış olmuyor"
+              }
+            },
+            {
+              "id": "semicolon",
+              "text": {
+                "en": "`while (countdown > 0)` needs a semicolon at the end",
+                "tr": "`while (countdown > 0)` sonunda noktalı virgül olmalı"
+              },
+              "feedback": {
+                "en": "A semicolon there would make the loop body empty: the loop would spin forever without printing anything.",
+                "tr": "Oraya konan noktalı virgül döngü gövdesini boşaltır: döngü hiçbir şey yazdırmadan sonsuza kadar döner."
+              }
+            },
+            {
+              "id": "println-int",
+              "text": {
+                "en": "`println` cannot print an `int`",
+                "tr": "`println` bir `int` yazdıramaz"
+              },
+              "feedback": {
+                "en": "`System.out.println` prints numbers without any conversion.",
+                "tr": "`System.out.println` sayıları dönüştürmeye gerek kalmadan yazdırır."
+              }
+            },
+            {
+              "id": "use-for",
+              "text": {
+                "en": "A `while` loop cannot count down; only `for` can",
+                "tr": "`while` döngüsü geri sayamaz; bunu yalnızca `for` yapabilir"
+              },
+              "feedback": {
+                "en": "Both loops can count in any direction; what matters is that the counter changes.",
+                "tr": "İki döngü de her yöne sayabilir; önemli olan sayacın değişmesidir."
+              }
+            }
+          ],
+          "correct": "wrong-var"
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "The **enhanced `for`** loop (also called for-each) visits every element of an array or collection without a counter: `for (int id : canIds)` reads as \"for each `id` in `canIds`\". You will meet arrays and lists properly in the next lesson.\n\nTwo statements change the normal flow of any loop:\n\n- `break` ends the innermost loop immediately; the program continues after the loop.\n- `continue` skips the rest of the current repetition and goes on with the next one. In a `for` loop the update (`i++`) still runs.",
+        "tr": "**Gelişmiş `for`** döngüsü (for-each olarak da bilinir), sayaç kullanmadan bir dizinin ya da koleksiyonun her elemanını dolaşır: `for (int id : canIds)`, \"`canIds` içindeki her `id` için\" diye okunur. Dizileri ve listeleri bir sonraki derste ayrıntılı göreceksin.\n\nİki ifade her döngünün normal akışını değiştirir:\n\n- `break`, en içteki döngüyü hemen bitirir; program döngüden sonraki satırdan devam eder.\n- `continue`, o anki tekrarın geri kalanını atlar ve bir sonrakiyle devam eder. `for` döngüsünde güncelleme (`i++`) yine çalışır."
+      },
+      "code": "int[] canIds = {11, 12, 13, 14};\nfor (int id : canIds) {\n    System.out.println(\"CAN \" + id);\n}"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "break-continue",
+        "type": "output-prediction",
+        "prompt": {
+          "en": "Type exactly what this prints, one value per line.",
+          "tr": "Bu kodun yazdırdığını, her değer ayrı satırda olacak şekilde aynen yaz."
+        },
+        "explanation": {
+          "en": "i = 1: printed. i = 2: even, `continue` skips the print. i = 3: printed. i = 4: skipped. i = 5: `break` ends the loop before anything is printed, so 6 is never reached. Output: 1 and 3.",
+          "tr": "i = 1: yazdırılır. i = 2: çift, `continue` yazdırmayı atlar. i = 3: yazdırılır. i = 4: atlanır. i = 5: `break`, bir şey yazdırılmadan döngüyü bitirir; 6'ya hiç gelinmez. Çıktı: 1 ve 3."
+        },
+        "hint": {
+          "en": "Trace i = 1 to 5 one by one. `i % 2 == 0` is true for even numbers.",
+          "tr": "i = 1'den 5'e kadar tek tek izle. `i % 2 == 0`, çift sayılar için doğrudur."
+        },
+        "code": "for (int i = 1; i <= 6; i++) {\n    if (i == 5) {\n        break;\n    }\n    if (i % 2 == 0) {\n        continue;\n    }\n    System.out.println(i);\n}",
+        "accepted": [
+          "1\n3"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pick-loop",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "You need to print every CAN ID stored in an array, and you do not need the index. Which loop fits best?",
+          "tr": "Bir dizide saklanan her CAN ID'yi yazdırman gerekiyor ve indekse ihtiyacın yok. En uygun döngü hangisi?"
+        },
+        "explanation": {
+          "en": "The enhanced `for` visits every element in order and has no counter to get wrong. A counting `for` also works, but it adds an index you do not need.",
+          "tr": "Gelişmiş `for`, her elemanı sırayla dolaşır ve yanlış yazılabilecek bir sayacı yoktur. Sayaçlı `for` da çalışır ama ihtiyacın olmayan bir indeks ekler."
+        },
+        "options": [
+          {
+            "id": "foreach",
+            "text": {
+              "en": "`for (int id : canIds)`",
+              "tr": "`for (int id : canIds)`"
+            }
+          },
+          {
+            "id": "while-true",
+            "text": {
+              "en": "`while (true)` with a `break` when the IDs run out",
+              "tr": "ID'ler bitince `break` yapılan bir `while (true)`"
+            },
+            "feedback": {
+              "en": "It can be made to work, but you would have to manage an index and the exit yourself; that is exactly what the enhanced `for` does for you.",
+              "tr": "Çalışır hale getirilebilir ama indeksi ve çıkışı kendin yönetmen gerekir; gelişmiş `for` tam da bunu senin yerine yapar."
+            }
+          },
+          {
+            "id": "copy",
+            "text": {
+              "en": "Write one `println` per ID",
+              "tr": "Her ID için bir `println` yaz"
+            },
+            "feedback": {
+              "en": "Copied lines must be edited every time an ID is added or removed; a loop adapts automatically.",
+              "tr": "Kopyalanan satırlar her ID eklendiğinde ya da çıkarıldığında düzenlenmelidir; döngü ise kendiliğinden uyum sağlar."
+            }
+          },
+          {
+            "id": "continue",
+            "text": {
+              "en": "A loop that uses `continue` for every element",
+              "tr": "Her eleman için `continue` kullanan bir döngü"
+            },
+            "feedback": {
+              "en": "`continue` skips the rest of a repetition; it does not pick which elements to visit.",
+              "tr": "`continue` bir tekrarın geri kalanını atlar; hangi elemanların dolaşılacağını seçmez."
+            }
+          }
+        ],
+        "correct": [
+          "foreach"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "wait-in-periodic",
+        "type": "true-false",
+        "prompt": {
+          "en": "Inside a command's `execute()`, `while (!arm.atLimit()) { }` is a good way to wait until the arm reaches its limit.",
+          "tr": "Bir command'ın `execute()` metodunda `while (!arm.atLimit()) { }`, kolun sınırına ulaşmasını beklemek için iyi bir yoldur."
+        },
+        "explanation": {
+          "en": "WPILib runs commands one after another inside the main robot loop, and each method must return quickly. While this loop waits, no other command, subsystem `periodic()` or button check runs. Check the condition once per call instead, for example in `isFinished()`.",
+          "tr": "WPILib command'ları ana robot döngüsünün içinde birbiri ardına çalıştırır ve her metot hızlıca geri dönmelidir. Bu döngü beklerken başka hiçbir command, subsystem `periodic()` metodu ya da buton kontrolü çalışmaz. Bunun yerine koşulu her çağrıda bir kez kontrol et; örneğin `isFinished()` içinde."
+        },
+        "answer": false
+      }
+    }
+  ]
+}

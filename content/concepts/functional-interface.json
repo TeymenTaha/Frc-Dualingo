@@ -1,0 +1,72 @@
+{
+  "slug": "functional-interface",
+  "track": "software",
+  "title": {
+    "en": "Functional interface",
+    "tr": "Fonksiyonel interface"
+  },
+  "summary": {
+    "en": "An interface with exactly one abstract method; it can be implemented with a lambda or a method reference.",
+    "tr": "Tam olarak bir soyut metodu olan interface; bir lambda ya da metot referansıyla uygulanabilir."
+  },
+  "detail": {
+    "en": "Because there is only one abstract method, a lambda does not need to name it. It may also have `default` or `static` methods. The `@FunctionalInterface` annotation asks the compiler to check the rule.\n\nCommon ones: `Runnable` (`void run()`), `Supplier<T>` (`T get()`), `DoubleSupplier` (`double getAsDouble()`), `BooleanSupplier` (`boolean getAsBoolean()`), plus `Consumer`, `Function` and `Predicate` in `java.util.function`.",
+    "tr": "Yalnızca bir soyut metot olduğundan, lambda'nın onun adını yazması gerekmez. `default` ya da `static` metotları da olabilir. `@FunctionalInterface` anotasyonu, derleyiciden bu kuralı kontrol etmesini ister.\n\nYaygın olanlar: `Runnable` (`void run()`), `Supplier<T>` (`T get()`), `DoubleSupplier` (`double getAsDouble()`), `BooleanSupplier` (`boolean getAsBoolean()`); ayrıca `java.util.function` paketindeki `Consumer`, `Function` ve `Predicate`."
+  },
+  "usage": {
+    "en": "WPILib methods take functional interfaces wherever they need to call your code later: command factories take `Runnable`s, drive commands often take joystick axes as `DoubleSupplier`s, and conditions such as `Commands.waitUntil` take a `BooleanSupplier`.",
+    "tr": "WPILib metotları, kodunu daha sonra çağırmaları gereken her yerde fonksiyonel interface alır: command factory'leri `Runnable` alır, sürüş command'ları joystick eksenlerini genellikle `DoubleSupplier` olarak alır, `Commands.waitUntil` gibi koşullar da `BooleanSupplier` alır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A `DoubleSupplier` implemented with a lambda.",
+        "tr": "Lambda ile uygulanan bir `DoubleSupplier`."
+      },
+      "code": "DoubleSupplier batteryVolts = () -> 12.5;\nSystem.out.println(batteryVolts.getAsDouble());  // 12.5"
+    }
+  ],
+  "related": [
+    "lambda-expression",
+    "interface",
+    "method"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html",
+      "title": "Lambda Expressions – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Runnable.html",
+      "title": "Runnable (Java SE 17 API)",
+      "version": "Java SE 17",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Supplier.html",
+      "title": "Supplier (Java SE 17 API)",
+      "version": "Java SE 17",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/DoubleSupplier.html",
+      "title": "DoubleSupplier (Java SE 17 API)",
+      "version": "Java SE 17",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/BooleanSupplier.html",
+      "title": "BooleanSupplier (Java SE 17 API)",
+      "version": "Java SE 17",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/commands.html",
+      "title": "Commands – WPILib docs",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    }
+  ]
+}

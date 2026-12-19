@@ -1,0 +1,63 @@
+{
+  "slug": "interface",
+  "track": "software",
+  "title": {
+    "en": "Interface",
+    "tr": "Interface"
+  },
+  "summary": {
+    "en": "A contract: a list of methods that implementing classes promise to provide.",
+    "tr": "Bir sözleşme: onu uygulayan sınıfların sağlamaya söz verdiği metotların listesi."
+  },
+  "detail": {
+    "en": "Declared with `interface`. Abstract methods have no body and end with a semicolon; interface methods are implicitly `public` and constants are implicitly `public static final`. Interfaces can also contain `default` and `static` methods with bodies.\n\nA class fulfils the contract with `implements` and must give a `public` body for every abstract method. A class extends only one class but can implement several interfaces. An interface cannot be instantiated with `new`, but it can be used as the type of a variable, parameter or field.",
+    "tr": "`interface` ile tanımlanır. Soyut metotların gövdesi yoktur ve noktalı virgülle biter; interface metotları örtük olarak `public`, sabitleri ise örtük olarak `public static final`'dır. Interface'ler gövdeli `default` ve `static` metotlar da içerebilir.\n\nBir sınıf sözleşmeyi `implements` ile yerine getirir ve her soyut metot için `public` bir gövde vermek zorundadır. Bir sınıf yalnızca bir sınıfı genişletebilir ama birden fazla interface'i uygulayabilir. Interface `new` ile oluşturulamaz; ama bir değişkenin, parametrenin ya da field'ın tipi olarak kullanılabilir."
+  },
+  "usage": {
+    "en": "Code that depends on an interface works with any implementation: a real sensor, a different sensor, or a fake one for tests. In WPILib 2026 command-based code, subsystems are represented by the `Subsystem` interface; the `SubsystemBase` class teams usually extend implements it.",
+    "tr": "Bir interface'e bağlı olan kod her uygulamayla çalışır: gerçek bir sensörle, farklı bir sensörle ya da testler için sahte bir sensörle. WPILib 2026 command-based kodunda subsystem'ler `Subsystem` interface'i ile temsil edilir; takımların genellikle genişlettiği `SubsystemBase` sınıfı bu interface'i uygular."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "One contract, one implementation.",
+        "tr": "Bir sözleşme, bir uygulama."
+      },
+      "code": "public interface LimitSensor {\n    boolean isTriggered();\n}\n\npublic class BeamBreakSensor implements LimitSensor {\n    private boolean beamBlocked;\n\n    @Override\n    public boolean isTriggered() {\n        return beamBlocked;\n    }\n}"
+    }
+  ],
+  "related": [
+    "class",
+    "inheritance",
+    "polymorphism",
+    "functional-interface",
+    "method",
+    "subsystem"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html",
+      "title": "Interfaces – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/IandI/interfaceDef.html",
+      "title": "Defining an Interface – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/java/IandI/usinginterface.html",
+      "title": "Implementing an Interface – The Java Tutorials",
+      "version": "Oracle Java Tutorials (written for JDK 8)",
+      "accessed": "2026-12-18"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/commandbased/subsystems.html",
+      "title": "Subsystems – WPILib docs",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-18"
+    }
+  ]
+}
