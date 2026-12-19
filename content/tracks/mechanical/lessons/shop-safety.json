@@ -1,0 +1,548 @@
+{
+  "slug": "shop-safety",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf",
+      "title": "FIRST Robotics Competition and FIRST Tech Challenge Safety Manual – FIRST",
+      "version": "Rev. Sep 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.osha.gov/sites/default/files/publications/osha3080.pdf",
+      "title": "Hand and Power Tools (OSHA 3080) – U.S. Occupational Safety and Health Administration",
+      "version": "2002 (Revised)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://uwaterloo.ca/engineering-student-shops/sites/default/files/uploads/files/drill_press_0.pdf",
+      "title": "Safety Operating Procedures: Drill Press – University of Waterloo Engineering Student Shops",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://uwaterloo.ca/engineering-student-shops/sites/default/files/uploads/documents/bandsaw.pdf",
+      "title": "Safety Operating Procedures: Bandsaw – University of Waterloo Engineering Student Shops",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Every tool in a robotics shop can hurt you, and the most common injuries come from simple mistakes: a chip in the eye, a sleeve caught in a spinning drill, a finger in the line of a cut. Safety is part of doing the job well, not something added afterwards.\n\nThis lesson follows the **FIRST Safety Manual (Rev. Sep 2026)**, OSHA's \"Hand and Power Tools\" booklet and university shop procedures. It is not a legal guide: your school, your workshop and your mentors may have stricter rules, and theirs always come first.\n\n**[[concept:personal-protective-equipment|Personal protective equipment (PPE)]]** is the gear you wear to protect yourself:\n\n- **Eye protection**: FIRST requires safety-rated glasses or goggles (for example ANSI Z87.1 or CE EN166 markings) for any work on the robot: drilling, cutting, grinding, soldering. Reflective lenses are not allowed; tinted safety glasses are. If your prescription glasses have no safety rating, wear rated goggles over them.\n- **Closed shoes**: shoes must cover the whole foot, with closed toes and heels. Sandals and slippers are not acceptable near the robot.\n- **Hearing protection** where a task is loud.\n- **No gloves on rotating machines.** FIRST says not to wear gloves on band saws and drill presses, because a glove can be pulled into the machine. Gloves are for other jobs, such as handling chemicals.",
+        "tr": "Robotik atölyesindeki her alet seni yaralayabilir. En sık görülen yaralanmalar da basit hatalardan çıkar: göze kaçan bir talaş, dönen matkaba takılan bir kol, kesim hattında kalan bir parmak. Güvenlik işi iyi yapmanın bir parçasıdır; sonradan eklenen bir şey değildir.\n\nBu ders **FIRST Güvenlik Kılavuzu'nu (Rev. Eylül 2026)**, OSHA'nın \"Hand and Power Tools\" kitapçığını ve üniversite atölyelerinin çalışma prosedürlerini temel alır. Hukuki bir rehber değildir: okulunun, atölyenin ve mentorlarının daha sıkı kuralları olabilir; her zaman önce onlarınki geçerlidir.\n\n**[[concept:personal-protective-equipment|Kişisel koruyucu donanım (KKD)]]**, kendini korumak için taktığın ve giydiğin ekipmandır:\n\n- **Göz koruması**: FIRST, robot üzerindeki her iş için (delme, kesme, taşlama, lehimleme) güvenlik sertifikalı gözlük ya da koruyucu gözlük ister (örneğin ANSI Z87.1 veya CE EN166 işaretli). Aynalı camlar yasaktır; renkli güvenlik gözlüğüne izin verilir. Numaralı gözlüğünün güvenlik sertifikası yoksa üstüne sertifikalı koruyucu gözlük takmalısın.\n- **Kapalı ayakkabı**: Ayakkabı ayağın tamamını, burnu ve topuğu kapatmalı. Sandalet ve terlik robotun yakınında kabul edilmez.\n- **Kulak koruması**: Gürültülü işlerde kullanılır.\n- **Dönen makinelerde eldiven yok.** FIRST, şerit testere ve sütunlu matkapta eldiven giyilmemesini söyler; çünkü eldiven makinenin içine çekilebilir. Eldiven, kimyasal tutmak gibi başka işler içindir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "gloves-drill-press",
+        "type": "true-false",
+        "prompt": {
+          "en": "Wearing work gloves on the drill press is a good way to protect your hands from sharp chips.",
+          "tr": "Sütunlu matkapta iş eldiveni giymek, ellerini keskin talaşlardan korumanın iyi bir yoludur."
+        },
+        "explanation": {
+          "en": "False. The FIRST Safety Manual says to avoid gloves on drill presses and band saws because a glove can be caught and drawn into the rotating machine, pulling your hand with it. Clear chips with a brush after the machine has stopped.",
+          "tr": "Yanlış. FIRST Güvenlik Kılavuzu, sütunlu matkap ve şerit testerede eldivenden kaçınmayı söyler; çünkü eldiven dönen makineye takılıp içeri çekilebilir ve elini de beraberinde götürür. Talaşları makine durduktan sonra fırçayla temizle."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "prescription-glasses",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A new team member wears ordinary prescription glasses with no safety marking. What does the FIRST Safety Manual say they should do before drilling?",
+          "tr": "Yeni bir takım üyesi, üzerinde güvenlik işareti olmayan normal numaralı gözlük takıyor. FIRST Güvenlik Kılavuzu'na göre delme işinden önce ne yapmalı?"
+        },
+        "explanation": {
+          "en": "Ordinary glasses are not built to stop flying debris. Without a safety rating, the manual requires rated safety goggles worn over them. Glasses that do carry a rating (for example a Z87.1 marking) can be used with rated side shields.",
+          "tr": "Normal gözlük, fırlayan parçaları durdurmak için yapılmamıştır. Güvenlik sertifikası yoksa kılavuz, üstüne sertifikalı koruyucu gözlük takılmasını ister. Sertifikalı gözlükler (örneğin Z87.1 işaretli) ise sertifikalı yan korumalarla kullanılabilir."
+        },
+        "options": [
+          {
+            "id": "goggles",
+            "text": {
+              "en": "Wear rated safety goggles over the glasses",
+              "tr": "Gözlüğün üstüne sertifikalı koruyucu gözlük takmak"
+            }
+          },
+          {
+            "id": "enough",
+            "text": {
+              "en": "Nothing; any glasses protect the eyes",
+              "tr": "Hiçbir şey; her gözlük gözü korur"
+            },
+            "feedback": {
+              "en": "Ordinary lenses and frames can break or let chips in from the side.",
+              "tr": "Normal camlar ve çerçeveler kırılabilir ya da talaşın yandan girmesine izin verebilir."
+            }
+          },
+          {
+            "id": "sunglasses",
+            "text": {
+              "en": "Swap them for reflective sunglasses",
+              "tr": "Onları aynalı güneş gözlüğüyle değiştirmek"
+            },
+            "feedback": {
+              "en": "Reflective lenses are prohibited, and sunglasses are not safety-rated.",
+              "tr": "Aynalı camlar yasaktır; güneş gözlüğü de güvenlik sertifikalı değildir."
+            }
+          },
+          {
+            "id": "careful",
+            "text": {
+              "en": "Drill slowly and stand further back",
+              "tr": "Yavaş delmek ve biraz geri durmak"
+            },
+            "feedback": {
+              "en": "Distance and care do not replace eye protection; chips fly unpredictably.",
+              "tr": "Mesafe ve dikkat göz korumasının yerini tutmaz; talaşın nereye fırlayacağı belli olmaz."
+            }
+          }
+        ],
+        "correct": [
+          "goggles"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Rules around machines**\n\n- **Be trained first.** University shop procedures say not to use a machine until you have been shown how to use it safely. In FRC, that means a mentor or trained student.\n- **Guards stay on.** FIRST: never use equipment without its safety guards in place. A broken tool is taken out of service (unplugged, labelled) and reported to a mentor, not put back on the shelf.\n- **Loose things are tied back.** Secure loose clothing, jewellery and long hair; they can be drawn into rotating parts.\n- **Clamp the work.** OSHA: secure work with clamps or a vise so both hands are free to run the tool.\n- **Never leave a running machine.** Switch it off and wait until it comes to a complete stop before you walk away, adjust it or clear chips.\n- **Disconnect to change bits or blades.** OSHA says to disconnect tools before servicing them and when changing blades, bits and cutters.\n\nA drill press also needs one more check: remove the **chuck key** before switching on. A key left in the chuck is thrown out when the spindle starts.",
+        "tr": "**Makinelerin başında kurallar**\n\n- **Önce eğitim al.** Üniversite atölye prosedürleri, güvenli kullanımı sana gösterilmeden bir makineyi kullanmamanı söyler. FRC'de bu, bir mentor ya da eğitimli bir öğrenci demektir.\n- **Koruyucular yerinde kalır.** FIRST: Güvenlik koruyucuları takılı olmayan hiçbir ekipmanı kullanma. Arızalı bir alet rafa geri konmaz; kullanımdan çıkarılır (fişi çekilir, etiketlenir) ve mentora bildirilir.\n- **Sarkan şeyler toplanır.** Bol kıyafetleri, takıları ve uzun saçı topla; dönen parçalara çekilebilirler.\n- **İş parçasını sabitle.** OSHA: Parçayı işkence ya da mengeneyle sabitle; böylece iki elin de aleti kullanmak için serbest kalır.\n- **Çalışan makineyi asla bırakma.** Uzaklaşmadan, ayar yapmadan ya da talaş temizlemeden önce makineyi kapat ve tamamen durmasını bekle.\n- **Uç ya da bıçak değiştirirken fişi çek.** OSHA, aletlere bakım yaparken ve bıçak, uç, kesici değiştirirken bağlantılarının kesilmesini söyler.\n\nSütunlu matkapta bir kontrol daha var: Çalıştırmadan önce **mandren anahtarını** çıkar. Mandrende unutulan anahtar, mil dönmeye başladığında fırlar."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "hazard-protection",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each hazard with the protection that addresses it.",
+          "tr": "Her tehlikeyi ona karşı koruyan önlemle eşleştir."
+        },
+        "explanation": {
+          "en": "Each protection targets one hazard: rated glasses stop flying chips, tied-back hair cannot be drawn into a spindle, closed shoes protect against dropped parts, and hearing protection is used where sound levels are high.",
+          "tr": "Her önlem belirli bir tehlikeyi hedefler: Sertifikalı gözlük fırlayan talaşı durdurur, toplanmış saç mile çekilemez, kapalı ayakkabı düşen parçalara karşı korur, kulak koruması da gürültünün yüksek olduğu yerlerde kullanılır."
+        },
+        "pairs": [
+          {
+            "id": "chips",
+            "left": {
+              "en": "Chips flying from a drill",
+              "tr": "Matkaptan fırlayan talaş"
+            },
+            "right": {
+              "en": "Safety-rated glasses",
+              "tr": "Güvenlik sertifikalı gözlük"
+            }
+          },
+          {
+            "id": "hair",
+            "left": {
+              "en": "Long hair near a spinning chuck",
+              "tr": "Dönen mandrenin yanında uzun saç"
+            },
+            "right": {
+              "en": "Tie it back and contain it",
+              "tr": "Saçı toplayıp bağlamak"
+            }
+          },
+          {
+            "id": "dropped",
+            "left": {
+              "en": "A heavy gearbox slipping off the bench",
+              "tr": "Tezgâhtan kayan ağır bir şanzıman"
+            },
+            "right": {
+              "en": "Closed-toe shoes",
+              "tr": "Burnu kapalı ayakkabı"
+            }
+          },
+          {
+            "id": "noise",
+            "left": {
+              "en": "A loud saw running for a long time",
+              "tr": "Uzun süre çalışan gürültülü bir testere"
+            },
+            "right": {
+              "en": "Hearing protection",
+              "tr": "Kulak koruması"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "find-hazard",
+        "type": "hotspot",
+        "prompt": {
+          "en": "This drill press is about to be switched on. Tap the thing that must be fixed first.",
+          "tr": "Bu sütunlu matkap birazdan çalıştırılacak. Önce düzeltilmesi gereken şeye dokun."
+        },
+        "hint": {
+          "en": "Think about what happens to every part of the chuck when the spindle starts turning.",
+          "tr": "Mil dönmeye başladığında mandrene bağlı her şeye ne olacağını düşün."
+        },
+        "explanation": {
+          "en": "The chuck key is still in the chuck. Shop procedures list removing it as a pre-start check, because a key left in place is flung out when the spindle starts. The clamped vise and the guard are correct practice.",
+          "tr": "Mandren anahtarı hâlâ mandrende. Atölye prosedürleri, onu çıkarmayı çalıştırma öncesi kontrollerden biri olarak sayar; çünkü takılı bırakılan anahtar mil dönmeye başlayınca fırlar. Mengeneye sıkıştırılmış parça ve koruyucu ise doğru uygulamalardır."
+        },
+        "diagram": {
+          "width": 520,
+          "height": 360,
+          "description": {
+            "en": "A drill press drawn without labels: a heavy base, a tall column, a head with a switch on its front, a chuck under the head with a clear guard beside it and a small T-shaped object sticking out of the side of the chuck, and a table holding a vise with a block clamped in it.",
+            "tr": "Etiketsiz çizilmiş bir sütunlu matkap: ağır bir taban, uzun bir sütun, önünde şalter olan bir kafa, kafanın altında yanında şeffaf bir koruyucu bulunan bir mandren ve mandrenin yanından dışarı çıkan küçük T biçimli bir nesne, üzerinde mengene ve mengeneye sıkıştırılmış bir blok olan bir tabla."
+          },
+          "elements": [
+            {
+              "kind": "rect",
+              "x": 60,
+              "y": 320,
+              "width": 260,
+              "height": 26,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 90,
+              "y": 60,
+              "width": 26,
+              "height": 260,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 70,
+              "y": 30,
+              "width": 250,
+              "height": 80,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 290,
+              "y": 55,
+              "width": 18,
+              "height": 26,
+              "tone": "red",
+              "fill": "solid"
+            },
+            {
+              "kind": "rect",
+              "x": 220,
+              "y": 110,
+              "width": 24,
+              "height": 40,
+              "tone": "metal",
+              "fill": "solid"
+            },
+            {
+              "kind": "path",
+              "d": "M216 150 L248 150 L240 178 L224 178 Z",
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "line",
+              "x1": 232,
+              "y1": 178,
+              "x2": 232,
+              "y2": 222,
+              "tone": "black",
+              "width": 4
+            },
+            {
+              "kind": "rect",
+              "x": 192,
+              "y": 114,
+              "width": 44,
+              "height": 76,
+              "tone": "accent",
+              "fill": "outline",
+              "dashed": true
+            },
+            {
+              "kind": "line",
+              "x1": 248,
+              "y1": 164,
+              "x2": 300,
+              "y2": 164,
+              "tone": "black",
+              "width": 4
+            },
+            {
+              "kind": "line",
+              "x1": 300,
+              "y1": 150,
+              "x2": 300,
+              "y2": 178,
+              "tone": "black",
+              "width": 4
+            },
+            {
+              "kind": "rect",
+              "x": 116,
+              "y": 250,
+              "width": 230,
+              "height": 14,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 180,
+              "y": 226,
+              "width": 110,
+              "height": 24,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 210,
+              "y": 228,
+              "width": 46,
+              "height": 20,
+              "tone": "yellow",
+              "fill": "soft"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "chuck-key",
+            "area": {
+              "kind": "rect",
+              "x": 246,
+              "y": 144,
+              "width": 62,
+              "height": 40
+            }
+          },
+          {
+            "id": "vise",
+            "area": {
+              "kind": "rect",
+              "x": 176,
+              "y": 222,
+              "width": 118,
+              "height": 32
+            },
+            "feedback": {
+              "en": "The part is clamped in a vise, which is exactly what OSHA and shop procedures ask for.",
+              "tr": "Parça mengeneye sıkıştırılmış; OSHA ve atölye prosedürlerinin istediği de tam olarak bu."
+            }
+          },
+          {
+            "id": "guard",
+            "area": {
+              "kind": "rect",
+              "x": 184,
+              "y": 110,
+              "width": 32,
+              "height": 84
+            },
+            "feedback": {
+              "en": "The chuck guard is in position; guards must stay on.",
+              "tr": "Mandren koruyucusu yerinde; koruyucular takılı kalmalı."
+            }
+          },
+          {
+            "id": "switch",
+            "area": {
+              "kind": "rect",
+              "x": 284,
+              "y": 50,
+              "width": 30,
+              "height": 36
+            },
+            "feedback": {
+              "en": "Knowing where the switch is, is a good pre-start check, but nothing is wrong with it here.",
+              "tr": "Şalterin yerini bilmek iyi bir ön kontroldür; ama burada şalterde bir sorun yok."
+            }
+          },
+          {
+            "id": "base",
+            "area": {
+              "kind": "rect",
+              "x": 56,
+              "y": 316,
+              "width": 268,
+              "height": 34
+            },
+            "feedback": {
+              "en": "The base is fine. Look at what will turn when the machine starts.",
+              "tr": "Taban sorunsuz. Makine çalışınca dönecek olan kısma bak."
+            }
+          }
+        ],
+        "correct": [
+          "chuck-key"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "band-saw-call",
+        "type": "scenario",
+        "prompt": {
+          "en": "You are cutting a polycarbonate plate on the band saw when a mentor calls you to the other side of the shop.",
+          "tr": "Şerit testerede bir polikarbonat plaka kesiyorsun; bu sırada bir mentor seni atölyenin diğer ucuna çağırıyor."
+        },
+        "explanation": {
+          "en": "Two rules decide this: never leave a running machine, and stop the machine before backing work out of the blade or making adjustments. University band saw procedures also say to stop at once and report it if the blade starts to click.",
+          "tr": "Burada iki kural belirleyicidir: Çalışan makineyi asla bırakma ve parçayı bıçaktan geri çekmeden ya da ayar yapmadan önce makineyi durdur. Üniversite şerit testere prosedürleri, bıçak tıkırdamaya başlarsa hemen durdurup bildirmeyi de söyler."
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "The blade is halfway through the cut. What do you do?",
+              "tr": "Bıçak kesimin yarısında. Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "leave",
+                "text": {
+                  "en": "Leave the saw running and go; it will only take a minute",
+                  "tr": "Testereyi çalışır bırakıp giderim; bir dakika sürer"
+                },
+                "next": "leave-end"
+              },
+              {
+                "id": "stop",
+                "text": {
+                  "en": "Switch the saw off and wait for the blade to stop",
+                  "tr": "Testereyi kapatır, bıçağın durmasını beklerim"
+                },
+                "next": "back"
+              }
+            ]
+          },
+          {
+            "id": "back",
+            "text": {
+              "en": "When you return, you restart the saw. Soon the blade starts to make a regular clicking sound. What now?",
+              "tr": "Döndüğünde testereyi yeniden çalıştırıyorsun. Kısa süre sonra bıçak düzenli bir tıkırtı sesi çıkarmaya başlıyor. Şimdi ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "report",
+                "text": {
+                  "en": "Stop the saw and report the clicking to a mentor",
+                  "tr": "Testereyi durdurur, tıkırtıyı bir mentora bildiririm"
+                },
+                "next": "report-end"
+              },
+              {
+                "id": "finish",
+                "text": {
+                  "en": "Push the plate faster to finish before it gets worse",
+                  "tr": "Daha kötüleşmeden bitirmek için plakayı daha hızlı iterim"
+                },
+                "next": "finish-end"
+              }
+            ]
+          },
+          {
+            "id": "leave-end",
+            "outcome": "failure",
+            "text": {
+              "en": "A teammate walks past the unattended saw with no idea the blade is moving. Shop procedures forbid leaving a running machine because no one is in control of it.",
+              "tr": "Bir takım arkadaşın, bıçağın döndüğünden habersiz şekilde başında kimse olmayan testerenin yanından geçiyor. Atölye prosedürleri çalışan makineyi bırakmayı yasaklar; çünkü artık onu kontrol eden kimse yoktur."
+            }
+          },
+          {
+            "id": "finish-end",
+            "outcome": "failure",
+            "text": {
+              "en": "A clicking blade may be damaged. Forcing the cut puts more load on it, and a blade that breaks under load is dangerous. The procedure is to stop immediately and report it.",
+              "tr": "Tıkırdayan bir bıçak hasarlı olabilir. Kesimi zorlamak bıçağa daha fazla yük bindirir ve yük altında kopan bir bıçak tehlikelidir. Prosedür, hemen durdurup bildirmektir."
+            }
+          },
+          {
+            "id": "report-end",
+            "outcome": "success",
+            "text": {
+              "en": "The mentor finds a damaged blade, takes the saw out of service and replaces it. You never left the machine running and you stopped it as soon as something sounded wrong.",
+              "tr": "Mentor bıçağın hasarlı olduğunu görüyor, testereyi kullanımdan çıkarıp bıçağı değiştiriyor. Makineyi hiç çalışır hâlde bırakmadın ve ters bir ses duyar duymaz durdurdun."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**At FRC events**\n\nThe FIRST Safety Manual adds rules for competitions. At FRC events, eye protection is worn anywhere in the pits (including the walkways), near the playing field, near practice areas, and wherever signs require it. Small bench-top band saws and drill presses with guards are allowed in the team pit. FIRST also expects every participant to report unsafe conditions to a mentor.\n\nThe Safety Manual itself says that the **Game Manual** holds the rules that are enforced at events, so always read the current season's Game Manual as well.",
+        "tr": "**FRC etkinliklerinde**\n\nFIRST Güvenlik Kılavuzu yarışmalar için ek kurallar koyar. FRC etkinliklerinde göz koruması pit alanının her yerinde (yürüme yolları dahil), oyun alanının yakınında, antrenman alanlarının yakınında ve tabelaların istediği her yerde takılır. Koruyucusu olan küçük masaüstü şerit testereler ve sütunlu matkaplar takım pitinde kullanılabilir. FIRST ayrıca her katılımcının güvensiz durumları bir mentora bildirmesini bekler.\n\nGüvenlik Kılavuzu, etkinliklerde uygulanan kuralların **Game Manual**'da olduğunu belirtir; bu yüzden o sezonun güncel Game Manual'ını da mutlaka oku."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "event-eye-protection",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "According to the FIRST Safety Manual, where must you wear eye protection at an FRC event? Select all that apply.",
+          "tr": "FIRST Güvenlik Kılavuzu'na göre bir FRC etkinliğinde göz korumasını nerede takmalısın? Uygun olanların hepsini seç."
+        },
+        "explanation": {
+          "en": "At FRC events the manual lists anywhere in the pits including walkways, near the arena and playing field, near practice and test areas, and any area with signs requiring it. It is not limited to the moment you touch the robot.",
+          "tr": "Kılavuz, FRC etkinliklerinde şu yerleri sayar: yürüme yolları dahil pit alanının her yeri, arena ve oyun alanının yakını, antrenman ve test alanlarının yakını ve tabelayla belirtilen her alan. Yalnızca robota dokunduğun anla sınırlı değildir."
+        },
+        "options": [
+          {
+            "id": "pits",
+            "text": {
+              "en": "Anywhere in the pits, including walkways",
+              "tr": "Yürüme yolları dahil pit alanının her yerinde"
+            }
+          },
+          {
+            "id": "field",
+            "text": {
+              "en": "Near the playing field",
+              "tr": "Oyun alanının yakınında"
+            }
+          },
+          {
+            "id": "practice",
+            "text": {
+              "en": "Near the practice field",
+              "tr": "Antrenman alanının yakınında"
+            }
+          },
+          {
+            "id": "only-touching",
+            "text": {
+              "en": "Only while you are touching the robot",
+              "tr": "Yalnızca robota dokunurken"
+            },
+            "feedback": {
+              "en": "Chips and parts can reach people who are just standing nearby.",
+              "tr": "Talaş ve parçalar yalnızca yakında duran kişilere de ulaşabilir."
+            }
+          }
+        ],
+        "correct": [
+          "pits",
+          "field",
+          "practice"
+        ]
+      }
+    }
+  ]
+}

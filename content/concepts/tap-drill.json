@@ -1,0 +1,63 @@
+{
+  "slug": "tap-drill",
+  "track": "mechanical",
+  "title": {
+    "en": "Tap drill",
+    "tr": "Kılavuz matkabı"
+  },
+  "summary": {
+    "en": "The drill used to make a hole before tapping it; it is smaller than the bolt so the tap can cut threads into the material around it.",
+    "tr": "Kılavuz çekmeden önce deliği açmak için kullanılan matkap; kılavuzun etraftaki malzemeye diş açabilmesi için cıvatadan küçüktür."
+  },
+  "detail": {
+    "en": "A tap cuts threads into the wall of a drilled hole. The tap drill leaves just enough material for the threads: too small and the tap binds or breaks, too big and the threads are shallow or missing.\n\nCharts list tap drills for about 75% thread. Common FRC values: **#10-32 → #21 (0.159\")**, **1/4\"-20 → #7 (0.201\")**, **#8-32 → #29 (0.136\")** (LittleMachineShop; the University of Florida chart gives the same values for aluminum).\n\nRead the decimal value: #7 is also the free-fit clearance drill for #10, a common mix-up.",
+    "tr": "Kılavuz, delinmiş bir deliğin duvarına diş açar. Kılavuz matkabı dişler için tam yetecek kadar malzeme bırakır: Çok küçükse kılavuz sıkışır ya da kırılır, çok büyükse dişler sığ olur ya da hiç oluşmaz.\n\nTablolar yaklaşık %75 diş için kılavuz matkaplarını verir. Yaygın FRC değerleri: **#10-32 → #21 (0,159\")**, **1/4\"-20 → #7 (0,201\")**, **#8-32 → #29 (0,136\")** (LittleMachineShop; University of Florida tablosu alüminyum için aynı değerleri verir).\n\nOndalık değeri oku: #7 aynı zamanda #10 için serbest geçiş matkabıdır; sık karıştırılır."
+  },
+  "usage": {
+    "en": "Used whenever a bolt threads straight into a part: tube ends, blocks, standoffs, and closed box tube where a nut cannot be reached. FRCDesign targets about 5 engaged threads (thickness × TPI); thin walls call for a thread insert instead.",
+    "tr": "Cıvatanın doğrudan bir parçaya vidalandığı her yerde kullanılır: Profil uçları, bloklar, dikmeler ve somuna ulaşılamayan kapalı kutu profiller. FRCDesign yaklaşık 5 diş kavramayı (kalınlık × TPI) hedefler; ince cidarlar için diş inserti kullanılır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Tapping #10-32 into 1/8\" tube wall: drill #21, then 0.125 × 32 = 4 threads engaged.",
+        "tr": "1/8\" profil cidarına #10-32 kılavuz çekmek: #21 ile del, sonra 0,125 × 32 = 4 diş kavrar."
+      }
+    },
+    {
+      "text": {
+        "en": "Tapping 1/4\"-20 into a 1/2\" thick block: drill #7, then 0.5 × 20 = 10 threads engaged.",
+        "tr": "1/2\" kalın bir bloğa 1/4\"-20 kılavuz çekmek: #7 ile del, sonra 0,5 × 20 = 10 diş kavrar."
+      }
+    }
+  ],
+  "related": [
+    "clearance-hole",
+    "thread-size",
+    "threadlocker",
+    "box-tube"
+  ],
+  "sources": [
+    {
+      "url": "https://littlemachineshop.com/reference/tapdrill.php",
+      "title": "Tap & Clearance Drill Sizes – LittleMachineShop.com",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://web.mae.ufl.edu/designlab/Lab%20Assignments/EML2322L%20Tap%20Drill%20Chart.pdf",
+      "title": "Tap & Drill Chart – University of Florida MAE Design Lab (EML2322L)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.frcdesign.org/design-handbook/structure/fasteners/",
+      "title": "Fasteners – FRCDesign.org Design Handbook (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://sites.tufts.edu/bray/theshop/manual-tapstapping-station",
+      "title": "Manual Taps – Bray Lab, Tufts University",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

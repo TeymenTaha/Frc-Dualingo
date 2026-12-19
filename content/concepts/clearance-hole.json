@@ -1,0 +1,52 @@
+{
+  "slug": "clearance-hole",
+  "track": "mechanical",
+  "title": {
+    "en": "Clearance hole",
+    "tr": "Geçiş deliği"
+  },
+  "summary": {
+    "en": "A hole slightly larger than a bolt, so the bolt passes through freely and a nut or tapped hole does the clamping.",
+    "tr": "Cıvatadan biraz büyük olan ve cıvatanın serbestçe geçtiği delik; sıkmayı bir somun ya da diş açılmış delik yapar."
+  },
+  "detail": {
+    "en": "Charts give two clearance sizes for each bolt:\n\n- **Close fit**: locates the parts more precisely.\n- **Free fit**: a little bigger, easier to line up when several holes must match.\n\nFor common FRC bolts (LittleMachineShop and University of Florida charts): **#10** close fit **#9 (0.196\")**, free fit **#7 (0.201\")**; **1/4\"** close fit **F (0.257\")**, free fit **H (0.266\")**.",
+    "tr": "Tablolar her cıvata için iki geçiş deliği ölçüsü verir:\n\n- **Sıkı geçiş (close fit)**: Parçaları daha hassas konumlar.\n- **Serbest geçiş (free fit)**: Biraz daha büyüktür; birden çok deliğin denk gelmesi gerektiğinde hizalaması daha kolaydır.\n\nYaygın FRC cıvataları için (LittleMachineShop ve University of Florida tabloları): **#10** sıkı **#9 (0,196\")**, serbest **#7 (0,201\")**; **1/4\"** sıkı **F (0,257\")**, serbest **H (0,266\")**."
+  },
+  "usage": {
+    "en": "Every bolted plate, gusset and bracket that is held with a nut uses clearance holes. FRCDesign suggests memorising the close-fit sizes (0.196\" for #10-32, 0.257\" for 1/4\"-20) or using a CAD hole tool.",
+    "tr": "Somunla tutturulan her cıvatalı plaka, köşebent ve brakette geçiş deliği kullanılır. FRCDesign, sıkı geçiş ölçülerini (#10-32 için 0,196\", 1/4\"-20 için 0,257\") ezberlemeyi ya da CAD'deki delik aracını kullanmayı önerir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A gusset bolted to a tube with #10-32 bolts and nylock nuts: drill the gusset with a #9 drill (0.196\").",
+        "tr": "Profile #10-32 cıvata ve nylock somunla bağlanan bir köşebent: Köşebendi #9 matkapla (0,196\") del."
+      }
+    }
+  ],
+  "related": [
+    "tap-drill",
+    "thread-size",
+    "nylock-nut",
+    "tolerance"
+  ],
+  "sources": [
+    {
+      "url": "https://littlemachineshop.com/reference/tapdrill.php",
+      "title": "Tap & Clearance Drill Sizes – LittleMachineShop.com",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://web.mae.ufl.edu/designlab/Lab%20Assignments/EML2322L%20Tap%20Drill%20Chart.pdf",
+      "title": "Tap & Drill Chart – University of Florida MAE Design Lab (EML2322L)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.frcdesign.org/design-handbook/structure/fasteners/",
+      "title": "Fasteners – FRCDesign.org Design Handbook (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "slug": "cnc-router",
+  "track": "mechanical",
+  "title": {
+    "en": "CNC router",
+    "tr": "CNC router"
+  },
+  "summary": {
+    "en": "A computer-controlled machine that moves a spinning end mill along a CAM toolpath to cut parts, mostly flat plates, from sheet material.",
+    "tr": "Dönen bir parmak frezeyi CAM takım yolu boyunca hareket ettirerek levha malzemeden parça, çoğunlukla düz plaka kesen bilgisayar kontrollü makine."
+  },
+  "detail": {
+    "en": "The workflow is CAD model → CAM toolpath → machine. The sheet is held down with screws over a sacrificial **spoilboard**, and the toolpath usually leaves **tabs**, thin bits of uncut stock that hold the part in place until machining is done (Autodesk Fusion).\n\nAs an example of an FRC-oriented machine, WCP lists the OMIO X8 with a 770 × 565 mm cutting surface and 0.05 mm positional accuracy. For aluminum, WCP's feeds and speeds assume coolant and air to clear chips, and it recommends starting at the low end of the speed range.",
+    "tr": "İş akışı CAD modeli → CAM takım yolu → makinedir. Levha, feda edilebilir bir **kurban tabla** üzerine vidalarla tutturulur; takım yolu genellikle **tutucu köprüler (tab)** bırakır: İşleme bitene kadar parçayı yerinde tutan ince, kesilmemiş malzeme parçaları (Autodesk Fusion).\n\nFRC odaklı bir makine örneği olarak WCP, 770 × 565 mm kesim alanı ve 0,05 mm konumlama hassasiyeti olan OMIO X8'i listeler. WCP'nin alüminyum için kesme değerleri, talaşı uzaklaştırmak için soğutma sıvısı ve hava kullanıldığını varsayar; hız aralığının alt ucundan başlamayı önerir."
+  },
+  "usage": {
+    "en": "FRC teams use routers for aluminum gearbox plates, gussets and brackets, and for polycarbonate guards. Cut a test hole to dial in bearing and shaft fits, and never leave the router running unattended.",
+    "tr": "FRC takımları router'ı alüminyum şanzıman plakaları, köşebentler, braketler ve polikarbonat koruyucular için kullanır. Rulman ve mil geçmelerini ayarlamak için bir deneme deliği kes ve router'ı çalışırken asla başıboş bırakma."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A 1/8\" aluminum gusset: sheet screwed to the spoilboard, outline cut with four tabs, tabs trimmed and deburred afterwards.",
+        "tr": "1/8\" alüminyum köşebent: Levha kurban tablaya vidalanır, dış hat dört köprüyle kesilir, köprüler sonradan kesilip çapağı alınır."
+      }
+    }
+  ],
+  "related": [
+    "aluminum-6061",
+    "polycarbonate",
+    "tolerance",
+    "fdm-printing"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wcproducts.com/welcome/shop-accessories/omio-cnc-router-x8-usb/misc/recommendations",
+      "title": "OMIO CNC Router X8: Recommendations – WCP documentation",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/hardware-and-tools/machines-and-tools",
+      "title": "Machines and Tools – WCP FRC Build System documentation",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://help.autodesk.com/cloudhelp/ENU/Fusion-CAM/files/MFG-REF-2D-CONTOUR-TABS.htm",
+      "title": "Tabs reference (2D Contour) – Autodesk Fusion Help",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

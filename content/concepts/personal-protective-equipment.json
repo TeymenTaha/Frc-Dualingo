@@ -1,0 +1,51 @@
+{
+  "slug": "personal-protective-equipment",
+  "track": "mechanical",
+  "title": {
+    "en": "Personal protective equipment (PPE)",
+    "tr": "Kişisel koruyucu donanım (KKD)"
+  },
+  "summary": {
+    "en": "The safety gear you wear to protect yourself in the shop and at events: rated eye protection, closed shoes, hearing protection and the right gloves for the job.",
+    "tr": "Atölyede ve etkinliklerde kendini korumak için taktığın güvenlik ekipmanı: sertifikalı göz koruması, kapalı ayakkabı, kulak koruması ve işe uygun eldiven."
+  },
+  "detail": {
+    "en": "The FIRST Safety Manual (Rev. Sep 2026) requires PPE that is ANSI-approved, UL Listed, CE EN166-rated, AS/NZS-certified or CSA-rated, as applicable.\n\n- **Eyes**: safety glasses with side shields or goggles for any work on the robot. Reflective lenses are prohibited; tinted safety glasses are allowed. Unrated prescription glasses need rated goggles over them.\n- **Feet**: shoes that cover the whole foot, with closed toes and heels.\n- **Ears**: hearing protection for loud tasks.\n- **Hands**: the right glove for the job, such as chemical-resistant gloves for chemicals, but **no gloves** on drill presses and band saws, where they can be drawn into the machine.\n\nInspect PPE before use and replace anything damaged.",
+    "tr": "FIRST Güvenlik Kılavuzu (Rev. Eylül 2026), duruma göre ANSI onaylı, UL listeli, CE EN166, AS/NZS ya da CSA sertifikalı KKD ister.\n\n- **Gözler**: Robot üzerindeki her iş için yan korumalı güvenlik gözlüğü ya da koruyucu gözlük. Aynalı camlar yasaktır; renkli güvenlik gözlüklerine izin verilir. Sertifikasız numaralı gözlüğün üstüne sertifikalı koruyucu gözlük takılır.\n- **Ayaklar**: Ayağın tamamını kapatan, burnu ve topuğu kapalı ayakkabı.\n- **Kulaklar**: Gürültülü işlerde kulak koruması.\n- **Eller**: İşe uygun eldiven (örneğin kimyasallar için kimyasala dayanıklı eldiven), ama sütunlu matkap ve şerit testerede eldivenin makineye çekilebileceği için **eldiven yok**.\n\nKKD'yi kullanmadan önce kontrol et ve hasarlı olanı değiştir."
+  },
+  "usage": {
+    "en": "At FRC events, eye protection is worn anywhere in the pits including walkways, near the field and near practice areas. Teams keep spare safety glasses for visitors and new members, and many make a PPE check part of opening the shop.",
+    "tr": "FRC etkinliklerinde göz koruması, yürüme yolları dahil pit alanının her yerinde, oyun alanının ve antrenman alanlarının yakınında takılır. Takımlar ziyaretçiler ve yeni üyeler için yedek güvenlik gözlüğü bulundurur; birçoğu atölyeyi açarken KKD kontrolünü rutinin parçası yapar."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Before drilling: safety glasses on, long hair tied back, sleeves secured, no gloves.",
+        "tr": "Delmeden önce: güvenlik gözlüğü takılı, uzun saç toplanmış, kollar sabitlenmiş, eldiven yok."
+      }
+    },
+    {
+      "text": {
+        "en": "Handling a leaking battery: safety glasses and acid-resistant gloves, as the Safety Manual lists.",
+        "tr": "Sızdıran bir aküyü tutarken: Güvenlik Kılavuzu'nda yazdığı gibi güvenlik gözlüğü ve aside dayanıklı eldiven."
+      }
+    }
+  ],
+  "related": [
+    "deburring"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf",
+      "title": "FIRST Robotics Competition and FIRST Tech Challenge Safety Manual – FIRST",
+      "version": "Rev. Sep 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.osha.gov/sites/default/files/publications/osha3080.pdf",
+      "title": "Hand and Power Tools (OSHA 3080) – U.S. Occupational Safety and Health Administration",
+      "version": "2002 (Revised)",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

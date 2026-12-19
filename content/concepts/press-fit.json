@@ -1,0 +1,52 @@
+{
+  "slug": "press-fit",
+  "track": "mechanical",
+  "title": {
+    "en": "Press fit (interference fit)",
+    "tr": "Pres geçme (sıkı geçme)"
+  },
+  "summary": {
+    "en": "A fit where the inner part is slightly larger than the hole, so it must be forced in and friction holds it in place.",
+    "tr": "İçteki parçanın delikten biraz büyük olduğu, bu yüzden zorla takılması gereken ve sürtünmeyle yerinde duran geçme."
+  },
+  "detail": {
+    "en": "Engineering references call an interference fit also a press fit or friction fit: the inner component is larger than the hole, and once joined the surfaces press on each other. Light press fits can be assembled with cold pressing.\n\nThe amount of interference is the inner part's size minus the hole size; for example a 1.125\" bearing in a 1.123\" hole has 0.002\" of interference.",
+    "tr": "Mühendislik kaynakları sıkı geçmeye pres geçme ya da sürtünmeli geçme de der: İçteki parça delikten büyüktür ve birleştikten sonra yüzeyler birbirine baskı yapar. Hafif pres geçmeler soğuk presleme ile birleştirilebilir.\n\nSıkılık miktarı, içteki parçanın ölçüsünden delik ölçüsünün çıkarılmasıyla bulunur; örneğin 1,123\" bir delikteki 1,125\" bir rulmanda 0,002\" sıkılık vardır."
+  },
+  "usage": {
+    "en": "FRCDesign says most bearings, such as flanged and needle bearings, can be press fit into metal parts. Find the right hole size on your own machine with a test hole. In flexible polycarbonate, add bolted bearing retainers because bearings may pop out.",
+    "tr": "FRCDesign, flanşlı ve iğneli rulmanlar gibi çoğu rulmanın metal parçalara pres geçme ile takılabileceğini söyler. Doğru delik ölçüsünü kendi makinende bir deneme deliğiyle bul. Esnek polikarbonatta rulmanlar fırlayabileceği için cıvatalı rulman tutucular ekle."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A REV 1/2\" hex flanged bearing (1.125\" OD) pressed into a router-cut aluminum plate whose hole size was set from a measured test hole.",
+        "tr": "Bir REV 1/2\" hex flanşlı rulman (1,125\" dış çap), delik ölçüsü ölçülmüş bir deneme deliğine göre ayarlanmış, router ile kesilmiş alüminyum bir plakaya preslenir."
+      }
+    }
+  ],
+  "related": [
+    "tolerance",
+    "bearing",
+    "caliper",
+    "polycarbonate"
+  ],
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Engineering_fit",
+      "title": "Engineering fit – Wikipedia (general reference)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.frcdesign.org/design-handbook/power-transmission/motion-components/",
+      "title": "Motion Components – FRCDesign.org Design Handbook (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/motion/bearings-bearing-blocks",
+      "title": "Bearings and Bearing Blocks – REV ION Build System documentation",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

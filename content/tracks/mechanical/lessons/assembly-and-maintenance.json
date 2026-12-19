@@ -1,0 +1,535 @@
+{
+  "slug": "assembly-and-maintenance",
+  "sources": [
+    {
+      "url": "https://datasheets.tdx.henkel.com/LOCTITE-243-en_GL.pdf",
+      "title": "Technical Data Sheet LOCTITE 243 – Henkel",
+      "version": "TDS April 2025",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.frcdesign.org/design-handbook/structure/fasteners/",
+      "title": "Fasteners – FRCDesign.org Design Handbook (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/lms/frc-guided-experience/m11/pit-crew-checklist-template.pdf",
+      "title": "Pit Crew Checklist template – FIRST Robotics Competition Guided Experience",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf",
+      "title": "FIRST Robotics Competition and FIRST Tech Challenge Safety Manual – FIRST",
+      "version": "Rev. Sep 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/preemptive-troubleshooting.html",
+      "title": "Robot Preemptive Troubleshooting – WPILib documentation",
+      "version": "WPILib stable docs, accessed Dec 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.frcdesign.org/design-handbook/power-transmission/motion-components/",
+      "title": "Motion Components – FRCDesign.org Design Handbook (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Assembly order**\n\nA good assembly is planned so that nothing has to be taken apart to fit the next part, and problems are found before anything is locked in:\n\n1. **Prepare parts**: deburred, cleaned, holes and threads checked.\n2. **Build subassemblies** (a gearbox, an intake roller) on the bench, where you can reach everything.\n3. **Test fit** without threadlocker first, and turn every shaft by hand: it should spin smoothly, without binding.\n4. **Final assembly**: apply threadlocker where it is needed and tighten.\n5. **Check by hand again**, then test under power with the robot safely set up (for a drivetrain, wheels off the ground, as FIRST's pit checklist says).\n\nThis order is common shop practice rather than an FRC rule; your team may have its own checklist.",
+        "tr": "**Montaj sırası**\n\nİyi bir montaj, bir sonraki parçayı takmak için hiçbir şeyin sökülmesi gerekmeyecek ve sorunlar her şey kilitlenmeden önce bulunacak şekilde planlanır:\n\n1. **Parçaları hazırla**: çapağı alınmış, temizlenmiş, delikleri ve dişleri kontrol edilmiş.\n2. **Alt montajları** (bir şanzıman, bir intake silindiri) her yere ulaşabildiğin tezgâhta kur.\n3. Önce diş sabitleyici olmadan **deneme montajı** yap ve her mili elle çevir: Sıkışmadan, düzgün dönmeli.\n4. **Son montaj**: Gereken yerlere diş sabitleyici sür ve sık.\n5. **Elle yeniden kontrol et**, ardından robot güvenli şekilde kurulmuşken güç vererek test et (FIRST'ün pit kontrol listesinde yazdığı gibi yürüyüş sisteminde tekerlekler yerden kesik).\n\nBu sıra bir FRC kuralı değil, yaygın bir atölye uygulamasıdır; takımının kendi kontrol listesi olabilir."
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Threadlocker in depth**\n\nYou already know that blue [[concept:threadlocker|threadlocker]] keeps metal threads from vibrating loose. Henkel's data sheet for Loctite 243 adds how to use it well:\n\n- It is **anaerobic**: it cures when confined between close-fitting metal surfaces, away from air. A drop sitting on an open surface stays liquid.\n- For best results, **clean** the threads and let them dry.\n- **Through hole with a nut**: put a few drops on the bolt where the nut will engage.\n- **Blind hole**: put a few drops on the lower third of the internal threads, or in the bottom of the hole, so the bolt carries it into the threads.\n- Remove with ordinary hand tools.\n\nNever use it near [[concept:polycarbonate|polycarbonate]]: FRCDesign warns that most Loctites are not polycarb safe and can make it craze and crack even before curing. FRCDesign lists Loctite 425 as a polycarb-safe option, and Vibra-Tite VC-3, which must be applied and dried before installation. A [[concept:nylock-nut|nylock nut]] is the other common way to resist vibration without chemicals.",
+        "tr": "**Diş sabitleyici: daha derine**\n\nMavi [[concept:threadlocker|diş sabitleyicinin]] metal dişlerin titreşimle gevşemesini önlediğini zaten biliyorsun. Henkel'in Loctite 243 teknik veri sayfası, onu nasıl doğru kullanacağını da anlatır:\n\n- **Anaerobiktir**: Havadan uzakta, birbirine yakın oturan metal yüzeyler arasında sıkıştığında kürlenir. Açık bir yüzeyde duran damla sıvı kalır.\n- En iyi sonuç için dişleri **temizle** ve kurumasını bekle.\n- **Somunlu açık delik**: Birkaç damlayı cıvatanın somunun oturacağı kısmına sür.\n- **Kör delik**: Birkaç damlayı iç dişlerin alt üçte birine ya da deliğin dibine koy; cıvata onu dişlere taşır.\n- Sıradan el aletleriyle sökülür.\n\n[[concept:polycarbonate|Polikarbonatın]] yakınında asla kullanma: FRCDesign, çoğu Loctite'ın polikarbonat için güvenli olmadığını ve kürlenmeden önce bile malzemede çatlama ve kılcal çatlaklara yol açabileceğini belirtir. FRCDesign polikarbonat için güvenli seçenek olarak Loctite 425'i ve montajdan önce sürülüp kurutulması gereken Vibra-Tite VC-3'ü sayar. Kimyasal kullanmadan titreşime direnmenin diğer yaygın yolu [[concept:nylock-nut|nylock somundur]]."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "blind-loctite",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "You are bolting a motor mount into a tapped blind hole in an aluminum block. Where does Henkel say to put the Loctite 243?",
+          "tr": "Bir motor bağlantısını alüminyum bir bloktaki diş açılmış kör deliğe cıvatalıyorsun. Henkel, Loctite 243'ü nereye sürmeni söyler?"
+        },
+        "explanation": {
+          "en": "For blind holes, the data sheet says to apply several drops to the lower third of the internal threads or the bottom of the hole. The bolt then spreads it through the engaged threads, where it cures away from air.",
+          "tr": "Veri sayfası kör delikler için birkaç damlanın iç dişlerin alt üçte birine ya da deliğin dibine sürülmesini söyler. Cıvata onu kavrayan dişlere yayar ve orada havadan uzakta kürlenir."
+        },
+        "options": [
+          {
+            "id": "lower-third",
+            "text": {
+              "en": "A few drops on the lower third of the internal threads",
+              "tr": "Birkaç damla, iç dişlerin alt üçte birine"
+            }
+          },
+          {
+            "id": "head",
+            "text": {
+              "en": "Under the bolt head",
+              "tr": "Cıvata başının altına"
+            },
+            "feedback": {
+              "en": "There are no threads under the head; threadlocker works between engaged threads.",
+              "tr": "Başın altında diş yoktur; diş sabitleyici birbirine geçen dişler arasında çalışır."
+            }
+          },
+          {
+            "id": "outside",
+            "text": {
+              "en": "Around the top of the hole after the bolt is tightened",
+              "tr": "Cıvata sıkıldıktan sonra deliğin ağzının çevresine"
+            },
+            "feedback": {
+              "en": "It cures only when confined between metal surfaces; on the outside it stays liquid and does nothing.",
+              "tr": "Yalnızca metal yüzeyler arasında sıkıştığında kürlenir; dışarıda sıvı kalır ve işe yaramaz."
+            }
+          }
+        ],
+        "correct": [
+          "lower-third"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "polycarb-lock",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A bolt threads into a polycarbonate part and keeps loosening. Which product does FRCDesign list as polycarb-safe?",
+          "tr": "Bir cıvata polikarbonat bir parçaya vidalanıyor ve sürekli gevşiyor. FRCDesign hangi ürünü polikarbonat için güvenli olarak sayar?"
+        },
+        "explanation": {
+          "en": "FRCDesign lists Loctite 425 (and pre-applied Vibra-Tite VC-3) as polycarb-safe. Most other Loctites, including 243 and 263, can make polycarbonate craze and crack.",
+          "tr": "FRCDesign, Loctite 425'i (ve önceden sürülen Vibra-Tite VC-3'ü) polikarbonat için güvenli olarak sayar. 243 ve 263 dahil diğer Loctite'ların çoğu polikarbonatta çatlamaya yol açabilir."
+        },
+        "options": [
+          {
+            "id": "l425",
+            "text": {
+              "en": "Loctite 425",
+              "tr": "Loctite 425"
+            }
+          },
+          {
+            "id": "l243",
+            "text": {
+              "en": "Loctite 243 (blue)",
+              "tr": "Loctite 243 (mavi)"
+            },
+            "feedback": {
+              "en": "Henkel does not normally recommend 243 on thermoplastics because of stress cracking.",
+              "tr": "Henkel, gerilim çatlağı nedeniyle 243'ü termoplastiklerde normalde önermez."
+            }
+          },
+          {
+            "id": "l263",
+            "text": {
+              "en": "Loctite 263 (red)",
+              "tr": "Loctite 263 (kırmızı)"
+            },
+            "feedback": {
+              "en": "Red is a high-strength, semi-permanent threadlocker, and it is not listed as polycarb-safe.",
+              "tr": "Kırmızı yüksek dayanımlı, yarı kalıcı bir diş sabitleyicidir ve polikarbonat için güvenli olarak listelenmez."
+            }
+          }
+        ],
+        "correct": [
+          "l425"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Maintenance between matches**\n\nRobots shake themselves loose. WPILib's troubleshooting guide puts it simply: it is better for the robot to fail in the pits than in the middle of a match. A pit routine based on FIRST's **Pit Crew Checklist** template:\n\n- **Make it safe first.** The FIRST Safety Manual: de-energize the robot before working on it (open the main breaker and unplug the battery), vent pneumatics, and lower raised mechanisms.\n- **Robot off**: look for loose parts, motors, gearboxes, wires and hoses; check screws on every subsystem (drivetrain plates, intake shafts and standoffs, climber bolts); check battery cable connections.\n- **Non-powered checks**: turn things by hand. Shaft collars tight, belts tight and aligned, wheels and rollers spin smoothly, wires clear of moving or sharp parts. Look for wear and for metal chips near electronics; WPILib warns not to let chips end up in the roboRIO.\n- **Robot on**: functional checks with the drivetrain wheels off the ground.\n- **Before queuing**: a fresh battery, connector secured and tug-tested.\n\nWrite down every repair. A bolt that loosens every match is telling you something about the design.",
+        "tr": "**Maçlar arasında bakım**\n\nRobotlar titreşimle kendi kendini gevşetir. WPILib'in sorun giderme rehberi bunu basitçe söyler: Robotun maçın ortasında değil, pitte bozulması daha iyidir. FIRST'ün **Pit Crew Checklist** şablonuna dayanan bir pit rutini:\n\n- **Önce güvenli hâle getir.** FIRST Güvenlik Kılavuzu: Robot üzerinde çalışmadan önce enerjisini kes (ana sigortayı aç ve aküyü çıkar), pnömatik basıncı boşalt ve kaldırılmış mekanizmaları indir.\n- **Robot kapalıyken**: Gevşek parça, motor, şanzıman, kablo ve hortum ara; her alt sistemdeki vidaları kontrol et (yürüyüş plakaları, intake milleri ve dikmeleri, tırmanma cıvataları); akü kablo bağlantılarını kontrol et.\n- **Güç vermeden kontroller**: Elle çevir. Mil bilezikleri sıkı mı, kayışlar gergin ve hizalı mı, tekerlekler ve silindirler düzgün dönüyor mu, kablolar hareketli ya da keskin parçalardan uzak mı? Aşınmaya ve elektroniklerin yakınındaki metal talaşa bak; WPILib talaşların roboRIO'ya girmemesi konusunda uyarır.\n- **Robot açıkken**: Yürüyüş sisteminin tekerlekleri yerden kesikken işlev kontrolleri.\n- **Sıraya girmeden önce**: Dolu bir akü, sabitlenmiş ve çekilerek test edilmiş konnektör.\n\nHer onarımı not et. Her maç gevşeyen bir cıvata, tasarım hakkında sana bir şey söylüyordur."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pit-routine",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put this between-match pit routine in order.",
+          "tr": "Bu maç arası pit rutinini sıraya koy."
+        },
+        "explanation": {
+          "en": "Safety first (de-energize), then inspect with the robot off, then turn things by hand, fix and record, then power up with the wheels off the ground, and finally fit a fresh battery and tug-test it before queuing.",
+          "tr": "Önce güvenlik (enerjiyi kes), sonra robot kapalıyken incele, ardından elle çevirerek kontrol et, onar ve not al, sonra tekerlekler yerden kesikken güç ver ve son olarak sıraya girmeden önce dolu aküyü takıp çekerek test et."
+        },
+        "items": [
+          {
+            "en": "Open the main breaker and unplug the battery",
+            "tr": "Ana sigortayı aç ve aküyü çıkar"
+          },
+          {
+            "en": "Look for loose bolts, parts and wires",
+            "tr": "Gevşek cıvata, parça ve kablo ara"
+          },
+          {
+            "en": "Turn shafts, wheels and rollers by hand",
+            "tr": "Milleri, tekerlekleri ve silindirleri elle çevir"
+          },
+          {
+            "en": "Fix problems and write down the repairs",
+            "tr": "Sorunları düzelt ve onarımları not et"
+          },
+          {
+            "en": "Power on and test with the wheels off the ground",
+            "tr": "Güç ver ve tekerlekler yerden kesikken test et"
+          },
+          {
+            "en": "Install a fresh battery and tug-test the connector",
+            "tr": "Dolu aküyü tak ve konnektörü çekerek test et"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "spot-loose",
+        "type": "hotspot",
+        "prompt": {
+          "en": "You are inspecting this gearbox after a match. Tap the problem you should fix before the next match.",
+          "tr": "Bu şanzımanı bir maçtan sonra inceliyorsun. Bir sonraki maçtan önce düzeltmen gereken soruna dokun."
+        },
+        "hint": {
+          "en": "Compare parts that should look the same.",
+          "tr": "Aynı görünmesi gereken parçaları karşılaştır."
+        },
+        "explanation": {
+          "en": "One bolt head stands above the plate with the shank showing: it has backed out. Tighten it (with threadlocker if it threads into metal), then check the other bolts in the same joint and note it in the repair log.",
+          "tr": "Cıvata başlarından biri gövdesi görünecek şekilde plakanın üzerinde duruyor: Geri çıkmış. Onu sık (metale vidalanıyorsa diş sabitleyiciyle), sonra aynı bağlantıdaki diğer cıvataları kontrol et ve onarım kaydına yaz."
+        },
+        "diagram": {
+          "width": 600,
+          "height": 260,
+          "description": {
+            "en": "Side view of a gearbox after a match, drawn without labels: a plate bolted onto a tube with four bolts, a bearing flange on the plate between the second and third bolts, a belt running over a pulley above, and a shaft collar on a shaft at the right. One bolt head stands a little higher above the plate than the others.",
+            "tr": "Bir maçtan sonra bir şanzımanın etiketsiz yandan görünüşü: Dört cıvatayla bir profile bağlanmış bir plaka, plakada ikinci ve üçüncü cıvata arasında bir rulman flanşı, üstte bir kasnak üzerinden geçen bir kayış ve sağda bir mil üzerinde bir mil bileziği. Cıvata başlarından biri plakanın üzerinde diğerlerinden biraz daha yüksekte duruyor."
+          },
+          "elements": [
+            {
+              "kind": "rect",
+              "x": 40,
+              "y": 170,
+              "width": 440,
+              "height": 50,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 40,
+              "y": 150,
+              "width": 440,
+              "height": 20,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 70,
+              "y": 136,
+              "width": 34,
+              "height": 14,
+              "tone": "black",
+              "fill": "solid"
+            },
+            {
+              "kind": "rect",
+              "x": 160,
+              "y": 136,
+              "width": 34,
+              "height": 14,
+              "tone": "black",
+              "fill": "solid"
+            },
+            {
+              "kind": "rect",
+              "x": 330,
+              "y": 124,
+              "width": 34,
+              "height": 14,
+              "tone": "black",
+              "fill": "solid"
+            },
+            {
+              "kind": "line",
+              "x1": 347,
+              "y1": 138,
+              "x2": 347,
+              "y2": 150,
+              "tone": "muted",
+              "width": 6
+            },
+            {
+              "kind": "rect",
+              "x": 420,
+              "y": 136,
+              "width": 34,
+              "height": 14,
+              "tone": "black",
+              "fill": "solid"
+            },
+            {
+              "kind": "rect",
+              "x": 230,
+              "y": 140,
+              "width": 70,
+              "height": 10,
+              "tone": "yellow",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 265,
+              "cy": 70,
+              "r": 34,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "line",
+              "x1": 140,
+              "y1": 36,
+              "x2": 265,
+              "y2": 36,
+              "tone": "black",
+              "width": 4
+            },
+            {
+              "kind": "line",
+              "x1": 140,
+              "y1": 104,
+              "x2": 265,
+              "y2": 104,
+              "tone": "black",
+              "width": 4
+            },
+            {
+              "kind": "line",
+              "x1": 265,
+              "y1": 104,
+              "x2": 265,
+              "y2": 140,
+              "tone": "muted",
+              "width": 8
+            },
+            {
+              "kind": "rect",
+              "x": 500,
+              "y": 150,
+              "width": 80,
+              "height": 12,
+              "tone": "metal",
+              "fill": "solid"
+            },
+            {
+              "kind": "rect",
+              "x": 520,
+              "y": 138,
+              "width": 22,
+              "height": 36,
+              "tone": "accent",
+              "fill": "soft"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "loose-bolt",
+            "area": {
+              "kind": "rect",
+              "x": 324,
+              "y": 118,
+              "width": 46,
+              "height": 36
+            }
+          },
+          {
+            "id": "bolt-ok",
+            "area": {
+              "kind": "rect",
+              "x": 154,
+              "y": 130,
+              "width": 46,
+              "height": 24
+            },
+            "feedback": {
+              "en": "This bolt head sits flat on the plate, like the others.",
+              "tr": "Bu cıvata başı diğerleri gibi plakaya düz oturuyor."
+            }
+          },
+          {
+            "id": "bearing",
+            "area": {
+              "kind": "rect",
+              "x": 226,
+              "y": 136,
+              "width": 78,
+              "height": 18
+            },
+            "feedback": {
+              "en": "The bearing flange sits flat on the plate.",
+              "tr": "Rulman flanşı plakaya düz oturuyor."
+            }
+          },
+          {
+            "id": "belt",
+            "area": {
+              "kind": "rect",
+              "x": 136,
+              "y": 30,
+              "width": 168,
+              "height": 80
+            },
+            "feedback": {
+              "en": "The belt runs straight over the pulley; nothing looks wrong here.",
+              "tr": "Kayış kasnağın üzerinden düz geçiyor; burada bir sorun görünmüyor."
+            }
+          },
+          {
+            "id": "collar",
+            "area": {
+              "kind": "rect",
+              "x": 514,
+              "y": 132,
+              "width": 34,
+              "height": 48
+            },
+            "feedback": {
+              "en": "The shaft collar is in place. Still worth a check by hand, but it does not look wrong.",
+              "tr": "Mil bileziği yerinde. Elle kontrol etmeye değer ama yanlış görünmüyor."
+            }
+          }
+        ],
+        "correct": [
+          "loose-bolt"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "breaker-first",
+        "type": "true-false",
+        "prompt": {
+          "en": "Before working on the robot in the pit, you should open the main breaker and unplug the battery.",
+          "tr": "Pitte robot üzerinde çalışmadan önce ana sigortayı açmalı ve aküyü çıkarmalısın."
+        },
+        "explanation": {
+          "en": "True. The FIRST Safety Manual's best practice is to always de-energize the robot before working on it: for FRC, open the main circuit breaker and unplug the battery.",
+          "tr": "Doğru. FIRST Güvenlik Kılavuzu'nun en iyi uygulaması, robot üzerinde çalışmadan önce enerjisini her zaman kesmektir: FRC'de ana devre kesiciyi açmak ve aküyü çıkarmak."
+        },
+        "answer": true
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "repeat-loose",
+        "type": "scenario",
+        "prompt": {
+          "en": "In the pit, you find that a bolt holding a drivetrain gearbox to its aluminum plate has worked loose again. It was also loose after the previous match.",
+          "tr": "Pitte, bir yürüyüş şanzımanını alüminyum plakasına bağlayan bir cıvatanın yine gevşediğini görüyorsun. Önceki maçtan sonra da gevşekti."
+        },
+        "explanation": {
+          "en": "A fastener that loosens every match needs a fix, not just a re-tighten: inspect the threads, lock it properly (threadlocker on clean metal threads, or a nylock nut), check its neighbours, and record it so the team can find the root cause.",
+          "tr": "Her maç gevşeyen bir bağlantı elemanı yalnızca yeniden sıkılmakla değil, gerçek bir çözümle düzeltilmelidir: Dişleri incele, düzgünce kilitle (temiz metal dişlerde diş sabitleyici ya da nylock somun), yanındakileri kontrol et ve takımın asıl nedeni bulabilmesi için kaydet."
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "You have 20 minutes before queuing. What do you do?",
+              "tr": "Sıraya girmeden önce 20 dakikan var. Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "snug",
+                "text": {
+                  "en": "Just tighten it again and move on",
+                  "tr": "Sadece yeniden sıkar ve devam ederim"
+                },
+                "next": "snug-end"
+              },
+              {
+                "id": "inspect",
+                "text": {
+                  "en": "Remove it and inspect the bolt and threads",
+                  "tr": "Söküp cıvatayı ve dişleri incelerim"
+                },
+                "next": "inspected"
+              }
+            ]
+          },
+          {
+            "id": "inspected",
+            "text": {
+              "en": "The threads are fine but dry: there is no threadlocker on them. The bolt threads into a tapped hole in the aluminum. What now?",
+              "tr": "Dişler sağlam ama kuru: Üzerlerinde diş sabitleyici yok. Cıvata alüminyumdaki diş açılmış bir deliğe giriyor. Şimdi ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "lock",
+                "text": {
+                  "en": "Clean the threads, apply blue threadlocker, tighten, check the other bolts on that gearbox and log it",
+                  "tr": "Dişleri temizler, mavi diş sabitleyici sürer, sıkar, o şanzımandaki diğer cıvataları kontrol eder ve kaydederim"
+                },
+                "next": "good-end"
+              },
+              {
+                "id": "red",
+                "text": {
+                  "en": "Use red threadlocker so it can never come out",
+                  "tr": "Bir daha hiç çıkmasın diye kırmızı diş sabitleyici kullanırım"
+                },
+                "next": "red-end"
+              }
+            ]
+          },
+          {
+            "id": "snug-end",
+            "outcome": "failure",
+            "text": {
+              "en": "Nothing has changed, so it loosens again, and this time a second bolt in the same joint goes with it. A repeat failure needs a real fix and a note in the repair log.",
+              "tr": "Hiçbir şey değişmediği için cıvata yine gevşiyor; bu kez aynı bağlantıdaki ikinci bir cıvata da onunla birlikte gidiyor. Tekrarlayan bir arıza gerçek bir çözüm ve onarım kaydında bir not gerektirir."
+            }
+          },
+          {
+            "id": "red-end",
+            "outcome": "failure",
+            "text": {
+              "en": "FRCDesign calls red (Loctite 263) high strength and semi-permanent, rarely needed in FRC. The next time this gearbox must come apart at an event, you may not be able to remove the bolt with hand tools.",
+              "tr": "FRCDesign kırmızıyı (Loctite 263) yüksek dayanımlı ve yarı kalıcı olarak tanımlar; FRC'de nadiren gerekir. Bu şanzımanın bir etkinlikte bir dahaki sökülmesi gerektiğinde cıvatayı el aletleriyle çıkaramayabilirsin."
+            }
+          },
+          {
+            "id": "good-end",
+            "outcome": "success",
+            "text": {
+              "en": "Blue threadlocker on clean metal threads resists vibration and still comes apart with hand tools; Henkel's data sheet shows its strength building over time after assembly, so doing this repair early helps. Checking the neighbouring bolts catches a second one that had started to loosen, and the log entry lets the team watch this joint.",
+              "tr": "Temiz metal dişlerdeki mavi diş sabitleyici titreşime direnir ve yine de el aletleriyle sökülebilir; Henkel'in veri sayfası dayanımının montajdan sonra zamanla arttığını gösterir, bu yüzden bu onarımı erken yapmak işe yarar. Yandaki cıvataları kontrol etmek, gevşemeye başlamış ikinci bir cıvatayı da yakalıyor; kayıt da takımın bu bağlantıyı takip etmesini sağlıyor."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

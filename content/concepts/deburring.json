@@ -1,0 +1,40 @@
+{
+  "slug": "deburring",
+  "track": "mechanical",
+  "title": {
+    "en": "Deburring",
+    "tr": "Çapak alma"
+  },
+  "summary": {
+    "en": "Removing the thin, sharp ridge of material (the burr) that cutting and drilling leave on an edge.",
+    "tr": "Kesme ve delmenin kenarda bıraktığı ince, keskin malzeme sırtını (çapağı) temizlemek."
+  },
+  "detail": {
+    "en": "Saws, drills and end mills push a little material past the edge they cut instead of removing it cleanly; that is the burr. University shop procedures list sharp edges and burrs among the hazards of drilling.\n\nBurrs are removed with a hand deburring tool (a swivelling blade), a file, or a larger drill turned by hand in the hole. Deburr both sides of a hole and both the inside and outside of a cut tube end.",
+    "tr": "Testereler, matkaplar ve parmak frezeler kestikleri kenarda malzemenin bir kısmını temizce koparmak yerine kenarın dışına iter; çapak budur. Üniversite atölye prosedürleri keskin kenarları ve çapakları delme işinin tehlikeleri arasında sayar.\n\nÇapaklar elle kullanılan bir çapak alma aleti (dönen bir bıçak), bir eğe ya da delikte elle çevrilen daha büyük bir matkapla alınır. Deliğin iki yüzünün ve kesilmiş profil ucunun hem içinin hem dışının çapağını al."
+  },
+  "usage": {
+    "en": "Deburr every cut and hole before assembly: burrs cut hands and wires, stop plates from sitting flat, and stop bearings from seating fully.",
+    "tr": "Montajdan önce her kesimin ve deliğin çapağını al: Çapaklar elleri ve kabloları keser, plakaların düz oturmasını ve rulmanların tam yerleşmesini engeller."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A bearing that sits tilted in a correctly sized hole often has a burr under one side of its flange.",
+        "tr": "Doğru ölçüdeki bir delikte eğik duran bir rulmanın flanşının bir tarafının altında çoğu zaman çapak vardır."
+      }
+    }
+  ],
+  "related": [
+    "bearing",
+    "box-tube",
+    "personal-protective-equipment"
+  ],
+  "sources": [
+    {
+      "url": "https://uwaterloo.ca/engineering-student-shops/sites/default/files/uploads/files/drill_press_0.pdf",
+      "title": "Safety Operating Procedures: Drill Press – University of Waterloo Engineering Student Shops",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

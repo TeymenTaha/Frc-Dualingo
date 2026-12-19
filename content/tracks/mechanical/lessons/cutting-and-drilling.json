@@ -1,0 +1,379 @@
+{
+  "slug": "cutting-and-drilling",
+  "sources": [
+    {
+      "url": "https://uwaterloo.ca/engineering-student-shops/sites/default/files/uploads/documents/bandsaw.pdf",
+      "title": "Safety Operating Procedures: Bandsaw – University of Waterloo Engineering Student Shops",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://uwaterloo.ca/engineering-student-shops/sites/default/files/uploads/files/drill_press_0.pdf",
+      "title": "Safety Operating Procedures: Drill Press – University of Waterloo Engineering Student Shops",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.osha.gov/sites/default/files/publications/osha3080.pdf",
+      "title": "Hand and Power Tools (OSHA 3080) – U.S. Occupational Safety and Health Administration",
+      "version": "2002 (Revised)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf",
+      "title": "FIRST Robotics Competition and FIRST Tech Challenge Safety Manual – FIRST",
+      "version": "Rev. Sep 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://openwa.pressbooks.pub/intromachining1/chapter/wa5-7/",
+      "title": "5.7 Punches – Introduction to Machining (D. M. Donner, WA Open ProfTech, CC BY 4.0)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.diablotools.com/products/D0756N",
+      "title": "Saw Blade for Aluminum (D0756N) – Diablo Tools product page",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Cutting stock to size**\n\nMost FRC structure starts as long [[concept:box-tube|box tube]] and sheets of [[concept:aluminum-6061|6061 aluminum]] or [[concept:polycarbonate|polycarbonate]]. Two saws do most of the cutting:\n\n- **Band saw**: a continuous blade loop running through a table. It cuts tube, plate and curves. University shop procedures: lower the blade guide close to the work, keep your fingers off the line of the cut, feed the work evenly while holding it firmly on the table, use a push stick near the blade, and switch off before backing the work out. Very small pieces should not be cut on it.\n- **Chop saw / miter saw**: a circular blade that swings down onto the work. It makes fast, square cuts across tube. Use a blade sold for the material (for aluminum, a blade made for non-ferrous metal), clamp the work, and let the blade stop before lifting it.\n\nCutting is never perfectly accurate, so cut slightly long and finish to the measured line when the length matters.",
+        "tr": "**Malzemeyi boyuna kesmek**\n\nFRC yapılarının çoğu uzun [[concept:box-tube|kutu profil]] ve [[concept:aluminum-6061|6061 alüminyum]] ya da [[concept:polycarbonate|polikarbonat]] levhalar olarak başlar. Kesimlerin çoğunu iki testere yapar:\n\n- **Şerit testere**: Bir tablanın içinden geçen, sonsuz döngü şeklinde bir bıçak. Profil, plaka ve eğri kesebilir. Üniversite atölye prosedürleri: Bıçak kılavuzunu iş parçasına yakın indir, parmaklarını kesim hattından uzak tut, parçayı tablaya sıkıca bastırarak düzgün besle, bıçağa yakınken itme çubuğu kullan ve parçayı geri çekmeden önce makineyi kapat. Çok küçük parçalar bu makinede kesilmemelidir.\n- **Kesme / gönye testeresi (chop saw)**: Parçanın üzerine aşağı inen dairesel bir bıçak. Profili hızlı ve dik açıyla keser. Malzemeye uygun satılan bir bıçak kullan (alüminyum için demir dışı metallere yönelik bıçak), parçayı sabitle ve bıçağı kaldırmadan önce durmasını bekle.\n\nKesim hiçbir zaman tam hassas olmaz; boy önemliyse biraz uzun kes ve ölçülen çizgiye kadar sonradan düzelt."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pick-tool",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each job to the tool that suits it best.",
+          "tr": "Her işi ona en uygun aletle eşleştir."
+        },
+        "explanation": {
+          "en": "A chop saw makes quick square cuts across tube; a band saw can follow curves; a drill press drills straight, perpendicular holes; a deburring tool removes the sharp burr a cut or hole leaves behind.",
+          "tr": "Kesme testeresi profili hızlı ve dik keser; şerit testere eğrileri takip edebilir; sütunlu matkap düz ve dik delikler açar; çapak alma aleti kesimin ya da deliğin bıraktığı keskin çapağı temizler."
+        },
+        "pairs": [
+          {
+            "id": "square",
+            "left": {
+              "en": "Square cut across a 2×1\" tube",
+              "tr": "2×1\" profili dik açıyla kesmek"
+            },
+            "right": {
+              "en": "Chop saw with a non-ferrous blade",
+              "tr": "Demir dışı metal bıçaklı kesme testeresi"
+            }
+          },
+          {
+            "id": "curve",
+            "left": {
+              "en": "Curved outline on a polycarbonate plate",
+              "tr": "Polikarbonat plakada eğri bir dış hat"
+            },
+            "right": {
+              "en": "Band saw",
+              "tr": "Şerit testere"
+            }
+          },
+          {
+            "id": "hole",
+            "left": {
+              "en": "Straight hole through a thick plate",
+              "tr": "Kalın bir plakadan dik bir delik"
+            },
+            "right": {
+              "en": "Drill press",
+              "tr": "Sütunlu matkap"
+            }
+          },
+          {
+            "id": "edge",
+            "left": {
+              "en": "Sharp edge left by a cut",
+              "tr": "Kesimin bıraktığı keskin kenar"
+            },
+            "right": {
+              "en": "Deburring tool",
+              "tr": "Çapak alma aleti"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Drilling an accurate hole**\n\n1. **Mark** the hole centre.\n2. **Center punch** it. A twist drill tip tends to \"walk\" away from a mark on a flat surface; the punched dimple gives the tip a place to seat, and the common 118° drill point helps keep it centred.\n3. **Clamp the work** in a drill press vise or with clamps. OSHA: secure work with clamps or a vise, freeing both hands. Never hold a small part by hand: if the drill grabs, the part spins with it.\n4. For a large hole, drill a smaller **pilot hole** first, then open it up to size. The pilot guides the larger drill.\n5. **Set the speed** for the drill size: shop procedures say to adjust the spindle speed to suit the drill diameter (larger drills run slower). Feed steadily, and ease off as the drill breaks through the underside, where it tends to grab.\n6. **Deburr** both sides of the hole.\n\nKeep your PPE on, remove the chuck key before starting, and never leave the drill press running.",
+        "tr": "**Hassas bir delik açmak**\n\n1. Deliğin merkezini **işaretle**.\n2. **Nokta zımbasıyla** vur. Matkap ucu düz bir yüzeyde işaretten kayıp \"yürümeye\" eğilimlidir; zımbanın açtığı küçük çukur ucun oturacağı bir yer sağlar, yaygın 118° matkap ucu açısı da ucun merkezde kalmasına yardım eder.\n3. **Parçayı sabitle**: matkap mengenesine ya da işkencelerle. OSHA: Parçayı işkence ya da mengeneyle sabitle, iki elin de serbest kalsın. Küçük bir parçayı asla elle tutma: Matkap parçayı kaparsa parça onunla birlikte döner.\n4. Büyük bir delik için önce daha küçük bir **pilot (kılavuz) delik** del, sonra ölçüsüne büyüt. Pilot delik büyük matkabı yönlendirir.\n5. **Devri matkap çapına göre ayarla**: Atölye prosedürleri mil devrinin matkap çapına uygun ayarlanmasını söyler (büyük matkaplar daha yavaş döner). Düzenli besle ve matkabın parçanın alt yüzünden çıktığı anda yavaşla; matkap orada kapmaya eğilimlidir.\n6. Deliğin iki yüzündeki **çapağı al**.\n\nKKD'ni çıkarma, çalıştırmadan önce mandren anahtarını al ve sütunlu matkabı asla çalışır hâlde bırakma."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "why-punch",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Why do you center punch a mark before drilling?",
+          "tr": "Delmeden önce işareti neden nokta zımbasıyla vurursun?"
+        },
+        "explanation": {
+          "en": "The dimple gives the drill tip a place to seat so it does not walk across the flat surface. It does not change the hole size or replace clamping.",
+          "tr": "Zımbanın açtığı çukur, matkap ucunun oturacağı bir yer sağlar; böylece uç düz yüzeyde kaymaz. Deliğin ölçüsünü değiştirmez ve parçayı sabitlemenin yerini tutmaz."
+        },
+        "options": [
+          {
+            "id": "seat",
+            "text": {
+              "en": "To give the drill tip a dimple to seat in, so it does not walk",
+              "tr": "Matkap ucuna oturacağı bir çukur sağlamak, böylece kaymaması için"
+            }
+          },
+          {
+            "id": "size",
+            "text": {
+              "en": "To make the hole come out the exact drill size",
+              "tr": "Deliğin tam matkap ölçüsünde çıkması için"
+            },
+            "feedback": {
+              "en": "Punching locates the hole; it does not control its diameter.",
+              "tr": "Zımbalama deliğin yerini belirler; çapını kontrol etmez."
+            }
+          },
+          {
+            "id": "clamp",
+            "text": {
+              "en": "So the part does not need to be clamped",
+              "tr": "Parçanın sabitlenmesine gerek kalmasın diye"
+            },
+            "feedback": {
+              "en": "The part must still be clamped; a dimple cannot stop a part from spinning.",
+              "tr": "Parça yine de sabitlenmelidir; küçük bir çukur parçanın dönmesini engelleyemez."
+            }
+          },
+          {
+            "id": "burr",
+            "text": {
+              "en": "To prevent burrs",
+              "tr": "Çapak oluşmasını önlemek için"
+            },
+            "feedback": {
+              "en": "Burrs still form; they are removed after drilling.",
+              "tr": "Çapak yine oluşur; delmeden sonra alınır."
+            }
+          }
+        ],
+        "correct": [
+          "seat"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "drill-order",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the steps for drilling a 1/2\" hole in an aluminum plate in order.",
+          "tr": "Alüminyum bir plakaya 1/2\" delik açma adımlarını sıraya koy."
+        },
+        "explanation": {
+          "en": "Locate first (mark, punch), then make the setup safe (clamp), then drill small before large, and finish by removing the burrs.",
+          "tr": "Önce yeri belirle (işaretle, zımbala), sonra düzeneği güvenli hâle getir (sabitle), ardından önce küçük sonra büyük del ve son olarak çapakları al."
+        },
+        "items": [
+          {
+            "en": "Mark the hole centre",
+            "tr": "Delik merkezini işaretle"
+          },
+          {
+            "en": "Center punch the mark",
+            "tr": "İşareti nokta zımbasıyla vur"
+          },
+          {
+            "en": "Clamp the plate in the drill press vise",
+            "tr": "Plakayı matkap mengenesine sıkıştır"
+          },
+          {
+            "en": "Drill a small pilot hole",
+            "tr": "Küçük bir pilot delik del"
+          },
+          {
+            "en": "Open the hole up with the 1/2\" drill",
+            "tr": "Deliği 1/2\" matkapla büyüt"
+          },
+          {
+            "en": "Deburr both sides of the hole",
+            "tr": "Deliğin iki yüzündeki çapağı al"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "hand-hold",
+        "type": "true-false",
+        "prompt": {
+          "en": "A small bracket can be held by hand on the drill press table as long as you press down firmly.",
+          "tr": "Sıkıca bastırdığın sürece küçük bir braket sütunlu matkap tablasında elle tutulabilir."
+        },
+        "explanation": {
+          "en": "False. If the drill grabs, especially as it breaks through, a hand-held part spins with the drill. OSHA says to secure work with clamps or a vise so both hands are free.",
+          "tr": "Yanlış. Matkap parçayı kaparsa, özellikle alt yüzden çıkarken, elle tutulan parça matkapla birlikte döner. OSHA, iki elin serbest kalması için parçanın işkence ya da mengeneyle sabitlenmesini söyler."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Deburring**\n\nEvery saw cut and drilled hole leaves a **burr**: a thin, sharp ridge of material at the edge. Shop procedures list sharp edges and burrs as a hazard of drilling. [[concept:deburring|Deburring]] removes them with a hand deburring tool, a file or a larger drill turned by hand.\n\nBurrs also cause fit problems: a burr can stop two parts from sitting flat against each other, or stop a [[concept:bearing|bearing]] from seating fully in its hole. Deburr both sides of a hole, and the inside and outside of a cut tube end.",
+        "tr": "**Çapak alma**\n\nHer testere kesimi ve her delik bir **çapak** bırakır: Kenarda ince, keskin bir malzeme sırtı. Atölye prosedürleri keskin kenarları ve çapakları delme işinin tehlikeleri arasında sayar. [[concept:deburring|Çapak alma]], bunları elle kullanılan bir çapak alma aleti, bir eğe ya da elle çevrilen daha büyük bir matkapla temizlemektir.\n\nÇapak uyum sorunlarına da yol açar: İki parçanın birbirine düz oturmasını ya da bir [[concept:bearing|rulmanın]] deliğine tam oturmasını engelleyebilir. Deliğin iki yüzünü, kesilmiş profil ucunun da içini ve dışını temizle."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "walking-drill",
+        "type": "scenario",
+        "prompt": {
+          "en": "You need a 3/8\" hole near the end of a 1×1\" aluminum tube. The tube is on the drill press table.",
+          "tr": "1×1\" alüminyum bir profilin ucuna yakın 3/8\" bir delik açman gerekiyor. Profil sütunlu matkabın tablasında duruyor."
+        },
+        "explanation": {
+          "en": "Accurate holes come from setup: a punched mark, clamped work and a pilot hole. Each failure here comes from skipping one of those steps.",
+          "tr": "Hassas delikler düzenekten gelir: Zımbalanmış bir işaret, sabitlenmiş bir parça ve bir pilot delik. Buradaki her başarısızlık bu adımlardan birinin atlanmasından kaynaklanır."
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "You have marked the hole with a scribe line. What next?",
+              "tr": "Deliği bir çizgiyle işaretledin. Sırada ne var?"
+            },
+            "choices": [
+              {
+                "id": "drill-now",
+                "text": {
+                  "en": "Start drilling with the 3/8\" drill straight away",
+                  "tr": "Hemen 3/8\" matkapla delmeye başlarım"
+                },
+                "next": "walk-end"
+              },
+              {
+                "id": "punch",
+                "text": {
+                  "en": "Center punch the mark and clamp the tube in the vise",
+                  "tr": "İşareti zımbalar, profili mengeneye sıkıştırırım"
+                },
+                "next": "pilot"
+              }
+            ]
+          },
+          {
+            "id": "pilot",
+            "text": {
+              "en": "The tube is clamped and punched. Which drill do you use first?",
+              "tr": "Profil sabitlendi ve zımbalandı. Önce hangi matkabı kullanırsın?"
+            },
+            "choices": [
+              {
+                "id": "small",
+                "text": {
+                  "en": "A small pilot drill, then the 3/8\" drill",
+                  "tr": "Önce küçük bir pilot matkap, sonra 3/8\" matkap"
+                },
+                "next": "good-end"
+              },
+              {
+                "id": "big",
+                "text": {
+                  "en": "The 3/8\" drill, pushing down hard to get through quickly",
+                  "tr": "3/8\" matkap; çabuk geçmek için sertçe bastırırım"
+                },
+                "next": "grab-end"
+              }
+            ]
+          },
+          {
+            "id": "walk-end",
+            "outcome": "failure",
+            "text": {
+              "en": "Without a punch mark the drill tip skates across the flat face of the tube and the hole starts off-centre. The tube was not clamped either, so it shifted as the drill bit in.",
+              "tr": "Zımba izi olmadığı için matkap ucu profilin yüzeyinde kayıyor ve delik merkezden kaçık başlıyor. Profil sabitlenmediği için de matkap ısırınca yerinden oynuyor."
+            }
+          },
+          {
+            "id": "grab-end",
+            "outcome": "failure",
+            "text": {
+              "en": "Forcing a large drill makes it grab as it breaks through the wall, and the hole comes out rough and off the mark. A pilot hole guides the larger drill and lets you feed steadily.",
+              "tr": "Büyük matkabı zorlamak, cidarı delip çıkarken kapmasına yol açar; delik pürüzlü ve işaretin dışında çıkar. Pilot delik büyük matkabı yönlendirir ve düzenli beslemeni sağlar."
+            }
+          },
+          {
+            "id": "good-end",
+            "outcome": "success",
+            "text": {
+              "en": "The pilot follows the punch mark, the 3/8\" drill follows the pilot, and the clamped tube cannot move. After deburring both sides, a bolt slides through cleanly.",
+              "tr": "Pilot matkap zımba izini, 3/8\" matkap da pilot deliği takip ediyor; sabitlenmiş profil yerinden oynayamıyor. İki yüzün çapağı alındıktan sonra cıvata delikten rahatça geçiyor."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "burr-bearing",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A flanged bearing sits slightly tilted in a freshly drilled hole and will not go fully flat. The hole size measures correctly. What is the most likely cause?",
+          "tr": "Flanşlı bir rulman yeni açılmış bir delikte hafif eğik duruyor ve tam düz oturmuyor. Delik ölçüsü doğru çıkıyor. En olası neden nedir?"
+        },
+        "explanation": {
+          "en": "A burr at the hole edge holds one side of the flange up. Deburr both sides and the bearing can seat flat. The hole size is already correct, so a bigger drill or a hammer would only make things worse.",
+          "tr": "Delik kenarındaki bir çapak flanşın bir tarafını yukarıda tutuyor. İki yüzün çapağını al; rulman düz oturur. Delik ölçüsü zaten doğru olduğu için daha büyük bir matkap ya da çekiç durumu yalnızca kötüleştirir."
+        },
+        "options": [
+          {
+            "id": "burr",
+            "text": {
+              "en": "A burr left at the edge of the hole",
+              "tr": "Deliğin kenarında kalan bir çapak"
+            }
+          },
+          {
+            "id": "too-small",
+            "text": {
+              "en": "The hole is too small, so drill it bigger",
+              "tr": "Delik çok küçük, daha büyük delmek gerekir"
+            },
+            "feedback": {
+              "en": "The hole measures correctly; making it bigger would make the bearing loose.",
+              "tr": "Delik doğru ölçülüyor; büyütmek rulmanı boşluklu yapar."
+            }
+          },
+          {
+            "id": "hammer",
+            "text": {
+              "en": "The bearing needs to be hammered harder",
+              "tr": "Rulmana daha sert çekiçle vurmak gerekir"
+            },
+            "feedback": {
+              "en": "Hammering a tilted bearing can damage it and the plate.",
+              "tr": "Eğik bir rulmana çekiçle vurmak hem rulmana hem plakaya zarar verebilir."
+            }
+          }
+        ],
+        "correct": [
+          "burr"
+        ]
+      }
+    }
+  ]
+}

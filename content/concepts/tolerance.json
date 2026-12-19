@@ -1,0 +1,57 @@
+{
+  "slug": "tolerance",
+  "track": "mechanical",
+  "title": {
+    "en": "Tolerance",
+    "tr": "Tolerans"
+  },
+  "summary": {
+    "en": "The permitted limit of variation in a dimension, for example 1.125\" ± 0.003\" accepts anything from 1.122\" to 1.128\".",
+    "tr": "Bir ölçüde izin verilen değişim sınırı; örneğin 1,125\" ± 0,003\", 1,122\" ile 1,128\" arasındaki her ölçüyü kabul eder."
+  },
+  "detail": {
+    "en": "No process makes parts exactly to the CAD size, so a drawing states how far a size may vary. The total range (here 0.006\") is set by what the part must do.\n\nWhen two toleranced parts go together, their sizes decide the **fit**: clearance (always a gap), transition (a tiny gap or a tiny interference), or interference / press fit (always forced together).\n\nDifferent processes have different accuracy: drilled holes are only \"close enough\" and reamers finish them accurately; 3D printed holes tend to print small; a router's accuracy depends on the machine and its setup.",
+    "tr": "Hiçbir yöntem parçaları tam CAD ölçüsünde üretmez; bu yüzden çizim bir ölçünün ne kadar değişebileceğini belirtir. Toplam aralık (burada 0,006\") parçanın görevine göre belirlenir.\n\nTolerans verilmiş iki parça birleştiğinde ölçüleri **geçmeyi** belirler: boşluklu (her zaman boşluk), ara (çok küçük boşluk ya da sıkılık) veya sıkı / pres geçme (her zaman zorla birleşir).\n\nFarklı yöntemlerin hassasiyeti farklıdır: Matkapla açılan delikler yalnızca \"yeterince yakındır\" ve raybalar onları hassas biçimde bitirir; 3D baskı delikleri küçük çıkmaya eğilimlidir; router'ın hassasiyeti makineye ve kuruluma bağlıdır."
+  },
+  "usage": {
+    "en": "FRC teams meet tolerance questions at every bearing hole, shaft bore and printed spacer. The practical method is to cut or print a test feature, measure it with a caliper, and adjust the design size.",
+    "tr": "FRC takımları tolerans sorularıyla her rulman deliğinde, mil yuvasında ve basılmış ara parçada karşılaşır. Pratik yöntem, bir deneme özelliği kesmek ya da basmak, kumpasla ölçmek ve tasarım ölçüsünü ayarlamaktır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "1.125\" ± 0.003\": largest 1.128\", smallest 1.122\", total range 0.006\".",
+        "tr": "1,125\" ± 0,003\": en büyük 1,128\", en küçük 1,122\", toplam aralık 0,006\"."
+      }
+    }
+  ],
+  "related": [
+    "press-fit",
+    "caliper",
+    "clearance-hole",
+    "bearing"
+  ],
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Engineering_tolerance",
+      "title": "Engineering tolerance – Wikipedia (general reference)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Engineering_fit",
+      "title": "Engineering fit – Wikipedia (general reference)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://web.mae.ufl.edu/designlab/Lab%20Resources/ReamingTips.pdf",
+      "title": "Reamers – Technical Section, Taylor & Jones (hosted by UF MAE Design Lab)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.frcdesign.org/design-handbook/structure/design-for-3d-printing/",
+      "title": "Design for 3D Printing – FRCDesign.org Design Handbook (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

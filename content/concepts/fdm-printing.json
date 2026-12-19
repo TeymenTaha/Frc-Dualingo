@@ -1,0 +1,59 @@
+{
+  "slug": "fdm-printing",
+  "track": "mechanical",
+  "title": {
+    "en": "FDM 3D printing",
+    "tr": "FDM 3D baskı"
+  },
+  "summary": {
+    "en": "Fused deposition modeling: a printer melts plastic filament in a heated nozzle and builds the part one thin layer at a time.",
+    "tr": "Eriyik yığma modelleme: Yazıcı plastik filamenti ısıtılmış bir nozülde eritir ve parçayı ince katmanlar hâlinde oluşturur."
+  },
+  "detail": {
+    "en": "Because the part is built in layers, it is **anisotropic**: FRCDesign notes FDM parts are usually strongest in X and Y and weaker along Z, where layers can separate. Orient parts so the main load runs along the layers.\n\n**Infill** is the internal structure; less infill saves time and weight but raises the risk of breakage, and power transmission parts may need more walls and infill, even 100%. Holes designed at exact CAD size often print smaller; FRCDesign suggests starting with about 0.004\"–0.020\" (0.1–0.5 mm) of allowance depending on the fit.\n\nMaterials (FRCDesign): PLA for prototypes, PETG for functional parts, nylon for more strength, TPU for flexible parts.",
+    "tr": "Parça katmanlar hâlinde üretildiği için **anizotropiktir**: FRCDesign, FDM parçaların genellikle X ve Y'de en dayanıklı, katmanların ayrılabildiği Z yönünde ise daha zayıf olduğunu belirtir. Parçaları ana yük katmanlar boyunca gidecek şekilde yönlendir.\n\n**Doluluk (infill)** iç yapıdır; az doluluk zamandan ve ağırlıktan kazandırır ama kırılma riskini artırır; güç aktarım parçaları daha fazla duvar ve doluluk, hatta %100 doluluk gerektirebilir. Tam CAD ölçüsünde tasarlanan delikler çoğu zaman daha küçük basılır; FRCDesign geçmeye göre yaklaşık 0,004\"–0,020\" (0,1–0,5 mm) payla başlamayı önerir.\n\nMalzemeler (FRCDesign): Prototip için PLA, işlevsel parçalar için PETG, daha fazla dayanım için naylon, esnek parçalar için TPU."
+  },
+  "usage": {
+    "en": "Good for spacers, sensor and camera mounts, cable guides, fit-check prototypes and flexible parts. Use caution for high-torque gears and for structural parts that take shock loads (FRCDesign).",
+    "tr": "Ara parçalar, sensör ve kamera bağlantıları, kablo kılavuzları, uyum deneme prototipleri ve esnek parçalar için uygundur. Yüksek torklu dişlilerde ve darbe yükü alan yapısal parçalarda dikkatli ol (FRCDesign)."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "An L-bracket printed lying flat carries a side load along its layers; printed standing up, the same load peels the layers apart.",
+        "tr": "Yatık basılmış bir L braket yanal yükü katmanları boyunca taşır; ayakta basıldığında aynı yük katmanları birbirinden ayırır."
+      }
+    },
+    {
+      "text": {
+        "en": "Brass heat-set inserts pressed in with a soldering iron give a printed part durable threads.",
+        "tr": "Havya ile bastırılan pirinç ısıyla takılan insertler, basılmış bir parçaya dayanıklı dişler kazandırır."
+      }
+    }
+  ],
+  "related": [
+    "cnc-router",
+    "tolerance",
+    "hex-shaft"
+  ],
+  "sources": [
+    {
+      "url": "https://www.frcdesign.org/design-handbook/structure/intro-to-3d-printing/",
+      "title": "Intro to 3D Printing – FRCDesign.org Design Handbook (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.frcdesign.org/design-handbook/structure/design-for-3d-printing/",
+      "title": "Design for 3D Printing – FRCDesign.org Design Handbook (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.frcdesign.org/design-handbook/structure/fasteners/",
+      "title": "Fasteners – FRCDesign.org Design Handbook (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

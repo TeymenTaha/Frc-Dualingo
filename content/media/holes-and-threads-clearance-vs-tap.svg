@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="680" height="300" fill="#ffffff"/>
+  <!-- bolt -->
+  <rect x="285" y="30" width="110" height="40" fill="#9ca3af" stroke="#374151" stroke-width="2"/>
+  <rect x="316" y="70" width="48" height="190" fill="#d1d5db" stroke="#374151" stroke-width="2"/>
+  <!-- top plate with clearance hole (A) -->
+  <rect x="60" y="70" width="244" height="50" fill="#e5e7eb" stroke="#374151" stroke-width="2"/>
+  <rect x="376" y="70" width="124" height="50" fill="#e5e7eb" stroke="#374151" stroke-width="2"/>
+  <!-- lower part with tapped hole (B) -->
+  <path d="M60 120 L311 120 L311 120 L321 130 L311 140 L321 150 L311 160 L321 170 L311 180 L321 190 L311 200 L321 210 L311 220 L321 230 L311 240 L321 250 L311 260 L60 260 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <path d="M500 120 L369 120 L369 120 L359 130 L369 140 L359 150 L369 160 L359 170 L369 180 L359 190 L369 200 L359 210 L369 220 L359 230 L369 240 L359 250 L369 260 L500 260 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <!-- gap markers -->
+  <line x1="304" y1="95" x2="316" y2="95" stroke="#b45309" stroke-width="2"/>
+  <line x1="364" y1="95" x2="376" y2="95" stroke="#b45309" stroke-width="2"/>
+  <!-- labels -->
+  <circle cx="34" cy="95" r="15" fill="#b45309"/><text x="34" y="101" font-size="17" font-weight="bold" text-anchor="middle" fill="#ffffff">A</text>
+  <circle cx="34" cy="190" r="15" fill="#1d4ed8"/><text x="34" y="196" font-size="17" font-weight="bold" text-anchor="middle" fill="#ffffff">B</text>
+  <text x="520" y="90" font-size="17" fill="#111827">A: #10 → Ø 0.196"</text>
+  <text x="520" y="112" font-size="15" fill="#4b5563">(#9)</text>
+  <text x="520" y="185" font-size="17" fill="#111827">B: #10-32 →</text>
+  <text x="520" y="207" font-size="17" fill="#111827">#21 = 0.159"</text>
+  <text x="340" y="290" font-size="15" text-anchor="middle" fill="#4b5563">#10-32</text>
+</svg>

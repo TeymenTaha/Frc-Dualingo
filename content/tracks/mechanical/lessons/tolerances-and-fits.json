@@ -1,0 +1,416 @@
+{
+  "slug": "tolerances-and-fits",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Engineering_tolerance",
+      "title": "Engineering tolerance – Wikipedia (general reference)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Engineering_fit",
+      "title": "Engineering fit – Wikipedia (general reference)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/motion/bearings-bearing-blocks",
+      "title": "Bearings and Bearing Blocks – REV ION Build System documentation",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.frcdesign.org/design-handbook/power-transmission/motion-components/",
+      "title": "Motion Components – FRCDesign.org Design Handbook (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.frcdesign.org/design-handbook/structure/design-for-3d-printing/",
+      "title": "Design for 3D Printing – FRCDesign.org Design Handbook (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://web.mae.ufl.edu/designlab/Lab%20Resources/ReamingTips.pdf",
+      "title": "Reamers – Technical Section, Taylor & Jones (hosted by UF MAE Design Lab)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/hardware-and-tools/machines-and-tools",
+      "title": "Machines and Tools – WCP FRC Build System documentation",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wcproducts.com/welcome/shop-accessories/omio-cnc-router-x8-usb/misc/faq-and-trouble-shooting",
+      "title": "OMIO CNC Router X8: FAQ and Troubleshooting – WCP documentation",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "No part comes out exactly the size in CAD. A **[[concept:tolerance|tolerance]]** is the permitted limit of variation in a dimension. A drawing that says **1.125\" ± 0.003\"** accepts any size from 1.122\" to 1.128\"; the total range is 0.006\".\n\nWhen two parts go together, the relationship between their sizes is called a **fit**. Engineering references group fits into three kinds:\n\n1. **Clearance fit**: the hole is larger than the shaft or bearing, so the parts slide or turn.\n2. **Transition fit**: the sizes are so close that, depending on where each part lands in its tolerance, the result is a tiny gap or a tiny interference.\n3. **Interference fit** (also called a **[[concept:press-fit|press fit]]**): the inner part is larger than the hole, so it must be forced in, and friction holds it.",
+        "tr": "Hiçbir parça CAD'deki ölçüsünde birebir çıkmaz. **[[concept:tolerance|Tolerans]]**, bir ölçüde izin verilen değişimin sınırıdır. **1,125\" ± 0,003\"** yazan bir çizim, 1,122\" ile 1,128\" arasındaki her ölçüyü kabul eder; toplam aralık 0,006\"tir.\n\nİki parça birleştiğinde ölçüleri arasındaki ilişkiye **geçme (fit)** denir. Mühendislik kaynakları geçmeleri üç türe ayırır:\n\n1. **Boşluklu geçme**: Delik, milden ya da rulmandan büyüktür; parçalar kayar ya da döner.\n2. **Ara geçme**: Ölçüler o kadar yakındır ki her parçanın toleransının neresine düştüğüne göre sonuç ya çok küçük bir boşluk ya da çok küçük bir sıkılık olur.\n3. **Sıkı geçme** (**[[concept:press-fit|pres geçme]]** de denir): İçteki parça delikten büyüktür; zorla takılması gerekir ve onu sürtünme tutar."
+      },
+      "image": {
+        "file": "tolerances-and-fits-fit-types.svg",
+        "alt": {
+          "en": "Three plates, each with a hole (blue outline) and a bearing (grey disc) of 1.125 inch outside diameter. In 1 the hole is 1.130 inch, so there is a visible gap around the bearing: a clearance fit. In 2 the hole is 1.124 to 1.126 inch, so hole and bearing are almost the same size: a transition fit. In 3 the hole is 1.122 inch, smaller than the bearing, so the bearing overlaps the hole edge: an interference or press fit.",
+          "tr": "Her birinde bir delik (mavi çizgi) ve 1,125 inç dış çaplı bir rulman (gri disk) olan üç plaka. 1'de delik 1,130 inçtir; rulmanın çevresinde görünür bir boşluk vardır: boşluklu geçme. 2'de delik 1,124 ile 1,126 inç arasındadır; delik ve rulman neredeyse aynı ölçüdedir: ara geçme. 3'te delik 1,122 inçtir, rulmandan küçüktür; rulman delik kenarıyla çakışır: sıkı (pres) geçme."
+        },
+        "caption": {
+          "en": "○ hole size, ● bearing outside diameter. 1: clearance. 2: transition. 3: interference (press).",
+          "tr": "○ delik ölçüsü, ● rulman dış çapı. 1: boşluklu. 2: ara. 3: sıkı (pres) geçme."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "max-size",
+        "type": "numeric",
+        "prompt": {
+          "en": "A bearing hole is drawn as 1.125\" ± 0.003\". What is the largest hole size that is still within tolerance?",
+          "tr": "Bir rulman deliği çizimde 1,125\" ± 0,003\" olarak verilmiş. Hâlâ tolerans içinde kalan en büyük delik ölçüsü nedir?"
+        },
+        "hint": {
+          "en": "Add the tolerance to the nominal size.",
+          "tr": "Toleransı nominal ölçüye ekle."
+        },
+        "explanation": {
+          "en": "1.125\" + 0.003\" = 1.128\". The smallest acceptable size is 1.125\" − 0.003\" = 1.122\".",
+          "tr": "1,125\" + 0,003\" = 1,128\". Kabul edilen en küçük ölçü ise 1,125\" − 0,003\" = 1,122\"tir."
+        },
+        "answer": 1.128,
+        "tolerance": 0.0002,
+        "unit": {
+          "en": "in",
+          "tr": "in"
+        },
+        "commonMistakes": [
+          {
+            "value": 1.122,
+            "feedback": {
+              "en": "That is the smallest acceptable size. The question asks for the largest.",
+              "tr": "Bu, kabul edilen en küçük ölçü. Soru en büyüğünü soruyor."
+            }
+          },
+          {
+            "value": 0.006,
+            "feedback": {
+              "en": "That is the total tolerance range, not a hole size.",
+              "tr": "Bu toplam tolerans aralığı, bir delik ölçüsü değil."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "fit-types",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each fit to what happens when you assemble it.",
+          "tr": "Her geçmeyi, birleştirince olanla eşleştir."
+        },
+        "explanation": {
+          "en": "Clearance: the hole is bigger, so parts slide or turn. Transition: sizes overlap, so you get a tiny gap or a tiny interference. Interference (press): the inner part is bigger, so it is forced in and held by friction.",
+          "tr": "Boşluklu: Delik büyüktür, parçalar kayar ya da döner. Ara: Ölçüler çakışır, çok küçük bir boşluk ya da sıkılık olur. Sıkı (pres): İçteki parça büyüktür; zorla takılır ve sürtünmeyle tutulur."
+        },
+        "pairs": [
+          {
+            "id": "clearance",
+            "left": {
+              "en": "Clearance fit",
+              "tr": "Boşluklu geçme"
+            },
+            "right": {
+              "en": "Slides in by hand and can turn",
+              "tr": "Elle kayarak girer ve dönebilir"
+            }
+          },
+          {
+            "id": "transition",
+            "left": {
+              "en": "Transition fit",
+              "tr": "Ara geçme"
+            },
+            "right": {
+              "en": "May end up a tiny gap or a tiny interference",
+              "tr": "Sonuç çok küçük bir boşluk ya da sıkılık olabilir"
+            }
+          },
+          {
+            "id": "interference",
+            "left": {
+              "en": "Interference (press) fit",
+              "tr": "Sıkı (pres) geçme"
+            },
+            "right": {
+              "en": "Must be forced in; friction holds it",
+              "tr": "Zorla takılır; sürtünme tutar"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Bearings in plates**\n\nREV's 1/2\" hex flanged [[concept:bearing|bearing]] has a **1.125\" (28.58 mm)** outside diameter; REV notes that its flange lets it be installed in a hole with no other means of retention, because the flange stops it from pushing through. FRCDesign says most bearings, such as flanged and needle bearings, can be press fit into metal parts.\n\nHow tight a hole ends up depends on your machine, cutter and material, so the reliable method is: cut a **test hole**, measure it with the inside jaws of a [[concept:caliper|caliper]], try the bearing, and adjust the CAD or CAM size until the fit is right. Then use that size for the real plate.\n\nIn **[[concept:polycarbonate|polycarbonate]]**, FRCDesign says bearings should be retained with bolted \"hats\", because the plate flexes and bearings may pop out.",
+        "tr": "**Plakalardaki rulmanlar**\n\nREV'in 1/2\" hex flanşlı [[concept:bearing|rulmanının]] dış çapı **1,125\" (28,58 mm)**'dir. REV, flanşın rulmanı başka bir tutucuya gerek kalmadan bir deliğe takmaya izin verdiğini belirtir; çünkü flanş rulmanın içeri geçip çıkmasını engeller. FRCDesign, flanşlı ve iğneli rulmanlar gibi çoğu rulmanın metal parçalara pres geçme ile takılabileceğini söyler.\n\nBir deliğin ne kadar sıkı çıkacağı makineye, kesiciye ve malzemeye bağlıdır. Bu yüzden güvenilir yöntem şudur: Bir **deneme deliği** kes, onu [[concept:caliper|kumpasın]] iç çeneleriyle ölç, rulmanı dene ve geçme doğru olana kadar CAD ya da CAM ölçüsünü ayarla. Sonra gerçek plaka için o ölçüyü kullan.\n\nFRCDesign, **[[concept:polycarbonate|polikarbonatta]]** rulmanların cıvatalı \"şapkalarla\" tutulması gerektiğini söyler; çünkü plaka esner ve rulmanlar yerinden fırlayabilir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "interference-amount",
+        "type": "numeric",
+        "prompt": {
+          "en": "A test hole measures 1.123\" with the caliper's inside jaws. The bearing's outside diameter is 1.125\". How much interference is there (bearing minus hole)?",
+          "tr": "Bir deneme deliği kumpasın iç çeneleriyle 1,123\" ölçülüyor. Rulmanın dış çapı 1,125\". Ne kadar sıkılık (rulman eksi delik) var?"
+        },
+        "explanation": {
+          "en": "1.125\" − 1.123\" = 0.002\". The bearing is 0.002\" bigger than the hole, so this is an interference fit: it must be pressed in.",
+          "tr": "1,125\" − 1,123\" = 0,002\". Rulman delikten 0,002\" büyük; bu bir sıkı geçmedir: Rulmanın preslenerek takılması gerekir."
+        },
+        "answer": 0.002,
+        "tolerance": 0.0002,
+        "unit": {
+          "en": "in",
+          "tr": "in"
+        },
+        "commonMistakes": [
+          {
+            "value": -0.002,
+            "feedback": {
+              "en": "The sign is flipped: subtract the hole from the bearing, as the question asks.",
+              "tr": "İşaret ters: Sorunun istediği gibi rulmandan deliği çıkar."
+            }
+          },
+          {
+            "value": 2.248,
+            "feedback": {
+              "en": "You added the two sizes. Interference is their difference.",
+              "tr": "İki ölçüyü topladın. Sıkılık, ikisi arasındaki farktır."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "bearing-falls-out",
+        "type": "scenario",
+        "prompt": {
+          "en": "After a few matches, a flanged bearing keeps falling out of an aluminum gearbox plate whenever the shaft is removed.",
+          "tr": "Birkaç maçtan sonra flanşlı bir rulman, mil her çıkarıldığında alüminyum şanzıman plakasından düşüyor."
+        },
+        "explanation": {
+          "en": "Find the cause before fixing it: measure the hole against the bearing. An oversize hole can be fixed by retaining the bearing (REV sells a bearing retaining plate for this) or by re-cutting the plate at a size found with a test hole. Deforming the hole edge does not give a reliable fit.",
+          "tr": "Düzeltmeden önce nedeni bul: Deliği rulmanla karşılaştırarak ölç. Büyük kalmış bir delik, rulmanı bir tutucuyla sabitleyerek (REV bunun için bir rulman tutucu plaka satar) ya da plakayı deneme deliğiyle bulunan ölçüde yeniden keserek düzeltilebilir. Delik kenarını ezip şekil vermek güvenilir bir geçme sağlamaz."
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "What do you do first?",
+              "tr": "İlk ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "measure",
+                "text": {
+                  "en": "Measure the hole and the bearing with a zeroed caliper",
+                  "tr": "Deliği ve rulmanı sıfırlanmış bir kumpasla ölçerim"
+                },
+                "next": "measured"
+              },
+              {
+                "id": "punch",
+                "text": {
+                  "en": "Dent the hole edge with a center punch so it grips",
+                  "tr": "Tutsun diye delik kenarını nokta zımbasıyla ezerim"
+                },
+                "next": "punch-end"
+              }
+            ]
+          },
+          {
+            "id": "measured",
+            "text": {
+              "en": "The hole measures 1.131\"; the bearing is 1.125\". The next event is in two days. What do you do?",
+              "tr": "Delik 1,131\", rulman 1,125\" ölçülüyor. Bir sonraki etkinlik iki gün sonra. Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "retain",
+                "text": {
+                  "en": "Add a bolted bearing retainer now, and re-cut the plate later at a size proven with a test hole",
+                  "tr": "Şimdi cıvatalı bir rulman tutucu eklerim, plakayı sonra deneme deliğiyle doğrulanmış ölçüde yeniden keserim"
+                },
+                "next": "good-end"
+              },
+              {
+                "id": "tape",
+                "text": {
+                  "en": "Wrap tape around the bearing to make it thicker",
+                  "tr": "Kalınlaşsın diye rulmanın çevresine bant sararım"
+                },
+                "next": "tape-end"
+              }
+            ]
+          },
+          {
+            "id": "punch-end",
+            "outcome": "failure",
+            "text": {
+              "en": "The dents hold the bearing only at a few points and push it off-centre. You also still do not know how far off the hole was.",
+              "tr": "Ezikler rulmanı yalnızca birkaç noktadan tutuyor ve onu merkezden kaydırıyor. Ayrıca deliğin ne kadar büyük olduğunu hâlâ bilmiyorsun."
+            }
+          },
+          {
+            "id": "tape-end",
+            "outcome": "failure",
+            "text": {
+              "en": "Tape compresses and wears under load, so the bearing loosens again and the shaft no longer runs true. A loose bearing needs mechanical retention or a correctly sized hole.",
+              "tr": "Bant yük altında ezilir ve aşınır; rulman yine gevşer ve mil artık düzgün dönmez. Gevşek bir rulman mekanik bir tutucuya ya da doğru ölçüde bir deliğe ihtiyaç duyar."
+            }
+          },
+          {
+            "id": "good-end",
+            "outcome": "success",
+            "text": {
+              "en": "The hole is 0.006\" oversize: a clearance fit. The retainer holds the bearing for the event, and the new plate, cut at the test-hole size, gives the press fit you wanted.",
+              "tr": "Delik 0,006\" büyük: boşluklu geçme. Tutucu etkinlik boyunca rulmanı yerinde tutuyor; deneme deliği ölçüsünde kesilen yeni plaka da istediğin pres geçmeyi veriyor."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Why holes come out the wrong size**\n\n- **Drilling**: a drilled hole is \"close enough\", not exact. Reamer makers describe a reamer as a tool that finishes a pre-drilled hole to a high degree of accuracy, which is why WCP sells reamers in bearing sizes such as 1.124\".\n- **3D printing**: FRCDesign says holes designed to the exact CAD size often print smaller as the plastic expands and cools. It suggests a starting allowance of about 0.004\"–0.020\" (0.1–0.5 mm), depending on whether you want an interference, close or clearance fit.\n- **CNC router**: WCP's troubleshooting guide notes that if holes come out oblong instead of round, the coupler on that axis may be slipping.\n\nIn every case the answer is the same: measure the real part, not the CAD model.",
+        "tr": "**Delikler neden yanlış ölçüde çıkar?**\n\n- **Delme**: Matkapla açılmış bir delik \"yeterince yakındır\", tam değildir. Rayba üreticileri raybayı, önceden delinmiş bir deliği yüksek hassasiyetle bitiren bir takım olarak tanımlar; WCP'nin 1,124\" gibi rulman ölçülerinde rayba satmasının nedeni budur.\n- **3D baskı**: FRCDesign, tam CAD ölçüsünde tasarlanan deliklerin plastik genleşip soğuduğu için çoğu zaman daha küçük basıldığını söyler. Sıkı, yakın ya da boşluklu geçme isteyip istemediğine göre başlangıç payı olarak yaklaşık 0,004\"–0,020\" (0,1–0,5 mm) önerir.\n- **CNC router**: WCP'nin sorun giderme rehberi, delikler yuvarlak yerine oval çıkıyorsa o eksendeki kaplinin kayıyor olabileceğini belirtir.\n\nHer durumda çözüm aynıdır: CAD modelini değil, gerçek parçayı ölç."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "printed-hole",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "You print a spacer with a hole drawn at exactly the shaft's size, and it will not go on the shaft. What does FRCDesign say is the usual reason?",
+          "tr": "Deliği tam mil ölçüsünde çizilmiş bir ara parça basıyorsun ve mile geçmiyor. FRCDesign'a göre olağan neden nedir?"
+        },
+        "explanation": {
+          "en": "Holes designed to exact CAD dimensions often print smaller as the material expands and cools. Add an allowance in CAD (FRCDesign suggests starting around 0.004\"–0.020\" depending on the fit) and test.",
+          "tr": "Tam CAD ölçüsünde tasarlanan delikler, malzeme genleşip soğuduğu için çoğu zaman daha küçük basılır. CAD'de bir pay ekle (FRCDesign geçmeye göre yaklaşık 0,004\"–0,020\" ile başlamayı önerir) ve dene."
+        },
+        "options": [
+          {
+            "id": "undersize",
+            "text": {
+              "en": "Printed holes often come out smaller than drawn",
+              "tr": "Basılan delikler çoğu zaman çizildiğinden küçük çıkar"
+            }
+          },
+          {
+            "id": "shaft",
+            "text": {
+              "en": "The shaft must be bent",
+              "tr": "Mil eğri olmalı"
+            },
+            "feedback": {
+              "en": "Possible, but the usual cause with an exact-size printed hole is the hole printing undersize.",
+              "tr": "Mümkün, ama tam ölçüde basılan bir delikte olağan neden deliğin küçük basılmasıdır."
+            }
+          },
+          {
+            "id": "infill",
+            "text": {
+              "en": "The infill was too low",
+              "tr": "Doluluk çok düşüktü"
+            },
+            "feedback": {
+              "en": "Infill changes strength and weight, not the hole size.",
+              "tr": "Doluluk dayanımı ve ağırlığı değiştirir, delik ölçüsünü değil."
+            }
+          }
+        ],
+        "correct": [
+          "undersize"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "drill-exact",
+        "type": "true-false",
+        "prompt": {
+          "en": "A hole drilled with a 1.125\" drill can be trusted to be exactly 1.125\", so a 1.125\" bearing will always fit it the same way.",
+          "tr": "1,125\" matkapla açılmış bir deliğin tam 1,125\" olduğuna güvenilebilir; bu yüzden 1,125\" bir rulman ona her zaman aynı şekilde oturur."
+        },
+        "explanation": {
+          "en": "False. Drilling only gets close; that is why reamers exist to finish holes accurately. Measure the hole, and for a bearing fit, check it with the actual bearing.",
+          "tr": "Yanlış. Delme yalnızca yaklaşık sonuç verir; delikleri hassas biçimde bitirmek için raybaların var olmasının nedeni budur. Deliği ölç ve rulman geçmesi için gerçek rulmanla dene."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "oblong-holes",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Round holes cut on the router are coming out oblong, always stretched in the same direction. According to WCP's troubleshooting guide, what should you check?",
+          "tr": "Router'da kesilen yuvarlak delikler hep aynı yönde uzamış, oval çıkıyor. WCP'nin sorun giderme rehberine göre neyi kontrol etmelisin?"
+        },
+        "explanation": {
+          "en": "When one direction is off, WCP points to the coupler on that axis slipping and says to tighten the screw that clamps onto the shaft and try again.",
+          "tr": "Bir yön hatalıysa WCP o eksendeki kaplinin kaydığını belirtir ve mile sıkışan vidanın sıkılıp yeniden denenmesini söyler."
+        },
+        "options": [
+          {
+            "id": "coupler",
+            "text": {
+              "en": "The coupler on the axis in that direction",
+              "tr": "O yöndeki eksenin kaplini"
+            }
+          },
+          {
+            "id": "tabs",
+            "text": {
+              "en": "The number of tabs",
+              "tr": "Köprü sayısı"
+            },
+            "feedback": {
+              "en": "Tabs hold the part; they do not change the shape of holes.",
+              "tr": "Köprüler parçayı tutar; deliklerin şeklini değiştirmez."
+            }
+          },
+          {
+            "id": "spoil",
+            "text": {
+              "en": "The thickness of the spoilboard",
+              "tr": "Kurban tablanın kalınlığı"
+            },
+            "feedback": {
+              "en": "The spoilboard is under the sheet; it would not stretch holes in one direction.",
+              "tr": "Kurban tabla levhanın altındadır; delikleri tek yönde uzatmaz."
+            }
+          }
+        ],
+        "correct": [
+          "coupler"
+        ]
+      }
+    }
+  ]
+}

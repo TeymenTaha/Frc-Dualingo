@@ -69,6 +69,31 @@ Tick an item (or fix the lesson) once checked; add new items when content is wri
       hotspot are derived from WPILib's "X from the top" rule; check against a real wheel set.
 - [ ] `swerve-basics`: "absolute encoder because the angle must be known at power-on" is reasoned; SDS and
       AndyMark pages could not be reached, so no specs are cited from them.
+- [ ] `choosing-motors`: R501 (allowed motors in any quantity) and R502 (at most 4 propulsion motors) are
+      2026 TU22; FOC figures from WCP tables (whether FOC needs a Phoenix Pro licence is not stated); the
+      "NEO 550 with about a 20 A limit" advice comes from REV's locked-rotor test, not a REV recommendation.
+- [ ] `motor-curves`: the straight-line torque/current model is an approximation for brushless motors; the
+      NEO's published 406 W is above the ideal ~386 W. `planetary-gearboxes`: VersaPlanetary is not covered
+      (WCP pages unreachable); REV's MAXPlanetary page lists 3 or 5 cartridges in different places.
+- [ ] `mechanism-loads`, `stalls-and-heat`: safety factor 4 and "continuous torque 1/3–1/2 of stall" are rules
+      of thumb; current-limited torque ≈ stall torque × I / I_stall is a simplification; "brake mode cannot
+      hold an arm at zero speed" is general motor physics.
+- [ ] `intakes`, `flywheels`: R105/R106 extension rules are 2026; "a ball between wheel and fixed hood leaves at
+      half the surface speed" is the ideal no-slip model. `climbers`: 2026 rung data and the reading of R204 as
+      "a climber needs a manual pawl release".
+- [ ] `elevators`: a cascade drive pulls about n × the carriage load (energy argument, no friction); bring-up
+      order is general practice. `arms`: brake mode "is not a lock" is inferred.
+- [ ] `sketches-and-constraints`, `assemblies-and-mates`: Onshape colour meanings and mate DOF counts from
+      Onshape Help (UI may change); "dragging does not stop at collisions" comes from forum posts. Prototype
+      numbers and the weight budget subsystem weights are illustrative; 115 lb (R103) is 2026.
+- [ ] `holes-and-threads`: tap/clearance drills (#10-32: #21 tap, #9/#7 clearance; 1/4-20: #7 tap, F/H
+      clearance; #8-32: #29) from the LittleMachineShop and UF charts (75 % thread in aluminum). Taper vs
+      bottoming tap and broken-tap advice is general knowledge.
+- [ ] `cutting-and-drilling`: "larger drills run slower", "the drill grabs at breakthrough", chop-saw blade
+      advice and burr effects are general shop knowledge with weak sources. `cnc-and-3d-printing`: OMIO X8
+      specs are vendor claims. `assembly-and-maintenance`: whether Loctite 243 has cured enough for the next
+      match after a 20-minute pit repair is a mentor's call. `shop-safety`: event rules from the FIRST Safety
+      Manual (Rev. Sep 2026); no Turkish legal claims.
 - [ ] `drive-speed`: the 5:1 MAXSwerve ratio is an assumed exercise value; "real speed is lower than free
       speed" is general engineering. `frame-and-bumpers`: battery 13 lb and low mounting from FRCDesign;
       tipping explanations from University of Florida course notes.

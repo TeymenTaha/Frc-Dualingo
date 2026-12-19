@@ -1,0 +1,108 @@
+{
+  "slug": "manufacturing",
+  "title": {
+    "en": "Manufacturing",
+    "tr": "İmalat"
+  },
+  "description": {
+    "en": "Work safely in the shop, cut, drill and tap parts, use CNC routers and 3D printers, hit your tolerances and keep the robot in shape.",
+    "tr": "Atölyede güvenle çalış; parça kes, del ve kılavuz çek; CNC router ve 3D yazıcı kullan; toleranslarını tuttur ve robotu formda tut."
+  },
+  "requires": [
+    "mechanical-fundamentals"
+  ],
+  "stages": [
+    {
+      "slug": "shop-basics",
+      "title": {
+        "en": "Shop Basics",
+        "tr": "Atölye Temelleri"
+      },
+      "description": {
+        "en": "Safety, cutting, drilling and threads.",
+        "tr": "Güvenlik, kesme, delme ve dişler."
+      },
+      "lessons": [
+        {
+          "slug": "shop-safety",
+          "title": {
+            "en": "Shop Safety",
+            "tr": "Atölye Güvenliği"
+          },
+          "description": {
+            "en": "PPE, machine rules and FIRST safety expectations.",
+            "tr": "KKD, makine kuralları ve FIRST güvenlik beklentileri."
+          }
+        },
+        {
+          "slug": "cutting-and-drilling",
+          "title": {
+            "en": "Cutting and Drilling",
+            "tr": "Kesme ve Delme"
+          },
+          "description": {
+            "en": "Saws, the drill press and deburring.",
+            "tr": "Testereler, sütunlu matkap ve çapak alma."
+          }
+        },
+        {
+          "slug": "holes-and-threads",
+          "title": {
+            "en": "Holes and Threads",
+            "tr": "Delikler ve Dişler"
+          },
+          "description": {
+            "en": "Clearance holes, tap drills, tapping and inserts.",
+            "tr": "Geçiş delikleri, kılavuz matkapları, kılavuz çekme ve insertler."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "production",
+      "title": {
+        "en": "Production",
+        "tr": "Üretim"
+      },
+      "description": {
+        "en": "Machines, fits and keeping the robot running.",
+        "tr": "Makineler, geçmeler ve robotu çalışır tutmak."
+      },
+      "lessons": [
+        {
+          "slug": "cnc-and-3d-printing",
+          "title": {
+            "en": "CNC and 3D Printing",
+            "tr": "CNC ve 3D Baskı"
+          },
+          "description": {
+            "en": "Router workholding, print orientation and choosing a process.",
+            "tr": "Router'da iş bağlama, baskı yönü ve yöntem seçimi."
+          }
+        },
+        {
+          "slug": "tolerances-and-fits",
+          "title": {
+            "en": "Tolerances and Fits",
+            "tr": "Toleranslar ve Geçmeler"
+          },
+          "description": {
+            "en": "Clearance and press fits, bearing holes and why holes come out wrong.",
+            "tr": "Boşluklu ve pres geçmeler, rulman delikleri ve deliklerin neden yanlış çıktığı."
+          }
+        },
+        {
+          "slug": "assembly-and-maintenance",
+          "title": {
+            "en": "Assembly and Maintenance",
+            "tr": "Montaj ve Bakım"
+          },
+          "description": {
+            "en": "Assembly order, threadlocker and the pit checklist.",
+            "tr": "Montaj sırası, diş sabitleyici ve pit kontrol listesi."
+          }
+        }
+      ]
+    }
+  ]
+}

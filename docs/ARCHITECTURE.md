@@ -159,4 +159,5 @@ Achievement(criteria JSONB), UserAchievement, Notification
 | 16 ✅ | Password reset by e-mail (D35): forgot / reset pages, SMTP settings in the Compose stack |
 | 17 ✅ | Lesson editor in the admin panel (D36): block editor, live preview, shared checks, JSON download |
 | 18 ✅ | Software track completed to the planned seven paths: Object-Oriented Programming, WPILib Essentials, Command-Based Programming, Robot Architecture (21 lessons, 34 concepts) |
+| 19 ✅ | Mechanical track: Motors and Gearboxes, Mechanisms, CAD and Design, Manufacturing (21 lessons, 33 concepts) |
 | Later | Java sandbox; editing paths and concepts in the panel |

@@ -1,0 +1,410 @@
+{
+  "slug": "holes-and-threads",
+  "sources": [
+    {
+      "url": "https://littlemachineshop.com/reference/tapdrill.php",
+      "title": "Tap & Clearance Drill Sizes – LittleMachineShop.com",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://web.mae.ufl.edu/designlab/Lab%20Assignments/EML2322L%20Tap%20Drill%20Chart.pdf",
+      "title": "Tap & Drill Chart – University of Florida MAE Design Lab (EML2322L)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.frcdesign.org/design-handbook/structure/fasteners/",
+      "title": "Fasteners – FRCDesign.org Design Handbook (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://sites.tufts.edu/bray/theshop/manual-tapstapping-station",
+      "title": "Manual Taps – Bray Lab, Tufts University",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A bolted joint uses two kinds of holes:\n\n- A **[[concept:clearance-hole|clearance hole]]** is slightly bigger than the bolt, so the bolt passes through freely. The nut or the threads below do the clamping.\n- A **tapped hole** has threads cut into the part itself, so the bolt screws straight into it. It starts as a hole drilled with a **[[concept:tap-drill|tap drill]]**, which is smaller than the bolt: the tap then cuts the threads into the material left around it.\n\nUse a tapped hole when you cannot reach the back side for a nut, for example inside a closed [[concept:box-tube|box tube]] (FRCDesign).\n\nCharts list two clearance sizes for each bolt. A **close fit** hole locates parts more precisely; a **free fit** hole is a little bigger and easier to line up.",
+        "tr": "Cıvatalı bir bağlantıda iki tür delik kullanılır:\n\n- **[[concept:clearance-hole|Geçiş deliği]]** cıvatadan biraz büyüktür; cıvata içinden serbestçe geçer. Sıkmayı somun ya da alttaki dişler yapar.\n- **Diş açılmış (kılavuz çekilmiş) delikte** dişler doğrudan parçanın kendisine açılır; cıvata doğrudan içine vidalanır. Bu delik, cıvatadan küçük olan bir **[[concept:tap-drill|kılavuz matkabıyla]]** delinerek başlar: Kılavuz, etrafta kalan malzemeye dişleri açar.\n\nSomun takmak için arka tarafa ulaşamadığın yerlerde, örneğin kapalı bir [[concept:box-tube|kutu profilin]] içinde, diş açılmış delik kullan (FRCDesign).\n\nTablolar her cıvata için iki geçiş deliği ölçüsü verir. **Sıkı geçiş (close fit)** deliği parçaları daha hassas konumlar; **serbest geçiş (free fit)** deliği biraz daha büyüktür ve hizalaması daha kolaydır."
+      },
+      "image": {
+        "file": "holes-and-threads-clearance-vs-tap.svg",
+        "alt": {
+          "en": "Cross-section of a #10-32 bolt joining two parts. In the top plate (A) the hole is wider than the bolt, leaving a small gap on each side: a clearance hole, 0.196 inch, drilled with a #9 drill. In the lower part (B) the bolt's threads mesh with threads cut into the part: a tapped hole started with a #21 drill, 0.159 inch.",
+          "tr": "#10-32 bir cıvatanın iki parçayı birleştirdiği kesit görünüşü. Üst plakada (A) delik cıvatadan geniştir ve her iki yanda küçük bir boşluk kalır: #9 matkapla açılmış 0,196 inçlik bir geçiş deliği. Alt parçada (B) cıvatanın dişleri parçaya açılmış dişlere geçer: #21 matkapla (0,159 inç) başlatılmış diş açılmış bir delik."
+        },
+        "caption": {
+          "en": "A: clearance hole (#9, 0.196\"). B: tapped hole (#21 tap drill, 0.159\"). Values from the LittleMachineShop and University of Florida charts.",
+          "tr": "A: geçiş deliği (#9, 0,196\"). B: diş açılmış delik (#21 kılavuz matkabı, 0,159\"). Değerler LittleMachineShop ve University of Florida tablolarından."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "which-hole",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A #10-32 bolt goes through a gusset and into a nylock nut on the other side. What hole does the gusset need?",
+          "tr": "#10-32 bir cıvata bir köşebentten geçip diğer taraftaki nylock somuna giriyor. Köşebentte nasıl bir delik olmalı?"
+        },
+        "explanation": {
+          "en": "The nut does the clamping, so the bolt only has to pass through: a clearance hole (0.196\" close fit for #10). A tapped hole is only needed when the bolt screws into the part itself.",
+          "tr": "Sıkmayı somun yapar, cıvatanın yalnızca geçmesi gerekir: geçiş deliği (#10 için sıkı geçişte 0,196\"). Diş açılmış delik yalnızca cıvata doğrudan parçanın içine vidalanacaksa gerekir."
+        },
+        "options": [
+          {
+            "id": "clearance",
+            "text": {
+              "en": "A clearance hole",
+              "tr": "Geçiş deliği"
+            }
+          },
+          {
+            "id": "tapped",
+            "text": {
+              "en": "A tapped hole",
+              "tr": "Diş açılmış delik"
+            },
+            "feedback": {
+              "en": "Threads in the gusset would fight the nut; the bolt only needs to pass through.",
+              "tr": "Köşebentteki dişler somunla çakışır; cıvatanın yalnızca geçmesi gerekir."
+            }
+          },
+          {
+            "id": "exact",
+            "text": {
+              "en": "A hole exactly 0.190\", the bolt's size",
+              "tr": "Tam 0,190\" yani cıvata ölçüsünde bir delik"
+            },
+            "feedback": {
+              "en": "A hole the same size as the bolt leaves no room; holes never line up perfectly.",
+              "tr": "Cıvatayla aynı ölçüdeki delikte hiç pay kalmaz; delikler hiçbir zaman mükemmel hizalanmaz."
+            }
+          }
+        ],
+        "correct": [
+          "clearance"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Chart values for common FRC bolts**\n\nThe drill sizes below come from the LittleMachineShop tap and clearance chart and the University of Florida chart (75% thread for aluminum); FRCDesign gives the same close-fit diameters.\n\n- **#10-32**: tap drill **#21 (0.159\")**; clearance close fit **#9 (0.196\")**, free fit **#7 (0.201\")**\n- **1/4\"-20**: tap drill **#7 (0.201\")**; clearance close fit **F (0.257\")**, free fit **H (0.266\")**\n\nDrills come in fractional, number (#) and letter sizes, so always read the decimal value. Notice that **#7 appears twice**: it is the tap drill for 1/4\"-20 and the free-fit clearance drill for #10. Mixing up the rows is a classic mistake.",
+        "tr": "**Yaygın FRC cıvataları için tablo değerleri**\n\nAşağıdaki matkap ölçüleri LittleMachineShop kılavuz ve geçiş deliği tablosundan ve University of Florida tablosundan (alüminyum için %75 diş) alınmıştır; FRCDesign de aynı sıkı geçiş çaplarını verir.\n\n- **#10-32**: kılavuz matkabı **#21 (0,159\")**; geçiş deliği sıkı **#9 (0,196\")**, serbest **#7 (0,201\")**\n- **1/4\"-20**: kılavuz matkabı **#7 (0,201\")**; geçiş deliği sıkı **F (0,257\")**, serbest **H (0,266\")**\n\nMatkaplar kesirli, numaralı (#) ve harfli ölçülerde gelir; bu yüzden her zaman ondalık değeri oku. **#7'nin iki kez geçtiğine** dikkat et: 1/4\"-20 için kılavuz matkabı, #10 için ise serbest geçiş matkabıdır. Satırları karıştırmak klasik bir hatadır."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "drill-chart",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each hole to its drill from the chart.",
+          "tr": "Her deliği tablodaki matkabıyla eşleştir."
+        },
+        "explanation": {
+          "en": "Tap drills are smaller than the bolt so threads can be cut: #21 (0.159\") for #10-32 and #7 (0.201\") for 1/4\"-20. Close-fit clearance drills are a little bigger than the bolt: #9 (0.196\") for #10 and F (0.257\") for 1/4\".",
+          "tr": "Kılavuz matkapları dişlerin açılabilmesi için cıvatadan küçüktür: #10-32 için #21 (0,159\"), 1/4\"-20 için #7 (0,201\"). Sıkı geçiş matkapları cıvatadan biraz büyüktür: #10 için #9 (0,196\"), 1/4\" için F (0,257\")."
+        },
+        "pairs": [
+          {
+            "id": "ten-tap",
+            "left": {
+              "en": "#10-32 tapped hole",
+              "tr": "#10-32 diş açılacak delik"
+            },
+            "right": {
+              "en": "#21 (0.159\")",
+              "tr": "#21 (0,159\")"
+            }
+          },
+          {
+            "id": "ten-close",
+            "left": {
+              "en": "#10 close-fit clearance hole",
+              "tr": "#10 sıkı geçiş deliği"
+            },
+            "right": {
+              "en": "#9 (0.196\")",
+              "tr": "#9 (0,196\")"
+            }
+          },
+          {
+            "id": "quarter-tap",
+            "left": {
+              "en": "1/4\"-20 tapped hole",
+              "tr": "1/4\"-20 diş açılacak delik"
+            },
+            "right": {
+              "en": "#7 (0.201\")",
+              "tr": "#7 (0,201\")"
+            }
+          },
+          {
+            "id": "quarter-close",
+            "left": {
+              "en": "1/4\" close-fit clearance hole",
+              "tr": "1/4\" sıkı geçiş deliği"
+            },
+            "right": {
+              "en": "F (0.257\")",
+              "tr": "F (0,257\")"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "seven-trap",
+        "type": "true-false",
+        "prompt": {
+          "en": "A teammate drilled a hole with a #7 drill and now wants to tap it for a #10-32 bolt. This will give good threads.",
+          "tr": "Bir takım arkadaşın #7 matkapla delik açtı ve şimdi #10-32 cıvata için kılavuz çekmek istiyor. Bu iyi dişler verir."
+        },
+        "explanation": {
+          "en": "False. #7 (0.201\") is bigger than a #10 bolt (0.190\" major diameter), so there is no material left for threads; it is the free-fit clearance size for #10. The #10-32 tap drill is #21 (0.159\"). #7 is the tap drill for 1/4\"-20.",
+          "tr": "Yanlış. #7 (0,201\"), #10 cıvatadan (0,190\" dış çap) büyüktür; dişler için malzeme kalmaz. Bu ölçü #10 için serbest geçiş deliğidir. #10-32 kılavuz matkabı #21'dir (0,159\"). #7 ise 1/4\"-20'nin kılavuz matkabıdır."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Tapping by hand**\n\n- Clamp the part and hold the tap in a **tap wrench**.\n- Start the tap **straight**: look at it from different sides to check it is square to the hole (Tufts shop guide). A crooked start ruins the threads.\n- Use plenty of **cutting oil**.\n- Turn in steadily; when you feel a lot of resistance, **turn backwards** to avoid breaking the tap. A broken tap stuck in a hole is very hard to remove.\n- A **taper tap** is used for through holes. A **blind hole** (one that does not go all the way through) needs a taper tap and then a **bottoming tap** to cut threads near the bottom.\n\n**How many threads hold?** FRCDesign suggests about **5 threads of engagement** for a solid tapped hole, calculated as material thickness × TPI ([[concept:thread-size|threads per inch]]). It calls this a target, not a hard minimum. Thin walls give few threads and soft materials strip, so use a thread insert instead:\n\n- **Rivnut**: installed with a special tool into a drilled hole; works like a rivet but gives threads.\n- **PEM nut**: pressed into sheet metal too thin to tap.\n- **Heat-set insert**: pressed into a 3D printed part with a soldering iron for durable brass threads.",
+        "tr": "**Elle kılavuz çekmek**\n\n- Parçayı sabitle ve kılavuzu bir **kılavuz kolu** ile tut.\n- Kılavuzu **dik** başlat: Deliğe dik olup olmadığını farklı yönlerden bakarak kontrol et (Tufts atölye rehberi). Eğri bir başlangıç dişleri bozar.\n- Bol **kesme yağı** kullan.\n- Düzenli çevir; çok direnç hissettiğinde kılavuzu kırmamak için **geri çevir**. Delikte kırılan bir kılavuzu çıkarmak çok zordur.\n- Boydan boya (açık) deliklerde **konik uçlu kılavuz (taper tap)** kullanılır. **Kör delik** (sonuna kadar geçmeyen delik) için önce konik kılavuz, ardından dibe yakın dişleri açmak üzere **dip kılavuzu (bottoming tap)** gerekir.\n\n**Kaç diş taşır?** FRCDesign, dolu bir diş açılmış delik için yaklaşık **5 diş kavrama** önerir ve bunu malzeme kalınlığı × TPI ([[concept:thread-size|inç başına diş sayısı]]) olarak hesaplar. Bunu kesin bir alt sınır değil, bir hedef olarak tanımlar. İnce cidarlar az diş verir, yumuşak malzemelerde de dişler sıyrılır; bu durumlarda diş insertu kullan:\n\n- **Rivnut (perçin somun)**: Özel bir aletle delinmiş deliğe takılır; perçin gibi çalışır ama diş sağlar.\n- **PEM somun**: Kılavuz çekilemeyecek kadar ince saca preslenir.\n- **Isıyla takılan insert (heat-set)**: 3D baskı parçaya havya ile bastırılır ve dayanıklı pirinç dişler sağlar."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "thread-count",
+        "type": "numeric",
+        "prompt": {
+          "en": "You tap a #10-32 hole into the 1/8\" (0.125\") wall of a box tube. Using FRCDesign's rule (thickness × TPI), how many threads are engaged?",
+          "tr": "Bir kutu profilin 1/8\" (0,125\") cidarına #10-32 kılavuz çekiyorsun. FRCDesign'ın kuralıyla (kalınlık × TPI) kaç diş kavrar?"
+        },
+        "hint": {
+          "en": "#10-32 has 32 threads per inch.",
+          "tr": "#10-32'de inç başına 32 diş vardır."
+        },
+        "explanation": {
+          "en": "0.125\" × 32 threads/inch = 4 threads. That is a little under FRCDesign's target of about 5, which it calls a target rather than a hard minimum. For a joint that matters, consider a thicker wall, a bolt through both walls, or a rivnut.",
+          "tr": "0,125\" × 32 diş/inç = 4 diş. Bu, FRCDesign'ın yaklaşık 5 dişlik hedefinin biraz altında; FRCDesign bunu kesin bir alt sınır değil, hedef olarak tanımlar. Önemli bir bağlantıda daha kalın bir cidar, iki cidardan geçen bir cıvata ya da rivnut düşün."
+        },
+        "answer": 4,
+        "tolerance": 0.05,
+        "unit": {
+          "en": "threads",
+          "tr": "diş"
+        },
+        "commonMistakes": [
+          {
+            "value": 2.5,
+            "feedback": {
+              "en": "You used 20 TPI, which is 1/4\"-20. #10-32 has 32 threads per inch.",
+              "tr": "20 TPI kullandın; o 1/4\"-20 içindir. #10-32'de inç başına 32 diş vardır."
+            }
+          },
+          {
+            "value": 256,
+            "feedback": {
+              "en": "You divided 32 by 0.125. Multiply thickness by threads per inch instead.",
+              "tr": "32'yi 0,125'e böldün. Bunun yerine kalınlığı inç başına diş sayısıyla çarp."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "tap-sequence",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the steps for making a #10-32 tapped through hole in an aluminum plate in order.",
+          "tr": "Alüminyum bir plakaya #10-32 diş açılmış açık delik yapma adımlarını sıraya koy."
+        },
+        "explanation": {
+          "en": "Locate and drill the hole with the tap drill (#21), then start the tap square with cutting oil, back off when it resists, and finally clean out the chips and test the thread with a bolt.",
+          "tr": "Deliğin yerini belirleyip kılavuz matkabıyla (#21) del; sonra kılavuzu kesme yağıyla dik başlat, direnç hissedince geri çevir ve son olarak talaşları temizleyip dişi bir cıvatayla dene."
+        },
+        "items": [
+          {
+            "en": "Mark and center punch the hole",
+            "tr": "Deliği işaretle ve zımbala"
+          },
+          {
+            "en": "Clamp the plate and drill with a #21 drill",
+            "tr": "Plakayı sabitle ve #21 matkapla del"
+          },
+          {
+            "en": "Put the tap in a tap wrench and add cutting oil",
+            "tr": "Kılavuzu kılavuz koluna tak ve kesme yağı sür"
+          },
+          {
+            "en": "Start the tap square to the hole",
+            "tr": "Kılavuzu deliğe dik olarak başlat"
+          },
+          {
+            "en": "Turn in, backing off whenever it resists",
+            "tr": "Çevirerek ilerle, direnç olduğunda geri çevir"
+          },
+          {
+            "en": "Clean out the chips and test with a bolt",
+            "tr": "Talaşları temizle ve bir cıvatayla dene"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "blind-hole",
+        "type": "scenario",
+        "prompt": {
+          "en": "You are hand tapping a #10-32 blind hole in the end of a thick aluminum block for a sensor mount.",
+          "tr": "Bir sensör bağlantısı için kalın bir alüminyum bloğun ucuna elle #10-32 kör delik kılavuzu çekiyorsun."
+        },
+        "explanation": {
+          "en": "Tapping is slow on purpose: back the tap out when it resists, and finish a blind hole with a bottoming tap. Forcing a tap is the usual way to break one inside the part.",
+          "tr": "Kılavuz çekmek bilerek yavaş yapılır: Direnç olduğunda kılavuzu geri çevir ve kör deliği dip kılavuzuyla bitir. Kılavuzu zorlamak, onu parçanın içinde kırmanın en yaygın yoludur."
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "Halfway down, the tap suddenly becomes very hard to turn. What do you do?",
+              "tr": "Yarı yolda kılavuz birden çok zor dönmeye başlıyor. Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "force",
+                "text": {
+                  "en": "Use a longer handle and force it through",
+                  "tr": "Daha uzun bir kol kullanıp zorla geçiririm"
+                },
+                "next": "broken-end"
+              },
+              {
+                "id": "back",
+                "text": {
+                  "en": "Turn it backwards, clear the chips and add cutting oil",
+                  "tr": "Geri çevirir, talaşları temizler, kesme yağı eklerim"
+                },
+                "next": "bottom"
+              }
+            ]
+          },
+          {
+            "id": "bottom",
+            "text": {
+              "en": "The taper tap now reaches the bottom of the hole, but a bolt stops a few threads short. What next?",
+              "tr": "Konik kılavuz artık deliğin dibine ulaşıyor ama cıvata birkaç diş eksik giriyor. Sırada ne var?"
+            },
+            "choices": [
+              {
+                "id": "bottoming",
+                "text": {
+                  "en": "Finish the threads with a bottoming tap",
+                  "tr": "Dişleri dip kılavuzuyla tamamlarım"
+                },
+                "next": "good-end"
+              },
+              {
+                "id": "shorter",
+                "text": {
+                  "en": "Push the taper tap harder against the bottom",
+                  "tr": "Konik kılavuzu dibe daha sert bastırırım"
+                },
+                "next": "bottom-end"
+              }
+            ]
+          },
+          {
+            "id": "broken-end",
+            "outcome": "failure",
+            "text": {
+              "en": "The tap snaps off inside the hole. Shop guides warn to turn back when resistance builds for exactly this reason; the hardened piece left behind is very hard to remove.",
+              "tr": "Kılavuz deliğin içinde kırılıyor. Atölye rehberleri tam da bu yüzden direnç artınca geri çevirmeyi söyler; içeride kalan sertleştirilmiş parçayı çıkarmak çok zordur."
+            }
+          },
+          {
+            "id": "bottom-end",
+            "outcome": "failure",
+            "text": {
+              "en": "A taper tap's first threads are ground down, so it cannot cut full threads at the bottom of a blind hole. Pressing harder only risks breaking it.",
+              "tr": "Konik kılavuzun ilk dişleri inceltilmiştir; bu yüzden kör deliğin dibinde tam diş açamaz. Daha sert bastırmak yalnızca kırılma riskini artırır."
+            }
+          },
+          {
+            "id": "good-end",
+            "outcome": "success",
+            "text": {
+              "en": "The bottoming tap cuts full threads near the bottom, and the bolt now goes all the way in. Taper first, bottoming second is the standard sequence for blind holes.",
+              "tr": "Dip kılavuzu dibe yakın tam dişler açıyor ve cıvata artık sonuna kadar giriyor. Kör deliklerde standart sıra önce konik, sonra dip kılavuzudur."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "thin-sheet",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "You need a #10-32 thread in a 1/16\" aluminum sheet and you cannot reach the back side. What is the best choice?",
+          "tr": "1/16\" alüminyum bir sacda #10-32 dişe ihtiyacın var ve arka tarafa ulaşamıyorsun. En iyi seçim nedir?"
+        },
+        "explanation": {
+          "en": "1/16\" × 32 TPI gives only 2 threads, well short of the ~5-thread target. FRCDesign lists PEM nuts for sheet too thin to tap and rivnuts for adding threads from one side.",
+          "tr": "1/16\" × 32 TPI yalnızca 2 diş eder; ~5 dişlik hedefin çok altındadır. FRCDesign, kılavuz çekilemeyecek kadar ince saclar için PEM somunları ve tek taraftan diş eklemek için rivnutları sayar."
+        },
+        "options": [
+          {
+            "id": "insert",
+            "text": {
+              "en": "A rivnut or PEM nut",
+              "tr": "Rivnut ya da PEM somun"
+            }
+          },
+          {
+            "id": "tap",
+            "text": {
+              "en": "Tap the sheet directly with a #21 hole",
+              "tr": "Saca #21 delik açıp doğrudan kılavuz çekmek"
+            },
+            "feedback": {
+              "en": "Only about 2 threads would engage, and they would strip easily.",
+              "tr": "Yalnızca yaklaşık 2 diş kavrar ve kolayca sıyrılır."
+            }
+          },
+          {
+            "id": "heat-set",
+            "text": {
+              "en": "A heat-set insert",
+              "tr": "Isıyla takılan insert"
+            },
+            "feedback": {
+              "en": "Heat-set inserts are pressed into 3D printed plastic with a soldering iron, not into aluminum sheet.",
+              "tr": "Isıyla takılan insertler havya ile 3D baskı plastiğe bastırılır, alüminyum saca değil."
+            }
+          }
+        ],
+        "correct": [
+          "insert"
+        ]
+      }
+    }
+  ]
+}
