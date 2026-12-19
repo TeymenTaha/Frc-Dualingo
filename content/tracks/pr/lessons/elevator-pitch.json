@@ -1,0 +1,455 @@
+{
+  "slug": "elevator-pitch",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/sponsor-relations.pdf",
+      "title": "How To: Sponsor Relations (The Compass Alliance, with FIRST)",
+      "version": "Rev. 1.0, Dec. 2018",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/best-practices-for-teams.pdf",
+      "title": "Best Practices for FIRST Robotics Competition Judged Awards",
+      "version": "Rev. Feb 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/judge-manual.pdf",
+      "title": "2027 FIRST Robotics Competition Judge Manual",
+      "version": "2027 season, Version 2 (12/2/2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/fia-definitions.pdf",
+      "title": "FIRST Impact Award Definitions",
+      "version": "Rev. Aug. 2026 (2027 season)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 14 Event Rules and section 1.4 FIRST Ethos",
+      "version": "2026 season (REBUILT), manual version TU22; the 2027 manual is released at Kickoff on 9 January 2027",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Your story, short enough to say in a corridor**\n\nAt an event you meet judges, sponsors, families and students from other teams, often for a minute or less. An **[[concept:elevator-pitch|elevator pitch]]** is a short, practised introduction you can give in that time.\n\nFIRST's Fundraising Guide (Rev. July 2026) calls this \"crafting your story\": you should be able to tell the key points of your team's story in a conversation in 2–3 minutes, similar to an elevator pitch. The key points answer five questions:\n\n- What does your team do?\n- What is your mission, and what are your short- and long-term goals?\n- What makes your team unique?\n- How would a donation or sponsorship help your team?\n- How does your team affect the wider community?\n\nThe guide then asks teams to gather data that backs those points up, the same habit as collecting **[[concept:impact-evidence|impact evidence]]**.",
+        "tr": "**Bir koridorda anlatılacak kadar kısa hikâyen**\n\nBir etkinlikte hakemlerle, sponsorlarla, ailelerle ve diğer takımlardan öğrencilerle çoğu zaman bir dakika ya da daha kısa süre için karşılaşırsın. **[[concept:elevator-pitch|Asansör konuşması]]**, bu sürede yapabileceğin kısa ve önceden çalışılmış bir tanıtımdır.\n\nFIRST'in Fundraising Guide belgesi (Rev. Temmuz 2026) buna \"hikâyeni oluşturmak\" der: takımının hikâyesinin ana noktalarını bir sohbet sırasında 2–3 dakikada, bir asansör konuşmasına benzer şekilde anlatabilmelisin. Ana noktalar beş soruyu yanıtlar:\n\n- Takımın ne yapıyor?\n- Misyonun nedir, kısa ve uzun vadeli hedeflerin neler?\n- Takımını farklı kılan ne?\n- Bir bağış veya sponsorluk takımına nasıl yardımcı olur?\n- Takımın daha geniş topluluğu nasıl etkiliyor?\n\nRehber ardından takımlardan bu noktaları destekleyen verileri toplamalarını ister; bu, **[[concept:impact-evidence|etki kanıtı]]** toplama alışkanlığıyla aynıdır."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "story-points",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which list matches the key points FIRST's Fundraising Guide says your team story should answer?",
+          "tr": "Hangi liste, FIRST'in Fundraising Guide belgesinin takım hikâyenin yanıtlaması gerektiğini söylediği ana noktalarla uyuşuyor?"
+        },
+        "explanation": {
+          "en": "The guide lists: what the team does, its mission and goals, what makes it unique, how support would help, and how it affects the wider community. Robot specs and award history can appear as examples, but they are not the core of the story.",
+          "tr": "Rehber şunları listeler: takım ne yapıyor, misyonu ve hedefleri, onu farklı kılan şey, desteğin nasıl yardımcı olacağı ve daha geniş topluluğa etkisi. Robot özellikleri ve ödül geçmişi örnek olarak yer alabilir ama hikâyenin özü değildir."
+        },
+        "hint": {
+          "en": "The story is about the team, not only the robot.",
+          "tr": "Hikâye yalnızca robotla değil, takımla ilgili."
+        },
+        "options": [
+          {
+            "id": "five",
+            "text": {
+              "en": "What we do, our mission and goals, what makes us unique, how support helps, our community impact",
+              "tr": "Ne yaptığımız, misyonumuz ve hedeflerimiz, bizi farklı kılan şey, desteğin nasıl yardımcı olduğu, topluluğa etkimiz"
+            }
+          },
+          {
+            "id": "robot",
+            "text": {
+              "en": "Robot weight, motor count, drivetrain type, top speed and programming language",
+              "tr": "Robot ağırlığı, motor sayısı, yürüyüş sistemi türü, azami hız ve programlama dili"
+            },
+            "feedback": {
+              "en": "Useful for machine-award conversations, but the guide's story is about the team and its impact.",
+              "tr": "Makine ödülü sohbetleri için yararlı ama rehberdeki hikâye takım ve etkisiyle ilgili."
+            }
+          },
+          {
+            "id": "awards",
+            "text": {
+              "en": "Every award and match result since the team was founded",
+              "tr": "Takım kurulduğundan beri kazanılan her ödül ve her maç sonucu"
+            },
+            "feedback": {
+              "en": "A long list does not fit a short conversation and does not explain why your team matters.",
+              "tr": "Uzun bir liste kısa bir sohbete sığmaz ve takımının neden önemli olduğunu açıklamaz."
+            }
+          },
+          {
+            "id": "needs",
+            "text": {
+              "en": "How much money the team needs and the bank details for donations",
+              "tr": "Takımın ne kadar paraya ihtiyacı olduğu ve bağış için banka bilgileri"
+            },
+            "feedback": {
+              "en": "How support helps is one point, but a pitch is not a payment request. Details belong in a sponsor packet and follow-up.",
+              "tr": "Desteğin nasıl yardım ettiği noktalardan biridir ama tanıtım bir ödeme talebi değildir. Ayrıntılar sponsor dosyasına ve sonraki görüşmelere aittir."
+            }
+          }
+        ],
+        "correct": [
+          "five"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Building a 60-second version**\n\nThe Fundraising Guide gives the content; how to cut it to 30–60 seconds is general communication practice, not a FIRST rule. A structure many teams use:\n\n1. **Who we are**: team number, name, where you are from.\n2. **What makes us unique**: one thing, not five.\n3. **One piece of evidence**: a number or a short true story.\n4. **An invitation that fits the listener**: a clear next step, like a **[[concept:call-to-action|call to action]]** in a post.\n\nThe facts stay the same for every listener; the emphasis and the invitation change:\n\n- **Judges**: no requests; point to what they can check and let them ask questions.\n- **Sponsors**: thank them and show what their support made possible. FIRST's Sponsor Relations guide suggests inviting sponsors to your competitions and offering robot demos; detailed offers belong in your **[[concept:sponsor-packet|sponsor packet]]**.\n- **Families and visitors**: explain what FIRST is in plain words and how students can join.",
+        "tr": "**60 saniyelik bir sürüm hazırlamak**\n\nİçeriği Fundraising Guide verir; bunu 30–60 saniyeye nasıl indireceğin genel bir iletişim uygulamasıdır, FIRST kuralı değildir. Birçok takımın kullandığı yapı:\n\n1. **Biz kimiz**: takım numarası, adı, nereden olduğunuz.\n2. **Bizi farklı kılan ne**: beş değil, tek bir şey.\n3. **Bir kanıt**: bir sayı ya da kısa ve gerçek bir hikâye.\n4. **Dinleyiciye uygun bir davet**: bir gönderideki **[[concept:call-to-action|eylem çağrısı]]** gibi net bir sonraki adım.\n\nOlgular her dinleyici için aynı kalır; vurgu ve davet değişir:\n\n- **Hakemler**: talep yok; kontrol edebilecekleri şeyleri göster ve soru sormalarına fırsat bırak.\n- **Sponsorlar**: teşekkür et ve desteklerinin neyi mümkün kıldığını göster. FIRST'in Sponsor Relations rehberi sponsorları yarışmalarına davet etmeyi ve robot gösterileri önermeyi tavsiye eder; ayrıntılı teklifler **[[concept:sponsor-packet|sponsor dosyana]]** aittir.\n- **Aileler ve ziyaretçiler**: FIRST'in ne olduğunu sade bir dille anlat ve öğrencilerin nasıl katılabileceğini söyle."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pitch-order",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the parts of this 60-second pitch for a visiting family in the order of the structure above.",
+          "tr": "Ziyarete gelen bir aile için hazırlanan bu 60 saniyelik tanıtımın parçalarını yukarıdaki yapıya göre sıraya koy."
+        },
+        "explanation": {
+          "en": "Who we are first, so the listener knows who is talking; then one unique point; then evidence that makes it believable; and the invitation last, so it is the thing they remember.",
+          "tr": "Önce biz kimiz, böylece dinleyici kiminle konuştuğunu bilir; sonra bizi farklı kılan tek nokta; sonra onu inandırıcı yapan kanıt; ve en sona davet, böylece akılda kalan o olur."
+        },
+        "hint": {
+          "en": "The invitation comes last.",
+          "tr": "Davet en sona gelir."
+        },
+        "items": [
+          {
+            "en": "\"Hi, we're team 0000 from a high school in your city.\"",
+            "tr": "\"Merhaba, biz şehrinizdeki bir liseden 0000 numaralı takımız.\""
+          },
+          {
+            "en": "\"Students run every part of the team, from CAD to our sponsor meetings.\"",
+            "tr": "\"Takımın her parçasını öğrenciler yürütüyor; CAD'den sponsor toplantılarına kadar.\""
+          },
+          {
+            "en": "\"This season 15 new students joined, and 6 of them had never used a tool before.\"",
+            "tr": "\"Bu sezon 15 yeni öğrenci katıldı ve 6'sı daha önce hiç alet kullanmamıştı.\""
+          },
+          {
+            "en": "\"If your child is curious, our open day is next month. Here's the date.\"",
+            "tr": "\"Çocuğunuz merak ediyorsa açık günümüz gelecek ay. Tarihi burada.\""
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "audience-match",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each listener with the closing invitation that fits them best.",
+          "tr": "Her dinleyiciyi ona en uygun kapanış davetiyle eşleştir."
+        },
+        "explanation": {
+          "en": "Judges get an offer to see something they can check, sponsors see what their support made possible plus an invitation (as the Sponsor Relations guide suggests), families get a way to join, and a younger student gets something hands-off to watch.",
+          "tr": "Hakemlere kontrol edebilecekleri bir şeyi görme teklifi, sponsorlara desteklerinin neyi mümkün kıldığı ve bir davet (Sponsor Relations rehberinin önerdiği gibi), ailelere katılma yolu, küçük bir öğrenciye ise dokunmadan izleyebileceği bir şey sunulur."
+        },
+        "hint": {
+          "en": "What is a useful next step for each person?",
+          "tr": "Her kişi için yararlı bir sonraki adım nedir?"
+        },
+        "pairs": [
+          {
+            "id": "judge",
+            "left": {
+              "en": "A pit judge",
+              "tr": "Bir pit hakemi"
+            },
+            "right": {
+              "en": "\"Would you like to see the test log for our climber?\"",
+              "tr": "\"Tırmanma mekanizmamızın test kayıtlarını görmek ister misiniz?\""
+            }
+          },
+          {
+            "id": "sponsor",
+            "left": {
+              "en": "A sponsor's engineer",
+              "tr": "Bir sponsorun mühendisi"
+            },
+            "right": {
+              "en": "\"The parts you machined are on this arm. Can we show you a demo after our next match?\"",
+              "tr": "\"İşlediğiniz parçalar bu kolda. Bir sonraki maçımızdan sonra size gösteri yapabilir miyiz?\""
+            }
+          },
+          {
+            "id": "parent",
+            "left": {
+              "en": "A parent in the stands",
+              "tr": "Tribündeki bir veli"
+            },
+            "right": {
+              "en": "\"Here's when our next open day is, if your child wants to join.\"",
+              "tr": "\"Çocuğunuz katılmak isterse bir sonraki açık günümüz burada yazıyor.\""
+            }
+          },
+          {
+            "id": "young",
+            "left": {
+              "en": "A younger student from a FIRST LEGO League team",
+              "tr": "FIRST LEGO League takımından küçük bir öğrenci"
+            },
+            "right": {
+              "en": "\"Want to watch how the intake picks up game pieces from behind the line?\"",
+              "tr": "\"Çizginin arkasından intake'in oyun parçalarını nasıl aldığını izlemek ister misin?\""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "word-budget",
+        "type": "numeric",
+        "prompt": {
+          "en": "You time your practice runs and find you speak at about 140 words per minute. How many words fit in a 45-second pitch?",
+          "tr": "Prova sürelerini ölçüyorsun ve dakikada yaklaşık 140 kelime konuştuğunu görüyorsun. 45 saniyelik bir tanıtıma kaç kelime sığar?"
+        },
+        "explanation": {
+          "en": "45 seconds is 0.75 minutes, and 140 × 0.75 = 105 words. Writing the script to your own measured pace keeps you from rushing.",
+          "tr": "45 saniye 0,75 dakikadır ve 140 × 0,75 = 105 kelime eder. Metni kendi ölçtüğün hıza göre yazmak acele etmeni önler."
+        },
+        "hint": {
+          "en": "Convert seconds to minutes first.",
+          "tr": "Önce saniyeyi dakikaya çevir."
+        },
+        "answer": 105,
+        "tolerance": 2,
+        "unit": {
+          "en": "words",
+          "tr": "kelime"
+        },
+        "commonMistakes": [
+          {
+            "value": 6300,
+            "feedback": {
+              "en": "You multiplied by 45 seconds, but the rate is per minute. Use 45 ÷ 60 = 0.75 minutes.",
+              "tr": "45 saniye ile çarptın ama hız dakika başına. 45 ÷ 60 = 0,75 dakika kullan."
+            }
+          },
+          {
+            "value": 3.1,
+            "feedback": {
+              "en": "You divided 140 by 45. Multiply the rate by the time in minutes.",
+              "tr": "140'ı 45'e böldün. Hızı dakika cinsinden süreyle çarp."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Check the message before you say it**\n\nA pitch is said many times by many students, so a mistake spreads fast. Before the event:\n\n- **Every number must be true and checkable.** Judges may look to verify claims (2027 Judge Manual), and FIRST's Impact Award Definitions warn against embellishing numbers. Agree on the team's figures so everyone uses the same ones.\n- **Stay inside the event rules.** For example, the 2026 Event Rules forbid sales at events (E110), so a pitch cannot end with \"buy our shirts\".\n- **Use plain words for non-technical listeners.**\n- **Practise out loud** in front of teammates, family or friends, as FIRST's judging Best Practices recommends.",
+        "tr": "**Söylemeden önce mesajı kontrol et**\n\nBir tanıtım birçok öğrenci tarafından defalarca söylenir; bu yüzden bir hata hızla yayılır. Etkinlikten önce:\n\n- **Her sayı doğru ve doğrulanabilir olmalı.** Hakemler iddiaları doğrulamaya çalışabilir (2027 Judge Manual) ve FIRST'in Impact Award Definitions belgesi sayıları abartmaya karşı uyarır. Herkes aynı sayıları kullansın diye takımın verileri üzerinde anlaşın.\n- **Etkinlik kuralları içinde kal.** Örneğin 2026 Event Rules etkinliklerde satışı yasaklar (E110); bu yüzden bir tanıtım \"tişörtlerimizi satın alın\" diye bitemez.\n- **Teknik olmayan dinleyiciler için sade bir dil kullan.**\n- FIRST'in jüri ödülleri Best Practices belgesinin önerdiği gibi takım arkadaşlarının, ailenin veya arkadaşlarının önünde **yüksek sesle prova yap**."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pitch-review",
+        "type": "error-detection",
+        "prompt": {
+          "en": "A teammate wrote this pitch for visitors at your regional. Select the two lines that should be fixed before the event.",
+          "tr": "Bir takım arkadaşın regional'daki ziyaretçiler için bu tanıtımı yazdı. Etkinlikten önce düzeltilmesi gereken iki satırı seç."
+        },
+        "explanation": {
+          "en": "Line 3 makes a huge claim the team cannot document; use a real, checkable number from your records. Line 5 invites a sale, which the 2026 Event Rules (E110) forbid at events. The other lines are clear, true and fit the listener.",
+          "tr": "3. satır takımın belgeleyemeyeceği çok büyük bir iddia; kayıtlarından gerçek ve doğrulanabilir bir sayı kullan. 5. satır satışa davet ediyor; 2026 Event Rules (E110) etkinliklerde satışı yasaklar. Diğer satırlar net, doğru ve dinleyiciye uygun."
+        },
+        "hint": {
+          "en": "One line is a number nobody can check; one asks for something the rules do not allow.",
+          "tr": "Bir satır kimsenin kontrol edemeyeceği bir sayı; biri kuralların izin vermediği bir şey istiyor."
+        },
+        "code": "1. Hi! We are team 0000, from a public high school here in the city.\n2. Our students design, build and program the robot you see behind me.\n3. Our outreach has inspired over a million people across the country.\n4. This year we started a robotics club at two nearby middle schools.\n5. If you want to support us, buy a team shirt at our pit.\n6. Here is a card with our open-day date and our social media.",
+        "errorLines": [
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "family-hook",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A family with a 14-year-old stops at your pit and asks \"What is all this?\" Which opening line works best?",
+          "tr": "14 yaşında çocuğu olan bir aile pit'inde durup \"Bunların hepsi ne?\" diye soruyor. Hangi açılış cümlesi en iyi işler?"
+        },
+        "explanation": {
+          "en": "It answers their question in plain words, says who does the work (students like their child) and leads naturally to an invitation. Jargon and rankings mean little to someone new to FIRST.",
+          "tr": "Sorularını sade bir dille yanıtlıyor, işi kimin yaptığını söylüyor (çocukları gibi öğrenciler) ve doğal olarak bir davete bağlanıyor. Teknik terimler ve sıralamalar FIRST'e yeni olan biri için pek bir şey ifade etmez."
+        },
+        "hint": {
+          "en": "Who is the listener, and what do they already know?",
+          "tr": "Dinleyici kim ve zaten ne biliyor?"
+        },
+        "options": [
+          {
+            "id": "plain",
+            "text": {
+              "en": "\"We're a team of high school students. We built this robot this season, and today it plays a game against robots from other schools.\"",
+              "tr": "\"Biz lise öğrencilerinden oluşan bir takımız. Bu robotu bu sezon yaptık ve bugün diğer okulların robotlarına karşı bir oyun oynuyor.\""
+            }
+          },
+          {
+            "id": "jargon",
+            "text": {
+              "en": "\"It's a swerve-drive robot with a vision-aligned shooter running command-based Java.\"",
+              "tr": "\"Command-based Java çalıştıran, görüntü hizalamalı atıcısı olan swerve sürüşlü bir robot.\""
+            },
+            "feedback": {
+              "en": "Accurate, but full of terms a new family will not know. Save the details for technical listeners.",
+              "tr": "Doğru ama yeni bir ailenin bilmeyeceği terimlerle dolu. Ayrıntıları teknik dinleyicilere sakla."
+            }
+          },
+          {
+            "id": "ranking",
+            "text": {
+              "en": "\"We're ranked 7th right now and should make the playoffs.\"",
+              "tr": "\"Şu anda 7. sıradayız ve playoff'lara kalmamız gerekiyor.\""
+            },
+            "feedback": {
+              "en": "Rankings change and do not explain what the team is or why it matters to them.",
+              "tr": "Sıralamalar değişir ve takımın ne olduğunu ya da onlar için neden önemli olduğunu açıklamaz."
+            }
+          },
+          {
+            "id": "busy",
+            "text": {
+              "en": "\"Sorry, we're busy, but there's a website you can check.\"",
+              "tr": "\"Kusura bakmayın, meşgulüz ama bakabileceğiniz bir web sitesi var.\""
+            },
+            "feedback": {
+              "en": "Sometimes you really are busy, but then point them to the student on greeter duty instead of turning them away.",
+              "tr": "Bazen gerçekten meşgul olursun ama o zaman onları geri çevirmek yerine karşılama görevindeki öğrenciye yönlendir."
+            }
+          }
+        ],
+        "correct": [
+          "plain"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "sponsor-visit",
+        "type": "scenario",
+        "prompt": {
+          "en": "Day 2. The engineer who arranged your biggest sponsor's support arrives at the pit, unannounced, while the build team is fixing a broken intake before the next match.",
+          "tr": "2. gün. En büyük sponsorunuzun desteğini sağlayan mühendis, yapım ekibi bir sonraki maçtan önce kırık bir intake'i tamir ederken habersizce pit'e geliyor."
+        },
+        "explanation": {
+          "en": "FIRST's Sponsor Relations guide recommends inviting sponsors to competitions and showing them first hand what the team does, including robot demos. A greeter who gives a short, tailored pitch, keeps the visitor safe and arranges a proper look later serves the sponsor without risking the match.",
+          "tr": "FIRST'in Sponsor Relations rehberi sponsorları yarışmalara davet etmeyi ve takımın yaptıklarını onlara ilk elden, robot gösterileri dâhil, göstermeyi önerir. Kısa ve kişiye uygun bir tanıtım yapan, ziyaretçiyi güvende tutan ve daha sonra düzgün bir inceleme ayarlayan bir karşılayıcı maçı riske atmadan sponsora hizmet eder."
+        },
+        "hint": {
+          "en": "Can you serve both the sponsor and the repair?",
+          "tr": "Hem sponsora hem tamire hizmet edebilir misin?"
+        },
+        "start": "greet",
+        "nodes": [
+          {
+            "id": "greet",
+            "text": {
+              "en": "You are on greeter duty. What do you do first?",
+              "tr": "Karşılama görevindesin. İlk ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "welcome",
+                "text": {
+                  "en": "Welcome them, hand them safety glasses and thank them for coming",
+                  "tr": "Onu karşıla, koruyucu gözlük ver ve geldiği için teşekkür et"
+                },
+                "next": "pitch"
+              },
+              {
+                "id": "fetch-captain",
+                "text": {
+                  "en": "Pull the team captain off the repair so the sponsor gets the \"most important\" person",
+                  "tr": "Sponsor \"en önemli\" kişiyle konuşsun diye takım kaptanını tamirden çek"
+                },
+                "next": "repair-late"
+              }
+            ]
+          },
+          {
+            "id": "repair-late",
+            "text": {
+              "en": "The repair falls behind without its leader, and the robot reaches the queue late and unfinished. The sponsor sees a stressed team instead of the robot their support helped build.",
+              "tr": "Tamir, lideri olmadan geride kalıyor ve robot sıraya geç ve yarım gidiyor. Sponsor, desteğinin yapılmasına yardım ettiği robot yerine stresli bir takım görüyor."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "pitch",
+            "text": {
+              "en": "They ask how the season is going. What do you say?",
+              "tr": "Sezonun nasıl gittiğini soruyor. Ne söylersin?"
+            },
+            "choices": [
+              {
+                "id": "tailored",
+                "text": {
+                  "en": "\"The parts your shop machined are on the climber, and it has worked in every match. After this match, can we show it to you?\"",
+                  "tr": "\"Atölyenizin işlediği parçalar tırmanma mekanizmasında ve her maçta çalıştı. Bu maçtan sonra size gösterebilir miyiz?\""
+                },
+                "next": "demo"
+              },
+              {
+                "id": "list",
+                "text": {
+                  "en": "Read out the full list of this season's match scores from the scouting tablet",
+                  "tr": "Gözlem tabletinden bu sezonun bütün maç skorlarını oku"
+                },
+                "next": "bored"
+              }
+            ]
+          },
+          {
+            "id": "demo",
+            "text": {
+              "en": "The engineer watches the match from the stands and comes back for a short demo. They see exactly what their support made possible, which is what the Sponsor Relations guide means by getting sponsors invested in the team.",
+              "tr": "Mühendis maçı tribünden izliyor ve kısa bir gösteri için geri geliyor. Desteğinin neyi mümkün kıldığını tam olarak görüyor; Sponsor Relations rehberinin sponsorları takıma bağlamaktan kastettiği budur."
+            },
+            "outcome": "success"
+          },
+          {
+            "id": "bored",
+            "text": {
+              "en": "A list of scores says nothing about what the sponsor's support achieved. The engineer leaves politely without a reason to remember this visit.",
+              "tr": "Bir skor listesi sponsorun desteğinin neyi başardığı hakkında hiçbir şey söylemiyor. Mühendis bu ziyareti hatırlaması için bir neden olmadan kibarca ayrılıyor."
+            },
+            "outcome": "failure"
+          }
+        ]
+      }
+    }
+  ]
+}

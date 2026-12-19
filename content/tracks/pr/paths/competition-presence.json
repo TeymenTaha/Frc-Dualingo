@@ -1,0 +1,97 @@
+{
+  "slug": "competition-presence",
+  "title": {
+    "en": "Competition Presence",
+    "tr": "Yarışmada Takım Duruşu"
+  },
+  "description": {
+    "en": "Represent your team at events: a safe, recognisable pit, confident talks with judges and visitors, individual awards and Gracious Professionalism in practice.",
+    "tr": "Takımını etkinliklerde temsil et: güvenli ve tanınır bir pit, hakemler ve ziyaretçilerle özgüvenli konuşmalar, bireysel ödüller ve uygulamada Gracious Professionalism."
+  },
+  "requires": [
+    "media-and-documentation"
+  ],
+  "stages": [
+    {
+      "slug": "at-the-event",
+      "title": {
+        "en": "At the Event",
+        "tr": "Etkinlikte"
+      },
+      "description": {
+        "en": "Your pit, your conversations with judges and your short team pitch.",
+        "tr": "Pit alanın, hakemlerle konuşmaların ve kısa takım tanıtımın."
+      },
+      "lessons": [
+        {
+          "slug": "pit-display",
+          "title": {
+            "en": "The Pit as Your Team's Face",
+            "tr": "Takımın Yüzü: Pit Alanı"
+          },
+          "description": {
+            "en": "Layout, banners, brand consistency, a pit greeter and the pit rules.",
+            "tr": "Yerleşim, afişler, marka tutarlılığı, pit karşılayıcısı ve pit kuralları."
+          }
+        },
+        {
+          "slug": "talking-to-judges",
+          "title": {
+            "en": "Talking to Judges in the Pit",
+            "tr": "Pit'te Hakemlerle Konuşmak"
+          },
+          "description": {
+            "en": "How pit judging works and how every member can answer with evidence.",
+            "tr": "Pit değerlendirmesi nasıl işler ve her üye kanıtla nasıl yanıt verir."
+          }
+        },
+        {
+          "slug": "elevator-pitch",
+          "title": {
+            "en": "Your Team in 60 Seconds",
+            "tr": "60 Saniyede Takımın"
+          },
+          "description": {
+            "en": "A short pitch for judges, sponsors and visitors.",
+            "tr": "Hakemler, sponsorlar ve ziyaretçiler için kısa bir tanıtım."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "recognition",
+      "title": {
+        "en": "Recognition",
+        "tr": "Takdir"
+      },
+      "description": {
+        "en": "Awards for individuals, team spirit and Gracious Professionalism.",
+        "tr": "Bireysel ödüller, takım ruhu ve Gracious Professionalism."
+      },
+      "lessons": [
+        {
+          "slug": "individual-awards",
+          "title": {
+            "en": "Individual Awards",
+            "tr": "Bireysel Ödüller"
+          },
+          "description": {
+            "en": "The FIRST Leadership Award (formerly Dean's List) and the Woodie Flowers Finalist Award.",
+            "tr": "FIRST Leadership Award (eski adıyla Dean's List) ve Woodie Flowers Finalist Award."
+          }
+        },
+        {
+          "slug": "team-spirit-and-gp",
+          "title": {
+            "en": "Team Spirit and Gracious Professionalism",
+            "tr": "Takım Ruhu ve Gracious Professionalism"
+          },
+          "description": {
+            "en": "Cheering within the rules, helping other teams and the related awards.",
+            "tr": "Kurallar içinde tezahürat, diğer takımlara yardım ve ilgili ödüller."
+          }
+        }
+      ]
+    }
+  ]
+}

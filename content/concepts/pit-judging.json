@@ -1,0 +1,61 @@
+{
+  "slug": "pit-judging",
+  "track": "pr",
+  "title": {
+    "en": "Pit judging",
+    "tr": "Pit değerlendirmesi"
+  },
+  "summary": {
+    "en": "The informal interviews judges hold with students in the pits during the official competition to decide the judged (non-submitted) awards.",
+    "tr": "Hakemlerin resmî yarışma sırasında, başvuru gerektirmeyen jüri ödüllerine karar vermek için pit alanında öğrencilerle yaptığı resmî olmayan görüşmeler."
+  },
+  "detail": {
+    "en": "According to FIRST's judging documents (Rev. Feb 2026 and the 2027 Judge Manual):\n\n- Judges interview teams during the official competition, generally not on a Regional's practice day or a District's load-in night unless announced.\n- They work in groups of 2 or 3. Depending on the model the event uses, by the end of day 1 every team should have had one interview focused on team awards and one on machine awards.\n- Judges nominate teams, then come back for re-interviews on specific awards, and the Judge Advisor leads the deliberation. Judges \"spread the wealth\": a team cannot win more than one team award at an event.\n- Judges talk to the students, not the mentors, and do not touch the robot unless invited. Pit judges check what teams tell them against what Match Observer judges see on the field.\n- Judges take handouts but are not expected to read everything, and materials are usually not returned.",
+    "tr": "FIRST'in değerlendirme belgelerine göre (Rev. Şubat 2026 ve 2027 Judge Manual):\n\n- Hakemler takımlarla resmî yarışma sırasında görüşür; duyurulmadıkça genellikle Regional'ların antrenman gününde veya District'lerin yükleme (load-in) akşamında görüşme olmaz.\n- 2 veya 3 kişilik gruplar hâlinde çalışırlar. Etkinliğin kullandığı modele göre 1. günün sonunda her takımın biri takım ödüllerine, biri makine ödüllerine odaklanan iki görüşmesi olmuş olmalıdır.\n- Hakemler takımları aday gösterir, belirli ödüller için yeniden görüşmeye gelir ve tartışmayı Judge Advisor yönetir. Hakemler ödülleri \"dağıtır\": bir takım bir etkinlikte birden fazla takım ödülü kazanamaz.\n- Hakemler mentorlarla değil öğrencilerle konuşur ve davet edilmedikçe robota dokunmaz. Pit hakemleri takımların anlattıklarını sahada Match Observer hakemlerinin gördükleriyle karşılaştırır.\n- Hakemler broşürleri alır ama her şeyi okumaları beklenmez ve materyaller genellikle geri verilmez."
+  },
+  "usage": {
+    "en": "Teams make sure every student can explain both the robot and the team, keep someone in the pit (or a sign saying where the team is), keep a simple one-page summary ready, and answer honestly with specific, checkable examples.",
+    "tr": "Takımlar her öğrencinin hem robotu hem takımı anlatabilmesini sağlar, pit'te birini bırakır (ya da takımın nerede olduğunu söyleyen bir tabela koyar), sade tek sayfalık bir özet hazır tutar ve dürüstçe, somut ve doğrulanabilir örneklerle yanıt verir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Judge: \"How reliable is your autonomous routine?\" Strong answer: \"It scored in 9 of our 11 practice runs yesterday; the two misses were from a wheel slipping, so we lowered the acceleration. You can watch it in match 14.\" (Illustrative.)",
+        "tr": "Hakem: \"Otonom rutininiz ne kadar güvenilir?\" Güçlü yanıt: \"Dünkü 11 antrenman denememizin 9'unda puan aldı; iki başarısızlık tekerlek kaymasından kaynaklandı, bu yüzden ivmeyi düşürdük. 14. maçta izleyebilirsiniz.\" (Örnektir.)"
+      }
+    }
+  ],
+  "related": [
+    "judges-interview",
+    "pit-display",
+    "engineering-inspiration-award",
+    "imagery-award",
+    "gracious-professionalism"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/best-practices-for-teams.pdf",
+      "title": "Best Practices for FIRST Robotics Competition Judged Awards",
+      "version": "Rev. Feb 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/inside-look-at-judging-process.pdf",
+      "title": "An Inside Look at the Judging Process – FIRST Robotics Competition",
+      "version": "Rev. Feb 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/judge-manual.pdf",
+      "title": "2027 FIRST Robotics Competition Judge Manual",
+      "version": "2027 season, Version 2 (12/2/2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/award-workbook.pdf",
+      "title": "FIRST Robotics Competition Award Workbook",
+      "version": "Rev. Oct 2026 (2027 season)",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

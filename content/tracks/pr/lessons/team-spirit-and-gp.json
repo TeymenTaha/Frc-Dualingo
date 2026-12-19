@@ -1,0 +1,794 @@
+{
+  "slug": "team-spirit-and-gp",
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 14 Event Rules and section 1.4 FIRST Ethos",
+      "version": "2026 season (REBUILT), manual version TU22; the 2027 manual is released at Kickoff on 9 January 2027",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/community-blog/2027-game-manual-updates",
+      "title": "2027 Game Manual Updates (FIRST community blog)",
+      "version": "Published 17 Dec 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/award-workbook.pdf",
+      "title": "FIRST Robotics Competition Award Workbook",
+      "version": "Rev. Oct 2026 (2027 season)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/judge-manual.pdf",
+      "title": "2027 FIRST Robotics Competition Judge Manual",
+      "version": "2027 season, Version 2 (12/2/2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf",
+      "title": "FIRST Robotics Competition and FIRST Tech Challenge Safety Manual",
+      "version": "Rev. Sep. 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/awards",
+      "title": "Awards – FIRST Robotics Competition",
+      "version": "2027 season",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Gracious Professionalism and Coopertition**\n\nThe 2026 Game Manual (section 1.4) describes **[[concept:gracious-professionalism|Gracious Professionalism]]** as a way of doing things that encourages high-quality work, emphasises the value of others and respects individuals and the community. It is deliberately not clearly defined: it is an aspirational ideal, not a goal you reach or a way to measure someone, so you cannot say someone \"is\" or \"is not\" being Graciously Professional. In FIRST it means being strong competitors while treating each other with respect and kindness, and not leaving anyone feeling excluded or unappreciated.\n\n**Coopertition** means displaying unqualified kindness and respect in the face of fierce competition: competing always, but helping and enabling others when you can. The manual's own example is a team that loans valuable materials or expertise to a team it will later face as an opponent.",
+        "tr": "**Gracious Professionalism ve Coopertition**\n\n2026 Game Manual (bölüm 1.4) **[[concept:gracious-professionalism|Gracious Professionalism'i]]** yüksek kaliteli işi teşvik eden, başkalarının değerini vurgulayan, bireylere ve topluluğa saygı gösteren bir iş yapma biçimi olarak tanımlar. Bilerek net biçimde tanımlanmamıştır: ulaşılacak bir hedef ya da birini ölçme yöntemi değil, hep peşinden gidilen bir idealdir; bu yüzden birinin Gracious Professional \"olduğunu\" ya da \"olmadığını\" söyleyemezsin. FIRST'te bunun anlamı, güçlü rakipler olurken birbirine saygı ve nezaketle davranmak ve kimseyi dışlanmış ya da değersiz hissettirmemektir.\n\n**Coopertition**, kıyasıya rekabet karşısında koşulsuz nezaket ve saygı göstermektir: her zaman rekabet et ama elinden geldiğinde başkalarına yardım et ve onları güçlendir. Kitapçığın kendi örneği, daha sonra rakip olarak karşılaşacağı bir takıma değerli malzeme veya uzmanlık ödünç veren bir takımdır."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "gp-measure",
+        "type": "true-false",
+        "prompt": {
+          "en": "According to the 2026 Game Manual, Gracious Professionalism is a checklist that judges and referees use to score whether a team \"is\" Graciously Professional.",
+          "tr": "2026 Game Manual'a göre Gracious Professionalism, hakemlerin ve referee'lerin bir takımın Gracious Professional \"olup olmadığını\" puanlamak için kullandığı bir kontrol listesidir."
+        },
+        "explanation": {
+          "en": "False. The manual says Gracious Professionalism is not clearly defined on purpose: it is an aspirational ideal, not a goal to be achieved or a method of measuring someone. Judges do look at behaviour for awards, but not with a GP score.",
+          "tr": "Yanlış. Kitapçık Gracious Professionalism'in bilerek net tanımlanmadığını söyler: ulaşılacak bir hedef ya da birini ölçme yöntemi değil, bir idealdir. Hakemler ödüller için davranışlara bakar ama bir GP puanıyla değil."
+        },
+        "hint": {
+          "en": "Is it a measurement or an ideal?",
+          "tr": "Bir ölçüm mü yoksa bir ideal mi?"
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Team spirit, within the rules (2026 season)**\n\nChants, costumes, flags and signs are a big part of FIRST events. The 2026 Event Rules set the limits; the 2027 Game Manual (released 9 January 2027) restructures section 1 and may renumber or reword these rules, so check it before your first event.\n\n- **Be nice (E102)**: no uncivil behaviour toward anyone, and do not block other people's view for an extended time. Briefly holding up a team sign while supporting your team is fine. Imagery that mimics the field's AprilTags also violates this rule, which matters for costumes and signs.\n- **Leave noisemakers at home (E108)**: no air horns, whistles or floor stompers, and nothing with lights flashing faster than about 5 times per second.\n- **No live bands or loud music (E112).**\n- **In the stands**: do not save seats or use banners to mark seating (E901), and do not throw items from audience seating (E902).\n- **Ceremonies**: outside playoff matches, at most 5 team members may stay in the pit, with no power tools or loud hand tools (E801, E802), and everyone stays respectful during anthems (E803).",
+        "tr": "**Kurallar içinde takım ruhu (2026 sezonu)**\n\nTezahüratlar, kostümler, bayraklar ve tabelalar FIRST etkinliklerinin önemli bir parçasıdır. Sınırları 2026 Event Rules çizer; 2027 Game Manual (9 Ocak 2027'de yayımlanacak) 1. bölümü yeniden düzenliyor ve bu kuralların numaralarını veya ifadelerini değiştirebilir; ilk etkinliğinden önce kontrol et.\n\n- **Nazik ol (E102)**: kimseye karşı kaba davranış yok ve başkalarının görüşünü uzun süre engelleme. Takımını desteklerken bir tabelayı kısa süre havaya kaldırmak sorun değil. Sahadaki AprilTag'leri taklit eden görseller de bu kuralı ihlal eder; bu kostümler ve tabelalar için önemlidir.\n- **Gürültü yapan cihazları evde bırak (E108)**: hava kornası, düdük veya yere vurulan ses aletleri yok; saniyede yaklaşık 5 kereden hızlı yanıp sönen ışıklı hiçbir şey yok.\n- **Canlı müzik grubu veya yüksek sesli müzik yok (E112).**\n- **Tribünde**: yer tutma ve oturma yerlerini afişle işaretleme (E901); seyirci alanından bir şey fırlatma (E902).\n- **Törenler**: playoff maçları dışında pit'te en fazla 5 takım üyesi kalabilir, elektrikli alet veya gürültülü el aleti kullanılmaz (E801, E802) ve milli marşlar sırasında herkes saygılı davranır (E803)."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "cheer-rules",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your spirit team brainstorms ideas for the regional. Which ideas break the 2026 Event Rules? Select all that apply.",
+          "tr": "Takım ruhu ekibin regional için fikir topluyor. Hangi fikirler 2026 Event Rules'u ihlal ediyor? Uyanların hepsini seç."
+        },
+        "explanation": {
+          "en": "Air horns are noisemakers (E108), a strobe flashing faster than about 5 times per second is also listed in E108, a costume printed with AprilTag-like squares violates E102, and a banner to reserve seats breaks E901. A chant and briefly holding up a sign are allowed.",
+          "tr": "Hava kornaları gürültü yapan cihazlardır (E108); saniyede yaklaşık 5 kereden hızlı yanıp sönen bir flaş ışığı da E108'de listelenir; AprilTag benzeri karelerle basılmış bir kostüm E102'yi ihlal eder; yer ayırmak için kullanılan afiş E901'i çiğner. Bir tezahürat ve bir tabelayı kısa süre kaldırmak serbesttir."
+        },
+        "hint": {
+          "en": "Four ideas break a rule.",
+          "tr": "Dört fikir bir kuralı ihlal ediyor."
+        },
+        "options": [
+          {
+            "id": "horn",
+            "text": {
+              "en": "Air horns after every score",
+              "tr": "Her sayıdan sonra hava kornası"
+            }
+          },
+          {
+            "id": "strobe",
+            "text": {
+              "en": "A fast-flashing strobe light in team colours",
+              "tr": "Takım renklerinde hızlı yanıp sönen bir flaş ışığı"
+            }
+          },
+          {
+            "id": "apriltag",
+            "text": {
+              "en": "Costumes printed with black-and-white squares that look like the field's AprilTags",
+              "tr": "Sahadaki AprilTag'lere benzeyen siyah-beyaz karelerle basılmış kostümler"
+            }
+          },
+          {
+            "id": "seats",
+            "text": {
+              "en": "A long banner over the front row to keep seats for the drive team",
+              "tr": "Sürüş ekibine yer tutmak için ön sıranın üstüne serilmiş uzun bir afiş"
+            }
+          },
+          {
+            "id": "chant",
+            "text": {
+              "en": "A team chant led by a student when your robot is introduced",
+              "tr": "Robotunuz tanıtılırken bir öğrencinin başlattığı takım tezahüratı"
+            },
+            "feedback": {
+              "en": "Chants are fine as long as everyone stays respectful (E102).",
+              "tr": "Herkes saygılı kaldığı sürece tezahüratlar serbesttir (E102)."
+            }
+          },
+          {
+            "id": "sign",
+            "text": {
+              "en": "Holding up your team sign for a few seconds while your robot scores",
+              "tr": "Robotunuz sayı yaparken takım tabelanızı birkaç saniye havaya kaldırmak"
+            },
+            "feedback": {
+              "en": "E102 says momentarily holding up team signs while supporting your team is not a violation.",
+              "tr": "E102, takımını desteklerken tabelaları kısa süre havaya kaldırmanın ihlal olmadığını söyler."
+            }
+          }
+        ],
+        "correct": [
+          "horn",
+          "strobe",
+          "apriltag",
+          "seats"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "stands-check",
+        "type": "hotspot",
+        "prompt": {
+          "en": "A volunteer asks your team to fix anything in your stands section that breaks the 2026 Event Rules. Select every problem.",
+          "tr": "Bir gönüllü takımından tribün bölümünüzde 2026 Event Rules'u ihlal eden her şeyi düzeltmesini istiyor. Bütün sorunları seç."
+        },
+        "explanation": {
+          "en": "The air horn is a banned noisemaker (E108), a banner over empty seats is saving seats (E901), and throwing T-shirts from the stands breaks E902. A sign held up briefly (E102), a respectful chant and a mascot costume are fine.",
+          "tr": "Hava kornası yasaklı bir gürültü cihazıdır (E108), boş koltuklara serilen afiş yer tutmaktır (E901) ve tribünden tişört fırlatmak E902'yi ihlal eder. Kısa süre kaldırılan tabela (E102), saygılı bir tezahürat ve maskot kostümü sorun değildir."
+        },
+        "hint": {
+          "en": "Look for noise, saved seats and things leaving the stands.",
+          "tr": "Gürültüye, tutulan yerlere ve tribünden dışarı çıkan şeylere bak."
+        },
+        "diagram": {
+          "width": 540,
+          "height": 330,
+          "description": {
+            "en": "Your team's section of the stands above the field, with six labelled activities: a team sign held up for a few seconds, an air horn after each score, a banner laid over empty seats, a chant led by the team captain, T-shirts thrown into the crowd and a mascot costume in team colours.",
+            "tr": "Sahanın üstündeki tribünde takımının bölümü ve altı etiketli etkinlik: birkaç saniye havada tutulan takım tabelası, her sayıdan sonra hava kornası, boş koltuklara serilmiş afiş, takım kaptanının başlattığı tezahürat, seyircilere fırlatılan tişörtler ve takım renklerinde maskot kostümü."
+          },
+          "elements": [
+            {
+              "kind": "text",
+              "x": 270,
+              "y": 24,
+              "text": {
+                "en": "Your team in the stands during a match",
+                "tr": "Maç sırasında tribündeki takımın"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "tone": "muted",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 10,
+              "y": 45,
+              "width": 520,
+              "height": 210,
+              "tone": "muted",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 20,
+              "y": 62,
+              "text": {
+                "en": "Stands",
+                "tr": "Tribün"
+              },
+              "size": "sm",
+              "tone": "muted",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 10,
+              "y": 270,
+              "width": 520,
+              "height": 50,
+              "tone": "success",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 270,
+              "y": 300,
+              "text": {
+                "en": "Field",
+                "tr": "Saha"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "success",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 30,
+              "y": 70,
+              "width": 150,
+              "height": 70,
+              "tone": "default"
+            },
+            {
+              "kind": "text",
+              "x": 105,
+              "y": 101,
+              "text": {
+                "en": "Team sign held up",
+                "tr": "Takım tabelası"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "text",
+              "x": 105,
+              "y": 120,
+              "text": {
+                "en": "for a few seconds",
+                "tr": "birkaç saniye havada"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 195,
+              "y": 70,
+              "width": 150,
+              "height": 70,
+              "tone": "default"
+            },
+            {
+              "kind": "text",
+              "x": 270,
+              "y": 101,
+              "text": {
+                "en": "Air horn",
+                "tr": "Her sayıdan sonra"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "text",
+              "x": 270,
+              "y": 120,
+              "text": {
+                "en": "after each score",
+                "tr": "hava kornası"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 360,
+              "y": 70,
+              "width": 150,
+              "height": 70,
+              "tone": "default"
+            },
+            {
+              "kind": "text",
+              "x": 435,
+              "y": 101,
+              "text": {
+                "en": "Banner laid over",
+                "tr": "Boş koltuklara"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "text",
+              "x": 435,
+              "y": 120,
+              "text": {
+                "en": "empty seats",
+                "tr": "serilmiş afiş"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 30,
+              "y": 165,
+              "width": 150,
+              "height": 70,
+              "tone": "default"
+            },
+            {
+              "kind": "text",
+              "x": 105,
+              "y": 196,
+              "text": {
+                "en": "Chant led by",
+                "tr": "Takım kaptanının"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "text",
+              "x": 105,
+              "y": 215,
+              "text": {
+                "en": "the team captain",
+                "tr": "başlattığı tezahürat"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 195,
+              "y": 165,
+              "width": 150,
+              "height": 70,
+              "tone": "default"
+            },
+            {
+              "kind": "text",
+              "x": 270,
+              "y": 196,
+              "text": {
+                "en": "T-shirts thrown",
+                "tr": "Seyircilere"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "text",
+              "x": 270,
+              "y": 215,
+              "text": {
+                "en": "into the crowd",
+                "tr": "fırlatılan tişörtler"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 360,
+              "y": 165,
+              "width": 150,
+              "height": 70,
+              "tone": "default"
+            },
+            {
+              "kind": "text",
+              "x": 435,
+              "y": 196,
+              "text": {
+                "en": "Mascot costume",
+                "tr": "Takım renklerinde"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "text",
+              "x": 435,
+              "y": 215,
+              "text": {
+                "en": "in team colours",
+                "tr": "maskot kostümü"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "sign",
+            "area": {
+              "kind": "rect",
+              "x": 30,
+              "y": 70,
+              "width": 150,
+              "height": 70
+            },
+            "feedback": {
+              "en": "Momentarily holding up a team sign is allowed under E102.",
+              "tr": "E102'ye göre takım tabelasını kısa süre kaldırmak serbesttir."
+            }
+          },
+          {
+            "id": "horn",
+            "area": {
+              "kind": "rect",
+              "x": 195,
+              "y": 70,
+              "width": 150,
+              "height": 70
+            }
+          },
+          {
+            "id": "seats",
+            "area": {
+              "kind": "rect",
+              "x": 360,
+              "y": 70,
+              "width": 150,
+              "height": 70
+            }
+          },
+          {
+            "id": "chant",
+            "area": {
+              "kind": "rect",
+              "x": 30,
+              "y": 165,
+              "width": 150,
+              "height": 70
+            },
+            "feedback": {
+              "en": "A respectful chant is team spirit, not a violation.",
+              "tr": "Saygılı bir tezahürat takım ruhudur, ihlal değil."
+            }
+          },
+          {
+            "id": "throw",
+            "area": {
+              "kind": "rect",
+              "x": 195,
+              "y": 165,
+              "width": 150,
+              "height": 70
+            }
+          },
+          {
+            "id": "mascot",
+            "area": {
+              "kind": "rect",
+              "x": 360,
+              "y": 165,
+              "width": 150,
+              "height": 70
+            },
+            "feedback": {
+              "en": "A mascot in team colours is fine, as long as the costume does not mimic AprilTags.",
+              "tr": "Takım renklerinde bir maskot, kostüm AprilTag'leri taklit etmediği sürece sorun değildir."
+            }
+          }
+        ],
+        "correct": [
+          "horn",
+          "seats",
+          "throw"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "ceremony-pit",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Opening Ceremonies start (not during playoffs), but your pit crew must finish a bumper repair. What do the 2026 Event Rules allow?",
+          "tr": "Açılış Törenleri başlıyor (playoff sırasında değil) ama pit ekibin bir bumper tamirini bitirmek zorunda. 2026 Event Rules neye izin veriyor?"
+        },
+        "explanation": {
+          "en": "E802 limits the pit to 5 team members during ceremonies outside playoffs, and E801 bans power tools, loud hand tools and loud voices then. Quiet hand work by a small crew is allowed; everyone else attends the ceremony.",
+          "tr": "E802, playoff dışındaki törenlerde pit'teki takım üyesi sayısını 5 ile sınırlar; E801 o sırada elektrikli aletleri, gürültülü el aletlerini ve yüksek sesle konuşmayı yasaklar. Küçük bir ekibin sessizce el işi yapmasına izin verilir; diğer herkes törene katılır."
+        },
+        "hint": {
+          "en": "Think about how many people and how much noise.",
+          "tr": "Kaç kişi ve ne kadar gürültü olduğunu düşün."
+        },
+        "options": [
+          {
+            "id": "quiet",
+            "text": {
+              "en": "Up to 5 members stay and work quietly without power tools or loud hand tools",
+              "tr": "En fazla 5 üye kalır ve elektrikli alet ya da gürültülü el aleti kullanmadan sessizce çalışır"
+            }
+          },
+          {
+            "id": "all",
+            "text": {
+              "en": "The whole team stays in the pit and keeps working as normal",
+              "tr": "Bütün takım pit'te kalır ve normal şekilde çalışmaya devam eder"
+            },
+            "feedback": {
+              "en": "No more than 5 team members may be in the pits during ceremonies outside playoffs (E802).",
+              "tr": "Playoff dışındaki törenlerde pit'te en fazla 5 takım üyesi bulunabilir (E802)."
+            }
+          },
+          {
+            "id": "drill",
+            "text": {
+              "en": "Up to 5 members stay, and a cordless drill is fine because it is small",
+              "tr": "En fazla 5 üye kalır; akülü matkap küçük olduğu için sorun değildir"
+            },
+            "feedback": {
+              "en": "A cordless drill is still a power tool, which E801 bans during ceremonies.",
+              "tr": "Akülü matkap da bir elektrikli alettir ve E801 törenler sırasında bunu yasaklar."
+            }
+          },
+          {
+            "id": "nobody",
+            "text": {
+              "en": "Nobody may stay in the pit during ceremonies",
+              "tr": "Törenler sırasında kimse pit'te kalamaz"
+            },
+            "feedback": {
+              "en": "Up to 5 members may stay; the rules limit numbers and noise, they do not empty the pit.",
+              "tr": "En fazla 5 üye kalabilir; kurallar pit'i boşaltmaz, sayıyı ve gürültüyü sınırlar."
+            }
+          }
+        ],
+        "correct": [
+          "quiet"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Awards that notice how you behave**\n\nThe Award Workbook (Rev. Oct 2026) describes several team awards connected to spirit and behaviour:\n\n- **Team Spirit Award**: obvious enthusiasm at the competition (supporting teams, appearance, interactions with teams and judges), spirit that shows everywhere the team goes (school, community, sponsors, other teams), and spirit as a unified team.\n- **Gracious Professionalism Award**: FIRST Core Values in relationships with other teams, and GP and a positive attitude on and off the field. Teams that worked with another team before the season should be able to explain how they shared the work.\n- **[[concept:imagery-award|Imagery Award]]**: an original theme the team can explain, carried through uniforms, pit, machine and mascot, and supportive of the Core Values.\n- **Judges Award**: a team's unique efforts that the other awards do not cover.\n\nThe 2027 Judge Manual adds that to be eligible for **any** award, teams must follow the FIRST Core Values, demonstrate Gracious Professionalism and follow appropriate safety practices. Ungracious behaviour can be reported to the Judge Advisor and, in rare, extreme cases, lead to disqualification from awards. Match Observer judges also note spirit and GP during matches, and the Safety Manual gives each team Safety All Star cards to recognise other teams' safety captains.",
+        "tr": "**Davranışını fark eden ödüller**\n\nAward Workbook (Rev. Ekim 2026), takım ruhu ve davranışla bağlantılı birkaç takım ödülü tanımlar:\n\n- **Team Spirit Award**: yarışmada belirgin bir coşku (takımları desteklemek, görünüm, takımlar ve hakemlerle etkileşim), takımın gittiği her yerde görünen bir ruh (okul, topluluk, sponsorlar, diğer takımlar) ve bütünleşik bir takım olarak ruh.\n- **Gracious Professionalism Award**: diğer takımlarla ilişkilerde FIRST Core Values ve sahada da saha dışında da GP ile olumlu tutum. Sezondan önce başka bir takımla çalışan takımlar işi nasıl paylaştıklarını açıklayabilmelidir.\n- **[[concept:imagery-award|Imagery Award]]**: takımın açıklayabildiği, kıyafetlere, pit'e, robota ve maskota işlenmiş ve Core Values'u destekleyen özgün bir tema.\n- **Judges Award**: diğer ödüllerin kapsamadığı, takıma özgü çabalar.\n\n2027 Judge Manual, **herhangi** bir ödüle uygun olmak için takımların FIRST Core Values'a uyması, Gracious Professionalism göstermesi ve uygun güvenlik uygulamalarını izlemesi gerektiğini ekler. Kaba davranışlar Judge Advisor'a bildirilebilir ve nadir, aşırı durumlarda ödüllerden diskalifiyeye yol açabilir. Match Observer hakemleri maçlar sırasında takım ruhunu ve GP'yi de not eder; Safety Manual da her takıma diğer takımların güvenlik kaptanlarını takdir etmeleri için Safety All Star kartları verir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "award-guidelines",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each award with a guideline from the Award Workbook.",
+          "tr": "Her ödülü Award Workbook'taki bir yönergeyle eşleştir."
+        },
+        "explanation": {
+          "en": "Team Spirit looks for enthusiasm everywhere the team goes, as a unified team; Gracious Professionalism for Core Values in relationships with other teams, including pre-season collaboration; Imagery for a theme carried through uniforms, pit, machine and mascot; the Judges Award for something unique the other awards do not cover.",
+          "tr": "Team Spirit takımın gittiği her yerde, bütünleşik bir takım olarak coşku arar; Gracious Professionalism diğer takımlarla ilişkilerde, sezon öncesi iş birliği dâhil, Core Values arar; Imagery kıyafetlere, pit'e, robota ve maskota işlenmiş bir tema arar; Judges Award ise diğer ödüllerin kapsamadığı özgün bir şey arar."
+        },
+        "hint": {
+          "en": "One award is about other teams, one about a theme, one about enthusiasm and one is a catch-all.",
+          "tr": "Bir ödül diğer takımlarla, biri temayla, biri coşkuyla ilgili; biri de genel bir ödül."
+        },
+        "pairs": [
+          {
+            "id": "spirit",
+            "left": {
+              "en": "Team Spirit Award",
+              "tr": "Team Spirit Award"
+            },
+            "right": {
+              "en": "Enthusiasm at school, in the community and at events, as a unified team",
+              "tr": "Okulda, toplulukta ve etkinliklerde bütünleşik bir takım olarak coşku"
+            }
+          },
+          {
+            "id": "gp",
+            "left": {
+              "en": "Gracious Professionalism Award",
+              "tr": "Gracious Professionalism Award"
+            },
+            "right": {
+              "en": "Core Values in relationships with other teams, including shared pre-season work",
+              "tr": "Sezon öncesi ortak çalışma dâhil, diğer takımlarla ilişkilerde Core Values"
+            }
+          },
+          {
+            "id": "imagery",
+            "left": {
+              "en": "Imagery Award",
+              "tr": "Imagery Award"
+            },
+            "right": {
+              "en": "An original theme carried through uniforms, pit, machine and mascot",
+              "tr": "Kıyafetlere, pit'e, robota ve maskota işlenmiş özgün bir tema"
+            }
+          },
+          {
+            "id": "judges",
+            "left": {
+              "en": "Judges Award",
+              "tr": "Judges Award"
+            },
+            "right": {
+              "en": "A unique positive feature that the other awards' criteria do not cover",
+              "tr": "Diğer ödüllerin kriterlerinin kapsamadığı özgün ve olumlu bir özellik"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "borrow-part",
+        "type": "scenario",
+        "prompt": {
+          "en": "Day 2 of a regional. Your neighbour's intake roller has cracked, and their next match is against your alliance. You have a spare roller.",
+          "tr": "Bir regional'ın 2. günü. Komşu takımın intake makarası çatladı ve bir sonraki maçları sizin ittifakınıza karşı. Sizde yedek bir makara var."
+        },
+        "explanation": {
+          "en": "The 2026 Game Manual uses this exact situation, loaning materials or expertise to a future opponent, as an example of Gracious Professionalism, and defines Coopertition as competing always while helping when you can. E102 and the 2027 Judge Manual make clear that uncivil behaviour toward others is not tolerated and can affect awards.",
+          "tr": "2026 Game Manual tam olarak bu durumu, gelecekteki bir rakibe malzeme veya uzmanlık ödünç vermeyi, Gracious Professionalism örneği olarak kullanır ve Coopertition'ı her zaman rekabet ederken elinden geldiğince yardım etmek olarak tanımlar. E102 ve 2027 Judge Manual başkalarına karşı kaba davranışa tolerans gösterilmediğini ve bunun ödülleri etkileyebileceğini açıkça belirtir."
+        },
+        "hint": {
+          "en": "What does the Game Manual's own GP example describe?",
+          "tr": "Game Manual'ın kendi GP örneği neyi anlatıyor?"
+        },
+        "start": "spare",
+        "nodes": [
+          {
+            "id": "spare",
+            "text": {
+              "en": "They ask whether anyone nearby has a spare. What do you do?",
+              "tr": "Yakında yedeği olan var mı diye soruyorlar. Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "lend",
+                "text": {
+                  "en": "Lend the roller and send a student who knows how to fit it",
+                  "tr": "Makarayı ödünç ver ve nasıl takıldığını bilen bir öğrenciyi gönder"
+                },
+                "next": "match"
+              },
+              {
+                "id": "keep",
+                "text": {
+                  "en": "Say nothing: helping them now would hurt your alliance",
+                  "tr": "Hiçbir şey söyleme: onlara şimdi yardım etmek ittifakına zarar verir"
+                },
+                "next": "kept"
+              }
+            ]
+          },
+          {
+            "id": "kept",
+            "text": {
+              "en": "They play the match with a broken intake. You might gain a few points, but the Game Manual describes exactly this moment, helping a future opponent, as Gracious Professionalism in practice, and your team chose the opposite.",
+              "tr": "Maçı kırık bir intake ile oynuyorlar. Birkaç puan kazanabilirsin ama Game Manual tam olarak bu anı, gelecekteki bir rakibe yardım etmeyi, uygulamada Gracious Professionalism olarak tanımlar ve takımın tersini seçti."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "match",
+            "text": {
+              "en": "Their robot plays well and your alliance loses the match narrowly. A teammate drafts a post: \"We lent them a part and they beat us. Never again.\" What do you do?",
+              "tr": "Robotları iyi oynuyor ve ittifakınız maçı az farkla kaybediyor. Bir takım arkadaşın bir gönderi taslağı hazırlıyor: \"Onlara parça verdik, bizi yendiler. Bir daha asla.\" Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "post",
+                "text": {
+                  "en": "Post it; it is just a joke",
+                  "tr": "Paylaş; sadece bir şaka"
+                },
+                "next": "posted"
+              },
+              {
+                "id": "congrats",
+                "text": {
+                  "en": "Ask them not to post it, and post congratulations to the other alliance instead",
+                  "tr": "Paylaşmamasını iste ve onun yerine diğer ittifakı tebrik eden bir gönderi paylaş"
+                },
+                "next": "gp"
+              }
+            ]
+          },
+          {
+            "id": "posted",
+            "text": {
+              "en": "The post reads as resentment toward a team you helped, which goes against E102's expectation that participants are gracious and professional at all times. If judges or the Judge Advisor see it, it undercuts the help you gave.",
+              "tr": "Gönderi, yardım ettiğin bir takıma karşı kırgınlık gibi okunuyor; bu, katılımcıların her zaman gracious ve profesyonel olmasını bekleyen E102'ye aykırı. Hakemler veya Judge Advisor görürse verdiğin yardımın değerini düşürür."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "gp",
+            "text": {
+              "en": "Your congratulations post is shared by the other team, who thank you for the roller. This is Coopertition: you competed hard and still helped, and the whole event saw it.",
+              "tr": "Tebrik gönderini diğer takım paylaşıyor ve makara için teşekkür ediyor. İşte Coopertition: kıyasıya yarıştın ve yine de yardım ettin; bütün etkinlik bunu gördü."
+            },
+            "outcome": "success"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "award-eligibility",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "According to the 2027 Judge Manual, what must every team show to be eligible for any judged award?",
+          "tr": "2027 Judge Manual'a göre her takımın herhangi bir jüri ödülüne uygun olabilmesi için ne göstermesi gerekir?"
+        },
+        "explanation": {
+          "en": "The Judge Manual says that to be eligible for any award, teams must follow the FIRST Core Values, demonstrate Gracious Professionalism, and implement and follow appropriate safety practices.",
+          "tr": "Judge Manual, herhangi bir ödüle uygun olmak için takımların FIRST Core Values'a uyması, Gracious Professionalism göstermesi ve uygun güvenlik uygulamalarını hayata geçirip izlemesi gerektiğini söyler."
+        },
+        "hint": {
+          "en": "It is about values, behaviour and safety, not results.",
+          "tr": "Mesele sonuçlar değil, değerler, davranış ve güvenlik."
+        },
+        "options": [
+          {
+            "id": "values",
+            "text": {
+              "en": "Following the Core Values, demonstrating Gracious Professionalism and following appropriate safety practices",
+              "tr": "Core Values'a uymak, Gracious Professionalism göstermek ve uygun güvenlik uygulamalarını izlemek"
+            }
+          },
+          {
+            "id": "ranking",
+            "text": {
+              "en": "A ranking in the top half after qualification matches",
+              "tr": "Sıralama (qualification) maçlarından sonra ilk yarıda yer almak"
+            },
+            "feedback": {
+              "en": "Judged awards are not based on ranking; the Judge Manual focuses on values, GP and safety.",
+              "tr": "Jüri ödülleri sıralamaya dayanmaz; Judge Manual değerlere, GP'ye ve güvenliğe odaklanır."
+            }
+          },
+          {
+            "id": "submission",
+            "text": {
+              "en": "A written submission on the FIRST Dashboard before the deadline",
+              "tr": "Son tarihten önce FIRST Dashboard'a yazılı bir başvuru"
+            },
+            "feedback": {
+              "en": "Judged awards need no submission; only submitted awards such as the FIRST Impact Award do.",
+              "tr": "Jüri ödülleri başvuru gerektirmez; yalnızca FIRST Impact Award gibi başvurulu ödüller gerektirir."
+            }
+          },
+          {
+            "id": "no-mentor",
+            "text": {
+              "en": "Proof that students did all the work without mentors",
+              "tr": "Öğrencilerin tüm işi mentorsuz yaptığının kanıtı"
+            },
+            "feedback": {
+              "en": "The Judge Manual says there is no such requirement; students and mentors are encouraged to work together.",
+              "tr": "Judge Manual böyle bir şart olmadığını söyler; öğrencilerle mentorların birlikte çalışması teşvik edilir."
+            }
+          }
+        ],
+        "correct": [
+          "values"
+        ]
+      }
+    }
+  ]
+}

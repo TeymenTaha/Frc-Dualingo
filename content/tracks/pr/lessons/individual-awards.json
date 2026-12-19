@@ -1,0 +1,425 @@
+{
+  "slug": "individual-awards",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/submitted-awards",
+      "title": "Submitted Awards – FIRST Robotics Competition",
+      "version": "2027 season (FLA page updated 29 Jul 2026, WFFA 28 Aug 2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/fla-guide.pdf",
+      "title": "FIRST Robotics Competition FIRST Leadership Award Guide",
+      "version": "2026 guide, Rev. Feb 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/first-leadership-award-winners",
+      "title": "FIRST Leadership Award Winners – FIRST Robotics Competition",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/judge-manual.pdf",
+      "title": "2027 FIRST Robotics Competition Judge Manual",
+      "version": "2027 season, Version 2 (12/2/2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/inside-look-at-judging-process.pdf",
+      "title": "An Inside Look at the Judging Process – FIRST Robotics Competition",
+      "version": "Rev. Feb 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/awards",
+      "title": "Awards – FIRST Robotics Competition",
+      "version": "2027 season",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 1.4 FIRST Ethos and Core Values",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Two awards for individuals**\n\nMost FIRST Robotics Competition awards go to a whole team. Two submitted awards recognise individuals:\n\n- The **[[concept:first-leadership-award|FIRST Leadership Award]]** honours outstanding students. From 2010 to 2025 it was called the **Dean's List Award**, so older pages and alumni still use that name.\n- The **[[concept:woodie-flowers-award|Woodie Flowers Finalist Award]]** (WFFA) honours a mentor and is written by students.\n\nUnlike the team's **[[concept:first-impact-award|FIRST Impact Award]]** submission, these are about one person. The facts below are for the **2027 season** (FIRST's Submitted Awards page, the 2027 Judge Manual and the FLA Guide, Rev. Feb 2026); details change between seasons, so always check the current pages.",
+        "tr": "**Bireyler için iki ödül**\n\nFIRST Robotics Competition ödüllerinin çoğu bütün takıma verilir. İki başvurulu ödül ise bireyleri takdir eder:\n\n- **[[concept:first-leadership-award|FIRST Leadership Award]]** üstün öğrencileri onurlandırır. 2010–2025 arasında adı **Dean's List Award** idi; bu yüzden eski sayfalar ve mezunlar hâlâ bu adı kullanır.\n- **[[concept:woodie-flowers-award|Woodie Flowers Finalist Award]]** (WFFA) bir mentoru onurlandırır ve öğrenciler tarafından yazılır.\n\nTakımın **[[concept:first-impact-award|FIRST Impact Award]]** başvurusunun aksine bunlar tek bir kişiyle ilgilidir. Aşağıdaki bilgiler **2027 sezonu** içindir (FIRST'in Submitted Awards sayfası, 2027 Judge Manual ve FLA Guide, Rev. Şubat 2026); ayrıntılar sezondan sezona değişir, bu yüzden her zaman güncel sayfaları kontrol et."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "who-writes",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each award with how it is decided in the 2027 season.",
+          "tr": "Her ödülü 2027 sezonunda nasıl belirlendiğiyle eşleştir."
+        },
+        "explanation": {
+          "en": "FLA essays are written by an unrelated mentor about the student; the WFFA essay is a student-led submission about a mentor; the FIRST Impact Award is a team submission plus a scheduled presentation; Engineering Inspiration is a judged award with no submission, decided through pit interviews.",
+          "tr": "FLA kompozisyonlarını öğrenciyle akrabalığı olmayan bir mentor öğrenci hakkında yazar; WFFA kompozisyonu öğrencilerin yürüttüğü ve bir mentor hakkında olan bir başvurudur; FIRST Impact Award bir takım başvurusu ve planlı bir sunumdur; Engineering Inspiration ise başvuru gerektirmeyen, pit mülakatlarıyla belirlenen bir jüri ödülüdür."
+        },
+        "hint": {
+          "en": "Who writes, and about whom?",
+          "tr": "Kim yazıyor ve kimin hakkında?"
+        },
+        "pairs": [
+          {
+            "id": "fla",
+            "left": {
+              "en": "FIRST Leadership Award",
+              "tr": "FIRST Leadership Award"
+            },
+            "right": {
+              "en": "An unrelated mentor writes essays about a student",
+              "tr": "Akraba olmayan bir mentor bir öğrenci hakkında kompozisyon yazar"
+            }
+          },
+          {
+            "id": "wffa",
+            "left": {
+              "en": "Woodie Flowers Finalist Award",
+              "tr": "Woodie Flowers Finalist Award"
+            },
+            "right": {
+              "en": "Students write an essay about a mentor",
+              "tr": "Öğrenciler bir mentor hakkında kompozisyon yazar"
+            }
+          },
+          {
+            "id": "fia",
+            "left": {
+              "en": "FIRST Impact Award",
+              "tr": "FIRST Impact Award"
+            },
+            "right": {
+              "en": "The team submits essays and gives a scheduled presentation",
+              "tr": "Takım kompozisyonlar gönderir ve planlı bir sunum yapar"
+            }
+          },
+          {
+            "id": "ei",
+            "left": {
+              "en": "Engineering Inspiration Award",
+              "tr": "Engineering Inspiration Award"
+            },
+            "right": {
+              "en": "Nothing to submit; decided through pit interviews",
+              "tr": "Gönderilecek bir şey yok; pit mülakatlarıyla belirlenir"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**FIRST Leadership Award (2027 season)**\n\nIt recognises the dedication and individual contributions of outstanding secondary school students, for example in leadership, entrepreneurship and advancing the FIRST mission in their communities. The criteria include demonstrated leadership and commitment to the FIRST Core Values, raising awareness of FIRST, long-term commitment to FIRST, individual contributions to the team's success, STEM experience and being a role model who motivates others.\n\n- **Who**: each team may nominate up to two students in 10th or 11th grade (outside that grade system: 2–3 years before university). Students starting university next year, or who only mentor the team, are not eligible.\n- **How**: a mentor not related to the students writes five essays of up to 800 characters each, plus a 500-character \"anything else\" box. The Lead Coach or an FLA Submitter submits them on the FIRST Dashboard. Deadline: 4 February 2027, 15:00 US Eastern Time.\n- **Consent**: without a signed FIRST Consent and Release form, the student cannot be interviewed.\n- **Interview**: 6–10 minutes, conversational, with no presentation or handouts. Only the student answers; a mentor may watch but not help, and recording is not allowed. Interviews are in English, except at events that accept the local language; Türkiye is on that list.\n- **Levels**: each Regional selects 2 Finalists; District teams have a second interview at the District Championship. Ten FIRST Robotics Competition winners are chosen from the Finalists at the FIRST Championship, without further interviews.",
+        "tr": "**FIRST Leadership Award (2027 sezonu)**\n\nÜstün ortaöğretim öğrencilerinin bağlılığını ve bireysel katkılarını, örneğin liderlik, girişimcilik ve FIRST misyonunu topluluklarında ilerletme alanlarında takdir eder. Kriterler arasında FIRST Core Values'a bağlılık ve kanıtlanmış liderlik, FIRST'ün bilinirliğini artırma, FIRST'e uzun vadeli bağlılık, takımın başarısına bireysel katkı, STEM deneyimi ve başkalarını motive eden bir rol model olmak vardır.\n\n- **Kim**: her takım 10. veya 11. sınıftaki (bu sınıf sistemi dışında: üniversiteye 2–3 yıl kalmış) en fazla iki öğrenciyi aday gösterebilir. Gelecek yıl üniversiteye başlayacak veya takıma yalnızca mentorluk yapan öğrenciler uygun değildir.\n- **Nasıl**: öğrencilerle akraba olmayan bir mentor her biri en fazla 800 karakterlik beş kompozisyon ve 500 karakterlik bir \"eklemek istedikleriniz\" kutusu yazar. Lead Coach ya da bir FLA Submitter bunları FIRST Dashboard üzerinden gönderir. Son tarih: 4 Şubat 2027, ABD Doğu saatiyle 15:00.\n- **Onay**: imzalı FIRST Consent and Release formu olmadan öğrenci mülakata giremez.\n- **Mülakat**: 6–10 dakika, sohbet şeklinde; sunum veya broşür yok. Yalnızca öğrenci yanıt verir; bir mentor izleyebilir ama yardım edemez ve kayıt alınamaz. Mülakatlar İngilizcedir; yerel dili kabul eden etkinlikler hariç, Türkiye de bu listededir.\n- **Aşamalar**: her Regional 2 Finalist seçer; District takımları District Championship'te ikinci bir mülakata girer. FIRST Championship'te Finalistler arasından ek mülakat yapılmadan on FIRST Robotics Competition kazananı seçilir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "senior-eligible",
+        "type": "true-false",
+        "prompt": {
+          "en": "A 12th-grade student who will start university next autumn can be nominated for the 2027 FIRST Leadership Award.",
+          "tr": "Gelecek sonbaharda üniversiteye başlayacak 12. sınıf bir öğrenci 2027 FIRST Leadership Award'a aday gösterilebilir."
+        },
+        "explanation": {
+          "en": "False. The award is for students in 10th or 11th grade (2–3 years before university). Students who would attend university in the next academic year are not eligible.",
+          "tr": "Yanlış. Ödül 10. veya 11. sınıftaki (üniversiteye 2–3 yıl kalmış) öğrenciler içindir. Bir sonraki akademik yılda üniversiteye başlayacak öğrenciler uygun değildir."
+        },
+        "hint": {
+          "en": "Check the grade range.",
+          "tr": "Sınıf aralığını kontrol et."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "fla-interview",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your teammate is an FLA Semi-finalist and asks how to prepare for the interview. Which plan follows the 2027 rules?",
+          "tr": "Takım arkadaşın bir FLA Semi-finalisti ve mülakata nasıl hazırlanacağını soruyor. Hangi plan 2027 kurallarına uyuyor?"
+        },
+        "explanation": {
+          "en": "The Judge Manual and FLA Guide describe a 6–10 minute conversational interview with no presentation or handouts, where only the student answers. FIRST emails each Semi-finalist the essays after the deadline, so reading them and practising talking points in mock interviews is the right preparation.",
+          "tr": "Judge Manual ve FLA Guide, sunum veya broşür olmayan, yalnızca öğrencinin yanıt verdiği 6–10 dakikalık sohbet şeklinde bir mülakat tarif eder. FIRST son tarihten sonra kompozisyonları her Semi-finaliste e-postayla gönderir; bu yüzden onları okumak ve deneme mülakatlarıyla konuşma noktalarını çalışmak doğru hazırlıktır."
+        },
+        "hint": {
+          "en": "Is it a presentation or a conversation?",
+          "tr": "Bir sunum mu yoksa bir sohbet mi?"
+        },
+        "options": [
+          {
+            "id": "prepare",
+            "text": {
+              "en": "Read the essays FIRST emails to her, list talking points about her own contributions and do mock interviews",
+              "tr": "FIRST'ün ona e-postayla gönderdiği kompozisyonları oku, kendi katkıları hakkında konuşma noktaları çıkar ve deneme mülakatları yap"
+            }
+          },
+          {
+            "id": "slides",
+            "text": {
+              "en": "Prepare a 5-minute slide presentation and a printed portfolio for the judges",
+              "tr": "Hakemler için 5 dakikalık slayt sunumu ve basılı bir portfolyo hazırla"
+            },
+            "feedback": {
+              "en": "The FLA interview is conversational: no presentations or handouts are permitted.",
+              "tr": "FLA mülakatı sohbet şeklindedir: sunum veya broşüre izin verilmez."
+            }
+          },
+          {
+            "id": "mentor",
+            "text": {
+              "en": "Ask the mentor who wrote the essays to sit in and answer the hard questions",
+              "tr": "Kompozisyonları yazan mentordan mülakata girip zor soruları yanıtlamasını iste"
+            },
+            "feedback": {
+              "en": "A mentor may observe but may not help; only the nominated student answers.",
+              "tr": "Mentor izleyebilir ama yardım edemez; yalnızca aday öğrenci yanıt verir."
+            }
+          },
+          {
+            "id": "team",
+            "text": {
+              "en": "Focus on the team's achievements and avoid talking about herself",
+              "tr": "Takımın başarılarına odaklan ve kendinden bahsetmekten kaçın"
+            },
+            "feedback": {
+              "en": "The FLA Guide says the interview is about the student: when discussing team results, explain how her own efforts mattered.",
+              "tr": "FLA Guide mülakatın öğrenciyle ilgili olduğunu söyler: takım sonuçlarından bahsederken onun kendi çabasının nasıl fark yarattığını anlat."
+            }
+          }
+        ],
+        "correct": [
+          "prepare"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "essay-line",
+        "type": "error-detection",
+        "prompt": {
+          "en": "A mentor is drafting the answer to FLA prompt 3 about a student, Elif. Which line should be rewritten, and why?",
+          "tr": "Bir mentor, Elif adlı bir öğrenci için FLA'nın 3. sorusunun yanıtını taslak olarak yazıyor. Hangi satır yeniden yazılmalı ve neden?"
+        },
+        "explanation": {
+          "en": "Line 4 is a sweeping generality. The FLA Guide asks for specific examples (\"Don't just say it – prove it!\") and measurable results, and warns against sweeping generalities. Lines 2, 3 and 5 give concrete, checkable contributions that the student can also talk about in the interview.",
+          "tr": "4. satır genel ve kapsamlı bir yargı. FLA Guide somut örnekler (\"Don't just say it – prove it!\", yani \"sadece söyleme, kanıtla\") ve ölçülebilir sonuçlar ister, kapsamlı genellemelere karşı uyarır. 2, 3 ve 5. satırlar, öğrencinin mülakatta da anlatabileceği somut ve doğrulanabilir katkılar veriyor."
+        },
+        "hint": {
+          "en": "Which line could be written about anyone?",
+          "tr": "Hangi satır herkes için yazılabilirdi?"
+        },
+        "code": "1. Prompt 3: How does the student's individual contribution benefit the team?\n2. Elif rebuilt our scouting system in the fall.\n3. She trained 9 new scouts, and our data now covers every match.\n4. Elif is simply the best student in the whole school.\n5. At our last event, two alliance captains asked to use her data format.",
+        "errorLines": [
+          4
+        ],
+        "reason": {
+          "options": [
+            {
+              "id": "generic",
+              "text": {
+                "en": "It is a sweeping claim with no example or result",
+                "tr": "Örnek veya sonuç içermeyen kapsamlı bir iddia"
+              }
+            },
+            {
+              "id": "name",
+              "text": {
+                "en": "Essays must not use the student's first name",
+                "tr": "Kompozisyonlarda öğrencinin adı kullanılmamalı"
+              },
+              "feedback": {
+                "en": "Using the nominee's name is normal in an FLA essay.",
+                "tr": "Adayın adını kullanmak FLA kompozisyonunda normaldir."
+              }
+            },
+            {
+              "id": "outside",
+              "text": {
+                "en": "It talks about school, and anything outside FIRST is forbidden",
+                "tr": "Okuldan bahsediyor ve FIRST dışındaki her şey yasak"
+              },
+              "feedback": {
+                "en": "Information outside FIRST is allowed as support; the problem is that this line proves nothing.",
+                "tr": "FIRST dışı bilgiler destek olarak kullanılabilir; sorun bu satırın hiçbir şey kanıtlamaması."
+              }
+            }
+          ],
+          "correct": "generic"
+        }
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Woodie Flowers Finalist Award (2027 season)**\n\nNamed after Dr. Woodie Flowers, it celebrates effective communication in the art and science of engineering and design, and recognises a mentor who has done an outstanding job of motivation through communication. The 2026 Game Manual calls the Woodie Flowers Award the most prestigious mentoring award in FIRST.\n\n- **Student-led**: the Lead Coach assigns one or two student submitters, who must not be related to the mentor. The mentor must be registered with the team and active.\n- **Essay**: in English, at most 3,000 characters (including spaces, punctuation and line breaks), answering how the candidate inspired the team. It is judged on the level of student participation, creativity of effort and motivation through communication. FIRST recommends using only students' first names and defining acronyms. A headshot of the mentor is required.\n- **Who decides**: a panel of past Woodie Flowers Award winners chooses the finalists before the event; event judges do not. A mentor can receive the WFFA only once.\n- **Championship**: the Woodie Flowers Award goes to one mentor who received the WFFA in an earlier year and was re-nominated with a new essay.\n- **Deadline**: 4 February 2027, 15:00 US Eastern Time.",
+        "tr": "**Woodie Flowers Finalist Award (2027 sezonu)**\n\nAdını Dr. Woodie Flowers'tan alır; mühendislik ve tasarımın sanatında ve biliminde etkili iletişimi kutlar ve iletişim yoluyla motive etmede olağanüstü iş çıkaran bir mentoru takdir eder. 2026 Game Manual, Woodie Flowers Award'u FIRST'teki en prestijli mentorluk ödülü olarak tanımlar.\n\n- **Öğrenci liderliğinde**: Lead Coach, mentorla akrabalığı olmayan bir veya iki öğrenciyi başvuru sahibi olarak atar. Mentor takıma kayıtlı ve aktif olmalıdır.\n- **Kompozisyon**: İngilizce, en fazla 3.000 karakter (boşluk, noktalama ve satır sonları dâhil); adayın takıma nasıl ilham verdiğini anlatır. Öğrenci katılımının düzeyi, çabanın yaratıcılığı ve iletişim yoluyla motivasyon açısından değerlendirilir. FIRST yalnızca öğrencilerin ilk adlarının kullanılmasını ve kısaltmaların açıklanmasını önerir. Mentorun vesikalık fotoğrafı zorunludur.\n- **Kim karar verir**: finalistleri etkinlikten önce geçmiş Woodie Flowers Award kazananlarından oluşan bir panel seçer; etkinlik hakemleri seçmez. Bir mentor WFFA'yı yalnızca bir kez alabilir.\n- **Championship**: Woodie Flowers Award, daha önceki bir yıl WFFA almış ve yeni bir kompozisyonla yeniden aday gösterilmiş bir mentora verilir.\n- **Son tarih**: 4 Şubat 2027, ABD Doğu saatiyle 15:00."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "award-numbers",
+        "type": "fill-blanks",
+        "prompt": {
+          "en": "Complete the 2027-season facts with numbers.",
+          "tr": "2027 sezonu bilgilerini sayılarla tamamla."
+        },
+        "explanation": {
+          "en": "Each team may nominate up to 2 FLA Semi-finalists; each of the five FLA essays is limited to 800 characters; the WFFA essay is limited to 3,000 characters.",
+          "tr": "Her takım en fazla 2 FLA Semi-finalisti aday gösterebilir; beş FLA kompozisyonunun her biri 800 karakterle sınırlıdır; WFFA kompozisyonu 3.000 karakterle sınırlıdır."
+        },
+        "hint": {
+          "en": "One number is small, one is in the hundreds, one in the thousands.",
+          "tr": "Bir sayı küçük, biri yüzlerde, biri binlerde."
+        },
+        "text": {
+          "en": "A team may nominate up to {{students}} students for the FIRST Leadership Award. Each of its five essays may be up to {{fla}} characters. The Woodie Flowers Finalist Award essay may be up to {{wffa}} characters.",
+          "tr": "Bir takım FIRST Leadership Award için en fazla {{students}} öğrenci aday gösterebilir. Beş kompozisyonun her biri en fazla {{fla}} karakter olabilir. Woodie Flowers Finalist Award kompozisyonu en fazla {{wffa}} karakter olabilir."
+        },
+        "blanks": {
+          "students": [
+            "2"
+          ],
+          "fla": [
+            "800"
+          ],
+          "wffa": [
+            "3000",
+            "3,000",
+            "3.000",
+            "3 000"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "wffa-nomination",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your team wants to nominate its lead mentor, Deniz, for the 2027 Woodie Flowers Finalist Award. It is mid-January.",
+          "tr": "Takımın baş mentoru Deniz'i 2027 Woodie Flowers Finalist Award'a aday göstermek istiyor. Ocak ortası."
+        },
+        "explanation": {
+          "en": "FIRST's 2027 Submitted Awards page says the WFFA submission must be student-led, the student submitters must not be related to the mentor, and the essay is judged on how the mentor inspired the team through communication, with student participation and creativity of effort. Specific stories written by students meet all of that.",
+          "tr": "FIRST'in 2027 Submitted Awards sayfası WFFA başvurusunun öğrenci liderliğinde olması gerektiğini, başvuru yapan öğrencilerin mentorla akraba olmaması gerektiğini ve kompozisyonun, mentorun iletişim yoluyla takıma nasıl ilham verdiğine, öğrenci katılımına ve çabanın yaratıcılığına göre değerlendirildiğini söyler. Öğrencilerin yazdığı somut hikâyeler bunların hepsini karşılar."
+        },
+        "hint": {
+          "en": "Who must lead the submission, and who cannot be a submitter?",
+          "tr": "Başvuruyu kim yürütmeli ve kim başvuru sahibi olamaz?"
+        },
+        "start": "who",
+        "nodes": [
+          {
+            "id": "who",
+            "text": {
+              "en": "Who should the Lead Coach assign as the student submitters?",
+              "tr": "Lead Coach başvuru sahibi öğrenci olarak kimi atamalı?"
+            },
+            "choices": [
+              {
+                "id": "child",
+                "text": {
+                  "en": "Deniz's daughter, who is on the team and knows her best",
+                  "tr": "Takımda olan ve onu en iyi tanıyan, Deniz'in kızı"
+                },
+                "next": "related"
+              },
+              {
+                "id": "two-students",
+                "text": {
+                  "en": "Two students who are not related to Deniz and have worked closely with her",
+                  "tr": "Deniz'le akrabalığı olmayan ve onunla yakın çalışmış iki öğrenci"
+                },
+                "next": "draft"
+              },
+              {
+                "id": "mentor-writes",
+                "text": {
+                  "en": "Another mentor, who writes faster, with students only proofreading",
+                  "tr": "Daha hızlı yazan başka bir mentor; öğrenciler yalnızca okuyup düzeltsin"
+                },
+                "next": "not-student"
+              }
+            ]
+          },
+          {
+            "id": "related",
+            "text": {
+              "en": "The student submitter must not be related to the mentor being nominated, so this submission does not meet the requirements.",
+              "tr": "Başvuru yapan öğrenci aday gösterilen mentorla akraba olmamalıdır; bu başvuru şartları karşılamıyor."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "not-student",
+            "text": {
+              "en": "FIRST says the WFFA submission must be a student-led effort. An essay written by a mentor does not meet that, and it cannot show the students' own voice that the award is about.",
+              "tr": "FIRST, WFFA başvurusunun öğrenci liderliğinde bir çaba olması gerektiğini söyler. Bir mentorun yazdığı kompozisyon bunu karşılamaz ve ödülün özü olan öğrencilerin kendi sesini gösteremez."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "draft",
+            "text": {
+              "en": "The two students collect ideas from the team. What goes into the essay?",
+              "tr": "İki öğrenci takımdan fikir topluyor. Kompozisyona ne girer?"
+            },
+            "choices": [
+              {
+                "id": "stories",
+                "text": {
+                  "en": "Three specific moments where Deniz's way of explaining changed how students worked, with what happened next",
+                  "tr": "Deniz'in anlatma biçiminin öğrencilerin çalışmasını değiştirdiği üç somut an ve sonrasında olanlar"
+                },
+                "next": "strong"
+              },
+              {
+                "id": "cv",
+                "text": {
+                  "en": "Deniz's degrees, job titles and years of experience",
+                  "tr": "Deniz'in diplomaları, iş unvanları ve deneyim yılları"
+                },
+                "next": "weak"
+              }
+            ]
+          },
+          {
+            "id": "strong",
+            "text": {
+              "en": "The essay shows motivation through communication with concrete student experiences, exactly what the WFFA is judged on. The students submit it in English, under 3,000 characters, with a headshot, before 4 February 2027.",
+              "tr": "Kompozisyon, iletişim yoluyla motivasyonu somut öğrenci deneyimleriyle gösteriyor; WFFA tam olarak buna göre değerlendirilir. Öğrenciler onu İngilizce, 3.000 karakterin altında ve bir vesikalık fotoğrafla 4 Şubat 2027'den önce gönderiyor."
+            },
+            "outcome": "success"
+          },
+          {
+            "id": "weak",
+            "text": {
+              "en": "A résumé says nothing about how Deniz inspired the team. The essay is judged on student participation, creativity of effort and motivation through communication, and this draft shows none of them.",
+              "tr": "Bir özgeçmiş, Deniz'in takıma nasıl ilham verdiği hakkında hiçbir şey söylemez. Kompozisyon öğrenci katılımı, çabanın yaratıcılığı ve iletişim yoluyla motivasyona göre değerlendirilir; bu taslak bunların hiçbirini göstermiyor."
+            },
+            "outcome": "failure"
+          }
+        ]
+      }
+    }
+  ]
+}

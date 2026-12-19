@@ -1,0 +1,440 @@
+{
+  "slug": "talking-to-judges",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/best-practices-for-teams.pdf",
+      "title": "Best Practices for FIRST Robotics Competition Judged Awards",
+      "version": "Rev. Feb 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/inside-look-at-judging-process.pdf",
+      "title": "An Inside Look at the Judging Process – FIRST Robotics Competition",
+      "version": "Rev. Feb 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/judge-manual.pdf",
+      "title": "2027 FIRST Robotics Competition Judge Manual",
+      "version": "2027 season, Version 2 (12/2/2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/award-workbook.pdf",
+      "title": "FIRST Robotics Competition Award Workbook",
+      "version": "Rev. Oct 2026 (2027 season)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf",
+      "title": "FIRST Robotics Competition and FIRST Tech Challenge Safety Manual",
+      "version": "Rev. Sep. 2026",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "**How pit judging works**\n\nMost FIRST Robotics Competition awards are decided through **[[concept:pit-judging|pit judging]]**: informal **[[concept:judges-interview|judges' interviews]]** in your pit. From FIRST's documents (Best Practices and Inside Look, Rev. Feb 2026; 2027 Judge Manual):\n\n- Judges interview teams during the official competition, generally not on a Regional's practice day or a District's load-in night unless announced.\n- They come in groups of 2 or 3. By the end of day 1 every team should have had one interview focused on **team** awards and one on **machine** awards.\n- Judges nominate teams, then come back to re-interview them for specific awards. The Judge Advisor leads the final discussion, and judges \"spread the wealth\": a team cannot win more than one team award at an event.\n- Match Observer judges watch matches, and pit judges check what teams told them against what happened on the field.",
+        "tr": "**Pit değerlendirmesi nasıl işler?**\n\nFIRST Robotics Competition ödüllerinin çoğu **[[concept:pit-judging|pit değerlendirmesiyle]]**, yani pit'inde yapılan resmî olmayan **[[concept:judges-interview|hakem mülakatlarıyla]]** belirlenir. FIRST belgelerine göre (Best Practices ve Inside Look, Rev. Şubat 2026; 2027 Judge Manual):\n\n- Hakemler takımlarla resmî yarışma sırasında görüşür; duyurulmadıkça genellikle Regional'ların antrenman gününde veya District'lerin yükleme akşamında görüşme olmaz.\n- 2 veya 3 kişilik gruplar hâlinde gelirler. 1. günün sonunda her takımın biri **takım** ödüllerine, biri **makine** ödüllerine odaklanan iki görüşmesi olmuş olmalıdır.\n- Hakemler takımları aday gösterir, sonra belirli ödüller için yeniden görüşmeye gelir. Son tartışmayı Judge Advisor yönetir ve hakemler ödülleri \"dağıtır\": bir takım bir etkinlikte birden fazla takım ödülü kazanamaz.\n- Match Observer hakemleri maçları izler; pit hakemleri takımların anlattıklarını sahada olanlarla karşılaştırır."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "when-judging",
+        "type": "true-false",
+        "prompt": {
+          "en": "At a Regional, pit judges usually start their interviews on practice day, so the team should have its full pit display ready by then.",
+          "tr": "Bir Regional'da pit hakemleri görüşmelere genellikle antrenman gününde başlar; bu yüzden takımın tüm pit düzeni o güne hazır olmalıdır."
+        },
+        "explanation": {
+          "en": "False. FIRST's Best Practices says judges interview teams during the official competition, which generally means no judges on practice day at a Regional (or load-in night at a District) unless announced otherwise.",
+          "tr": "Yanlış. FIRST'in Best Practices belgesi hakemlerin takımlarla resmî yarışma sırasında görüştüğünü söyler; bu, aksi duyurulmadıkça genellikle Regional'larda antrenman gününde (veya District'lerde yükleme akşamında) hakem olmadığı anlamına gelir."
+        },
+        "hint": {
+          "en": "When does the \"official competition\" begin?",
+          "tr": "\"Resmî yarışma\" ne zaman başlar?"
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "judging-day",
+        "type": "sequence",
+        "prompt": {
+          "en": "An event uses the Split Awards model. Put the judging steps in order.",
+          "tr": "Bir etkinlik Split Awards modelini kullanıyor. Değerlendirme adımlarını sıraya koy."
+        },
+        "explanation": {
+          "en": "In the Split Awards model (Inside Look, Rev. Feb 2026) the same pair of judges interviews teams for team awards in the morning of day 1 and for machine awards in the afternoon. Judges then nominate teams, re-interview them for specific awards, and the Judge Advisor facilitates the discussion that selects the winners.",
+          "tr": "Split Awards modelinde (Inside Look, Rev. Şubat 2026) aynı hakem ikilisi 1. günün sabahı takımlarla takım ödülleri, öğleden sonra makine ödülleri için görüşür. Ardından hakemler takımları aday gösterir, belirli ödüller için yeniden görüşür ve kazananları seçen tartışmayı Judge Advisor yönetir."
+        },
+        "hint": {
+          "en": "Nominations come before re-interviews.",
+          "tr": "Aday gösterme yeniden görüşmeden önce gelir."
+        },
+        "items": [
+          {
+            "en": "Day 1 morning: judges interview teams about team awards",
+            "tr": "1. gün sabah: hakemler takımlarla takım ödülleri hakkında görüşür"
+          },
+          {
+            "en": "Day 1 afternoon: the same judges interview teams about machine awards",
+            "tr": "1. gün öğleden sonra: aynı hakemler takımlarla makine ödülleri hakkında görüşür"
+          },
+          {
+            "en": "Judges nominate teams for awards",
+            "tr": "Hakemler takımları ödüllere aday gösterir"
+          },
+          {
+            "en": "Judges re-interview nominated teams for specific awards",
+            "tr": "Hakemler aday takımlarla belirli ödüller için yeniden görüşür"
+          },
+          {
+            "en": "The Judge Advisor leads the discussion that picks the winners",
+            "tr": "Judge Advisor kazananları seçen tartışmayı yönetir"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Everyone answers, with evidence**\n\nFIRST's Best Practices says judges talk to the students, not the mentors, and that all awards are earned by the team, so everyone should be able to describe it and answer questions. The 2027 Judge Manual adds that students and mentors are expected to work together: a team's work is not discounted because mentors helped. So you can honestly say \"we designed it with our mentor\", and then explain what **you** understand and did.\n\nA simple structure for a short answer (general communication practice, not a FIRST rule):\n\n1. Answer the question directly in one sentence.\n2. Give one specific example.\n3. Add evidence: a number, a date, a photo, a test result (see **[[concept:impact-evidence|impact evidence]]**).\n4. Say what you learned or what you are improving.\n\nBe honest about weaknesses. Judges compare your answers with the Match Observers' notes, and an overstated claim is easy to spot.",
+        "tr": "**Herkes yanıt verir, kanıtla**\n\nFIRST'in Best Practices belgesi hakemlerin mentorlarla değil öğrencilerle konuştuğunu ve tüm ödüllerin takım tarafından kazanıldığını, bu yüzden herkesin takımı anlatıp soruları yanıtlayabilmesi gerektiğini söyler. 2027 Judge Manual, öğrencilerle mentorların birlikte çalışmasının beklendiğini de ekler: mentorlar yardım etti diye takımın emeği küçümsenmez. Yani \"mentorumuzla birlikte tasarladık\" demek dürüst bir yanıttır; ardından **senin** ne anladığını ve ne yaptığını anlat.\n\nKısa bir yanıt için basit bir yapı (genel iletişim uygulaması, FIRST kuralı değil):\n\n1. Soruyu tek cümleyle doğrudan yanıtla.\n2. Somut bir örnek ver.\n3. Kanıt ekle: bir sayı, bir tarih, bir fotoğraf, bir test sonucu (bkz. **[[concept:impact-evidence|etki kanıtı]]**).\n4. Ne öğrendiğini ya da neyi geliştirdiğini söyle.\n\nZayıf yönler konusunda dürüst ol. Hakemler yanıtlarını Match Observer notlarıyla karşılaştırır ve abartılı bir iddia kolayca fark edilir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "safety-answer",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A judge asks a question from the Award Workbook's list: \"How do you ensure that your team is following correct safety practices?\" Which answer is strongest?",
+          "tr": "Bir hakem Award Workbook'taki listeden bir soru soruyor: \"Takımınızın doğru güvenlik uygulamalarını izlediğinden nasıl emin oluyorsunuz?\" Hangi yanıt en güçlü?"
+        },
+        "explanation": {
+          "en": "It answers directly, gives a specific practice (a daily checklist run by the student safety captain, which the Safety Manual encourages), adds checkable evidence (the frayed cable they found) and offers to show the checklist.",
+          "tr": "Doğrudan yanıt veriyor, somut bir uygulama anlatıyor (Safety Manual'ın teşvik ettiği, öğrenci güvenlik kaptanının yürüttüğü günlük kontrol listesi), doğrulanabilir bir kanıt ekliyor (buldukları yıpranmış kablo) ve listeyi göstermeyi teklif ediyor."
+        },
+        "hint": {
+          "en": "Look for the answer with a specific practice and something the judge could check.",
+          "tr": "Somut bir uygulama ve hakemin kontrol edebileceği bir şey içeren yanıtı ara."
+        },
+        "options": [
+          {
+            "id": "checklist",
+            "text": {
+              "en": "\"Our student safety captain walks the pit with a checklist every morning. Yesterday that found a frayed charger cable, which we replaced. Would you like to see the checklist?\"",
+              "tr": "\"Öğrenci güvenlik kaptanımız her sabah kontrol listesiyle pit'i dolaşıyor. Dün bu sayede yıpranmış bir şarj kablosu bulduk ve değiştirdik. Listeyi görmek ister misiniz?\""
+            }
+          },
+          {
+            "id": "never-hurt",
+            "text": {
+              "en": "\"We are a very safe team. Nobody has ever been hurt.\"",
+              "tr": "\"Çok güvenli bir takımız. Hiç kimse yaralanmadı.\""
+            },
+            "feedback": {
+              "en": "A general claim with no practice behind it. Judges want to hear how you keep the team safe.",
+              "tr": "Arkasında bir uygulama olmayan genel bir iddia. Hakemler takımı nasıl güvende tuttuğunuzu duymak ister."
+            }
+          },
+          {
+            "id": "ask-mentor",
+            "text": {
+              "en": "\"Our mentor is in charge of safety; she can explain it better.\"",
+              "tr": "\"Güvenlikten mentorumuz sorumlu; o daha iyi anlatır.\""
+            },
+            "feedback": {
+              "en": "Judges talk to the students. Every member should be able to explain the team's practices.",
+              "tr": "Hakemler öğrencilerle konuşur. Her üye takımın uygulamalarını anlatabilmelidir."
+            }
+          },
+          {
+            "id": "hundred",
+            "text": {
+              "en": "\"We follow 100% of the Safety Manual at all times.\"",
+              "tr": "\"Safety Manual'a her zaman %100 uyuyoruz.\""
+            },
+            "feedback": {
+              "en": "An absolute claim without an example is hard to believe and impossible for the judge to check.",
+              "tr": "Örneksiz kesin bir iddia inandırıcı değildir ve hakem tarafından kontrol edilemez."
+            }
+          }
+        ],
+        "correct": [
+          "checklist"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "evidence-match",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each judge question with the evidence that supports the answer best.",
+          "tr": "Her hakem sorusunu, yanıtı en iyi destekleyen kanıtla eşleştir."
+        },
+        "explanation": {
+          "en": "Each answer is strongest with evidence that matches what that award's guidelines ask about: reliable autonomous performance, recent measurable outreach (Engineering Inspiration), a theme and its origin across the team (Imagery), relationships with other teams (Gracious Professionalism) and budgets and plans (Team Sustainability).",
+          "tr": "Her yanıt, ilgili ödül yönergesinin sorduğu şeye uyan kanıtla en güçlü hâline gelir: güvenilir otonom performans, yakın tarihli ve ölçülebilir outreach (Engineering Inspiration), takımın her yerinde görünen tema ve kökeni (Imagery), diğer takımlarla ilişkiler (Gracious Professionalism) ve bütçe ile planlar (Team Sustainability)."
+        },
+        "hint": {
+          "en": "Ask yourself: what would prove this answer?",
+          "tr": "Kendine sor: bu yanıtı ne kanıtlar?"
+        },
+        "pairs": [
+          {
+            "id": "auto",
+            "left": {
+              "en": "\"How reliable is your autonomous routine?\"",
+              "tr": "\"Otonom rutininiz ne kadar güvenilir?\""
+            },
+            "right": {
+              "en": "Success count from practice runs and matches",
+              "tr": "Antrenman denemeleri ve maçlardaki başarı sayısı"
+            }
+          },
+          {
+            "id": "outreach",
+            "left": {
+              "en": "\"What outreach have you done this year?\"",
+              "tr": "\"Bu yıl hangi outreach çalışmalarını yaptınız?\""
+            },
+            "right": {
+              "en": "Dates and attendance of this year's events",
+              "tr": "Bu yılki etkinliklerin tarihleri ve katılımcı sayıları"
+            }
+          },
+          {
+            "id": "imagery",
+            "left": {
+              "en": "\"How does your team integrate imagery and branding?\"",
+              "tr": "\"Takımınız görsel kimliği ve markayı nasıl bütünleştiriyor?\""
+            },
+            "right": {
+              "en": "Where the theme came from and how it shows on robot, shirts and pit",
+              "tr": "Temanın nereden geldiği ve robotta, tişörtlerde, pit'te nasıl göründüğü"
+            }
+          },
+          {
+            "id": "gp",
+            "left": {
+              "en": "\"Who have you helped this season?\"",
+              "tr": "\"Bu sezon kime yardım ettiniz?\""
+            },
+            "right": {
+              "en": "A specific team you helped and what you did",
+              "tr": "Yardım ettiğiniz belirli bir takım ve ne yaptığınız"
+            }
+          },
+          {
+            "id": "budget",
+            "left": {
+              "en": "\"How does your team budget for the season?\"",
+              "tr": "\"Takımınız sezon bütçesini nasıl yapıyor?\""
+            },
+            "right": {
+              "en": "This year's budget and the plan for next season's funds",
+              "tr": "Bu yılın bütçesi ve gelecek sezonun kaynakları için plan"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**What judges will and will not do**\n\nFrom the 2027 Judge Manual and the Award Workbook (Rev. Oct 2026):\n\n- Judges take team materials but are not expected to read everything, and materials are usually not returned: never hand over your only copy, and say the most important things out loud.\n- Judges do not touch your robot unless you invite them.\n- Judges give only general positive feedback; they will not tell you what would make you a stronger award candidate.\n- If a judge wants to keep in touch, it goes through an adult mentor, not directly with a student.\n- Many judges end with \"Is there anything you would like to tell us that we did not cover?\" Prepare one strong example for that moment, for instance about your **[[concept:engineering-inspiration-award|outreach]]** work.",
+        "tr": "**Hakemler neyi yapar, neyi yapmaz?**\n\n2027 Judge Manual ve Award Workbook'a (Rev. Ekim 2026) göre:\n\n- Hakemler takım materyallerini alır ama her şeyi okumaları beklenmez ve materyaller genellikle geri verilmez: tek kopyanı asla verme ve en önemli şeyleri sözlü olarak söyle.\n- Hakemler sen davet etmedikçe robotuna dokunmaz.\n- Hakemler yalnızca genel olumlu geri bildirim verir; seni daha güçlü bir ödül adayı yapacak şeyleri söylemezler.\n- Bir hakem iletişimde kalmak isterse bu bir öğrenciyle doğrudan değil, yetişkin bir mentor üzerinden olur.\n- Birçok hakem \"Konuşmadığımız ama bize anlatmak istediğiniz bir şey var mı?\" sorusuyla bitirir. Bu an için güçlü bir örnek hazırla; örneğin **[[concept:engineering-inspiration-award|outreach]]** çalışmalarından."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "judge-facts",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which statements about pit judging match FIRST's 2027-season documents? Select all that apply.",
+          "tr": "Pit değerlendirmesiyle ilgili hangi ifadeler FIRST'in 2027 sezonu belgeleriyle uyuşuyor? Uyanların hepsini seç."
+        },
+        "explanation": {
+          "en": "Judges may re-interview nominated teams and do not touch the robot unless invited (Judge Manual). They give only general positive feedback, and handouts are usually not returned, so never hand over your only copy.",
+          "tr": "Hakemler aday takımlarla yeniden görüşebilir ve davet edilmedikçe robota dokunmaz (Judge Manual). Yalnızca genel olumlu geri bildirim verirler ve broşürler genellikle geri verilmez; bu yüzden tek kopyanı asla verme."
+        },
+        "hint": {
+          "en": "Two statements are true.",
+          "tr": "İki ifade doğru."
+        },
+        "options": [
+          {
+            "id": "reinterview",
+            "text": {
+              "en": "Judges may come back for a second interview about a specific award",
+              "tr": "Hakemler belirli bir ödül için ikinci bir görüşmeye gelebilir"
+            }
+          },
+          {
+            "id": "no-touch",
+            "text": {
+              "en": "Judges do not touch the robot unless the team invites them",
+              "tr": "Hakemler takım davet etmedikçe robota dokunmaz"
+            }
+          },
+          {
+            "id": "feedback",
+            "text": {
+              "en": "Judges tell the team what to improve to win an award",
+              "tr": "Hakemler ödül kazanmak için takıma neyi geliştirmesi gerektiğini söyler"
+            },
+            "feedback": {
+              "en": "The Judge Manual tells judges not to give specific feedback about what would make a team a stronger candidate.",
+              "tr": "Judge Manual hakemlere, bir takımı daha güçlü aday yapacak şeyler hakkında özel geri bildirim vermemelerini söyler."
+            }
+          },
+          {
+            "id": "returned",
+            "text": {
+              "en": "Judges return all handouts at the end of the day",
+              "tr": "Hakemler günün sonunda tüm broşürleri geri verir"
+            },
+            "feedback": {
+              "en": "Materials are usually not returned. Keep a copy.",
+              "tr": "Materyaller genellikle geri verilmez. Bir kopyasını sakla."
+            }
+          }
+        ],
+        "correct": [
+          "reinterview",
+          "no-touch"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "transcript",
+        "type": "error-detection",
+        "prompt": {
+          "en": "Read this pit conversation. Select the two lines where the team goes against FIRST's judging guidance.",
+          "tr": "Bu pit konuşmasını oku. Takımın FIRST'in değerlendirme rehberine aykırı davrandığı iki satırı seç."
+        },
+        "explanation": {
+          "en": "Line 3: judges talk to the students, not the mentors, so the mentor should let the students answer. Line 6: judges usually do not return materials, so handing over the only copy of the notebook risks losing it. Line 2 is good: every member can explain the robot, even outside their subteam.",
+          "tr": "3. satır: hakemler mentorlarla değil öğrencilerle konuşur; mentor yanıtı öğrencilere bırakmalıdır. 6. satır: hakemler materyalleri genellikle geri vermez; defterin tek kopyasını vermek onu kaybetme riski taşır. 2. satır iyi: her üye kendi alt takımının dışında da robotu anlatabilir."
+        },
+        "hint": {
+          "en": "Who is speaking, and what might not come back?",
+          "tr": "Kim konuşuyor ve ne geri gelmeyebilir?"
+        },
+        "code": "1. Judge: Hi! Can you tell us about your climber?\n2. Student A: Sure. I am on software, but I can explain how it works.\n3. Mentor: Let me take this one, I know the design best.\n4. Student A: It lifts in 4 seconds; we tested it 30 times this week.\n5. Judge: Do you have anything we can take with us?\n6. Student B: Here is our only copy of the design notebook, keep it.\n7. Student B: And here is a one-page summary with a photo of the robot.",
+        "errorLines": [
+          3,
+          6
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "honest-auto",
+        "type": "scenario",
+        "prompt": {
+          "en": "Two judges stop at your pit on day 1 to talk about machine awards. You are the drive team's scout, not a programmer.",
+          "tr": "İki hakem 1. gün makine ödülleri hakkında konuşmak için pit'inde duruyor. Sen sürüş ekibinin gözlemcisisin (scout), programcı değilsin."
+        },
+        "explanation": {
+          "en": "Judges check answers against Match Observers' notes and talk to students, not mentors (Inside Look, Judge Manual, Best Practices). Honest numbers, a clear improvement plan and bringing in the right student keep the conversation credible.",
+          "tr": "Hakemler yanıtları Match Observer notlarıyla karşılaştırır ve mentorlarla değil öğrencilerle konuşur (Inside Look, Judge Manual, Best Practices). Dürüst sayılar, net bir iyileştirme planı ve doğru öğrenciyi dâhil etmek konuşmayı güvenilir tutar."
+        },
+        "hint": {
+          "en": "What will the Match Observers have seen, and who should judges hear from?",
+          "tr": "Match Observer'lar ne görmüş olacak ve hakemler kimi dinlemeli?"
+        },
+        "start": "reliability",
+        "nodes": [
+          {
+            "id": "reliability",
+            "text": {
+              "en": "A judge asks: \"How reliable is your autonomous routine?\" Your scouting sheet shows it scored in 4 of 6 matches so far.",
+              "tr": "Bir hakem soruyor: \"Otonom rutininiz ne kadar güvenilir?\" Gözlem formuna göre şimdiye kadar 6 maçın 4'ünde puan aldı."
+            },
+            "choices": [
+              {
+                "id": "honest",
+                "text": {
+                  "en": "\"It scored in 4 of 6 matches. Both misses were when we started on the left, and the team is retuning that path now.\"",
+                  "tr": "\"6 maçın 4'ünde puan aldı. İki başarısızlık da soldan başladığımızda oldu, ekip şu anda o rotayı yeniden ayarlıyor.\""
+                },
+                "next": "who-wrote"
+              },
+              {
+                "id": "perfect",
+                "text": {
+                  "en": "\"It basically never misses.\"",
+                  "tr": "\"Neredeyse hiç kaçırmıyor.\""
+                },
+                "next": "checked"
+              }
+            ]
+          },
+          {
+            "id": "checked",
+            "text": {
+              "en": "The judges compare notes with the Match Observers, who saw two missed autonomous routines. The claim hurts the team's credibility for the rest of the interview.",
+              "tr": "Hakemler notlarını, iki başarısız otonom gören Match Observer'larla karşılaştırıyor. Bu iddia görüşmenin geri kalanında takımın güvenilirliğine zarar veriyor."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "who-wrote",
+            "text": {
+              "en": "The judge follows up: \"How does the robot know where it is during that routine?\" You know the basics but not the details.",
+              "tr": "Hakem soruyor: \"Bu rutin sırasında robot nerede olduğunu nasıl biliyor?\" Temelini biliyorsun ama ayrıntıları bilmiyorsun."
+            },
+            "choices": [
+              {
+                "id": "student-lead",
+                "text": {
+                  "en": "Explain what you know and offer to bring the programming lead, who is at the practice field",
+                  "tr": "Bildiğini anlat ve antrenman sahasında olan programlama liderini getirmeyi teklif et"
+                },
+                "next": "good"
+              },
+              {
+                "id": "mentor",
+                "text": {
+                  "en": "Wave over the programming mentor to explain the code",
+                  "tr": "Kodu anlatması için programlama mentorunu çağır"
+                },
+                "next": "mentor-talks"
+              }
+            ]
+          },
+          {
+            "id": "good",
+            "text": {
+              "en": "The judges hear an honest overview from you and arrange to come back for the programming lead. They leave with accurate notes that match what the Match Observers saw.",
+              "tr": "Hakemler senden dürüst bir genel bakış dinliyor ve programlama liderini görmek için tekrar gelmek üzere sözleşiyor. Match Observer'ların gördükleriyle uyuşan doğru notlarla ayrılıyorlar."
+            },
+            "outcome": "success"
+          },
+          {
+            "id": "mentor-talks",
+            "text": {
+              "en": "The judges politely say they would like to hear from students. FIRST's guidance is that judges talk to students, not mentors, so the answer they needed did not come from the team's students.",
+              "tr": "Hakemler kibarca öğrencileri dinlemek istediklerini söylüyor. FIRST'in rehberine göre hakemler mentorlarla değil öğrencilerle konuşur; ihtiyaç duydukları yanıt takımın öğrencilerinden gelmedi."
+            },
+            "outcome": "failure"
+          }
+        ]
+      }
+    }
+  ]
+}

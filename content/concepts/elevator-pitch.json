@@ -1,0 +1,50 @@
+{
+  "slug": "elevator-pitch",
+  "track": "pr",
+  "title": {
+    "en": "Elevator pitch",
+    "tr": "Asansör konuşması (kısa tanıtım)"
+  },
+  "summary": {
+    "en": "A short, practised spoken introduction of the team that a student can give in about a minute and adapt to the listener.",
+    "tr": "Bir öğrencinin yaklaşık bir dakikada yapabildiği, önceden çalışılmış ve dinleyiciye göre uyarlanan kısa sözlü takım tanıtımı."
+  },
+  "detail": {
+    "en": "FIRST's Fundraising Guide (Rev. July 2026) asks teams to \"craft their story\": know the key talking points well enough to tell them in a conversation in 2–3 minutes, \"similar to an elevator pitch\". The key points answer: what the team does, its mission and goals, what makes it unique, how support would help, and how it affects the community, backed by data the team has collected.\n\nA common general-practice structure (not a FIRST rule) for a shorter 30–60 second version is: who we are → one thing that makes us unique → one piece of evidence (a number or a story) → an invitation that fits the listener. The content stays true; only the emphasis changes for judges, sponsors or visitors.",
+    "tr": "FIRST'in Fundraising Guide belgesi (Rev. Temmuz 2026) takımlardan \"hikâyelerini oluşturmalarını\" ister: ana konuşma noktalarını bir sohbet sırasında 2–3 dakikada anlatabilecek kadar iyi bilmek, \"bir asansör konuşmasına benzer\" şekilde. Bu ana noktalar şunları yanıtlar: takım ne yapar, misyonu ve hedefleri nedir, onu farklı kılan ne, destek takıma nasıl yardımcı olur ve takım topluluğu nasıl etkiler; hepsi takımın topladığı verilerle desteklenir.\n\nDaha kısa, 30–60 saniyelik bir sürüm için yaygın bir genel uygulama yapısı (FIRST kuralı değildir): biz kimiz → bizi farklı kılan bir şey → bir kanıt (bir sayı ya da kısa bir hikâye) → dinleyiciye uygun bir davet. İçerik doğru kalır; hakem, sponsor veya ziyaretçiye göre yalnızca vurgu değişir."
+  },
+  "usage": {
+    "en": "Every student who works in the pit practises the pitch before the event, in front of teammates or family (FIRST's judging Best Practices recommends practising). The team agrees on the facts and numbers so everyone tells the same, accurate story.",
+    "tr": "Pit'te görev alan her öğrenci tanıtımı etkinlikten önce takım arkadaşlarının veya ailesinin önünde çalışır (FIRST'in jüri ödülleri Best Practices belgesi prova yapmayı önerir). Takım olgular ve sayılar üzerinde anlaşır, böylece herkes aynı ve doğru hikâyeyi anlatır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "\"Hi, we're team 0000 from a vocational high school. We're the only team in our city that builds every robot part in our own school workshop. This season 12 new students learned to machine parts. Would you like to see the intake they made?\" (Team number and figures are illustrative.)",
+        "tr": "\"Merhaba, biz bir meslek lisesinden 0000 numaralı takımız. Şehrimizde robotun bütün parçalarını kendi okul atölyesinde üreten tek takımız. Bu sezon 12 yeni öğrenci parça işlemeyi öğrendi. Yaptıkları intake mekanizmasını görmek ister misiniz?\" (Takım numarası ve sayılar örnektir.)"
+      }
+    }
+  ],
+  "related": [
+    "pit-judging",
+    "impact-evidence",
+    "team-brand",
+    "call-to-action",
+    "sponsor-packet",
+    "sponsor-pitch"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/best-practices-for-teams.pdf",
+      "title": "Best Practices for FIRST Robotics Competition Judged Awards",
+      "version": "Rev. Feb 2026",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

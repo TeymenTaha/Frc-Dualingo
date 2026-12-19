@@ -161,4 +161,5 @@ Achievement(criteria JSONB), UserAchievement, Notification
 | 18 ✅ | Software track completed to the planned seven paths: Object-Oriented Programming, WPILib Essentials, Command-Based Programming, Robot Architecture (21 lessons, 34 concepts) |
 | 19 ✅ | Mechanical track: Motors and Gearboxes, Mechanisms, CAD and Design, Manufacturing (21 lessons, 33 concepts) |
 | 20 ✅ | Electronics track: Motor Controllers, Power Management, Pneumatics, Electrical Troubleshooting (20 lessons, 26 concepts) |
+| 21 ✅ | PR track: Sponsor Relations, Events and Outreach Programs, Website and Digital Presence, Competition Presence (20 lessons, 20 concepts) |
 | Later | Java sandbox; editing paths and concepts in the panel |

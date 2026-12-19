@@ -1,0 +1,60 @@
+{
+  "slug": "woodie-flowers-award",
+  "track": "pr",
+  "title": {
+    "en": "Woodie Flowers Finalist Award",
+    "tr": "Woodie Flowers Finalist Award"
+  },
+  "summary": {
+    "en": "A FIRST award for a mentor, nominated by students, that celebrates effective communication in the art and science of engineering and design.",
+    "tr": "Öğrencilerin aday gösterdiği, mühendislik ve tasarımın sanatında ve biliminde etkili iletişimi kutlayan, mentorlara verilen bir FIRST ödülü."
+  },
+  "detail": {
+    "en": "Named after Dr. Woodie Flowers, it recognises a mentor who has done an outstanding job of motivation through communication. The 2026 Game Manual calls the Woodie Flowers Award the most prestigious mentoring award in FIRST. Facts for the 2027 season (Submitted Awards page and 2027 Judge Manual):\n\n- The submission must be student-led: the Lead Coach assigns one or two student submitters, who must not be related to the mentor. The mentor must be registered with the team and active.\n- The essay is in English, at most 3,000 characters, answering how the candidate inspired the team; it is judged on the level of student participation, creativity of effort and motivation through communication. A headshot is required.\n- A panel of past Woodie Flowers Award winners picks the Woodie Flowers Finalist (WFFA) before the event; it is not decided by the event's judges. A mentor can receive the WFFA only once.\n- At the FIRST Championship, the Woodie Flowers Award goes to one mentor who has received the WFFA in an earlier year and has been re-nominated.\n- 2027 deadline: 4 February 2027, 15:00 US Eastern Time.",
+    "tr": "Adını Dr. Woodie Flowers'tan alır ve iletişim yoluyla motive etmede olağanüstü iş çıkaran bir mentoru takdir eder. 2026 Game Manual, Woodie Flowers Award'u FIRST'teki en prestijli mentorluk ödülü olarak tanımlar. 2027 sezonu bilgileri (Submitted Awards sayfası ve 2027 Judge Manual):\n\n- Başvuru öğrenci liderliğinde olmalıdır: Lead Coach, mentorla akrabalığı olmayan bir veya iki öğrenciyi başvuru sahibi olarak atar. Mentor takıma kayıtlı ve aktif olmalıdır.\n- Kompozisyon İngilizcedir, en fazla 3.000 karakterdir ve adayın takıma nasıl ilham verdiğini anlatır; öğrenci katılımının düzeyi, çabanın yaratıcılığı ve iletişim yoluyla motivasyon açısından değerlendirilir. Bir vesikalık fotoğraf zorunludur.\n- Woodie Flowers Finalist (WFFA) etkinlikten önce, geçmiş Woodie Flowers Award kazananlarından oluşan bir panel tarafından seçilir; etkinlik hakemleri karar vermez. Bir mentor WFFA'yı yalnızca bir kez alabilir.\n- FIRST Championship'te Woodie Flowers Award, daha önceki bir yıl WFFA almış ve yeniden aday gösterilmiş bir mentora verilir.\n- 2027 son tarihi: 4 Şubat 2027, ABD Doğu saatiyle 15:00."
+  },
+  "usage": {
+    "en": "Students collect concrete moments during the season (how the mentor explained an idea, how they got quiet members involved) and write the essay themselves, in their own words, using first names only as the Submitted Awards page recommends.",
+    "tr": "Öğrenciler sezon boyunca somut anları toplar (mentorun bir fikri nasıl anlattığı, sessiz üyeleri nasıl dâhil ettiği) ve Submitted Awards sayfasının önerdiği gibi yalnızca ilk adları kullanarak kompozisyonu kendi cümleleriyle kendileri yazar."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Instead of \"Our mentor is amazing\", students describe a moment: \"When our gearbox failed, she drew the load path on the whiteboard and let us find the weak part ourselves; three of us now teach that method to new members.\" (Illustrative.)",
+        "tr": "\"Mentorumuz harika\" yerine öğrenciler bir anı anlatır: \"Dişli kutumuz bozulduğunda yük yolunu tahtaya çizdi ve zayıf parçayı bizim bulmamıza izin verdi; şimdi üçümüz bu yöntemi yeni üyelere öğretiyoruz.\" (Örnektir.)"
+      }
+    }
+  ],
+  "related": [
+    "first-leadership-award",
+    "gracious-professionalism",
+    "first-impact-award",
+    "judges-interview"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/submitted-awards",
+      "title": "Submitted Awards – FIRST Robotics Competition",
+      "version": "2027 season (FLA page updated 29 Jul 2026, WFFA 28 Aug 2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/awards",
+      "title": "Awards – FIRST Robotics Competition",
+      "version": "2027 season",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/judge-manual.pdf",
+      "title": "2027 FIRST Robotics Competition Judge Manual",
+      "version": "2027 season, Version 2 (12/2/2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 1.4 FIRST Ethos and Core Values",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

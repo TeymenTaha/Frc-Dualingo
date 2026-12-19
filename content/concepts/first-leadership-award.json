@@ -1,0 +1,61 @@
+{
+  "slug": "first-leadership-award",
+  "track": "pr",
+  "title": {
+    "en": "FIRST Leadership Award (formerly Dean's List)",
+    "tr": "FIRST Leadership Award (eski adıyla Dean's List)"
+  },
+  "summary": {
+    "en": "An individual FIRST award for outstanding 10th- and 11th-grade students; from 2010 to 2025 it was called the Dean's List Award.",
+    "tr": "10. ve 11. sınıftaki üstün öğrencilere verilen bireysel bir FIRST ödülü; 2010–2025 arasında adı Dean's List Award idi."
+  },
+  "detail": {
+    "en": "The FIRST Leadership Award recognises the dedication and individual contributions of outstanding secondary school students, for example in leadership, entrepreneurship and advancing the FIRST mission in their communities. Facts below are from FIRST's 2027-season Submitted Awards page, the 2027 Judge Manual and the FLA Guide (Rev. Feb 2026):\n\n- Each team may nominate up to two students in 10th or 11th grade (or 2–3 years before university) as Semi-finalists. Students who will start university next year, or who only mentor the team, are not eligible.\n- A mentor who is not related to the students writes five essays (up to 800 characters each, plus a 500-character extra box) and the Lead Coach or an FLA Submitter submits them on the FIRST Dashboard. 2027 deadline: 4 February 2027, 15:00 US Eastern Time.\n- The student needs a signed FIRST Consent and Release form to be interviewed.\n- The interview is a 6–10 minute conversation, with no presentation or handouts; only the student answers, and a mentor may only observe.\n- Regionals select 2 Finalists; District teams have a second interview at the District Championship. Ten FIRST Robotics Competition winners are chosen from the Finalists at the FIRST Championship without further interviews.",
+    "tr": "FIRST Leadership Award, üstün ortaöğretim öğrencilerinin bağlılığını ve bireysel katkılarını, örneğin liderlik, girişimcilik ve FIRST misyonunu topluluklarında ilerletme alanlarında takdir eder. Aşağıdaki bilgiler FIRST'in 2027 sezonu Submitted Awards sayfasından, 2027 Judge Manual'dan ve FLA Guide'dan (Rev. Şubat 2026) alınmıştır:\n\n- Her takım 10. veya 11. sınıftaki (ya da üniversiteye 2–3 yıl kalmış) en fazla iki öğrenciyi Semi-finalist olarak aday gösterebilir. Gelecek yıl üniversiteye başlayacak veya takıma yalnızca mentorluk yapan öğrenciler uygun değildir.\n- Öğrencilerle akrabalığı olmayan bir mentor beş kompozisyon yazar (her biri en fazla 800 karakter, ayrıca 500 karakterlik ek kutu); Lead Coach ya da bir FLA Submitter bunları FIRST Dashboard üzerinden gönderir. 2027 son tarihi: 4 Şubat 2027, ABD Doğu saatiyle 15:00.\n- Öğrencinin mülakata girebilmesi için imzalı FIRST Consent and Release formu gerekir.\n- Mülakat 6–10 dakikalık bir sohbettir; sunum veya broşür yoktur, yalnızca öğrenci yanıt verir, mentor sadece izleyebilir.\n- Regional'larda 2 Finalist seçilir; District takımları District Championship'te ikinci bir mülakata girer. FIRST Championship'te Finalistler arasından ek mülakat yapılmadan on FIRST Robotics Competition kazananı seçilir."
+  },
+  "usage": {
+    "en": "Teams choose nominees by the criteria, give the mentor specific, checkable examples, and help the nominee prepare: FIRST emails the essays to each Semi-finalist after the deadline, so the student can practise talking about everything written about them.",
+    "tr": "Takımlar adayları kriterlere göre seçer, mentora somut ve doğrulanabilir örnekler verir ve adayın hazırlanmasına yardım eder: FIRST son tarihten sonra kompozisyonları her Semi-finaliste e-postayla gönderir; böylece öğrenci kendisi hakkında yazılan her şeyi anlatmayı çalışabilir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Weak essay line: \"She is a natural leader.\" Stronger: \"She started our fall training programme; 11 of 14 new members finished it and two now lead subteams.\" (Illustrative.)",
+        "tr": "Zayıf cümle: \"Doğuştan bir lider.\" Daha güçlü: \"Sonbahar eğitim programımızı o başlattı; 14 yeni üyenin 11'i programı tamamladı ve ikisi şu anda alt takım yönetiyor.\" (Örnektir.)"
+      }
+    }
+  ],
+  "related": [
+    "woodie-flowers-award",
+    "judges-interview",
+    "first-impact-award",
+    "gracious-professionalism",
+    "impact-evidence"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/submitted-awards",
+      "title": "Submitted Awards – FIRST Robotics Competition",
+      "version": "2027 season (FLA page updated 29 Jul 2026, WFFA 28 Aug 2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/fla-guide.pdf",
+      "title": "FIRST Robotics Competition FIRST Leadership Award Guide",
+      "version": "2026 guide, Rev. Feb 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/first-leadership-award-winners",
+      "title": "FIRST Leadership Award Winners – FIRST Robotics Competition",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/judge-manual.pdf",
+      "title": "2027 FIRST Robotics Competition Judge Manual",
+      "version": "2027 season, Version 2 (12/2/2026)",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

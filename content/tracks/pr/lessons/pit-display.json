@@ -1,0 +1,806 @@
+{
+  "slug": "pit-display",
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 14 Event Rules and section 1.4 FIRST Ethos",
+      "version": "2026 season (REBUILT), manual version TU22; the 2027 manual is released at Kickoff on 9 January 2027",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/community-blog/2027-game-manual-updates",
+      "title": "2027 Game Manual Updates (FIRST community blog)",
+      "version": "Published 17 Dec 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf",
+      "title": "FIRST Robotics Competition and FIRST Tech Challenge Safety Manual",
+      "version": "Rev. Sep. 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/district-regional-events",
+      "title": "District & Regional Events – FIRST Robotics Competition",
+      "version": "2026 season page",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/award-workbook.pdf",
+      "title": "FIRST Robotics Competition Award Workbook",
+      "version": "Rev. Oct 2026 (2027 season)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/best-practices-for-teams.pdf",
+      "title": "Best Practices for FIRST Robotics Competition Judged Awards",
+      "version": "Rev. Feb 2026",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "**The pit: workshop and front door**\n\nAt a FIRST Robotics Competition event every team gets a pit, usually 10 ft × 10 ft × 10 ft (about 3 m on each side), marked with its team number so that team members, judges and visitors can find it (2026 Game Manual, section 14.5). It is where you repair the robot, but it is also where most people meet your team: FIRST's events page says all teams will have volunteer judges come by the pit to talk to students about their robot and outreach.\n\nThat makes your **[[concept:pit-display|pit display]]** part of your **[[concept:team-brand|team brand]]**. Visitors, sponsors, other teams and judges see the pit long before they read anything you wrote.",
+        "tr": "**Pit: hem atölye hem ön kapı**\n\nBir FIRST Robotics Competition etkinliğinde her takıma bir pit verilir; genellikle 10 ft × 10 ft × 10 ft'tir (her kenarı yaklaşık 3 m) ve takım üyeleri, hakemler ve ziyaretçiler bulabilsin diye takım numarasıyla işaretlenir (2026 Game Manual, bölüm 14.5). Robotu burada tamir edersin ama insanların takımınla tanıştığı yer de çoğunlukla burasıdır: FIRST'in etkinlik sayfası, her takımın pit'ine öğrencilerle robotları ve outreach çalışmaları hakkında konuşmak için gönüllü hakemlerin geleceğini söyler.\n\nBu yüzden **[[concept:pit-display|pit düzenin]]**, **[[concept:team-brand|takım markanın]]** bir parçasıdır. Ziyaretçiler, sponsorlar, diğer takımlar ve hakemler yazdığın herhangi bir şeyi okumadan çok önce pit'ini görür."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "no-sales",
+        "type": "true-false",
+        "prompt": {
+          "en": "Under the 2026 Event Rules, a team may sell team T-shirts in its pit to raise money for travel, as long as the money goes to the team.",
+          "tr": "2026 Event Rules'a göre bir takım, para takıma gittiği sürece yol masrafları için pit'inde takım tişörtü satabilir."
+        },
+        "explanation": {
+          "en": "False. Rule E110 says teams may not conduct sales at an event, including hats, shirts, food, raffle tickets or promotional products. Rule E111 also forbids giving out food. Raise money before the event, for example through sponsors.",
+          "tr": "Yanlış. E110 kuralı takımların etkinlikte satış yapamayacağını söyler; şapka, tişört, yiyecek, piyango bileti ve promosyon ürünleri de buna dâhildir. E111 kuralı yiyecek dağıtmayı da yasaklar. Parayı etkinlikten önce, örneğin sponsorlar aracılığıyla topla."
+        },
+        "hint": {
+          "en": "Look for a short rule in the Event Rules about money at events.",
+          "tr": "Event Rules'ta etkinlikte para konusunu düzenleyen kısa bir kural ara."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Pit rules that shape your display (2026 season)**\n\nThese come from the 2026 Game Manual, section 14 (Event Rules), and the FIRST Safety Manual (Rev. Sep. 2026). The 2027 Game Manual is released at Kickoff on 9 January 2027 with a restructured rule philosophy, so check the new rule numbers and wording before your event.\n\n- **Mount it securely**: signs, flags and displays must be securely mounted to the pit structure (E509). No structure may support people or store items overhead (E508).\n- **Stay inside**: set up fully within your pit and keep aisles clear (E502, E503).\n- **Height**: the Safety Manual enforces a 10-foot height limit for equipment and displays in the pits.\n- **Banners outside the pit**: get the Event Coordinator's permission first, never cover other teams' or sponsors' signs, share space fairly, do not block spectators, and keep the banner to 25 ft² (2.3 m²) or less (E113).\n- **No sales, no food giveaways** (E110, E111).\n- **Safety glasses** in the pit area for everyone (E101). FIRST's events page asks teams to bring safety glasses for the visitors they invite.\n\nThe Safety Manual also encourages each team to name a student **safety captain**, who checks the pit during the event.",
+        "tr": "**Pit düzenini belirleyen kurallar (2026 sezonu)**\n\nBunlar 2026 Game Manual'ın 14. bölümünden (Event Rules) ve FIRST Safety Manual'dan (Rev. Eylül 2026) alınmıştır. 2027 Game Manual, 9 Ocak 2027'deki Kickoff'ta yeniden düzenlenmiş bir kural anlayışıyla yayımlanacak; etkinliğinden önce yeni kural numaralarını ve ifadeleri kontrol et.\n\n- **Sağlam sabitle**: tabela, bayrak ve sergiler pit yapısına sağlam biçimde sabitlenmelidir (E509). İnsan taşıyan ya da başın üstünde eşya depolayan yapı kurulamaz (E508).\n- **İçeride kal**: her şeyi kendi pit'inin içine kur ve koridorları boş tut (E502, E503).\n- **Yükseklik**: Safety Manual pit'teki ekipman ve sergiler için 10 ft yükseklik sınırı uygular.\n- **Pit dışındaki afişler**: önce Event Coordinator'dan izin al, başka takımların veya sponsorların tabelalarını asla kapatma, alanı adil paylaş, seyircilerin görüşünü engelleme ve afişi 25 ft² (2,3 m²) veya daha küçük tut (E113).\n- **Satış yok, yiyecek dağıtımı yok** (E110, E111).\n- Pit alanında herkes için **koruyucu gözlük** (E101). FIRST'in etkinlik sayfası takımlardan davet ettikleri ziyaretçiler için de koruyucu gözlük getirmelerini ister.\n\nSafety Manual ayrıca her takımın bir öğrenciyi **güvenlik kaptanı** (safety captain) olarak belirlemesini teşvik eder; bu kişi etkinlik boyunca pit'i kontrol eder."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pit-rule-match",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each pit situation with what the 2026 rules or the Safety Manual require.",
+          "tr": "Her pit durumunu, 2026 kurallarının veya Safety Manual'ın gerektirdiği şeyle eşleştir."
+        },
+        "explanation": {
+          "en": "E113 covers banners outside the pit, E509 secure mounting, E503 clear aisles, E508 overhead storage, and E101 with the Safety Manual covers safety glasses. The Safety Manual sets the 10-foot height limit for pit displays.",
+          "tr": "Pit dışındaki afişleri E113, sağlam sabitlemeyi E509, boş koridorları E503, baş üstü depolamayı E508, koruyucu gözlüğü ise E101 ve Safety Manual düzenler. Pit sergileri için 10 ft yükseklik sınırını Safety Manual belirler."
+        },
+        "hint": {
+          "en": "Think about where each item is: outside the pit, above your head, in the aisle or on a visitor.",
+          "tr": "Her şeyin nerede olduğunu düşün: pit'in dışında mı, başının üstünde mi, koridorda mı yoksa bir ziyaretçinin üzerinde mi?"
+        },
+        "pairs": [
+          {
+            "id": "banner-out",
+            "left": {
+              "en": "A banner on the arena railing",
+              "tr": "Arena korkuluğundaki bir afiş"
+            },
+            "right": {
+              "en": "Event Coordinator's permission, 2.3 m² or less",
+              "tr": "Event Coordinator izni, en fazla 2,3 m²"
+            }
+          },
+          {
+            "id": "sign",
+            "left": {
+              "en": "The team-number sign on the pit frame",
+              "tr": "Pit iskeletindeki takım numarası tabelası"
+            },
+            "right": {
+              "en": "Securely mounted to the pit structure",
+              "tr": "Pit yapısına sağlam biçimde sabitlenmiş"
+            }
+          },
+          {
+            "id": "cart",
+            "left": {
+              "en": "The robot cart between matches",
+              "tr": "Maçlar arasında robot arabası"
+            },
+            "right": {
+              "en": "Inside the pit, aisle kept clear",
+              "tr": "Pit'in içinde, koridor boş"
+            }
+          },
+          {
+            "id": "shelf",
+            "left": {
+              "en": "Storage for spare parts",
+              "tr": "Yedek parçalar için depolama"
+            },
+            "right": {
+              "en": "Not on a structure above the work area",
+              "tr": "Çalışma alanının üstündeki bir yapıda değil"
+            }
+          },
+          {
+            "id": "visitor",
+            "left": {
+              "en": "A sponsor you invited into the pit",
+              "tr": "Pit'e davet ettiğin bir sponsor"
+            },
+            "right": {
+              "en": "Wears safety glasses you brought",
+              "tr": "Senin getirdiğin koruyucu gözlüğü takar"
+            }
+          },
+          {
+            "id": "tower",
+            "left": {
+              "en": "A tall display tower in the pit",
+              "tr": "Pit'teki yüksek bir sergi kulesi"
+            },
+            "right": {
+              "en": "No higher than 10 ft",
+              "tr": "10 ft'ten yüksek değil"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**One look, everywhere**\n\nThe **[[concept:imagery-award|Imagery Award]]** guidelines in the Award Workbook (Rev. Oct 2026) say the team must be able to describe its theme and its origins, and that the theme is incorporated into all aspects of the team: uniforms, pits, machine, mascot. Even if you are not aiming for that award, a consistent look makes the team easy to recognise and remember.\n\nFIRST's judging Best Practices (Rev. Feb 2026) adds two practical tips:\n\n- Keep handouts simple; a one-page summary of the robot or team, with a picture of the robot and your branding, works well. Use the **[[concept:first-wordmark|FIRST name]]** correctly on anything printed.\n- Always keep someone in the pit who can talk to judges, or leave a sign saying where to find the team (queue, practice field).\n\nMany teams turn that second tip into a **pit greeter** rota: one student at the front edge of the pit at all times, ready to welcome visitors and judges. This is common team practice, not a FIRST rule.",
+        "tr": "**Her yerde tek görünüm**\n\nAward Workbook'taki (Rev. Ekim 2026) **[[concept:imagery-award|Imagery Award]]** yönergeleri, takımın temasını ve temanın kökenini anlatabilmesi gerektiğini ve temanın takımın her yönüne işlenmiş olması gerektiğini söyler: kıyafetler, pit, robot, maskot. Bu ödülü hedeflemesen bile tutarlı bir görünüm takımı tanınır ve akılda kalır yapar.\n\nFIRST'in jüri ödülleri Best Practices belgesi (Rev. Şubat 2026) iki pratik ipucu ekler:\n\n- Broşürleri sade tut; robotun resmini ve takım markanı içeren, robotu veya takımı anlatan tek sayfalık bir özet iyi sonuç verir. Basılı her şeyde **[[concept:first-wordmark|FIRST adını]]** doğru kullan.\n- Pit'te her zaman hakemlerle konuşabilecek birini bırak ya da takımı nerede bulabileceklerini söyleyen bir tabela koy (sıra alanı, antrenman sahası).\n\nBirçok takım bu ikinci ipucunu bir **pit karşılayıcısı** nöbet listesine dönüştürür: pit'in ön kısmında her zaman ziyaretçileri ve hakemleri karşılamaya hazır bir öğrenci. Bu yaygın bir takım uygulamasıdır, FIRST kuralı değildir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "consistent-pit",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your team's theme is \"lighthouse\": navy and white, with a lighthouse mascot. Which pit plan best fits the Imagery Award guidelines?",
+          "tr": "Takımının teması \"deniz feneri\": lacivert ve beyaz, bir deniz feneri maskotu var. Hangi pit planı Imagery Award yönergelerine en iyi uyar?"
+        },
+        "explanation": {
+          "en": "The Award Workbook asks for a theme the team can explain and that runs through uniforms, pit, machine and mascot. One consistent palette across robot, shirts, banner and handout, plus students who can tell the story of the theme, is exactly that.",
+          "tr": "Award Workbook, takımın açıklayabildiği ve kıyafetlere, pit'e, robota ve maskota işlenmiş bir tema ister. Robot, tişört, afiş ve broşürde tek ve tutarlı bir renk paleti ve temanın hikâyesini anlatabilen öğrenciler tam olarak budur."
+        },
+        "hint": {
+          "en": "The guideline says \"all aspects of the team\".",
+          "tr": "Yönerge \"takımın her yönü\" diyor."
+        },
+        "options": [
+          {
+            "id": "all",
+            "text": {
+              "en": "Navy and white on the robot, shirts, pit banner and one-page handout, and every student can explain why the team chose a lighthouse",
+              "tr": "Robotta, tişörtlerde, pit afişinde ve tek sayfalık broşürde lacivert-beyaz; her öğrenci takımın neden deniz fenerini seçtiğini anlatabiliyor"
+            }
+          },
+          {
+            "id": "banner-only",
+            "text": {
+              "en": "A large, professionally printed lighthouse banner; the robot and shirts can stay in last year's colours",
+              "tr": "Profesyonelce basılmış büyük bir deniz feneri afişi; robot ve tişörtler geçen yılın renklerinde kalabilir"
+            },
+            "feedback": {
+              "en": "A single impressive banner is not integration. The guideline looks for the theme in uniforms, pit and machine together.",
+              "tr": "Tek bir etkileyici afiş bütünlük sağlamaz. Yönerge temayı kıyafet, pit ve robotta birlikte arar."
+            }
+          },
+          {
+            "id": "many-colours",
+            "text": {
+              "en": "Each subteam decorates its own corner of the pit in its favourite colours to show creativity",
+              "tr": "Her alt takım yaratıcılığını göstermek için pit'in kendi köşesini sevdiği renklerle süslüyor"
+            },
+            "feedback": {
+              "en": "Creative, but it breaks the single, recognisable look the Imagery Award describes.",
+              "tr": "Yaratıcı ama Imagery Award'un tarif ettiği tek ve tanınır görünümü bozuyor."
+            }
+          },
+          {
+            "id": "first-logo",
+            "text": {
+              "en": "Cover the pit with large copies of the FIRST logo so it looks official",
+              "tr": "Resmî görünsün diye pit'i büyük FIRST logolarıyla kaplamak"
+            },
+            "feedback": {
+              "en": "The award is about your own team's theme, and the FIRST logo must follow FIRST's brand guidelines; it does not replace your identity.",
+              "tr": "Ödül senin takımının kendi temasıyla ilgilidir; FIRST logosu da FIRST marka kurallarına uymalıdır ve takımının kimliğinin yerini tutmaz."
+            }
+          }
+        ],
+        "correct": [
+          "all"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pit-check",
+        "type": "hotspot",
+        "prompt": {
+          "en": "Your safety captain walks through the pit before it opens. Select every item that breaks the 2026 Event Rules.",
+          "tr": "Güvenlik kaptanın pit açılmadan önce bir tur atıyor. 2026 Event Rules'u ihlal eden her öğeyi seç."
+        },
+        "explanation": {
+          "en": "Four problems: the storage loft above the work area (E508), free candy (E111 forbids giving out food), the sticker sale (E110 forbids sales) and the toolbox in the aisle (E502 set up inside your pit, E503 keep aisles clear). The mounted banner, robot cart in the pit, spare safety glasses and simple handouts are all fine.",
+          "tr": "Dört sorun var: çalışma alanının üstündeki depolama katı (E508), bedava şeker (E111 yiyecek dağıtmayı yasaklar), çıkartma satışı (E110 satışı yasaklar) ve koridordaki takım çantası (E502 her şeyi pit'in içine kur, E503 koridorları boş tut). Sabitlenmiş afiş, pit'teki robot arabası, yedek koruyucu gözlükler ve sade broşürler sorun değil."
+        },
+        "hint": {
+          "en": "Check what is overhead, what is handed out or sold, and what is outside the pit line.",
+          "tr": "Başın üstünde ne var, ne dağıtılıyor veya satılıyor, pit çizgisinin dışında ne var, kontrol et."
+        },
+        "diagram": {
+          "width": 540,
+          "height": 420,
+          "description": {
+            "en": "Top view of a team pit with a neighbouring pit on the right and an aisle at the bottom. Labelled items: team banner, work table with robot, a storage loft, robot cart, spare safety glasses, handouts, free candy, a sticker sale and a toolbox.",
+            "tr": "Sağda komşu pit, altta koridor olan bir takım pit'inin üstten görünüşü. Etiketli öğeler: takım afişi, robotlu çalışma masası, bir depolama katı, robot arabası, yedek koruyucu gözlükler, broşürler, bedava şeker, çıkartma satışı ve bir takım çantası."
+          },
+          "elements": [
+            {
+              "kind": "text",
+              "x": 210,
+              "y": 24,
+              "text": {
+                "en": "Top view of a team pit",
+                "tr": "Bir takım pit'inin üstten görünüşü"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "tone": "muted",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 40,
+              "y": 40,
+              "width": 340,
+              "height": 300,
+              "tone": "default"
+            },
+            {
+              "kind": "rect",
+              "x": 390,
+              "y": 40,
+              "width": 140,
+              "height": 300,
+              "tone": "muted",
+              "dashed": true
+            },
+            {
+              "kind": "text",
+              "x": 460,
+              "y": 190,
+              "text": {
+                "en": "Neighbour pit",
+                "tr": "Komşu pit"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "muted"
+            },
+            {
+              "kind": "rect",
+              "x": 10,
+              "y": 350,
+              "width": 520,
+              "height": 60,
+              "tone": "muted",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 470,
+              "y": 385,
+              "text": {
+                "en": "Aisle",
+                "tr": "Koridor"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "muted",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 60,
+              "y": 50,
+              "width": 300,
+              "height": 30,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 210,
+              "y": 70,
+              "text": {
+                "en": "Team banner (mounted to pit frame)",
+                "tr": "Takım afişi (pit iskeletine sabit)"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "accent"
+            },
+            {
+              "kind": "rect",
+              "x": 60,
+              "y": 105,
+              "width": 195,
+              "height": 75,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 157,
+              "y": 147,
+              "text": {
+                "en": "Work table + robot",
+                "tr": "Çalışma masası + robot"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 265,
+              "y": 105,
+              "width": 105,
+              "height": 75,
+              "tone": "default",
+              "dashed": true
+            },
+            {
+              "kind": "text",
+              "x": 317,
+              "y": 138,
+              "text": {
+                "en": "Storage loft",
+                "tr": "Masanın üstünde"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "text",
+              "x": 317,
+              "y": 156,
+              "text": {
+                "en": "above the table",
+                "tr": "depolama katı"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 60,
+              "y": 195,
+              "width": 120,
+              "height": 60,
+              "tone": "default"
+            },
+            {
+              "kind": "text",
+              "x": 120,
+              "y": 230,
+              "text": {
+                "en": "Robot cart",
+                "tr": "Robot arabası"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 195,
+              "y": 195,
+              "width": 175,
+              "height": 60,
+              "tone": "success",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 282,
+              "y": 230,
+              "text": {
+                "en": "Spare safety glasses",
+                "tr": "Yedek koruyucu gözlük"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 60,
+              "y": 272,
+              "width": 120,
+              "height": 55,
+              "tone": "accent"
+            },
+            {
+              "kind": "text",
+              "x": 120,
+              "y": 304,
+              "text": {
+                "en": "One-page handouts",
+                "tr": "Tek sayfalık broşür"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 190,
+              "y": 272,
+              "width": 85,
+              "height": 55,
+              "tone": "default"
+            },
+            {
+              "kind": "text",
+              "x": 232,
+              "y": 304,
+              "text": {
+                "en": "Free candy",
+                "tr": "Bedava şeker"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 285,
+              "y": 272,
+              "width": 85,
+              "height": 55,
+              "tone": "default"
+            },
+            {
+              "kind": "text",
+              "x": 327,
+              "y": 296,
+              "text": {
+                "en": "Sticker",
+                "tr": "Çıkartma"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "text",
+              "x": 327,
+              "y": 314,
+              "text": {
+                "en": "sale",
+                "tr": "satışı"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 150,
+              "y": 358,
+              "width": 120,
+              "height": 44,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 210,
+              "y": 385,
+              "text": {
+                "en": "Toolbox",
+                "tr": "Takım çantası"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "banner",
+            "area": {
+              "kind": "rect",
+              "x": 60,
+              "y": 50,
+              "width": 300,
+              "height": 30
+            },
+            "feedback": {
+              "en": "The banner is mounted to the pit frame inside the pit, as E509 asks.",
+              "tr": "Afiş, E509'un istediği gibi pit içinde iskelete sabitlenmiş."
+            }
+          },
+          {
+            "id": "table",
+            "area": {
+              "kind": "rect",
+              "x": 60,
+              "y": 105,
+              "width": 195,
+              "height": 75
+            },
+            "feedback": {
+              "en": "Working on the robot at a table in the pit is what the pit is for.",
+              "tr": "Pit'teki masada robot üzerinde çalışmak, pit'in asıl amacı."
+            }
+          },
+          {
+            "id": "loft",
+            "area": {
+              "kind": "rect",
+              "x": 265,
+              "y": 105,
+              "width": 105,
+              "height": 75
+            }
+          },
+          {
+            "id": "cart",
+            "area": {
+              "kind": "rect",
+              "x": 60,
+              "y": 195,
+              "width": 120,
+              "height": 60
+            },
+            "feedback": {
+              "en": "Carts must stay in the team pit when not in use, so this is correct.",
+              "tr": "Arabalar kullanılmadığında takım pit'inde kalmalıdır; bu doğru."
+            }
+          },
+          {
+            "id": "glasses",
+            "area": {
+              "kind": "rect",
+              "x": 195,
+              "y": 195,
+              "width": 175,
+              "height": 60
+            },
+            "feedback": {
+              "en": "Spare safety glasses for visitors are encouraged by FIRST.",
+              "tr": "Ziyaretçiler için yedek koruyucu gözlük FIRST tarafından teşvik edilir."
+            }
+          },
+          {
+            "id": "handouts",
+            "area": {
+              "kind": "rect",
+              "x": 60,
+              "y": 272,
+              "width": 120,
+              "height": 55
+            },
+            "feedback": {
+              "en": "Simple one-page handouts are recommended in FIRST's Best Practices.",
+              "tr": "Sade tek sayfalık broşürler FIRST'in Best Practices belgesinde önerilir."
+            }
+          },
+          {
+            "id": "candy",
+            "area": {
+              "kind": "rect",
+              "x": 190,
+              "y": 272,
+              "width": 85,
+              "height": 55
+            }
+          },
+          {
+            "id": "stickers",
+            "area": {
+              "kind": "rect",
+              "x": 285,
+              "y": 272,
+              "width": 85,
+              "height": 55
+            }
+          },
+          {
+            "id": "toolbox",
+            "area": {
+              "kind": "rect",
+              "x": 150,
+              "y": 358,
+              "width": 120,
+              "height": 44
+            }
+          }
+        ],
+        "correct": [
+          "loft",
+          "candy",
+          "stickers",
+          "toolbox"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "banner-length",
+        "type": "numeric",
+        "prompt": {
+          "en": "You want to hang a banner on the arena railing (with the Event Coordinator's permission). Your printer makes banners 0.8 m tall. Under the 2026 limit of 2.3 m² for banners outside the pit, what is the longest banner you may hang, in metres?",
+          "tr": "Arena korkuluğuna (Event Coordinator'ın izniyle) bir afiş asmak istiyorsun. Matbaan afişleri 0,8 m yüksekliğinde basıyor. Pit dışındaki afişler için 2026 sınırı olan 2,3 m²'ye göre asabileceğin en uzun afiş kaç metredir?"
+        },
+        "explanation": {
+          "en": "Area = height × length, so length = 2.3 m² ÷ 0.8 m = 2.875 m (about 2.9 m). Rule E113 F limits banners hung outside team pits to 25 ft² (2.3 m²); stay below it, and remember the rule numbers may change in the 2027 manual.",
+          "tr": "Alan = yükseklik × uzunluk, dolayısıyla uzunluk = 2,3 m² ÷ 0,8 m = 2,875 m (yaklaşık 2,9 m). E113 F kuralı pit dışına asılan afişleri 25 ft² (2,3 m²) ile sınırlar; bunun altında kal ve 2027 kitapçığında kural numaralarının değişebileceğini unutma."
+        },
+        "hint": {
+          "en": "Divide the allowed area by the height.",
+          "tr": "İzin verilen alanı yüksekliğe böl."
+        },
+        "answer": 2.875,
+        "tolerance": 0.03,
+        "unit": {
+          "en": "m",
+          "tr": "m"
+        },
+        "commonMistakes": [
+          {
+            "value": 1.84,
+            "feedback": {
+              "en": "You multiplied 2.3 by 0.8. Length = area ÷ height.",
+              "tr": "2,3'ü 0,8 ile çarptın. Uzunluk = alan ÷ yükseklik."
+            }
+          },
+          {
+            "value": 31.25,
+            "feedback": {
+              "en": "You used 25, which is the limit in square feet, with a height in metres. Use 2.3 m².",
+              "tr": "Fit kare cinsinden olan 25 sınırını metre cinsinden yükseklikle kullandın. 2,3 m² kullan."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pit-plan-review",
+        "type": "error-detection",
+        "prompt": {
+          "en": "A student drafted the pit plan for your first regional. Select the two lines that break the 2026 Event Rules.",
+          "tr": "Bir öğrenci ilk regional'ınız için pit planını taslak olarak hazırladı. 2026 Event Rules'u ihlal eden iki satırı seç."
+        },
+        "explanation": {
+          "en": "Line 3 breaks E113: banners outside the pit need the Event Coordinator's permission and must not cover sponsor or other teams' signs. Line 6 breaks E108, which bans noisemakers such as air horns. The other lines follow the rules and FIRST's Best Practices (someone in the pit or a sign saying where the team is).",
+          "tr": "3. satır E113'ü ihlal ediyor: pit dışındaki afişler için Event Coordinator izni gerekir ve sponsor veya diğer takımların tabelalarını kapatamaz. 6. satır, hava kornası gibi gürültü yapan cihazları yasaklayan E108'i ihlal ediyor. Diğer satırlar kurallara ve FIRST'in Best Practices belgesine uyuyor (pit'te biri ya da takımın nerede olduğunu söyleyen bir tabela)."
+        },
+        "hint": {
+          "en": "One line is about a banner outside the pit, one about noise.",
+          "tr": "Bir satır pit dışındaki bir afişle, biri gürültüyle ilgili."
+        },
+        "code": "1. Team sign with number and name, bolted to the pit frame\n2. Work table at the back, robot cart parked inside the pit\n3. Hang our big banner over the sponsor sign on the railing, no need to ask\n4. One-page robot summary with a photo of the robot\n5. Greeter rota: one student at the front of the pit at all times\n6. Bring an air horn so the stands can hear our team\n7. If everyone leaves: sign \"We are in the queue, back in 10 min\"",
+        "errorLines": [
+          3,
+          6
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pit-morning",
+        "type": "scenario",
+        "prompt": {
+          "en": "Day 1, pits are open. You are the only student in the pit while the others take the robot to inspection.",
+          "tr": "1. gün, pit'ler açık. Diğerleri robotu teknik kontrole götürürken pit'te tek öğrenci sensin."
+        },
+        "explanation": {
+          "en": "FIRST's Best Practices asks teams to keep someone in the pit who can talk to judges or leave a sign saying where the team is, and says judges talk to students. Rule E113 requires sharing banner space and never covering other teams' signs. Both choices that keep the pit welcoming and rule-following lead to success.",
+          "tr": "FIRST'in Best Practices belgesi takımlardan pit'te hakemlerle konuşabilecek birini bırakmalarını ya da takımın nerede olduğunu söyleyen bir tabela koymalarını ister ve hakemlerin öğrencilerle konuştuğunu söyler. E113 kuralı afiş alanının paylaşılmasını ve diğer takımların tabelalarının asla kapatılmamasını şart koşar. Pit'i davetkâr ve kurallara uygun tutan seçimler başarıya götürür."
+        },
+        "hint": {
+          "en": "Who should a visitor find in your pit, and whose signs must stay visible?",
+          "tr": "Bir ziyaretçi pit'inde kimi bulmalı ve kimin tabelaları görünür kalmalı?"
+        },
+        "start": "neighbour",
+        "nodes": [
+          {
+            "id": "neighbour",
+            "text": {
+              "en": "Your team banner arrives. The best wall spot is half covered by your neighbour's banner, which was hung first. What do you do?",
+              "tr": "Takım afişin geliyor. En iyi duvar yerini, önce asılmış olan komşunun afişi yarı yarıya kaplıyor. Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "cover",
+                "text": {
+                  "en": "Hang yours over the overlapping part; theirs is still mostly visible",
+                  "tr": "Seninkini çakışan kısmın üstüne as; onlarınki hâlâ büyük ölçüde görünüyor"
+                },
+                "next": "covered"
+              },
+              {
+                "id": "share",
+                "text": {
+                  "en": "Hang yours on your own pit frame and say hello to the neighbours",
+                  "tr": "Seninkini kendi pit iskeletine as ve komşulara merhaba de"
+                },
+                "next": "visitors"
+              }
+            ]
+          },
+          {
+            "id": "covered",
+            "text": {
+              "en": "The neighbouring team finds their banner covered and reports it. Rule E113 says not to cover or move other teams' signs and to share space fairly. You have to take your banner down, and you start the event with a strained relationship next door.",
+              "tr": "Komşu takım afişlerinin kapatıldığını görüp bildiriyor. E113 kuralı başka takımların tabelalarını kapatmamayı veya yerinden oynatmamayı ve alanı adil paylaşmayı söyler. Afişini indirmek zorunda kalıyorsun ve etkinliğe yan pit'le gergin bir ilişkiyle başlıyorsun."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "visitors",
+            "text": {
+              "en": "Two people with judge badges stop at your pit and ask about the robot, which is at inspection. What do you do?",
+              "tr": "Hakem kartı takan iki kişi pit'inde durup robotu soruyor; robot teknik kontrolde. Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "talk",
+                "text": {
+                  "en": "Welcome them, explain the robot with your one-page summary and offer a time to see it when it is back",
+                  "tr": "Onları karşıla, robotu tek sayfalık özetle anlat ve robot döndüğünde görmeleri için bir saat öner"
+                },
+                "next": "good-visit"
+              },
+              {
+                "id": "wait",
+                "text": {
+                  "en": "Say you are only PR and ask them to come back when the build students return",
+                  "tr": "Sadece PR'dan olduğunu söyle ve yapım ekibi dönünce tekrar gelmelerini iste"
+                },
+                "next": "lost-visit"
+              }
+            ]
+          },
+          {
+            "id": "good-visit",
+            "text": {
+              "en": "The judges note your answers and agree to come back after lunch to see the robot. This is what the Best Practices describe: a student who can talk about the robot and the team, a simple handout, and a clear time to find the team.",
+              "tr": "Hakemler yanıtlarını not alıyor ve robotu görmek için öğleden sonra geri gelmeyi kabul ediyor. Best Practices'in tarif ettiği şey tam olarak bu: robotu ve takımı anlatabilen bir öğrenci, sade bir broşür ve takımı bulmak için net bir zaman."
+            },
+            "outcome": "success"
+          },
+          {
+            "id": "lost-visit",
+            "text": {
+              "en": "The judges leave politely. FIRST's Best Practices says all awards are earned by the team, so everyone should be able to describe it and answer questions. A short visit that could have started a conversation was lost.",
+              "tr": "Hakemler kibarca ayrılıyor. FIRST'in Best Practices belgesi tüm ödüllerin takım tarafından kazanıldığını, bu yüzden herkesin takımı anlatıp soruları yanıtlayabilmesi gerektiğini söyler. Bir sohbet başlatabilecek kısa bir ziyaret kaçtı."
+            },
+            "outcome": "failure"
+          }
+        ]
+      }
+    }
+  ]
+}

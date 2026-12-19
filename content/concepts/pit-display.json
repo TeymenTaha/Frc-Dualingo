@@ -1,0 +1,60 @@
+{
+  "slug": "pit-display",
+  "track": "pr",
+  "title": {
+    "en": "Pit display",
+    "tr": "Pit düzeni"
+  },
+  "summary": {
+    "en": "How a team sets up and presents its pit at an event: the robot's work area plus signs, banners and materials that show who the team is, inside the event's safety rules.",
+    "tr": "Bir takımın etkinlikte pit alanını kurma ve sunma biçimi: robotun çalışma alanı ile takımın kim olduğunu gösteren tabela, afiş ve materyaller; hepsi etkinliğin güvenlik kuralları içinde."
+  },
+  "detail": {
+    "en": "The pit is the team's assigned space at an event, usually 10 ft × 10 ft × 10 ft (about 3 m on each side), marked with the team number so team members, judges and visitors can find it (2026 Game Manual, section 14.5). It is first a workshop for the robot, but it is also where most people meet the team.\n\nRules that shape a pit display (2026 season; check the 2027 Game Manual from 9 January 2027):\n\n- Signs, flags and displays must be securely mounted; no structure may support people or store items overhead (E508, E509).\n- Set up fully inside your pit and keep aisles clear (E502, E503).\n- Banners hung outside the pit need the Event Coordinator's permission and may not be larger than 25 ft² (2.3 m²); never cover other teams' or sponsors' signs (E113).\n- No sales and no handing out food (E110, E111).\n- The Safety Manual (Rev. Sep. 2026) enforces a 10-foot height limit for equipment and displays and requires safety glasses in the pit area.",
+    "tr": "Pit, takıma etkinlikte ayrılan alandır; genellikle 10 ft × 10 ft × 10 ft'tir (her kenarı yaklaşık 3 m) ve takım üyeleri, hakemler ve ziyaretçiler kolayca bulabilsin diye takım numarasıyla işaretlenir (2026 Game Manual, bölüm 14.5). Önce robotun atölyesidir ama insanların takımla ilk tanıştığı yer de çoğunlukla burasıdır.\n\nPit düzenini belirleyen kurallar (2026 sezonu; 9 Ocak 2027'den itibaren 2027 Game Manual'ı kontrol et):\n\n- Tabela, bayrak ve sergiler sağlam şekilde sabitlenmelidir; insan taşıyan ya da başın üstünde eşya depolayan yapı kurulamaz (E508, E509).\n- Her şeyi kendi pit alanının içine kur ve koridorları boş tut (E502, E503).\n- Pit dışına asılan afişler için Event Coordinator'ın izni gerekir ve afiş 25 ft²'den (2,3 m²) büyük olamaz; başka takımların veya sponsorların tabelalarını asla kapatma (E113).\n- Satış yapılmaz ve yiyecek dağıtılmaz (E110, E111).\n- Safety Manual (Rev. Eylül 2026) pit'teki ekipman ve sergiler için 10 ft yükseklik sınırı uygular ve pit alanında koruyucu gözlüğü zorunlu tutar."
+  },
+  "usage": {
+    "en": "Teams plan the pit before the event: a clear work zone for the robot, a front edge where visitors and judges can talk to a student, the team number and name visible from the aisle, colours and theme that match the robot and shirts, and simple one-page handouts. Many teams also schedule a student \"pit greeter\" so the pit is never empty; this is common team practice, not a FIRST rule.",
+    "tr": "Takımlar pit'i etkinlikten önce planlar: robot için düzenli bir çalışma bölgesi, ziyaretçilerin ve hakemlerin bir öğrenciyle konuşabileceği ön kısım, koridordan görünen takım numarası ve adı, robot ve tişörtlerle uyumlu renkler ve tema, sade tek sayfalık broşürler. Birçok takım pit hiç boş kalmasın diye öğrencilerden bir \"pit karşılayıcısı\" nöbet listesi de hazırlar; bu yaygın bir takım uygulamasıdır, FIRST kuralı değildir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A team whose theme is \"deep sea\" uses the same two colours on its robot bumpers' accents, shirts, pit banner and one-page handout, and keeps its toolbox inside the pit line so the aisle stays clear. (Illustrative.)",
+        "tr": "Teması \"derin deniz\" olan bir takım robotundaki aksanlarda, tişörtlerde, pit afişinde ve tek sayfalık broşüründe aynı iki rengi kullanıyor; takım çantasını pit çizgisinin içinde tutuyor, böylece koridor boş kalıyor. (Örnektir.)"
+      }
+    }
+  ],
+  "related": [
+    "team-brand",
+    "imagery-award",
+    "pit-judging",
+    "elevator-pitch"
+  ],
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 14 Event Rules and section 1.4 FIRST Ethos",
+      "version": "2026 season (REBUILT), manual version TU22; the 2027 manual is released at Kickoff on 9 January 2027",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf",
+      "title": "FIRST Robotics Competition and FIRST Tech Challenge Safety Manual",
+      "version": "Rev. Sep. 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/resources/library/frc/district-regional-events",
+      "title": "District & Regional Events – FIRST Robotics Competition",
+      "version": "2026 season page",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/awards/award-workbook.pdf",
+      "title": "FIRST Robotics Competition Award Workbook",
+      "version": "Rev. Oct 2026 (2027 season)",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

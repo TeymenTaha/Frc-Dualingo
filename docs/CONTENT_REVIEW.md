@@ -34,6 +34,25 @@ Tick an item (or fix the lesson) once checked; add new items when content is wri
       deadline 11 Feb 2027 15:00 ET; video 1–3 min) from the 2027 Judge Manual, FIA guidelines and a FIRST
       blog post (28 Aug 2026).
 
+- [ ] `sponsor-pitch-meeting`, `team-budget`, `grants-and-applications`: budget numbers are illustrative (USD);
+      sample season totals come from the FIRST Fundraising Guide (Rev. July 2026, "for example purposes only";
+      its outside-North-America column adds to $65,500, not the printed $66,500). No grant programs named.
+      Sponsor logo handling and impact-report structure are general practice, not FIRST rules.
+- [ ] `event-planning`, `robot-demo-safety`: the Safety Manual (Rev. Sep 2026) has no demo chapter; demo habits
+      (driver plus spotter, no autonomous near people) are general practice. 2026 DS keys (space = E-Stop,
+      Enter = disable) vs 2027 Driver Station (Esc+I, from a WPILib blog). `first-progression-programs`: FLL
+      ends after 2026-27; new K-8 programs from 2027-28 (names not announced); ages vary by region.
+- [ ] `online-safety-and-privacy`: "each editor has their own login" is general practice adapted from the FTC
+      social media guidelines (June 2024) and YPP Appendix D; no Turkish legal claims. `newsletters-and-updates`:
+      rhythm and BCC advice are general practice.
+- [ ] `pit-display`, `team-spirit-and-gp`: event rule numbers and limits (25 ft² banners, 5 members in the pit
+      during ceremonies) are 2026 TU22; the 2027 manual (9 Jan 2027) restructures rules.
+      `individual-awards`: Dean's List is now the FIRST Leadership Award; FLA interview 6–10 min (2027 Judge
+      Manual) vs 5–7 min (Inside Look, Feb 2026); 4 Feb 2027 deadline; "one team award per event" from
+      Inside Look only.
+- [ ] Error-detection drafts in PR lessons are not localized: the exercise `code` field is a single string, so
+      some drafts are English only and some put "EN / TR" on one line.
+
 ## Electronics
 
 - [ ] `roborio-overview`: DIO 0–9 and Analog In 0–3 port counts (WPILib stable); PWM header count not stated.
