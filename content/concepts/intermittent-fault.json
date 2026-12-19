@@ -1,0 +1,49 @@
+{
+  "slug": "intermittent-fault",
+  "track": "electronics",
+  "title": {
+    "en": "Intermittent fault",
+    "tr": "Aralıklı arıza"
+  },
+  "summary": {
+    "en": "A fault that comes and goes, for example a device that drops out only when the robot is hit. Usually a loose or poorly made connection.",
+    "tr": "Gelip giden bir arıza; örneğin yalnızca robot bir yere çarptığında devreden çıkan bir cihaz. Genellikle gevşek veya kötü yapılmış bir bağlantıdır."
+  },
+  "detail": {
+    "en": "An intermittent fault is hard because it is often gone by the time you look. CTRE says bad crimps and connection points are the most common cause of intermittent CAN connection issues. WPILib's preemptive troubleshooting guide lists other usual suspects: a loose battery connector, an Ethernet cable with a broken latch, loose radio power, and fuses that are not fully seated.\n\nThe approach is to **make the fault happen on purpose** while you watch: with the robot powered and tethered, flex the wiring section by section, tug each connection, and (WPILib) pick up one side of the robot and drop it. The section that makes the symptom appear is where the fault is.",
+    "tr": "Aralıklı arıza zordur, çünkü çoğu zaman sen bakana kadar kaybolur. CTRE, aralıklı CAN bağlantı sorunlarının en sık nedeninin kötü crimp'ler ve bağlantı noktaları olduğunu söyler. WPILib'in önleyici sorun giderme rehberi diğer olağan şüphelileri sıralar: gevşek akü konnektörü, kilit dili kırık Ethernet kablosu, gevşek radyo beslemesi ve tam oturmamış sigortalar.\n\nYöntem, arızayı izlerken **bilerek ortaya çıkarmaktır**: robot enerjili ve kabloyla bağlıyken kabloları bölüm bölüm bük, her bağlantıyı çek ve (WPILib) robotun bir tarafını kaldırıp bırak. Belirtiyi ortaya çıkaran bölüm, arızanın olduğu yerdir."
+  },
+  "usage": {
+    "en": "Write down when it happens (only on impacts? only when an arm moves?) and check the Driver Station log for the exact time. Fix the connection, then repeat the same shake test to confirm the fault is gone.",
+    "tr": "Ne zaman olduğunu not et (yalnızca çarpmalarda mı? yalnızca kol hareket ederken mi?) ve tam zamanı Driver Station kaydından kontrol et. Bağlantıyı düzelt, sonra arızanın gittiğini doğrulamak için aynı sarsma testini tekrarla."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "The drivetrain controllers on one side blink red only when the robot hits a wall. Flexing the CAN wiring near them makes the LEDs blip: a loose crimp in that section.",
+        "tr": "Bir taraftaki şanzıman sürücüleri yalnızca robot duvara çarptığında kırmızı yanıp sönüyor. Yakınlarındaki CAN kablolarını bükmek LED'leri kırpıştırıyor: o bölümde gevşek bir crimp var."
+      }
+    }
+  ],
+  "related": [
+    "pull-test",
+    "crimp-connection",
+    "strain-relief",
+    "can-bus",
+    "robot-radio"
+  ],
+  "sources": [
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/troubleshooting/canbus-troubleshooting.html",
+      "title": "CAN Bus Troubleshooting – CTR Electronics Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/preemptive-troubleshooting.html",
+      "title": "Robot Preemptive Troubleshooting – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

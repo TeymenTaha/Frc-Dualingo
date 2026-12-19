@@ -14,6 +14,7 @@
     "sensors-and-wiring",
     "motor-controllers",
     "power-management",
-    "pneumatics"
+    "pneumatics",
+    "electrical-troubleshooting"
   ]
 }

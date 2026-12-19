@@ -1,0 +1,801 @@
+{
+  "slug": "driver-station-diagnostics",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station.html",
+      "title": "FRC Driver Station Software – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station-log-viewer.html",
+      "title": "Driver Station Log File Viewer – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station-errors-warnings.html",
+      "title": "Driver Station Errors/Warnings – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/roborio-info/roborio-brownouts.html",
+      "title": "roboRIO Brownout and Understanding Current Draw – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/migration/canbus-utilization.html",
+      "title": "CAN Bus Utilization – CTR Electronics Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/hal/can/CANStatus.html",
+      "title": "CANStatus (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "The [[concept:driver-station|Driver Station]] (DS) is the first diagnostic tool you have. Everything here is from WPILib's 2026 Driver Station documentation.\n\n**The Status Pane** in the middle is always visible:\n\n- **Battery voltage**, as a number and a small chart. Its background turns **red** when the [[concept:roborio|roboRIO]] enters [[concept:brownout|brownout]] protection, and the status string then reads \"Voltage Brownout\".\n- **Communications**: the DS is talking to the network communications task on the roboRIO.\n- **Robot Code**: the team's robot program is running (it is lit when the program is updating the battery voltage).\n- **Joysticks**: at least one joystick is recognized.\n- **Status string**, for example \"No Robot Communication\", \"No Robot Code\" or \"Teleoperated Enabled\".\n\n**The Diagnostics tab** shows versions (DS, roboRIO image, WPILib, CAN device firmware), memory, and connection indicators: **Enet Link** (something is plugged into the laptop's Ethernet port), **Robot Radio** (ping to the radio), **Robot** (ping to the roboRIO) and **FMS** (packets from the field). It also has **Reboot roboRIO** and **Restart Robot Code** buttons.\n\n**The CAN/Power tab** counts, since the DS connected: **Comms Faults**, **12V Faults** (brownouts), **6V/5V/3.3V Faults** (faults on the roboRIO's user voltage rails, typically short circuits), plus **CAN Bus Utilization** and the counts of four types of CAN faults. The tab's indicator turns red when a fault is detected.",
+        "tr": "[[concept:driver-station|Driver Station]] (DS) elindeki ilk tanılama aracıdır. Buradaki her şey WPILib'in 2026 Driver Station belgelerinden alınmıştır.\n\nOrtadaki **Status Pane** her zaman görünür:\n\n- **Akü gerilimi**, bir sayı ve küçük bir grafik olarak. [[concept:roborio|roboRIO]] [[concept:brownout|brownout]] korumasına girdiğinde arka planı **kırmızıya** döner ve durum metni \"Voltage Brownout\" olur.\n- **Communications**: DS, roboRIO'daki ağ iletişim göreviyle konuşuyor.\n- **Robot Code**: takımın robot programı çalışıyor (program akü gerilimini güncelliyorsa yanar).\n- **Joysticks**: en az bir joystick tanınıyor.\n- **Durum metni**, örneğin \"No Robot Communication\", \"No Robot Code\" veya \"Teleoperated Enabled\".\n\n**Diagnostics sekmesi** sürümleri (DS, roboRIO imajı, WPILib, CAN cihaz yazılımı), belleği ve bağlantı göstergelerini gösterir: **Enet Link** (dizüstünün Ethernet portuna bir şey takılı), **Robot Radio** (radyoya ping), **Robot** (roboRIO'ya ping) ve **FMS** (sahadan gelen paketler). Ayrıca **Reboot roboRIO** ve **Restart Robot Code** düğmeleri vardır.\n\n**CAN/Power sekmesi**, DS bağlandığından beri şunları sayar: **Comms Faults**, **12V Faults** (brownout'lar), **6V/5V/3.3V Faults** (roboRIO'nun kullanıcı gerilim hatlarındaki, genellikle kısa devreden kaynaklanan arızalar); ayrıca **CAN Bus Utilization** ve dört tür CAN arızasının sayıları. Bir arıza algılandığında sekmenin göstergesi kırmızıya döner."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "counters-since",
+        "type": "true-false",
+        "prompt": {
+          "en": "The fault counters on the CAN/Power tab count everything since the roboRIO was last powered on.",
+          "tr": "CAN/Power sekmesindeki arıza sayaçları, roboRIO en son açıldığından beri olan her şeyi sayar."
+        },
+        "answer": false,
+        "explanation": {
+          "en": "WPILib describes each counter as counting since the DS has been connected. To see what happened in an earlier session, use the DS log files instead.",
+          "tr": "WPILib her sayacı DS bağlandığından beri sayan bir sayaç olarak tanımlar. Daha önceki bir oturumda ne olduğunu görmek için DS kayıt dosyalarını kullan."
+        },
+        "hint": {
+          "en": "The counters live in the Driver Station, not on the robot.",
+          "tr": "Sayaçlar robotta değil, Driver Station'da tutulur."
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "code-red",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Communications is green, Joysticks is green, Robot Code is red and the status string reads \"No Robot Code\". Where is the problem?",
+          "tr": "Communications yeşil, Joysticks yeşil, Robot Code kırmızı ve durum metni \"No Robot Code\". Sorun nerede?"
+        },
+        "explanation": {
+          "en": "Communications green means the DS reaches the roboRIO through the network, so the radio and cables work. Robot Code red means the team program is not running: it was never deployed, it crashed, or it is still starting up. Check the Messages for errors; the Restart Robot Code button on the Diagnostics tab restarts it without rebooting the roboRIO.",
+          "tr": "Communications yeşil, DS'nin ağ üzerinden roboRIO'ya ulaştığı anlamına gelir; yani radyo ve kablolar çalışıyor. Robot Code kırmızı ise takım programının çalışmadığı anlamına gelir: hiç yüklenmemiş, çökmüş ya da hâlâ başlıyor. Hatalar için Messages'a bak; Diagnostics sekmesindeki Restart Robot Code düğmesi roboRIO'yu yeniden başlatmadan programı yeniden başlatır."
+        },
+        "hint": {
+          "en": "Which part of the chain does each green indicator prove is working?",
+          "tr": "Her yeşil gösterge zincirin hangi parçasının çalıştığını kanıtlıyor?"
+        },
+        "options": [
+          {
+            "id": "program",
+            "text": {
+              "en": "The robot program is not running on the roboRIO",
+              "tr": "Robot programı roboRIO'da çalışmıyor"
+            }
+          },
+          {
+            "id": "radio",
+            "text": {
+              "en": "The radio has lost its link",
+              "tr": "Radyonun bağlantısı koptu"
+            },
+            "feedback": {
+              "en": "With a broken link Communications would not be green.",
+              "tr": "Bağlantı kopuk olsaydı Communications yeşil olmazdı."
+            }
+          },
+          {
+            "id": "joystick",
+            "text": {
+              "en": "The joystick is not plugged in",
+              "tr": "Joystick takılı değil"
+            },
+            "feedback": {
+              "en": "The Joysticks indicator is green: at least one is recognized.",
+              "tr": "Joysticks göstergesi yeşil: en az biri tanınıyor."
+            }
+          },
+          {
+            "id": "can",
+            "text": {
+              "en": "A CAN motor controller is unplugged",
+              "tr": "Bir CAN motor sürücüsü çıkmış"
+            },
+            "feedback": {
+              "en": "A missing CAN device does not stop the Robot Code indicator; it shows up as errors in the messages or as a missing device in the vendor tool.",
+              "tr": "Eksik bir CAN cihazı Robot Code göstergesini kapatmaz; mesajlarda hata olarak ya da üretici aracında kayıp cihaz olarak görünür."
+            }
+          }
+        ],
+        "correct": [
+          "program"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "find-brownout-count",
+        "type": "hotspot",
+        "prompt": {
+          "en": "During a hard push the drivetrain stopped for a moment. You want to know how many brownouts have happened since the DS connected. Where do you click?",
+          "tr": "Sert bir itişmede şanzıman bir an durdu. DS bağlandığından beri kaç brownout olduğunu öğrenmek istiyorsun. Nereye tıklarsın?"
+        },
+        "explanation": {
+          "en": "The CAN/Power tab counts 12V Faults, which WPILib defines as input power faults (brownouts), since the DS connected. WPILib's brownout article says each brownout increments this counter by one and is also recorded in the DS log.",
+          "tr": "CAN/Power sekmesi, WPILib'in giriş gücü arızası (brownout) olarak tanımladığı 12V Faults'u DS bağlandığından beri sayar. WPILib'in brownout makalesi her brownout'un bu sayacı bir artırdığını ve DS kaydına da yazıldığını söyler."
+        },
+        "hint": {
+          "en": "Brownouts are a power problem.",
+          "tr": "Brownout bir güç sorunudur."
+        },
+        "diagram": {
+          "width": 640,
+          "height": 300,
+          "description": {
+            "en": "A simplified Driver Station window. Left: five tabs labeled Operation, Diagnostics, Setup, USB Devices and CAN/Power. Middle: team number 2468, battery voltage 12.4 V, green Communications, Robot Code and Joysticks indicators and the status Teleoperated Enabled. Right: a Messages pane.",
+            "tr": "Basitleştirilmiş bir Driver Station penceresi. Solda Operation, Diagnostics, Setup, USB Devices ve CAN/Power etiketli beş sekme. Ortada takım numarası 2468, 12,4 V akü gerilimi, yeşil Communications, Robot Code ve Joysticks göstergeleri ve Teleoperated Enabled durumu. Sağda bir Messages paneli."
+          },
+          "elements": [
+            {
+              "kind": "rect",
+              "x": 5,
+              "y": 5,
+              "width": 630,
+              "height": 290,
+              "tone": "muted",
+              "fill": "outline"
+            },
+            {
+              "kind": "rect",
+              "x": 5,
+              "y": 5,
+              "width": 630,
+              "height": 26,
+              "tone": "muted",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 320,
+              "y": 23,
+              "text": {
+                "en": "Driver Station",
+                "tr": "Driver Station"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "muted",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 14,
+              "y": 42,
+              "width": 112,
+              "height": 40,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 70,
+              "y": 67,
+              "text": {
+                "en": "Operation",
+                "tr": "Operation"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 14,
+              "y": 90,
+              "width": 112,
+              "height": 40,
+              "tone": "muted",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 70,
+              "y": 115,
+              "text": {
+                "en": "Diagnostics",
+                "tr": "Diagnostics"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 14,
+              "y": 138,
+              "width": 112,
+              "height": 40,
+              "tone": "muted",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 70,
+              "y": 163,
+              "text": {
+                "en": "Setup",
+                "tr": "Setup"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 14,
+              "y": 186,
+              "width": 112,
+              "height": 40,
+              "tone": "muted",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 70,
+              "y": 211,
+              "text": {
+                "en": "USB Devices",
+                "tr": "USB Devices"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 14,
+              "y": 234,
+              "width": 112,
+              "height": 40,
+              "tone": "muted",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 70,
+              "y": 259,
+              "text": {
+                "en": "CAN/Power",
+                "tr": "CAN/Power"
+              },
+              "size": "sm",
+              "anchor": "middle"
+            },
+            {
+              "kind": "rect",
+              "x": 140,
+              "y": 42,
+              "width": 230,
+              "height": 240,
+              "tone": "default",
+              "fill": "outline"
+            },
+            {
+              "kind": "text",
+              "x": 155,
+              "y": 66,
+              "text": {
+                "en": "Team # 2468",
+                "tr": "Takım # 2468"
+              },
+              "size": "sm"
+            },
+            {
+              "kind": "rect",
+              "x": 152,
+              "y": 78,
+              "width": 206,
+              "height": 44,
+              "tone": "success",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 255,
+              "y": 108,
+              "text": {
+                "en": "12.4 V",
+                "tr": "12,4 V"
+              },
+              "size": "lg",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 152,
+              "y": 136,
+              "width": 22,
+              "height": 22,
+              "tone": "success",
+              "fill": "solid"
+            },
+            {
+              "kind": "text",
+              "x": 184,
+              "y": 152,
+              "text": {
+                "en": "Communications",
+                "tr": "Communications"
+              },
+              "size": "sm"
+            },
+            {
+              "kind": "rect",
+              "x": 152,
+              "y": 168,
+              "width": 22,
+              "height": 22,
+              "tone": "success",
+              "fill": "solid"
+            },
+            {
+              "kind": "text",
+              "x": 184,
+              "y": 184,
+              "text": {
+                "en": "Robot Code",
+                "tr": "Robot Code"
+              },
+              "size": "sm"
+            },
+            {
+              "kind": "rect",
+              "x": 152,
+              "y": 200,
+              "width": 22,
+              "height": 22,
+              "tone": "success",
+              "fill": "solid"
+            },
+            {
+              "kind": "text",
+              "x": 184,
+              "y": 216,
+              "text": {
+                "en": "Joysticks",
+                "tr": "Joysticks"
+              },
+              "size": "sm"
+            },
+            {
+              "kind": "text",
+              "x": 255,
+              "y": 262,
+              "text": {
+                "en": "Teleoperated Enabled",
+                "tr": "Teleoperated Enabled"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 384,
+              "y": 42,
+              "width": 240,
+              "height": 240,
+              "tone": "default",
+              "fill": "outline"
+            },
+            {
+              "kind": "text",
+              "x": 396,
+              "y": 64,
+              "text": {
+                "en": "Messages",
+                "tr": "Messages"
+              },
+              "size": "sm",
+              "anchor": "start",
+              "tone": "muted",
+              "bold": true
+            },
+            {
+              "kind": "line",
+              "x1": 396,
+              "y1": 86,
+              "x2": 600,
+              "y2": 86,
+              "tone": "muted",
+              "width": 3
+            },
+            {
+              "kind": "line",
+              "x1": 396,
+              "y1": 112,
+              "x2": 560,
+              "y2": 112,
+              "tone": "muted",
+              "width": 3
+            },
+            {
+              "kind": "line",
+              "x1": 396,
+              "y1": 138,
+              "x2": 520,
+              "y2": 138,
+              "tone": "muted",
+              "width": 3
+            },
+            {
+              "kind": "line",
+              "x1": 396,
+              "y1": 164,
+              "x2": 600,
+              "y2": 164,
+              "tone": "muted",
+              "width": 3
+            },
+            {
+              "kind": "line",
+              "x1": 396,
+              "y1": 190,
+              "x2": 560,
+              "y2": 190,
+              "tone": "muted",
+              "width": 3
+            },
+            {
+              "kind": "line",
+              "x1": 396,
+              "y1": 216,
+              "x2": 520,
+              "y2": 216,
+              "tone": "muted",
+              "width": 3
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "operation",
+            "area": {
+              "kind": "rect",
+              "x": 14,
+              "y": 42,
+              "width": 112,
+              "height": 40
+            },
+            "feedback": {
+              "en": "The Operation tab is for robot mode and enabling, with PC battery and CPU. No fault counts there.",
+              "tr": "Operation sekmesi robot modu ve etkinleştirme içindir; bilgisayar pili ve CPU da oradadır. Arıza sayaçları orada değil."
+            }
+          },
+          {
+            "id": "diagnostics",
+            "area": {
+              "kind": "rect",
+              "x": 14,
+              "y": 90,
+              "width": 112,
+              "height": 40
+            },
+            "feedback": {
+              "en": "Diagnostics has versions, memory and connection indicators, plus the reboot and restart buttons. The fault counters are on another tab.",
+              "tr": "Diagnostics sürümleri, belleği, bağlantı göstergelerini ve yeniden başlatma düğmelerini içerir. Arıza sayaçları başka bir sekmede."
+            }
+          },
+          {
+            "id": "setup",
+            "area": {
+              "kind": "rect",
+              "x": 14,
+              "y": 138,
+              "width": 112,
+              "height": 40
+            },
+            "feedback": {
+              "en": "Setup holds the team number, dashboard type and practice timing.",
+              "tr": "Setup takım numarasını, dashboard türünü ve pratik zamanlamasını tutar."
+            }
+          },
+          {
+            "id": "usb",
+            "area": {
+              "kind": "rect",
+              "x": 14,
+              "y": 186,
+              "width": 112,
+              "height": 40
+            },
+            "feedback": {
+              "en": "USB Devices shows the joysticks and their slots.",
+              "tr": "USB Devices joystick'leri ve yuvalarını gösterir."
+            }
+          },
+          {
+            "id": "canpower",
+            "area": {
+              "kind": "rect",
+              "x": 14,
+              "y": 234,
+              "width": 112,
+              "height": 40
+            }
+          },
+          {
+            "id": "battery",
+            "area": {
+              "kind": "rect",
+              "x": 152,
+              "y": 78,
+              "width": 206,
+              "height": 44
+            },
+            "feedback": {
+              "en": "The battery display shows the voltage now (its background turns red during a brownout), but not how many brownouts have happened.",
+              "tr": "Akü göstergesi şu anki gerilimi gösterir (brownout sırasında arka planı kırmızıya döner) ama kaç brownout olduğunu göstermez."
+            }
+          },
+          {
+            "id": "messages",
+            "area": {
+              "kind": "rect",
+              "x": 384,
+              "y": 42,
+              "width": 240,
+              "height": 240
+            },
+            "feedback": {
+              "en": "Messages lists individual errors and warnings, not running fault counts.",
+              "tr": "Messages tek tek hataları ve uyarıları listeler; toplam arıza sayaçlarını değil."
+            }
+          }
+        ],
+        "correct": [
+          "canpower"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "ds-fields",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each CAN/Power tab item with what it tells you.",
+          "tr": "CAN/Power sekmesindeki her öğeyi sana söylediği şeyle eşleştir."
+        },
+        "explanation": {
+          "en": "From WPILib's description: 12V Faults are input power faults (brownouts); 6V/5V/3.3V Faults are faults on the roboRIO's user voltage rails, typically short circuits; Comms Faults count communication faults; CAN Bus Utilization is the percentage of the bus in use.",
+          "tr": "WPILib'in tanımına göre: 12V Faults giriş gücü arızalarıdır (brownout); 6V/5V/3.3V Faults roboRIO'nun kullanıcı gerilim hatlarındaki, genellikle kısa devreden kaynaklanan arızalardır; Comms Faults iletişim arızalarını sayar; CAN Bus Utilization hattın kullanılan yüzdesidir."
+        },
+        "hint": {
+          "en": "12 V is the battery; 6, 5 and 3.3 V are the rails the roboRIO makes for sensors.",
+          "tr": "12 V aküdür; 6, 5 ve 3,3 V roboRIO'nun sensörler için ürettiği hatlardır."
+        },
+        "pairs": [
+          {
+            "id": "v12",
+            "left": {
+              "en": "12V Faults",
+              "tr": "12V Faults"
+            },
+            "right": {
+              "en": "Brownouts of the input power",
+              "tr": "Giriş gücündeki brownout'lar"
+            }
+          },
+          {
+            "id": "rails",
+            "left": {
+              "en": "6V/5V/3.3V Faults",
+              "tr": "6V/5V/3.3V Faults"
+            },
+            "right": {
+              "en": "Faults on the user rails, typically a short circuit on a sensor wire",
+              "tr": "Kullanıcı hatlarında arızalar; genellikle bir sensör kablosunda kısa devre"
+            }
+          },
+          {
+            "id": "comms",
+            "left": {
+              "en": "Comms Faults",
+              "tr": "Comms Faults"
+            },
+            "right": {
+              "en": "Communication faults since the DS connected",
+              "tr": "DS bağlandığından beri iletişim arızaları"
+            }
+          },
+          {
+            "id": "util",
+            "left": {
+              "en": "CAN Bus Utilization",
+              "tr": "CAN Bus Utilization"
+            },
+            "right": {
+              "en": "How much of the CAN bus capacity is in use",
+              "tr": "CAN hattı kapasitesinin ne kadarının kullanıldığı"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**CAN bus utilization**\n\n[[concept:can-utilization|CAN bus utilization]] is the share of the [[concept:can-bus|CAN bus]] capacity that messages use. Every device sends status messages at a set rate, so each device adds load. CTRE's Phoenix 6 documentation (2026) gives default values on a CAN 2.0 bus, for example:\n\n- Talon FX: **4.1 %**\n- Pigeon 2.0: **3.1 %**\n- CANcoder: **1.7 %**\n\nIt adds that the Phoenix diagnostic server takes a constant **0–5 %**, and advises keeping total utilization **below 90 %**. These are default values; they change if the update rates are changed. In code, WPILib's `RobotController.getCANStatus()` returns the utilization together with bus-off, TX-full, receive-error and transmit-error counts.",
+        "tr": "**CAN bus kullanım oranı**\n\n[[concept:can-utilization|CAN bus kullanım oranı]], mesajların [[concept:can-bus|CAN bus]] kapasitesinden kullandığı paydır. Her cihaz belirli bir hızda durum mesajları gönderir; bu yüzden her cihaz yük ekler. CTRE'nin Phoenix 6 belgeleri (2026), CAN 2.0 hattı için varsayılan değerler verir, örneğin:\n\n- Talon FX: **%4,1**\n- Pigeon 2.0: **%3,1**\n- CANcoder: **%1,7**\n\nPhoenix tanılama sunucusunun sabit **%0–5** aldığını ekler ve toplam kullanımın **%90'ın altında** tutulmasını önerir. Bunlar varsayılan değerlerdir; güncelleme hızları değiştirilirse değişirler. Kodda WPILib'in `RobotController.getCANStatus()` metodu kullanım oranını; bus-off, TX-full, alma hatası ve gönderme hatası sayılarıyla birlikte döndürür."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "can-load",
+        "type": "numeric",
+        "prompt": {
+          "en": "A swerve robot has 8 Talon FX, 4 CANcoders and 1 Pigeon 2.0 on a CAN 2.0 bus, all at CTRE's default rates. Using CTRE's per-device values (Talon FX 4.1 %, CANcoder 1.7 %, Pigeon 2.0 3.1 %), what is their combined utilization, without the diagnostic server?",
+          "tr": "Bir swerve robotun CAN 2.0 hattında, hepsi CTRE'nin varsayılan hızlarında 8 Talon FX, 4 CANcoder ve 1 Pigeon 2.0 var. CTRE'nin cihaz başına değerleriyle (Talon FX %4,1, CANcoder %1,7, Pigeon 2.0 %3,1), tanılama sunucusu hariç toplam kullanım oranı nedir?"
+        },
+        "explanation": {
+          "en": "8 × 4.1 + 4 × 1.7 + 1 × 3.1 = 32.8 + 6.8 + 3.1 = 42.7 %. Adding CTRE's 0–5 % for the diagnostic server gives roughly 43–48 %, comfortably below the 90 % CTRE advises. These are CTRE's default figures; a real robot's value is what the CAN/Power tab shows.",
+          "tr": "8 × 4,1 + 4 × 1,7 + 1 × 3,1 = 32,8 + 6,8 + 3,1 = %42,7. CTRE'nin tanılama sunucusu için verdiği %0–5 eklenince yaklaşık %43–48 olur; CTRE'nin önerdiği %90'ın rahatça altında. Bunlar CTRE'nin varsayılan değerleridir; gerçek bir robotun değeri CAN/Power sekmesinin gösterdiğidir."
+        },
+        "hint": {
+          "en": "Multiply each device count by its value, then add.",
+          "tr": "Her cihaz sayısını kendi değeriyle çarp, sonra topla."
+        },
+        "answer": 42.7,
+        "tolerance": 0.2,
+        "unit": {
+          "en": "%",
+          "tr": "%"
+        },
+        "commonMistakes": [
+          {
+            "value": 32.8,
+            "feedback": {
+              "en": "That is only the eight Talon FX. Add the CANcoders and the Pigeon.",
+              "tr": "Bu yalnızca sekiz Talon FX. CANcoder'ları ve Pigeon'u da ekle."
+            }
+          },
+          {
+            "value": 39.6,
+            "feedback": {
+              "en": "You forgot the Pigeon 2.0 (3.1 %).",
+              "tr": "Pigeon 2.0'ı (%3,1) unuttun."
+            }
+          },
+          {
+            "value": 8.9,
+            "feedback": {
+              "en": "You added one of each device. Multiply by how many there are.",
+              "tr": "Her cihazdan birer tane topladın. Kaç tane olduklarıyla çarp."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**The Driver Station logs**\n\nThe DS records a log of every session on the laptop: WPILib says the files are in `C:\\Users\\Public\\Documents\\FRC\\Log Files`, as a `.dslog` and a `.dsevents` file per session. Open them with the **Driver Station Log File Viewer** (from the gear menu of the Messages tab or the Start menu); WPILib notes AdvantageScope can open them too. The graph shows trip time, lost packets, battery voltage, roboRIO CPU and robot mode, with events (errors and warnings) as markers.\n\nA few messages are especially useful (WPILib, Driver Station Errors/Warnings):\n\n- **Time since robot boot**: printed each time the DS starts talking to the roboRIO. A few seconds means the roboRIO has just **rebooted**.\n- **Ping status**: printed while there is no communication; it shows which device answers (radio, roboRIO, FMS) and so where the chain broke.\n- **Radio detection times**: when the roboRIO last lost and saw the radio.\n\nThese logs live on the laptop. A [[concept:data-log|data log]] recorded by your robot code is a separate file and complements them.",
+        "tr": "**Driver Station kayıtları**\n\nDS her oturumun kaydını dizüstünde tutar: WPILib, dosyaların `C:\\Users\\Public\\Documents\\FRC\\Log Files` klasöründe, her oturum için bir `.dslog` ve bir `.dsevents` dosyası olarak durduğunu söyler. Bunları **Driver Station Log File Viewer** ile aç (Messages sekmesinin dişli menüsünden ya da Başlat menüsünden); WPILib, AdvantageScope'un da bunları açabildiğini belirtir. Grafik gidiş-dönüş süresini (trip time), kayıp paketleri, akü gerilimini, roboRIO CPU'sunu ve robot modunu gösterir; olaylar (hatalar ve uyarılar) işaret olarak görünür.\n\nBazı mesajlar özellikle işe yarar (WPILib, Driver Station Errors/Warnings):\n\n- **Time since robot boot**: DS roboRIO ile her konuşmaya başladığında yazılır. Birkaç saniye, roboRIO'nun az önce **yeniden başladığı** anlamına gelir.\n- **Ping status**: iletişim yokken yazılır; hangi cihazın yanıt verdiğini (radyo, roboRIO, FMS), yani zincirin nerede koptuğunu gösterir.\n- **Radio detection times**: roboRIO'nun radyoyu en son ne zaman kaybettiği ve gördüğü.\n\nBu kayıtlar dizüstündedir. Robot kodunun tuttuğu bir [[concept:data-log|veri kaydı]] ayrı bir dosyadır ve bunları tamamlar."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "post-match-log",
+        "type": "scenario",
+        "prompt": {
+          "en": "In a practice match the robot went dead for about 20 seconds and then came back. The team blames the field. Use the DS log to find out.",
+          "tr": "Bir pratik maçında robot yaklaşık 20 saniye ölü kaldı, sonra geri geldi. Takım sahayı suçluyor. DS kaydıyla öğren."
+        },
+        "explanation": {
+          "en": "WPILib's log viewer guide: a short \"Time since robot boot\" when communication returns is the primary sign that the roboRIO rebooted. With no brownout in the voltage trace, a momentary loss of roboRIO power, such as a loose power connection, is the prime suspect, and a pull test finds it.",
+          "tr": "WPILib'in kayıt görüntüleyici rehberi: iletişim geri geldiğinde kısa bir \"Time since robot boot\" değeri, roboRIO'nun yeniden başladığının başlıca işaretidir. Gerilim grafiğinde brownout yoksa roboRIO gücünün bir anlık kesilmesi, örneğin gevşek bir besleme bağlantısı, baş şüphelidir; çekme testi onu bulur."
+        },
+        "hint": {
+          "en": "Look for the message that tells you how long the roboRIO has been running.",
+          "tr": "roboRIO'nun ne kadar süredir çalıştığını söyleyen mesajı ara."
+        },
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "text": {
+              "en": "You open the match log in the Log File Viewer. When communication returns there is a \"Time since robot boot\" message reading 3.6 seconds. What does it tell you?",
+              "tr": "Maç kaydını Log File Viewer'da açıyorsun. İletişim geri geldiğinde 3,6 saniye diyen bir \"Time since robot boot\" mesajı var. Bu sana ne söyler?"
+            },
+            "choices": [
+              {
+                "id": "reboot",
+                "text": {
+                  "en": "The roboRIO rebooted during the match",
+                  "tr": "roboRIO maç sırasında yeniden başladı"
+                },
+                "next": "voltage"
+              },
+              {
+                "id": "field",
+                "text": {
+                  "en": "The field lost the robot for a while; nothing on the robot changed",
+                  "tr": "Saha robotu bir süre kaybetti; robotta hiçbir şey değişmedi"
+                },
+                "next": "end-field"
+              }
+            ]
+          },
+          {
+            "id": "voltage",
+            "text": {
+              "en": "The battery voltage trace stays around 12 V before the drop-out, and there is no brownout event. What do you check?",
+              "tr": "Kopmadan önce akü gerilimi grafiği 12 V civarında kalıyor ve hiç brownout olayı yok. Neyi kontrol edersin?"
+            },
+            "choices": [
+              {
+                "id": "rio-power",
+                "text": {
+                  "en": "The roboRIO's power path: pull-test its wires at the PD and at the roboRIO, and check the fuse is fully seated",
+                  "tr": "roboRIO'nun güç yolunu: kablolarını PD'de ve roboRIO'da çekme testinden geçir, sigortanın tam oturduğunu kontrol et"
+                },
+                "next": "end-ok"
+              },
+              {
+                "id": "battery",
+                "text": {
+                  "en": "Buy new batteries: it must have been a brownout",
+                  "tr": "Yeni akü al: brownout olmuş olmalı"
+                },
+                "next": "end-battery"
+              }
+            ]
+          },
+          {
+            "id": "end-field",
+            "outcome": "failure",
+            "text": {
+              "en": "3.6 seconds of uptime means the roboRIO had just started. A field problem would not restart the roboRIO; the cause is on your robot.",
+              "tr": "3,6 saniyelik çalışma süresi, roboRIO'nun yeni başladığı anlamına gelir. Bir saha sorunu roboRIO'yu yeniden başlatmaz; neden senin robotunda."
+            }
+          },
+          {
+            "id": "end-battery",
+            "outcome": "failure",
+            "text": {
+              "en": "The log shows neither a voltage dip nor a brownout event. Replacing batteries ignores the evidence, and the loose connection is still there.",
+              "tr": "Kayıt ne bir gerilim düşüşü ne de bir brownout olayı gösteriyor. Akü değiştirmek kanıtı yok sayar ve gevşek bağlantı hâlâ orada."
+            }
+          },
+          {
+            "id": "end-ok",
+            "outcome": "success",
+            "text": {
+              "en": "One of the roboRIO power wires slides out of its push-button terminal when tugged. You re-make it, and a shake test with the robot tethered shows no more reboots.",
+              "tr": "roboRIO besleme kablolarından biri çekince basmalı terminalinden kayıyor. Bağlantıyı yeniden yapıyorsun; robot kabloyla bağlıyken yapılan sarsma testinde artık yeniden başlama yok."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

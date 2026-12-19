@@ -1,0 +1,55 @@
+{
+  "slug": "driver-station",
+  "track": "electronics",
+  "title": {
+    "en": "Driver Station",
+    "tr": "Driver Station"
+  },
+  "summary": {
+    "en": "The FRC Driver Station software on the drive team's laptop: it enables and disables the robot, reads the joysticks, and shows the robot's status, diagnostics and logs.",
+    "tr": "Sürüş ekibinin dizüstü bilgisayarındaki FRC Driver Station yazılımı: robotu etkinleştirir ve devre dışı bırakır, joystick'leri okur; robotun durumunu, tanılama bilgilerini ve kayıtlarını gösterir."
+  },
+  "detail": {
+    "en": "WPILib describes a **Status Pane** that is always visible: team number, battery voltage, a status string such as \"No Robot Communication\" or \"Voltage Brownout\", and three major indicators:\n\n- **Communications**: the DS is talking to the network communications task on the roboRIO.\n- **Robot Code**: the team's robot program is running.\n- **Joysticks**: at least one joystick is recognized.\n\nTabs on the left add detail: the **Diagnostics** tab (versions, connection indicators \"Enet Link\", \"Robot Radio\", \"Robot\", \"FMS\", and the Reboot roboRIO / Restart Robot Code buttons) and the **CAN/Power** tab (comms, 12V and user-rail fault counts, CAN bus utilization and CAN fault counts). The DS also writes log files you can open later in the Log File Viewer.",
+    "tr": "WPILib her zaman görünen bir **Status Pane** (durum paneli) tanımlar: takım numarası, akü gerilimi, \"No Robot Communication\" ya da \"Voltage Brownout\" gibi bir durum metni ve üç ana gösterge:\n\n- **Communications**: DS, roboRIO'daki ağ iletişim göreviyle konuşuyor.\n- **Robot Code**: takımın robot programı çalışıyor.\n- **Joysticks**: en az bir joystick tanınıyor.\n\nSoldaki sekmeler ayrıntı ekler: **Diagnostics** sekmesi (sürümler, \"Enet Link\", \"Robot Radio\", \"Robot\", \"FMS\" bağlantı göstergeleri ve Reboot roboRIO / Restart Robot Code düğmeleri) ve **CAN/Power** sekmesi (iletişim, 12V ve kullanıcı hattı arıza sayaçları, CAN bus kullanım oranı ve CAN arıza sayaçları). DS ayrıca daha sonra Log File Viewer ile açabileceğin kayıt dosyaları yazar."
+  },
+  "usage": {
+    "en": "When something goes wrong, the DS is the first place to look: which indicator is red tells you whether to check the network, the robot program or the controllers. After a match, the DS log shows when communication dropped, the battery voltage and any brownouts.",
+    "tr": "Bir sorun çıktığında ilk bakılacak yer DS'dir: hangi göstergenin kırmızı olduğu, ağı mı, robot programını mı yoksa kumandaları mı kontrol edeceğini söyler. Maçtan sonra DS kaydı iletişimin ne zaman koptuğunu, akü gerilimini ve brownout'ları gösterir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Communications green, Robot Code red: the roboRIO is reachable but no robot program is running. Look at the code (was it deployed, did it crash?), not at the radio.",
+        "tr": "Communications yeşil, Robot Code kırmızı: roboRIO'ya ulaşılıyor ama robot programı çalışmıyor. Radyoya değil, koda bak (yüklendi mi, çöktü mü?)."
+      }
+    },
+    {
+      "text": {
+        "en": "The battery voltage background turns red and the status string reads \"Voltage Brownout\": the roboRIO has entered brownout protection.",
+        "tr": "Akü gerilimi göstergesinin arka planı kırmızıya döner ve durum metni \"Voltage Brownout\" olur: roboRIO brownout korumasına girmiştir."
+      }
+    }
+  ],
+  "related": [
+    "roborio",
+    "robot-radio",
+    "brownout",
+    "can-utilization",
+    "data-log"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station.html",
+      "title": "FRC Driver Station Software – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station-log-viewer.html",
+      "title": "Driver Station Log File Viewer – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

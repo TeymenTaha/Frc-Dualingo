@@ -54,6 +54,27 @@ Tick an item (or fix the lesson) once checked; add new items when content is wri
 - [ ] `wiring-for-inspection`: strain relief and service loops are WPILib best practice, not numbered rules;
       the main-breaker hotspot positions illustrate R612.
 
+- [ ] `rev-controllers`, `configuring-controllers`: REV gives CAN IDs as 1–63 and 1–62 (lesson uses 1–62);
+      "Burn Flash"/"Persist Parameters" are REV Hardware Client 1.x names (Client 2 may differ); "factory
+      defaults can always be restored" came from search snippets. SPARK MAX defaults (coast, brushless) from
+      REV's parameter list. Hotspot port layout is simplified.
+- [ ] `ctre-controllers`: Talon FX only for its integral motor (R504, 2026 TU22); CANivore's integrated
+      termination (whether it can be switched off is not covered). Brushed motor list (CIM, BAG, RS775 Pro,
+      HD Hex) is general knowledge. Whether REV's Smart Current Limit acts on stator or supply current is
+      left out.
+- [ ] `brownout-protection`: Stage 2 at 6.3 V (roboRIO 1.0, fixed) vs 6.75 V default on roboRIO 2.0, from
+      WPILib; the 7.5 V recovery and 4.5/4.65 V blackout levels are assumed to apply to both.
+- [ ] `battery-health`: "chargers above 6 A are not allowed in the pits", 11.5 Ah at 7.5 A, ~400 cycles and
+      15-minute cool-down are WPILib guidance, not checked rule numbers.
+- [ ] `compressor-and-storage`, `solenoids-and-cylinders`: REV PH specs (15 A compressor, 200 mA per channel,
+      1.5 A total at 12 V / 3.2 A at 24 V), default CAN IDs (PH 1, PCM 0), Nason switch "about 120 psi";
+      `DoubleSolenoid.toggle()` from `kOff` does nothing. PH 12/24 V selection, terminal layout and LED codes
+      are left out; the plumbing-order sequence groups the parts after the tanks (Figure 8-14 not read).
+- [ ] `driver-station-diagnostics`: the four CAN fault names are attributed to `getCANStatus()`, not the DS
+      tab; the 42.7 % CAN utilization assumes CTRE's CAN 2.0 default frame rates. `multimeter-basics`: R611
+      wording (>120 Ω from either PD battery post). REV Hardware Client 2 replaces the original client;
+      older lessons (`can-bus-basics`) still name "REV Hardware Client".
+
 ## Mechanical
 
 - [ ] `measuring-tools`: "most decent calipers are accurate to about ±0.001″" (Make: article, not a spec).

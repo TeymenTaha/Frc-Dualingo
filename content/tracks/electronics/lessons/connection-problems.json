@@ -1,0 +1,710 @@
+{
+  "slug": "connection-problems",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station-log-viewer.html",
+      "title": "Driver Station Log File Viewer – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station-errors-warnings.html",
+      "title": "Driver Station Errors/Warnings – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station.html",
+      "title": "FRC Driver Station Software – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/preemptive-troubleshooting.html",
+      "title": "Robot Preemptive Troubleshooting – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/wiring-best-practices.html",
+      "title": "Wiring Best Practices – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/troubleshooting/canbus-troubleshooting.html",
+      "title": "CAN Bus Troubleshooting – CTR Electronics Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "The hardest faults are the ones that come and go. An [[concept:intermittent-fault|intermittent fault]] often appears only when the robot is hit or a mechanism moves, and is gone when you look. On an FRC robot the usual causes are loose or badly made connections, and the first question is **which link** failed.\n\nThe communication chain is short: the Driver Station laptop reaches the [[concept:robot-radio|robot radio]] (through the field at an event), and the radio reaches the [[concept:roborio|roboRIO]] over an Ethernet cable. The Diagnostics tab of the DS checks each step: **Enet Link** (something is plugged into the laptop's Ethernet port), **Robot Radio** (a ping to the radio at 10.TE.AM.1) and **Robot** (a ping to the roboRIO, falling back to 10.TE.AM.2).\n\nWPILib's [[concept:driver-station-log|log viewer]] guide describes how common failures look in the DS log:\n\n- **roboRIO reboot**: \"Time since robot boot\" is only a few seconds when communication returns.\n- **Ethernet cable on the robot**: the ping to the roboRIO goes bad while the radio stays GOOD, radio lost/seen events appear, and the boot time shows the roboRIO did **not** reboot.\n- **Radio reboot**: the radio itself stops answering pings, and the roboRIO has not rebooted.\n- **DS disconnected from FMS**: the log splits into two; WPILib says the most common cause is an Ethernet cable without its latching tab or a damaged Ethernet port on the DS laptop.",
+        "tr": "En zor arızalar gelip gidenlerdir. Bir [[concept:intermittent-fault|aralıklı arıza]] çoğu zaman yalnızca robot bir yere çarptığında ya da bir mekanizma hareket ettiğinde ortaya çıkar ve sen bakınca yok olur. Bir FRC robotunda olağan nedenler gevşek ya da kötü yapılmış bağlantılardır ve ilk soru **hangi halkanın** koptuğudur.\n\nİletişim zinciri kısadır: Driver Station dizüstüsü [[concept:robot-radio|robot radyosuna]] ulaşır (etkinlikte saha üzerinden), radyo da [[concept:roborio|roboRIO]]'ya bir Ethernet kablosuyla ulaşır. DS'nin Diagnostics sekmesi her adımı kontrol eder: **Enet Link** (dizüstünün Ethernet portuna bir şey takılı), **Robot Radio** (10.TE.AM.1 adresindeki radyoya ping) ve **Robot** (roboRIO'ya ping, yedek olarak 10.TE.AM.2).\n\nWPILib'in [[concept:driver-station-log|kayıt görüntüleyici]] rehberi, sık görülen arızaların DS kaydında nasıl göründüğünü anlatır:\n\n- **roboRIO yeniden başlaması**: iletişim geri geldiğinde \"Time since robot boot\" yalnızca birkaç saniyedir.\n- **Robottaki Ethernet kablosu**: radyo GOOD kalırken roboRIO'ya ping bad olur, radio lost/seen olayları görünür ve açılış süresi roboRIO'nun yeniden **başlamadığını** gösterir.\n- **Radyo yeniden başlaması**: radyonun kendisi ping'e yanıt vermez ve roboRIO yeniden başlamamıştır.\n- **DS'nin FMS ile bağlantısının kopması**: kayıt ikiye bölünür; WPILib en sık nedenin kilit dili olmayan bir Ethernet kablosu veya DS dizüstüsündeki hasarlı bir Ethernet portu olduğunu söyler."
+      },
+      "image": {
+        "file": "connection-problems-comm-chain.svg",
+        "alt": {
+          "en": "The communication chain from the Driver Station laptop through link 1 to the robot radio at 10.TE.AM.1, then through link 2 to the roboRIO at 10.TE.AM.2. Under the laptop link, the radio and the roboRIO are the Diagnostics indicators that check them: Enet Link, Robot Radio and Robot.",
+          "tr": "Driver Station dizüstüsünden bağlantı 1 üzerinden 10.TE.AM.1 adresindeki robot radyosuna, oradan bağlantı 2 üzerinden 10.TE.AM.2 adresindeki roboRIO'ya giden iletişim zinciri. Dizüstü bağlantısının, radyonun ve roboRIO'nun altında onları kontrol eden Diagnostics göstergeleri: Enet Link, Robot Radio ve Robot."
+        },
+        "caption": {
+          "en": "Each Diagnostics indicator checks one step of the chain, so the first red one shows where it broke.",
+          "tr": "Her Diagnostics göstergesi zincirin bir adımını kontrol eder; ilk kırmızı olan nerede koptuğunu gösterir."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "which-link",
+        "type": "hotspot",
+        "prompt": {
+          "en": "Your robot loses communication for a few seconds whenever it is hit. The DS log for one outage is summarised under the diagram. Click the part that most likely failed.",
+          "tr": "Robotun her çarpıldığında birkaç saniyeliğine iletişimi kaybediyor. Bir kopukluğun DS kaydı diyagramın altında özetlenmiş. Büyük olasılıkla arızalanan parçaya tıkla."
+        },
+        "explanation": {
+          "en": "This is WPILib's \"Ethernet cable issue on robot\" signature: the radio stays reachable, the roboRIO does not, and the long boot time proves the roboRIO kept running. The break is between them: the Ethernet cable from the radio to the roboRIO (WPILib: cables often lose their latching clip, and a heavy cable swinging freely can pull out).",
+          "tr": "Bu, WPILib'in \"robottaki Ethernet kablosu sorunu\" imzasıdır: radyoya ulaşılabiliyor, roboRIO'ya ulaşılamıyor ve uzun açılış süresi roboRIO'nun çalışmaya devam ettiğini kanıtlıyor. Kopukluk ikisinin arasındadır: radyodan roboRIO'ya giden Ethernet kablosu (WPILib: kabloların kilit dili sık sık kırılır ve serbestçe sallanan ağır bir kablo yerinden çıkabilir)."
+        },
+        "hint": {
+          "en": "The last device that answers and the first that does not: what is between them?",
+          "tr": "Yanıt veren son cihaz ile vermeyen ilk cihaz: aralarında ne var?"
+        },
+        "diagram": {
+          "width": 760,
+          "height": 210,
+          "description": {
+            "en": "Communication chain: Driver Station laptop, link 1, robot radio, link 2, roboRIO, link 3 (CAN), motor controller. Note below: during the outage the radio answered pings and the roboRIO did not; afterwards the roboRIO reported 1809 seconds since boot.",
+            "tr": "İletişim zinciri: Driver Station dizüstü, bağlantı 1, robot radyosu, bağlantı 2, roboRIO, bağlantı 3 (CAN), motor sürücü. Alttaki not: kopukluk sırasında radyo ping'e yanıt verdi, roboRIO vermedi; sonra roboRIO açılalı 1809 saniye olduğunu bildirdi."
+          },
+          "elements": [
+            {
+              "kind": "rect",
+              "x": 10,
+              "y": 70,
+              "width": 110,
+              "height": 80,
+              "tone": "muted",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 65,
+              "y": 116,
+              "text": {
+                "en": "DS",
+                "tr": "DS"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 230,
+              "y": 70,
+              "width": 110,
+              "height": 80,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 285,
+              "y": 116,
+              "text": {
+                "en": "radio",
+                "tr": "radyo"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 450,
+              "y": 70,
+              "width": 110,
+              "height": 80,
+              "tone": "muted",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 505,
+              "y": 116,
+              "text": {
+                "en": "roboRIO",
+                "tr": "roboRIO"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 640,
+              "y": 70,
+              "width": 110,
+              "height": 80,
+              "tone": "muted",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 695,
+              "y": 116,
+              "text": {
+                "en": "motor ctrl",
+                "tr": "sürücü"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "line",
+              "x1": 120,
+              "y1": 110,
+              "x2": 162,
+              "y2": 110,
+              "tone": "accent",
+              "width": 4
+            },
+            {
+              "kind": "line",
+              "x1": 188,
+              "y1": 110,
+              "x2": 230,
+              "y2": 110,
+              "tone": "accent",
+              "width": 4
+            },
+            {
+              "kind": "circle",
+              "cx": 175,
+              "cy": 110,
+              "r": 12,
+              "tone": "default",
+              "fill": "outline"
+            },
+            {
+              "kind": "text",
+              "x": 175,
+              "y": 115,
+              "text": {
+                "en": "1",
+                "tr": "1"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "line",
+              "x1": 340,
+              "y1": 110,
+              "x2": 382,
+              "y2": 110,
+              "tone": "accent",
+              "width": 4
+            },
+            {
+              "kind": "line",
+              "x1": 408,
+              "y1": 110,
+              "x2": 450,
+              "y2": 110,
+              "tone": "accent",
+              "width": 4
+            },
+            {
+              "kind": "circle",
+              "cx": 395,
+              "cy": 110,
+              "r": 12,
+              "tone": "default",
+              "fill": "outline"
+            },
+            {
+              "kind": "text",
+              "x": 395,
+              "y": 115,
+              "text": {
+                "en": "2",
+                "tr": "2"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "line",
+              "x1": 560,
+              "y1": 110,
+              "x2": 587,
+              "y2": 110,
+              "tone": "yellow",
+              "width": 4
+            },
+            {
+              "kind": "line",
+              "x1": 613,
+              "y1": 110,
+              "x2": 640,
+              "y2": 110,
+              "tone": "yellow",
+              "width": 4
+            },
+            {
+              "kind": "circle",
+              "cx": 600,
+              "cy": 110,
+              "r": 12,
+              "tone": "default",
+              "fill": "outline"
+            },
+            {
+              "kind": "text",
+              "x": 600,
+              "y": 115,
+              "text": {
+                "en": "3",
+                "tr": "3"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 380,
+              "y": 190,
+              "text": {
+                "en": "during the outage: radio ping GOOD, roboRIO ping bad; afterwards: time since robot boot 1809 s",
+                "tr": "kopukluk sırasında: radyo ping GOOD, roboRIO ping bad; sonra: robot açılalı 1809 s"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "muted"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "ds",
+            "area": {
+              "kind": "rect",
+              "x": 10,
+              "y": 70,
+              "width": 110,
+              "height": 80
+            },
+            "feedback": {
+              "en": "The DS still reached the radio, so the laptop side was working.",
+              "tr": "DS radyoya hâlâ ulaşıyordu; yani dizüstü tarafı çalışıyordu."
+            }
+          },
+          {
+            "id": "radio",
+            "area": {
+              "kind": "rect",
+              "x": 230,
+              "y": 70,
+              "width": 110,
+              "height": 80
+            },
+            "feedback": {
+              "en": "The radio answered pings throughout. A radio reboot would make the radio itself unreachable.",
+              "tr": "Radyo boyunca ping'lere yanıt verdi. Radyo yeniden başlasaydı radyonun kendisine ulaşılamazdı."
+            }
+          },
+          {
+            "id": "rio",
+            "area": {
+              "kind": "rect",
+              "x": 450,
+              "y": 70,
+              "width": 110,
+              "height": 80
+            },
+            "feedback": {
+              "en": "1809 s since boot means the roboRIO did not reboot. It was running but could not be reached.",
+              "tr": "Açılalı 1809 s, roboRIO'nun yeniden başlamadığı anlamına gelir. Çalışıyordu ama ulaşılamıyordu."
+            }
+          },
+          {
+            "id": "ctrl",
+            "area": {
+              "kind": "rect",
+              "x": 640,
+              "y": 70,
+              "width": 110,
+              "height": 80
+            },
+            "feedback": {
+              "en": "A motor controller is not part of the path from the DS to the roboRIO.",
+              "tr": "Motor sürücü, DS'den roboRIO'ya giden yolun parçası değildir."
+            }
+          },
+          {
+            "id": "link-1",
+            "area": {
+              "kind": "rect",
+              "x": 122,
+              "y": 88,
+              "width": 106,
+              "height": 44
+            },
+            "feedback": {
+              "en": "The radio answered pings, so the link from the DS to the radio was up.",
+              "tr": "Radyo ping'lere yanıt verdi; yani DS'den radyoya bağlantı ayaktaydı."
+            }
+          },
+          {
+            "id": "link-2",
+            "area": {
+              "kind": "rect",
+              "x": 342,
+              "y": 88,
+              "width": 106,
+              "height": 44
+            }
+          },
+          {
+            "id": "link-3",
+            "area": {
+              "kind": "rect",
+              "x": 562,
+              "y": 88,
+              "width": 76,
+              "height": 44
+            },
+            "feedback": {
+              "en": "A CAN fault would not stop the DS from pinging the roboRIO.",
+              "tr": "Bir CAN arızası DS'nin roboRIO'ya ping atmasını engellemez."
+            }
+          }
+        ],
+        "correct": [
+          "link-2"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "log-signatures",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each DS log pattern with its most likely cause, as WPILib describes them.",
+          "tr": "Her DS kayıt örüntüsünü, WPILib'in anlattığı şekilde en olası nedeniyle eşleştir."
+        },
+        "explanation": {
+          "en": "A few seconds since boot means the roboRIO restarted. Radio GOOD with the roboRIO unreachable and a long uptime points to the robot's Ethernet cable. The radio itself unreachable while the roboRIO kept running points to a radio reboot. A log split around a new \"FMS Connected\" points to the DS's cable to the field.",
+          "tr": "Açılalı birkaç saniye, roboRIO'nun yeniden başladığı anlamına gelir. Radyo GOOD iken roboRIO'ya ulaşılamaması ve uzun çalışma süresi robottaki Ethernet kablosunu gösterir. roboRIO çalışmaya devam ederken radyonun kendisine ulaşılamaması radyonun yeniden başladığını gösterir. Yeni bir \"FMS Connected\" etrafında ikiye bölünen kayıt, DS'nin sahaya giden kablosunu gösterir."
+        },
+        "hint": {
+          "en": "Ask which device stopped answering and whether the roboRIO rebooted.",
+          "tr": "Hangi cihazın yanıt vermeyi bıraktığını ve roboRIO'nun yeniden başlayıp başlamadığını sor."
+        },
+        "pairs": [
+          {
+            "id": "rio-reboot",
+            "left": {
+              "en": "\"Time since robot boot\" of a few seconds after the outage",
+              "tr": "Kopukluktan sonra birkaç saniyelik \"Time since robot boot\""
+            },
+            "right": {
+              "en": "The roboRIO rebooted",
+              "tr": "roboRIO yeniden başladı"
+            }
+          },
+          {
+            "id": "eth",
+            "left": {
+              "en": "Radio ping GOOD, roboRIO ping bad, long time since boot",
+              "tr": "Radyo ping GOOD, roboRIO ping bad, uzun açılış süresi"
+            },
+            "right": {
+              "en": "Ethernet cable between radio and roboRIO",
+              "tr": "Radyo ile roboRIO arasındaki Ethernet kablosu"
+            }
+          },
+          {
+            "id": "radio",
+            "left": {
+              "en": "The radio itself stops answering pings; the roboRIO did not reboot",
+              "tr": "Radyonun kendisi ping'e yanıt vermiyor; roboRIO yeniden başlamadı"
+            },
+            "right": {
+              "en": "The radio rebooted, for example after losing power",
+              "tr": "Radyo yeniden başladı; örneğin gücünü kaybettikten sonra"
+            }
+          },
+          {
+            "id": "fms",
+            "left": {
+              "en": "The log splits in two, the second part starting with a new \"FMS Connected\"",
+              "tr": "Kayıt ikiye bölünüyor, ikinci kısım yeni bir \"FMS Connected\" ile başlıyor"
+            },
+            "right": {
+              "en": "The DS laptop's Ethernet cable or port",
+              "tr": "DS dizüstüsünün Ethernet kablosu veya portu"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Make the fault happen in the pit**\n\nWPILib's preemptive troubleshooting guide says it is better for the robot to fail in the pits than in a match:\n\n- With the robot **powered and tethered**, shake the cables section by section while someone watches the DS indicators and the device LEDs. CTRE says a red LED blip while you flex one section of CAN wiring is a sure sign of a loose contact there.\n- Pick up one side of the robot and **drop** it.\n- Tether with **Ethernet, not USB**: a USB tether skips the radio and its cable, so it does not test all the critical paths.\n\n**Pull test everything that matters**\n\nA [[concept:pull-test|pull test]] finds what looks fine but is not. WPILib names the push-button contacts for PD power, roboRIO power and radio power, and spade connectors, which fail when badly [[concept:crimp-connection|crimped]]. Twist the lugs on the main breaker: if a lug rotates, the nut is not tight. Replace any Ethernet cable whose latch clip is missing, tie down heavy cables so they cannot swing, and secure the battery's Anderson connector halves together with a cable tie. Electrical tape is not a fix: WPILib warns it can stiffen a loose connection so it feels solid.\n\nAfterwards, [[concept:strain-relief|strain relief]] keeps the repaired connection from being loaded again, and WPILib suggests re-checking the whole system after the first match or two.",
+        "tr": "**Arızayı pitte ortaya çıkar**\n\nWPILib'in önleyici sorun giderme rehberi, robotun maçta değil pitte arızalanmasının daha iyi olduğunu söyler:\n\n- Robot **enerjili ve kabloyla bağlıyken** biri DS göstergelerini ve cihaz LED'lerini izlerken kabloları bölüm bölüm salla. CTRE, CAN kablolarının bir bölümünü bükerken LED'in kırmızı kırpışmasının orada gevşek bir temas olduğunun kesin işareti olduğunu söyler.\n- Robotun bir tarafını kaldır ve **bırak**.\n- **USB ile değil, Ethernet ile** bağlan: USB bağlantısı radyoyu ve kablosunu atlar; yani tüm kritik yolları test etmez.\n\n**Önemli olan her şeye çekme testi**\n\n[[concept:pull-test|Çekme testi]], iyi görünüp aslında iyi olmayanı bulur. WPILib, PD gücü, roboRIO beslemesi ve radyo beslemesi için basmalı kontakları ve kötü [[concept:crimp-connection|crimp]] yapıldığında arızalanan faston konnektörleri sayar. Ana sigortanın pabuçlarını döndürmeye çalış: pabuç dönüyorsa somun sıkı değildir. Kilit dili olmayan her Ethernet kablosunu değiştir, ağır kabloları sallanamayacak şekilde bağla ve akünün Anderson konnektör yarımlarını bir kablo bağıyla birbirine sabitle. Elektrik bandı bir çözüm değildir: WPILib, bandın gevşek bir bağlantıyı sağlam hissettirecek kadar sertleştirebileceği konusunda uyarır.\n\nSonrasında [[concept:strain-relief|gerilim azaltma]], onarılan bağlantının yeniden yüklenmesini önler; WPILib de ilk bir iki maçtan sonra tüm sistemin yeniden kontrol edilmesini önerir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "usb-tether",
+        "type": "true-false",
+        "prompt": {
+          "en": "For a shake test in the pit, tethering the Driver Station to the roboRIO with a USB cable tests the robot just as well as an Ethernet tether.",
+          "tr": "Pitteki bir sarsma testi için Driver Station'ı roboRIO'ya USB kablosuyla bağlamak, robotu Ethernet bağlantısı kadar iyi test eder."
+        },
+        "answer": false,
+        "explanation": {
+          "en": "WPILib says to be Ethernet tethered, not USB tethered, for this test; otherwise you are not testing all of the critical paths. A USB cable goes straight into the roboRIO and bypasses the radio and the radio-to-roboRIO cable, which are exactly the parts that often fail on impacts.",
+          "tr": "WPILib bu test için USB ile değil Ethernet ile bağlanmayı söyler; aksi halde tüm kritik yolları test etmiş olmazsın. USB kablosu doğrudan roboRIO'ya gider ve radyoyu ve radyo-roboRIO kablosunu atlar; bunlar da tam olarak darbelerde sık arızalanan parçalardır."
+        },
+        "hint": {
+          "en": "Which parts of the chain does a USB cable skip?",
+          "tr": "USB kablosu zincirin hangi parçalarını atlar?"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pre-match-checks",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which of these belong in a connection check before an event, following WPILib's preemptive troubleshooting guide? Select all that apply.",
+          "tr": "WPILib'in önleyici sorun giderme rehberine göre bunlardan hangileri etkinlik öncesi bağlantı kontrolüne girer? Uyanların hepsini seç."
+        },
+        "explanation": {
+          "en": "WPILib's guide tugs the important push-button contacts, twists the main breaker lugs to check the nuts, replaces Ethernet cables with a broken latch, and ties the battery connector halves together. It warns that tape can make a loose connection feel stiff, and its whole point is that connections that look fine can still fail.",
+          "tr": "WPILib rehberi önemli basmalı kontakları çeker, somunları kontrol etmek için ana sigorta pabuçlarını döndürür, kilit dili kırık Ethernet kablolarını değiştirir ve akü konnektör yarımlarını birbirine bağlar. Bandın gevşek bir bağlantıyı sert hissettirebileceği konusunda uyarır; asıl mesajı da iyi görünen bağlantıların yine de arızalanabileceğidir."
+        },
+        "hint": {
+          "en": "Four are right. The wrong ones hide problems instead of finding them.",
+          "tr": "Dördü doğru. Yanlış olanlar sorunları bulmak yerine gizler."
+        },
+        "options": [
+          {
+            "id": "tug",
+            "text": {
+              "en": "Tug the roboRIO and radio power wires in their terminals",
+              "tr": "roboRIO ve radyo besleme kablolarını terminallerinde çek"
+            }
+          },
+          {
+            "id": "twist",
+            "text": {
+              "en": "Try to twist the lugs on the main breaker",
+              "tr": "Ana sigortanın pabuçlarını döndürmeye çalış"
+            }
+          },
+          {
+            "id": "latch",
+            "text": {
+              "en": "Replace the radio-to-roboRIO Ethernet cable if its latch clip is broken",
+              "tr": "Kilit dili kırıksa radyo-roboRIO Ethernet kablosunu değiştir"
+            }
+          },
+          {
+            "id": "tie",
+            "text": {
+              "en": "Cable-tie the two halves of the battery's Anderson connector together",
+              "tr": "Akünün Anderson konnektörünün iki yarısını kablo bağıyla birbirine sabitle"
+            }
+          },
+          {
+            "id": "tape",
+            "text": {
+              "en": "Wrap loose connections in electrical tape so they feel solid",
+              "tr": "Gevşek bağlantıları sağlam hissettirsin diye elektrik bandıyla sar"
+            },
+            "feedback": {
+              "en": "WPILib warns that tape can stiffen a connection so it feels solid while it is still loose. Re-make it instead.",
+              "tr": "WPILib, bandın bir bağlantıyı hâlâ gevşekken sağlam hissettirecek kadar sertleştirebileceği konusunda uyarır. Bunun yerine bağlantıyı yeniden yap."
+            }
+          },
+          {
+            "id": "skip",
+            "text": {
+              "en": "Skip connections that look fine to save time",
+              "tr": "Zaman kazanmak için iyi görünen bağlantıları atla"
+            },
+            "feedback": {
+              "en": "A connection that looks fine can still be loose; that is exactly what a pull test finds.",
+              "tr": "İyi görünen bir bağlantı yine de gevşek olabilir; çekme testinin bulduğu şey tam olarak budur."
+            }
+          }
+        ],
+        "correct": [
+          "tug",
+          "twist",
+          "latch",
+          "tie"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "shake-test-order",
+        "type": "sequence",
+        "prompt": {
+          "en": "Your arm controller drops out now and then. Put the steps of a pit shake test in order.",
+          "tr": "Kol sürücün ara sıra devreden çıkıyor. Pitteki sarsma testinin adımlarını sıraya koy."
+        },
+        "explanation": {
+          "en": "Set up so you can see the fault (Ethernet tether, DS connected), then provoke it one section at a time so you know where it is, then harder with a drop test. Fix the connection you found, and confirm with the same test.",
+          "tr": "Arızayı görebileceğin bir düzen kur (Ethernet bağlantısı, DS bağlı), sonra nerede olduğunu bilmek için bölüm bölüm, ardından bırakma testiyle daha sert şekilde tetikle. Bulduğun bağlantıyı düzelt ve aynı testle doğrula."
+        },
+        "hint": {
+          "en": "You cannot see the fault before you are connected, and you cannot confirm a fix before you make it.",
+          "tr": "Bağlanmadan arızayı göremezsin; düzeltmeyi yapmadan da doğrulayamazsın."
+        },
+        "items": [
+          {
+            "en": "Tether the DS with Ethernet and power the robot",
+            "tr": "DS'yi Ethernet ile bağla ve robota güç ver"
+          },
+          {
+            "en": "Have a teammate watch the DS indicators and the device LEDs",
+            "tr": "Bir takım arkadaşı DS göstergelerini ve cihaz LED'lerini izlesin"
+          },
+          {
+            "en": "Flex the wiring to the arm one section at a time",
+            "tr": "Kola giden kabloları bölüm bölüm bük"
+          },
+          {
+            "en": "Lift one side of the robot and drop it",
+            "tr": "Robotun bir tarafını kaldır ve bırak"
+          },
+          {
+            "en": "Re-make the connection that triggered the fault and pull-test it",
+            "tr": "Arızayı tetikleyen bağlantıyı yeniden yap ve çekme testinden geçir"
+          },
+          {
+            "en": "Repeat the shake test to confirm the fault is gone",
+            "tr": "Arızanın gittiğini doğrulamak için sarsma testini tekrarla"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "split-log",
+        "type": "scenario",
+        "prompt": {
+          "en": "In a qualification match your robot stops for a while. Back in the pit, the DS log for that match is split in two: the first part ends with the FMS connection going bad, the second starts with a new \"FMS Connected\" and goes straight into Teleop Enabled. Find the cause.",
+          "tr": "Bir eleme maçında robotun bir süre duruyor. Pitte o maçın DS kaydı ikiye bölünmüş: ilk kısım FMS bağlantısının bad olmasıyla bitiyor, ikinci kısım yeni bir \"FMS Connected\" ile başlıyor ve doğrudan Teleop Enabled'a geçiyor. Nedeni bul."
+        },
+        "explanation": {
+          "en": "WPILib's log viewer guide calls this \"Disconnected from FMS\": the DS lost the field, and so the robot. It names the most common cause as an Ethernet cable with no latching tab or a damaged Ethernet port on the DS computer. The robot side is not where to start.",
+          "tr": "WPILib'in kayıt görüntüleyici rehberi buna \"Disconnected from FMS\" der: DS sahayı, dolayısıyla robotu kaybetti. En sık nedeni kilit dili olmayan bir Ethernet kablosu ya da DS bilgisayarındaki hasarlı bir Ethernet portu olarak belirtir. Başlanacak yer robot tarafı değildir."
+        },
+        "hint": {
+          "en": "Which connection does the FMS event describe?",
+          "tr": "FMS olayı hangi bağlantıyı anlatıyor?"
+        },
+        "start": "where",
+        "nodes": [
+          {
+            "id": "where",
+            "text": {
+              "en": "Which part of the system lost its connection?",
+              "tr": "Sistemin hangi parçası bağlantısını kaybetti?"
+            },
+            "choices": [
+              {
+                "id": "ds-side",
+                "text": {
+                  "en": "The Driver Station lost the field, so look at the DS laptop's connection",
+                  "tr": "Driver Station sahayı kaybetti; DS dizüstüsünün bağlantısına bak"
+                },
+                "next": "inspect"
+              },
+              {
+                "id": "robot-side",
+                "text": {
+                  "en": "The robot: re-make all the CAN connections",
+                  "tr": "Robot: tüm CAN bağlantılarını yeniden yap"
+                },
+                "next": "end-can"
+              }
+            ]
+          },
+          {
+            "id": "inspect",
+            "text": {
+              "en": "The laptop's Ethernet cable has no latching tab; it slides out with a light tug. What do you do?",
+              "tr": "Dizüstünün Ethernet kablosunun kilit dili yok; hafif bir çekişle kayıp çıkıyor. Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "tape",
+                "text": {
+                  "en": "Tape it into the port",
+                  "tr": "Porta bantla"
+                },
+                "next": "end-tape"
+              },
+              {
+                "id": "replace",
+                "text": {
+                  "en": "Replace the cable with one that latches, check the laptop port holds it, and route it so it is not pulled",
+                  "tr": "Kabloyu kilitlenen bir kabloyla değiştir, dizüstü portunun onu tuttuğunu kontrol et ve çekilmeyecek şekilde yerleştir"
+                },
+                "next": "end-ok"
+              }
+            ]
+          },
+          {
+            "id": "end-can",
+            "outcome": "failure",
+            "text": {
+              "en": "The log says the DS lost the FMS. CAN problems do not disconnect the Driver Station from the field; an hour of re-crimping leaves the real cause in place.",
+              "tr": "Kayıt, DS'nin FMS'yi kaybettiğini söylüyor. CAN sorunları Driver Station'ın sahayla bağlantısını koparmaz; bir saatlik yeniden crimp gerçek nedeni yerinde bırakır."
+            }
+          },
+          {
+            "id": "end-tape",
+            "outcome": "failure",
+            "text": {
+              "en": "Tape hides the problem instead of fixing it; a cable without its latch can still work loose in the next match.",
+              "tr": "Bant sorunu çözmek yerine gizler; kilit dili olmayan bir kablo bir sonraki maçta yine gevşeyebilir."
+            }
+          },
+          {
+            "id": "end-ok",
+            "outcome": "success",
+            "text": {
+              "en": "The new cable clicks in and stays. You matched the log pattern to WPILib's most common cause for it and fixed that cause.",
+              "tr": "Yeni kablo tık diye yerine oturuyor ve kalıyor. Kayıt örüntüsünü WPILib'in onun için verdiği en sık nedenle eşleştirdin ve o nedeni düzelttin."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

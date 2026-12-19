@@ -1,0 +1,89 @@
+{
+  "slug": "electrical-troubleshooting",
+  "title": {
+    "en": "Electrical Troubleshooting",
+    "tr": "Elektrik Arıza Giderme"
+  },
+  "description": {
+    "en": "Measure with a multimeter, work methodically, and find CAN, power and communication faults.",
+    "tr": "Multimetreyle ölç, yöntemli çalış; CAN, güç ve iletişim arızalarını bul."
+  },
+  "requires": [
+    "sensors-and-wiring"
+  ],
+  "stages": [
+    {
+      "slug": "tools-and-method",
+      "title": {
+        "en": "Tools and Method",
+        "tr": "Araçlar ve Yöntem"
+      },
+      "lessons": [
+        {
+          "slug": "multimeter-basics",
+          "title": {
+            "en": "Multimeter Basics",
+            "tr": "Multimetre Temelleri"
+          },
+          "description": {
+            "en": "Measure voltage, resistance and continuity safely.",
+            "tr": "Gerilimi, direnci ve sürekliliği güvenle ölç."
+          }
+        },
+        {
+          "slug": "systematic-troubleshooting",
+          "title": {
+            "en": "Systematic Troubleshooting",
+            "tr": "Yöntemli Arıza Giderme"
+          },
+          "description": {
+            "en": "Check power first, split the problem, change one thing at a time.",
+            "tr": "Önce gücü kontrol et, sorunu ikiye böl, her seferinde tek şey değiştir."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "common-faults",
+      "title": {
+        "en": "Common Faults",
+        "tr": "Sık Görülen Arızalar"
+      },
+      "lessons": [
+        {
+          "slug": "can-bus-debugging",
+          "title": {
+            "en": "CAN Bus Debugging",
+            "tr": "CAN Bus Hata Ayıklama"
+          },
+          "description": {
+            "en": "Read the bus resistance, find broken chains and duplicate IDs.",
+            "tr": "Hat direncini oku; kopuk zincirleri ve aynı ID'leri bul."
+          }
+        },
+        {
+          "slug": "driver-station-diagnostics",
+          "title": {
+            "en": "Driver Station Diagnostics",
+            "tr": "Driver Station Tanılama"
+          },
+          "description": {
+            "en": "Indicators, fault counters, CAN utilization and the DS log.",
+            "tr": "Göstergeler, arıza sayaçları, CAN kullanım oranı ve DS kaydı."
+          }
+        },
+        {
+          "slug": "connection-problems",
+          "title": {
+            "en": "Connection Problems",
+            "tr": "Bağlantı Sorunları"
+          },
+          "description": {
+            "en": "Find intermittent faults and communication drop-outs.",
+            "tr": "Aralıklı arızaları ve iletişim kopmalarını bul."
+          }
+        }
+      ]
+    }
+  ]
+}

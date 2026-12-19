@@ -1,0 +1,55 @@
+{
+  "slug": "pull-test",
+  "track": "electronics",
+  "title": {
+    "en": "Pull test (tug test)",
+    "tr": "Çekme testi"
+  },
+  "summary": {
+    "en": "Pulling firmly on each wire at its connection to make sure it does not come out or move. WPILib and CTRE both recommend it after wiring.",
+    "tr": "Her kabloyu bağlantı noktasından sıkıca çekerek yerinden çıkmadığından veya oynamadığından emin olmak. WPILib ve CTRE kablolamadan sonra bunu önerir."
+  },
+  "detail": {
+    "en": "A connection that looks fine can still be loose: a wire not fully pushed into a push-button terminal, a crimp that grips only the insulation, a lug whose nut has backed off. A pull test finds these on the bench instead of on the field.\n\nWPILib's guides say to pull on each connection after wiring is complete and to re-make any that come loose, with a second person checking it. The preemptive troubleshooting guide names the Weidmuller contacts for power, roboRIO power and radio power, and spade connectors. For the main breaker lugs it uses a twisting test: if the lug rotates, the nut is not tight enough.",
+    "tr": "İyi görünen bir bağlantı yine de gevşek olabilir: basmalı terminale tam itilmemiş bir kablo, yalnızca yalıtımı sıkan bir crimp, somunu gevşemiş bir pabuç. Çekme testi bunları sahada değil, tezgâhta bulur.\n\nWPILib rehberleri, kablolama bitince her bağlantının çekilmesini ve gevşeyenlerin yeniden yapılıp ikinci bir kişiye kontrol ettirilmesini söyler. Önleyici sorun giderme rehberi güç, roboRIO beslemesi ve radyo beslemesi için Weidmuller kontaklarını ve faston (spade) konnektörleri özellikle sayar. Ana sigorta pabuçları için döndürme testi kullanır: pabuç dönüyorsa somun yeterince sıkı değildir."
+  },
+  "usage": {
+    "en": "Pull-test every new connection, and repeat the whole round after the first match or two: WPILib notes that the first impacts can loosen fasteners or expose issues.",
+    "tr": "Her yeni bağlantıyı çekme testinden geçir ve ilk bir iki maçtan sonra turu tekrarla: WPILib, ilk darbelerin bağlantı elemanlarını gevşetebileceğini veya sorunları ortaya çıkarabileceğini belirtir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "You tug the roboRIO power wires in the PDH terminal and one slides out. Re-strip or add a ferrule, re-insert it, tug again and have a teammate check it.",
+        "tr": "PDH terminalindeki roboRIO besleme kablolarını çekiyorsun ve biri dışarı kayıyor. Kabloyu yeniden soy veya yüksük tak, yeniden yerleştir, tekrar çek ve bir takım arkadaşına kontrol ettir."
+      }
+    }
+  ],
+  "related": [
+    "crimp-connection",
+    "intermittent-fault",
+    "strain-relief",
+    "ferrule",
+    "main-breaker"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/wiring-best-practices.html",
+      "title": "Wiring Best Practices – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/preemptive-troubleshooting.html",
+      "title": "Robot Preemptive Troubleshooting – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/troubleshooting/canbus-troubleshooting.html",
+      "title": "CAN Bus Troubleshooting – CTR Electronics Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

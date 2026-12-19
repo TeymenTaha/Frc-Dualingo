@@ -1,0 +1,48 @@
+{
+  "slug": "continuity-test",
+  "track": "electronics",
+  "title": {
+    "en": "Continuity test",
+    "tr": "Süreklilik testi"
+  },
+  "summary": {
+    "en": "A multimeter check, made with the power off, that tells whether two points are connected by a low-resistance path. Most meters beep when they are.",
+    "tr": "Enerji kapalıyken yapılan ve iki nokta arasında düşük dirençli bir yol olup olmadığını söyleyen multimetre kontrolü. Çoğu ölçü aleti bağlantı varsa bip sesi verir."
+  },
+  "detail": {
+    "en": "In continuity mode the meter pushes a small current between its probes and beeps if the resistance is low (the exact threshold depends on the meter). It answers yes/no questions: is this wire broken inside its insulation? Is this pin really connected to that pin? Are two conductors shorted together when they should not be?\n\nBecause the meter supplies its own current, test only **unpowered** wiring, and disconnect the wire from devices when you can, so you measure the wire and not a path through a device. This is general electronics practice.",
+    "tr": "Süreklilik kademesinde ölçü aleti probları arasından küçük bir akım geçirir ve direnç düşükse bip sesi verir (eşik değer alete göre değişir). Evet/hayır sorularını yanıtlar: Bu kablo yalıtımın içinde kopuk mu? Bu pin gerçekten şu pine bağlı mı? Birbirine değmemesi gereken iki iletken kısa devre mi?\n\nÖlçü aleti kendi akımını verdiği için yalnızca **enerjisiz** kabloları test et; mümkünse kabloyu cihazlardan ayır ki cihazın içinden geçen bir yolu değil, kablonun kendisini ölçesin. Bu genel elektronik uygulamasıdır."
+  },
+  "usage": {
+    "en": "Use it on a suspect CAN or PWM extension before putting it back on the robot: H to H and L to L should beep, H to L should not. Flexing the cable while testing can reveal a strand break that only opens when the wire bends.",
+    "tr": "Şüpheli bir CAN veya PWM uzatmasını robota geri takmadan önce kullan: H'den H'ye ve L'den L'ye bip sesi gelmeli, H'den L'ye gelmemeli. Test ederken kabloyu bükmek, yalnızca kablo kıvrıldığında açılan bir tel kopukluğunu ortaya çıkarabilir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A removed CAN extension: yellow end to yellow end beeps, green to green beeps, yellow to green stays silent. The cable is good.",
+        "tr": "Sökülmüş bir CAN uzatması: sarı uçtan sarı uca bip, yeşilden yeşile bip, sarıdan yeşile ses yok. Kablo sağlam."
+      }
+    }
+  ],
+  "related": [
+    "multimeter",
+    "crimp-connection",
+    "intermittent-fault",
+    "can-bus"
+  ],
+  "sources": [
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/troubleshooting/canbus-troubleshooting.html",
+      "title": "CAN Bus Troubleshooting – CTR Electronics Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/wiring-best-practices.html",
+      "title": "Wiring Best Practices – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

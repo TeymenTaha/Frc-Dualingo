@@ -1,0 +1,54 @@
+{
+  "slug": "can-utilization",
+  "track": "electronics",
+  "title": {
+    "en": "CAN bus utilization",
+    "tr": "CAN bus kullanım oranı"
+  },
+  "summary": {
+    "en": "The percentage of the CAN bus's capacity that messages are using. The Driver Station shows it on the CAN/Power tab.",
+    "tr": "CAN hattının kapasitesinin mesajlar tarafından kullanılan yüzdesi. Driver Station bunu CAN/Power sekmesinde gösterir."
+  },
+  "detail": {
+    "en": "Every device on the CAN bus sends status messages at a set rate, and every command from the roboRIO is a message too. They all share one pair of wires, so the bus has a limited capacity. Utilization is how much of it is used.\n\nCTRE (Phoenix 6, 2026) lists default utilization per device on a CAN 2.0 bus, for example **4.1 %** for a Talon FX, **3.1 %** for a Pigeon 2.0 and **1.7 %** for a CANcoder, and says the Phoenix diagnostic server adds a constant **0–5 %**. CTRE advises keeping total utilization **below 90 %** to prevent unexpected behavior.\n\nIn code, WPILib's `RobotController.getCANStatus()` returns the utilization together with bus-off, TX-full, receive-error and transmit-error counts.",
+    "tr": "CAN hattındaki her cihaz belirli bir hızda durum mesajları gönderir; roboRIO'nun her komutu da bir mesajdır. Hepsi aynı kablo çiftini paylaştığı için hattın kapasitesi sınırlıdır. Kullanım oranı bunun ne kadarının kullanıldığıdır.\n\nCTRE (Phoenix 6, 2026), CAN 2.0 hattında cihaz başına varsayılan kullanım oranlarını listeler; örneğin Talon FX için **%4,1**, Pigeon 2.0 için **%3,1**, CANcoder için **%1,7**. Phoenix tanılama sunucusunun da sabit **%0–5** eklediğini söyler. CTRE, beklenmedik davranışları önlemek için toplam kullanımın **%90'ın altında** tutulmasını önerir.\n\nKodda WPILib'in `RobotController.getCANStatus()` metodu kullanım oranını; bus-off, TX-full, alma hatası ve gönderme hatası sayılarıyla birlikte döndürür."
+  },
+  "usage": {
+    "en": "Check the CAN/Power tab when you add many CAN devices. High utilization together with rising CAN fault counts points to a bus problem; normal utilization with one missing device points to that device's wiring, power or ID.",
+    "tr": "Çok sayıda CAN cihazı eklediğinde CAN/Power sekmesine bak. Yüksek kullanım oranıyla birlikte artan CAN arıza sayaçları bir hat sorununa işaret eder; normal kullanım oranında tek bir cihazın görünmemesi ise o cihazın kablosuna, gücüne ya da ID'sine işaret eder."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Eight Talon FX at CTRE's default 4.1 % each use about 32.8 % of a CAN 2.0 bus before any other device is added.",
+        "tr": "CTRE'nin varsayılan %4,1 değeriyle sekiz Talon FX, başka cihaz eklenmeden CAN 2.0 hattının yaklaşık %32,8'ini kullanır."
+      }
+    }
+  ],
+  "related": [
+    "can-bus",
+    "can-id",
+    "driver-station",
+    "roborio"
+  ],
+  "sources": [
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/migration/canbus-utilization.html",
+      "title": "CAN Bus Utilization – CTR Electronics Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station.html",
+      "title": "FRC Driver Station Software – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://github.wpilib.org/allwpilib/docs/release/java/edu/wpi/first/hal/can/CANStatus.html",
+      "title": "CANStatus (WPILib API 2026.2.2)",
+      "version": "WPILib 2026.2.2",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

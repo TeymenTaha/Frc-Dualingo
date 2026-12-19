@@ -1,0 +1,597 @@
+{
+  "slug": "multimeter-basics",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/robot-battery.html",
+      "title": "Robot Battery Basics – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/wiring-best-practices.html",
+      "title": "Wiring Best Practices – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/troubleshooting/canbus-troubleshooting.html",
+      "title": "CAN Bus Troubleshooting – CTR Electronics Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.6 Power Distribution (R611)",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Most electrical problems on a robot are found with one cheap tool: the [[concept:multimeter|multimeter]]. Everything in this first part is **general electronics practice**, not an FRC rule; where FRC sources give numbers, they are named.\n\nThe black probe goes in **COM**, the red probe in the **V/Ω** jack. Then the dial picks what you measure:\n\n- **V⎓ (DC voltage)**: touch the probes **across** two points of a circuit, for example the battery terminals. Red on +, black on −. A minus sign on the display just means the probes are reversed.\n- **V~** is AC voltage, which you do not need on a robot.\n- **Ω (resistance)** and **•))) (continuity)**: only on **unpowered** circuits (next section).\n- **A (current)**: the meter must be in series with the load. Leave it alone for robot work; with the probes across a battery it is close to a short circuit.\n\nWPILib gives the battery numbers: fully charged, an SLA battery reads about **12.7–13.5 V** with nothing connected, and a battery that shows **12.5 V** on an idle robot should be swapped and charged before a match. WPILib also notes that a no-load voltage says much less about battery health than a load test.",
+        "tr": "Robottaki elektrik sorunlarının çoğu tek bir ucuz aletle bulunur: [[concept:multimeter|multimetre]]. Bu ilk bölümdeki her şey bir FRC kuralı değil, **genel elektronik uygulamasıdır**; FRC kaynaklarının sayı verdiği yerlerde kaynak belirtilmiştir.\n\nSiyah prob **COM**, kırmızı prob **V/Ω** girişine takılır. Sonra kadran neyi ölçeceğini seçer:\n\n- **V⎓ (DC gerilim)**: problar bir devrenin iki noktasına **paralel** dokundurulur; örneğin akü kutuplarına. Kırmızı +, siyah − ucuna. Ekranda eksi işareti görmek yalnızca probların ters olduğunu gösterir.\n- **V~** AC gerilimdir; robotta ihtiyacın yoktur.\n- **Ω (direnç)** ve **•))) (süreklilik)**: yalnızca **enerjisiz** devrelerde (sonraki bölüm).\n- **A (akım)**: ölçü aleti yüke seri bağlanmalıdır. Robot işlerinde bu kademeye dokunma; problar bir akünün uçlarındayken neredeyse kısa devre demektir.\n\nAkü değerlerini WPILib verir: tam dolu bir SLA akü hiçbir şey bağlı değilken yaklaşık **12,7–13,5 V** okur; boştaki robotta **12,5 V** gösteren bir akü maçtan önce değiştirilip şarj edilmelidir. WPILib ayrıca yüksüz gerilimin akü sağlığı hakkında yük testinden çok daha az şey söylediğini belirtir."
+      },
+      "image": {
+        "file": "multimeter-basics-probe-setups.svg",
+        "alt": {
+          "en": "Three multimeter setups. A: DC volts mode, red probe on the battery plus terminal and black on minus, reading 12.6. B: ohms mode with the power off, probes across the yellow CAN H and green CAN L wires, reading 60.0. C: continuity mode with the power off, probes on both ends of a disconnected wire, reading 0.2 and beeping.",
+          "tr": "Üç multimetre bağlantısı. A: DC volt kademesi, kırmızı prob akünün artı, siyah prob eksi kutbunda, 12,6 okuyor. B: enerji kapalıyken ohm kademesi, problar sarı CAN H ile yeşil CAN L kabloları arasında, 60,0 okuyor. C: enerji kapalıyken süreklilik kademesi, problar sökülmüş bir kablonun iki ucunda, 0,2 okuyor ve bip sesi veriyor."
+        },
+        "caption": {
+          "en": "A: voltage is measured across a powered source. B and C: resistance and continuity only with the power off (0 V).",
+          "tr": "A: gerilim, enerjili bir kaynağın uçları arasında ölçülür. B ve C: direnç ve süreklilik yalnızca enerji kapalıyken (0 V)."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "dial-battery",
+        "type": "hotspot",
+        "prompt": {
+          "en": "You want to check a spare battery before a match. Which dial position do you choose?",
+          "tr": "Maçtan önce yedek bir aküyü kontrol etmek istiyorsun. Kadranda hangi konumu seçersin?"
+        },
+        "explanation": {
+          "en": "A robot battery is a DC source, so you measure it on the DC voltage setting (V⎓) with the probes across the terminals. WPILib: about 12.7–13.5 V when fully charged; 12.5 V on an idle robot means swap and charge.",
+          "tr": "Robot aküsü bir DC kaynaktır; bu yüzden problar kutuplara dokunurken DC gerilim kademesinde (V⎓) ölçülür. WPILib: tam doluyken yaklaşık 12,7–13,5 V; boştaki robotta 12,5 V ise değiştir ve şarj et."
+        },
+        "hint": {
+          "en": "Battery voltage does not alternate.",
+          "tr": "Akü gerilimi yön değiştirmez."
+        },
+        "diagram": {
+          "width": 460,
+          "height": 340,
+          "description": {
+            "en": "Multimeter selector dial with six positions around the knob: OFF at the top, then clockwise DC volts, ohms, a continuity (beeper) symbol, amps and AC volts. The knob points at OFF.",
+            "tr": "Düğmenin çevresinde altı konumu olan multimetre seçici kadranı: üstte OFF, saat yönünde DC volt, ohm, süreklilik (bip) simgesi, amper ve AC volt. Düğme OFF konumunu gösteriyor."
+          },
+          "elements": [
+            {
+              "kind": "rect",
+              "x": 90,
+              "y": 20,
+              "width": 280,
+              "height": 300,
+              "tone": "yellow",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 230,
+              "cy": 170,
+              "r": 72,
+              "tone": "black",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 230,
+              "cy": 170,
+              "r": 10,
+              "tone": "black",
+              "fill": "solid"
+            },
+            {
+              "kind": "line",
+              "x1": 230,
+              "y1": 170,
+              "x2": 230,
+              "y2": 108,
+              "tone": "black",
+              "width": 5
+            },
+            {
+              "kind": "text",
+              "x": 230,
+              "y": 67,
+              "text": {
+                "en": "OFF",
+                "tr": "OFF"
+              },
+              "size": "lg",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 325,
+              "y": 122,
+              "text": {
+                "en": "V⎓",
+                "tr": "V⎓"
+              },
+              "size": "lg",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 325,
+              "y": 232,
+              "text": {
+                "en": "Ω",
+                "tr": "Ω"
+              },
+              "size": "lg",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 230,
+              "y": 287,
+              "text": {
+                "en": "•)))",
+                "tr": "•)))"
+              },
+              "size": "lg",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 135,
+              "y": 232,
+              "text": {
+                "en": "A",
+                "tr": "A"
+              },
+              "size": "lg",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 135,
+              "y": 122,
+              "text": {
+                "en": "V~",
+                "tr": "V~"
+              },
+              "size": "lg",
+              "anchor": "middle",
+              "bold": true
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "off",
+            "area": {
+              "kind": "circle",
+              "cx": 230,
+              "cy": 60,
+              "r": 24
+            },
+            "feedback": {
+              "en": "In OFF the meter shows nothing.",
+              "tr": "OFF konumunda ölçü aleti hiçbir şey göstermez."
+            }
+          },
+          {
+            "id": "vdc",
+            "area": {
+              "kind": "circle",
+              "cx": 325,
+              "cy": 115,
+              "r": 24
+            }
+          },
+          {
+            "id": "ohm",
+            "area": {
+              "kind": "circle",
+              "cx": 325,
+              "cy": 225,
+              "r": 24
+            },
+            "feedback": {
+              "en": "Resistance is measured on unpowered circuits; across a battery it gives a meaningless reading and can damage the meter.",
+              "tr": "Direnç enerjisiz devrede ölçülür; akü uçlarında anlamsız bir değer verir ve ölçü aletine zarar verebilir."
+            }
+          },
+          {
+            "id": "cont",
+            "area": {
+              "kind": "circle",
+              "cx": 230,
+              "cy": 280,
+              "r": 24
+            },
+            "feedback": {
+              "en": "Continuity is a resistance test for unpowered wiring, not for a battery.",
+              "tr": "Süreklilik, enerjisiz kablolar için bir direnç testidir; akü için değil."
+            }
+          },
+          {
+            "id": "amp",
+            "area": {
+              "kind": "circle",
+              "cx": 135,
+              "cy": 225,
+              "r": 24
+            },
+            "feedback": {
+              "en": "In the current setting the meter is almost a short circuit. Across a battery this can blow the meter's fuse or worse.",
+              "tr": "Akım kademesinde ölçü aleti neredeyse kısa devredir. Akü uçlarına dokundurmak aletin sigortasını attırabilir, daha kötüsüne de yol açabilir."
+            }
+          },
+          {
+            "id": "vac",
+            "area": {
+              "kind": "circle",
+              "cx": 135,
+              "cy": 115,
+              "r": 24
+            },
+            "feedback": {
+              "en": "V~ is AC voltage. A robot battery is DC, so use the V⎓ setting.",
+              "tr": "V~ AC gerilimdir. Robot aküsü DC'dir; V⎓ kademesini kullan."
+            }
+          }
+        ],
+        "correct": [
+          "vdc"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "live-resistance",
+        "type": "true-false",
+        "prompt": {
+          "en": "To check the CAN termination, you can measure the resistance between CAN H and CAN L while the robot is powered on.",
+          "tr": "CAN sonlandırmasını kontrol etmek için robot açıkken CAN H ile CAN L arasındaki direnci ölçebilirsin."
+        },
+        "answer": false,
+        "explanation": {
+          "en": "A resistance reading only means something on an unpowered circuit: the meter measures by sending its own small current. CTRE's CAN troubleshooting guide says to measure between CAN H and CAN L \"when system is not powered\" and expect about 60 Ω.",
+          "tr": "Direnç ölçümü yalnızca enerjisiz devrede anlamlıdır: ölçü aleti kendi küçük akımını göndererek ölçer. CTRE'nin CAN sorun giderme rehberi, CAN H ile CAN L arasının sistem enerjisizken ölçülmesini ve yaklaşık 60 Ω beklenmesini söyler."
+        },
+        "hint": {
+          "en": "Where does the current for a resistance measurement come from?",
+          "tr": "Direnç ölçümü için gereken akım nereden gelir?"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "reading-meaning",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each multimeter reading with what it tells you.",
+          "tr": "Her multimetre okumasını sana söylediği şeyle eşleştir."
+        },
+        "explanation": {
+          "en": "60 Ω is two 120 Ω terminations in parallel (CTRE). A beep in continuity mode means a low-resistance path. OL on a resistance range means the resistance is too high to measure: the wire is open. WPILib says 12.5 V on an idle robot already means swap and charge, so 12.2 V certainly does.",
+          "tr": "60 Ω, paralel bağlı iki 120 Ω sonlandırmadır (CTRE). Süreklilik kademesinde bip, düşük dirençli bir yol demektir. Direnç kademesinde OL, direncin ölçülemeyecek kadar yüksek olduğu, yani kablonun açık (kopuk) olduğu anlamına gelir. WPILib, boştaki robotta 12,5 V'un bile değiştir ve şarj et demek olduğunu söyler; 12,2 V haydi haydi öyledir."
+        },
+        "hint": {
+          "en": "Two equal resistors in parallel give half the value of one.",
+          "tr": "Paralel bağlı iki eşit direnç, birinin yarısı kadar değer verir."
+        },
+        "pairs": [
+          {
+            "id": "sixty",
+            "left": {
+              "en": "About 60 Ω between CAN H and CAN L, robot off",
+              "tr": "Robot kapalıyken CAN H ile CAN L arasında yaklaşık 60 Ω"
+            },
+            "right": {
+              "en": "Both CAN terminations are in place",
+              "tr": "İki CAN sonlandırması da yerinde"
+            }
+          },
+          {
+            "id": "beep",
+            "left": {
+              "en": "A beep between the two ends of one wire",
+              "tr": "Bir kablonun iki ucu arasında bip sesi"
+            },
+            "right": {
+              "en": "The wire is continuous",
+              "tr": "Kablo kesintisiz"
+            }
+          },
+          {
+            "id": "ol",
+            "left": {
+              "en": "OL between the two ends of one wire",
+              "tr": "Bir kablonun iki ucu arasında OL"
+            },
+            "right": {
+              "en": "The wire is broken (open)",
+              "tr": "Kablo kopuk (açık devre)"
+            }
+          },
+          {
+            "id": "low-v",
+            "left": {
+              "en": "12.2 V across the battery of an idle robot",
+              "tr": "Boştaki bir robotun akü uçlarında 12,2 V"
+            },
+            "right": {
+              "en": "Swap and charge the battery before the match",
+              "tr": "Maçtan önce aküyü değiştir ve şarj et"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Resistance and continuity: power off**\n\nIn Ω and [[concept:continuity-test|continuity]] modes the meter sends its own small current through the circuit. So the robot must be **off**, and ideally the part you test is unplugged, so you measure the wire and not a path through some device.\n\n- A continuity test answers yes/no: does this wire connect end to end? Do two wires touch where they should not? Most meters beep below a low resistance (the exact threshold depends on the meter).\n- **OL** on the display means the resistance is too high to measure, for example a broken wire.\n- Two FRC measurements are resistance checks: CTRE's CAN check (robot off, about **60 Ω** between CAN H and CAN L) and the 2026 frame isolation rule **R611** (more than **120 Ω** between either post of the PD's battery connector and any point on the robot).\n\n**Voltage drop across a connection**\n\nA good [[concept:crimp-connection|crimp]] or connector has almost no resistance. A bad one has some, and when current flows it turns that into a voltage drop and heat. With current flowing, you can put the probes on both sides of one connection (V⎓ mode) and use [[concept:ohms-law|Ohm's law]]: **R = V / I**. This is general electronics, and it only works safely on a robot that is secured on blocks.",
+        "tr": "**Direnç ve süreklilik: enerji kapalı**\n\nΩ ve [[concept:continuity-test|süreklilik]] kademelerinde ölçü aleti devreye kendi küçük akımını gönderir. Bu yüzden robot **kapalı** olmalı, tercihen test ettiğin parça da sökülmüş olmalıdır; böylece bir cihazın içinden geçen yolu değil, kablonun kendisini ölçersin.\n\n- Süreklilik testi evet/hayır yanıtı verir: Bu kablo uçtan uca bağlı mı? Birbirine değmemesi gereken iki kablo değiyor mu? Çoğu ölçü aleti düşük bir direncin altında bip sesi verir (eşik alete göre değişir).\n- Ekranda **OL**, direncin ölçülemeyecek kadar yüksek olduğu anlamına gelir; örneğin kopuk bir kablo.\n- İki FRC ölçümü direnç kontrolüdür: CTRE'nin CAN kontrolü (robot kapalı, CAN H ile CAN L arasında yaklaşık **60 Ω**) ve 2026 şasi yalıtım kuralı **R611** (PD akü konnektörünün her iki kutbu ile robotun herhangi bir noktası arasında **120 Ω'dan fazla**).\n\n**Bir bağlantı üzerindeki gerilim düşümü**\n\nİyi bir [[concept:crimp-connection|crimp]] veya konnektörün direnci neredeyse sıfırdır. Kötü olanın biraz direnci vardır ve akım geçtiğinde bunu gerilim düşümüne ve ısıya çevirir. Akım akarken probları tek bir bağlantının iki yanına koyup (V⎓ kademesi) [[concept:ohms-law|Ohm yasasını]] kullanabilirsin: **R = V / I**. Bu genel elektronik bilgisidir ve yalnızca takozlara güvenle oturtulmuş bir robotta güvenle yapılır."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "broken-wire",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "You suspect a PWM extension cable is broken inside its insulation. Which test answers that question?",
+          "tr": "Bir PWM uzatma kablosunun yalıtımın içinde koptuğundan şüpheleniyorsun. Hangi test bu soruyu yanıtlar?"
+        },
+        "explanation": {
+          "en": "A continuity test on the removed, unpowered cable checks each conductor end to end. Flexing the cable while testing also catches a break that only opens when the wire bends.",
+          "tr": "Sökülmüş ve enerjisiz kablo üzerinde süreklilik testi, her iletkeni uçtan uca kontrol eder. Test ederken kabloyu bükmek, yalnızca kablo kıvrıldığında açılan bir kopukluğu da yakalar."
+        },
+        "hint": {
+          "en": "You want a yes/no answer for each wire, and the meter needs the circuit unpowered.",
+          "tr": "Her tel için evet/hayır yanıtı istiyorsun ve ölçü aleti devrenin enerjisiz olmasını ister."
+        },
+        "options": [
+          {
+            "id": "cont",
+            "text": {
+              "en": "Unplug the cable and do a continuity test on each wire, end to end, while flexing it",
+              "tr": "Kabloyu sök ve her teli uçtan uca, kabloyu bükerek süreklilik testinden geçir"
+            }
+          },
+          {
+            "id": "volt-off",
+            "text": {
+              "en": "Measure DC voltage between its pins with the robot off",
+              "tr": "Robot kapalıyken pinleri arasındaki DC gerilimi ölç"
+            },
+            "feedback": {
+              "en": "With the robot off there is no voltage anywhere, so 0 V tells you nothing about the wire.",
+              "tr": "Robot kapalıyken hiçbir yerde gerilim yoktur; 0 V kablo hakkında hiçbir şey söylemez."
+            }
+          },
+          {
+            "id": "ohm-live",
+            "text": {
+              "en": "Measure resistance between its pins while it is plugged in and the robot is on",
+              "tr": "Takılıyken ve robot açıkken pinleri arasındaki direnci ölç"
+            },
+            "feedback": {
+              "en": "Resistance must be measured unpowered, and while plugged in you would also measure through the connected devices.",
+              "tr": "Direnç enerjisizken ölçülmelidir; ayrıca takılıyken bağlı cihazların içinden de ölçmüş olursun."
+            }
+          },
+          {
+            "id": "look",
+            "text": {
+              "en": "Look at it: a broken wire always shows a cut in the insulation",
+              "tr": "Bakarak: kopuk bir kabloda yalıtım her zaman kesik görünür"
+            },
+            "feedback": {
+              "en": "Strands often break inside intact insulation, especially near a connector where the wire bends.",
+              "tr": "Teller çoğu zaman sağlam yalıtımın içinde kopar; özellikle kablonun kıvrıldığı konnektör yakınında."
+            }
+          }
+        ],
+        "correct": [
+          "cont"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "connection-resistance",
+        "type": "numeric",
+        "prompt": {
+          "en": "A robot is on blocks and one motor runs at a steady load. A clamp meter shows 15 A in its power wire. With the multimeter on V⎓, you measure 0.3 V between the wire and the terminal of one suspicious connection. What is the resistance of that connection, in milliohms?",
+          "tr": "Robot takozlar üzerinde ve bir motor sabit yükte çalışıyor. Pens ampermetre güç kablosunda 15 A gösteriyor. Multimetre V⎓ kademesindeyken şüpheli bir bağlantının kablo tarafı ile terminali arasında 0,3 V ölçüyorsun. Bu bağlantının direnci kaç miliohm?"
+        },
+        "explanation": {
+          "en": "Ohm's law: R = V / I = 0.3 V / 15 A = 0.02 Ω = 20 mΩ. That sounds tiny, but it turns 0.3 V × 15 A = 4.5 W into heat in one small connector, and a good connection drops far less. Re-make it.",
+          "tr": "Ohm yasası: R = V / I = 0,3 V / 15 A = 0,02 Ω = 20 mΩ. Küçük görünür ama küçücük bir konnektörde 0,3 V × 15 A = 4,5 W ısı üretir; iyi bir bağlantıda düşüm çok daha azdır. Bağlantıyı yeniden yap."
+        },
+        "hint": {
+          "en": "R = V / I, then convert ohms to milliohms (× 1000).",
+          "tr": "R = V / I, sonra ohm'u miliohm'a çevir (× 1000)."
+        },
+        "answer": 20,
+        "tolerance": 0.5,
+        "unit": {
+          "en": "mΩ",
+          "tr": "mΩ"
+        },
+        "commonMistakes": [
+          {
+            "value": 0.02,
+            "feedback": {
+              "en": "0.02 is the value in ohms. The question asks for milliohms.",
+              "tr": "0,02 ohm cinsinden değerdir. Soru miliohm istiyor."
+            }
+          },
+          {
+            "value": 50,
+            "feedback": {
+              "en": "You divided current by voltage. Resistance is voltage divided by current.",
+              "tr": "Akımı gerilime böldün. Direnç, gerilimin akıma bölümüdür."
+            }
+          },
+          {
+            "value": 4.5,
+            "feedback": {
+              "en": "4.5 is V × I, the power lost as heat in watts, not the resistance.",
+              "tr": "4,5, V × I yani ısıya giden güçtür (watt); direnç değil."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "frame-isolation",
+        "type": "scenario",
+        "prompt": {
+          "en": "Before your first 2026 event you want to make sure the robot will pass the frame isolation check (R611). Do it.",
+          "tr": "2026'daki ilk etkinliğinden önce robotun şasi yalıtım kontrolünden (R611) geçeceğinden emin olmak istiyorsun. Yap."
+        },
+        "explanation": {
+          "en": "R611 (2026) requires more than 120 Ω between either post of the PD's battery connector and any point on the robot. It is a resistance measurement, so it is done with the battery disconnected. A low reading means something electrical touches the frame; disconnecting parts one at a time narrows it down. The rule's notes point out that some sensors (for example some encoders) and cameras have conductive cases and must be isolated.",
+          "tr": "R611 (2026), PD akü konnektörünün her iki kutbu ile robotun herhangi bir noktası arasında 120 Ω'dan fazla direnç ister. Bu bir direnç ölçümüdür; bu yüzden akü sökülüyken yapılır. Düşük okuma, elektrikli bir şeyin şasiye değdiği anlamına gelir; parçaları teker teker ayırmak yeri daraltır. Kuralın notları, bazı sensörlerin (örneğin bazı encoder'ların) ve kameraların iletken gövdeli olduğunu ve yalıtılması gerektiğini belirtir."
+        },
+        "hint": {
+          "en": "Resistance means no power. And the rule says either post.",
+          "tr": "Direnç ölçümü enerjisiz yapılır. Kural da her iki kutup diyor."
+        },
+        "start": "how",
+        "nodes": [
+          {
+            "id": "how",
+            "text": {
+              "en": "How do you measure?",
+              "tr": "Nasıl ölçersin?"
+            },
+            "choices": [
+              {
+                "id": "off-ohm",
+                "text": {
+                  "en": "Unplug the battery, set the meter to Ω, measure from each post of the PD's battery connector to bare frame metal",
+                  "tr": "Aküyü sök, ölçü aletini Ω'a al, PD akü konnektörünün her kutbundan çıplak şasi metaline ölç"
+                },
+                "next": "reading"
+              },
+              {
+                "id": "on-ohm",
+                "text": {
+                  "en": "Leave the battery in so the robot is \"live\" and measure Ω from the battery posts to the frame",
+                  "tr": "Robot \"canlı\" olsun diye aküyü takılı bırak ve akü kutuplarından şasiye Ω ölç"
+                },
+                "next": "end-live"
+              }
+            ]
+          },
+          {
+            "id": "reading",
+            "text": {
+              "en": "From + to frame the meter shows OL. From − to frame it shows 2 Ω. What now?",
+              "tr": "+ kutuptan şasiye ölçü aleti OL gösteriyor. − kutuptan şasiye 2 Ω gösteriyor. Şimdi ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "ignore",
+                "text": {
+                  "en": "Nothing: the negative side is ground anyway, so touching the frame is fine",
+                  "tr": "Hiçbir şey: eksi taraf zaten toprak, şasiye değmesi sorun değil"
+                },
+                "next": "end-ignore"
+              },
+              {
+                "id": "isolate",
+                "text": {
+                  "en": "Keep the meter on − and the frame, and unplug devices one at a time until the reading jumps to OL",
+                  "tr": "Ölçü aletini − ve şasi üzerinde tut, okuma OL'ye zıplayana kadar cihazları teker teker çıkar"
+                },
+                "next": "found"
+              }
+            ]
+          },
+          {
+            "id": "found",
+            "text": {
+              "en": "The reading jumps to OL when you unplug an encoder whose metal case is bolted straight to the robot's metal arm. What is the fix?",
+              "tr": "Metal gövdesi doğrudan robotun metal koluna cıvatalanmış bir encoder'ı çıkardığında okuma OL'ye zıplıyor. Çözüm nedir?"
+            },
+            "choices": [
+              {
+                "id": "insulate",
+                "text": {
+                  "en": "Isolate the encoder from the arm (for example with a non-conductive spacer), plug it back in and measure again",
+                  "tr": "Encoder'ı koldan yalıt (örneğin iletken olmayan bir ara parçayla), yeniden tak ve tekrar ölç"
+                },
+                "next": "end-ok"
+              },
+              {
+                "id": "leave-out",
+                "text": {
+                  "en": "Leave it unplugged for inspection and plug it back in afterwards",
+                  "tr": "Teknik kontrol için çıkarılmış bırak, sonra yeniden tak"
+                },
+                "next": "end-hide"
+              }
+            ]
+          },
+          {
+            "id": "end-live",
+            "outcome": "failure",
+            "text": {
+              "en": "With the battery connected the meter is fighting a 12 V source: the reading means nothing and the meter can be damaged. R611 is a resistance check, done unpowered.",
+              "tr": "Akü bağlıyken ölçü aleti 12 V'luk bir kaynağa karşı ölçüm yapar: okuma anlamsızdır ve alet zarar görebilir. R611 bir direnç kontrolüdür, enerjisiz yapılır."
+            }
+          },
+          {
+            "id": "end-ignore",
+            "outcome": "failure",
+            "text": {
+              "en": "R611 applies to either post. A frame connected to the negative side can carry current through the chassis and fails inspection.",
+              "tr": "R611 her iki kutup için geçerlidir. Eksi tarafa bağlı bir şasi, gövde üzerinden akım taşıyabilir ve teknik kontrolden kalır."
+            }
+          },
+          {
+            "id": "end-hide",
+            "outcome": "failure",
+            "text": {
+              "en": "The robot must be legal as it plays. Plugging the encoder back in restores the 2 Ω path to the frame.",
+              "tr": "Robot oynadığı haliyle kurallara uygun olmalıdır. Encoder'ı yeniden takmak şasiye giden 2 Ω'luk yolu geri getirir."
+            }
+          },
+          {
+            "id": "end-ok",
+            "outcome": "success",
+            "text": {
+              "en": "Both posts now read OL (far above 120 Ω) to the frame with every device connected. The conductive encoder case was the path, and isolating it fixes the cause.",
+              "tr": "Tüm cihazlar takılıyken her iki kutup da şasiye OL (120 Ω'un çok üstü) okuyor. Yol iletken encoder gövdesiydi; onu yalıtmak sorunun kaynağını çözer."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

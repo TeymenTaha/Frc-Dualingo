@@ -1,0 +1,412 @@
+{
+  "slug": "systematic-troubleshooting",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station-log-viewer.html",
+      "title": "Driver Station Log File Viewer – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/troubleshooting/canbus-troubleshooting.html",
+      "title": "CAN Bus Troubleshooting – CTR Electronics Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/wiring-best-practices.html",
+      "title": "Wiring Best Practices – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station.html",
+      "title": "FRC Driver Station Software – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "When something stops working, the urge is to start swapping parts. Experienced troubleshooters do the opposite: they **narrow the problem down before they touch anything**. The method below is **general troubleshooting practice**, not an FRC rule, but FRC sources say the same thing: WPILib's [[concept:driver-station-log|log viewer]] guide says there is no substitute for knowing the system and debugging methodically, and CTRE's CAN guide builds a bus up one device at a time.\n\n1. **Describe the symptom exactly.** Not \"the robot is broken\" but \"the intake does not spin when the button is pressed; everything else works\". When does it happen? Can you make it happen again?\n2. **Look before you touch.** Read the [[concept:driver-station|Driver Station]] indicators and messages, and the status LEDs on the devices.\n3. **Check power first.** A dark LED, a tripped or missing breaker, a flat battery or a [[concept:brownout|brownout]] explains many \"dead\" devices. A device without power cannot talk to any tool.\n4. **Split the problem.** Measure in the middle of the suspect path and throw away the half that works.\n5. **Change one thing at a time**, then test again.\n6. **Write it down**: what you saw, what you changed, what happened.\n7. **Confirm the fix** with the same test that showed the fault.\n\nAt an event, WPILib strongly recommends asking the **FTA** (Field Technical Advisor) or a **CSA** (Control System Advisor) for help with connection problems you cannot explain.",
+        "tr": "Bir şey çalışmayı bıraktığında içgüdü parça değiştirmeye başlamaktır. Deneyimli arıza gidericiler tersini yapar: **hiçbir şeye dokunmadan önce sorunu daraltırlar**. Aşağıdaki yöntem bir FRC kuralı değil, **genel arıza giderme uygulamasıdır**; ama FRC kaynakları da aynı şeyi söyler: WPILib'in [[concept:driver-station-log|kayıt görüntüleyici]] rehberi, sistemi bilmenin ve yöntemli hata ayıklamanın yerini hiçbir şeyin tutmadığını söyler; CTRE'nin CAN rehberi de hattı cihaz cihaz kurar.\n\n1. **Belirtiyi tam olarak tarif et.** \"Robot bozuldu\" değil, \"tuşa basınca intake dönmüyor; diğer her şey çalışıyor\". Ne zaman oluyor? Yeniden oluşturabiliyor musun?\n2. **Dokunmadan önce bak.** [[concept:driver-station|Driver Station]] göstergelerini ve mesajlarını, cihazların durum LED'lerini oku.\n3. **Önce gücü kontrol et.** Sönük bir LED, atmış ya da takılmamış bir sigorta, boş bir akü veya bir [[concept:brownout|brownout]] birçok \"ölü\" cihazı açıklar. Gücü olmayan bir cihaz hiçbir araçla konuşamaz.\n4. **Sorunu ikiye böl.** Şüpheli yolun ortasında ölç ve çalışan yarıyı ele.\n5. **Her seferinde tek bir şey değiştir**, sonra yeniden test et.\n6. **Not al**: ne gördün, neyi değiştirdin, ne oldu.\n7. **Çözümü doğrula**: arızayı gösteren testin aynısıyla.\n\nEtkinlikte WPILib, açıklayamadığın bağlantı sorunları için **FTA**'dan (Field Technical Advisor) veya bir **CSA**'dan (Control System Advisor) yardım istemeyi kesinlikle önerir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "power-first",
+        "type": "true-false",
+        "prompt": {
+          "en": "A motor controller's status LED is completely dark. The first thing to check is its CAN ID in the vendor tool.",
+          "tr": "Bir motor sürücünün durum LED'i tamamen sönük. İlk kontrol edilecek şey, üretici aracındaki CAN ID'sidir."
+        },
+        "answer": false,
+        "explanation": {
+          "en": "A dark LED points to power: the breaker, the power wires and their connections. An unpowered device cannot appear in any tool, so checking its ID first wastes time. CTRE's guide also starts from battery voltage and breakers before it gets to IDs.",
+          "tr": "Sönük LED güce işaret eder: sigorta, güç kabloları ve bağlantıları. Enerjisi olmayan bir cihaz hiçbir araçta görünemez; önce ID'ye bakmak zaman kaybıdır. CTRE rehberi de ID'lere geçmeden önce akü gerilimi ve sigortalarla başlar."
+        },
+        "hint": {
+          "en": "What does a device need before it can show anything at all?",
+          "tr": "Bir cihazın herhangi bir şey gösterebilmesi için önce neye ihtiyacı var?"
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "one-change",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "The shooter stopped working. A teammate replaced the motor controller, the CAN cable and the breaker all at once, and now it works. What is the problem with this?",
+          "tr": "Atıcı çalışmayı bıraktı. Bir takım arkadaşı motor sürücüyü, CAN kablosunu ve sigortayı aynı anda değiştirdi; şimdi çalışıyor. Bunun sorunu ne?"
+        },
+        "explanation": {
+          "en": "Changing one thing at a time is what tells you the cause. Now nobody knows which part was bad, the two good parts go into the spares box next to a bad one, and if the fault was really a loose connection that got reseated, it will come back.",
+          "tr": "Her seferinde tek şey değiştirmek, sana nedeni söyleyen şeydir. Artık kimse hangi parçanın bozuk olduğunu bilmiyor; iki sağlam parça bozuk olanla aynı yedek kutusuna gidiyor ve arıza aslında yeniden oturan gevşek bir bağlantıysa geri gelecek."
+        },
+        "hint": {
+          "en": "What do you know now that you did not know before?",
+          "tr": "Şimdi önceden bilmediğin neyi biliyorsun?"
+        },
+        "options": [
+          {
+            "id": "unknown",
+            "text": {
+              "en": "Nobody knows which part was faulty, so the real cause may come back and a bad part may end up in the spares",
+              "tr": "Hangi parçanın arızalı olduğunu kimse bilmiyor; gerçek neden geri gelebilir ve bozuk bir parça yedeklere karışabilir"
+            }
+          },
+          {
+            "id": "none",
+            "text": {
+              "en": "Nothing: the shooter works, so the job is done",
+              "tr": "Hiçbir şey: atıcı çalışıyor, iş bitti"
+            },
+            "feedback": {
+              "en": "It works for now, but without knowing the cause you cannot prevent it, and a loose connection reseated by accident will fail again.",
+              "tr": "Şimdilik çalışıyor; ama nedeni bilmeden önleyemezsin ve kazara yeniden oturan gevşek bir bağlantı yine arızalanır."
+            }
+          },
+          {
+            "id": "slow",
+            "text": {
+              "en": "It took too long; swapping parts one at a time would have been faster",
+              "tr": "Çok uzun sürdü; parçaları teker teker değiştirmek daha hızlı olurdu"
+            },
+            "feedback": {
+              "en": "Speed is not the main issue. One change at a time is about knowing the cause.",
+              "tr": "Asıl mesele hız değil. Tek seferde tek değişiklik, nedeni bilmekle ilgilidir."
+            }
+          },
+          {
+            "id": "rules",
+            "text": {
+              "en": "The rules forbid replacing more than one part between matches",
+              "tr": "Kurallar maçlar arasında birden fazla parça değiştirmeyi yasaklar"
+            },
+            "feedback": {
+              "en": "There is no such rule. This is about good troubleshooting, not inspection.",
+              "tr": "Böyle bir kural yok. Bu, teknik kontrolle değil, iyi arıza gidermeyle ilgili."
+            }
+          }
+        ],
+        "correct": [
+          "unknown"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "method-order",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the troubleshooting steps in order.",
+          "tr": "Arıza giderme adımlarını sıraya koy."
+        },
+        "explanation": {
+          "en": "First pin down the symptom and read what the robot already tells you, then rule out power, then narrow down by splitting the path. Only then change one thing, and finally confirm with the same test and record what you found.",
+          "tr": "Önce belirtiyi netleştir ve robotun sana zaten söylediklerini oku, sonra gücü ele, ardından yolu ikiye bölerek daralt. Ancak bundan sonra tek bir şey değiştir; en sonda aynı testle doğrula ve bulduğunu kaydet."
+        },
+        "hint": {
+          "en": "Nothing gets changed until you know where the fault is.",
+          "tr": "Arızanın yerini bilene kadar hiçbir şey değiştirilmez."
+        },
+        "items": [
+          {
+            "en": "Describe the symptom and reproduce it",
+            "tr": "Belirtiyi tarif et ve yeniden oluştur"
+          },
+          {
+            "en": "Read the Driver Station indicators and the device LEDs",
+            "tr": "Driver Station göstergelerini ve cihaz LED'lerini oku"
+          },
+          {
+            "en": "Check power: battery, breaker, voltage at the device",
+            "tr": "Gücü kontrol et: akü, sigorta, cihazdaki gerilim"
+          },
+          {
+            "en": "Measure in the middle of the suspect path to split it",
+            "tr": "Şüpheli yolu bölmek için ortasında ölç"
+          },
+          {
+            "en": "Change one thing",
+            "tr": "Tek bir şey değiştir"
+          },
+          {
+            "en": "Repeat the original test and write down the result",
+            "tr": "İlk testi tekrarla ve sonucu not et"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Splitting the problem**\n\nHalf-splitting is a general technique: if a fault is somewhere along a path, test in the **middle**. If the middle is good, the fault is in the second half; if not, in the first. Each test halves the suspects, so even a long path needs only a few measurements. Combined with the [[concept:multimeter|multimeter]] (voltage along a power path) or the vendor tools (which devices on the [[concept:can-bus|CAN bus]] still answer), it is much faster than checking every connector from one end.\n\n**Write it down**\n\nWPILib recommends documenting what is connected where (a wiring diagram, a spreadsheet or a simple list of channels) and labelling devices and wires to match. Keep a troubleshooting log too: symptom, time, what you checked, what you changed. Intermittent faults in particular are only solved when someone notices the pattern, and the Driver Station records a log of every session that you can line your notes up with.",
+        "tr": "**Sorunu ikiye bölmek**\n\nİkiye bölme genel bir tekniktir: arıza bir yol üzerinde bir yerdeyse **ortadan** test et. Orta sağlamsa arıza ikinci yarıdadır, değilse ilk yarıda. Her test şüphelileri yarıya indirir; bu yüzden uzun bir yol bile yalnızca birkaç ölçüm ister. [[concept:multimeter|Multimetre]] (bir güç yolu boyunca gerilim) veya üretici araçlarıyla (hangi [[concept:can-bus|CAN bus]] cihazları hâlâ yanıt veriyor) birlikte kullanınca, her konnektörü bir uçtan kontrol etmekten çok daha hızlıdır.\n\n**Not al**\n\nWPILib, neyin nereye bağlı olduğunu belgelemeyi (bir kablolama şeması, bir tablo ya da basit bir kanal listesi) ve cihazları ile kabloları buna uygun etiketlemeyi önerir. Bir arıza günlüğü de tut: belirti, zaman, neyi kontrol ettin, neyi değiştirdin. Özellikle aralıklı arızalar ancak biri örüntüyü fark ettiğinde çözülür; Driver Station da her oturumun kaydını tutar ve notlarını onunla karşılaştırabilirsin."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "symptom-first-check",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each symptom with the best first thing to check.",
+          "tr": "Her belirtiyi ilk kontrol edilecek en iyi şeyle eşleştir."
+        },
+        "explanation": {
+          "en": "Let the symptom point you: a dark device means power; devices missing from one point onward means the chain at that point; many things stopping together with \"Voltage Brownout\" means the battery and current draw; a red Robot Code indicator means the program, not the wiring.",
+          "tr": "Belirti sana yol göstersin: sönük cihaz gücü gösterir; belli bir noktadan sonraki cihazların kaybolması zincirin o noktasını; \"Voltage Brownout\" ile birlikte birçok şeyin durması akü ve akım çekişini; kırmızı Robot Code göstergesi kabloları değil, programı gösterir."
+        },
+        "hint": {
+          "en": "Ask: what do all the affected parts have in common?",
+          "tr": "Sor: etkilenen tüm parçaların ortak noktası ne?"
+        },
+        "pairs": [
+          {
+            "id": "dark",
+            "left": {
+              "en": "One controller's LED is completely dark",
+              "tr": "Bir sürücünün LED'i tamamen sönük"
+            },
+            "right": {
+              "en": "Its breaker and power wiring",
+              "tr": "Sigortası ve güç kabloları"
+            }
+          },
+          {
+            "id": "chain",
+            "left": {
+              "en": "Every CAN device after one point in the chain is missing",
+              "tr": "Zincirde bir noktadan sonraki tüm CAN cihazları kayıp"
+            },
+            "right": {
+              "en": "The CAN connection at that point",
+              "tr": "O noktadaki CAN bağlantısı"
+            }
+          },
+          {
+            "id": "brown",
+            "left": {
+              "en": "Several mechanisms stop together while pushing, and the DS shows \"Voltage Brownout\"",
+              "tr": "İtişirken birkaç mekanizma birlikte duruyor ve DS \"Voltage Brownout\" gösteriyor"
+            },
+            "right": {
+              "en": "Battery charge and current draw",
+              "tr": "Akü şarjı ve akım çekişi"
+            }
+          },
+          {
+            "id": "code",
+            "left": {
+              "en": "The Robot Code indicator on the DS is red",
+              "tr": "DS'deki Robot Code göstergesi kırmızı"
+            },
+            "right": {
+              "en": "Whether the program is deployed and running",
+              "tr": "Programın yüklenip çalışıp çalışmadığı"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "half-split",
+        "type": "numeric",
+        "prompt": {
+          "en": "A fault is somewhere in a chain of 16 connection points, and you can test at any point whether the signal arrives there. Using half-splitting, how many tests do you need at most to find the faulty connection?",
+          "tr": "Bir arıza 16 bağlantı noktalık bir zincirin bir yerinde ve herhangi bir noktada sinyalin oraya ulaşıp ulaşmadığını test edebiliyorsun. İkiye bölme yöntemiyle hatalı bağlantıyı bulmak için en fazla kaç test gerekir?"
+        },
+        "explanation": {
+          "en": "Each test halves the suspects: 16 → 8 → 4 → 2 → 1. That is 4 tests, because 2⁴ = 16. Checking connections one by one from the start could take up to 16.",
+          "tr": "Her test şüphelileri yarıya indirir: 16 → 8 → 4 → 2 → 1. Bu 4 test eder, çünkü 2⁴ = 16. Bağlantıları baştan tek tek kontrol etmek 16 teste kadar çıkabilir."
+        },
+        "hint": {
+          "en": "How many times can you halve 16 before one suspect is left?",
+          "tr": "16'yı tek şüpheli kalana kadar kaç kez yarıya bölebilirsin?"
+        },
+        "answer": 4,
+        "tolerance": 0,
+        "commonMistakes": [
+          {
+            "value": 16,
+            "feedback": {
+              "en": "That is checking every connection one by one. Half-splitting needs far fewer tests.",
+              "tr": "Bu her bağlantıyı tek tek kontrol etmektir. İkiye bölme çok daha az test ister."
+            }
+          },
+          {
+            "value": 8,
+            "feedback": {
+              "en": "8 is how many suspects are left after the first test, not the number of tests.",
+              "tr": "8, ilk testten sonra kalan şüpheli sayısıdır; test sayısı değil."
+            }
+          },
+          {
+            "value": 15,
+            "feedback": {
+              "en": "15 would be checking one by one until only one is left. Each half-split test removes half of the suspects.",
+              "tr": "15, tek şüpheli kalana kadar tek tek kontrol etmek olurdu. İkiye bölmede her test şüphelilerin yarısını eler."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "dead-intake",
+        "type": "scenario",
+        "prompt": {
+          "en": "The intake does not spin when the driver presses its button. Everything else on the robot works. Find the fault.",
+          "tr": "Sürücü tuşa bastığında intake dönmüyor. Robottaki diğer her şey çalışıyor. Arızayı bul."
+        },
+        "explanation": {
+          "en": "Look first, then check power, then split the power path with the meter: 12 V at the PDH output but 0 V at the controller input puts the fault in the wire between them. Swapping parts before measuring only wastes time and spares.",
+          "tr": "Önce bak, sonra gücü kontrol et, ardından güç yolunu ölçü aletiyle ikiye böl: PDH çıkışında 12 V varken sürücü girişinde 0 V olması arızayı aradaki kabloya koyar. Ölçmeden parça değiştirmek yalnızca zamanı ve yedekleri harcar."
+        },
+        "hint": {
+          "en": "Start by looking at the intake's motor controller.",
+          "tr": "İşe intake motor sürücüsüne bakarak başla."
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "What do you do first?",
+              "tr": "İlk ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "look",
+                "text": {
+                  "en": "Look at the intake motor controller's status LED",
+                  "tr": "İntake motor sürücüsünün durum LED'ine bak"
+                },
+                "next": "led"
+              },
+              {
+                "id": "motor",
+                "text": {
+                  "en": "Replace the intake motor",
+                  "tr": "İntake motorunu değiştir"
+                },
+                "next": "end-motor"
+              }
+            ]
+          },
+          {
+            "id": "led",
+            "text": {
+              "en": "The LED is completely dark. Next?",
+              "tr": "LED tamamen sönük. Sonra?"
+            },
+            "choices": [
+              {
+                "id": "firmware",
+                "text": {
+                  "en": "Connect the vendor tool and update the controller's firmware",
+                  "tr": "Üretici aracını bağla ve sürücünün yazılımını güncelle"
+                },
+                "next": "end-firmware"
+              },
+              {
+                "id": "measure",
+                "text": {
+                  "en": "Check its breaker, then measure DC voltage at the PDH channel and at the controller's power input",
+                  "tr": "Sigortasını kontrol et, sonra PDH kanalında ve sürücünün güç girişinde DC gerilim ölç"
+                },
+                "next": "meas"
+              }
+            ]
+          },
+          {
+            "id": "meas",
+            "text": {
+              "en": "The breaker is seated. The PDH channel output reads 12.4 V, the controller's power input reads 0 V. Where is the fault?",
+              "tr": "Sigorta yerinde. PDH kanal çıkışı 12,4 V, sürücünün güç girişi 0 V okuyor. Arıza nerede?"
+            },
+            "choices": [
+              {
+                "id": "pdh",
+                "text": {
+                  "en": "In the PDH: replace it",
+                  "tr": "PDH'de: değiştir"
+                },
+                "next": "end-pdh"
+              },
+              {
+                "id": "wire",
+                "text": {
+                  "en": "In the power wire between them: inspect and tug its connections",
+                  "tr": "Aradaki güç kablosunda: bağlantılarını incele ve çek"
+                },
+                "next": "end-ok"
+              }
+            ]
+          },
+          {
+            "id": "end-motor",
+            "outcome": "failure",
+            "text": {
+              "en": "The new motor does not spin either: you changed a part without any evidence. The controller had no power at all, which you would have seen from its LED in two seconds.",
+              "tr": "Yeni motor da dönmüyor: hiçbir kanıt olmadan parça değiştirdin. Sürücünün hiç gücü yoktu; bunu LED'inden iki saniyede görebilirdin."
+            }
+          },
+          {
+            "id": "end-firmware",
+            "outcome": "failure",
+            "text": {
+              "en": "The tool cannot find the controller: a device without power cannot talk to anything. A dark LED means check power first.",
+              "tr": "Araç sürücüyü bulamıyor: gücü olmayan bir cihaz hiçbir şeyle konuşamaz. Sönük LED önce gücü kontrol et demektir."
+            }
+          },
+          {
+            "id": "end-pdh",
+            "outcome": "failure",
+            "text": {
+              "en": "The PDH output measured a healthy 12.4 V, so the PDH is doing its job. The voltage is lost after it, in the wire.",
+              "tr": "PDH çıkışı sağlıklı 12,4 V ölçüldü; yani PDH görevini yapıyor. Gerilim ondan sonra, kabloda kayboluyor."
+            }
+          },
+          {
+            "id": "end-ok",
+            "outcome": "success",
+            "text": {
+              "en": "A tug shows the red wire has slipped out of the controller's power terminal. You re-make it, pull-test it, the intake spins, and you note the fix in the log. Two measurements split the path and found it.",
+              "tr": "Bir çekiş, kırmızı kablonun sürücünün güç terminalinden kaydığını gösteriyor. Bağlantıyı yeniden yapıyor, çekme testinden geçiriyorsun; intake dönüyor ve çözümü günlüğe yazıyorsun. İki ölçüm yolu ikiye böldü ve arızayı buldu."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

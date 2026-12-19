@@ -1,0 +1,806 @@
+{
+  "slug": "can-bus-debugging",
+  "sources": [
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/troubleshooting/canbus-troubleshooting.html",
+      "title": "CAN Bus Troubleshooting – CTR Electronics Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/tuner/device-list.html",
+      "title": "Device List – Phoenix Tuner X, CTR Electronics Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/rev-hardware-client-2/home/troubleshooting",
+      "title": "REV Hardware Client 2 Troubleshooting – REV Robotics documentation",
+      "version": "REV Hardware Client 2, device firmware 26.x",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/can-wiring-basics.html",
+      "title": "CAN Wiring Basics – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "You know how the [[concept:can-bus|CAN bus]] is wired. This lesson is about finding out **why it is not working**. CTRE's troubleshooting guide (Phoenix 6, 2026) names the usual causes:\n\n- **Bad crimps and connection points**: the most common cause of intermittent problems.\n- **Flipped H/L**: yellow and green swapped somewhere, a common mistake during bring-up.\n- **A broken chain**: a connector left unplugged, so the devices after it are cut off.\n- **Missing [[concept:can-termination|termination]]**: one end of the bus without its 120 Ω resistor.\n- **Duplicate [[concept:can-id|CAN IDs]]**: two devices of the same model answering to the same address.\n- **No power**: a device without power is simply absent.\n\n**Which devices answer?** The vendor tools list the devices they can see. In **Phoenix Tuner X** the Devices page shows each CTRE device as a card; CTRE's device list documentation says a **red** card means the device has a **duplicate ID**. REV's tool is now **REV Hardware Client 2** (the original REV Hardware Client has reached end of life); it needs device firmware 26.x or newer, and REV notes it can reach SPARKs over CAN through the device connected to USB. A device that should be on the bus but is missing from the list is not talking: check its power, its CAN connections, and the chain leading to it.",
+        "tr": "[[concept:can-bus|CAN bus]] kablolamasını biliyorsun. Bu ders, **neden çalışmadığını** bulmakla ilgili. CTRE'nin sorun giderme rehberi (Phoenix 6, 2026) olağan nedenleri sayar:\n\n- **Kötü crimp'ler ve bağlantı noktaları**: aralıklı sorunların en sık nedeni.\n- **Ters H/L**: bir yerde sarı ile yeşilin yer değiştirmesi; ilk kurulumda sık yapılan bir hata.\n- **Kopuk zincir**: takılmadan bırakılmış bir konnektör; ondan sonraki cihazlar hattan kopar.\n- **Eksik [[concept:can-termination|sonlandırma]]**: hattın bir ucunda 120 Ω direnç yok.\n- **Aynı [[concept:can-id|CAN ID]]**: aynı modelden iki cihaz aynı adrese yanıt veriyor.\n- **Güç yok**: gücü olmayan bir cihaz basitçe yoktur.\n\n**Hangi cihazlar yanıt veriyor?** Üretici araçları görebildikleri cihazları listeler. **Phoenix Tuner X**'te Devices sayfası her CTRE cihazını bir kart olarak gösterir; CTRE'nin cihaz listesi belgesi **kırmızı** kartın cihazın **aynı ID'ye sahip** olduğu anlamına geldiğini söyler. REV'in aracı artık **REV Hardware Client 2**'dir (eski REV Hardware Client'ın desteği sona erdi); cihaz yazılımının 26.x veya daha yeni olmasını ister ve REV, USB'ye bağlı cihaz üzerinden SPARK'lara CAN ile ulaşabildiğini belirtir. Hatta olması gereken ama listede olmayan bir cihaz konuşmuyor demektir: gücünü, CAN bağlantılarını ve ona giden zinciri kontrol et."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "missing-after",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your chain is roboRIO → A → B → C → D → PDH. The vendor tool sees A and B but not C and D. C and D have power (their LEDs are lit). Where do you look first?",
+          "tr": "Zincirin roboRIO → A → B → C → D → PDH. Üretici aracı A ve B'yi görüyor ama C ve D'yi görmüyor. C ve D'nin gücü var (LED'leri yanıyor). İlk nereye bakarsın?"
+        },
+        "explanation": {
+          "en": "Everything before B answers and everything after it does not, so the fault is most likely at the boundary: the CAN connection from B's output to C's input (unplugged, a bad crimp or swapped wires). Start where the good and bad devices meet.",
+          "tr": "B'ye kadar her şey yanıt veriyor, sonrası vermiyor; bu yüzden arıza büyük olasılıkla sınırdadır: B'nin çıkışından C'nin girişine giden CAN bağlantısı (takılmamış, kötü crimp ya da ters kablo). İyi ve kötü cihazların buluştuğu yerden başla."
+        },
+        "hint": {
+          "en": "Find the point where working devices end and missing ones begin.",
+          "tr": "Çalışan cihazların bitip kayıp olanların başladığı noktayı bul."
+        },
+        "options": [
+          {
+            "id": "b-c",
+            "text": {
+              "en": "The CAN connection between B and C",
+              "tr": "B ile C arasındaki CAN bağlantısı"
+            }
+          },
+          {
+            "id": "rio",
+            "text": {
+              "en": "The roboRIO's CAN port",
+              "tr": "roboRIO'nun CAN portu"
+            },
+            "feedback": {
+              "en": "A and B answer through the roboRIO's port, so the port works.",
+              "tr": "A ve B roboRIO'nun portu üzerinden yanıt veriyor; yani port çalışıyor."
+            }
+          },
+          {
+            "id": "ids",
+            "text": {
+              "en": "The CAN IDs of C and D",
+              "tr": "C ve D'nin CAN ID'leri"
+            },
+            "feedback": {
+              "en": "Duplicate IDs show up as a conflict in the tool (a red card in Tuner X), not as two devices vanishing exactly at one point of the chain.",
+              "tr": "Aynı ID'ler araçta bir çakışma olarak görünür (Tuner X'te kırmızı kart); zincirin tam bir noktasında iki cihazın kaybolması olarak değil."
+            }
+          },
+          {
+            "id": "power",
+            "text": {
+              "en": "The breakers of C and D",
+              "tr": "C ve D'nin sigortaları"
+            },
+            "feedback": {
+              "en": "Their LEDs are lit, so they have power.",
+              "tr": "LED'leri yanıyor; yani güçleri var."
+            }
+          }
+        ],
+        "correct": [
+          "b-c"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Reading the resistance**\n\nWith the robot **off**, CTRE's check is the resistance between CAN H and CAN L: about **60 Ω** for a correctly terminated bus. What the other values mean follows from general circuit rules. Terminators sit **in parallel** across the same pair of wires, so 1/R = 1/R₁ + 1/R₂ + …:\n\n- two 120 Ω: **60 Ω** (correct)\n- one 120 Ω: **120 Ω**: one end is missing, or the chain is broken between your meter and one end. CTRE: confirm the roboRIO and the PD are both in circuit and the PD's termination is set correctly.\n- three 120 Ω: lower than 60 Ω, so an extra terminator is on the bus\n- close to **0 Ω**: H and L are shorted together somewhere\n\nOne thing this check **cannot** see: swapped yellow and green in the middle of the chain. The terminators are still across the pair, so it still reads 60 Ω. Only looking at the colours at each connection, or the devices after the swap failing to answer, finds it.",
+        "tr": "**Direnci okumak**\n\nRobot **kapalıyken** CTRE'nin kontrolü CAN H ile CAN L arasındaki dirençtir: doğru sonlandırılmış bir hatta yaklaşık **60 Ω**. Diğer değerlerin anlamı genel devre kurallarından çıkar. Sonlandırıcılar aynı kablo çiftine **paralel** bağlıdır, yani 1/R = 1/R₁ + 1/R₂ + …:\n\n- iki tane 120 Ω: **60 Ω** (doğru)\n- bir tane 120 Ω: **120 Ω**: bir uç eksik ya da zincir ölçü aletin ile bir uç arasında kopuk. CTRE: roboRIO'nun ve PD'nin ikisinin de devrede olduğunu ve PD sonlandırmasının doğru ayarlandığını doğrula.\n- üç tane 120 Ω: 60 Ω'dan düşük; hatta fazladan bir sonlandırıcı var\n- **0 Ω**'a yakın: H ile L bir yerde kısa devre\n\nBu kontrolün **göremediği** bir şey var: zincirin ortasında yer değiştirmiş sarı ve yeşil. Sonlandırıcılar yine çiftin uçları arasındadır, yani yine 60 Ω okur. Bunu ancak her bağlantıdaki renklere bakmak ya da yer değiştirmeden sonraki cihazların yanıt vermemesi ortaya çıkarır."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "resistance-diagnosis",
+        "type": "matching",
+        "prompt": {
+          "en": "Robot off, meter between CAN H and CAN L. Match each reading with its meaning.",
+          "tr": "Robot kapalı, ölçü aleti CAN H ile CAN L arasında. Her okumayı anlamıyla eşleştir."
+        },
+        "explanation": {
+          "en": "Terminators are in parallel: two 120 Ω give 60 Ω (CTRE's expected value), one gives 120 Ω, three give 40 Ω. A reading near 0 Ω means H and L touch each other somewhere.",
+          "tr": "Sonlandırıcılar paraleldir: iki tane 120 Ω 60 Ω verir (CTRE'nin beklenen değeri), bir tane 120 Ω verir, üç tane 40 Ω verir. 0 Ω'a yakın bir okuma, H ile L'nin bir yerde birbirine değdiği anlamına gelir."
+        },
+        "hint": {
+          "en": "More resistors in parallel means a lower total.",
+          "tr": "Paralel bağlı direnç sayısı arttıkça toplam azalır."
+        },
+        "pairs": [
+          {
+            "id": "r60",
+            "left": {
+              "en": "About 60 Ω",
+              "tr": "Yaklaşık 60 Ω"
+            },
+            "right": {
+              "en": "Correctly terminated at both ends",
+              "tr": "İki uçtan doğru sonlandırılmış"
+            }
+          },
+          {
+            "id": "r120",
+            "left": {
+              "en": "About 120 Ω",
+              "tr": "Yaklaşık 120 Ω"
+            },
+            "right": {
+              "en": "One termination missing or the chain broken toward one end",
+              "tr": "Bir sonlandırma eksik ya da zincir bir uca doğru kopuk"
+            }
+          },
+          {
+            "id": "r40",
+            "left": {
+              "en": "About 40 Ω",
+              "tr": "Yaklaşık 40 Ω"
+            },
+            "right": {
+              "en": "An extra terminator on the bus",
+              "tr": "Hatta fazladan bir sonlandırıcı"
+            }
+          },
+          {
+            "id": "r0",
+            "left": {
+              "en": "About 0 Ω",
+              "tr": "Yaklaşık 0 Ω"
+            },
+            "right": {
+              "en": "CAN H shorted to CAN L",
+              "tr": "CAN H, CAN L ile kısa devre"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "three-terminators",
+        "type": "numeric",
+        "prompt": {
+          "en": "The bus is terminated at the roboRIO and at the PDH, but a teammate has also plugged a 120 Ω terminator into a connector in the middle of the chain. Robot off: what resistance does the meter show between CAN H and CAN L?",
+          "tr": "Hat roboRIO'da ve PDH'de sonlandırılmış, ama bir takım arkadaşı zincirin ortasındaki bir konnektöre de 120 Ω'luk bir sonlandırıcı takmış. Robot kapalı: ölçü aleti CAN H ile CAN L arasında hangi direnci gösterir?"
+        },
+        "explanation": {
+          "en": "Three 120 Ω resistors in parallel: 1/R = 3/120, so R = 40 Ω. Below CTRE's expected 60 Ω, which tells you there is a terminator too many. Termination belongs only at the two ends.",
+          "tr": "Paralel üç tane 120 Ω: 1/R = 3/120, yani R = 40 Ω. Bu, CTRE'nin beklediği 60 Ω'un altındadır ve bir sonlandırıcının fazla olduğunu söyler. Sonlandırma yalnızca iki uca aittir."
+        },
+        "hint": {
+          "en": "Equal resistors in parallel: divide one resistor by how many there are.",
+          "tr": "Paralel eşit dirençler: bir direnci kaç tane olduğuna böl."
+        },
+        "answer": 40,
+        "tolerance": 1,
+        "unit": {
+          "en": "Ω",
+          "tr": "Ω"
+        },
+        "commonMistakes": [
+          {
+            "value": 60,
+            "feedback": {
+              "en": "60 Ω is two terminators. There are three here.",
+              "tr": "60 Ω iki sonlandırıcıdır. Burada üç tane var."
+            }
+          },
+          {
+            "value": 360,
+            "feedback": {
+              "en": "You added them in series. Terminators all sit across the same two wires, so they are in parallel.",
+              "tr": "Onları seri topladın. Sonlandırıcıların hepsi aynı iki kablo arasındadır; yani paraleldir."
+            }
+          },
+          {
+            "value": 120,
+            "feedback": {
+              "en": "120 Ω is what a single terminator reads. Adding resistors in parallel lowers the total.",
+              "tr": "120 Ω tek bir sonlandırıcının okumasıdır. Paralel direnç eklemek toplamı düşürür."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "red-cards",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "You add a brand-new Talon FX to the bus. In Phoenix Tuner X's device list, a Talon FX card is now red, with a message in the middle of the card. What does that mean and what do you do?",
+          "tr": "Hatta yepyeni bir Talon FX ekliyorsun. Phoenix Tuner X'in cihaz listesinde bir Talon FX kartı artık kırmızı ve kartın ortasında bir mesaj var. Bu ne anlama gelir ve ne yaparsın?"
+        },
+        "explanation": {
+          "en": "CTRE's device list documentation: a red card means the device has a duplicate ID. A new device ships with a default ID, which can clash with one already on the bus. CTRE's guide says to give devices unique IDs one at a time, label each device with its ID, and that isolating devices (for example powering only one) makes this easy.",
+          "tr": "CTRE'nin cihaz listesi belgesi: kırmızı kart cihazın aynı ID'ye sahip olduğu anlamına gelir. Yeni bir cihaz varsayılan bir ID ile gelir; bu da hattaki bir cihazla çakışabilir. CTRE rehberi cihazlara teker teker benzersiz ID verilmesini, her cihazın ID'siyle etiketlenmesini ve cihazları ayırmanın (örneğin yalnızca birine güç vermek) bunu kolaylaştırdığını söyler."
+        },
+        "hint": {
+          "en": "A new device ships with a default ID.",
+          "tr": "Yeni bir cihaz varsayılan bir ID ile gelir."
+        },
+        "options": [
+          {
+            "id": "dup",
+            "text": {
+              "en": "Two devices share a CAN ID: give the new one an unused ID, one device at a time, and label it",
+              "tr": "İki cihaz aynı CAN ID'yi paylaşıyor: yeni olana kullanılmayan bir ID ver, her seferinde tek cihaz, ve etiketle"
+            }
+          },
+          {
+            "id": "fw",
+            "text": {
+              "en": "Its firmware is out of date: update it",
+              "tr": "Yazılımı eski: güncelle"
+            },
+            "feedback": {
+              "en": "CTRE uses yellow for \"a new firmware version is available\". Red means a duplicate ID.",
+              "tr": "CTRE \"yeni bir yazılım sürümü var\" için sarıyı kullanır. Kırmızı aynı ID demektir."
+            }
+          },
+          {
+            "id": "term",
+            "text": {
+              "en": "The bus is missing a terminator",
+              "tr": "Hatta bir sonlandırıcı eksik"
+            },
+            "feedback": {
+              "en": "Termination problems are found with the resistance check; a red card is the tool telling you two devices answer to the same address.",
+              "tr": "Sonlandırma sorunları direnç kontrolüyle bulunur; kırmızı kart, aracın iki cihazın aynı adrese yanıt verdiğini söylemesidir."
+            }
+          },
+          {
+            "id": "broken",
+            "text": {
+              "en": "The new controller is damaged",
+              "tr": "Yeni sürücü bozuk"
+            },
+            "feedback": {
+              "en": "The tool can see the device and gives a specific warning. Two devices with the same address is the simple explanation.",
+              "tr": "Araç cihazı görüyor ve belirli bir uyarı veriyor. Aynı adrese sahip iki cihaz basit açıklamadır."
+            }
+          }
+        ],
+        "correct": [
+          "dup"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "repair-chain",
+        "type": "wiring",
+        "prompt": {
+          "en": "A teammate pulled the CAN wiring apart to replace controller B. Rebuild the chain: roboRIO → A → B → C → PDH, whose TERM switch is ON. A spare 120 Ω plug-in terminator is also on the bench: use it only if the bus needs it.",
+          "tr": "Bir takım arkadaşı B sürücüsünü değiştirmek için CAN kablolarını söktü. Zinciri yeniden kur: roboRIO → A → B → C → TERM anahtarı ON olan PDH. Tezgâhta yedek bir 120 Ω takılabilir sonlandırıcı da var: yalnızca hattın ihtiyacı varsa kullan."
+        },
+        "explanation": {
+          "en": "The roboRIO terminates one end with its built-in resistor and the PDH with TERM ON terminates the other, so the spare terminator is not needed. Every device is entered and left, H to H and L to L. With the robot off you would now measure about 60 Ω between H and L; adding the spare would make it 40 Ω.",
+          "tr": "roboRIO bir ucu dahili direnciyle, TERM anahtarı ON olan PDH de diğer ucu sonlandırır; bu yüzden yedek sonlandırıcıya gerek yoktur. Her cihaza girilip çıkılır; H'den H'ye, L'den L'ye. Robot kapalıyken artık H ile L arasında yaklaşık 60 Ω ölçersin; yedeği eklemek bunu 40 Ω yapardı."
+        },
+        "hint": {
+          "en": "Count the terminations you already have at the two ends.",
+          "tr": "İki uçta zaten kaç sonlandırma olduğunu say."
+        },
+        "board": {
+          "width": 760,
+          "height": 300,
+          "description": {
+            "en": "roboRIO, motor controllers A, B and C, and a PDH with its TERM switch ON, each with CAN H and L ports, plus a spare 120 ohm terminator below. Not yet wired.",
+            "tr": "Her birinde CAN H ve L portları olan roboRIO, A, B ve C motor sürücüleri ve TERM anahtarı ON olan PDH; altta yedek bir 120 ohm sonlandırıcı. Henüz bağlanmamış."
+          },
+          "elements": [
+            {
+              "kind": "text",
+              "x": 380,
+              "y": 285,
+              "text": {
+                "en": "yellow = CAN H, green = CAN L",
+                "tr": "sarı = CAN H, yeşil = CAN L"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "muted"
+            }
+          ]
+        },
+        "components": [
+          {
+            "id": "rio",
+            "label": {
+              "en": "roboRIO",
+              "tr": "roboRIO"
+            },
+            "x": 10,
+            "y": 60,
+            "width": 100,
+            "height": 100,
+            "ports": [
+              {
+                "id": "h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "right",
+                "offset": 0.35,
+                "tone": "yellow"
+              },
+              {
+                "id": "l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "right",
+                "offset": 0.65,
+                "tone": "green"
+              }
+            ]
+          },
+          {
+            "id": "a",
+            "label": {
+              "en": "A",
+              "tr": "A"
+            },
+            "x": 160,
+            "y": 60,
+            "width": 100,
+            "height": 100,
+            "ports": [
+              {
+                "id": "in-h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "left",
+                "offset": 0.35,
+                "tone": "yellow"
+              },
+              {
+                "id": "in-l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "left",
+                "offset": 0.65,
+                "tone": "green"
+              },
+              {
+                "id": "out-h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "right",
+                "offset": 0.35,
+                "tone": "yellow"
+              },
+              {
+                "id": "out-l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "right",
+                "offset": 0.65,
+                "tone": "green"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "label": {
+              "en": "B",
+              "tr": "B"
+            },
+            "x": 310,
+            "y": 60,
+            "width": 100,
+            "height": 100,
+            "ports": [
+              {
+                "id": "in-h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "left",
+                "offset": 0.35,
+                "tone": "yellow"
+              },
+              {
+                "id": "in-l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "left",
+                "offset": 0.65,
+                "tone": "green"
+              },
+              {
+                "id": "out-h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "right",
+                "offset": 0.35,
+                "tone": "yellow"
+              },
+              {
+                "id": "out-l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "right",
+                "offset": 0.65,
+                "tone": "green"
+              }
+            ]
+          },
+          {
+            "id": "c",
+            "label": {
+              "en": "C",
+              "tr": "C"
+            },
+            "x": 460,
+            "y": 60,
+            "width": 100,
+            "height": 100,
+            "ports": [
+              {
+                "id": "in-h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "left",
+                "offset": 0.35,
+                "tone": "yellow"
+              },
+              {
+                "id": "in-l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "left",
+                "offset": 0.65,
+                "tone": "green"
+              },
+              {
+                "id": "out-h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "right",
+                "offset": 0.35,
+                "tone": "yellow"
+              },
+              {
+                "id": "out-l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "right",
+                "offset": 0.65,
+                "tone": "green"
+              }
+            ]
+          },
+          {
+            "id": "pdh",
+            "label": {
+              "en": "PDH (TERM ON)",
+              "tr": "PDH (TERM ON)"
+            },
+            "x": 620,
+            "y": 60,
+            "width": 130,
+            "height": 100,
+            "tone": "accent",
+            "ports": [
+              {
+                "id": "h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "left",
+                "offset": 0.35,
+                "tone": "yellow"
+              },
+              {
+                "id": "l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "left",
+                "offset": 0.65,
+                "tone": "green"
+              }
+            ]
+          },
+          {
+            "id": "spare",
+            "label": {
+              "en": "120 Ω",
+              "tr": "120 Ω"
+            },
+            "x": 620,
+            "y": 190,
+            "width": 130,
+            "height": 70,
+            "tone": "muted",
+            "ports": [
+              {
+                "id": "h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "left",
+                "offset": 0.35,
+                "tone": "yellow"
+              },
+              {
+                "id": "l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "left",
+                "offset": 0.65,
+                "tone": "green"
+              }
+            ]
+          }
+        ],
+        "connections": [
+          [
+            "rio.h",
+            "a.in-h"
+          ],
+          [
+            "rio.l",
+            "a.in-l"
+          ],
+          [
+            "a.out-h",
+            "b.in-h"
+          ],
+          [
+            "a.out-l",
+            "b.in-l"
+          ],
+          [
+            "b.out-h",
+            "c.in-h"
+          ],
+          [
+            "b.out-l",
+            "c.in-l"
+          ],
+          [
+            "c.out-h",
+            "pdh.h"
+          ],
+          [
+            "c.out-l",
+            "pdh.l"
+          ]
+        ],
+        "wrongConnections": [
+          {
+            "between": [
+              "c.out-h",
+              "spare.h"
+            ],
+            "feedback": {
+              "en": "The PDH with TERM ON is already the far-end termination. Ending the chain at the spare leaves the PDH off the bus; adding it as well would give three terminators (40 Ω).",
+              "tr": "TERM anahtarı ON olan PDH zaten uzak uç sonlandırmasıdır. Zinciri yedekte bitirmek PDH'yi hattın dışında bırakır; onu da eklemek üç sonlandırıcı (40 Ω) demek olur."
+            }
+          },
+          {
+            "between": [
+              "c.out-l",
+              "spare.l"
+            ],
+            "feedback": {
+              "en": "The PDH with TERM ON is already the far-end termination; the spare is not needed.",
+              "tr": "TERM anahtarı ON olan PDH zaten uzak uç sonlandırmasıdır; yedeğe gerek yok."
+            }
+          },
+          {
+            "between": [
+              "a.out-h",
+              "b.in-l"
+            ],
+            "feedback": {
+              "en": "Yellow goes to yellow and green to green. CTRE calls flipped CAN H/L wires a common failure during bring-up.",
+              "tr": "Sarı sarıya, yeşil yeşile gider. CTRE, CAN H/L kablolarının ters bağlanmasını ilk kurulumda sık görülen bir hata olarak belirtir."
+            }
+          },
+          {
+            "between": [
+              "b.out-h",
+              "c.in-l"
+            ],
+            "feedback": {
+              "en": "Yellow goes to yellow and green to green. CTRE calls flipped CAN H/L wires a common failure during bring-up.",
+              "tr": "Sarı sarıya, yeşil yeşile gider. CTRE, CAN H/L kablolarının ters bağlanmasını ilk kurulumda sık görülen bir hata olarak belirtir."
+            }
+          },
+          {
+            "between": [
+              "a.out-h",
+              "c.in-h"
+            ],
+            "feedback": {
+              "en": "Skipping B leaves the newly replaced controller off the bus.",
+              "tr": "B'yi atlamak yeni takılan sürücüyü hattın dışında bırakır."
+            }
+          },
+          {
+            "between": [
+              "rio.h",
+              "pdh.h"
+            ],
+            "feedback": {
+              "en": "Going straight from the roboRIO to the PDH leaves A, B and C off the bus. The chain must pass through every device.",
+              "tr": "roboRIO'dan doğrudan PDH'ye gitmek A, B ve C'yi hattın dışında bırakır. Zincir her cihazdan geçmelidir."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "swapped-segment",
+        "type": "scenario",
+        "prompt": {
+          "en": "You spliced a new controller E into the middle of a working chain: roboRIO → A → B → E → C → PDH. Now C and the PDH no longer appear in any tool, and E's LED shows a fault. Find the cause.",
+          "tr": "Çalışan bir zincirin ortasına yeni bir E sürücüsü ekledin: roboRIO → A → B → E → C → PDH. Artık C ve PDH hiçbir araçta görünmüyor ve E'nin LED'i bir arıza gösteriyor. Nedeni bul."
+        },
+        "explanation": {
+          "en": "The resistance check confirms termination but cannot detect yellow and green swapped in the middle of the chain: both terminators are still across the pair, so it reads 60 Ω. The new splice is the only change, so inspect it: CTRE calls flipped H/L a common bring-up failure.",
+          "tr": "Direnç kontrolü sonlandırmayı doğrular ama zincirin ortasında yer değiştirmiş sarı ve yeşili göremez: iki sonlandırıcı da hâlâ çiftin uçları arasındadır, bu yüzden 60 Ω okur. Tek değişiklik yeni eklemedir; onu incele: CTRE, ters H/L'yi ilk kurulumda sık görülen bir hata olarak belirtir."
+        },
+        "hint": {
+          "en": "What is the only thing that changed?",
+          "tr": "Değişen tek şey ne?"
+        },
+        "start": "first",
+        "nodes": [
+          {
+            "id": "first",
+            "text": {
+              "en": "Robot off, you measure 60 Ω between CAN H and CAN L. What does that tell you?",
+              "tr": "Robot kapalı, CAN H ile CAN L arasında 60 Ω ölçüyorsun. Bu sana ne söyler?"
+            },
+            "choices": [
+              {
+                "id": "all-good",
+                "text": {
+                  "en": "The wiring is fine, so it must be a software or ID problem",
+                  "tr": "Kablolama sağlam; demek ki bir yazılım veya ID sorunu"
+                },
+                "next": "ids"
+              },
+              {
+                "id": "term-only",
+                "text": {
+                  "en": "Both terminations are present, but this check says nothing about wire colours in the middle",
+                  "tr": "İki sonlandırma da var; ama bu kontrol ortadaki kablo renkleri hakkında bir şey söylemez"
+                },
+                "next": "look"
+              }
+            ]
+          },
+          {
+            "id": "ids",
+            "text": {
+              "en": "You decide to reassign every CAN ID on the robot. Before you start, a mentor asks why.",
+              "tr": "Robottaki tüm CAN ID'lerini yeniden atamaya karar veriyorsun. Başlamadan önce bir mentor nedenini soruyor."
+            },
+            "choices": [
+              {
+                "id": "go-on",
+                "text": {
+                  "en": "Carry on: IDs are the most likely cause",
+                  "tr": "Devam et: en olası neden ID'ler"
+                },
+                "next": "end-ids"
+              },
+              {
+                "id": "rethink",
+                "text": {
+                  "en": "Go back to the one thing that changed: the new splice around E",
+                  "tr": "Değişen tek şeye dön: E'nin etrafındaki yeni ekleme"
+                },
+                "next": "look"
+              }
+            ]
+          },
+          {
+            "id": "look",
+            "text": {
+              "en": "At E's output, the yellow wire from E goes into C's green terminal and green into yellow. What do you do?",
+              "tr": "E'nin çıkışında E'den gelen sarı kablo C'nin yeşil terminaline, yeşil kablo sarıya girmiş. Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "fix",
+                "text": {
+                  "en": "Re-make it yellow to yellow and green to green, tug-test, and check the tool again",
+                  "tr": "Sarıdan sarıya, yeşilden yeşile yeniden bağla, çekme testi yap ve aracı tekrar kontrol et"
+                },
+                "next": "end-ok"
+              },
+              {
+                "id": "leave",
+                "text": {
+                  "en": "Leave it: CAN does not care about polarity as long as both wires are connected",
+                  "tr": "Bırak: iki kablo da bağlı olduğu sürece CAN kutuplara aldırmaz"
+                },
+                "next": "end-leave"
+              }
+            ]
+          },
+          {
+            "id": "end-ids",
+            "outcome": "failure",
+            "text": {
+              "en": "An hour later every ID is new and C and the PDH are still missing. 60 Ω only proves termination; swapped H/L in the middle of the chain reads the same.",
+              "tr": "Bir saat sonra her ID yeni ve C ile PDH hâlâ kayıp. 60 Ω yalnızca sonlandırmayı kanıtlar; zincirin ortasında ters H/L aynı değeri okutur."
+            }
+          },
+          {
+            "id": "end-leave",
+            "outcome": "failure",
+            "text": {
+              "en": "CAN is a differential signal: H and L must stay H and L along the whole bus. Devices beyond the swap see an inverted signal and cannot communicate.",
+              "tr": "CAN diferansiyel bir sinyaldir: H ve L tüm hat boyunca H ve L kalmalıdır. Ters bağlantının ötesindeki cihazlar ters çevrilmiş bir sinyal görür ve iletişim kuramaz."
+            }
+          },
+          {
+            "id": "end-ok",
+            "outcome": "success",
+            "text": {
+              "en": "C and the PDH reappear in the tool. You used the resistance check for what it can prove, then inspected the only change and found the flipped wires CTRE warns about.",
+              "tr": "C ve PDH araçta yeniden görünüyor. Direnç kontrolünü kanıtlayabildiği şey için kullandın, sonra tek değişikliği inceledin ve CTRE'nin uyardığı ters kabloları buldun."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

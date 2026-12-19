@@ -1,0 +1,60 @@
+{
+  "slug": "multimeter",
+  "track": "electronics",
+  "title": {
+    "en": "Multimeter",
+    "tr": "Multimetre"
+  },
+  "summary": {
+    "en": "A handheld meter that measures voltage, resistance and continuity (and on most models current). The basic tool for checking robot wiring.",
+    "tr": "Gerilim, direnç ve süreklilik (çoğu modelde akım da) ölçen el tipi ölçü aleti. Robot kablolamasını kontrol etmenin temel aracı."
+  },
+  "detail": {
+    "en": "A multimeter has a selector dial and two probes: black in **COM**, red in the **V/Ω** jack for voltage, resistance and continuity. This is general electronics practice, not an FRC rule.\n\n- **DC voltage (V⎓)**: touch the probes **across** two points of a powered circuit, for example the two battery terminals.\n- **Resistance (Ω)** and **continuity**: the meter sends its own small current, so the circuit must be **unpowered**. A reading on a live circuit is wrong and can damage the meter.\n- **Current (A)**: the meter must be put **in series** with the load. A meter set to current with its probes across a battery is close to a short circuit, so leave this setting alone unless you know exactly what you are doing.\n\nMost meters show **OL** (over limit) when the resistance is too high to measure, for example across an open wire.",
+    "tr": "Multimetrede bir seçici kadran ve iki prob vardır: siyah prob **COM**, kırmızı prob gerilim, direnç ve süreklilik için **V/Ω** girişine takılır. Bu bir FRC kuralı değil, genel elektronik uygulamasıdır.\n\n- **DC gerilim (V⎓)**: problar enerjili bir devrenin iki noktasına **paralel** dokundurulur; örneğin akünün iki kutbuna.\n- **Direnç (Ω)** ve **süreklilik**: ölçü aleti kendi küçük akımını gönderir, bu yüzden devre **enerjisiz** olmalıdır. Enerjili devrede okunan değer yanlıştır ve aleti bozabilir.\n- **Akım (A)**: alet yüke **seri** bağlanmalıdır. Akım kademesindeyken probları bir akünün iki ucuna dokundurmak neredeyse kısa devre demektir; ne yaptığından emin değilsen bu kademeyi kullanma.\n\nÇoğu multimetre, direnç ölçülemeyecek kadar yüksek olduğunda **OL** (over limit, sınır aşımı) gösterir; örneğin kopuk bir kabloda."
+  },
+  "usage": {
+    "en": "WPILib suggests checking charger polarity with a multimeter, and a voltmeter or multimeter gives a battery's open-circuit voltage (WPILib: 12.7–13.5 V fully charged). With the robot off, the resistance between CAN H and CAN L checks CAN termination (CTRE: about 60 Ω). The 2026 frame isolation check (R611) is a resistance measurement too: more than 120 Ω between either PD battery-connector post and any point on the robot.",
+    "tr": "WPILib, şarj cihazının kutuplarını multimetreyle kontrol etmeyi önerir; voltmetre ya da multimetre akünün açık devre gerilimini verir (WPILib: tam doluyken 12,7–13,5 V). Robot kapalıyken CAN H ile CAN L arasındaki direnç CAN sonlandırmasını kontrol eder (CTRE: yaklaşık 60 Ω). 2026 şasi yalıtım kontrolü (R611) de bir direnç ölçümüdür: PD akü konnektörünün her iki kutbu ile robotun herhangi bir noktası arasında 120 Ω'dan fazla olmalıdır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A disconnected battery reads 12.3 V between its terminals. WPILib says a battery at 12.5 V on an idle robot should already be swapped and charged.",
+        "tr": "Bağlı olmayan bir akünün kutupları arasında 12,3 V okunuyor. WPILib, boştaki robotta 12,5 V gösteren bir akünün bile değiştirilip şarj edilmesini söyler."
+      }
+    },
+    {
+      "text": {
+        "en": "Robot off, probes on CAN H and CAN L at a spare connector: 60 Ω means both terminations are in place.",
+        "tr": "Robot kapalı, problar boştaki bir konnektörde CAN H ve CAN L'de: 60 Ω, iki sonlandırmanın da yerinde olduğunu gösterir."
+      }
+    }
+  ],
+  "related": [
+    "continuity-test",
+    "can-termination",
+    "sla-battery",
+    "brownout"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/robot-battery.html",
+      "title": "Robot Battery Basics – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/troubleshooting/canbus-troubleshooting.html",
+      "title": "CAN Bus Troubleshooting – CTR Electronics Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.6 Power Distribution (R611)",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-19"
+    }
+  ]
+}
