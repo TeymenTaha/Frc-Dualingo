@@ -396,7 +396,10 @@
           "en": "Check every number and every photo against the rules you learned.",
           "tr": "Her sayıyı ve her fotoğrafı öğrendiğin kurallarla karşılaştır."
         },
-        "code": "Dear Ms. Demir, / Sayın Demir Hanım,\nThank you for hosting our robot demo last Saturday. / Geçen cumartesi robot gösterimize ev sahipliği yaptığınız için teşekkür ederiz.\nThanks to you we reached all 2,000 library visitors that day. / Sayenizde o gün kütüphanenin 2.000 ziyaretçisinin hepsine ulaştık.\nWe counted 140 visitors at our table; could you confirm this by email? / Masamızda 140 ziyaretçi saydık; bunu e-postayla doğrulayabilir misiniz?\nWe attached photos of all the children who drove the robot for your newsletter. / Bülteniniz için robotu süren bütün çocukların fotoğraflarını ekledik.\nWe would be happy to come back during the summer holiday. / Yaz tatilinde yeniden gelmekten memnuniyet duyarız.\nBest regards, Team PR lead / Saygılarımızla, Takım PR sorumlusu",
+        "text": {
+          "en": "Dear Ms. Demir,\nThank you for hosting our robot demo last Saturday.\nThanks to you we reached all 2,000 library visitors that day.\nWe counted 140 visitors at our table; could you confirm this by email?\nWe attached photos of all the children who drove the robot for your newsletter.\nWe would be happy to come back during the summer holiday.\nBest regards, Team PR lead",
+          "tr": "Sayın Demir Hanım,\nGeçen cumartesi robot gösterimize ev sahipliği yaptığınız için teşekkür ederiz.\nSayenizde o gün kütüphanenin 2.000 ziyaretçisinin hepsine ulaştık.\nMasamızda 140 ziyaretçi saydık; bunu e-postayla doğrulayabilir misiniz?\nBülteniniz için robotu süren bütün çocukların fotoğraflarını ekledik.\nYaz tatilinde yeniden gelmekten memnuniyet duyarız.\nSaygılarımızla, Takım PR sorumlusu"
+        },
         "errorLines": [
           3,
           5

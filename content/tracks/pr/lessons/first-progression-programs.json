@@ -360,7 +360,10 @@
           "en": "Which claims describe one-way help or someone else's event?",
           "tr": "Hangi iddialar tek yönlü yardımı ya da başkasının etkinliğini anlatıyor?"
         },
-        "code": "We Started two K-8 teams, supported them all season; both competed and wrote us letters. / İki K-8 takımı kurduk (Started), bütün sezon destekledik; ikisi de yarıştı ve bize mektup yazdı.\nWe Mentored 40 teams by publishing our CAD tutorials online. / CAD eğitimlerimizi internette yayımlayarak 40 takıma mentorluk yaptık (Mentored).\nWe Mentored an FTC team through weekly video calls all season; they confirmed it. / Bir FTC takımına bütün sezon haftalık görüntülü görüşmelerle mentorluk yaptık (Mentored); bunu doğruladılar.\nWe Hosted the regional K-8 event because 15 of our members volunteered all day. / Üyelerimizden 15'i bütün gün gönüllü çalıştığı için bölgesel K-8 etkinliğine ev sahipliği yaptık (Hosted).\nWe Sustained a local team that would have folded without our funding; they agree and competed. / Finansmanımız olmadan dağılacak yerel bir takımı sürdürdük (Sustained); kabul ediyorlar ve yarıştılar.",
+        "text": {
+          "en": "We Started two K-8 teams, supported them all season; both competed and wrote us letters.\nWe Mentored 40 teams by publishing our CAD tutorials online.\nWe Mentored an FTC team through weekly video calls all season; they confirmed it.\nWe Hosted the regional K-8 event because 15 of our members volunteered all day.\nWe Sustained a local team that would have folded without our funding; they agree and competed.",
+          "tr": "İki K-8 takımı kurduk (Started), bütün sezon destekledik; ikisi de yarıştı ve bize mektup yazdı.\nCAD eğitimlerimizi internette yayımlayarak 40 takıma mentorluk yaptık (Mentored).\nBir FTC takımına bütün sezon haftalık görüntülü görüşmelerle mentorluk yaptık (Mentored); bunu doğruladılar.\nÜyelerimizden 15'i bütün gün gönüllü çalıştığı için bölgesel K-8 etkinliğine ev sahipliği yaptık (Hosted).\nFinansmanımız olmadan dağılacak yerel bir takımı sürdürdük (Sustained); kabul ediyorlar ve yarıştılar."
+        },
         "errorLines": [
           2,
           4

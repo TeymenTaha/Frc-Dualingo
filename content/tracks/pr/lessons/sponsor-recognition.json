@@ -179,7 +179,10 @@
           "en": "Review this draft thank-you post. Which line should not be published?",
           "tr": "Bu teşekkür gönderisi taslağını incele. Hangi satır yayımlanmamalı?"
         },
-        "code": "Huge thanks to Alfa Machining (@alfamachining) for supporting our season!\nThey water-jet cut all 14 drivetrain plates for this year's robot.\nThanks to them, our drivetrain was ready two weeks earlier than last year.\nAlfa Machining is now the official engineering partner of all robotics in our city.\nLearn more about their work: alfamachining.example",
+        "text": {
+          "en": "Huge thanks to Alfa Machining (@alfamachining) for supporting our season!\nThey water-jet cut all 14 drivetrain plates for this year's robot.\nThanks to them, our drivetrain was ready two weeks earlier than last year.\nAlfa Machining is now the official engineering partner of all robotics in our city.\nLearn more about their work: alfamachining.example",
+          "tr": "Sezonumuzu desteklediği için Alfa Machining'e (@alfamachining) çok teşekkürler!\nBu yılki robotumuzun 14 şasi plakasının hepsini su jetiyle kestiler.\nOnlar sayesinde şasimiz geçen yıldan iki hafta erken hazırdı.\nAlfa Machining artık şehrimizdeki tüm robotik çalışmalarının resmî mühendislik ortağı.\nÇalışmaları hakkında daha fazlası: alfamachining.example"
+        },
         "errorLines": [
           4
         ],

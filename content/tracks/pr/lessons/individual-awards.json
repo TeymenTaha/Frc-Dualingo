@@ -225,7 +225,10 @@
           "en": "Which line could be written about anyone?",
           "tr": "Hangi satır herkes için yazılabilirdi?"
         },
-        "code": "1. Prompt 3: How does the student's individual contribution benefit the team?\n2. Elif rebuilt our scouting system in the fall.\n3. She trained 9 new scouts, and our data now covers every match.\n4. Elif is simply the best student in the whole school.\n5. At our last event, two alliance captains asked to use her data format.",
+        "text": {
+          "en": "Prompt 3: How does the student's individual contribution benefit the team?\nElif rebuilt our scouting system in the fall.\nShe trained 9 new scouts, and our data now covers every match.\nElif is simply the best student in the whole school.\nAt our last event, two alliance captains asked to use her data format.",
+          "tr": "3. soru: Öğrencinin bireysel katkısı takıma nasıl fayda sağlıyor?\nElif sonbaharda scouting sistemimizi baştan kurdu.\n9 yeni scout yetiştirdi ve verilerimiz artık her maçı kapsıyor.\nElif okulun tartışmasız en iyi öğrencisi.\nSon etkinliğimizde iki ittifak kaptanı onun veri formatını kullanmak istedi."
+        },
         "errorLines": [
           4
         ],

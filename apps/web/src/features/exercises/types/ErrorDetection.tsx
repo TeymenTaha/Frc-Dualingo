@@ -17,6 +17,8 @@ export function ErrorDetection({
   const localized = useLocalized();
   const [lines, setLines] = useState<number[]>([]);
   const [reason, setReason] = useState<string | null>(null);
+  const source = exercise.code ?? localized(exercise.text ?? { en: '', tr: '' });
+  const sourceLines = source.split('\n');
 
   function commit(nextLines: number[], nextReason: string | null) {
     setLines(nextLines);
@@ -26,7 +28,11 @@ export function ErrorDetection({
   }
 
   function toggleLine(line: number) {
-    if (lines.includes(line)) return commit(lines.filter((value) => value !== line), reason);
+    if (lines.includes(line))
+      return commit(
+        lines.filter((value) => value !== line),
+        reason,
+      );
     // Single-line exercises swap the selection; multi-line ones fill up to the expected count.
     const next = exercise.errorLineCount === 1 ? [line] : [...lines, line].slice(-exercise.errorLineCount);
     commit(next, reason);
@@ -40,12 +46,17 @@ export function ErrorDetection({
           : t('exercise.errorLinesMany', { count: exercise.errorLineCount })}
       </p>
       <CodeBlock
-        code={exercise.code}
+        code={source}
+        prose={exercise.code === null}
         selectableLines={{
-          state: (line) => ({ selected: lines.includes(line), verdict: verdictOf(checked, `line-${line}`, lines.includes(line)) }),
+          state: (line) => ({
+            selected: lines.includes(line),
+            verdict: verdictOf(checked, `line-${line}`, lines.includes(line)),
+          }),
           onToggle: toggleLine,
           disabled: checked !== null,
-          label: (line) => t('exercise.lineLabel', { number: line }),
+          // The label replaces the button's content for screen readers, so it carries the line's text too.
+          label: (line) => `${t('exercise.lineLabel', { number: line })}: ${sourceLines[line - 1] ?? ''}`,
         }}
       />
       {exercise.reasons && (

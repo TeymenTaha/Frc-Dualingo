@@ -281,7 +281,10 @@
           "en": "Review this draft impact report. Select the three lines that need to be fixed.",
           "tr": "Bu taslak etki raporunu incele. Düzeltilmesi gereken üç satırı seç."
         },
-        "code": "Dear Ms. Kaya,\nThank you for supporting Team 0000 this season.\nWe had a great season and did lots of cool stuff.\nWith your 14 water-jet cut plates, our drivetrain was ready in 2 weeks instead of 5.\nWe reached 300 people at 8 outreach events (sign-in sheets attached).\nAttached: 20 photos from our pit, including close-ups of visiting children.\nPlease transfer next season's money by September.",
+        "text": {
+          "en": "Dear Ms. Kaya,\nThank you for supporting Team 0000 this season.\nWe had a great season and did lots of cool stuff.\nWith your 14 water-jet cut plates, our drivetrain was ready in 2 weeks instead of 5.\nWe reached 300 people at 8 outreach events (sign-in sheets attached).\nAttached: 20 photos from our pit, including close-ups of visiting children.\nPlease transfer next season's money by September.",
+          "tr": "Sayın Kaya Hanım,\nBu sezon 0000 numaralı takımı desteklediğiniz için teşekkür ederiz.\nHarika bir sezon geçirdik ve bir sürü güzel şey yaptık.\nSu jetiyle kesilmiş 14 plakanız sayesinde şasimiz 5 hafta yerine 2 haftada hazırdı.\n8 outreach etkinliğinde 300 kişiye ulaştık (katılım listeleri ekte).\nEkte: pitimizden 20 fotoğraf, ziyarete gelen çocukların yakın çekimleri dahil.\nLütfen gelecek sezonun parasını eylüle kadar gönderin."
+        },
         "errorLines": [
           3,
           6,

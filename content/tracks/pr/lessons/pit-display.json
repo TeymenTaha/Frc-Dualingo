@@ -699,7 +699,10 @@
           "en": "One line is about a banner outside the pit, one about noise.",
           "tr": "Bir satır pit dışındaki bir afişle, biri gürültüyle ilgili."
         },
-        "code": "1. Team sign with number and name, bolted to the pit frame\n2. Work table at the back, robot cart parked inside the pit\n3. Hang our big banner over the sponsor sign on the railing, no need to ask\n4. One-page robot summary with a photo of the robot\n5. Greeter rota: one student at the front of the pit at all times\n6. Bring an air horn so the stands can hear our team\n7. If everyone leaves: sign \"We are in the queue, back in 10 min\"",
+        "text": {
+          "en": "Team sign with number and name, bolted to the pit frame\nWork table at the back, robot cart parked inside the pit\nHang our big banner over the sponsor sign on the railing, no need to ask\nOne-page robot summary with a photo of the robot\nGreeter rota: one student at the front of the pit at all times\nBring an air horn so the stands can hear our team\nIf everyone leaves: sign \"We are in the queue, back in 10 min\"",
+          "tr": "Numarası ve adı yazan takım tabelası, pit çerçevesine cıvatalı\nÇalışma masası arkada, robot arabası pitin içinde park hâlinde\nBüyük afişimizi korkuluktaki sponsor tabelasının üstüne as, sormaya gerek yok\nRobotun fotoğrafının olduğu tek sayfalık robot özeti\nKarşılama nöbeti: pitin önünde her an bir öğrenci\nTribün takımımızı duysun diye bir havalı korna getir\nHerkes ayrılırsa: \"Sıradayız, 10 dakikaya dönüyoruz\" yazan bir tabela"
+        },
         "errorLines": [
           3,
           6

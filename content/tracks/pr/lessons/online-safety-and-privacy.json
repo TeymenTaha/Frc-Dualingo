@@ -120,7 +120,10 @@
           "en": "Which lines would help a stranger contact or find a particular student?",
           "tr": "Hangi satırlar bir yabancının belirli bir öğrenciye ulaşmasına ya da onu bulmasına yardım eder?"
         },
-        "code": "Meet the team\nElif – team captain and drive coach\nCan – programming lead; questions? text him on 0555 000 00 00\nDeniz – outreach lead, runs our school workshops\nWe build every Tuesday and Thursday 18:00–21:00 in the garage at Elif's home, Lale Sokak No. 12\nWant to talk to us? Write to the team address on our Contact page.",
+        "text": {
+          "en": "Meet the team\nElif – team captain and drive coach\nCan – programming lead; questions? text him on 0555 000 00 00\nDeniz – outreach lead, runs our school workshops\nWe build every Tuesday and Thursday 18:00–21:00 in the garage at Elif's home, Lale Sokak No. 12\nWant to talk to us? Write to the team address on our Contact page.",
+          "tr": "Takımla tanışın\nElif – takım kaptanı ve drive coach\nCan – yazılım sorumlusu; sorun mu var? 0555 000 00 00 numarasına mesaj at\nDeniz – outreach sorumlusu, okul atölyelerimizi yürütüyor\nHer salı ve perşembe 18.00–21.00 arası Elif'in evinin garajında çalışıyoruz, Lale Sokak No. 12\nBizimle konuşmak ister misin? İletişim sayfamızdaki takım adresine yaz."
+        },
         "errorLines": [
           3,
           5

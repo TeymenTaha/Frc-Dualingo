@@ -184,7 +184,10 @@
           "en": "Read it as a parent who has never heard of robotics competitions.",
           "tr": "Robotik yarışmalarını hiç duymamış bir veli gibi oku."
         },
-        "code": "About us\nWe are Team 9999, a high school robotics team in Ankara.\nWe compete in FRC and our FIA prep starts in the fall.\nEach season we design, build and program a robot for a new game.\nOur sponsors make this possible: click here.\nNew members: come to our open day on 20 September.",
+        "text": {
+          "en": "About us\nWe are Team 9999, a high school robotics team in Ankara.\nWe compete in FRC and our FIA prep starts in the fall.\nEach season we design, build and program a robot for a new game.\nOur sponsors make this possible: click here.\nNew members: come to our open day on 20 September.",
+          "tr": "Hakkımızda\nBiz Ankara'da bir lise robotik takımı olan 9999 numaralı takımız.\nFRC'de yarışıyoruz ve FIA hazırlığımız sonbaharda başlıyor.\nHer sezon yeni bir oyun için robot tasarlıyor, üretiyor ve programlıyoruz.\nBunu sponsorlarımız mümkün kılıyor: buraya tıklayın.\nYeni üyeler: 20 Eylül'deki açık günümüze gelin."
+        },
         "errorLines": [
           3,
           5

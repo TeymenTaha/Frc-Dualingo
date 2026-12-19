@@ -784,7 +784,10 @@
           "en": "One line is about who may stop the robot, the other about how to carry something.",
           "tr": "Bir satır robotu kimin durdurabileceğiyle, diğeri bir şeyin nasıl taşınacağıyla ilgili."
         },
-        "code": "Everyone stays outside the barrier while the robot is enabled. / Robot etkinken herkes bariyerin dışında kalır.\nOnly the driver may disable the robot. / Robotu yalnızca sürücü devre dışı bırakabilir.\nOur 2026 Driver Station: space bar = E-Stop, Enter = disable. / 2026 Driver Station'ımız: boşluk = E-Stop, Enter = devre dışı.\nCarry batteries by their leads to keep one hand free. / Bir elin boş kalsın diye bataryaları kablolarından taşı.\nExposed battery terminals stay taped. / Açıktaki batarya uçları bantlı kalır.\nSafety glasses for everyone near the running robot. / Çalışan robotun yakınındaki herkes koruyucu gözlük takar.\nBefore working on the robot: open the main breaker, unplug the battery. / Robotta çalışmadan önce: ana sigortayı aç, bataryayı çıkar.",
+        "text": {
+          "en": "Everyone stays outside the barrier while the robot is enabled.\nOnly the driver may disable the robot.\nOur 2026 Driver Station: space bar = E-Stop, Enter = disable.\nCarry batteries by their leads to keep one hand free.\nExposed battery terminals stay taped.\nSafety glasses for everyone near the running robot.\nBefore working on the robot: open the main breaker, unplug the battery.",
+          "tr": "Robot etkinken herkes bariyerin dışında kalır.\nRobotu yalnızca sürücü devre dışı bırakabilir.\n2026 Driver Station'ımız: boşluk = E-Stop, Enter = devre dışı.\nBir elin boş kalsın diye bataryaları kablolarından taşı.\nAçıktaki batarya uçları bantlı kalır.\nÇalışan robotun yakınındaki herkes koruyucu gözlük takar.\nRobotta çalışmadan önce: ana sigortayı aç, bataryayı çıkar."
+        },
         "errorLines": [
           2,
           4

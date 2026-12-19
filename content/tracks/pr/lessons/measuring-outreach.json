@@ -117,7 +117,10 @@
           "en": "Compare the after questions with the before questions, word by word.",
           "tr": "Sonraki soruları önceki sorularla kelime kelime karşılaştır."
         },
-        "code": "BEFORE THE WORKSHOP / ATÖLYEDEN ÖNCE\nWould you like to join a robotics club? (yes / maybe / no) / Bir robotik kulübüne katılmak ister misin? (evet / belki / hayır)\nWhich is closer to you: \"I could build a robot\" or \"Robots are only for experts\"? / Hangisi sana daha yakın: \"Ben de robot yapabilirim\" mi, \"Robotlar sadece uzmanlar içindir\" mi?\nAFTER THE WORKSHOP / ATÖLYEDEN SONRA\nHow much did you love our amazing robot? / Muhteşem robotumuzu ne kadar sevdin?\nWas the workshop fun and did you learn to code? / Atölye eğlenceli miydi ve kodlamayı öğrendin mi?\nNow that you have seen how cool robots are, you want to join a club, right? / Robotların ne kadar havalı olduğunu gördüğüne göre bir kulübe katılmak istiyorsun, değil mi?\nWhich is closer to you: \"I could build a robot\" or \"Robots are only for experts\"? / Hangisi sana daha yakın: \"Ben de robot yapabilirim\" mi, \"Robotlar sadece uzmanlar içindir\" mi?",
+        "text": {
+          "en": "BEFORE THE WORKSHOP\nWould you like to join a robotics club? (yes / maybe / no)\nWhich is closer to you: \"I could build a robot\" or \"Robots are only for experts\"?\nAFTER THE WORKSHOP\nHow much did you love our amazing robot?\nWas the workshop fun and did you learn to code?\nNow that you have seen how cool robots are, you want to join a club, right?\nWhich is closer to you: \"I could build a robot\" or \"Robots are only for experts\"?",
+          "tr": "ATÖLYEDEN ÖNCE\nBir robotik kulübüne katılmak ister misin? (evet / belki / hayır)\nHangisi sana daha yakın: \"Ben de robot yapabilirim\" mi, \"Robotlar sadece uzmanlar içindir\" mi?\nATÖLYEDEN SONRA\nMuhteşem robotumuzu ne kadar sevdin?\nAtölye eğlenceli miydi ve kodlamayı öğrendin mi?\nRobotların ne kadar havalı olduğunu gördüğüne göre bir kulübe katılmak istiyorsun, değil mi?\nHangisi sana daha yakın: \"Ben de robot yapabilirim\" mi, \"Robotlar sadece uzmanlar içindir\" mi?"
+        },
         "errorLines": [
           5,
           6,

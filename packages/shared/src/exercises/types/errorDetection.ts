@@ -18,13 +18,20 @@ export const errorDetectionSchema = z
   .object({
     ...exerciseBaseShape,
     type: z.literal('error-detection'),
-    code: codeSchema,
+    /** Source code, shown as-is in every language. Exactly one of `code` and `text`. */
+    code: codeSchema.optional(),
+    /** A prose draft (email, post, plan) per language; both languages need the same lines. */
+    text: localizedTextSchema.optional(),
     /** 1-based line numbers. */
     errorLines: z.array(z.number().int().min(1)).min(1).max(3),
     reason: z
       .object({
         options: z
-          .array(z.object({ id: optionIdSchema, text: localizedTextSchema, feedback: localizedTextSchema.optional() }).strict())
+          .array(
+            z
+              .object({ id: optionIdSchema, text: localizedTextSchema, feedback: localizedTextSchema.optional() })
+              .strict(),
+          )
           .min(2)
           .max(5),
         correct: optionIdSchema,
@@ -34,7 +41,22 @@ export const errorDetectionSchema = z
   })
   .strict()
   .superRefine((exercise, ctx) => {
-    const lineCount = exercise.code.split('\n').length;
+    if ((exercise.code === undefined) === (exercise.text === undefined)) {
+      ctx.addIssue({ code: 'custom', message: 'Give exactly one of code and text' });
+      return;
+    }
+    let lineCount: number;
+    if (exercise.text) {
+      lineCount = lineCountOf(exercise.text.en);
+      if (lineCountOf(exercise.text.tr) !== lineCount) {
+        ctx.addIssue({ code: 'custom', message: 'The en and tr texts need the same number of lines' });
+      }
+      if (exercise.text.en.length > 4000 || exercise.text.tr.length > 4000) {
+        ctx.addIssue({ code: 'custom', message: 'Text is longer than 4000 characters' });
+      }
+    } else {
+      lineCount = lineCountOf(exercise.code ?? '');
+    }
     checkUnique(exercise.errorLines.map(String), 'error line', ctx);
     for (const line of exercise.errorLines) {
       if (line > lineCount) ctx.addIssue({ code: 'custom', message: `Error line ${line} is past the end of the code` });
@@ -42,15 +64,22 @@ export const errorDetectionSchema = z
     if (exercise.reason) {
       const ids = exercise.reason.options.map((option) => option.id);
       checkUnique(ids, 'reason id', ctx);
-      if (!ids.includes(exercise.reason.correct)) ctx.addIssue({ code: 'custom', message: 'Correct reason does not exist' });
+      if (!ids.includes(exercise.reason.correct))
+        ctx.addIssue({ code: 'custom', message: 'Correct reason does not exist' });
     }
   });
 
 export type ErrorDetectionExercise = z.infer<typeof errorDetectionSchema>;
 
+function lineCountOf(source: string): number {
+  return source.split('\n').length;
+}
+
 export interface ErrorDetectionView extends ExerciseViewBase {
   type: 'error-detection';
-  code: string;
+  /** Exactly one of `code` and `text` is set. */
+  code: string | null;
+  text: LocalizedText | null;
   /** How many lines to select. */
   errorLineCount: number;
   reasons: { id: string; text: LocalizedText }[] | null;
@@ -68,7 +97,8 @@ export function toErrorDetectionView(
   const reasons = exercise.reason?.options.map(({ id, text }) => ({ id, text })) ?? null;
   return {
     type: 'error-detection',
-    code: exercise.code,
+    code: exercise.code ?? null,
+    text: exercise.text ?? null,
     errorLineCount: exercise.errorLines.length,
     reasons: reasons && shuffled(reasons, `${ctx.seed}:${exercise.key}`),
   };

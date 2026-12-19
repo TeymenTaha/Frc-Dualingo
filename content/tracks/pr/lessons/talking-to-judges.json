@@ -333,7 +333,10 @@
           "en": "Who is speaking, and what might not come back?",
           "tr": "Kim konuşuyor ve ne geri gelmeyebilir?"
         },
-        "code": "1. Judge: Hi! Can you tell us about your climber?\n2. Student A: Sure. I am on software, but I can explain how it works.\n3. Mentor: Let me take this one, I know the design best.\n4. Student A: It lifts in 4 seconds; we tested it 30 times this week.\n5. Judge: Do you have anything we can take with us?\n6. Student B: Here is our only copy of the design notebook, keep it.\n7. Student B: And here is a one-page summary with a photo of the robot.",
+        "text": {
+          "en": "Judge: Hi! Can you tell us about your climber?\nStudent A: Sure. I am on software, but I can explain how it works.\nMentor: Let me take this one, I know the design best.\nStudent A: It lifts in 4 seconds; we tested it 30 times this week.\nJudge: Do you have anything we can take with us?\nStudent B: Here is our only copy of the design notebook, keep it.\nStudent B: And here is a one-page summary with a photo of the robot.",
+          "tr": "Hakem: Merhaba! Bize tırmanma mekanizmanızı anlatır mısınız?\nA öğrencisi: Tabii. Yazılım ekibindeyim ama nasıl çalıştığını anlatabilirim.\nMentor: Bunu ben anlatayım, tasarımı en iyi ben biliyorum.\nA öğrencisi: 4 saniyede kalkıyor; bu hafta 30 kez test ettik.\nHakem: Yanımızda götürebileceğimiz bir şey var mı?\nB öğrencisi: Tasarım defterimizin tek kopyası bu, sizde kalsın.\nB öğrencisi: Bir de robotun fotoğrafının olduğu tek sayfalık özetimiz var."
+        },
         "errorLines": [
           3,
           6

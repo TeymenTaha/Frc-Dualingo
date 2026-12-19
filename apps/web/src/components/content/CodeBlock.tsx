@@ -10,11 +10,18 @@ export interface CodeLineState {
 
 interface CodeBlockProps {
   code: string;
+  /** Prose (an email, a post) instead of Java: no syntax colors, normal font, wrapped lines. */
+  prose?: boolean | undefined;
   /** Renders `{{id}}` placeholders (e.g. answer slots). Without it they are shown as text. */
   renderSlot?: ((id: string) => ReactNode) | undefined;
   /** Makes lines toggle buttons (error detection). */
   selectableLines?:
-    | { state: (lineNumber: number) => CodeLineState; onToggle: (lineNumber: number) => void; disabled: boolean; label: (lineNumber: number) => string }
+    | {
+        state: (lineNumber: number) => CodeLineState;
+        onToggle: (lineNumber: number) => void;
+        disabled: boolean;
+        label: (lineNumber: number) => string;
+      }
     | undefined;
 }
 
@@ -29,11 +36,15 @@ function renderTokens(tokens: Token[], renderSlot: CodeBlockProps['renderSlot'])
   });
 }
 
-/** Read-only Java code with line numbers and syntax colors. */
-export function CodeBlock({ code, renderSlot, selectableLines }: CodeBlockProps) {
-  const lines = useMemo(() => highlightJava(code), [code]);
+/** Read-only Java code (or numbered prose lines) with line numbers and syntax colors. */
+export function CodeBlock({ code, prose = false, renderSlot, selectableLines }: CodeBlockProps) {
+  const lines = useMemo(
+    (): Token[][] =>
+      prose ? code.split('\n').map((text) => (text ? [{ kind: 'plain', text }] : [])) : highlightJava(code),
+    [code, prose],
+  );
   return (
-    <div className={styles.code} translate="no">
+    <div className={prose ? `${styles.code} ${styles.prose}` : styles.code} translate={prose ? undefined : 'no'}>
       {lines.map((tokens, index) => {
         const lineNumber = index + 1;
         const content = (

@@ -309,7 +309,10 @@
           "en": "A student drafted this answer for a local foundation's application. Which line weakens it?",
           "tr": "Bir öğrenci, yerel bir vakfın başvurusu için bu cevabı yazdı. Hangi satır cevabı zayıflatıyor?"
         },
-        "code": "Question: How would funding help your organization?\nTeam 0000 is a high school robotics team serving three schools in our district.\nWe are asking for support to buy robot parts and run four free STEM workshops.\nOur robot was easily the best at every event, and everyone loves our team.\nLast season we ran 6 workshops for 140 primary school students (sign-in sheets kept).\nWe will send you a short report on how the funds were used at the end of the season.",
+        "text": {
+          "en": "Question: How would funding help your organization?\nTeam 0000 is a high school robotics team serving three schools in our district.\nWe are asking for support to buy robot parts and run four free STEM workshops.\nOur robot was easily the best at every event, and everyone loves our team.\nLast season we ran 6 workshops for 140 primary school students (sign-in sheets kept).\nWe will send you a short report on how the funds were used at the end of the season.",
+          "tr": "Soru: Destek kurumunuza nasıl yardımcı olur?\n0000 numaralı takım, bölgemizdeki üç okula hizmet veren bir lise robotik takımıdır.\nRobot parçaları almak ve dört ücretsiz STEM atölyesi düzenlemek için destek istiyoruz.\nRobotumuz her etkinlikte açık ara en iyisiydi ve herkes takımımızı çok seviyor.\nGeçen sezon 140 ilkokul öğrencisi için 6 atölye düzenledik (katılım listeleri saklandı).\nSezon sonunda desteğin nasıl kullanıldığını anlatan kısa bir rapor göndereceğiz."
+        },
         "errorLines": [
           4
         ],

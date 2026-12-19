@@ -34,7 +34,11 @@ describe('multiple-choice', () => {
   });
 
   it('requires exactly the correct set and returns feedback for wrong picks', () => {
-    expect(evaluateExercise(exercise, { selected: ['c', 'a'] }, ctx)).toEqual({ correct: true, mistakes: [], feedback: [] });
+    expect(evaluateExercise(exercise, { selected: ['c', 'a'] }, ctx)).toEqual({
+      correct: true,
+      mistakes: [],
+      feedback: [],
+    });
     expect(evaluateExercise(exercise, { selected: ['a'] }, ctx)?.correct).toBe(false);
     expect(evaluateExercise(exercise, { selected: ['a', 'b'] }, ctx)).toEqual({
       correct: false,
@@ -45,9 +49,16 @@ describe('multiple-choice', () => {
 
   it('rejects malformed answers and invalid content', () => {
     expect(evaluateExercise(exercise, { value: true }, ctx)).toBeNull();
-    expect(issues({ type: 'multiple-choice', options: [{ id: 'a', text: t('A') }, { id: 'b', text: t('B') }], correct: ['z'] })).toContain(
-      'Correct option "z" does not exist',
-    );
+    expect(
+      issues({
+        type: 'multiple-choice',
+        options: [
+          { id: 'a', text: t('A') },
+          { id: 'b', text: t('B') },
+        ],
+        correct: ['z'],
+      }),
+    ).toContain('Correct option "z" does not exist');
   });
 });
 
@@ -62,7 +73,11 @@ describe('true-false', () => {
 
 describe('fill-blanks', () => {
   it('accepts typed answers case- and space-insensitively', () => {
-    const exercise = parse({ type: 'fill-blanks', text: t('Value: {{n}} and {{unit}}'), blanks: { n: ['42'], unit: ['RPM'] } });
+    const exercise = parse({
+      type: 'fill-blanks',
+      text: t('Value: {{n}} and {{unit}}'),
+      blanks: { n: ['42'], unit: ['RPM'] },
+    });
     expect(evaluateExercise(exercise, { blanks: { n: ' 42 ', unit: 'rpm' } }, ctx)?.correct).toBe(true);
     expect(evaluateExercise(exercise, { blanks: { n: '41' } }, ctx)?.mistakes).toEqual(['n', 'unit']);
     expect(toExerciseView(exercise, ctx)).toMatchObject({ blankIds: ['n', 'unit'], bank: null });
@@ -83,7 +98,9 @@ describe('fill-blanks', () => {
   });
 
   it('requires the same blanks in both locales', () => {
-    expect(issues({ type: 'fill-blanks', text: { en: 'A {{x}}', tr: 'A' }, blanks: { x: ['1'] } })[0]).toContain('(tr)');
+    expect(issues({ type: 'fill-blanks', text: { en: 'A {{x}}', tr: 'A' }, blanks: { x: ['1'] } })[0]).toContain(
+      '(tr)',
+    );
   });
 });
 
@@ -102,7 +119,10 @@ describe('matching', () => {
     if (view.type !== 'matching') throw new Error('wrong view');
     expect(view.right.map((item) => item.id)).not.toContain('p1');
     const pairs = Object.fromEntries(
-      view.left.map((left) => [left.id, view.right.find((right) => right.text.en === `R${left.text.en.slice(1)}`)?.id ?? '']),
+      view.left.map((left) => [
+        left.id,
+        view.right.find((right) => right.text.en === `R${left.text.en.slice(1)}`)?.id ?? '',
+      ]),
     );
     expect(evaluateExercise(exercise, { pairs }, ctx)?.correct).toBe(true);
     expect(evaluateExercise(exercise, { pairs }, { seed: 'other' })?.correct).toBe(false);
@@ -123,7 +143,9 @@ describe('code-completion', () => {
   });
 
   it('requires accepted tokens to be in the bank', () => {
-    expect(issues({ type: 'code-completion', code: '{{a}}', bank: ['x', 'y'], blanks: { a: ['z'] } })[0]).toContain('not in the bank');
+    expect(issues({ type: 'code-completion', code: '{{a}}', bank: ['x', 'y'], blanks: { a: ['z'] } })[0]).toContain(
+      'not in the bank',
+    );
   });
 });
 
@@ -169,7 +191,28 @@ describe('error-detection', () => {
   });
 
   it('rejects lines past the end of the code', () => {
-    expect(issues({ type: 'error-detection', code: 'a\nb', errorLines: [3] })).toContain('Error line 3 is past the end of the code');
+    expect(issues({ type: 'error-detection', code: 'a\nb', errorLines: [3] })).toContain(
+      'Error line 3 is past the end of the code',
+    );
+  });
+
+  it('takes a bilingual text instead of code, with matching lines', () => {
+    const text = { en: 'Hello\nWrong line', tr: 'Merhaba\nYanlış satır' };
+    const exercise = parse({ type: 'error-detection', text, errorLines: [2] });
+    expect(evaluateExercise(exercise, { lines: [2] }, ctx)?.correct).toBe(true);
+    expect(issues({ type: 'error-detection', text: { en: 'a\nb', tr: 'a' }, errorLines: [1] })).toContain(
+      'The en and tr texts need the same number of lines',
+    );
+    expect(issues({ type: 'error-detection', text: { en: 'a', tr: 'a' }, errorLines: [2] })).toContain(
+      'Error line 2 is past the end of the code',
+    );
+  });
+
+  it('needs exactly one of code and text', () => {
+    expect(issues({ type: 'error-detection', errorLines: [1] })).toContain('Give exactly one of code and text');
+    expect(issues({ type: 'error-detection', code: 'a', text: { en: 'a', tr: 'a' }, errorLines: [1] })).toContain(
+      'Give exactly one of code and text',
+    );
   });
 });
 
@@ -191,9 +234,18 @@ describe('output-prediction', () => {
       correct: 'b',
     });
     expect(evaluateExercise(exercise, { value: 'b' }, ctx)?.correct).toBe(true);
-    expect(issues({ type: 'output-prediction', code: 'x', accepted: ['1'], options: [{ id: 'a', output: '1' }, { id: 'b', output: '2' }], correct: 'a' })).toContain(
-      'Use either "options" + "correct" or "accepted"',
-    );
+    expect(
+      issues({
+        type: 'output-prediction',
+        code: 'x',
+        accepted: ['1'],
+        options: [
+          { id: 'a', output: '1' },
+          { id: 'b', output: '2' },
+        ],
+        correct: 'a',
+      }),
+    ).toContain('Use either "options" + "correct" or "accepted"');
   });
 });
 

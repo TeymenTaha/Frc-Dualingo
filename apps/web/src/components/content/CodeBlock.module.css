@@ -37,6 +37,24 @@
   white-space: pre;
 }
 
+.prose {
+  font-family: inherit;
+  font-size: var(--text-md);
+  line-height: 1.5;
+}
+
+.prose .line {
+  align-items: baseline;
+  min-width: 0;
+  padding-block: var(--space-1);
+}
+
+.prose .lineText {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .selectable {
   width: 100%;
   border-left: 3px solid transparent;

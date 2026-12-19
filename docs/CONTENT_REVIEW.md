@@ -50,8 +50,8 @@ Tick an item (or fix the lesson) once checked; add new items when content is wri
       `individual-awards`: Dean's List is now the FIRST Leadership Award; FLA interview 6–10 min (2027 Judge
       Manual) vs 5–7 min (Inside Look, Feb 2026); 4 Feb 2027 deadline; "one team award per event" from
       Inside Look only.
-- [ ] Error-detection drafts in PR lessons are not localized: the exercise `code` field is a single string, so
-      some drafts are English only and some put "EN / TR" on one line.
+- [ ] Turkish versions of the 13 PR error-detection drafts were translated after the fact; check that each
+      Turkish line keeps the same mistake as its English line.
 
 ## Electronics
 

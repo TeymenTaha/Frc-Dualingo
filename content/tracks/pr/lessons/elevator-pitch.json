@@ -284,7 +284,10 @@
           "en": "One line is a number nobody can check; one asks for something the rules do not allow.",
           "tr": "Bir satır kimsenin kontrol edemeyeceği bir sayı; biri kuralların izin vermediği bir şey istiyor."
         },
-        "code": "1. Hi! We are team 0000, from a public high school here in the city.\n2. Our students design, build and program the robot you see behind me.\n3. Our outreach has inspired over a million people across the country.\n4. This year we started a robotics club at two nearby middle schools.\n5. If you want to support us, buy a team shirt at our pit.\n6. Here is a card with our open-day date and our social media.",
+        "text": {
+          "en": "Hi! We are team 0000, from a public high school here in the city.\nOur students design, build and program the robot you see behind me.\nOur outreach has inspired over a million people across the country.\nThis year we started a robotics club at two nearby middle schools.\nIf you want to support us, buy a team shirt at our pit.\nHere is a card with our open-day date and our social media.",
+          "tr": "Merhaba! Biz 0000 numaralı takımız, şehrimizdeki bir devlet lisesindeniz.\nÖğrencilerimiz arkamda gördüğünüz robotu tasarlıyor, üretiyor ve programlıyor.\nOutreach çalışmalarımız ülke genelinde bir milyondan fazla insana ilham verdi.\nBu yıl yakındaki iki ortaokulda robotik kulübü kurduk.\nBizi desteklemek istersen pitimizden bir takım tişörtü satın al.\nAçık gün tarihimizi ve sosyal medya hesaplarımızı içeren kartımız burada."
+        },
         "errorLines": [
           3,
           5
