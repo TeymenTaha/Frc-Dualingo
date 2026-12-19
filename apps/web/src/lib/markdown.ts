@@ -13,7 +13,8 @@ export type Inline =
 
 export type Block =
   | { type: 'paragraph'; children: Inline[] }
-  | { type: 'list'; ordered: boolean; items: Inline[][] }
+  /** `start` is the first item's number (ordered lists only; "3. satır…" must not render as 1). */
+  | { type: 'list'; ordered: boolean; start: number; items: Inline[][] }
   | { type: 'code'; language: string | null; value: string };
 
 const INLINE = /`([^`]+)`|\*\*(.+?)\*\*|\[\[concept:([a-z0-9-]+)\|([^\]]+)\]\]/g;
@@ -42,6 +43,7 @@ export function inlineText(source: string): string {
 
 const UNORDERED = /^\s*[-*]\s+(.*)$/;
 const ORDERED = /^\s*\d+[.)]\s+(.*)$/;
+const ORDERED_START = /^\s*(\d+)[.)]/;
 
 export function parseMarkdown(source: string): Block[] {
   const lines = source.replace(/\r\n?/g, '\n').split('\n');
@@ -68,6 +70,7 @@ export function parseMarkdown(source: string): Block[] {
     if (listMatch) {
       flush();
       const ordered = !UNORDERED.test(line);
+      const start = ordered ? Number(ORDERED_START.exec(line)?.[1] ?? 1) : 1;
       const items: Inline[][] = [];
       while (index < lines.length) {
         const item = (ordered ? ORDERED : UNORDERED).exec(lines[index] ?? '');
@@ -76,7 +79,7 @@ export function parseMarkdown(source: string): Block[] {
         index++;
       }
       index--;
-      blocks.push({ type: 'list', ordered, items });
+      blocks.push({ type: 'list', ordered, start, items });
       continue;
     }
     if (line.trim() === '') flush();

@@ -9,7 +9,12 @@ function ConceptReference({ slug, children }: { slug: string; children: ReactNod
   const open = useConceptOpener();
   if (!open) return <span className={styles.concept}>{children}</span>;
   return (
-    <button type="button" className={`${styles.concept} ${styles.conceptButton}`} aria-haspopup="dialog" onClick={() => open(slug)}>
+    <button
+      type="button"
+      className={`${styles.concept} ${styles.conceptButton}`}
+      aria-haspopup="dialog"
+      onClick={() => open(slug)}
+    >
       {children}
     </button>
   );
@@ -61,7 +66,7 @@ export function Markdown({ source }: { source: string }) {
         if (block.type === 'code') return <CodeBlock key={index} code={block.value} />;
         const List = block.ordered ? 'ol' : 'ul';
         return (
-          <List key={index}>
+          <List key={index} start={block.ordered && block.start !== 1 ? block.start : undefined}>
             {block.items.map((item, itemIndex) => (
               <li key={itemIndex}>{renderInline(item, true)}</li>
             ))}

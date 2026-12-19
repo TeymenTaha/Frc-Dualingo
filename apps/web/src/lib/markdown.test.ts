@@ -40,9 +40,25 @@ describe('parseMarkdown', () => {
     const blocks = parseMarkdown('First line\nsame paragraph.\n\n- one\n- two\n\n```java\nint x = 1;\n```\n1. a\n2. b');
     expect(blocks).toEqual([
       { type: 'paragraph', children: [{ type: 'text', value: 'First line same paragraph.' }] },
-      { type: 'list', ordered: false, items: [[{ type: 'text', value: 'one' }], [{ type: 'text', value: 'two' }]] },
+      {
+        type: 'list',
+        ordered: false,
+        start: 1,
+        items: [[{ type: 'text', value: 'one' }], [{ type: 'text', value: 'two' }]],
+      },
       { type: 'code', language: 'java', value: 'int x = 1;' },
-      { type: 'list', ordered: true, items: [[{ type: 'text', value: 'a' }], [{ type: 'text', value: 'b' }]] },
+      {
+        type: 'list',
+        ordered: true,
+        start: 1,
+        items: [[{ type: 'text', value: 'a' }], [{ type: 'text', value: 'b' }]],
+      },
+    ]);
+  });
+
+  it('keeps the first number of an ordered list', () => {
+    expect(parseMarkdown('3. satır belirsiz.')).toEqual([
+      { type: 'list', ordered: true, start: 3, items: [[{ type: 'text', value: 'satır belirsiz.' }]] },
     ]);
   });
 });
