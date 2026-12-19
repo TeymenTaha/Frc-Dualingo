@@ -1,0 +1,736 @@
+{
+  "slug": "pneumatics-inspection-and-debugging",
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.8 Pneumatic System (R801–R814), section 8.5 Table 8-2, section 9 I106 and section 14 E107 note on charging pneumatics",
+      "accessed": "2026-12-19",
+      "version": "2026 season (REBUILT), manual version TU22"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/pneumatics/pressure.html",
+      "title": "Generating and Storing Pressure – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/pneumatics/solenoids.html",
+      "title": "Operating Pneumatic Cylinders – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Inspection (2026).** I106 says robots are presented for inspection powered off and with **pneumatics unpressurized**; air is added only for the checks that need it. Before you go, walk your circuit against section 8.8:\n\n- Only permitted, unmodified COTS parts (R801–R804), rated for at least 125 psi, or at least 70 psi if downstream of the primary regulator (R802).\n- One onboard [[concept:compressor|compressor]], and all air comes from it (R806).\n- [[concept:relief-valve|Relief valve]] at the compressor output, releasing at 125 psi (R811).\n- [[concept:pressure-switch|Pressure switch]] on the stored side, wired to the PCM/PH that runs the compressor (R812).\n- Stored ≤ 120 psi (R807); working ≤ 60 psi through one primary [[concept:pressure-regulator|regulator]] (R808); only the listed parts upstream of it (R809).\n- Both gauges easy to see (R810); vent plug visible, reachable and able to empty the stored air (R813).\n- Outputs of different [[concept:solenoid-valve|solenoid valves]] never combined (R814).\n\nWhen you enable the robot to charge pneumatics in the pits or queue, keep clear space around every mechanism, because it may move to its full extent.",
+        "tr": "**Denetim (2026).** I106, robotların denetime kapalı ve **pnömatiği basınçsız** olarak getirilmesini söyler; hava yalnızca gerektiren kontroller için verilir. Gitmeden önce devreni bölüm 8.8'e göre tek tek kontrol et:\n\n- Yalnızca izin verilen, değiştirilmemiş COTS parçalar (R801–R804); en az 125 psi'a ya da birincil regülatörden sonraysa en az 70 psi'a dayanıklı (R802).\n- Robotta tek bir [[concept:compressor|kompresör]] ve tüm hava ondan (R806).\n- Kompresör çıkışında, 125 psi'da hava bırakan [[concept:relief-valve|emniyet valfi]] (R811).\n- Depolama tarafında, kompresörü çalıştıran PCM/PH'ye bağlı [[concept:pressure-switch|basınç anahtarı]] (R812).\n- Depolanan ≤ 120 psi (R807); çalışma ≤ 60 psi, tek bir birincil [[concept:pressure-regulator|regülatör]] üzerinden (R808); onun yukarısında yalnızca listelenen parçalar (R809).\n- İki manometre de kolay görülür (R810); tahliye tapası görünür, ulaşılabilir ve depolanan havayı boşaltabilir (R813).\n- Farklı [[concept:solenoid-valve|solenoid valflerin]] çıkışları asla birleştirilmez (R814).\n\nPitte veya sırada pnömatiği doldurmak için robotu enable ettiğinde her mekanizmanın çevresini boş tut; mekanizma sonuna kadar hareket edebilir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "present-robot",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "How should your robot be presented when inspection starts (2026, I106)?",
+          "tr": "Denetim başladığında robotun nasıl sunulmalıdır (2026, I106)?"
+        },
+        "explanation": {
+          "en": "I106: powered off, pneumatics unpressurized, and stored-energy devices in their lowest energy state. Power and air are added only when a check needs them.",
+          "tr": "I106: kapalı, pnömatik basınçsız ve enerji depolayan cihazlar en düşük enerji durumunda. Güç ve hava yalnızca bir kontrol gerektirdiğinde verilir."
+        },
+        "hint": {
+          "en": "Think about the safety of the inspector reaching into your robot.",
+          "tr": "Robotuna elini uzatacak denetçinin güvenliğini düşün."
+        },
+        "options": [
+          {
+            "id": "off-empty",
+            "text": {
+              "en": "Powered off, with the pneumatics unpressurized",
+              "tr": "Kapalı ve pnömatiği basınçsız"
+            }
+          },
+          {
+            "id": "full",
+            "text": {
+              "en": "Tanks charged to 120 psi so the inspector can test the cylinders",
+              "tr": "Denetçi silindirleri deneyebilsin diye tanklar 120 psi'a dolu"
+            },
+            "feedback": {
+              "en": "Air is added only during the parts of inspection that need it; the robot arrives unpressurized.",
+              "tr": "Hava yalnızca denetimin gerektiren kısımlarında verilir; robot basınçsız gelir."
+            }
+          },
+          {
+            "id": "enabled",
+            "text": {
+              "en": "Powered on and enabled so the compressor can run",
+              "tr": "Kompresör çalışabilsin diye açık ve enable edilmiş"
+            },
+            "feedback": {
+              "en": "An enabled robot can move unexpectedly next to the inspector. I106 asks for the robot to be off.",
+              "tr": "Enable edilmiş bir robot denetçinin yanında beklenmedik şekilde hareket edebilir. I106 robotun kapalı olmasını ister."
+            }
+          }
+        ],
+        "correct": [
+          "off-empty"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "hidden-vent",
+        "type": "true-false",
+        "prompt": {
+          "en": "Under the 2026 rules, the pressure vent plug may sit behind a panel inside the robot, as long as the team knows where it is.",
+          "tr": "2026 kurallarına göre tahliye tapası, takım yerini bildiği sürece robotun içinde bir panelin arkasında olabilir."
+        },
+        "explanation": {
+          "en": "False. R813 requires the vent plug to be placed so that it is visible and easily accessible, and to vent all stored pressure when operated. Field staff may need to empty your air quickly.",
+          "tr": "Yanlış. R813, tahliye tapasının görünür ve kolay ulaşılır bir yere konmasını ve açıldığında depolanan tüm basıncı boşaltmasını ister. Saha görevlilerinin havanı hızlıca boşaltması gerekebilir."
+        },
+        "hint": {
+          "en": "Who else might need to release the air?",
+          "tr": "Havayı başka kim boşaltmak zorunda kalabilir?"
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "match-findings",
+        "type": "matching",
+        "prompt": {
+          "en": "An inspector finds these problems on pneumatic robots. Match each one with the 2026 rule it breaks.",
+          "tr": "Bir denetçi pnömatik robotlarda bu sorunları buluyor. Her birini çiğnediği 2026 kuralıyla eşleştir."
+        },
+        "explanation": {
+          "en": "Relief valve set too high: R811 (125 psi). Hidden gauge: R810. Regulator at 80 psi: R808 (60 psi max). Two valves teed into one port: R814. Tank filled from a shop compressor: R806.",
+          "tr": "Çok yüksek ayarlı emniyet valfi: R811 (125 psi). Gizli manometre: R810. 80 psi'a ayarlı regülatör: R808 (en fazla 60 psi). Tek porta T ile bağlanmış iki valf: R814. Atölye kompresöründen doldurulmuş tank: R806."
+        },
+        "hint": {
+          "en": "Think about what each rule controls: relief setting, gauges, working pressure, solenoid outputs, source of air.",
+          "tr": "Her kuralın neyi düzenlediğini düşün: emniyet ayarı, manometreler, çalışma basıncı, solenoid çıkışları, havanın kaynağı."
+        },
+        "pairs": [
+          {
+            "id": "r811",
+            "left": {
+              "en": "Relief valve does not open until 140 psi",
+              "tr": "Emniyet valfi 140 psi'a kadar açılmıyor"
+            },
+            "right": {
+              "en": "R811",
+              "tr": "R811"
+            }
+          },
+          {
+            "id": "r810",
+            "left": {
+              "en": "Working gauge hidden under the electronics plate",
+              "tr": "Çalışma manometresi elektronik plakasının altında gizli"
+            },
+            "right": {
+              "en": "R810",
+              "tr": "R810"
+            }
+          },
+          {
+            "id": "r808",
+            "left": {
+              "en": "Primary regulator set to 80 psi",
+              "tr": "Birincil regülatör 80 psi'a ayarlı"
+            },
+            "right": {
+              "en": "R808",
+              "tr": "R808"
+            }
+          },
+          {
+            "id": "r814",
+            "left": {
+              "en": "Two solenoid valves teed into one cylinder port",
+              "tr": "İki solenoid valf T ile tek bir silindir portuna bağlı"
+            },
+            "right": {
+              "en": "R814",
+              "tr": "R814"
+            }
+          },
+          {
+            "id": "r806",
+            "left": {
+              "en": "Tank filled from a shop compressor before the match",
+              "tr": "Tank maçtan önce atölye kompresöründen doldurulmuş"
+            },
+            "right": {
+              "en": "R806",
+              "tr": "R806"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "illegal-part",
+        "type": "hotspot",
+        "prompt": {
+          "en": "Numbered squares on this circuit are parts whose names are hidden; 3 and 5 each drive a cylinder. Which numbered part is placed illegally under R809 (2026)?",
+          "tr": "Bu devredeki numaralı kareler, adları gizlenmiş parçalardır; 3 ve 5 birer silindir sürüyor. Numaralı parçalardan hangisi R809'a (2026) göre yasa dışı bir yerde?"
+        },
+        "explanation": {
+          "en": "Part 3 drives a cylinder, so it is a solenoid valve, but it is connected before the regulator. R809 allows only the compressor, relief valve, pressure switch, vent plug, gauges, tanks, tubing, transducers, filters and fittings upstream of the regulator; that cylinder would also get more than 60 psi (R808).",
+          "tr": "3 numaralı parça bir silindir sürüyor, yani bir solenoid valf; ama regülatörden önce bağlanmış. R809 regülatörün yukarısında yalnızca kompresöre, emniyet valfine, basınç anahtarına, tahliye tapasına, manometrelere, tanklara, hortuma, transdüserlere, filtrelere ve bağlantı parçalarına izin verir; o silindir ayrıca 60 psi'dan fazlasını görür (R808)."
+        },
+        "hint": {
+          "en": "Find the part that does work with air before the pressure is lowered.",
+          "tr": "Basınç düşürülmeden önce hava ile iş yapan parçayı bul."
+        },
+        "diagram": {
+          "width": 760,
+          "height": 250,
+          "description": {
+            "en": "Pneumatic line from a compressor on the left to a cylinder on the right. Numbered square 1 sits on a branch at the compressor output; then a tank; square 2 on a branch below the line; square 3 on a branch above the line, feeding a small cylinder; a gauge below the line; square 4 in line; a second gauge; square 5 in line feeding the main cylinder.",
+            "tr": "Soldaki kompresörden sağdaki silindire giden pnömatik hat. 1 numaralı kare kompresör çıkışındaki bir dalda; sonra bir tank; hattın altındaki bir dalda 2 numaralı kare; hattın üstündeki bir dalda küçük bir silindiri besleyen 3 numaralı kare; hattın altında bir manometre; hat üzerinde 4 numaralı kare; ikinci bir manometre; ana silindiri besleyen hat üzerindeki 5 numaralı kare."
+          },
+          "elements": [
+            {
+              "kind": "line",
+              "x1": 95,
+              "y1": 150,
+              "x2": 610,
+              "y2": 150,
+              "width": 4
+            },
+            {
+              "kind": "circle",
+              "cx": 65,
+              "cy": 150,
+              "r": 30,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "path",
+              "d": "M 52 166 L 65 136 L 78 166 Z",
+              "tone": "default",
+              "fill": "solid"
+            },
+            {
+              "kind": "line",
+              "x1": 125,
+              "y1": 150,
+              "x2": 125,
+              "y2": 105,
+              "width": 3
+            },
+            {
+              "kind": "rect",
+              "x": 108,
+              "y": 72,
+              "width": 34,
+              "height": 34,
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 125,
+              "y": 95,
+              "text": {
+                "en": "1",
+                "tr": "1"
+              },
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 165,
+              "y": 127,
+              "width": 100,
+              "height": 46,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "line",
+              "x1": 300,
+              "y1": 150,
+              "x2": 300,
+              "y2": 192,
+              "width": 3
+            },
+            {
+              "kind": "rect",
+              "x": 283,
+              "y": 192,
+              "width": 34,
+              "height": 34,
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 300,
+              "y": 215,
+              "text": {
+                "en": "2",
+                "tr": "2"
+              },
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "line",
+              "x1": 370,
+              "y1": 150,
+              "x2": 370,
+              "y2": 105,
+              "width": 3
+            },
+            {
+              "kind": "rect",
+              "x": 353,
+              "y": 72,
+              "width": 34,
+              "height": 34,
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 370,
+              "y": 95,
+              "text": {
+                "en": "3",
+                "tr": "3"
+              },
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "line",
+              "x1": 387,
+              "y1": 89,
+              "x2": 420,
+              "y2": 89,
+              "width": 3
+            },
+            {
+              "kind": "rect",
+              "x": 420,
+              "y": 72,
+              "width": 70,
+              "height": 34,
+              "tone": "metal",
+              "fill": "outline"
+            },
+            {
+              "kind": "rect",
+              "x": 450,
+              "y": 84,
+              "width": 50,
+              "height": 10,
+              "tone": "metal",
+              "fill": "solid"
+            },
+            {
+              "kind": "line",
+              "x1": 420,
+              "y1": 150,
+              "x2": 420,
+              "y2": 190,
+              "width": 3
+            },
+            {
+              "kind": "circle",
+              "cx": 420,
+              "cy": 207,
+              "r": 17,
+              "fill": "outline"
+            },
+            {
+              "kind": "line",
+              "x1": 420,
+              "y1": 207,
+              "x2": 431,
+              "y2": 197,
+              "tone": "danger",
+              "width": 2
+            },
+            {
+              "kind": "rect",
+              "x": 483,
+              "y": 133,
+              "width": 34,
+              "height": 34,
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 500,
+              "y": 156,
+              "text": {
+                "en": "4",
+                "tr": "4"
+              },
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "line",
+              "x1": 555,
+              "y1": 150,
+              "x2": 555,
+              "y2": 190,
+              "width": 3
+            },
+            {
+              "kind": "circle",
+              "cx": 555,
+              "cy": 207,
+              "r": 17,
+              "fill": "outline"
+            },
+            {
+              "kind": "line",
+              "x1": 555,
+              "y1": 207,
+              "x2": 563,
+              "y2": 195,
+              "tone": "accent",
+              "width": 2
+            },
+            {
+              "kind": "rect",
+              "x": 610,
+              "y": 133,
+              "width": 34,
+              "height": 34,
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 627,
+              "y": 156,
+              "text": {
+                "en": "5",
+                "tr": "5"
+              },
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "line",
+              "x1": 644,
+              "y1": 150,
+              "x2": 670,
+              "y2": 150,
+              "width": 3
+            },
+            {
+              "kind": "rect",
+              "x": 670,
+              "y": 130,
+              "width": 70,
+              "height": 40,
+              "tone": "metal",
+              "fill": "outline"
+            },
+            {
+              "kind": "rect",
+              "x": 700,
+              "y": 145,
+              "width": 50,
+              "height": 10,
+              "tone": "metal",
+              "fill": "solid"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "p1",
+            "area": {
+              "kind": "rect",
+              "x": 103,
+              "y": 67,
+              "width": 44,
+              "height": 44
+            },
+            "feedback": {
+              "en": "Part 1 is at the compressor output, which is exactly where R811 wants the relief valve.",
+              "tr": "1 numaralı parça kompresör çıkışında; R811 emniyet valfini tam burada ister."
+            }
+          },
+          {
+            "id": "p2",
+            "area": {
+              "kind": "rect",
+              "x": 278,
+              "y": 187,
+              "width": 44,
+              "height": 44
+            },
+            "feedback": {
+              "en": "Part 2 is a pressure switch position on the stored side, which R812 requires.",
+              "tr": "2 numaralı parça depolama tarafındaki basınç anahtarı konumu; R812 bunu ister."
+            }
+          },
+          {
+            "id": "p3",
+            "area": {
+              "kind": "rect",
+              "x": 348,
+              "y": 67,
+              "width": 44,
+              "height": 44
+            }
+          },
+          {
+            "id": "p4",
+            "area": {
+              "kind": "rect",
+              "x": 478,
+              "y": 128,
+              "width": 44,
+              "height": 44
+            },
+            "feedback": {
+              "en": "Part 4 sits between the stored and working gauges: the primary regulator, in the right place.",
+              "tr": "4 numaralı parça iki manometre arasında: doğru yerdeki birincil regülatör."
+            }
+          },
+          {
+            "id": "p5",
+            "area": {
+              "kind": "rect",
+              "x": 605,
+              "y": 128,
+              "width": 44,
+              "height": 44
+            },
+            "feedback": {
+              "en": "Part 5 is a valve after the regulator, on the working side. That is legal.",
+              "tr": "5 numaralı parça regülatörden sonra, çalışma tarafında bir valf. Bu yasaldır."
+            }
+          }
+        ],
+        "correct": [
+          "p3"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Finding leaks** (general shop practice). A small leak makes the compressor run often and can leave you short of air at the end of a match.\n\n1. Fill the system until the pressure switch stops the compressor, then disable the robot.\n2. Note the stored gauge, wait a few minutes and read it again. A falling reading means a leak.\n3. Listen for hissing, then brush soapy water on fittings one section at a time; bubbles show the leak.\n4. Typical causes: tubing cut at an angle or not pushed fully into a push-to-connect fitting, a loose threaded fitting, or a cracked tube.\n\n**Other common faults:**\n\n- Compressor never runs: check that the hub is seen on CAN, that the compressor is wired to the hub's compressor output, and the pressure switch wiring. An unplugged switch looks like an open switch, which means \"full\".\n- Cylinder moves the wrong way: the A and B tubes are swapped, or the forward and reverse channels are swapped in code.\n- Cylinder is slow or weak: the regulator is set low or a needle valve is nearly closed.",
+        "tr": "**Kaçak bulmak** (genel atölye uygulaması). Küçük bir kaçak kompresörün sık çalışmasına yol açar ve maçın sonunda havasız kalmana sebep olabilir.\n\n1. Sistemi basınç anahtarı kompresörü durdurana kadar doldur, sonra robotu disable et.\n2. Depolanan basınç manometresini not al, birkaç dakika bekle ve tekrar oku. Düşen değer kaçak demektir.\n3. Tıslamayı dinle, sonra bağlantı parçalarına bölüm bölüm sabunlu su sür; kabarcıklar kaçağı gösterir.\n4. Tipik nedenler: eğik kesilmiş veya geçmeli (push-to-connect) bağlantıya tam itilmemiş hortum, gevşek dişli bağlantı ya da çatlak hortum.\n\n**Diğer yaygın arızalar:**\n\n- Kompresör hiç çalışmıyor: hub'ın CAN'de göründüğünü, kompresörün hub'ın kompresör çıkışına bağlı olduğunu ve basınç anahtarının kablolarını kontrol et. Takılı olmayan bir anahtar açık bir anahtar gibi görünür; bu da \"dolu\" demektir.\n- Silindir yanlış yöne gidiyor: A ve B hortumları yer değiştirmiş ya da kodda ileri ve geri kanalları ters.\n- Silindir yavaş veya zayıf: regülatör düşük ayarlı ya da bir iğneli valf neredeyse kapalı."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "leak-rate",
+        "type": "numeric",
+        "prompt": {
+          "en": "After the compressor stops you disable the robot. The stored gauge reads 115 psi; five minutes later it reads 95 psi. What is the average leak rate, in psi per minute?",
+          "tr": "Kompresör durduktan sonra robotu disable ediyorsun. Depolanan basınç manometresi 115 psi gösteriyor; beş dakika sonra 95 psi gösteriyor. Ortalama kaçak hızı dakikada kaç psi?"
+        },
+        "explanation": {
+          "en": "(115 − 95) psi ÷ 5 min = 20 ÷ 5 = 4 psi/min. With the compressor off, any steady drop on the stored gauge is air escaping.",
+          "tr": "(115 − 95) psi ÷ 5 dk = 20 ÷ 5 = 4 psi/dk. Kompresör kapalıyken depolanan basınçtaki her sürekli düşüş dışarı kaçan havadır."
+        },
+        "hint": {
+          "en": "Pressure change divided by time.",
+          "tr": "Basınç değişimini süreye böl."
+        },
+        "answer": 4,
+        "tolerance": 0.1,
+        "unit": {
+          "en": "psi/min",
+          "tr": "psi/dk"
+        },
+        "commonMistakes": [
+          {
+            "value": 20,
+            "feedback": {
+              "en": "20 psi is the total drop over five minutes. Divide by the time.",
+              "tr": "20 psi beş dakikadaki toplam düşüştür. Süreye böl."
+            }
+          },
+          {
+            "value": 19,
+            "feedback": {
+              "en": "That is 95 ÷ 5. Use the change in pressure, 115 − 95.",
+              "tr": "Bu 95 ÷ 5. Basınçtaki değişimi kullan: 115 − 95."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "leak-check-steps",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the steps of a leak check in order.",
+          "tr": "Bir kaçak kontrolünün adımlarını sıraya koy."
+        },
+        "explanation": {
+          "en": "Fill first and let the switch stop the compressor, so it cannot hide a leak. Disable, take a reading, wait and read again to confirm a leak. Then find it with soapy water, fix it, and repeat the test to prove the fix.",
+          "tr": "Önce doldur ve kompresörü anahtarın durdurmasını bekle; böylece kompresör bir kaçağı gizleyemez. Disable et, bir okuma al, bekle ve tekrar okuyarak kaçağı doğrula. Sonra sabunlu suyla bul, onar ve onarımı kanıtlamak için testi tekrarla."
+        },
+        "hint": {
+          "en": "You cannot see a pressure drop while the compressor is still adding air.",
+          "tr": "Kompresör hâlâ hava eklerken basınç düşüşünü göremezsin."
+        },
+        "items": [
+          {
+            "en": "Enable the robot and let the compressor fill until the switch stops it",
+            "tr": "Robotu enable et ve kompresörü anahtar durdurana kadar doldur"
+          },
+          {
+            "en": "Disable the robot and note the stored gauge reading",
+            "tr": "Robotu disable et ve depolanan basınç değerini not al"
+          },
+          {
+            "en": "Wait a few minutes and read the stored gauge again",
+            "tr": "Birkaç dakika bekle ve depolanan basıncı tekrar oku"
+          },
+          {
+            "en": "Brush soapy water on fittings, one section at a time",
+            "tr": "Bağlantı parçalarına bölüm bölüm sabunlu su sür"
+          },
+          {
+            "en": "Re-cut the tube square and push it fully into the fitting",
+            "tr": "Hortumu düz kes ve bağlantıya tam it"
+          },
+          {
+            "en": "Repeat the pressure test to confirm the fix",
+            "tr": "Onarımı doğrulamak için basınç testini tekrarla"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "no-air",
+        "type": "scenario",
+        "prompt": {
+          "en": "At an event the robot is enabled, but the compressor is silent and both gauges read 0 psi. The PH shows up on CAN and the compressor is plugged into the PH's compressor output.",
+          "tr": "Bir etkinlikte robot enable edilmiş, ama kompresör ses çıkarmıyor ve iki manometre de 0 psi gösteriyor. PH CAN'de görünüyor ve kompresör PH'nin kompresör çıkışına takılı."
+        },
+        "explanation": {
+          "en": "With closed-loop control the compressor runs only while the pressure switch is closed. A broken switch wire looks like an open switch, which the PH reads as \"full\", so the compressor never starts. Fixing the connection restores normal control; bypassing the switch or the hub breaks R812 or the controller rules and removes the automatic stop.",
+          "tr": "Kapalı çevrim kontrolde kompresör yalnızca basınç anahtarı kapalıyken çalışır. Kopuk bir anahtar kablosu açık bir anahtar gibi görünür; PH bunu \"dolu\" diye okur ve kompresör hiç başlamaz. Bağlantıyı onarmak normal kontrolü geri getirir; anahtarı veya hub'ı devre dışı bırakmak R812'yi ya da kontrolcü kurallarını çiğner ve otomatik durmayı ortadan kaldırır."
+        },
+        "hint": {
+          "en": "What does the PH see when the switch circuit is open?",
+          "tr": "Anahtar devresi açıkken PH ne görür?"
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "What do you check?",
+              "tr": "Neyi kontrol edersin?"
+            },
+            "choices": [
+              {
+                "id": "switch",
+                "text": {
+                  "en": "The pressure switch wires at the switch and at the PH",
+                  "tr": "Basınç anahtarının kablolarını, anahtarda ve PH'de"
+                },
+                "next": "found"
+              },
+              {
+                "id": "direct",
+                "text": {
+                  "en": "Wire the compressor straight to a 30 A PDH channel to get air quickly",
+                  "tr": "Hızlıca hava almak için kompresörü doğrudan 30 A'lik bir PDH kanalına bağla"
+                },
+                "next": "end-direct"
+              },
+              {
+                "id": "regulator",
+                "text": {
+                  "en": "Turn the regulator up",
+                  "tr": "Regülatörü yükselt"
+                },
+                "next": "end-regulator"
+              }
+            ]
+          },
+          {
+            "id": "found",
+            "text": {
+              "en": "One switch wire has pulled out of its crimp. What do you do?",
+              "tr": "Anahtar kablolarından biri crimp'inden çıkmış. Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "recrimp",
+                "text": {
+                  "en": "Re-crimp the wire, plug it back into the PH's pressure switch input and test",
+                  "tr": "Kabloyu yeniden crimp'le, PH'nin basınç anahtarı girişine geri tak ve dene"
+                },
+                "next": "end-fixed"
+              },
+              {
+                "id": "jumper",
+                "text": {
+                  "en": "Put a jumper across the switch input so the compressor always runs",
+                  "tr": "Kompresör hep çalışsın diye anahtar girişine bir köprü tak"
+                },
+                "next": "end-jumper"
+              }
+            ]
+          },
+          {
+            "id": "end-fixed",
+            "outcome": "success",
+            "text": {
+              "en": "The switch circuit is closed again, the PH starts the compressor, and it stops at about 120 psi when the switch opens.",
+              "tr": "Anahtar devresi yeniden kapalı; PH kompresörü başlatıyor ve anahtar yaklaşık 120 psi'da açılınca duruyor."
+            }
+          },
+          {
+            "id": "end-jumper",
+            "outcome": "failure",
+            "text": {
+              "en": "With the switch bypassed, nothing stops the compressor at 120 psi; only the relief valve limits pressure. The switch is no longer wired as R812 requires, so the robot fails inspection.",
+              "tr": "Anahtar devre dışıyken kompresörü 120 psi'da hiçbir şey durdurmaz; basıncı yalnızca emniyet valfi sınırlar. Anahtar artık R812'nin istediği gibi bağlı değildir; robot denetimden geçemez."
+            }
+          },
+          {
+            "id": "end-direct",
+            "outcome": "failure",
+            "text": {
+              "en": "A compressor may only be driven by a relay module or a pneumatics controller (Table 8-2), and a PDH channel cannot switch it off. You also have not found the real fault.",
+              "tr": "Bir kompresör yalnızca bir röle modülü veya pnömatik kontrolcü tarafından sürülebilir (Tablo 8-2) ve bir PDH kanalı onu kapatamaz. Üstelik asıl arızayı da bulmadın."
+            }
+          },
+          {
+            "id": "end-regulator",
+            "outcome": "failure",
+            "text": {
+              "en": "The regulator only lowers pressure that already exists. With 0 psi stored there is nothing to regulate; the compressor still is not running.",
+              "tr": "Regülatör yalnızca var olan basıncı düşürür. Depoda 0 psi varken düzenlenecek bir şey yoktur; kompresör hâlâ çalışmıyor."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -13,6 +13,7 @@
     "frc-control-system",
     "sensors-and-wiring",
     "motor-controllers",
-    "power-management"
+    "power-management",
+    "pneumatics"
   ]
 }

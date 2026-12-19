@@ -1,0 +1,384 @@
+{
+  "slug": "pneumatics-overview",
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.8 Pneumatic System (R801–R814)",
+      "accessed": "2026-12-19",
+      "version": "2026 season (REBUILT), manual version TU22"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/controls-overviews/control-system-hardware.html",
+      "title": "Hardware Component Overview – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/pneumatics/solenoids.html",
+      "title": "Operating Pneumatic Cylinders – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/pneumatics/pressure.html",
+      "title": "Generating and Storing Pressure – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Many FRC robots use **compressed air** to move mechanisms. A pneumatic actuator is fast and strong and naturally has two end positions, which makes it a good fit for an intake that flips out and back, a grabber that opens and closes, or a brake or lock. A motor with an encoder is the better choice when you need many positions or continuous rotation. (This comparison is general engineering practice, not an FRC rule.)\n\nAir travels through a chain of parts:\n\n1. A [[concept:compressor|compressor]] on the robot fills the system.\n2. A [[concept:relief-valve|relief valve]] at the compressor output vents air if pressure gets too high.\n3. Storage tanks hold the high-pressure air. A [[concept:pressure-switch|pressure switch]] (or REV analog pressure sensor) tells the controller when they are full.\n4. A [[concept:pressure-regulator|pressure regulator]] lowers the pressure to the working pressure.\n5. A [[concept:solenoid-valve|solenoid valve]], switched electrically by a [[concept:pneumatic-hub|Pneumatic Hub]] or PCM, sends air to one side of a [[concept:pneumatic-cylinder|pneumatic cylinder]] or the other.\n6. The cylinder turns air pressure into a straight push or pull.",
+        "tr": "Birçok FRC robotu mekanizmaları **basınçlı havayla** hareket ettirir. Pnömatik bir eyleyici hızlı ve güçlüdür ve doğal olarak iki uç konuma sahiptir. Bu yüzden dışarı açılıp geri katlanan bir intake, açılıp kapanan bir tutucu ya da bir fren veya kilit için uygundur. Çok sayıda konum veya sürekli dönüş gerekiyorsa encoder'lı bir motor daha iyi seçimdir. (Bu karşılaştırma bir FRC kuralı değil, genel mühendislik uygulamasıdır.)\n\nHava bir parça zincirinden geçer:\n\n1. Robottaki bir [[concept:compressor|kompresör]] sistemi doldurur.\n2. Kompresör çıkışındaki [[concept:relief-valve|emniyet valfi]] basınç fazla yükselirse havayı dışarı atar.\n3. Depolama tankları yüksek basınçlı havayı tutar. Bir [[concept:pressure-switch|basınç anahtarı]] (veya REV analog basınç sensörü) tankların dolduğunu kontrolcüye bildirir.\n4. Bir [[concept:pressure-regulator|basınç regülatörü]] basıncı çalışma basıncına düşürür.\n5. Bir [[concept:pneumatic-hub|Pneumatic Hub]] veya PCM tarafından elektrikle anahtarlanan [[concept:solenoid-valve|solenoid valf]], havayı bir [[concept:pneumatic-cylinder|pnömatik silindirin]] bir tarafına ya da diğer tarafına yollar.\n6. Silindir hava basıncını düz bir itme veya çekmeye dönüştürür."
+      },
+      "image": {
+        "file": "pneumatics-overview-circuit.svg",
+        "alt": {
+          "en": "Schematic of an FRC pneumatic circuit from left to right: 1 compressor, 2 relief valve on a branch at the compressor output venting upward, 3 storage tank, 4 pressure switch with two wires, a stored-pressure gauge G and a vent plug V, all in a red zone marked at most 120 psi; then 5 the regulator; then a working-pressure gauge G, 6 a solenoid valve with an electric coil, and 7 a cylinder with two air lines, in a blue zone marked at most 60 psi. The regulator is the border between the stored and working pressure sides.",
+          "tr": "Bir FRC pnömatik devresinin soldan sağa şeması: 1 kompresör, 2 kompresör çıkışında yukarıya hava atan bir dal üzerindeki emniyet valfi, 3 depolama tankı, 4 iki kablolu basınç anahtarı, depolanan basınç manometresi G ve tahliye tapası V; hepsi en fazla 120 psi yazan kırmızı bölgede. Sonra 5 regülatör; ardından çalışma basıncı manometresi G, 6 elektrik bobinli solenoid valf ve 7 iki hava hattı olan silindir; bunlar en fazla 60 psi yazan mavi bölgede. Regülatör, depolanan basınç ile çalışma basıncı tarafları arasındaki sınırdır."
+        },
+        "caption": {
+          "en": "1 compressor, 2 relief valve, 3 tank, 4 pressure switch, G gauge, V vent plug, 5 regulator, 6 solenoid valve, 7 cylinder (2026 limits).",
+          "tr": "1 kompresör, 2 emniyet valfi, 3 tank, 4 basınç anahtarı, G manometre, V tahliye tapası, 5 regülatör, 6 solenoid valf, 7 silindir (2026 sınırları)."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "best-use",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which mechanism is the most natural fit for a pneumatic cylinder?",
+          "tr": "Hangi mekanizma pnömatik silindir için en doğal seçimdir?"
+        },
+        "explanation": {
+          "en": "A cylinder moves between two end positions quickly, so an intake that is either deployed or stowed fits it well. Holding many arm angles or spinning continuously needs a motor (and usually an encoder).",
+          "tr": "Silindir iki uç konum arasında hızlıca hareket eder; bu yüzden ya açık ya kapalı duran bir intake ona çok uygundur. Bir kolu birçok açıda tutmak veya sürekli dönmek bir motor (ve genellikle bir encoder) gerektirir."
+        },
+        "hint": {
+          "en": "Count how many positions each mechanism needs.",
+          "tr": "Her mekanizmanın kaç konuma ihtiyacı olduğunu say."
+        },
+        "options": [
+          {
+            "id": "intake",
+            "text": {
+              "en": "An intake that is either deployed or stowed",
+              "tr": "Ya açık ya katlanmış duran bir intake"
+            }
+          },
+          {
+            "id": "arm",
+            "text": {
+              "en": "An arm that must stop at five different angles",
+              "tr": "Beş farklı açıda durması gereken bir kol"
+            },
+            "feedback": {
+              "en": "A basic cylinder only has its two end positions. Several stop angles are a job for a motor with closed-loop control.",
+              "tr": "Basit bir silindirin yalnızca iki uç konumu vardır. Birden çok durma açısı, kapalı çevrim kontrollü bir motorun işidir."
+            }
+          },
+          {
+            "id": "flywheel",
+            "text": {
+              "en": "A shooter flywheel",
+              "tr": "Bir atıcı flywheel'i"
+            },
+            "feedback": {
+              "en": "A flywheel spins continuously; a cylinder moves in a straight line between two ends.",
+              "tr": "Flywheel sürekli döner; silindir ise iki uç arasında düz bir çizgide hareket eder."
+            }
+          },
+          {
+            "id": "drive",
+            "text": {
+              "en": "The drivetrain wheels",
+              "tr": "Sürüş sistemi tekerlekleri"
+            },
+            "feedback": {
+              "en": "Wheels need continuous rotation with variable speed, which is what motors provide.",
+              "tr": "Tekerlekler değişken hızda sürekli dönüş ister; bunu motorlar sağlar."
+            }
+          }
+        ],
+        "correct": [
+          "intake"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "component-jobs",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each pneumatic component with its job.",
+          "tr": "Her pnömatik bileşeni göreviyle eşleştir."
+        },
+        "explanation": {
+          "en": "The compressor makes compressed air; the relief valve vents it if pressure gets too high; the pressure switch reports when storage is full; the regulator lowers stored pressure to working pressure; the solenoid valve routes air on an electrical command; the cylinder turns air into straight-line motion.",
+          "tr": "Kompresör basınçlı hava üretir; emniyet valfi basınç fazla yükselirse havayı dışarı atar; basınç anahtarı deponun dolduğunu bildirir; regülatör depolanan basıncı çalışma basıncına düşürür; solenoid valf havayı elektrik komutuyla yönlendirir; silindir havayı doğrusal harekete çevirir."
+        },
+        "hint": {
+          "en": "Follow the air from where it is made to where it does work.",
+          "tr": "Havayı üretildiği yerden iş yaptığı yere kadar takip et."
+        },
+        "pairs": [
+          {
+            "id": "compressor",
+            "left": {
+              "en": "Compressor",
+              "tr": "Kompresör"
+            },
+            "right": {
+              "en": "Fills the system with compressed air",
+              "tr": "Sistemi basınçlı havayla doldurur"
+            }
+          },
+          {
+            "id": "relief",
+            "left": {
+              "en": "Relief valve",
+              "tr": "Emniyet valfi"
+            },
+            "right": {
+              "en": "Vents air if pressure rises too high",
+              "tr": "Basınç fazla yükselirse havayı dışarı atar"
+            }
+          },
+          {
+            "id": "switch",
+            "left": {
+              "en": "Pressure switch",
+              "tr": "Basınç anahtarı"
+            },
+            "right": {
+              "en": "Tells the controller when storage is full",
+              "tr": "Deponun dolduğunu kontrolcüye bildirir"
+            }
+          },
+          {
+            "id": "regulator",
+            "left": {
+              "en": "Regulator",
+              "tr": "Regülatör"
+            },
+            "right": {
+              "en": "Lowers stored pressure to working pressure",
+              "tr": "Depolanan basıncı çalışma basıncına düşürür"
+            }
+          },
+          {
+            "id": "solenoid",
+            "left": {
+              "en": "Solenoid valve",
+              "tr": "Solenoid valf"
+            },
+            "right": {
+              "en": "Routes air when it gets an electrical signal",
+              "tr": "Elektrik sinyali alınca havayı yönlendirir"
+            }
+          },
+          {
+            "id": "cylinder",
+            "left": {
+              "en": "Cylinder",
+              "tr": "Silindir"
+            },
+            "right": {
+              "en": "Turns air pressure into a straight push or pull",
+              "tr": "Hava basıncını düz bir itme veya çekmeye çevirir"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "The circuit has two pressure sides, separated by the primary regulator. These are the **2026 season** limits (Game Manual TU22, section 8.8); check the new manual every kickoff.\n\n- **Stored pressure** (compressor, tanks, up to the regulator): at most **120 psi** (R807). No stored air for the robot may be kept off the robot.\n- **Working pressure** (after the regulator, used to move things): at most **60 psi**, supplied through a single primary adjustable, relieving regulator (R808).\n- The relief valve must be checked or adjusted to release air at **125 psi** (R811), a little above the normal stored maximum, as a safety backup.\n\nR805 lists what every robot that uses pneumatics must have: 1 legal compressor, a relief valve, a Nason pressure switch and/or REV analog pressure sensor, at least 1 vent plug, a stored-pressure gauge and a working-pressure gauge, and 1 primary working-pressure regulator. R806 adds that all compressed air must come from the robot's own single onboard compressor.",
+        "tr": "Devrenin, birincil regülatörle ayrılan iki basınç tarafı vardır. Aşağıdakiler **2026 sezonu** sınırlarıdır (Oyun Kılavuzu TU22, bölüm 8.8); her kickoff'ta yeni kılavuza bak.\n\n- **Depolanan basınç** (kompresör, tanklar, regülatöre kadar): en fazla **120 psi** (R807). Robot için depolanan hava robotun dışında tutulamaz.\n- **Çalışma basıncı** (regülatörden sonra, bir şeyi hareket ettirmek için kullanılan): en fazla **60 psi**; tek bir birincil, ayarlanabilir, tahliyeli regülatörden sağlanır (R808).\n- Emniyet valfi, güvenlik yedeği olarak normal depolama sınırının biraz üstünde, **125 psi**'da hava bırakacak şekilde kontrol edilmeli veya ayarlanmalıdır (R811).\n\nR805, pnömatik kullanan her robotta bulunması gerekenleri sayar: 1 yasal kompresör, bir emniyet valfi, bir Nason basınç anahtarı ve/veya REV analog basınç sensörü, en az 1 tahliye tapası, bir depolanan basınç manometresi ile bir çalışma basıncı manometresi ve 1 birincil çalışma basıncı regülatörü. R806 ayrıca tüm basınçlı havanın robotun kendi tek kompresöründen gelmesini şart koşar."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "shop-air",
+        "type": "true-false",
+        "prompt": {
+          "en": "Under the 2026 rules, a team that uses only one small cylinder may leave the compressor off the robot and fill its tank from a shop compressor in the pits.",
+          "tr": "2026 kurallarına göre yalnızca tek bir küçük silindir kullanan bir takım, kompresörü robota koymayıp tankını pitteki atölye kompresöründen doldurabilir."
+        },
+        "explanation": {
+          "en": "False. R805 requires 1 legal compressor on any robot that uses pneumatic components, and R806 says compressed air on the robot must come from its 1 onboard compressor only. R807 also forbids keeping stored air for the robot off-board.",
+          "tr": "Yanlış. R805, pnömatik bileşen kullanan her robotta 1 yasal kompresör ister ve R806 robottaki basınçlı havanın yalnızca robotun kendi 1 kompresöründen gelmesini söyler. R807 de robot için depolanan havanın robot dışında tutulmasını yasaklar."
+        },
+        "hint": {
+          "en": "Where must every bit of air on the robot come from?",
+          "tr": "Robottaki havanın tamamı nereden gelmelidir?"
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pressure-numbers",
+        "type": "fill-blanks",
+        "prompt": {
+          "en": "Fill in the 2026 pressure numbers (in psi).",
+          "tr": "2026 basınç değerlerini (psi cinsinden) doldur."
+        },
+        "explanation": {
+          "en": "R807: stored pressure at most 120 psi. R808: working pressure at most 60 psi. R811: the relief valve releases at 125 psi, just above the stored limit, so it only opens if the normal control fails.",
+          "tr": "R807: depolanan basınç en fazla 120 psi. R808: çalışma basıncı en fazla 60 psi. R811: emniyet valfi depolama sınırının hemen üstünde, 125 psi'da açılır; böylece yalnızca normal kontrol başarısız olursa devreye girer."
+        },
+        "hint": {
+          "en": "The relief valve setting is a little higher than the stored-pressure limit.",
+          "tr": "Emniyet valfi ayarı, depolanan basınç sınırından biraz yüksektir."
+        },
+        "text": {
+          "en": "Stored air: at most {{stored}} psi. Working air after the regulator: at most {{working}} psi. Relief valve opens at {{relief}} psi.",
+          "tr": "Depolanan hava: en fazla {{stored}} psi. Regülatörden sonraki çalışma havası: en fazla {{working}} psi. Emniyet valfi {{relief}} psi'da açılır."
+        },
+        "blanks": {
+          "stored": [
+            "120"
+          ],
+          "working": [
+            "60"
+          ],
+          "relief": [
+            "125"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "required-parts",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your robot uses one double-acting cylinder. Which of these does R805 (2026) require in the pneumatic circuit? Select all that apply.",
+          "tr": "Robotun tek bir çift etkili silindir kullanıyor. R805'e (2026) göre bunlardan hangileri pnömatik devrede zorunludur? Uygun olanların hepsini seç."
+        },
+        "explanation": {
+          "en": "R805 requires a compressor, a relief valve, a pressure switch and/or REV analog sensor, at least one vent plug, stored and working gauges, and one primary regulator. Storage tanks and needle (flow control) valves are permitted by R804, but not required.",
+          "tr": "R805 bir kompresör, bir emniyet valfi, bir basınç anahtarı ve/veya REV analog sensörü, en az bir tahliye tapası, depolanan ve çalışma basıncı manometreleri ve bir birincil regülatör ister. Depolama tankları ve iğneli (akış kontrol) valfler R804'e göre serbesttir ama zorunlu değildir."
+        },
+        "hint": {
+          "en": "One option is common on robots but not on R805's list; another only tunes speed.",
+          "tr": "Seçeneklerden biri robotlarda yaygındır ama R805 listesinde yoktur; bir diğeri yalnızca hızı ayarlar."
+        },
+        "options": [
+          {
+            "id": "compressor",
+            "text": {
+              "en": "A compressor",
+              "tr": "Bir kompresör"
+            }
+          },
+          {
+            "id": "relief",
+            "text": {
+              "en": "A relief valve",
+              "tr": "Bir emniyet valfi"
+            }
+          },
+          {
+            "id": "vent",
+            "text": {
+              "en": "A pressure vent plug",
+              "tr": "Bir basınç tahliye tapası"
+            }
+          },
+          {
+            "id": "regulator",
+            "text": {
+              "en": "A primary working-pressure regulator",
+              "tr": "Bir birincil çalışma basıncı regülatörü"
+            }
+          },
+          {
+            "id": "tank",
+            "text": {
+              "en": "A storage tank",
+              "tr": "Bir depolama tankı"
+            },
+            "feedback": {
+              "en": "Tanks are allowed by R804 and very common, but R805 does not list them as required.",
+              "tr": "Tanklara R804 izin verir ve çok yaygındır, ama R805 onları zorunlu olarak saymaz."
+            }
+          },
+          {
+            "id": "needle",
+            "text": {
+              "en": "A needle (flow control) valve",
+              "tr": "İğneli (akış kontrol) valf"
+            },
+            "feedback": {
+              "en": "Needle valves are permitted (R804-E) to tune cylinder speed, but they are optional.",
+              "tr": "İğneli valflere silindir hızını ayarlamak için izin verilir (R804-E), ama isteğe bağlıdır."
+            }
+          }
+        ],
+        "correct": [
+          "compressor",
+          "relief",
+          "vent",
+          "regulator"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "plumbing-order",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the parts in the order the air flows through them, from where it is made to where it does work.",
+          "tr": "Parçaları havanın içlerinden geçtiği sıraya koy: üretildiği yerden iş yaptığı yere."
+        },
+        "explanation": {
+          "en": "Air starts at the compressor. R811 puts the relief valve directly at the compressor output. The high-pressure side (tanks, pressure switch, stored gauge, vent plug) comes before the primary regulator (R809, R812). After the regulator the air is at working pressure and goes through a solenoid valve to the cylinder.",
+          "tr": "Hava kompresörde başlar. R811 emniyet valfini doğrudan kompresör çıkışına koyar. Yüksek basınç tarafı (tanklar, basınç anahtarı, depolanan basınç manometresi, tahliye tapası) birincil regülatörden önce gelir (R809, R812). Regülatörden sonra hava çalışma basıncındadır ve bir solenoid valf üzerinden silindire gider."
+        },
+        "hint": {
+          "en": "Only certain parts may be on the high-pressure side of the regulator (R809).",
+          "tr": "Regülatörün yüksek basınç tarafında yalnızca belirli parçalar bulunabilir (R809)."
+        },
+        "items": [
+          {
+            "en": "Compressor",
+            "tr": "Kompresör"
+          },
+          {
+            "en": "Relief valve, attached at the compressor output",
+            "tr": "Kompresör çıkışına bağlı emniyet valfi"
+          },
+          {
+            "en": "Storage tanks with pressure switch, stored gauge and vent plug",
+            "tr": "Basınç anahtarı, depolanan basınç manometresi ve tahliye tapasıyla depolama tankları"
+          },
+          {
+            "en": "Primary regulator (set to 60 psi or less)",
+            "tr": "Birincil regülatör (60 psi veya altına ayarlı)"
+          },
+          {
+            "en": "Solenoid valve",
+            "tr": "Solenoid valf"
+          },
+          {
+            "en": "Cylinder",
+            "tr": "Silindir"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "relief-valve",
+  "track": "electronics",
+  "title": {
+    "en": "Pressure relief valve",
+    "tr": "Emniyet (tahliye) valfi"
+  },
+  "summary": {
+    "en": "A safety valve at the compressor output that vents air if pressure rises above 125 psi.",
+    "tr": "Kompresör çıkışında, basınç 125 psi'ı aşarsa havayı dışarı atan güvenlik valfi."
+  },
+  "detail": {
+    "en": "If the normal compressor control fails (for example a pressure switch that never opens), the relief valve opens and limits pressure. 2026 rules: it must be attached directly to the compressor, or by legal hard fittings to the compressor output port, and teams must check or adjust it to release at 125 psi (R811). A legal valve is preset or adjustable to 125 psi and can relieve at least 1.0 scfm (R804-B).",
+    "tr": "Normal kompresör kontrolü başarısız olursa (örneğin hiç açılmayan bir basınç anahtarı) emniyet valfi açılır ve basıncı sınırlar. 2026 kuralları: doğrudan kompresöre ya da yasal sert bağlantı parçalarıyla kompresörün çıkış portuna bağlanmalıdır ve takımlar onu 125 psi'da hava bırakacak şekilde kontrol etmeli veya ayarlamalıdır (R811). Yasal bir valf 125 psi'a önceden ayarlı veya ayarlanabilir olmalı ve en az 1,0 scfm tahliye edebilmelidir (R804-B)."
+  },
+  "usage": {
+    "en": "Check the setting when you build the system: the valve may not have been calibrated when it was supplied (R811). If it hisses during normal charging, look for the reason the compressor did not stop instead of turning it up.",
+    "tr": "Sistemi kurarken ayarını kontrol et: valf size verildiğinde kalibre edilmemiş olabilir (R811). Normal dolum sırasında tıslıyorsa ayarını yükseltmek yerine kompresörün neden durmadığını ara."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "The stored gauge climbs past 120 psi and the relief valve hisses at about 125 psi: the safety backup is working, but the pressure switch is not stopping the compressor.",
+        "tr": "Depolanan basınç 120 psi'ı geçiyor ve emniyet valfi yaklaşık 125 psi'da tıslıyor: güvenlik yedeği çalışıyor, ama basınç anahtarı kompresörü durdurmuyor."
+      }
+    }
+  ],
+  "related": [
+    "compressor",
+    "pressure-switch",
+    "pressure-regulator"
+  ],
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.8 Pneumatic System",
+      "accessed": "2026-12-19",
+      "version": "2026 season (REBUILT), manual version TU22"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "pneumatic-cylinder",
+  "track": "electronics",
+  "title": {
+    "en": "Pneumatic cylinder",
+    "tr": "Pnömatik silindir"
+  },
+  "summary": {
+    "en": "An actuator that turns air pressure into a straight push or pull between two end positions.",
+    "tr": "Hava basıncını iki uç konum arasında düz bir itme veya çekmeye çeviren eyleyici."
+  },
+  "detail": {
+    "en": "Air pushes on a piston inside a tube (general physics): force F = P · A, with piston area A = π · D² / 4 for bore D. On the rod side the rod's area is lost, so the pull is weaker: A = π · (D² − d²) / 4. A **single-acting** cylinder is pushed by air one way and returned by a spring or gravity; a **double-acting** cylinder is driven by air both ways. Cylinders are permitted by R804-I (2026) and may not be modified, except removing the mounting pin (R803).",
+    "tr": "Hava bir boru içindeki pistona basar (genel fizik): kuvvet F = P · A; iç çapı D için piston alanı A = π · D² / 4. Mil tarafında milin alanı kaybolur, bu yüzden çekme daha zayıftır: A = π · (D² − d²) / 4. **Tek etkili** silindir hava ile tek yöne itilir, yay veya yer çekimiyle geri döner; **çift etkili** silindir her iki yönde hava ile sürülür. Silindirlere R804-I (2026) izin verir ve montaj pimini çıkarmak dışında değiştirilemezler (R803)."
+  },
+  "usage": {
+    "en": "Good for two-position mechanisms: deploying intakes, grabbers, brakes and locks. Size the bore for the force you need at 60 psi or less, and leave margin for friction.",
+    "tr": "İki konumlu mekanizmalar için uygundur: intake açmak, tutucular, frenler ve kilitler. İç çapı 60 psi veya altında gereken kuvvete göre seç ve sürtünme için pay bırak."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A 1.5 in bore cylinder at 60 psi pushes about 60 × 1.767 ≈ 106 lbf (theoretical).",
+        "tr": "1,5 in iç çaplı bir silindir 60 psi'da yaklaşık 60 × 1,767 ≈ 106 lbf iter (teorik)."
+      }
+    }
+  ],
+  "related": [
+    "solenoid-valve",
+    "pressure-regulator"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/pneumatics/solenoids.html",
+      "title": "Operating Pneumatic Cylinders – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.8 Pneumatic System",
+      "accessed": "2026-12-19",
+      "version": "2026 season (REBUILT), manual version TU22"
+    }
+  ]
+}

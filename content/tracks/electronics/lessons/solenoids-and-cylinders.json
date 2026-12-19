@@ -1,0 +1,552 @@
+{
+  "slug": "solenoids-and-cylinders",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/pneumatics/solenoids.html",
+      "title": "Operating Pneumatic Cylinders – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/controls-overviews/control-system-hardware.html",
+      "title": "Hardware Component Overview – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-control/ph/overview",
+      "title": "Pneumatic Hub Overview – REV Robotics documentation",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.5 (Table 8-2), section 8.6 (Table 8-4) and section 8.8 Pneumatic System (R808, R809, R814)",
+      "accessed": "2026-12-19",
+      "version": "2026 season (REBUILT), manual version TU22"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A [[concept:solenoid-valve|solenoid valve]] is an air valve moved by an electromagnet coil. WPILib describes two kinds:\n\n- **Single solenoid**: one coil. It applies or vents pressure from one output port. When the coil is off, a spring returns the valve. In code: `Solenoid`, `set(true)` or `set(false)`.\n- **Double solenoid**: two coils that switch air between two output ports. In code: `DoubleSolenoid` with a forward and a reverse channel, set to `kForward`, `kReverse` or `kOff` (neither coil on).\n\nA [[concept:pneumatic-cylinder|pneumatic cylinder]] comes in two matching kinds (general pneumatics knowledge):\n\n- **Single-acting**: air pushes one way; a spring, gravity or another mechanism returns it. A single solenoid fits it.\n- **Double-acting**: air pushes it out through the cap-end port and pulls it back through the rod-end port. A double solenoid (or two single solenoids used as a pair) drives it.\n\nMost double-solenoid valves stay in their last position when both coils are off, while a single solenoid springs back when its coil turns off (general pneumatics; check your valve's datasheet). That matters when you decide what a mechanism should do when a signal stops.",
+        "tr": "[[concept:solenoid-valve|Solenoid valf]], bir elektromıknatıs bobiniyle hareket ettirilen bir hava valfidir. WPILib iki türü anlatır:\n\n- **Tekli solenoid**: tek bobin. Tek bir çıkış portuna basınç verir veya o porttaki basıncı boşaltır. Bobin kapanınca bir yay valfi geri döndürür. Kodda: `Solenoid`, `set(true)` veya `set(false)`.\n- **Çift solenoid**: havayı iki çıkış portu arasında değiştiren iki bobin. Kodda: ileri ve geri kanalı olan `DoubleSolenoid`; `kForward`, `kReverse` veya `kOff` (iki bobin de kapalı) değerine ayarlanır.\n\n[[concept:pneumatic-cylinder|Pnömatik silindirin]] de buna uygun iki türü vardır (genel pnömatik bilgisi):\n\n- **Tek etkili**: hava onu tek yöne iter; bir yay, yer çekimi veya başka bir mekanizma geri getirir. Tekli solenoid buna uyar.\n- **Çift etkili**: hava onu kapak tarafındaki porttan dışarı iter, mil tarafındaki porttan geri çeker. Bir çift solenoid (veya çift olarak kullanılan iki tekli solenoid) onu sürer.\n\nÇoğu çift solenoid valf iki bobin de kapalıyken son konumunda kalır; tekli solenoid ise bobini kapanınca yayla geri döner (genel pnömatik bilgisi; valfinin veri sayfasına bak). Bu, sinyal kesildiğinde mekanizmanın ne yapması gerektiğine karar verirken önemlidir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "valve-types",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each part with how it behaves.",
+          "tr": "Her parçayı nasıl davrandığıyla eşleştir."
+        },
+        "explanation": {
+          "en": "A single solenoid has one coil and springs back; a double solenoid has two coils and switches air between two ports; a single-acting cylinder is pushed by air one way and returned by a spring or gravity; a double-acting cylinder is pushed by air in both directions.",
+          "tr": "Tekli solenoidin tek bobini vardır ve yayla geri döner; çift solenoidin iki bobini vardır ve havayı iki port arasında değiştirir; tek etkili silindir hava ile tek yöne itilir ve yay veya yer çekimiyle geri döner; çift etkili silindir her iki yönde de hava ile itilir."
+        },
+        "hint": {
+          "en": "Count the coils on valves and the air ports on cylinders.",
+          "tr": "Valflerde bobinleri, silindirlerde hava portlarını say."
+        },
+        "pairs": [
+          {
+            "id": "single-valve",
+            "left": {
+              "en": "Single solenoid",
+              "tr": "Tekli solenoid"
+            },
+            "right": {
+              "en": "One coil; a spring returns the valve when it turns off",
+              "tr": "Tek bobin; kapanınca valfi bir yay geri döndürür"
+            }
+          },
+          {
+            "id": "double-valve",
+            "left": {
+              "en": "Double solenoid",
+              "tr": "Çift solenoid"
+            },
+            "right": {
+              "en": "Two coils; switches air between two output ports",
+              "tr": "İki bobin; havayı iki çıkış portu arasında değiştirir"
+            }
+          },
+          {
+            "id": "single-cyl",
+            "left": {
+              "en": "Single-acting cylinder",
+              "tr": "Tek etkili silindir"
+            },
+            "right": {
+              "en": "Air pushes one way; a spring or gravity returns it",
+              "tr": "Hava tek yöne iter; yay veya yer çekimi geri getirir"
+            }
+          },
+          {
+            "id": "double-cyl",
+            "left": {
+              "en": "Double-acting cylinder",
+              "tr": "Çift etkili silindir"
+            },
+            "right": {
+              "en": "Air pushes it out and pulls it back",
+              "tr": "Hava onu hem dışarı iter hem geri çeker"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Wiring a valve to the hub.** Each solenoid coil gets one channel of the [[concept:pneumatic-hub|Pneumatic Hub]] or PCM: Table 8-2 (2026) allows one solenoid valve per pneumatics-controller channel. So a single solenoid uses one channel and a double solenoid uses two (forward and reverse). The PH's 16 channels can drive 16 single solenoids, 8 double solenoids or a mix. Solenoid outputs are signal-level circuits, so the minimum wire size is 28 AWG (Table 8-4).\n\n**Plumbing.** The valve's supply comes from the working-pressure side, after the regulator. Its two outputs go to the two ports of a double-acting cylinder. R814 forbids combining the output air of several solenoid valves (for example teeing two valves into one cylinder port). Manifolds that do not combine outputs are fine.",
+        "tr": "**Valfi hub'a bağlamak.** Her solenoid bobini [[concept:pneumatic-hub|Pneumatic Hub]]'ın veya PCM'in bir kanalını alır: Tablo 8-2 (2026), pnömatik kontrolcü kanalı başına bir solenoid valfe izin verir. Yani tekli solenoid bir kanal, çift solenoid iki kanal (ileri ve geri) kullanır. PH'nin 16 kanalı 16 tekli solenoidi, 8 çift solenoidi veya bir karışımı sürebilir. Solenoid çıkışları sinyal seviyesindeki devrelerdir; bu yüzden en küçük kablo kesiti 28 AWG'dir (Tablo 8-4).\n\n**Tesisat.** Valfin besleme havası regülatörden sonraki çalışma basıncı tarafından gelir. İki çıkışı, çift etkili silindirin iki portuna gider. R814, birden fazla solenoid valfin çıkış havasını birleştirmeyi yasaklar (örneğin iki valfi T ile tek bir silindir portuna bağlamak). Çıkışları birleştirmeyen manifoldlar sorun değildir."
+      },
+      "code": "// WPILib 2026, REV Pneumatic Hub (default CAN ID)\nprivate final Solenoid m_claw = new Solenoid(PneumaticsModuleType.REVPH, 0);\nprivate final DoubleSolenoid m_intake =\n    new DoubleSolenoid(PneumaticsModuleType.REVPH, 1, 2); // forward, reverse\n\nm_claw.set(true);                                 // coil on\nm_intake.set(DoubleSolenoid.Value.kForward);      // forward channel on"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "channels-used",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "How many Pneumatic Hub channels does one double solenoid valve use?",
+          "tr": "Bir çift solenoid valf kaç Pneumatic Hub kanalı kullanır?"
+        },
+        "explanation": {
+          "en": "A double solenoid has two coils, and each coil needs its own channel (one valve coil per channel, Table 8-2). In WPILib you pass both: `new DoubleSolenoid(PneumaticsModuleType.REVPH, 1, 2)`.",
+          "tr": "Çift solenoidin iki bobini vardır ve her bobin kendi kanalını ister (kanal başına bir valf bobini, Tablo 8-2). WPILib'de ikisini de verirsin: `new DoubleSolenoid(PneumaticsModuleType.REVPH, 1, 2)`."
+        },
+        "hint": {
+          "en": "Look at how many channel numbers the `DoubleSolenoid` constructor takes.",
+          "tr": "`DoubleSolenoid` yapıcısının kaç kanal numarası aldığına bak."
+        },
+        "options": [
+          {
+            "id": "two",
+            "text": {
+              "en": "2",
+              "tr": "2"
+            }
+          },
+          {
+            "id": "one",
+            "text": {
+              "en": "1",
+              "tr": "1"
+            },
+            "feedback": {
+              "en": "One channel can only switch one coil. A double solenoid has a forward and a reverse coil.",
+              "tr": "Bir kanal yalnızca bir bobini anahtarlayabilir. Çift solenoidin ileri ve geri bobini vardır."
+            }
+          },
+          {
+            "id": "four",
+            "text": {
+              "en": "4",
+              "tr": "4"
+            },
+            "feedback": {
+              "en": "The valve has two output air ports and two coils, but only the coils use hub channels.",
+              "tr": "Valfin iki hava çıkış portu ve iki bobini vardır, ama hub kanalını yalnızca bobinler kullanır."
+            }
+          }
+        ],
+        "correct": [
+          "two"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "intake-code",
+        "type": "code-completion",
+        "prompt": {
+          "en": "Your robot uses a REV Pneumatic Hub. Complete the code so the intake extends when the forward coil is on.",
+          "tr": "Robotun bir REV Pneumatic Hub kullanıyor. İntake ileri bobin açıkken dışarı çıkacak şekilde kodu tamamla."
+        },
+        "explanation": {
+          "en": "`PneumaticsModuleType.REVPH` selects the Pneumatic Hub (`CTREPCM` is for the PCM). `DoubleSolenoid.Value.kForward` turns on the forward channel; `kOff` would turn both coils off and leave the intake where it is.",
+          "tr": "`PneumaticsModuleType.REVPH` Pneumatic Hub'ı seçer (`CTREPCM` PCM içindir). `DoubleSolenoid.Value.kForward` ileri kanalı açar; `kOff` iki bobini de kapatır ve intake'i olduğu yerde bırakır."
+        },
+        "hint": {
+          "en": "The module type names the vendor's device.",
+          "tr": "Modül tipi, üreticinin cihazını adlandırır."
+        },
+        "code": "private final DoubleSolenoid m_intake =\n    new DoubleSolenoid(PneumaticsModuleType.{{module}}, 1, 2);\n\npublic void extend() {\n  m_intake.set(DoubleSolenoid.Value.{{value}});\n}",
+        "bank": [
+          "REVPH",
+          "CTREPCM",
+          "kForward",
+          "kReverse",
+          "kOff"
+        ],
+        "blanks": {
+          "module": [
+            "REVPH"
+          ],
+          "value": [
+            "kForward"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "toggle-from-off",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A teammate's code calls `toggle()` on a `DoubleSolenoid` that was never `set()` after the robot started. What happens?",
+          "tr": "Bir takım arkadaşının kodu, robot başladıktan sonra hiç `set()` edilmemiş bir `DoubleSolenoid` üzerinde `toggle()` çağırıyor. Ne olur?"
+        },
+        "explanation": {
+          "en": "WPILib notes that a `DoubleSolenoid` starts in `kOff`, so you have to set it before it can be toggled. Toggling only swaps between forward and reverse; from off it leaves the valve as it is.",
+          "tr": "WPILib, bir `DoubleSolenoid`'in `kOff` ile başladığını, bu yüzden toggle edilmeden önce ayarlanması gerektiğini belirtir. Toggle yalnızca ileri ile geri arasında geçiş yapar; kapalı durumdayken valfi olduğu gibi bırakır."
+        },
+        "hint": {
+          "en": "What is the starting value of a `DoubleSolenoid`?",
+          "tr": "Bir `DoubleSolenoid`'in başlangıç değeri nedir?"
+        },
+        "code": "private final DoubleSolenoid m_intake =\n    new DoubleSolenoid(PneumaticsModuleType.REVPH, 1, 2);\n\n// called once when a button is pressed\nm_intake.toggle();",
+        "options": [
+          {
+            "id": "nothing",
+            "text": {
+              "en": "Nothing changes: the solenoid is still `kOff`, so `toggle()` has nothing to swap",
+              "tr": "Hiçbir şey değişmez: solenoid hâlâ `kOff`, bu yüzden `toggle()`'ın değiştireceği bir şey yok"
+            }
+          },
+          {
+            "id": "forward",
+            "text": {
+              "en": "The forward coil turns on",
+              "tr": "İleri bobin açılır"
+            },
+            "feedback": {
+              "en": "`toggle()` swaps forward and reverse. It does not pick a direction from `kOff`.",
+              "tr": "`toggle()` ileri ile geriyi değiştirir. `kOff` durumundan bir yön seçmez."
+            }
+          },
+          {
+            "id": "reverse",
+            "text": {
+              "en": "The reverse coil turns on",
+              "tr": "Geri bobin açılır"
+            },
+            "feedback": {
+              "en": "From `kOff` there is no direction to reverse. Set the solenoid once, for example in the subsystem constructor.",
+              "tr": "`kOff` durumunda tersine çevrilecek bir yön yoktur. Solenoidi bir kez ayarla, örneğin subsystem yapıcısında."
+            }
+          },
+          {
+            "id": "error",
+            "text": {
+              "en": "The code does not compile",
+              "tr": "Kod derlenmez"
+            },
+            "feedback": {
+              "en": "`toggle()` is a normal `DoubleSolenoid` method, so the code compiles; the issue is the starting state.",
+              "tr": "`toggle()` normal bir `DoubleSolenoid` metodudur; kod derlenir. Sorun başlangıç durumudur."
+            }
+          }
+        ],
+        "correct": [
+          "nothing"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "cylinder-plumbing",
+        "type": "wiring",
+        "prompt": {
+          "en": "Plumb a double-acting cylinder. On this valve, `kForward` sends air out of port A and `kReverse` out of port B. Connect the tubes so `kForward` extends the cylinder.",
+          "tr": "Çift etkili bir silindirin tesisatını yap. Bu valfte `kForward` havayı A portundan, `kReverse` B portundan çıkarır. Hortumları `kForward` silindiri dışarı itecek şekilde bağla."
+        },
+        "explanation": {
+          "en": "Tank → regulator → valve supply (P) keeps the valve on the working-pressure side (R808, R809). To extend, air must push on the full piston face, so port A goes to the cap-end port; port B goes to the rod-end port to retract.",
+          "tr": "Tank → regülatör → valf beslemesi (P) valfi çalışma basıncı tarafında tutar (R808, R809). Dışarı itmek için hava pistonun tam yüzeyine basmalıdır; bu yüzden A portu kapak tarafı portuna gider, B portu da geri çekmek için mil tarafı portuna gider."
+        },
+        "hint": {
+          "en": "The cap end is the end without the rod. Air there pushes the piston out.",
+          "tr": "Kapak tarafı milin olmadığı uçtur. Oradaki hava pistonu dışarı iter."
+        },
+        "board": {
+          "width": 720,
+          "height": 260,
+          "description": {
+            "en": "A storage tank, a regulator with in and out ports, a double solenoid valve with supply P and outputs A and B, and a cylinder with a cap-end port and a rod-end port, not yet connected.",
+            "tr": "Bir depolama tankı, giriş ve çıkış portlu bir regülatör, besleme portu P ile A ve B çıkışları olan bir çift solenoid valf ve kapak tarafı ile mil tarafı portları olan bir silindir; henüz bağlanmamış."
+          },
+          "elements": [
+            {
+              "kind": "text",
+              "x": 360,
+              "y": 245,
+              "text": {
+                "en": "≤ 120 psi → regulator → ≤ 60 psi",
+                "tr": "≤ 120 psi → regülatör → ≤ 60 psi"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "muted"
+            }
+          ]
+        },
+        "components": [
+          {
+            "id": "tank",
+            "label": {
+              "en": "Tank",
+              "tr": "Tank"
+            },
+            "x": 10,
+            "y": 80,
+            "width": 110,
+            "height": 90,
+            "tone": "metal",
+            "ports": [
+              {
+                "id": "out",
+                "label": {
+                  "en": "Out",
+                  "tr": "Çıkış"
+                },
+                "side": "right",
+                "offset": 0.8
+              }
+            ]
+          },
+          {
+            "id": "reg",
+            "label": {
+              "en": "Regulator",
+              "tr": "Regülatör"
+            },
+            "x": 170,
+            "y": 80,
+            "width": 120,
+            "height": 90,
+            "ports": [
+              {
+                "id": "in",
+                "label": {
+                  "en": "In",
+                  "tr": "Giriş"
+                },
+                "side": "left",
+                "offset": 0.8
+              },
+              {
+                "id": "out",
+                "label": {
+                  "en": "Out",
+                  "tr": "Çıkış"
+                },
+                "side": "right",
+                "offset": 0.8
+              }
+            ]
+          },
+          {
+            "id": "valve",
+            "label": {
+              "en": "Valve",
+              "tr": "Valf"
+            },
+            "x": 340,
+            "y": 60,
+            "width": 140,
+            "height": 130,
+            "ports": [
+              {
+                "id": "p",
+                "label": {
+                  "en": "P",
+                  "tr": "P"
+                },
+                "side": "left",
+                "offset": 0.8
+              },
+              {
+                "id": "a",
+                "label": {
+                  "en": "A",
+                  "tr": "A"
+                },
+                "side": "right",
+                "offset": 0.2
+              },
+              {
+                "id": "b",
+                "label": {
+                  "en": "B",
+                  "tr": "B"
+                },
+                "side": "right",
+                "offset": 0.8
+              }
+            ]
+          },
+          {
+            "id": "cyl",
+            "label": {
+              "en": "Cylinder",
+              "tr": "Silindir"
+            },
+            "x": 540,
+            "y": 60,
+            "width": 170,
+            "height": 130,
+            "ports": [
+              {
+                "id": "cap",
+                "label": {
+                  "en": "Cap end",
+                  "tr": "Kapak tarafı"
+                },
+                "side": "left",
+                "offset": 0.2
+              },
+              {
+                "id": "rod",
+                "label": {
+                  "en": "Rod end",
+                  "tr": "Mil tarafı"
+                },
+                "side": "left",
+                "offset": 0.8
+              }
+            ]
+          }
+        ],
+        "connections": [
+          [
+            "tank.out",
+            "reg.in"
+          ],
+          [
+            "reg.out",
+            "valve.p"
+          ],
+          [
+            "valve.a",
+            "cyl.cap"
+          ],
+          [
+            "valve.b",
+            "cyl.rod"
+          ]
+        ],
+        "wrongConnections": [
+          {
+            "between": [
+              "tank.out",
+              "valve.p"
+            ],
+            "feedback": {
+              "en": "That feeds the valve with stored pressure (up to 120 psi). R808 limits working pressure to 60 psi and R809 keeps solenoid valves off the high-pressure side.",
+              "tr": "Bu, valfi depolanan basınçla (120 psi'a kadar) besler. R808 çalışma basıncını 60 psi ile sınırlar ve R809 solenoid valfleri yüksek basınç tarafından uzak tutar."
+            }
+          },
+          {
+            "between": [
+              "valve.a",
+              "cyl.rod"
+            ],
+            "feedback": {
+              "en": "Air from A into the rod end pulls the piston in, so `kForward` would retract the cylinder.",
+              "tr": "A'dan mil tarafına giden hava pistonu içeri çeker; `kForward` silindiri geri çekmiş olur."
+            }
+          },
+          {
+            "between": [
+              "valve.b",
+              "cyl.cap"
+            ],
+            "feedback": {
+              "en": "B is the `kReverse` output. Air from B into the cap end would extend on `kReverse`.",
+              "tr": "B, `kReverse` çıkışıdır. B'den kapak tarafına giden hava silindiri `kReverse` ile dışarı iter."
+            }
+          },
+          {
+            "between": [
+              "reg.out",
+              "cyl.cap"
+            ],
+            "feedback": {
+              "en": "Without the valve in between nothing can switch the air, so the cylinder would stay extended.",
+              "tr": "Arada valf olmadan havayı hiçbir şey anahtarlayamaz; silindir hep dışarıda kalır."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "tee-outputs",
+        "type": "true-false",
+        "prompt": {
+          "en": "Under the 2026 rules, you may tee the outputs of two solenoid valves together into the cap end of one cylinder to fill it faster.",
+          "tr": "2026 kurallarına göre bir silindiri daha hızlı doldurmak için iki solenoid valfin çıkışlarını T ile birleştirip aynı silindirin kapak tarafına bağlayabilirsin."
+        },
+        "explanation": {
+          "en": "False. R814: the output air from multiple solenoid valves must not be combined. Manifolds and shuttle valves that do not combine output airflow are allowed.",
+          "tr": "Yanlış. R814: birden fazla solenoid valfin çıkış havası birleştirilmemelidir. Çıkış akışını birleştirmeyen manifoldlara ve mekik valflere izin verilir."
+        },
+        "hint": {
+          "en": "One rule in section 8.8 is about solenoid outputs.",
+          "tr": "Bölüm 8.8'deki bir kural solenoid çıkışlarıyla ilgilidir."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "free-channels",
+        "type": "numeric",
+        "prompt": {
+          "en": "Your Pneumatic Hub drives 3 double solenoids (intake, shooter hood, climber latch) and 4 single solenoids. How many of its 16 channels are still free?",
+          "tr": "Pneumatic Hub'ın 3 çift solenoid (intake, atıcı kapağı, tırmanma kilidi) ve 4 tekli solenoid sürüyor. 16 kanalından kaç tanesi hâlâ boş?"
+        },
+        "explanation": {
+          "en": "Each double solenoid uses 2 channels: 3 × 2 = 6. Each single uses 1: 4 × 1 = 4. Used: 6 + 4 = 10. Free: 16 − 10 = 6.",
+          "tr": "Her çift solenoid 2 kanal kullanır: 3 × 2 = 6. Her tekli 1 kanal: 4 × 1 = 4. Kullanılan: 6 + 4 = 10. Boş: 16 − 10 = 6."
+        },
+        "hint": {
+          "en": "Count coils, not valves.",
+          "tr": "Valfleri değil, bobinleri say."
+        },
+        "answer": 6,
+        "tolerance": 0,
+        "unit": {
+          "en": "channels",
+          "tr": "kanal"
+        },
+        "commonMistakes": [
+          {
+            "value": 9,
+            "feedback": {
+              "en": "You counted each double solenoid as one channel. It has two coils, so it uses two channels.",
+              "tr": "Her çift solenoidi tek kanal saydın. İki bobini vardır, yani iki kanal kullanır."
+            }
+          },
+          {
+            "value": 2,
+            "feedback": {
+              "en": "You counted the single solenoids as two channels too. A single solenoid has one coil and uses one channel.",
+              "tr": "Tekli solenoidleri de iki kanal saydın. Tekli solenoidin tek bobini vardır ve tek kanal kullanır."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

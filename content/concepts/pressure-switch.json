@@ -1,0 +1,47 @@
+{
+  "slug": "pressure-switch",
+  "track": "electronics",
+  "title": {
+    "en": "Pressure switch",
+    "tr": "Basınç anahtarı"
+  },
+  "summary": {
+    "en": "A switch on the stored-air side that tells the pneumatics controller when the tanks are full, so it can stop the compressor.",
+    "tr": "Depolama tarafında, tankların dolduğunu pnömatik kontrolcüye bildiren ve kompresörü durdurmasını sağlayan anahtar."
+  },
+  "detail": {
+    "en": "2026 rules (R805, R812): use the Nason SM-2B-115R/443 switch and/or the REV analog pressure sensor (REV-11-1107), connected to the high-pressure side before the regulator. The Nason switch's 2 wires go directly to the pressure switch input of the PCM/PH that controls the compressor (or to the roboRIO if a relay runs the compressor). The REV sensor goes to analog input 0 of a PH and may not be used with a PCM. In WPILib's default closed-loop mode the compressor runs while the switch is closed and stops when it opens at about 120 psi.",
+    "tr": "2026 kuralları (R805, R812): Nason SM-2B-115R/443 anahtarı ve/veya REV analog basınç sensörü (REV-11-1107) kullanılır ve regülatörden önce, yüksek basınç tarafına bağlanır. Nason anahtarının 2 kablosu doğrudan kompresörü kontrol eden PCM/PH'nin basınç anahtarı girişine gider (kompresörü bir röle çalıştırıyorsa roboRIO'ya). REV sensörü bir PH'nin analog 0 girişine bağlanır ve PCM ile kullanılamaz. WPILib'in varsayılan kapalı çevrim modunda kompresör anahtar kapalıyken çalışır, yaklaşık 120 psi'da anahtar açılınca durur."
+  },
+  "usage": {
+    "en": "If the compressor never runs, check the switch wiring: an open circuit reads as \"full\". If it never stops, check that the switch sees stored pressure and not working pressure.",
+    "tr": "Kompresör hiç çalışmıyorsa anahtarın kablolarını kontrol et: açık devre \"dolu\" olarak okunur. Hiç durmuyorsa anahtarın çalışma basıncını değil depolanan basıncı gördüğünü kontrol et."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A switch teed in after the regulator only sees 60 psi, never opens, and the compressor runs until the relief valve vents.",
+        "tr": "Regülatörden sonra T ile bağlanmış bir anahtar yalnızca 60 psi görür, hiç açılmaz ve kompresör emniyet valfi havayı atana kadar çalışır."
+      }
+    }
+  ],
+  "related": [
+    "compressor",
+    "pneumatic-hub",
+    "relief-valve"
+  ],
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.8 Pneumatic System",
+      "accessed": "2026-12-19",
+      "version": "2026 season (REBUILT), manual version TU22"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/pneumatics/pressure.html",
+      "title": "Generating and Storing Pressure – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    }
+  ]
+}

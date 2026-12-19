@@ -1,0 +1,54 @@
+{
+  "slug": "solenoid-valve",
+  "track": "electronics",
+  "title": {
+    "en": "Solenoid valve",
+    "tr": "Solenoid valf"
+  },
+  "summary": {
+    "en": "An air valve switched by an electric coil, so code can choose where the air goes.",
+    "tr": "Bir elektrik bobiniyle anahtarlanan hava valfi; kod havanın nereye gideceğini seçebilir."
+  },
+  "detail": {
+    "en": "A **single solenoid** has one coil and applies or vents pressure at one output; a spring returns it when the coil turns off. A **double solenoid** has two coils and switches air between two outputs; most stay in their last position when both coils are off (general pneumatics; check the datasheet). Each coil uses one channel of the PH/PCM (Table 8-2). 2026 rules: port size at most 1/8 in NPT/BSPP/BSPT or a 1/4 in OD push-to-connect (R804-C), and outputs of different valves must not be combined (R814).",
+    "tr": "**Tekli solenoidin** tek bobini vardır ve tek bir çıkışta basınç verir veya boşaltır; bobin kapanınca bir yay onu geri döndürür. **Çift solenoidin** iki bobini vardır ve havayı iki çıkış arasında değiştirir; çoğu iki bobin de kapalıyken son konumunda kalır (genel pnömatik bilgisi; veri sayfasına bak). Her bobin PH/PCM'in bir kanalını kullanır (Tablo 8-2). 2026 kuralları: port boyutu en fazla 1/8 in NPT/BSPP/BSPT ya da 1/4 in dış çaplı geçmeli bağlantı olmalı (R804-C) ve farklı valflerin çıkışları birleştirilmemelidir (R814)."
+  },
+  "usage": {
+    "en": "In WPILib use `Solenoid` (`set(true/false)`) or `DoubleSolenoid` (`kForward`, `kReverse`, `kOff`). A `DoubleSolenoid` starts in `kOff`, so set it once before calling `toggle()`. Feed valves from the working side, after the regulator.",
+    "tr": "WPILib'de `Solenoid` (`set(true/false)`) veya `DoubleSolenoid` (`kForward`, `kReverse`, `kOff`) kullan. `DoubleSolenoid` `kOff` ile başlar; `toggle()` çağırmadan önce onu bir kez ayarla. Valfleri regülatörden sonraki çalışma tarafından besle."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "An intake on a double solenoid: `kForward` sends air to the cap end and deploys it, `kReverse` stows it.",
+        "tr": "Çift solenoidli bir intake: `kForward` havayı kapak tarafına yollayıp onu açar, `kReverse` katlar."
+      },
+      "code": "intake.set(DoubleSolenoid.Value.kForward);"
+    }
+  ],
+  "related": [
+    "pneumatic-hub",
+    "pneumatic-cylinder",
+    "pressure-regulator"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/pneumatics/solenoids.html",
+      "title": "Operating Pneumatic Cylinders – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.8 Pneumatic System",
+      "accessed": "2026-12-19",
+      "version": "2026 season (REBUILT), manual version TU22"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.5 Table 8-2",
+      "accessed": "2026-12-19",
+      "version": "2026 season (REBUILT), manual version TU22"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "slug": "pneumatics",
+  "title": {
+    "en": "Pneumatics",
+    "tr": "Pnömatik"
+  },
+  "description": {
+    "en": "Compressed air on an FRC robot: the parts, the 2026 rules, cylinder force and finding leaks.",
+    "tr": "FRC robotunda basınçlı hava: parçalar, 2026 kuralları, silindir kuvveti ve kaçak bulma."
+  },
+  "requires": [
+    "frc-control-system"
+  ],
+  "stages": [
+    {
+      "slug": "pneumatic-components",
+      "title": {
+        "en": "Pneumatic Components",
+        "tr": "Pnömatik Bileşenler"
+      },
+      "lessons": [
+        {
+          "slug": "pneumatics-overview",
+          "title": {
+            "en": "Pneumatics Overview",
+            "tr": "Pnömatiğe Genel Bakış"
+          },
+          "description": {
+            "en": "Why teams use air, and the chain from compressor to cylinder.",
+            "tr": "Takımlar neden hava kullanır; kompresörden silindire uzanan zincir."
+          }
+        },
+        {
+          "slug": "compressor-and-storage",
+          "title": {
+            "en": "Compressor and Storage",
+            "tr": "Kompresör ve Depolama"
+          },
+          "description": {
+            "en": "Pneumatic Hub, pressure switch, relief valve and the 2026 pressure limits.",
+            "tr": "Pneumatic Hub, basınç anahtarı, emniyet valfi ve 2026 basınç sınırları."
+          }
+        },
+        {
+          "slug": "solenoids-and-cylinders",
+          "title": {
+            "en": "Solenoids and Cylinders",
+            "tr": "Solenoidler ve Silindirler"
+          },
+          "description": {
+            "en": "Single and double solenoids, cylinder types and hub channels.",
+            "tr": "Tekli ve çift solenoidler, silindir tipleri ve hub kanalları."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "pneumatic-practice",
+      "title": {
+        "en": "Pneumatics in Practice",
+        "tr": "Uygulamada Pnömatik"
+      },
+      "lessons": [
+        {
+          "slug": "cylinder-force",
+          "title": {
+            "en": "Cylinder Force",
+            "tr": "Silindir Kuvveti"
+          },
+          "description": {
+            "en": "Calculate push and pull force from pressure and area.",
+            "tr": "Basınç ve alandan itme ve çekme kuvvetini hesapla."
+          }
+        },
+        {
+          "slug": "pneumatics-inspection-and-debugging",
+          "title": {
+            "en": "Pneumatics Inspection and Debugging",
+            "tr": "Pnömatik Denetim ve Hata Ayıklama"
+          },
+          "description": {
+            "en": "Pass the 2026 pneumatics checks and find leaks and faults.",
+            "tr": "2026 pnömatik kontrollerinden geç; kaçakları ve arızaları bul."
+          }
+        }
+      ]
+    }
+  ]
+}

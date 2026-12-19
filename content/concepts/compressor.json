@@ -1,0 +1,52 @@
+{
+  "slug": "compressor",
+  "track": "electronics",
+  "title": {
+    "en": "Compressor",
+    "tr": "Kompresör"
+  },
+  "summary": {
+    "en": "The robot's onboard air pump; the only allowed source of compressed air on an FRC robot.",
+    "tr": "Robotun üzerindeki hava pompası; bir FRC robotunda izin verilen tek basınçlı hava kaynağı."
+  },
+  "detail": {
+    "en": "A small 12 V air pump fills the storage tanks. 2026 rules: a robot using pneumatics needs exactly 1 legal compressor (R805), all air on the robot must come from it (R806), and its specification must not exceed a nominal 1.1 cfm flow at 12 V DC. It is driven by a pneumatics controller (PH or PCM) or a relay module, never directly by a PD channel or a motor controller (Table 8-2).",
+    "tr": "Küçük bir 12 V hava pompası depolama tanklarını doldurur. 2026 kuralları: pnömatik kullanan bir robotta tam 1 yasal kompresör olmalıdır (R805), robottaki tüm hava ondan gelmelidir (R806) ve spesifikasyonu 12 V DC'de nominal 1,1 cfm debiyi aşmamalıdır. Bir pnömatik kontrolcü (PH veya PCM) ya da bir röle modülü tarafından sürülür; asla doğrudan bir PD kanalı veya motor sürücü tarafından değil (Tablo 8-2)."
+  },
+  "usage": {
+    "en": "Plug it into the PH/PCM compressor output. With WPILib's default closed-loop control, the hub runs it while the pressure switch is closed and stops it when the switch opens at about 120 psi. The relief valve is attached at its output port (R811).",
+    "tr": "PH/PCM'in kompresör çıkışına tak. WPILib'in varsayılan kapalı çevrim kontrolünde hub, basınç anahtarı kapalıyken onu çalıştırır ve anahtar yaklaşık 120 psi'da açılınca durdurur. Emniyet valfi onun çıkış portuna bağlanır (R811)."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A team swaps a failed compressor for a spare at an event: allowed, as long as the robot has only 1 designated compressor at a time (R806).",
+        "tr": "Bir takım etkinlikte bozulan kompresörü yedeğiyle değiştiriyor: robotta aynı anda yalnızca 1 belirlenmiş kompresör olduğu sürece serbesttir (R806)."
+      }
+    }
+  ],
+  "related": [
+    "pneumatic-hub",
+    "pressure-switch",
+    "relief-valve"
+  ],
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.8 Pneumatic System",
+      "accessed": "2026-12-19",
+      "version": "2026 season (REBUILT), manual version TU22"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/pneumatics/pressure.html",
+      "title": "Generating and Storing Pressure – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-control/ph/specs",
+      "title": "Pneumatic Hub Specifications – REV Robotics documentation",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

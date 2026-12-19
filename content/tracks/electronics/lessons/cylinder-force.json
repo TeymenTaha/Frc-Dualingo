@@ -1,0 +1,350 @@
+{
+  "slug": "cylinder-force",
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.8 Pneumatic System (R808)",
+      "accessed": "2026-12-19",
+      "version": "2026 season (REBUILT), manual version TU22"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/pneumatics/solenoids.html",
+      "title": "Operating Pneumatic Cylinders – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "How hard can a [[concept:pneumatic-cylinder|cylinder]] push? This is general physics, not an FRC rule: force is pressure times area.\n\n- **F = P · A**. With pressure in psi (pounds per square inch) and area in in², the force comes out in pounds-force (lbf).\n- The piston is a circle with the cylinder's **bore** D: **A = π · D² / 4**. Bore is a diameter, so halve it to get the radius (or use the D²/4 form).\n- **Retracting**, the rod (diameter d) covers part of the piston, so the air pushes on a ring: **A = π · (D² − d²) / 4**. The pull force is a bit smaller than the push force.\n- P is the **working pressure** after the [[concept:pressure-regulator|regulator]], which the 2026 rules cap at 60 psi (R808), not the stored pressure in the tanks.\n\nThese are theoretical forces. Real cylinders lose some force to seal friction, and pressure can sag while the cylinder moves, so leave margin (general engineering practice).",
+        "tr": "Bir [[concept:pneumatic-cylinder|silindir]] ne kadar güçlü itebilir? Bu bir FRC kuralı değil, genel fiziktir: kuvvet, basınç çarpı alandır.\n\n- **F = P · A**. Basınç psi (inç kare başına pound) ve alan in² cinsinden olunca kuvvet pound-kuvvet (lbf) olarak çıkar.\n- Piston, silindirin **iç çapı** (bore) D olan bir dairedir: **A = π · D² / 4**. Bore bir çaptır; yarıçap için ikiye böl (veya D²/4 biçimini kullan).\n- **Geri çekerken** mil (çapı d) pistonun bir kısmını kapatır; hava bir halkaya basar: **A = π · (D² − d²) / 4**. Çekme kuvveti itme kuvvetinden biraz küçüktür.\n- P, [[concept:pressure-regulator|regülatörden]] sonraki **çalışma basıncıdır**; 2026 kuralları bunu 60 psi ile sınırlar (R808). Tanklardaki depolanan basınç değildir.\n\nBunlar teorik kuvvetlerdir. Gerçek silindirler conta sürtünmesine kuvvet kaybeder ve silindir hareket ederken basınç düşebilir; bu yüzden pay bırak (genel mühendislik uygulaması)."
+      },
+      "image": {
+        "file": "cylinder-force-areas.svg",
+        "alt": {
+          "en": "Two cutaway cylinders. Left, extending: pressure P fills the cap end and pushes on the whole piston face of bore D, so A = π·D²/4 and the force F points outward. Right, retracting: pressure P fills the rod end around a rod of diameter d, so the air pushes on a ring, A = π·(D² − d²)/4, and the force points inward. Both use F = P·A, with psi times square inches giving pounds-force.",
+          "tr": "İki kesit silindir. Solda dışarı çıkarken: P basıncı kapak tarafını doldurur ve iç çapı D olan pistonun tüm yüzüne basar; A = π·D²/4 ve F kuvveti dışarı doğrudur. Sağda geri çekerken: P basıncı mil tarafını, çapı d olan milin çevresini doldurur; hava bir halkaya basar, A = π·(D² − d²)/4 ve kuvvet içeri doğrudur. İkisi de F = P·A kullanır; psi çarpı inç kare pound-kuvvet verir."
+        },
+        "caption": {
+          "en": "Extend uses the full piston area; retract loses the rod's area.",
+          "tr": "Dışarı çıkış pistonun tüm alanını kullanır; geri çekişte milin alanı kaybolur."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pull-weaker",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "At the same pressure, why does a double-acting cylinder pull (retract) with less force than it pushes (extends)?",
+          "tr": "Aynı basınçta çift etkili bir silindir neden ittiğinden (dışarı) daha az kuvvetle çeker (geri)?"
+        },
+        "explanation": {
+          "en": "On the rod side the rod takes up part of the piston face, so the air pushes on a smaller ring area. Same pressure × smaller area = smaller force.",
+          "tr": "Mil tarafında mil, piston yüzünün bir kısmını kaplar; hava daha küçük bir halka alana basar. Aynı basınç × daha küçük alan = daha küçük kuvvet."
+        },
+        "hint": {
+          "en": "Look at the piston from the rod side.",
+          "tr": "Pistona mil tarafından bak."
+        },
+        "options": [
+          {
+            "id": "rod-area",
+            "text": {
+              "en": "The rod covers part of the piston, so the air pushes on a smaller area",
+              "tr": "Mil pistonun bir kısmını kaplar; hava daha küçük bir alana basar"
+            }
+          },
+          {
+            "id": "regulator",
+            "text": {
+              "en": "The regulator lowers the pressure for the retract stroke",
+              "tr": "Regülatör geri çekme hareketi için basıncı düşürür"
+            },
+            "feedback": {
+              "en": "The regulator supplies both ports with the same working pressure; it does not know which way the cylinder moves.",
+              "tr": "Regülatör iki porta da aynı çalışma basıncını verir; silindirin hangi yöne gittiğini bilmez."
+            }
+          },
+          {
+            "id": "valve",
+            "text": {
+              "en": "The reverse coil of the valve is weaker",
+              "tr": "Valfin geri bobini daha zayıftır"
+            },
+            "feedback": {
+              "en": "The coil only moves the valve spool; the cylinder's force comes from air pressure on the piston.",
+              "tr": "Bobin yalnızca valf sürgüsünü hareket ettirir; silindirin kuvveti pistondaki hava basıncından gelir."
+            }
+          },
+          {
+            "id": "gravity",
+            "text": {
+              "en": "Gravity always works against retracting",
+              "tr": "Yer çekimi her zaman geri çekmeye karşı çalışır"
+            },
+            "feedback": {
+              "en": "That depends on how the cylinder is mounted. The difference exists even for a horizontal cylinder.",
+              "tr": "Bu, silindirin nasıl monte edildiğine bağlıdır. Fark yatay bir silindirde de vardır."
+            }
+          }
+        ],
+        "correct": [
+          "rod-area"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "double-bore",
+        "type": "true-false",
+        "prompt": {
+          "en": "If you double a cylinder's bore diameter at the same pressure, its push force doubles.",
+          "tr": "Aynı basınçta bir silindirin iç çapını iki katına çıkarırsan itme kuvveti iki katına çıkar."
+        },
+        "explanation": {
+          "en": "False. Area grows with the square of the diameter (A = π·D²/4), so doubling D gives 4× the area and 4× the force.",
+          "tr": "Yanlış. Alan çapın karesiyle büyür (A = π·D²/4); D'yi iki katına çıkarmak 4 kat alan ve 4 kat kuvvet verir."
+        },
+        "hint": {
+          "en": "Look at the exponent on D.",
+          "tr": "D'nin üssüne bak."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "piston-area",
+        "type": "numeric",
+        "prompt": {
+          "en": "A cylinder has a 1.5 in bore. What is the piston area, in in²? Round to two decimals.",
+          "tr": "Bir silindirin iç çapı 1,5 in. Piston alanı kaç in²'dir? İki ondalık basamağa yuvarla."
+        },
+        "explanation": {
+          "en": "A = π · D² / 4 = π · 1.5² / 4 = π · 2.25 / 4 ≈ 1.77 in².",
+          "tr": "A = π · D² / 4 = π · 1,5² / 4 = π · 2,25 / 4 ≈ 1,77 in²."
+        },
+        "hint": {
+          "en": "Bore is a diameter. Square it, multiply by π and divide by 4.",
+          "tr": "Bore bir çaptır. Karesini al, π ile çarp ve 4'e böl."
+        },
+        "answer": 1.77,
+        "tolerance": 0.01,
+        "unit": {
+          "en": "in²",
+          "tr": "in²"
+        },
+        "commonMistakes": [
+          {
+            "value": 7.07,
+            "feedback": {
+              "en": "You used 1.5 in as the radius (π · 1.5²). The bore is a diameter: use π · D² / 4.",
+              "tr": "1,5 in'i yarıçap olarak kullandın (π · 1,5²). Bore bir çaptır: π · D² / 4 kullan."
+            }
+          },
+          {
+            "value": 4.71,
+            "feedback": {
+              "en": "π · D is the circumference, not the area.",
+              "tr": "π · D çevredir, alan değil."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "extend-force",
+        "type": "numeric",
+        "prompt": {
+          "en": "The same 1.5 in bore cylinder runs at the 2026 maximum working pressure of 60 psi. What is its theoretical extend force, in lbf?",
+          "tr": "Aynı 1,5 in iç çaplı silindir 2026'nın en yüksek çalışma basıncı olan 60 psi ile çalışıyor. Teorik dışarı itme kuvveti kaç lbf'dir?"
+        },
+        "explanation": {
+          "en": "F = P · A = 60 psi × 1.767 in² ≈ 106 lbf. Real force is somewhat lower because of seal friction.",
+          "tr": "F = P · A = 60 psi × 1,767 in² ≈ 106 lbf. Gerçek kuvvet conta sürtünmesi yüzünden biraz daha düşüktür."
+        },
+        "hint": {
+          "en": "Multiply the working pressure by the piston area you just found.",
+          "tr": "Çalışma basıncını az önce bulduğun piston alanıyla çarp."
+        },
+        "answer": 106,
+        "tolerance": 1,
+        "unit": {
+          "en": "lbf",
+          "tr": "lbf"
+        },
+        "commonMistakes": [
+          {
+            "value": 424.1,
+            "feedback": {
+              "en": "That uses 1.5 in as the radius. Area is π · D² / 4 ≈ 1.767 in².",
+              "tr": "Bu 1,5 in'i yarıçap olarak kullanıyor. Alan π · D² / 4 ≈ 1,767 in²'dir."
+            }
+          },
+          {
+            "value": 212.1,
+            "feedback": {
+              "en": "That uses 120 psi. The cylinder sees working pressure after the regulator, at most 60 psi (R808).",
+              "tr": "Bu 120 psi kullanıyor. Silindir regülatörden sonraki çalışma basıncını görür; en fazla 60 psi (R808)."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "retract-force",
+        "type": "numeric",
+        "prompt": {
+          "en": "This cylinder has a 7/16 in (0.4375 in) rod. At 60 psi, what is its theoretical retract force, in lbf?",
+          "tr": "Bu silindirin mili 7/16 in (0,4375 in). 60 psi'da teorik geri çekme kuvveti kaç lbf'dir?"
+        },
+        "explanation": {
+          "en": "Ring area = π · (D² − d²) / 4 = π · (2.25 − 0.191) / 4 ≈ 1.617 in². F = 60 × 1.617 ≈ 97 lbf, about 9 lbf less than the push.",
+          "tr": "Halka alan = π · (D² − d²) / 4 = π · (2,25 − 0,191) / 4 ≈ 1,617 in². F = 60 × 1,617 ≈ 97 lbf; itmeden yaklaşık 9 lbf az."
+        },
+        "hint": {
+          "en": "Subtract the rod's area from the piston area first.",
+          "tr": "Önce milin alanını piston alanından çıkar."
+        },
+        "answer": 97,
+        "tolerance": 1,
+        "unit": {
+          "en": "lbf",
+          "tr": "lbf"
+        },
+        "commonMistakes": [
+          {
+            "value": 106,
+            "feedback": {
+              "en": "That is the extend force. On retract the rod covers part of the piston.",
+              "tr": "Bu dışarı itme kuvvetidir. Geri çekerken mil pistonun bir kısmını kaplar."
+            }
+          },
+          {
+            "value": 9.02,
+            "feedback": {
+              "en": "That is the force on the rod's area alone. You need the ring around the rod: piston area minus rod area.",
+              "tr": "Bu yalnızca milin alanına düşen kuvvettir. Milin çevresindeki halka gerekir: piston alanı eksi mil alanı."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "needed-pressure",
+        "type": "numeric",
+        "prompt": {
+          "en": "A latch needs 40 lbf of push. You have a cylinder with a 1-1/16 in (1.0625 in) bore. What working pressure do you need, in psi? Ignore friction.",
+          "tr": "Bir kilit 40 lbf itme istiyor. Elinde iç çapı 1-1/16 in (1,0625 in) olan bir silindir var. Kaç psi çalışma basıncı gerekir? Sürtünmeyi yok say."
+        },
+        "explanation": {
+          "en": "A = π · 1.0625² / 4 ≈ 0.887 in². P = F / A = 40 / 0.887 ≈ 45.1 psi, which is under the 60 psi limit (R808), so this cylinder works with some margin.",
+          "tr": "A = π · 1,0625² / 4 ≈ 0,887 in². P = F / A = 40 / 0,887 ≈ 45,1 psi; bu 60 psi sınırının (R808) altında, yani bu silindir biraz payla iş görür."
+        },
+        "hint": {
+          "en": "Rearrange F = P · A to solve for P.",
+          "tr": "P'yi bulmak için F = P · A'yı düzenle."
+        },
+        "answer": 45.1,
+        "tolerance": 0.5,
+        "unit": {
+          "en": "psi",
+          "tr": "psi"
+        },
+        "commonMistakes": [
+          {
+            "value": 35.5,
+            "feedback": {
+              "en": "You multiplied force by area. Pressure is force divided by area: P = F / A.",
+              "tr": "Kuvveti alanla çarptın. Basınç kuvvetin alana bölümüdür: P = F / A."
+            }
+          },
+          {
+            "value": 11.3,
+            "feedback": {
+              "en": "You used the bore as the radius, which makes the area 4× too big. Use π · D² / 4.",
+              "tr": "Bore'u yarıçap olarak kullandın; bu alanı 4 kat büyük yapar. π · D² / 4 kullan."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pick-bore",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "An intake deploy needs at least 120 lbf of theoretical push. Which choice is legal under the 2026 rules and the smallest that works?",
+          "tr": "Bir intake açma hareketi en az 120 lbf teorik itme istiyor. 2026 kurallarına göre yasal olan ve işe yarayan en küçük seçenek hangisi?"
+        },
+        "explanation": {
+          "en": "At the 60 psi working limit: 1.5 in bore ≈ 106 lbf (too little), 1.75 in ≈ 144 lbf (enough), 2.0 in ≈ 188 lbf (enough, but bigger and uses more air). Raising working pressure above 60 psi breaks R808.",
+          "tr": "60 psi çalışma sınırında: 1,5 in iç çap ≈ 106 lbf (az), 1,75 in ≈ 144 lbf (yeterli), 2,0 in ≈ 188 lbf (yeterli ama daha büyük ve daha çok hava harcar). Çalışma basıncını 60 psi'ın üstüne çıkarmak R808'i çiğner."
+        },
+        "hint": {
+          "en": "Compute F = 60 · π · D² / 4 for each bore.",
+          "tr": "Her iç çap için F = 60 · π · D² / 4 hesapla."
+        },
+        "options": [
+          {
+            "id": "b175",
+            "text": {
+              "en": "A 1.75 in bore cylinder at 60 psi",
+              "tr": "60 psi'da 1,75 in iç çaplı silindir"
+            }
+          },
+          {
+            "id": "b15",
+            "text": {
+              "en": "A 1.5 in bore cylinder at 60 psi",
+              "tr": "60 psi'da 1,5 in iç çaplı silindir"
+            },
+            "feedback": {
+              "en": "60 × π × 1.5² / 4 ≈ 106 lbf, below the 120 lbf needed.",
+              "tr": "60 × π × 1,5² / 4 ≈ 106 lbf; gereken 120 lbf'nin altında."
+            }
+          },
+          {
+            "id": "b15-80",
+            "text": {
+              "en": "A 1.5 in bore cylinder with the regulator set to 80 psi",
+              "tr": "Regülatörü 80 psi'a ayarlanmış 1,5 in iç çaplı silindir"
+            },
+            "feedback": {
+              "en": "It would give enough force, but working pressure above 60 psi breaks R808.",
+              "tr": "Yeterli kuvvet verirdi, ama 60 psi üzerindeki çalışma basıncı R808'i çiğner."
+            }
+          },
+          {
+            "id": "b20",
+            "text": {
+              "en": "A 2.0 in bore cylinder at 60 psi",
+              "tr": "60 psi'da 2,0 in iç çaplı silindir"
+            },
+            "feedback": {
+              "en": "It works (≈ 188 lbf), but it is not the smallest bore that does; it is heavier and uses more air per stroke.",
+              "tr": "Çalışır (≈ 188 lbf), ama yeterli olan en küçük çap değildir; daha ağırdır ve her harekette daha çok hava harcar."
+            }
+          }
+        ],
+        "correct": [
+          "b175"
+        ]
+      }
+    }
+  ]
+}

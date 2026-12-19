@@ -1,0 +1,66 @@
+{
+  "slug": "pneumatic-hub",
+  "track": "electronics",
+  "title": {
+    "en": "Pneumatic Hub (PH)",
+    "tr": "Pneumatic Hub (PH)"
+  },
+  "summary": {
+    "en": "REV's pneumatics controller: it runs the compressor and switches solenoid valves on commands from the roboRIO over CAN.",
+    "tr": "REV'in pnömatik kontrolcüsü: roboRIO'dan CAN üzerinden gelen komutlarla kompresörü çalıştırır ve solenoid valfleri anahtarlar."
+  },
+  "detail": {
+    "en": "The REV Pneumatic Hub (REV-11-1852) is one of the two pneumatics controllers allowed in 2026 (R504); the other is the CTRE Pneumatics Control Module (PCM). According to REV it has:\n\n- 16 solenoid channels (16 single or 8 double solenoids),\n- a user-selectable, regulated 12 V or 24 V solenoid output (set before power-on; mixing 12 V and 24 V valves is not supported),\n- 1 digital pressure switch input and 2 analog pressure sensor inputs,\n- a compressor output rated for 15 A continuous.\n\nIt must be controlled by the roboRIO over CAN (R715).",
+    "tr": "REV Pneumatic Hub (REV-11-1852), 2026'da izin verilen iki pnömatik kontrolcüden biridir (R504); diğeri CTRE Pneumatics Control Module'dür (PCM). REV'e göre şunlara sahiptir:\n\n- 16 solenoid kanalı (16 tekli veya 8 çift solenoid),\n- kullanıcı tarafından seçilen, regüle edilmiş 12 V veya 24 V solenoid çıkışı (güç vermeden önce ayarlanır; 12 V ve 24 V valfleri karıştırmak desteklenmez),\n- 1 dijital basınç anahtarı girişi ve 2 analog basınç sensörü girişi,\n- 15 A sürekli akım için derecelendirilmiş bir kompresör çıkışı.\n\nroboRIO tarafından CAN üzerinden kontrol edilmelidir (R715)."
+  },
+  "usage": {
+    "en": "Power it from its own PDH channel; with a compressor attached the breaker may be at most 20 A (2026 Table 8-3). In WPILib select it with `PneumaticsModuleType.REVPH`; its default CAN ID is 1. Only the PH supports analog pressure sensing and `getPressure()`.",
+    "tr": "Kendi PDH kanalından besle; kompresör bağlıyken sigorta en fazla 20 A olabilir (2026 Tablo 8-3). WPILib'de `PneumaticsModuleType.REVPH` ile seçilir; varsayılan CAN ID'si 1'dir. Analog basınç algılamayı ve `getPressure()`'ı yalnızca PH destekler."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A robot with an intake (double solenoid, channels 1 and 2) and a claw (single solenoid, channel 0) uses 3 of the PH's 16 channels.",
+        "tr": "İntake'i (çift solenoid, kanal 1 ve 2) ve tutucusu (tekli solenoid, kanal 0) olan bir robot PH'nin 16 kanalından 3'ünü kullanır."
+      },
+      "code": "Solenoid claw = new Solenoid(PneumaticsModuleType.REVPH, 0);\nDoubleSolenoid intake = new DoubleSolenoid(PneumaticsModuleType.REVPH, 1, 2);"
+    }
+  ],
+  "related": [
+    "can-bus",
+    "can-id",
+    "power-distribution-hub",
+    "compressor",
+    "solenoid-valve",
+    "pressure-switch"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.revrobotics.com/ion-control/ph/overview",
+      "title": "Pneumatic Hub Overview – REV Robotics documentation",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-control/ph/specs",
+      "title": "Pneumatic Hub Specifications – REV Robotics documentation",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-control/ph/gs",
+      "title": "Getting Started with the Pneumatic Hub – REV Robotics documentation",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/pneumatics/pressure.html",
+      "title": "Generating and Storing Pressure – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, R504, R715 and Table 8-3",
+      "accessed": "2026-12-19",
+      "version": "2026 season (REBUILT), manual version TU22"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "pressure-regulator",
+  "track": "electronics",
+  "title": {
+    "en": "Pressure regulator",
+    "tr": "Basınç regülatörü"
+  },
+  "summary": {
+    "en": "Lowers high stored pressure to the working pressure (at most 60 psi in 2026) that moves the cylinders.",
+    "tr": "Yüksek depolanan basıncı silindirleri hareket ettiren çalışma basıncına (2026'da en fazla 60 psi) düşürür."
+  },
+  "detail": {
+    "en": "The regulator divides the circuit into a high-pressure stored side (up to 120 psi, R807) and a working side. 2026 rules: working pressure must be no greater than 60 psi and come through a single primary adjustable, relieving regulator; more regulators may follow it (R808). Only the compressor, relief valve, pressure switch, vent plug, gauges, tanks, tubing, transducers, filters and fittings may be upstream of it (R809). A gauge must be easily visible on each side (R810).",
+    "tr": "Regülatör devreyi yüksek basınçlı depolama tarafı (120 psi'a kadar, R807) ve çalışma tarafı olarak ikiye ayırır. 2026 kuralları: çalışma basıncı 60 psi'dan büyük olmamalı ve tek bir birincil, ayarlanabilir, tahliyeli regülatör üzerinden gelmelidir; arkasından başka regülatörler gelebilir (R808). Onun yukarısında yalnızca kompresör, emniyet valfi, basınç anahtarı, tahliye tapası, manometreler, tanklar, hortum, transdüserler, filtreler ve bağlantı parçaları bulunabilir (R809). Her iki tarafta kolay görülen bir manometre olmalıdır (R810)."
+  },
+  "usage": {
+    "en": "Set it with the working gauge, at or below 60 psi. Solenoid valves go after it. A lower setting gives less cylinder force (F = P · A).",
+    "tr": "Çalışma manometresine bakarak 60 psi veya altına ayarla. Solenoid valfler ondan sonra gelir. Daha düşük ayar daha az silindir kuvveti verir (F = P · A)."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A gripper that crushes game pieces can get its own secondary regulator set to 30 psi, downstream of the 60 psi primary regulator (R808 allows extra regulators downstream).",
+        "tr": "Oyun parçalarını ezen bir tutucuya, 60 psi'lık birincil regülatörün arkasında 30 psi'a ayarlı kendi ikincil regülatörü verilebilir (R808 aşağı akışta ek regülatörlere izin verir)."
+      }
+    }
+  ],
+  "related": [
+    "relief-valve",
+    "solenoid-valve",
+    "pneumatic-cylinder"
+  ],
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.8 Pneumatic System",
+      "accessed": "2026-12-19",
+      "version": "2026 season (REBUILT), manual version TU22"
+    }
+  ]
+}

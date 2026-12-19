@@ -1,0 +1,880 @@
+{
+  "slug": "compressor-and-storage",
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8.5 (R504, Table 8-2), section 8.6 (Tables 8-3 and 8-4), R715 and section 8.8 Pneumatic System (R805–R813)",
+      "accessed": "2026-12-19",
+      "version": "2026 season (REBUILT), manual version TU22"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-control/ph/overview",
+      "title": "Pneumatic Hub Overview – REV Robotics documentation",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-control/ph/specs",
+      "title": "Pneumatic Hub Specifications – REV Robotics documentation",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-control/ph/gs",
+      "title": "Getting Started with the Pneumatic Hub – REV Robotics documentation",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/hardware-apis/pneumatics/pressure.html",
+      "title": "Generating and Storing Pressure – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/controls-overviews/control-system-hardware.html",
+      "title": "Hardware Component Overview – WPILib documentation",
+      "accessed": "2026-12-19",
+      "version": "WPILib docs, stable (2026)"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "The compressor and the solenoid valves are not powered by motor controllers. The 2026 rules (R504) allow two **pneumatics controllers**: the CTRE **Pneumatics Control Module (PCM)** and the REV [[concept:pneumatic-hub|Pneumatic Hub (PH)]]. Each one:\n\n- is commanded by the [[concept:roborio|roboRIO]] over the [[concept:can-bus|CAN bus]] (R715), so it needs its own [[concept:can-id|CAN ID]]. In WPILib the default is ID 1 for a PH and ID 0 for a PCM.\n- is powered from the [[concept:power-distribution-hub|PDH]] (or other PD). A PCM/PH that runs the compressor needs its own breaker of up to 20 A (Table 8-3) and at least 18 AWG wire (Table 8-4).\n- has an output for the compressor, a pressure switch input, and solenoid channels.\n\nREV's documentation lists for the PH: 16 solenoid channels (16 single or 8 double solenoids), a user-selectable, regulated 12 V or 24 V solenoid voltage (set it before applying power; mixing 12 V and 24 V valves is not supported), 1 digital pressure switch input and 2 analog pressure sensor inputs. Its compressor output is rated for 15 A continuous.",
+        "tr": "Kompresör ve solenoid valfler motor sürücülerle beslenmez. 2026 kuralları (R504) iki **pnömatik kontrolcüye** izin verir: CTRE **Pneumatics Control Module (PCM)** ve REV [[concept:pneumatic-hub|Pneumatic Hub (PH)]]. Her biri:\n\n- [[concept:roborio|roboRIO]] tarafından [[concept:can-bus|CAN bus]] üzerinden komut alır (R715); bu yüzden kendi [[concept:can-id|CAN ID]]'sine ihtiyaç duyar. WPILib'de varsayılan ID PH için 1, PCM için 0'dır.\n- [[concept:power-distribution-hub|PDH]]'den (veya başka bir PD'den) beslenir. Kompresörü çalıştıran bir PCM/PH, en fazla 20 A'lik kendine ait bir sigortaya (Tablo 8-3) ve en az 18 AWG kabloya (Tablo 8-4) ihtiyaç duyar.\n- kompresör için bir çıkışa, bir basınç anahtarı girişine ve solenoid kanallarına sahiptir.\n\nREV'in dokümanlarına göre PH'de 16 solenoid kanalı (16 tekli veya 8 çift solenoid), kullanıcı tarafından seçilen ve regüle edilen 12 V veya 24 V solenoid gerilimi (güç vermeden önce ayarla; 12 V ve 24 V valfleri karıştırmak desteklenmez), 1 dijital basınç anahtarı girişi ve 2 analog basınç sensörü girişi vardır. Kompresör çıkışı 15 A sürekli akım için derecelendirilmiştir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "switch-input",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your PH controls the compressor and you use the Nason pressure switch. Where do its two wires go under R812 (2026)?",
+          "tr": "Kompresörü PH kontrol ediyor ve Nason basınç anahtarı kullanıyorsun. R812'ye (2026) göre anahtarın iki kablosu nereye bağlanır?"
+        },
+        "explanation": {
+          "en": "R812-A: the Nason switch's 2 wires connect directly to the pressure switch input of the PCM/PH that controls the compressor. Analog input 0 of the PH is where the REV analog pressure sensor goes (R812-B).",
+          "tr": "R812-A: Nason anahtarının 2 kablosu, kompresörü kontrol eden PCM/PH'nin basınç anahtarı girişine doğrudan bağlanır. PH'nin analog 0 girişi REV analog basınç sensörü içindir (R812-B)."
+        },
+        "hint": {
+          "en": "The Nason switch is a simple on/off contact.",
+          "tr": "Nason anahtarı basit bir açık/kapalı kontaktır."
+        },
+        "options": [
+          {
+            "id": "digital",
+            "text": {
+              "en": "The PH's digital pressure switch input",
+              "tr": "PH'nin dijital basınç anahtarı girişi"
+            }
+          },
+          {
+            "id": "analog",
+            "text": {
+              "en": "Analog input 0 of the PH",
+              "tr": "PH'nin analog 0 girişi"
+            },
+            "feedback": {
+              "en": "Analog input 0 is for the REV analog pressure sensor (R812-B). The Nason switch is an on/off contact.",
+              "tr": "Analog 0 girişi REV analog basınç sensörü içindir (R812-B). Nason anahtarı açık/kapalı bir kontaktır."
+            }
+          },
+          {
+            "id": "channel",
+            "text": {
+              "en": "A free solenoid channel",
+              "tr": "Boş bir solenoid kanalı"
+            },
+            "feedback": {
+              "en": "Solenoid channels are outputs that drive valve coils; they cannot read a switch.",
+              "tr": "Solenoid kanalları valf bobinlerini süren çıkışlardır; bir anahtarı okuyamazlar."
+            }
+          },
+          {
+            "id": "rio-dio",
+            "text": {
+              "en": "A roboRIO digital input, while the PH still runs the compressor",
+              "tr": "PH kompresörü çalıştırmaya devam ederken bir roboRIO dijital girişi"
+            },
+            "feedback": {
+              "en": "The roboRIO option in R812 only applies when the compressor is run through a relay controlled by the roboRIO. With a PH controlling the compressor, the switch goes to the PH.",
+              "tr": "R812'deki roboRIO seçeneği yalnızca kompresör roboRIO'nun kontrol ettiği bir röleyle çalıştırılıyorsa geçerlidir. Kompresörü PH kontrol ediyorsa anahtar PH'ye bağlanır."
+            }
+          }
+        ],
+        "correct": [
+          "digital"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**How the compressor knows when to stop.** In WPILib, closed-loop compressor control is on by default. With the digital [[concept:pressure-switch|pressure switch]], the module turns the [[concept:compressor|compressor]] on while the switch is closed (pressure below its threshold) and off when the switch opens at about 120 psi. A `Compressor` object is only needed to turn the compressor off, choose another sensing mode or read its status.\n\nWith a REV analog pressure sensor on analog input 0, the PH can also run in analog mode with your own limits. Analog mode exists only on the PH; on a PCM, `getPressure()` returns 0.\n\n**Safety parts on the high-pressure side (2026):**\n\n- The [[concept:relief-valve|relief valve]] must be attached directly to the compressor, or by legal hard fittings to the compressor output port, and set to release at 125 psi (R811).\n- The pressure switch must sense stored pressure, so it goes before the regulator (R812).\n- Gauges must be easy to see, one before and one after the regulator (R810).\n- The vent plug must be visible, easy to reach, and able to release all stored pressure (R813).\n- Only the compressor, relief valve, pressure switch, vent plug, gauge, tanks, tubing, pressure transducers, filters and fittings may be upstream of the regulator (R809).",
+        "tr": "**Kompresör ne zaman duracağını nasıl bilir?** WPILib'de kapalı çevrim kompresör kontrolü varsayılan olarak açıktır. Dijital [[concept:pressure-switch|basınç anahtarıyla]] modül, anahtar kapalıyken (basınç eşiğin altında) [[concept:compressor|kompresörü]] çalıştırır, anahtar yaklaşık 120 psi'da açılınca durdurur. Bir `Compressor` nesnesi yalnızca kompresörü kapatmak, başka bir algılama modu seçmek veya durumunu okumak için gerekir.\n\nAnalog 0 girişine bağlı bir REV analog basınç sensörüyle PH, kendi sınırlarını verdiğin analog modda da çalışabilir. Analog mod yalnızca PH'de vardır; PCM'de `getPressure()` 0 döndürür.\n\n**Yüksek basınç tarafındaki güvenlik parçaları (2026):**\n\n- [[concept:relief-valve|Emniyet valfi]] doğrudan kompresöre ya da yasal sert bağlantı parçalarıyla kompresörün çıkış portuna bağlanmalı ve 125 psi'da hava bırakacak şekilde ayarlanmalıdır (R811).\n- Basınç anahtarı depolanan basıncı algılamalıdır; bu yüzden regülatörden önce gelir (R812).\n- Manometreler kolay görülmeli; biri regülatörden önce, biri sonra (R810).\n- Tahliye tapası görünür, kolay ulaşılır olmalı ve depolanan tüm basıncı boşaltabilmelidir (R813).\n- Regülatörün yukarı akış tarafında yalnızca kompresör, emniyet valfi, basınç anahtarı, tahliye tapası, manometre, tanklar, hortum, basınç transdüserleri, filtreler ve bağlantı parçaları bulunabilir (R809)."
+      },
+      "code": "// WPILib 2026, REV Pneumatic Hub with its default CAN ID (1)\nprivate final Compressor m_compressor = new Compressor(PneumaticsModuleType.REVPH);\n\n// Optional: analog mode with the REV sensor on analog input 0 (PH only)\nm_compressor.enableAnalog(70, 120);\n\ndouble storedPsi = m_compressor.getPressure(); // PH only; 0 on a PCM"
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "analog-on-pcm",
+        "type": "true-false",
+        "prompt": {
+          "en": "Under the 2026 rules, a team using a CTRE PCM can replace the Nason switch with the REV analog pressure sensor for compressor control.",
+          "tr": "2026 kurallarına göre CTRE PCM kullanan bir takım, kompresör kontrolü için Nason anahtarı yerine REV analog basınç sensörünü kullanabilir."
+        },
+        "explanation": {
+          "en": "False. R812-B says the REV Robotics analog pressure sensor may only be used with PH compressor control, connected to the PH's analog input 0. WPILib also notes that analog mode exists only on the PH.",
+          "tr": "Yanlış. R812-B, REV Robotics analog basınç sensörünün yalnızca PH kompresör kontrolüyle, PH'nin analog 0 girişine bağlı olarak kullanılabileceğini söyler. WPILib de analog modun yalnızca PH'de bulunduğunu belirtir."
+        },
+        "hint": {
+          "en": "Which controller has analog pressure inputs?",
+          "tr": "Hangi kontrolcünün analog basınç girişleri var?"
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "hub-hookup",
+        "type": "wiring",
+        "prompt": {
+          "en": "Wire up a REV Pneumatic Hub that runs the compressor and reads a Nason pressure switch. Connect power, CAN, the compressor and the switch. (On a real robot the PH sits in the CAN daisy chain; here only the link to the roboRIO is shown.)",
+          "tr": "Kompresörü çalıştıran ve bir Nason basınç anahtarını okuyan bir REV Pneumatic Hub'ı bağla. Gücü, CAN'i, kompresörü ve anahtarı bağla. (Gerçek bir robotta PH, CAN zincirinin içindedir; burada yalnızca roboRIO bağlantısı gösteriliyor.)"
+        },
+        "explanation": {
+          "en": "The PH is powered from its own PDH channel with a breaker of up to 20 A (Table 8-3, PCM/PH with compressor). It gets commands from the roboRIO over CAN (R715). The compressor plugs into the PH's compressor output, because a compressor may only be driven by a relay module or a pneumatics controller (Table 8-2). The Nason switch goes to the PH's digital pressure switch input (R812-A).",
+          "tr": "PH, en fazla 20 A'lik sigortası olan kendi PDH kanalından beslenir (Tablo 8-3, kompresörlü PCM/PH). Komutları roboRIO'dan CAN üzerinden alır (R715). Kompresör PH'nin kompresör çıkışına takılır, çünkü bir kompresör yalnızca bir röle modülü veya pnömatik kontrolcü tarafından sürülebilir (Tablo 8-2). Nason anahtarı PH'nin dijital basınç anahtarı girişine gider (R812-A)."
+        },
+        "hint": {
+          "en": "Every device except the PDH and roboRIO connects to the PH. Check the breaker size allowed for a PH that runs a compressor.",
+          "tr": "PDH ve roboRIO dışındaki her cihaz PH'ye bağlanır. Kompresör çalıştıran bir PH için izin verilen sigorta değerine bak."
+        },
+        "board": {
+          "width": 720,
+          "height": 320,
+          "description": {
+            "en": "A roboRIO, a PDH with a 20 A and a 40 A channel, a Pneumatic Hub with CAN, power, compressor, digital switch and analog 0 ports, a compressor and a Nason pressure switch, not yet wired.",
+            "tr": "Bir roboRIO, 20 A ve 40 A kanalı olan bir PDH, CAN, güç, kompresör, dijital anahtar ve analog 0 portları olan bir Pneumatic Hub, bir kompresör ve bir Nason basınç anahtarı; henüz bağlanmamış."
+          },
+          "elements": [
+            {
+              "kind": "text",
+              "x": 360,
+              "y": 305,
+              "text": {
+                "en": "yellow/green = CAN, red = 12 V power",
+                "tr": "sarı/yeşil = CAN, kırmızı = 12 V güç"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "muted"
+            }
+          ]
+        },
+        "components": [
+          {
+            "id": "rio",
+            "label": {
+              "en": "roboRIO",
+              "tr": "roboRIO"
+            },
+            "x": 20,
+            "y": 30,
+            "width": 140,
+            "height": 80,
+            "ports": [
+              {
+                "id": "can",
+                "label": {
+                  "en": "CAN",
+                  "tr": "CAN"
+                },
+                "side": "right",
+                "tone": "yellow"
+              }
+            ]
+          },
+          {
+            "id": "pdh",
+            "label": {
+              "en": "PDH",
+              "tr": "PDH"
+            },
+            "x": 20,
+            "y": 160,
+            "width": 140,
+            "height": 110,
+            "ports": [
+              {
+                "id": "ch20",
+                "label": {
+                  "en": "20 A",
+                  "tr": "20 A"
+                },
+                "side": "right",
+                "offset": 0.3,
+                "tone": "red"
+              },
+              {
+                "id": "ch40",
+                "label": {
+                  "en": "40 A",
+                  "tr": "40 A"
+                },
+                "side": "right",
+                "offset": 0.7,
+                "tone": "red"
+              }
+            ]
+          },
+          {
+            "id": "ph",
+            "label": {
+              "en": "Pneumatic Hub",
+              "tr": "Pneumatic Hub"
+            },
+            "x": 270,
+            "y": 40,
+            "width": 170,
+            "height": 230,
+            "ports": [
+              {
+                "id": "can",
+                "label": {
+                  "en": "CAN",
+                  "tr": "CAN"
+                },
+                "side": "left",
+                "offset": 0.2,
+                "tone": "yellow"
+              },
+              {
+                "id": "pwr",
+                "label": {
+                  "en": "Power in",
+                  "tr": "Güç girişi"
+                },
+                "side": "left",
+                "offset": 0.8,
+                "tone": "red"
+              },
+              {
+                "id": "comp",
+                "label": {
+                  "en": "Compressor",
+                  "tr": "Kompresör"
+                },
+                "side": "right",
+                "offset": 0.15,
+                "tone": "red"
+              },
+              {
+                "id": "dsw",
+                "label": {
+                  "en": "Digital switch",
+                  "tr": "Dijital anahtar"
+                },
+                "side": "right",
+                "offset": 0.7
+              },
+              {
+                "id": "a0",
+                "label": {
+                  "en": "Analog 0",
+                  "tr": "Analog 0"
+                },
+                "side": "right",
+                "offset": 0.9
+              }
+            ]
+          },
+          {
+            "id": "comp",
+            "label": {
+              "en": "Compressor",
+              "tr": "Kompresör"
+            },
+            "x": 550,
+            "y": 20,
+            "width": 150,
+            "height": 90,
+            "ports": [
+              {
+                "id": "lead",
+                "label": {
+                  "en": "Leads",
+                  "tr": "Kablolar"
+                },
+                "side": "left",
+                "offset": 0.8,
+                "tone": "red"
+              }
+            ]
+          },
+          {
+            "id": "sw",
+            "label": {
+              "en": "Nason switch",
+              "tr": "Nason anahtarı"
+            },
+            "x": 550,
+            "y": 170,
+            "width": 150,
+            "height": 90,
+            "ports": [
+              {
+                "id": "lead",
+                "label": {
+                  "en": "Leads",
+                  "tr": "Kablolar"
+                },
+                "side": "left",
+                "offset": 0.8
+              }
+            ]
+          }
+        ],
+        "connections": [
+          [
+            "rio.can",
+            "ph.can"
+          ],
+          [
+            "pdh.ch20",
+            "ph.pwr"
+          ],
+          [
+            "ph.comp",
+            "comp.lead"
+          ],
+          [
+            "ph.dsw",
+            "sw.lead"
+          ]
+        ],
+        "wrongConnections": [
+          {
+            "between": [
+              "ph.a0",
+              "sw.lead"
+            ],
+            "feedback": {
+              "en": "Analog input 0 is for the REV analog pressure sensor (R812-B). The Nason switch goes to the digital pressure switch input (R812-A).",
+              "tr": "Analog 0 girişi REV analog basınç sensörü içindir (R812-B). Nason anahtarı dijital basınç anahtarı girişine gider (R812-A)."
+            }
+          },
+          {
+            "between": [
+              "pdh.ch40",
+              "ph.pwr"
+            ],
+            "feedback": {
+              "en": "A PCM/PH that runs a compressor may be protected by a breaker of up to 20 A (2026 Table 8-3), not 40 A.",
+              "tr": "Kompresör çalıştıran bir PCM/PH en fazla 20 A'lik sigortayla korunabilir (2026 Tablo 8-3), 40 A ile değil."
+            }
+          },
+          {
+            "between": [
+              "pdh.ch40",
+              "comp.lead"
+            ],
+            "feedback": {
+              "en": "Powering the compressor straight from a PDH channel means nothing can switch it off when the tanks are full. Table 8-2 allows only a relay module or a pneumatics controller to drive a compressor.",
+              "tr": "Kompresörü doğrudan bir PDH kanalından beslemek, tanklar dolunca onu kapatacak hiçbir şey olmadığı anlamına gelir. Tablo 8-2 bir kompresörü yalnızca bir röle modülünün veya pnömatik kontrolcünün sürmesine izin verir."
+            }
+          },
+          {
+            "between": [
+              "pdh.ch20",
+              "comp.lead"
+            ],
+            "feedback": {
+              "en": "The compressor must be switched by the PH (or a relay), so it can stop when the pressure switch opens. A PDH channel is always on.",
+              "tr": "Kompresör, basınç anahtarı açılınca durabilmesi için PH (veya bir röle) tarafından anahtarlanmalıdır. Bir PDH kanalı her zaman açıktır."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "find-relief",
+        "type": "hotspot",
+        "prompt": {
+          "en": "This plumbing diagram hides the part names. Which numbered part is the relief valve?",
+          "tr": "Bu tesisat şemasında parça adları gizli. Numaralı parçalardan hangisi emniyet valfidir?"
+        },
+        "explanation": {
+          "en": "R811 (2026): the relief valve must be attached directly to the compressor, or by hard fittings to the compressor output port. Part 1 is the only one sitting right at the compressor output, so it protects everything downstream even if a tank fitting is closed off.",
+          "tr": "R811 (2026): emniyet valfi doğrudan kompresöre ya da sert bağlantı parçalarıyla kompresörün çıkış portuna bağlanmalıdır. Kompresör çıkışında duran tek parça 1 numaradır; böylece bir tank bağlantısı kapansa bile aşağı akıştaki her şeyi korur."
+        },
+        "hint": {
+          "en": "R811 says where the relief valve must be attached.",
+          "tr": "R811 emniyet valfinin nereye bağlanması gerektiğini söyler."
+        },
+        "diagram": {
+          "width": 760,
+          "height": 240,
+          "description": {
+            "en": "Pneumatic line from a compressor on the left to a cylinder on the right. Along it: numbered square 1 on a branch directly at the compressor output, a storage tank, numbered square 2 on a branch below the line after the tank, a gauge, numbered square 3 on another branch below the line, numbered square 4 in line between two gauges, and numbered square 5 in line just before the cylinder.",
+            "tr": "Soldaki kompresörden sağdaki silindire giden pnömatik hat. Hat boyunca: doğrudan kompresör çıkışındaki bir dalda 1 numaralı kare, bir depolama tankı, tanktan sonra hattın altındaki bir dalda 2 numaralı kare, bir manometre, hattın altındaki başka bir dalda 3 numaralı kare, iki manometre arasında hat üzerinde 4 numaralı kare ve silindirden hemen önce hat üzerinde 5 numaralı kare."
+          },
+          "elements": [
+            {
+              "kind": "line",
+              "x1": 95,
+              "y1": 140,
+              "x2": 600,
+              "y2": 140,
+              "width": 4
+            },
+            {
+              "kind": "circle",
+              "cx": 65,
+              "cy": 140,
+              "r": 30,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "path",
+              "d": "M 52 156 L 65 126 L 78 156 Z",
+              "tone": "default",
+              "fill": "solid"
+            },
+            {
+              "kind": "line",
+              "x1": 125,
+              "y1": 140,
+              "x2": 125,
+              "y2": 95,
+              "width": 3
+            },
+            {
+              "kind": "rect",
+              "x": 108,
+              "y": 62,
+              "width": 34,
+              "height": 34,
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 125,
+              "y": 85,
+              "text": {
+                "en": "1",
+                "tr": "1"
+              },
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 170,
+              "y": 117,
+              "width": 110,
+              "height": 46,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "line",
+              "x1": 320,
+              "y1": 140,
+              "x2": 320,
+              "y2": 182,
+              "width": 3
+            },
+            {
+              "kind": "rect",
+              "x": 303,
+              "y": 182,
+              "width": 34,
+              "height": 34,
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 320,
+              "y": 205,
+              "text": {
+                "en": "2",
+                "tr": "2"
+              },
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "line",
+              "x1": 380,
+              "y1": 140,
+              "x2": 380,
+              "y2": 100,
+              "width": 3
+            },
+            {
+              "kind": "circle",
+              "cx": 380,
+              "cy": 84,
+              "r": 17,
+              "fill": "outline"
+            },
+            {
+              "kind": "line",
+              "x1": 380,
+              "y1": 84,
+              "x2": 391,
+              "y2": 74,
+              "tone": "danger",
+              "width": 2
+            },
+            {
+              "kind": "line",
+              "x1": 435,
+              "y1": 140,
+              "x2": 435,
+              "y2": 182,
+              "width": 3
+            },
+            {
+              "kind": "rect",
+              "x": 418,
+              "y": 182,
+              "width": 34,
+              "height": 34,
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 435,
+              "y": 205,
+              "text": {
+                "en": "3",
+                "tr": "3"
+              },
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 483,
+              "y": 123,
+              "width": 34,
+              "height": 34,
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 500,
+              "y": 146,
+              "text": {
+                "en": "4",
+                "tr": "4"
+              },
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "line",
+              "x1": 550,
+              "y1": 140,
+              "x2": 550,
+              "y2": 100,
+              "width": 3
+            },
+            {
+              "kind": "circle",
+              "cx": 550,
+              "cy": 84,
+              "r": 17,
+              "fill": "outline"
+            },
+            {
+              "kind": "line",
+              "x1": 550,
+              "y1": 84,
+              "x2": 558,
+              "y2": 72,
+              "tone": "accent",
+              "width": 2
+            },
+            {
+              "kind": "rect",
+              "x": 600,
+              "y": 123,
+              "width": 34,
+              "height": 34,
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 617,
+              "y": 146,
+              "text": {
+                "en": "5",
+                "tr": "5"
+              },
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "line",
+              "x1": 634,
+              "y1": 140,
+              "x2": 660,
+              "y2": 140,
+              "width": 3
+            },
+            {
+              "kind": "rect",
+              "x": 660,
+              "y": 120,
+              "width": 70,
+              "height": 40,
+              "tone": "metal",
+              "fill": "outline"
+            },
+            {
+              "kind": "rect",
+              "x": 690,
+              "y": 135,
+              "width": 55,
+              "height": 10,
+              "tone": "metal",
+              "fill": "solid"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "p1",
+            "area": {
+              "kind": "rect",
+              "x": 103,
+              "y": 57,
+              "width": 44,
+              "height": 44
+            }
+          },
+          {
+            "id": "p2",
+            "area": {
+              "kind": "rect",
+              "x": 298,
+              "y": 177,
+              "width": 44,
+              "height": 44
+            },
+            "feedback": {
+              "en": "Part 2 is on the high-pressure side after the tank, where the pressure switch belongs (R812). The relief valve must be at the compressor output (R811).",
+              "tr": "2 numaralı parça tanktan sonra, yüksek basınç tarafında; basınç anahtarının yeri burasıdır (R812). Emniyet valfi kompresör çıkışında olmalıdır (R811)."
+            }
+          },
+          {
+            "id": "p3",
+            "area": {
+              "kind": "rect",
+              "x": 413,
+              "y": 177,
+              "width": 44,
+              "height": 44
+            },
+            "feedback": {
+              "en": "Part 3 is the vent plug position on the stored side. The relief valve must be attached at the compressor output (R811).",
+              "tr": "3 numaralı parça depolama tarafındaki tahliye tapası konumudur. Emniyet valfi kompresör çıkışına bağlanmalıdır (R811)."
+            }
+          },
+          {
+            "id": "p4",
+            "area": {
+              "kind": "rect",
+              "x": 478,
+              "y": 118,
+              "width": 44,
+              "height": 44
+            },
+            "feedback": {
+              "en": "Part 4 sits between the stored and working gauges: that is the regulator.",
+              "tr": "4 numaralı parça depolanan ve çalışma basıncı manometreleri arasında: bu regülatördür."
+            }
+          },
+          {
+            "id": "p5",
+            "area": {
+              "kind": "rect",
+              "x": 595,
+              "y": 118,
+              "width": 44,
+              "height": 44
+            },
+            "feedback": {
+              "en": "Part 5 feeds the cylinder: that is the solenoid valve.",
+              "tr": "5 numaralı parça silindiri besliyor: bu solenoid valftir."
+            }
+          }
+        ],
+        "correct": [
+          "p1"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "solenoid-budget",
+        "type": "numeric",
+        "prompt": {
+          "en": "Your PH is set to 12 V. REV lists its total continuous solenoid output as 1.5 A in 12 V mode (200 mA max per channel). Your valve coils each draw 0.125 A (example value from a datasheet). How many coils can be energized at the same time?",
+          "tr": "PH'n 12 V'a ayarlı. REV, 12 V modunda toplam sürekli solenoid çıkışını 1,5 A olarak veriyor (kanal başına en fazla 200 mA). Valf bobinlerinin her biri 0,125 A çekiyor (bir veri sayfasından örnek değer). Aynı anda kaç bobin enerjilendirilebilir?"
+        },
+        "explanation": {
+          "en": "Per channel 0.125 A is below the 0.2 A limit. The total limit decides: 1.5 A ÷ 0.125 A = 12 coils. The PH has 16 channels, but in 12 V mode the total current runs out first with these coils.",
+          "tr": "Kanal başına 0,125 A, 0,2 A sınırının altındadır. Belirleyici olan toplam sınırdır: 1,5 A ÷ 0,125 A = 12 bobin. PH'de 16 kanal vardır, ama bu bobinlerle 12 V modunda önce toplam akım biter."
+        },
+        "hint": {
+          "en": "Check the per-channel limit, then divide the total current by one coil's current.",
+          "tr": "Önce kanal başı sınırı kontrol et, sonra toplam akımı bir bobinin akımına böl."
+        },
+        "answer": 12,
+        "tolerance": 0,
+        "unit": {
+          "en": "coils",
+          "tr": "bobin"
+        },
+        "commonMistakes": [
+          {
+            "value": 16,
+            "feedback": {
+              "en": "16 is the number of channels. The total current in 12 V mode (1.5 A) runs out before all 16 of these coils are on.",
+              "tr": "16 kanal sayısıdır. 12 V modunda toplam akım (1,5 A), bu bobinlerin 16'sı da açılmadan biter."
+            }
+          },
+          {
+            "value": 25.6,
+            "feedback": {
+              "en": "3.2 A is the total for 24 V mode. This PH is set to 12 V, where the total is 1.5 A.",
+              "tr": "3,2 A 24 V modunun toplamıdır. Bu PH 12 V'a ayarlı; orada toplam 1,5 A'dir."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "never-stops",
+        "type": "scenario",
+        "prompt": {
+          "en": "In the pits your compressor runs without stopping. The stored gauge climbs to about 125 psi, then the relief valve hisses. The working gauge reads 60 psi. The Nason switch is wired to the PH.",
+          "tr": "Pitte kompresörün hiç durmadan çalışıyor. Depolanan basınç manometresi yaklaşık 125 psi'a çıkıyor, sonra emniyet valfi tıslıyor. Çalışma basıncı manometresi 60 psi gösteriyor. Nason anahtarı PH'ye bağlı."
+        },
+        "explanation": {
+          "en": "The compressor stops only when the pressure switch opens at about 120 psi. A switch plumbed after the regulator never sees more than 60 psi, so it stays closed and the compressor keeps running until the relief valve vents. R812 requires the switch on the high-pressure side.",
+          "tr": "Kompresör ancak basınç anahtarı yaklaşık 120 psi'da açılınca durur. Regülatörden sonra bağlanan bir anahtar 60 psi'dan fazlasını hiç görmez; bu yüzden kapalı kalır ve kompresör emniyet valfi havayı atana kadar çalışmaya devam eder. R812 anahtarın yüksek basınç tarafında olmasını ister."
+        },
+        "hint": {
+          "en": "What pressure does the switch actually see?",
+          "tr": "Anahtar gerçekte hangi basıncı görüyor?"
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "What do you do first?",
+              "tr": "İlk olarak ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "trace",
+                "text": {
+                  "en": "Follow the tubing to see where the pressure switch is plumbed",
+                  "tr": "Basınç anahtarının nereye bağlandığını görmek için hortumu takip et"
+                },
+                "next": "found"
+              },
+              {
+                "id": "relief",
+                "text": {
+                  "en": "Turn the relief valve up so it stops hissing",
+                  "tr": "Tıslamayı kesmesi için emniyet valfinin ayarını yükselt"
+                },
+                "next": "end-relief"
+              },
+              {
+                "id": "disable",
+                "text": {
+                  "en": "Add `m_compressor.disable()` to the code",
+                  "tr": "Koda `m_compressor.disable()` ekle"
+                },
+                "next": "end-disable"
+              }
+            ]
+          },
+          {
+            "id": "found",
+            "text": {
+              "en": "The switch is teed into the line after the regulator, next to the working gauge. What now?",
+              "tr": "Anahtar regülatörden sonraki hatta, çalışma basıncı manometresinin yanına T ile bağlanmış. Şimdi ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "move",
+                "text": {
+                  "en": "Move the switch to the high-pressure side, before the regulator",
+                  "tr": "Anahtarı regülatörden önceki yüksek basınç tarafına taşı"
+                },
+                "next": "end-move"
+              },
+              {
+                "id": "raise",
+                "text": {
+                  "en": "Turn the regulator up to 120 psi so the switch can open",
+                  "tr": "Anahtar açılabilsin diye regülatörü 120 psi'a çıkar"
+                },
+                "next": "end-raise"
+              }
+            ]
+          },
+          {
+            "id": "end-move",
+            "outcome": "success",
+            "text": {
+              "en": "The switch now sees stored pressure, opens at about 120 psi and the compressor stops. This also satisfies R812.",
+              "tr": "Anahtar artık depolanan basıncı görüyor, yaklaşık 120 psi'da açılıyor ve kompresör duruyor. Bu R812'yi de karşılıyor."
+            }
+          },
+          {
+            "id": "end-raise",
+            "outcome": "failure",
+            "text": {
+              "en": "Working pressure above 60 psi breaks R808, and the switch is still on the wrong side for R812. Your robot fails inspection.",
+              "tr": "60 psi üzerindeki çalışma basıncı R808'i çiğner ve anahtar R812'ye göre hâlâ yanlış taraftadır. Robotun denetimden geçemez."
+            }
+          },
+          {
+            "id": "end-relief",
+            "outcome": "failure",
+            "text": {
+              "en": "R811 requires the relief valve to release at 125 psi. Raising it removes your last safety backup and the compressor still never stops.",
+              "tr": "R811 emniyet valfinin 125 psi'da hava bırakmasını ister. Ayarı yükseltmek son güvenlik yedeğini ortadan kaldırır ve kompresör yine de hiç durmaz."
+            }
+          },
+          {
+            "id": "end-disable",
+            "outcome": "failure",
+            "text": {
+              "en": "`disable()` turns closed-loop control off, so the compressor never runs and your tanks stay empty. The real fault, the switch position, is still there.",
+              "tr": "`disable()` kapalı çevrim kontrolü kapatır; kompresör hiç çalışmaz ve tankların boş kalır. Asıl arıza, yani anahtarın konumu, hâlâ yerinde."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
