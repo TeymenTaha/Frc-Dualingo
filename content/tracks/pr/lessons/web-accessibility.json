@@ -1,0 +1,740 @@
+{
+  "slug": "web-accessibility",
+  "sources": [
+    {
+      "url": "https://www.w3.org/WAI/tips/writing/",
+      "title": "Writing for Web Accessibility – Tips for Getting Started (W3C WAI)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.w3.org/WAI/tips/designing/",
+      "title": "Designing for Web Accessibility – Tips for Getting Started (W3C WAI)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.w3.org/WAI/tutorials/images/functional/",
+      "title": "Images Tutorial: Functional Images (W3C WAI)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "title": "Understanding Success Criterion 1.4.3: Contrast (Minimum) (W3C WAI)",
+      "version": "WCAG 2.2",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "title": "Web Content Accessibility Guidelines (WCAG) 2.2 – definition of contrast ratio and relative luminance",
+      "version": "W3C Recommendation 12 December 2024",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.w3.org/WAI/media/av/captions/",
+      "title": "Captions/Subtitles (W3C WAI)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/about/policy/FIRST-YPP-ProgramGuide.pdf",
+      "title": "FIRST Youth Protection Program Guide (Team Requirements, Event guidance, Appendix D)",
+      "version": "Last updated August 2026",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "**A site everyone can use**\n\n**[[concept:web-accessibility|Web accessibility]]** means people with disabilities can perceive, understand and use your site: someone using a screen reader, someone who cannot hear a video, someone with low vision or colour blindness, someone navigating by keyboard. The W3C Web Accessibility Initiative (WAI) publishes the Web Content Accessibility Guidelines (WCAG; version 2.2 became a W3C Recommendation in December 2024) and short tips for writers and designers.\n\nNone of this is a FIRST rule; it is general web practice. But your audience includes families, sponsors, judges and children of every ability, and FIRST's Core Values include Inclusion. An inaccessible site quietly shuts some of them out.\n\nThe first check is images. You already know **[[concept:alt-text|alt text]]** for photos. On a website, many images are also links. WAI's tutorial on functional images says the text alternative of a linked image should convey the action or destination, not what the picture looks like: a linked logo of W3C gets the alt text \"W3C home\", not \"logo\".",
+        "tr": "**Herkesin kullanabildiği bir site**\n\n**[[concept:web-accessibility|Web erişilebilirliği]]**, engelli kişilerin siteni algılayabilmesi, anlayabilmesi ve kullanabilmesi demektir: ekran okuyucu kullanan biri, videoyu duyamayan biri, az gören ya da renk körlüğü olan biri, siteyi yalnızca klavyeyle gezen biri. W3C Web Erişilebilirlik Girişimi (WAI), Web İçeriği Erişilebilirlik Yönergeleri'ni (WCAG; 2.2 sürümü Aralık 2024'te W3C Önerisi oldu) ve yazarlar ile tasarımcılar için kısa ipuçlarını yayımlar.\n\nBunların hiçbiri FIRST kuralı değil, genel web pratiğidir. Ama kitlen her yetenekten aileleri, sponsorları, hakemleri ve çocukları kapsar; FIRST'ün temel değerleri arasında da Kapsayıcılık (Inclusion) vardır. Erişilebilir olmayan bir site bu kişilerin bir kısmını sessizce dışarıda bırakır.\n\nİlk kontrol görsellerdir. Fotoğraflar için **[[concept:alt-text|alt text]]**'i zaten biliyorsun. Bir web sitesinde birçok görsel aynı zamanda bağlantıdır. WAI'nin işlevsel görseller öğreticisi, bağlantı olan bir görselin metin alternatifinin resmin nasıl göründüğünü değil, eylemi veya gideceği yeri aktarması gerektiğini söyler: W3C'nin bağlantılı logosunun alt text'i \"logo\" değil, \"W3C home\" olur."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "linked-logo",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "On your Sponsors page, each sponsor's logo is a link to that sponsor's website and there is no other link text. Which alt text should the Acme Machining logo have?",
+          "tr": "Sponsorlar sayfanda her sponsorun logosu o sponsorun web sitesine giden bir bağlantı ve başka bir bağlantı metni yok. Acme Makina logosunun alt text'i ne olmalı?"
+        },
+        "explanation": {
+          "en": "A linked image is a functional image: WAI says its alternative should convey where the link goes or what it does. \"Acme Machining website\" tells a screen reader user exactly where the link leads; a description of the logo's shapes, the file name or the word \"logo\" does not.",
+          "tr": "Bağlantı olan bir görsel işlevsel bir görseldir: WAI, alternatif metninin bağlantının nereye gittiğini veya ne yaptığını aktarması gerektiğini söyler. \"Acme Makina web sitesi\", ekran okuyucu kullanan birine bağlantının tam olarak nereye gittiğini söyler; logonun şekillerini anlatmak, dosya adı ya da yalnızca \"logo\" kelimesi bunu yapmaz."
+        },
+        "hint": {
+          "en": "What does a screen reader user need to know before activating the link?",
+          "tr": "Ekran okuyucu kullanan biri bağlantıyı açmadan önce neyi bilmeli?"
+        },
+        "options": [
+          {
+            "id": "destination",
+            "text": {
+              "en": "\"Acme Machining website\"",
+              "tr": "\"Acme Makina web sitesi\""
+            }
+          },
+          {
+            "id": "appearance",
+            "text": {
+              "en": "\"Blue gear with white letters on a grey square\"",
+              "tr": "\"Gri kare üzerinde beyaz harfli mavi dişli\""
+            },
+            "feedback": {
+              "en": "This describes how the logo looks. For a linked image, WAI says to convey the action or destination instead.",
+              "tr": "Bu, logonun nasıl göründüğünü anlatıyor. Bağlantılı bir görsel için WAI, bunun yerine eylemi veya gideceği yeri aktarmayı söyler."
+            }
+          },
+          {
+            "id": "filename",
+            "text": {
+              "en": "\"acme_logo_final2.png\"",
+              "tr": "\"acme_logo_final2.png\""
+            },
+            "feedback": {
+              "en": "A file name tells the listener nothing about the link. WAI warns that screen readers may fall back to announcing file names or URLs when alternatives are missing.",
+              "tr": "Dosya adı dinleyiciye bağlantı hakkında hiçbir şey söylemez. WAI, alternatif metin olmadığında ekran okuyucuların dosya adını veya URL'yi okuyabileceği konusunda uyarır."
+            }
+          },
+          {
+            "id": "empty",
+            "text": {
+              "en": "Empty alt text, because logos are decorative",
+              "tr": "Boş alt text, çünkü logolar süs amaçlıdır"
+            },
+            "feedback": {
+              "en": "An empty alternative is only right when the image adds nothing, for example when visible link text already says the same. Here the logo is the only content of the link.",
+              "tr": "Boş alternatif metin yalnızca görsel hiçbir şey eklemiyorsa doğrudur; örneğin görünür bağlantı metni zaten aynı şeyi söylüyorsa. Burada logo, bağlantının tek içeriği."
+            }
+          }
+        ],
+        "correct": [
+          "destination"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Contrast and colour**\n\n**[[concept:color-contrast|Colour contrast]]** is the difference in brightness between text and its background. WCAG 2.2 success criterion 1.4.3 asks for a contrast ratio of at least **4.5:1** for normal text and **3:1** for large text (at least 18 point, or 14 point bold; roughly 24 px or 18.5 px bold). Text that is part of a logo or brand name has no contrast requirement.\n\nWCAG defines the ratio as (L1 + 0.05) / (L2 + 0.05), where L1 is the relative luminance of the lighter colour and L2 of the darker one. Relative luminance runs from 0 for the darkest black to 1 for the lightest white, so ratios run from 1:1 to 21:1. In practice you use a contrast checker tool, but knowing the formula shows why a \"bright\" brand colour can still fail behind white text.\n\nWAI's design tips add: do not use colour alone to convey information. \"Fields in red are required\" fails for people who cannot tell red apart; add a word or a symbol too.",
+        "tr": "**Kontrast ve renk**\n\n**[[concept:color-contrast|Renk kontrastı]]**, metinle arka planı arasındaki parlaklık farkıdır. WCAG 2.2'nin 1.4.3 başarı ölçütü normal metin için en az **4.5:1**, büyük metin için (en az 18 punto ya da 14 punto kalın; yaklaşık 24 px veya kalın 18,5 px) en az **3:1** kontrast oranı ister. Bir logonun veya marka adının parçası olan metin için kontrast şartı yoktur.\n\nWCAG oranı (L1 + 0,05) / (L2 + 0,05) olarak tanımlar; L1 açık rengin, L2 koyu rengin bağıl parlaklığıdır (relative luminance). Bağıl parlaklık en koyu siyah için 0'dan en açık beyaz için 1'e kadar gider, bu yüzden oranlar 1:1 ile 21:1 arasındadır. Uygulamada bir kontrast denetleme aracı kullanırsın ama formülü bilmek, \"parlak\" bir marka renginin beyaz metnin arkasında neden yine de yetersiz kalabileceğini gösterir.\n\nWAI'nin tasarım ipuçları şunu da ekler: bilgiyi yalnızca renkle verme. \"Kırmızı alanlar zorunludur\" ifadesi kırmızıyı ayırt edemeyen kişiler için işe yaramaz; bir kelime veya simge de ekle."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "logo-exempt",
+        "type": "true-false",
+        "prompt": {
+          "en": "Under WCAG 2.2, the text inside your team's logo must reach a 4.5:1 contrast ratio, just like body text.",
+          "tr": "WCAG 2.2'ye göre takım logonun içindeki metin de gövde metni gibi 4.5:1 kontrast oranına ulaşmalıdır."
+        },
+        "explanation": {
+          "en": "False. Success criterion 1.4.3 exempts text that is part of a logo or brand name. The exemption does not cover the rest of the page: headings, buttons and body text in your brand colours still need 4.5:1 (or 3:1 for large text).",
+          "tr": "Yanlış. 1.4.3 başarı ölçütü, bir logonun veya marka adının parçası olan metni muaf tutar. Bu muafiyet sayfanın geri kalanını kapsamaz: marka renklerindeki başlıklar, düğmeler ve gövde metni yine 4.5:1 (büyük metinde 3:1) oranına ulaşmalıdır."
+        },
+        "hint": {
+          "en": "Check the exceptions listed in 1.4.3.",
+          "tr": "1.4.3'te sayılan istisnalara bak."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "button-ratio",
+        "type": "numeric",
+        "prompt": {
+          "en": "Your \"Join us\" button has white text (relative luminance 1) on the team's orange (relative luminance 0.2, from a contrast checker). Using WCAG's formula, what is the contrast ratio? Give the first number of the ratio X:1.",
+          "tr": "\"Bize katıl\" düğmende takımın turuncu renginin (bağıl parlaklık 0,2; bir kontrast denetleme aracından) üzerinde beyaz metin (bağıl parlaklık 1) var. WCAG formülüyle kontrast oranı kaçtır? X:1 oranındaki ilk sayıyı yaz."
+        },
+        "explanation": {
+          "en": "(1 + 0.05) / (0.2 + 0.05) = 1.05 / 0.25 = 4.2, so the ratio is 4.2:1. That is below 4.5:1, so normal-size button text fails; it would pass the 3:1 threshold only if the text were large (at least 18 pt, or 14 pt bold). A darker shade of orange or dark text fixes it.",
+          "tr": "(1 + 0,05) / (0,2 + 0,05) = 1,05 / 0,25 = 4,2; yani oran 4,2:1. Bu 4.5:1'in altında olduğu için normal boyutlu düğme metni yetersiz kalır; ancak metin büyük olsaydı (en az 18 punto ya da 14 punto kalın) 3:1 eşiğini geçerdi. Turuncunun daha koyu bir tonu ya da koyu renk metin sorunu çözer."
+        },
+        "hint": {
+          "en": "Add 0.05 to both luminances, and put the lighter colour on top.",
+          "tr": "İki parlaklığa da 0,05 ekle ve açık rengi paya yaz."
+        },
+        "answer": 4.2,
+        "tolerance": 0.05,
+        "unit": {
+          "en": ": 1",
+          "tr": ": 1"
+        },
+        "commonMistakes": [
+          {
+            "value": 5,
+            "feedback": {
+              "en": "You divided 1 by 0.2 without adding 0.05 to each luminance. WCAG's formula is (L1 + 0.05) / (L2 + 0.05).",
+              "tr": "1'i 0,05 eklemeden 0,2'ye böldün. WCAG formülü (L1 + 0,05) / (L2 + 0,05) şeklindedir."
+            }
+          },
+          {
+            "value": 0.24,
+            "feedback": {
+              "en": "You put the darker colour on top. L1 is always the lighter colour, so the ratio is at least 1.",
+              "tr": "Koyu rengi paya yazdın. L1 her zaman açık renktir, bu yüzden oran en az 1'dir."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Headings, links and captions**\n\nWAI's writing tips list a few habits that help everyone, and screen reader users most:\n\n- **Headings** that are real headings (marked up as headings in your site builder, not just bold text) form an outline that screen reader users can jump through.\n- **Link text** that describes the target: \"Read our build blog\" instead of \"click here\" or \"read more\". Screen reader users often listen to a list of links without the sentence around them.\n- **Captions** for videos: a text version of the speech and important sounds. WAI notes that automatic captions often contain errors, sometimes ones that change the meaning (a missed \"not\" can turn a sentence into its opposite), so they are a starting point that needs editing, not a finished product.",
+        "tr": "**Başlıklar, bağlantılar ve altyazılar**\n\nWAI'nin yazım ipuçları herkese, en çok da ekran okuyucu kullananlara yardım eden birkaç alışkanlık sayar:\n\n- Gerçek başlık olan **başlıklar** (site aracında yalnızca kalın metin olarak değil, başlık olarak işaretlenmiş) ekran okuyucu kullananların aralarında atlayabildiği bir ana hat oluşturur.\n- Hedefi anlatan **bağlantı metni**: \"buraya tıklayın\" ya da \"devamını oku\" yerine \"Yapım blogumuzu oku\". Ekran okuyucu kullananlar bağlantıları çoğu zaman çevresindeki cümle olmadan bir liste hâlinde dinler.\n- Videolar için **altyazı** (caption): konuşmanın ve önemli seslerin metin hâli. WAI, otomatik altyazıların sık sık hata içerdiğini, bazen anlamı değiştirdiğini (atlanan bir \"değil\" cümleyi tam tersine çevirebilir) belirtir; yani otomatik altyazı bitmiş bir ürün değil, düzenlenmesi gereken bir başlangıç noktasıdır."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "problem-fix",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each accessibility problem on a team site to its fix.",
+          "tr": "Bir takım sitesindeki her erişilebilirlik sorununu çözümüyle eşleştir."
+        },
+        "explanation": {
+          "en": "Each fix comes from WAI's tips: descriptive link text, real headings, edited captions, not relying on colour alone, and real text instead of text inside images (an image of text cannot be resized, searched or read reliably by assistive technology unless its alternative repeats the text).",
+          "tr": "Her çözüm WAI'nin ipuçlarından gelir: açıklayıcı bağlantı metni, gerçek başlıklar, düzenlenmiş altyazılar, yalnızca renge dayanmamak ve görselin içindeki metin yerine gerçek metin (metin içeren bir görsel, alternatif metni aynı yazıyı tekrar etmedikçe büyütülemez, aranamaz ve yardımcı teknolojilerce güvenilir şekilde okunamaz)."
+        },
+        "hint": {
+          "en": "Who is shut out by each problem?",
+          "tr": "Her sorun kimi dışarıda bırakıyor?"
+        },
+        "pairs": [
+          {
+            "id": "click-here",
+            "left": {
+              "en": "Five links on the page all say \"click here\"",
+              "tr": "Sayfadaki beş bağlantının hepsi \"buraya tıklayın\" diyor"
+            },
+            "right": {
+              "en": "Rewrite each link to name its destination",
+              "tr": "Her bağlantıyı gideceği yeri söyleyecek şekilde yeniden yaz"
+            }
+          },
+          {
+            "id": "fake-heading",
+            "left": {
+              "en": "Section titles are just bold, larger paragraph text",
+              "tr": "Bölüm başlıkları yalnızca kalın ve büyük paragraf metni"
+            },
+            "right": {
+              "en": "Mark them as headings in the site builder",
+              "tr": "Site aracında bunları başlık olarak işaretle"
+            }
+          },
+          {
+            "id": "auto-captions",
+            "left": {
+              "en": "The outreach video has automatic captions nobody has read",
+              "tr": "Outreach videosunda kimsenin okumadığı otomatik altyazılar var"
+            },
+            "right": {
+              "en": "Review and correct the captions before publishing",
+              "tr": "Yayımlamadan önce altyazıları gözden geçir ve düzelt"
+            }
+          },
+          {
+            "id": "red-only",
+            "left": {
+              "en": "Required fields in the sign-up form are marked only in red",
+              "tr": "Kayıt formundaki zorunlu alanlar yalnızca kırmızıyla gösterilmiş"
+            },
+            "right": {
+              "en": "Add the word \"required\" or a symbol next to them",
+              "tr": "Yanlarına \"zorunlu\" kelimesini veya bir simge ekle"
+            }
+          },
+          {
+            "id": "text-image",
+            "left": {
+              "en": "The event dates are only shown inside a poster image",
+              "tr": "Etkinlik tarihleri yalnızca bir afiş görselinin içinde gösteriliyor"
+            },
+            "right": {
+              "en": "Also write the dates as real text on the page",
+              "tr": "Tarihleri sayfaya gerçek metin olarak da yaz"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "page-audit",
+        "type": "hotspot",
+        "prompt": {
+          "en": "Select every element on this page mock-up that has an accessibility problem.",
+          "tr": "Bu sayfa taslağında erişilebilirlik sorunu olan bütün öğeleri seç."
+        },
+        "explanation": {
+          "en": "Three elements need fixing. The photo's alt text is a file name, which tells a screen reader user nothing. The link says \"Click here\", which makes no sense when links are read as a list; it should name the build blog. The video's automatic captions have not been reviewed, and WAI warns they often contain meaning-changing errors. The menu, the real heading, the sponsor logo's alt text and the 7.1:1 Donate button are all fine.",
+          "tr": "Üç öğenin düzeltilmesi gerekiyor. Fotoğrafın alt text'i bir dosya adı; bu, ekran okuyucu kullanan birine hiçbir şey söylemez. Bağlantıda \"Buraya tıklayın\" yazıyor; bağlantılar liste hâlinde okunduğunda bunun bir anlamı yok, yapım blogunun adını söylemeli. Videonun otomatik altyazıları kontrol edilmemiş; WAI bunların sık sık anlamı değiştiren hatalar içerdiği konusunda uyarır. Menü, gerçek başlık, sponsor logosunun alt text'i ve 7,1:1 kontrastlı Bağış düğmesi sorunsuz."
+        },
+        "hint": {
+          "en": "Read the grey notes: they show what a screen reader or a deaf visitor would get.",
+          "tr": "Gri notları oku: bir ekran okuyucunun ya da işitme engelli bir ziyaretçinin ne alacağını gösteriyorlar."
+        },
+        "diagram": {
+          "width": 560,
+          "height": 400,
+          "description": {
+            "en": "A mock-up of a team's robot page. Small grey notes under some elements show information you could not see in a screenshot, such as alt text, link destination, caption status and contrast ratio.",
+            "tr": "Bir takımın robot sayfasının taslağı. Bazı öğelerin altındaki küçük gri notlar, ekran görüntüsünde göremeyeceğin bilgileri gösteriyor: alt text, bağlantının hedefi, altyazı durumu ve kontrast oranı."
+          },
+          "elements": [
+            {
+              "kind": "rect",
+              "x": 10,
+              "y": 10,
+              "width": 540,
+              "height": 384,
+              "tone": "muted"
+            },
+            {
+              "kind": "rect",
+              "x": 20,
+              "y": 20,
+              "width": 520,
+              "height": 34,
+              "tone": "muted",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 32,
+              "y": 42,
+              "text": {
+                "en": "Home  |  About  |  Robot  |  Outreach  |  Sponsors",
+                "tr": "Ana sayfa  |  Hakkımızda  |  Robot  |  Outreach  |  Sponsorlar"
+              },
+              "size": "sm",
+              "tone": "default"
+            },
+            {
+              "kind": "text",
+              "x": 20,
+              "y": 82,
+              "text": {
+                "en": "Our 2027 robot",
+                "tr": "2027 robotumuz"
+              },
+              "size": "lg",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 536,
+              "y": 82,
+              "text": {
+                "en": "heading 1",
+                "tr": "başlık 1"
+              },
+              "size": "sm",
+              "tone": "muted",
+              "anchor": "end"
+            },
+            {
+              "kind": "rect",
+              "x": 20,
+              "y": 96,
+              "width": 220,
+              "height": 120,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "path",
+              "d": "M30 206 L90 146 L130 186 L160 161 L230 206 Z",
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 205,
+              "cy": 122,
+              "r": 11,
+              "tone": "yellow",
+              "fill": "solid"
+            },
+            {
+              "kind": "text",
+              "x": 20,
+              "y": 234,
+              "text": {
+                "en": "alt = \"IMG_2041.jpg\"",
+                "tr": "alt = \"IMG_2041.jpg\""
+              },
+              "size": "sm",
+              "tone": "muted"
+            },
+            {
+              "kind": "rect",
+              "x": 260,
+              "y": 100,
+              "width": 236,
+              "height": 8,
+              "tone": "muted",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 260,
+              "y": 118,
+              "width": 220,
+              "height": 8,
+              "tone": "muted",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 260,
+              "y": 136,
+              "width": 230,
+              "height": 8,
+              "tone": "muted",
+              "fill": "soft"
+            },
+            {
+              "kind": "rect",
+              "x": 260,
+              "y": 154,
+              "width": 160,
+              "height": 8,
+              "tone": "muted",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 260,
+              "y": 190,
+              "text": {
+                "en": "Click here",
+                "tr": "Buraya tıklayın"
+              },
+              "size": "md",
+              "tone": "accent"
+            },
+            {
+              "kind": "line",
+              "x1": 260,
+              "y1": 194,
+              "x2": 356,
+              "y2": 194,
+              "tone": "accent",
+              "width": 1.5
+            },
+            {
+              "kind": "text",
+              "x": 260,
+              "y": 212,
+              "text": {
+                "en": "link → build blog",
+                "tr": "bağlantı → yapım blogu"
+              },
+              "size": "sm",
+              "tone": "muted"
+            },
+            {
+              "kind": "rect",
+              "x": 20,
+              "y": 252,
+              "width": 220,
+              "height": 112,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "path",
+              "d": "M116 284 L116 332 L156 308 Z",
+              "tone": "default",
+              "fill": "solid"
+            },
+            {
+              "kind": "text",
+              "x": 20,
+              "y": 382,
+              "text": {
+                "en": "captions: automatic, not reviewed",
+                "tr": "altyazı: otomatik, kontrol edilmedi"
+              },
+              "size": "sm",
+              "tone": "muted"
+            },
+            {
+              "kind": "rect",
+              "x": 270,
+              "y": 252,
+              "width": 110,
+              "height": 56,
+              "tone": "success",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 325,
+              "y": 286,
+              "text": {
+                "en": "ACME",
+                "tr": "ACME"
+              },
+              "size": "md",
+              "tone": "success",
+              "bold": true,
+              "anchor": "middle"
+            },
+            {
+              "kind": "text",
+              "x": 270,
+              "y": 326,
+              "text": {
+                "en": "alt = \"Acme Machining website\"",
+                "tr": "alt = \"Acme Makina web sitesi\""
+              },
+              "size": "sm",
+              "tone": "muted"
+            },
+            {
+              "kind": "text",
+              "x": 270,
+              "y": 344,
+              "text": {
+                "en": "link → sponsor's site",
+                "tr": "bağlantı → sponsorun sitesi"
+              },
+              "size": "sm",
+              "tone": "muted"
+            },
+            {
+              "kind": "rect",
+              "x": 458,
+              "y": 256,
+              "width": 92,
+              "height": 40,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 504,
+              "y": 281,
+              "text": {
+                "en": "Donate",
+                "tr": "Bağış yap"
+              },
+              "size": "md",
+              "tone": "accent",
+              "bold": true,
+              "anchor": "middle"
+            },
+            {
+              "kind": "text",
+              "x": 458,
+              "y": 314,
+              "text": {
+                "en": "contrast 7.1:1",
+                "tr": "kontrast 7,1:1"
+              },
+              "size": "sm",
+              "tone": "muted"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "nav",
+            "area": {
+              "kind": "rect",
+              "x": 20,
+              "y": 20,
+              "width": 520,
+              "height": 34
+            },
+            "feedback": {
+              "en": "The menu uses short, clear labels that stay the same on every page; that matches WAI's advice on consistent navigation.",
+              "tr": "Menü her sayfada aynı kalan kısa ve net etiketler kullanıyor; bu WAI'nin tutarlı gezinme önerisine uyuyor."
+            }
+          },
+          {
+            "id": "heading",
+            "area": {
+              "kind": "rect",
+              "x": 20,
+              "y": 60,
+              "width": 520,
+              "height": 30
+            },
+            "feedback": {
+              "en": "The title is marked up as a real heading, so screen reader users can find it. Nothing to fix here.",
+              "tr": "Başlık gerçek bir başlık olarak işaretlenmiş, bu yüzden ekran okuyucu kullananlar onu bulabilir. Burada düzeltilecek bir şey yok."
+            }
+          },
+          {
+            "id": "photo",
+            "area": {
+              "kind": "rect",
+              "x": 20,
+              "y": 94,
+              "width": 228,
+              "height": 146
+            }
+          },
+          {
+            "id": "link",
+            "area": {
+              "kind": "rect",
+              "x": 254,
+              "y": 172,
+              "width": 246,
+              "height": 48
+            }
+          },
+          {
+            "id": "video",
+            "area": {
+              "kind": "rect",
+              "x": 16,
+              "y": 248,
+              "width": 240,
+              "height": 140
+            }
+          },
+          {
+            "id": "logo",
+            "area": {
+              "kind": "rect",
+              "x": 264,
+              "y": 246,
+              "width": 186,
+              "height": 106
+            },
+            "feedback": {
+              "en": "This linked logo is done right: its alt text names the destination, as WAI's functional-images tutorial recommends.",
+              "tr": "Bu bağlantılı logo doğru yapılmış: alt text'i, WAI'nin işlevsel görseller öğreticisinin önerdiği gibi gideceği yeri söylüyor."
+            }
+          },
+          {
+            "id": "donate",
+            "area": {
+              "kind": "rect",
+              "x": 454,
+              "y": 250,
+              "width": 102,
+              "height": 72
+            },
+            "feedback": {
+              "en": "7.1:1 is well above the 4.5:1 that WCAG 1.4.3 asks for normal text, so this button is readable.",
+              "tr": "7,1:1, WCAG 1.4.3'ün normal metin için istediği 4.5:1'in çok üzerinde; bu düğme okunaklı."
+            }
+          }
+        ],
+        "correct": [
+          "photo",
+          "link",
+          "video"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "brand-yellow",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your team's main brand colour is a light yellow. You are building the new home page with a teammate who designs the graphics.",
+          "tr": "Takımının ana marka rengi açık bir sarı. Grafikleri tasarlayan bir takım arkadaşınla yeni ana sayfayı hazırlıyorsunuz."
+        },
+        "explanation": {
+          "en": "WCAG 1.4.3 asks for 4.5:1 contrast for normal text and exempts only logos and brand names, so brand colours often work best as accents and backgrounds while text stays dark. WAI also warns that automatic captions need editing. Accessibility and brand consistency are compatible when the brand defines which colours are for text.",
+          "tr": "WCAG 1.4.3 normal metin için 4.5:1 kontrast ister ve yalnızca logoları ve marka adlarını muaf tutar; bu yüzden marka renkleri çoğu zaman vurgu ve arka plan olarak en iyi sonucu verir, metin ise koyu kalır. WAI otomatik altyazıların düzenlenmesi gerektiği konusunda da uyarır. Marka, hangi renklerin metin için kullanılacağını tanımladığında erişilebilirlik ve marka tutarlılığı bir arada olabilir."
+        },
+        "hint": {
+          "en": "A brand colour does not have to be a text colour.",
+          "tr": "Bir marka renginin metin rengi olması gerekmez."
+        },
+        "start": "colour",
+        "nodes": [
+          {
+            "id": "colour",
+            "text": {
+              "en": "Your teammate wants all body text in the brand yellow on a white background, \"so the site looks like us\". A contrast checker shows a ratio far below 4.5:1. What do you do?",
+              "tr": "Takım arkadaşın \"site bize benzesin\" diye bütün gövde metnini beyaz arka plan üzerinde marka sarısıyla yazmak istiyor. Kontrast denetleme aracı 4.5:1'in çok altında bir oran gösteriyor. Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "keep-yellow",
+                "text": {
+                  "en": "Keep yellow text: brand consistency matters more, and the logo is exempt anyway",
+                  "tr": "Sarı metni koru: marka tutarlılığı daha önemli, logo zaten muaf"
+                },
+                "next": "unreadable"
+              },
+              {
+                "id": "accent",
+                "text": {
+                  "en": "Use dark text for body copy and keep the yellow for backgrounds, borders and the logo",
+                  "tr": "Gövde metninde koyu renk kullan, sarıyı arka planlar, kenarlıklar ve logo için sakla"
+                },
+                "next": "video"
+              }
+            ]
+          },
+          {
+            "id": "unreadable",
+            "text": {
+              "en": "The logo exemption covers only text that is part of the logo. A grandparent visiting from the outreach flyer cannot read the event dates, and a sponsor tells you the site is hard to read on a phone outdoors. You redo the colours a week later.",
+              "tr": "Logo muafiyeti yalnızca logonun parçası olan metni kapsar. Outreach broşüründen siteye gelen bir dede etkinlik tarihlerini okuyamıyor, bir sponsor da sitenin dışarıda telefondan zor okunduğunu söylüyor. Bir hafta sonra renkleri yeniden yapıyorsunuz."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "video",
+            "text": {
+              "en": "The home page also embeds your new outreach video. The platform generated captions automatically. The site goes live in an hour.",
+              "tr": "Ana sayfada yeni outreach videonuz da yer alıyor. Platform altyazıları otomatik oluşturdu. Site bir saat sonra yayına giriyor."
+            },
+            "choices": [
+              {
+                "id": "trust-auto",
+                "text": {
+                  "en": "Publish with the automatic captions; they are usually good enough",
+                  "tr": "Otomatik altyazılarla yayımla; genelde yeterince iyidirler"
+                },
+                "next": "wrong-caption"
+              },
+              {
+                "id": "review",
+                "text": {
+                  "en": "Watch the video with captions on, correct the mistakes, then publish",
+                  "tr": "Videoyu altyazılar açıkken izle, hataları düzelt, sonra yayımla"
+                },
+                "next": "launch"
+              }
+            ]
+          },
+          {
+            "id": "wrong-caption",
+            "text": {
+              "en": "The captions turn \"you do not need any experience to join\" into \"you do need experience to join\". A deaf parent reads that experience is required and does not sign up their child. WAI warns that automatic captions often contain such meaning-changing errors.",
+              "tr": "Altyazılar \"katılmak için deneyim gerekmez\" cümlesini \"katılmak için deneyim gerekir\" diye yazıyor. İşitme engelli bir veli deneyim gerektiğini okuyor ve çocuğunu kaydettirmiyor. WAI, otomatik altyazıların sık sık bu tür anlam değiştiren hatalar içerdiği konusunda uyarır."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "launch",
+            "text": {
+              "en": "The site launches with readable dark text, yellow accents that still say \"this is our team\", and captions that match what was said. Your brand guide gets a new line: which team colours are for text and which are for decoration.",
+              "tr": "Site okunaklı koyu metinle, hâlâ \"bu bizim takımımız\" diyen sarı vurgularla ve söylenenlerle örtüşen altyazılarla yayına giriyor. Marka rehberinize yeni bir satır ekleniyor: takım renklerinden hangilerinin metin, hangilerinin süsleme için olduğu."
+            },
+            "outcome": "success"
+          }
+        ]
+      }
+    }
+  ]
+}

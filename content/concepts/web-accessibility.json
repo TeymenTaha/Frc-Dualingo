@@ -1,0 +1,61 @@
+{
+  "slug": "web-accessibility",
+  "track": "pr",
+  "title": {
+    "en": "Web accessibility",
+    "tr": "Web erişilebilirliği"
+  },
+  "summary": {
+    "en": "Designing and writing web content so that people with disabilities can perceive, understand and use it.",
+    "tr": "Web içeriğini engelli kişilerin de algılayabileceği, anlayabileceği ve kullanabileceği şekilde tasarlamak ve yazmak."
+  },
+  "detail": {
+    "en": "The W3C Web Accessibility Initiative (WAI) publishes the Web Content Accessibility Guidelines (WCAG 2.2, a W3C Recommendation since December 2024) and short tips for writers and designers. Key habits: meaningful alt text for images, sufficient colour contrast, not relying on colour alone, real headings, link text that names its destination, informative page titles, and reviewed captions for video (WAI warns automatic captions often contain meaning-changing errors).\n\nThis is general web practice, not a FIRST rule.",
+    "tr": "W3C Web Erişilebilirlik Girişimi (WAI), Web İçeriği Erişilebilirlik Yönergeleri'ni (WCAG 2.2; Aralık 2024'ten beri W3C Önerisi) ve yazarlar ile tasarımcılar için kısa ipuçlarını yayımlar. Temel alışkanlıklar: görseller için anlamlı alt text, yeterli renk kontrastı, yalnızca renge dayanmamak, gerçek başlıklar, gideceği yeri söyleyen bağlantı metni, bilgilendirici sayfa başlıkları ve videolar için kontrol edilmiş altyazılar (WAI, otomatik altyazıların sık sık anlamı değiştiren hatalar içerdiği konusunda uyarır).\n\nBu bir FIRST kuralı değil, genel web pratiğidir."
+  },
+  "usage": {
+    "en": "Before publishing a page, the team runs a short check: alt text on every informative or linked image, contrast of text and buttons, headings marked as headings, descriptive links and edited captions. It is part of making the team's communication inclusive.",
+    "tr": "Takım bir sayfayı yayımlamadan önce kısa bir kontrol yapar: bilgi veren veya bağlantı olan her görselde alt text, metinlerin ve düğmelerin kontrastı, başlık olarak işaretlenmiş başlıklar, açıklayıcı bağlantılar ve düzenlenmiş altyazılar. Bu, takımın iletişimini kapsayıcı yapmanın bir parçasıdır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Weak: a sponsor logo linked with alt text \"logo\" and a \"click here\" link to the build blog. Better: alt text \"Acme Machining website\" and the link text \"Read our build blog\".",
+        "tr": "Zayıf: alt text'i \"logo\" olan bağlantılı bir sponsor logosu ve yapım bloguna giden bir \"buraya tıklayın\" bağlantısı. Daha iyi: \"Acme Makina web sitesi\" alt text'i ve \"Yapım blogumuzu oku\" bağlantı metni."
+      }
+    }
+  ],
+  "related": [
+    "alt-text",
+    "color-contrast",
+    "team-website"
+  ],
+  "sources": [
+    {
+      "url": "https://www.w3.org/WAI/tips/writing/",
+      "title": "Writing for Web Accessibility – Tips for Getting Started (W3C WAI)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.w3.org/WAI/tips/designing/",
+      "title": "Designing for Web Accessibility – Tips for Getting Started (W3C WAI)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.w3.org/WAI/tutorials/images/functional/",
+      "title": "Images Tutorial: Functional Images (W3C WAI)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.w3.org/WAI/media/av/captions/",
+      "title": "Captions/Subtitles (W3C WAI)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "title": "Web Content Accessibility Guidelines (WCAG) 2.2 – definition of contrast ratio and relative luminance",
+      "version": "W3C Recommendation 12 December 2024",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

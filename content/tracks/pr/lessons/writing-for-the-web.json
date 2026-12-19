@@ -1,0 +1,359 @@
+{
+  "slug": "writing-for-the-web",
+  "sources": [
+    {
+      "url": "https://www.w3.org/WAI/tips/writing/",
+      "title": "Writing for Web Accessibility – Tips for Getting Started (W3C WAI)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.w3.org/International/questions/qa-navigation-select",
+      "title": "Using <select> to Link to Localized Content (W3C Internationalization)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html",
+      "title": "Understanding Success Criterion 3.1.2: Language of Parts (W3C WAI)",
+      "version": "WCAG 2.2",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.w3.org/International/questions/qa-html-language-declarations",
+      "title": "Declaring language in HTML (W3C Internationalization)",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "**People scan web pages**\n\nVisitors rarely read a web page from top to bottom; they look for headings, the first words of paragraphs and links. WAI's writing tips turn this into concrete habits (general web practice, not FIRST rules):\n\n- Give every page an **informative, unique title**, with the most relevant words first: \"Outreach – Team 9999 Ankara Robotics\", not \"Page 3\".\n- Use **short headings** that together form an outline of the page.\n- Keep content **clear and concise**: simple words, short sentences, lists where they help.\n- **Expand acronyms on first use**. Your readers may not know FRC, FLL or what \"outreach\" means on a robotics team.\n- Make **link text** say where it goes.\n\nPut the most important fact first. A visitor who reads only the first line of each section should still know what your team does and what you want them to do next: the **[[concept:call-to-action|call to action]]**.",
+        "tr": "**İnsanlar web sayfalarını tarar**\n\nZiyaretçiler bir web sayfasını nadiren baştan sona okur; başlıklara, paragrafların ilk kelimelerine ve bağlantılara bakarlar. WAI'nin yazım ipuçları bunu somut alışkanlıklara dönüştürür (FIRST kuralı değil, genel web pratiği):\n\n- Her sayfaya en önemli kelimeler başta olacak şekilde **bilgilendirici ve benzersiz bir başlık** ver: \"Sayfa 3\" değil, \"Outreach – Team 9999 Ankara Robotics\".\n- Bir araya geldiğinde sayfanın ana hattını oluşturan **kısa başlıklar** kullan.\n- İçeriği **açık ve kısa** tut: sade kelimeler, kısa cümleler, işe yaradığı yerde listeler.\n- **Kısaltmaları ilk kullanımda aç**. Okurların FRC'yi, FLL'yi ya da bir robotik takımında \"outreach\"in ne demek olduğunu bilmiyor olabilir.\n- **Bağlantı metni** nereye gittiğini söylesin.\n\nEn önemli bilgiyi başa koy. Her bölümün yalnızca ilk satırını okuyan bir ziyaretçi bile takımının ne yaptığını ve ondan sonra ne yapmasını istediğini, yani **[[concept:call-to-action|eylem çağrısını]]** anlamalı."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "page-title",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which is the best title for your team's outreach page (the text shown in the browser tab and in search results)?",
+          "tr": "Takımının outreach sayfası için en iyi sayfa başlığı hangisi (tarayıcı sekmesinde ve arama sonuçlarında görünen metin)?"
+        },
+        "explanation": {
+          "en": "WAI recommends titles that describe the page, are unique on the site, and put the most relevant information first. \"Outreach – Team 9999 Ankara Robotics\" says what this page is, then whose site it is.",
+          "tr": "WAI; sayfayı anlatan, sitede benzersiz olan ve en önemli bilgiyi başa koyan başlıklar önerir. \"Outreach – Team 9999 Ankara Robotics\" önce bu sayfanın ne olduğunu, sonra kimin sitesi olduğunu söyler."
+        },
+        "hint": {
+          "en": "Imagine ten open tabs from your site: which title still tells you which one is the outreach page?",
+          "tr": "Sitenden on sekme açık olduğunu düşün: hangi başlık hâlâ outreach sayfasının hangisi olduğunu söylüyor?"
+        },
+        "options": [
+          {
+            "id": "specific",
+            "text": {
+              "en": "\"Outreach – Team 9999 Ankara Robotics\"",
+              "tr": "\"Outreach – Team 9999 Ankara Robotics\""
+            }
+          },
+          {
+            "id": "team-only",
+            "text": {
+              "en": "\"Team 9999 Ankara Robotics\"",
+              "tr": "\"Team 9999 Ankara Robotics\""
+            },
+            "feedback": {
+              "en": "If every page uses only the team name, the titles are not unique and nobody can tell the tabs apart.",
+              "tr": "Her sayfa yalnızca takım adını kullanırsa başlıklar benzersiz olmaz ve kimse sekmeleri birbirinden ayıramaz."
+            }
+          },
+          {
+            "id": "welcome",
+            "text": {
+              "en": "\"Welcome!!!\"",
+              "tr": "\"Hoş geldiniz!!!\""
+            },
+            "feedback": {
+              "en": "A greeting says nothing about the page's content, which is what WAI asks a title to describe.",
+              "tr": "Bir selamlama sayfanın içeriği hakkında hiçbir şey söylemez; WAI ise başlığın içeriği anlatmasını ister."
+            }
+          },
+          {
+            "id": "team-first",
+            "text": {
+              "en": "\"Team 9999 Ankara Robotics – Our Team – Pages – Outreach\"",
+              "tr": "\"Team 9999 Ankara Robotics – Takımımız – Sayfalar – Outreach\""
+            },
+            "feedback": {
+              "en": "The unique part is buried at the end; WAI advises putting the most relevant information first.",
+              "tr": "Benzersiz kısım en sona gömülmüş; WAI en önemli bilgiyi başa koymayı önerir."
+            }
+          }
+        ],
+        "correct": [
+          "specific"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "link-texts",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Select every link text that tells the reader where it goes, even when heard alone in a list of links.",
+          "tr": "Bağlantı listesinde tek başına duyulduğunda bile okuyucuya nereye gittiğini söyleyen bütün bağlantı metinlerini seç."
+        },
+        "explanation": {
+          "en": "WAI advises link text that describes the target and warns against ambiguous text such as \"click here\" or \"read more\". \"Download our 2027 sponsor packet (PDF)\" and \"Read the build blog\" make sense on their own; a bare URL is hard to listen to and \"here\" or \"more\" say nothing.",
+          "tr": "WAI hedefi anlatan bağlantı metni önerir ve \"buraya tıklayın\" ya da \"devamını oku\" gibi belirsiz metinlere karşı uyarır. \"2027 sponsor dosyamızı indir (PDF)\" ve \"Yapım blogunu oku\" tek başlarına anlamlıdır; çıplak bir URL'yi dinlemek zordur, \"burada\" ya da \"daha fazla\" ise hiçbir şey söylemez."
+        },
+        "hint": {
+          "en": "Read each option without the sentence around it.",
+          "tr": "Her seçeneği çevresindeki cümle olmadan oku."
+        },
+        "options": [
+          {
+            "id": "packet",
+            "text": {
+              "en": "\"Download our 2027 sponsor packet (PDF)\"",
+              "tr": "\"2027 sponsor dosyamızı indir (PDF)\""
+            }
+          },
+          {
+            "id": "blog",
+            "text": {
+              "en": "\"Read the build blog\"",
+              "tr": "\"Yapım blogunu oku\""
+            }
+          },
+          {
+            "id": "here",
+            "text": {
+              "en": "\"here\" (in \"Our sponsor packet is here.\")",
+              "tr": "\"burada\" (\"Sponsor dosyamız burada.\" cümlesinde)"
+            },
+            "feedback": {
+              "en": "Out of its sentence, \"here\" gives no clue about the destination.",
+              "tr": "Cümlesinden ayrıldığında \"burada\" gideceği yer hakkında hiçbir ipucu vermez."
+            }
+          },
+          {
+            "id": "more",
+            "text": {
+              "en": "\"More...\"",
+              "tr": "\"Daha fazla...\""
+            },
+            "feedback": {
+              "en": "\"More\" of what? WAI lists \"read more\"-style text as ambiguous.",
+              "tr": "Neyin \"daha fazlası\"? WAI \"devamını oku\" tarzı metinleri belirsiz sayar."
+            }
+          },
+          {
+            "id": "url",
+            "text": {
+              "en": "\"https://example.org/files/2027/packet_v3_final.pdf\"",
+              "tr": "\"https://example.org/files/2027/packet_v3_final.pdf\""
+            },
+            "feedback": {
+              "en": "A screen reader reads a raw URL character by character and it still does not say what the file is.",
+              "tr": "Ekran okuyucu çıplak bir URL'yi karakter karakter okur ve yine de dosyanın ne olduğunu söylemez."
+            }
+          }
+        ],
+        "correct": [
+          "packet",
+          "blog"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "about-us-draft",
+        "type": "error-detection",
+        "prompt": {
+          "en": "A teammate drafted the first lines of the About page for visitors who have never heard of FIRST. Select the two lines that most need rewriting.",
+          "tr": "Bir takım arkadaşın, FIRST'ü hiç duymamış ziyaretçiler için Hakkımızda sayfasının ilk satırlarını yazdı. En çok yeniden yazılması gereken iki satırı seç."
+        },
+        "explanation": {
+          "en": "Line 3 is full of insider acronyms (FRC, FIA) that a newcomer cannot decode; WAI advises expanding acronyms on first use, e.g. \"FIRST Robotics Competition (FRC)\". Line 5 uses \"click here\" as link text, which WAI calls ambiguous; \"Meet our sponsors\" would say where it goes. The other lines are clear, concrete and end with a call to action.",
+          "tr": "3. satır, yeni gelen birinin çözemeyeceği iç kısaltmalarla dolu (FRC, FIA); WAI kısaltmaları ilk kullanımda açmayı önerir, örneğin \"FIRST Robotics Competition (FRC)\". 5. satır bağlantı metni olarak \"buraya tıklayın\" kullanıyor; WAI bunu belirsiz sayar, \"Sponsorlarımızla tanışın\" nereye gittiğini söylerdi. Diğer satırlar açık, somut ve bir eylem çağrısıyla bitiyor."
+        },
+        "hint": {
+          "en": "Read it as a parent who has never heard of robotics competitions.",
+          "tr": "Robotik yarışmalarını hiç duymamış bir veli gibi oku."
+        },
+        "code": "About us\nWe are Team 9999, a high school robotics team in Ankara.\nWe compete in FRC and our FIA prep starts in the fall.\nEach season we design, build and program a robot for a new game.\nOur sponsors make this possible: click here.\nNew members: come to our open day on 20 September.",
+        "errorLines": [
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "join-page-order",
+        "type": "sequence",
+        "prompt": {
+          "en": "Arrange the sections of a \"Join the team\" page from top to bottom so that a reader who scans gets the most important information first.",
+          "tr": "\"Takıma katıl\" sayfasının bölümlerini yukarıdan aşağıya, tarayarak okuyan biri en önemli bilgiyi önce alacak şekilde sırala."
+        },
+        "explanation": {
+          "en": "Start with a heading that says what the page is, then the key facts a reader needs to decide if this is for them (who and by when). Details follow in decreasing importance, and the call to action comes once the reader knows what joining involves. (General web writing practice.)",
+          "tr": "Sayfanın ne olduğunu söyleyen bir başlıkla başla, ardından okuyucunun bunun kendisine uygun olup olmadığına karar vermesi için gereken temel bilgileri ver (kim ve ne zamana kadar). Ayrıntılar önem sırasına göre gelir; eylem çağrısı ise okuyucu katılmanın ne gerektirdiğini öğrendikten sonra gelir. (Genel web yazımı pratiği.)"
+        },
+        "hint": {
+          "en": "Who and when come before how.",
+          "tr": "Kim ve ne zaman, nasıl'dan önce gelir."
+        },
+        "items": [
+          {
+            "en": "Heading: \"Join Team 9999\"",
+            "tr": "Başlık: \"Team 9999'a katıl\""
+          },
+          {
+            "en": "Key facts: open to students of our school in grades 9–11, applications close 30 September",
+            "tr": "Temel bilgiler: okulumuzun 9–11. sınıf öğrencilerine açık, başvurular 30 Eylül'de kapanıyor"
+          },
+          {
+            "en": "What members do: build, program, design and run outreach",
+            "tr": "Üyeler ne yapar: robot yapımı, programlama, tasarım ve outreach"
+          },
+          {
+            "en": "What it takes: two weekday meetings and some Saturdays",
+            "tr": "Ne gerektirir: hafta içi iki toplantı ve bazı cumartesiler"
+          },
+          {
+            "en": "Call to action: \"Apply to join by 30 September\" button",
+            "tr": "Eylem çağrısı: \"30 Eylül'e kadar başvur\" düğmesi"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Two languages, one message**\n\nMany teams publish in Turkish and English: Turkish for families, schools and local sponsors, English for international sponsors, other teams and FIRST contacts. A few practices keep a bilingual site trustworthy:\n\n- **Keep the versions in sync.** A date changed in one language must change in the other on the same day; give each page one owner for both languages (general practice).\n- **Label the language switch in each language's own name**: \"Türkçe\" and \"English\". W3C's internationalisation guidance says links to localised content should be written in the target language, and placed near the top of the page.\n- **Declare the language** of each page, and mark any passage in another language, in your site builder's settings. WCAG explains that screen readers use the declared language to choose pronunciation rules; an English page read with Turkish rules (or the other way round) is hard to understand.",
+        "tr": "**İki dil, tek mesaj**\n\nBirçok takım Türkçe ve İngilizce yayın yapar: aileler, okullar ve yerel sponsorlar için Türkçe; uluslararası sponsorlar, diğer takımlar ve FIRST bağlantıları için İngilizce. Birkaç uygulama iki dilli bir siteyi güvenilir tutar:\n\n- **Sürümleri eşit tut.** Bir dilde değişen tarih diğer dilde de aynı gün değişmelidir; her sayfaya iki dil için tek bir sorumlu ver (genel pratik).\n- **Dil seçimini her dilin kendi adıyla yaz**: \"Türkçe\" ve \"English\". W3C'nin uluslararasılaştırma rehberi, yerelleştirilmiş içeriğe giden bağlantıların hedef dilde yazılmasını ve sayfanın üst kısmına yerleştirilmesini önerir.\n- Site aracının ayarlarında her sayfanın **dilini belirt** ve başka dildeki pasajları işaretle. WCAG, ekran okuyucuların telaffuz kurallarını belirtilen dile göre seçtiğini açıklar; Türkçe kurallarla okunan İngilizce bir sayfa (ya da tersi) zor anlaşılır."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "language-switch",
+        "type": "true-false",
+        "prompt": {
+          "en": "On the English version of your site, the link to the Turkish version should read \"Turkish\", so that English readers understand it.",
+          "tr": "Sitenin İngilizce sürümünde, Türkçe sürüme giden bağlantıda İngilizce okurlar anlasın diye \"Turkish\" yazmalıdır."
+        },
+        "explanation": {
+          "en": "False. The link is for people who read Turkish, so W3C advises writing it in the target language: \"Türkçe\". A Turkish-speaking parent who landed on the English page looks for the word they know. (You may add a description such as \"Türkçe (Turkish)\" if you like.)",
+          "tr": "Yanlış. Bağlantı Türkçe okuyanlar içindir; bu yüzden W3C onu hedef dilde yazmayı önerir: \"Türkçe\". İngilizce sayfaya düşen Türkçe konuşan bir veli, bildiği kelimeyi arar. (İstersen \"Türkçe (Turkish)\" gibi bir açıklama da ekleyebilirsin.)"
+        },
+        "hint": {
+          "en": "Who actually needs that link?",
+          "tr": "O bağlantıya aslında kimin ihtiyacı var?"
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "open-day-change",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your open day for new members moves from 20 to 27 September. You maintain the Turkish pages; a teammate maintains the English ones but is away this week.",
+          "tr": "Yeni üyeler için tanıtım günün 20 Eylül'den 27 Eylül'e taşındı. Türkçe sayfaları sen yönetiyorsun; İngilizce sayfaları yöneten takım arkadaşın bu hafta yok."
+        },
+        "explanation": {
+          "en": "Two versions of a page that disagree on a date are worse than one, because readers cannot tell which is right. Updating both languages at once, marking the change clearly and repeating it in the call to action keeps the page trustworthy. (General web practice.)",
+          "tr": "Bir tarih konusunda çelişen iki sayfa sürümü tek sürümden daha kötüdür, çünkü okurlar hangisinin doğru olduğunu anlayamaz. İki dili aynı anda güncellemek, değişikliği açıkça belirtmek ve eylem çağrısında da tekrarlamak sayfayı güvenilir tutar. (Genel web pratiği.)"
+        },
+        "hint": {
+          "en": "Which visitors would still see 20 September?",
+          "tr": "Hangi ziyaretçiler hâlâ 20 Eylül'ü görürdü?"
+        },
+        "start": "update",
+        "nodes": [
+          {
+            "id": "update",
+            "text": {
+              "en": "What do you change today?",
+              "tr": "Bugün neyi değiştirirsin?"
+            },
+            "choices": [
+              {
+                "id": "tr-only",
+                "text": {
+                  "en": "Only the Turkish page; your teammate can update English next week",
+                  "tr": "Yalnızca Türkçe sayfayı; takım arkadaşın İngilizceyi gelecek hafta günceller"
+                },
+                "next": "mismatch"
+              },
+              {
+                "id": "both",
+                "text": {
+                  "en": "Both pages today, keeping the English wording simple and asking your teammate to check it later",
+                  "tr": "Bugün iki sayfayı da; İngilizce ifadeyi sade tutup takım arkadaşından sonra kontrol etmesini iste"
+                },
+                "next": "how"
+              }
+            ]
+          },
+          {
+            "id": "mismatch",
+            "text": {
+              "en": "An exchange student's family reads the English page and arrives on 20 September to a locked workshop. The two pages disagreed for a week, and the family decides the team is disorganised.",
+              "tr": "Bir değişim öğrencisinin ailesi İngilizce sayfayı okuyor ve 20 Eylül'de kapalı bir atölyeye geliyor. İki sayfa bir hafta boyunca çelişti ve aile takımın dağınık olduğuna karar veriyor."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "how",
+            "text": {
+              "en": "How do you show the change on the pages?",
+              "tr": "Değişikliği sayfalarda nasıl gösterirsin?"
+            },
+            "choices": [
+              {
+                "id": "silent",
+                "text": {
+                  "en": "Just replace 20 with 27 in the last paragraph",
+                  "tr": "Son paragraftaki 20'yi 27 ile değiştir, o kadar"
+                },
+                "next": "missed"
+              },
+              {
+                "id": "clear",
+                "text": {
+                  "en": "Put \"New date: 27 September\" at the top and update the sign-up button text with the new date",
+                  "tr": "En üste \"Yeni tarih: 27 Eylül\" yaz ve kayıt düğmesinin metnini yeni tarihle güncelle"
+                },
+                "next": "works"
+              }
+            ]
+          },
+          {
+            "id": "missed",
+            "text": {
+              "en": "Students who scan the page see the heading and the sign-up button, which still reads \"Sign up for the 20 September open day\". The change is hidden in the last paragraph, and several of them come on the wrong day.",
+              "tr": "Sayfayı tarayan öğrenciler başlığı ve hâlâ \"20 Eylül tanıtım gününe kaydol\" yazan kayıt düğmesini görüyor. Değişiklik son paragrafa gömülü kaldığı için birkaçı yanlış gün geliyor."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "works",
+            "text": {
+              "en": "Both languages show the new date at the top, where scanners look, and the button repeats it. Your teammate polishes the English when back, and the open day is full.",
+              "tr": "İki dil de yeni tarihi tarayan okurların baktığı yerde, en üstte gösteriyor ve düğme de tarihi tekrarlıyor. Takım arkadaşın dönünce İngilizceyi düzeltiyor ve tanıtım günü doluyor."
+            },
+            "outcome": "success"
+          }
+        ]
+      }
+    }
+  ]
+}

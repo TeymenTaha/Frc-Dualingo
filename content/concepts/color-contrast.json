@@ -1,0 +1,52 @@
+{
+  "slug": "color-contrast",
+  "track": "pr",
+  "title": {
+    "en": "Colour contrast",
+    "tr": "Renk kontrastı"
+  },
+  "summary": {
+    "en": "The difference in brightness between text and its background, measured as a ratio from 1:1 to 21:1.",
+    "tr": "Metin ile arka planı arasındaki parlaklık farkı; 1:1 ile 21:1 arasında bir oran olarak ölçülür."
+  },
+  "detail": {
+    "en": "WCAG 2.2 defines the contrast ratio as (L1 + 0.05) / (L2 + 0.05), where L1 is the relative luminance of the lighter colour and L2 of the darker one; relative luminance runs from 0 (black) to 1 (white). Success criterion 1.4.3 asks for at least 4.5:1 for normal text and 3:1 for large text (at least 18 pt, or 14 pt bold). Text that is part of a logo or brand name is exempt.\n\nWAI's design tips add that colour should never be the only way information is conveyed.",
+    "tr": "WCAG 2.2 kontrast oranını (L1 + 0,05) / (L2 + 0,05) olarak tanımlar; L1 açık rengin, L2 koyu rengin bağıl parlaklığıdır ve bağıl parlaklık 0 (siyah) ile 1 (beyaz) arasındadır. 1.4.3 başarı ölçütü normal metin için en az 4.5:1, büyük metin (en az 18 punto ya da 14 punto kalın) için en az 3:1 ister. Bir logonun veya marka adının parçası olan metin muaftır.\n\nWAI'nin tasarım ipuçları, bilginin hiçbir zaman yalnızca renkle verilmemesi gerektiğini de ekler."
+  },
+  "usage": {
+    "en": "Teams check brand colours with a contrast checker before using them for text, buttons and slides, and record in the brand guide which colours are for text and which only for accents.",
+    "tr": "Takımlar marka renklerini metinlerde, düğmelerde ve slaytlarda kullanmadan önce bir kontrast denetleme aracıyla kontrol eder ve marka rehberine hangi renklerin metin, hangilerinin yalnızca vurgu için olduğunu yazar."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "White text (luminance 1) on an orange with luminance 0.2: (1 + 0.05) / (0.2 + 0.05) = 4.2:1. That fails 4.5:1 for normal text but passes 3:1 for large text; a darker orange fixes it.",
+        "tr": "Bağıl parlaklığı 0,2 olan bir turuncu üzerinde beyaz metin (parlaklık 1): (1 + 0,05) / (0,2 + 0,05) = 4,2:1. Bu, normal metin için 4.5:1'i karşılamaz ama büyük metin için 3:1'i karşılar; daha koyu bir turuncu sorunu çözer."
+      }
+    }
+  ],
+  "related": [
+    "web-accessibility",
+    "team-brand",
+    "logo-clear-space"
+  ],
+  "sources": [
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "title": "Understanding Success Criterion 1.4.3: Contrast (Minimum) (W3C WAI)",
+      "version": "WCAG 2.2",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "title": "Web Content Accessibility Guidelines (WCAG) 2.2 – definition of contrast ratio and relative luminance",
+      "version": "W3C Recommendation 12 December 2024",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.w3.org/WAI/tips/designing/",
+      "title": "Designing for Web Accessibility – Tips for Getting Started (W3C WAI)",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

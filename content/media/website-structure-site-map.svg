@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="720" height="340" fill="#ffffff"/>
+  <!-- Navigation bar: the same six items appear on every page -->
+  <rect x="40" y="20" width="640" height="56" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <g fill="none" stroke="#94a3b8" stroke-width="1.5">
+    <path d="M147 26 V70 M253 26 V70 M360 26 V70 M467 26 V70 M573 26 V70"/>
+  </g>
+  <g font-size="18" font-weight="bold" fill="#1e293b" text-anchor="middle">
+    <text x="93" y="54">H</text>
+    <text x="200" y="54">1</text>
+    <text x="307" y="54">2</text>
+    <text x="413" y="54">3</text>
+    <text x="520" y="54">4</text>
+    <text x="627" y="54">5</text>
+  </g>
+  <!-- Tree lines from the home page to the five main pages -->
+  <g stroke="#64748b" stroke-width="2" fill="none">
+    <path d="M360 186 V206 M96 206 H624 M96 206 V232 M228 206 V232 M360 206 V232 M492 206 V232 M624 206 V232"/>
+  </g>
+  <!-- Home page -->
+  <rect x="310" y="110" width="100" height="76" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <path d="M340 152 L360 134 L380 152 M346 147 V170 H374 V147" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>
+  <text x="400" y="128" font-size="15" font-weight="bold" fill="#1d4ed8" text-anchor="end">H</text>
+  <!-- Child pages -->
+  <g fill="#f8fafc" stroke="#475569" stroke-width="2">
+    <rect x="52" y="232" width="88" height="88" rx="4"/>
+    <rect x="184" y="232" width="88" height="88" rx="4"/>
+    <rect x="316" y="232" width="88" height="88" rx="4"/>
+    <rect x="448" y="232" width="88" height="88" rx="4"/>
+    <rect x="580" y="232" width="88" height="88" rx="4"/>
+  </g>
+  <g font-size="15" font-weight="bold" fill="#334155" text-anchor="end">
+    <text x="132" y="250">1</text>
+    <text x="264" y="250">2</text>
+    <text x="396" y="250">3</text>
+    <text x="528" y="250">4</text>
+    <text x="660" y="250">5</text>
+  </g>
+  <!-- 1: about (info sign) -->
+  <circle cx="96" cy="282" r="22" fill="none" stroke="#0f766e" stroke-width="3"/>
+  <circle cx="96" cy="271" r="3" fill="#0f766e"/>
+  <path d="M96 279 V295" stroke="#0f766e" stroke-width="4"/>
+  <!-- 2: robot (chassis with wheels) -->
+  <rect x="204" y="266" width="48" height="26" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="2.5"/>
+  <circle cx="214" cy="298" r="7" fill="#334155"/>
+  <circle cx="242" cy="298" r="7" fill="#334155"/>
+  <path d="M228 266 V256 M222 256 H234" stroke="#334155" stroke-width="2.5"/>
+  <!-- 3: outreach (group of people) -->
+  <g fill="#ea580c">
+    <circle cx="346" cy="268" r="7"/>
+    <circle cx="374" cy="268" r="7"/>
+    <circle cx="360" cy="262" r="8"/>
+    <path d="M334 300 Q346 276 358 300 Z"/>
+    <path d="M362 300 Q374 276 386 300 Z"/>
+    <path d="M346 300 Q360 272 374 300 Z"/>
+  </g>
+  <!-- 4: sponsors (thank-you star on a ribbon) -->
+  <path d="M482 290 L476 308 L486 304 L492 312 L496 292 M502 290 L508 308 L498 304 L492 312 L488 292" fill="#16a34a"/>
+  <path d="M492 258 L497 270 L510 271 L500 279 L503 292 L492 285 L481 292 L484 279 L474 271 L487 270 Z" fill="#16a34a"/>
+  <!-- 5: contact (envelope) -->
+  <rect x="600" y="266" width="48" height="32" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+  <path d="M600 266 L624 286 L648 266" fill="none" stroke="#b45309" stroke-width="2.5"/>
+</svg>

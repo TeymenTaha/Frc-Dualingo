@@ -1,0 +1,49 @@
+{
+  "slug": "team-website",
+  "track": "pr",
+  "title": {
+    "en": "Team website",
+    "tr": "Takım web sitesi"
+  },
+  "summary": {
+    "en": "The team's permanent home online: stable information about who the team is, what it does and how to contact or support it.",
+    "tr": "Takımın internetteki kalıcı evi: takımın kim olduğu, ne yaptığı ve onunla nasıl iletişim kurulacağı ya da nasıl destek olunacağı hakkında pek değişmeyen bilgiler."
+  },
+  "detail": {
+    "en": "FIRST's Fundraising Guide (Rev. July 2026) says even a basic online presence gives a team legitimacy with donors: it proves the team exists and does what it says, and it should show how to donate. FIRST's Social Media and Website Guidelines (written for FIRST Tech Challenge) describe a website as the place for fairly stable information that mainly needs maintenance, recommend easy navigation, and suggest updating it at least 3–4 times a year.\n\nA typical structure (general web practice) is a home page plus About, Robot, Outreach, Sponsors and Contact pages, with the same menu on every page.",
+    "tr": "FIRST'ün Fundraising Guide belgesi (Rev. Temmuz 2026), basit bir çevrimiçi varlığın bile takıma bağışçılar gözünde güvenilirlik kazandırdığını söyler: takımın var olduğunu ve söylediğini yaptığını kanıtlar ve nasıl bağış yapılacağını göstermelidir. FIRST'ün Social Media and Website Guidelines belgesi (FIRST Tech Challenge için yazılmış), web sitesini pek değişmeyen ve çoğunlukla bakım isteyen bilgilerin yeri olarak tanımlar, kolay gezinmeyi önerir ve sitenin yılda en az 3–4 kez güncellenmesini tavsiye eder.\n\nTipik bir yapı (genel web pratiği) ana sayfa ile Hakkımızda, Robot, Outreach, Sponsorlar ve İletişim sayfalarıdır; menü her sayfada aynıdır."
+  },
+  "usage": {
+    "en": "Sponsors, judges, families and new members visit the site to check the team before they commit. Teams link it from social posts, sponsor packets (often with a QR code, as the Fundraising Guide suggests) and email signatures, and refresh it at kickoff, after build, after each event and at the end of the season.",
+    "tr": "Sponsorlar, hakemler, aileler ve yeni üyeler bir karar vermeden önce takımı kontrol etmek için siteyi ziyaret eder. Takımlar siteye sosyal medya gönderilerinden, sponsor dosyalarından (Fundraising Guide'ın önerdiği gibi çoğu zaman bir QR kodla) ve e-posta imzalarından bağlantı verir; siteyi sezon açılışında, yapım döneminden sonra, her etkinlikten sonra ve sezon sonunda yeniler."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Before a sponsor meeting, the team updates the Robot page to this season, fixes the Donate link and moves last season's non-renewing sponsors into a \"Past sponsors – thank you\" section.",
+        "tr": "Bir sponsor görüşmesinden önce takım Robot sayfasını bu sezona göre günceller, Bağış bağlantısını düzeltir ve desteğini yenilemeyen geçen sezon sponsorlarını \"Geçmiş sponsorlarımız – teşekkürler\" bölümüne taşır."
+      }
+    }
+  ],
+  "related": [
+    "team-brand",
+    "web-accessibility",
+    "call-to-action",
+    "content-calendar",
+    "youth-protection"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide (Online Presence, Sponsor packet, Sponsor relationships)",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://info.firstinspires.org/hubfs/web/program/ftc/guide-team-social-media-and-website.pdf",
+      "title": "Social Media and Website Guidelines (FIRST Tech Challenge; principles also used here for FRC)",
+      "version": "Last updated June 25, 2024",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

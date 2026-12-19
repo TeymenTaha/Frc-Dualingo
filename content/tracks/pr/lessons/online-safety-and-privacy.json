@@ -1,0 +1,506 @@
+{
+  "slug": "online-safety-and-privacy",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/about/policy/FIRST-YPP-ProgramGuide.pdf",
+      "title": "FIRST Youth Protection Program Guide (Team Requirements, Event guidance, Appendix D)",
+      "version": "Last updated August 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/resource/ypp/ypp-guice_best-practices-for-online-communication-platforms-and-digital-interaction.pdf",
+      "title": "FIRST Youth Protection Program – Appendix D: Best Practices for Online Communication Platforms and Digital Interaction",
+      "version": "YPP Guide, August 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://info.firstinspires.org/hubfs/web/program/ftc/guide-team-social-media-and-website.pdf",
+      "title": "Social Media and Website Guidelines (FIRST Tech Challenge; principles also used here for FRC)",
+      "version": "Last updated June 25, 2024",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.cisa.gov/MFA",
+      "title": "More than a Password – Multifactor Authentication (CISA)",
+      "version": "Archived page, accessed 2026",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "**What FIRST's Youth Protection Program says about online life**\n\nMost FRC team members are minors, and your website and social accounts are public. The **[[concept:youth-protection|FIRST Youth Protection Program]]** (YPP) Guide, last updated August 2026, and its Appendix D on online communication give clear guidance:\n\n- Participants should **avoid sharing unnecessary personal information** about themselves or others; youth are told to keep personal information private.\n- Lead coaches are expected to set age-appropriate team rules for sharing personal information, particularly at events or online.\n- At events: **do not share location or personal details publicly in real time**.\n- **Obtain appropriate consent before posting photos or videos** of youth participants (your team's **[[concept:photo-consent|photo consent]]** process).\n- Avoid private, one-on-one electronic communication between adults and youth; use group channels or include another adult or a parent.\n- Report concerns to a trusted adult, a lead coach or mentor, the hosting organisation or FIRST Youth Protection, and use the platform's built-in reporting tools where appropriate.\n\nThe Guide also says it supplements, but does not replace, local laws and the rules of the organisation hosting your team. So the exact rules for your site come from your lead coach, your school and your mentors; follow them, and ask when you are unsure.",
+        "tr": "**FIRST'ün Youth Protection Program'ı çevrimiçi dünya hakkında ne diyor?**\n\nFRC takım üyelerinin çoğu reşit değildir; web siten ve sosyal medya hesapların ise herkese açıktır. **[[concept:youth-protection|FIRST Youth Protection Program]]** (YPP) rehberi (son güncelleme Ağustos 2026) ve onun çevrimiçi iletişimle ilgili Ek D'si net yönlendirmeler verir:\n\n- Katılımcılar kendileri veya başkaları hakkında **gereksiz kişisel bilgi paylaşmaktan kaçınmalıdır**; gençlere kişisel bilgilerini gizli tutmaları söylenir.\n- Baş koçlardan (lead coach), özellikle etkinliklerde ve internette kişisel bilgi paylaşımı için yaşa uygun takım kuralları koymaları beklenir.\n- Etkinliklerde: **konumu veya kişisel bilgileri anlık olarak herkese açık paylaşma**.\n- Genç katılımcıların fotoğraf veya videolarını **paylaşmadan önce uygun onayı al** (takımının **[[concept:photo-consent|fotoğraf onayı]]** süreci).\n- Yetişkinlerle gençler arasında özel, birebir elektronik iletişimden kaçın; grup kanallarını kullan ya da başka bir yetişkini veya veliyi dahil et.\n- Endişelerini güvendiğin bir yetişkine, baş koça veya mentora, ev sahibi kuruma ya da FIRST Youth Protection'a bildir; uygun olduğunda platformun yerleşik bildirme araçlarını kullan.\n\nRehber, yerel yasaları ve takıma ev sahipliği yapan kurumun kurallarını tamamladığını ama onların yerini almadığını da söyler. Bu yüzden sitenle ilgili kesin kurallar baş koçundan, okulundan ve mentorlarından gelir; onlara uy ve emin olmadığında sor."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "public-or-private",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Your team is building a \"Meet the team\" page. Select everything that is fine to publish, assuming photo consent is in place.",
+          "tr": "Takımın bir \"Takımla tanışın\" sayfası hazırlıyor. Fotoğraf onayının alındığını varsayarak yayımlanmasında sakınca olmayan her şeyi seç."
+        },
+        "explanation": {
+          "en": "A group photo with consent, roles on the team and the team's own contact address tell visitors who you are without exposing anyone. Personal phone numbers, home addresses and dates of birth are unnecessary personal information, which FIRST's YPP asks participants not to share. Your lead coach may set stricter rules, for example first names only.",
+          "tr": "Onaylı bir grup fotoğrafı, takımdaki roller ve takımın kendi iletişim adresi, kimseyi açığa çıkarmadan ziyaretçilere kim olduğunuzu anlatır. Kişisel telefon numaraları, ev adresleri ve doğum tarihleri gereksiz kişisel bilgidir; FIRST'ün YPP'si katılımcılardan bunları paylaşmamalarını ister. Baş koçun daha sıkı kurallar koyabilir; örneğin yalnızca ilk adların kullanılması."
+        },
+        "hint": {
+          "en": "Ask of each item: does a visitor need it to understand the team?",
+          "tr": "Her madde için sor: Bir ziyaretçinin takımı anlamak için buna ihtiyacı var mı?"
+        },
+        "options": [
+          {
+            "id": "group-photo",
+            "text": {
+              "en": "A group photo of the team with the robot",
+              "tr": "Takımın robotla birlikte çekilmiş bir grup fotoğrafı"
+            }
+          },
+          {
+            "id": "roles",
+            "text": {
+              "en": "Each member's role, such as \"programming lead\" or \"outreach team\"",
+              "tr": "Her üyenin rolü, örneğin \"programlama lideri\" ya da \"outreach ekibi\""
+            }
+          },
+          {
+            "id": "team-email",
+            "text": {
+              "en": "The team's shared email address",
+              "tr": "Takımın ortak e-posta adresi"
+            }
+          },
+          {
+            "id": "phones",
+            "text": {
+              "en": "Each member's mobile number, so sponsors can call the right person",
+              "tr": "Sponsorlar doğru kişiyi arayabilsin diye her üyenin cep telefonu numarası"
+            },
+            "feedback": {
+              "en": "Personal phone numbers are unnecessary personal information on a public page and invite private contact that no adult can see.",
+              "tr": "Kişisel telefon numaraları herkese açık bir sayfada gereksiz kişisel bilgidir ve hiçbir yetişkinin göremediği özel iletişime kapı açar."
+            }
+          },
+          {
+            "id": "birthdays",
+            "text": {
+              "en": "Each member's date of birth, for a birthday section",
+              "tr": "Doğum günü bölümü için her üyenin doğum tarihi"
+            },
+            "feedback": {
+              "en": "Birth dates identify individuals and add nothing a visitor needs. Celebrate inside the team instead.",
+              "tr": "Doğum tarihleri kişileri tanımlar ve ziyaretçinin ihtiyaç duyduğu hiçbir şey eklemez. Kutlamayı takım içinde yap."
+            }
+          }
+        ],
+        "correct": [
+          "group-photo",
+          "roles",
+          "team-email"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "meet-the-team-draft",
+        "type": "error-detection",
+        "prompt": {
+          "en": "Here is the draft text of the \"Meet the team\" page. Select the two lines that share information they should not.",
+          "tr": "\"Takımla tanışın\" sayfasının taslak metni aşağıda. Paylaşmaması gereken bilgileri paylaşan iki satırı seç."
+        },
+        "explanation": {
+          "en": "Line 3 publishes a student's personal phone number and line 5 gives the address of a private home together with a regular schedule, which tells anyone where and when to find students. Both are unnecessary personal information under FIRST's YPP guidance. The other lines describe roles and point visitors to the team address.",
+          "tr": "3. satır bir öğrencinin kişisel telefon numarasını, 5. satır ise düzenli bir programla birlikte özel bir evin adresini yayımlıyor; bu, herkese öğrencilerin nerede ve ne zaman bulunacağını söyler. İkisi de FIRST'ün YPP yönlendirmesine göre gereksiz kişisel bilgidir. Diğer satırlar rolleri anlatıyor ve ziyaretçileri takım adresine yönlendiriyor."
+        },
+        "hint": {
+          "en": "Which lines would help a stranger contact or find a particular student?",
+          "tr": "Hangi satırlar bir yabancının belirli bir öğrenciye ulaşmasına ya da onu bulmasına yardım eder?"
+        },
+        "code": "Meet the team\nElif – team captain and drive coach\nCan – programming lead; questions? text him on 0555 000 00 00\nDeniz – outreach lead, runs our school workshops\nWe build every Tuesday and Thursday 18:00–21:00 in the garage at Elif's home, Lale Sokak No. 12\nWant to talk to us? Write to the team address on our Contact page.",
+        "errorLines": [
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "who-to-tell",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A teammate shows you comments under a team post that harass one of your members. According to FIRST's YPP Appendix D, which response is right?",
+          "tr": "Bir takım arkadaşın, takımın bir gönderisinin altında üyelerinizden birini taciz eden yorumlar gösteriyor. FIRST'ün YPP Ek D'sine göre hangi tepki doğru?"
+        },
+        "explanation": {
+          "en": "Appendix D encourages participants to use the platform's built-in reporting tools and to report concerns to a trusted adult, lead coach/mentor, the hosting organisation or FIRST Youth Protection. It also asks everyone not to engage in harassment or retaliation online.",
+          "tr": "Ek D, katılımcıları platformun yerleşik bildirme araçlarını kullanmaya ve endişelerini güvendikleri bir yetişkine, baş koça/mentora, ev sahibi kuruma veya FIRST Youth Protection'a bildirmeye teşvik eder. Ayrıca herkesten internette taciz veya misillemeye girmemesini ister."
+        },
+        "hint": {
+          "en": "Who should know, and which tools exist for this?",
+          "tr": "Bunu kimin bilmesi gerekir ve bunun için hangi araçlar var?"
+        },
+        "options": [
+          {
+            "id": "report",
+            "text": {
+              "en": "Tell your mentor or lead coach, and use the platform's report tool on the comments",
+              "tr": "Mentoruna veya baş koçuna haber ver ve yorumlar için platformun bildirme aracını kullan"
+            }
+          },
+          {
+            "id": "reply",
+            "text": {
+              "en": "Reply publicly and put the commenter in their place",
+              "tr": "Herkese açık cevap ver ve yorumu yazan kişiye haddini bildir"
+            },
+            "feedback": {
+              "en": "Answering back risks retaliation, which Appendix D asks everyone to avoid, and keeps the harassment visible longer.",
+              "tr": "Karşılık vermek misilleme riski taşır; Ek D herkesten bundan kaçınmasını ister. Üstelik taciz daha uzun süre görünür kalır."
+            }
+          },
+          {
+            "id": "delete-quietly",
+            "text": {
+              "en": "Delete the comments quietly and tell no one, to avoid drama",
+              "tr": "Olay çıkmasın diye yorumları sessizce sil ve kimseye söyleme"
+            },
+            "feedback": {
+              "en": "The member may still need support and the adults need to know; Appendix D asks for concerns to be reported, not handled alone.",
+              "tr": "Üyenin yine de desteğe ihtiyacı olabilir ve yetişkinlerin bilmesi gerekir; Ek D endişelerin tek başına halledilmesini değil, bildirilmesini ister."
+            }
+          },
+          {
+            "id": "dm-member",
+            "text": {
+              "en": "Send the targeted member a private message from your personal account to discuss it",
+              "tr": "Hedef alınan üyeye konuyu konuşmak için kişisel hesabından özel mesaj gönder"
+            },
+            "feedback": {
+              "en": "Checking on a teammate is kind, but it does not get the comments reported or the adults involved, which is what Appendix D asks for.",
+              "tr": "Bir takım arkadaşını merak etmek nazik bir davranış ama yorumların bildirilmesini ya da yetişkinlerin dahil olmasını sağlamaz; Ek D'nin istediği budur."
+            }
+          }
+        ],
+        "correct": [
+          "report"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "stranger-dm",
+        "type": "scenario",
+        "prompt": {
+          "en": "You help run the team's social account. A stranger with no profile photo sends a direct message: \"Great robot! I'm a recruiter for a tech company. Which student built the code? Send me their personal number so we can talk privately about an internship.\"",
+          "tr": "Takımın sosyal medya hesabını yönetmeye yardım ediyorsun. Profil fotoğrafı olmayan bir yabancı doğrudan mesaj gönderiyor: \"Harika robot! Bir teknoloji şirketinde işe alım uzmanıyım. Kodu hangi öğrenci yazdı? Staj hakkında özel olarak konuşabilmemiz için onun kişisel numarasını gönderin.\""
+        },
+        "explanation": {
+          "en": "FIRST's YPP Appendix D asks participants to keep personal information private, to avoid moving conversations into private channels without transparency, and to report concerns to a trusted adult, lead coach/mentor or FIRST Youth Protection, using the platform's reporting tools where appropriate. Routing a genuine opportunity through the team's adults loses nothing; handing out a student's number could put them at risk.",
+          "tr": "FIRST'ün YPP Ek D'si katılımcılardan kişisel bilgileri gizli tutmalarını, konuşmaları şeffaflık olmadan özel kanallara taşımaktan kaçınmalarını ve endişelerini güvendikleri bir yetişkine, baş koça/mentora veya FIRST Youth Protection'a bildirmelerini ister; uygun olduğunda platformun bildirme araçları da kullanılır. Gerçek bir fırsatı takımın yetişkinleri üzerinden yürütmek hiçbir şey kaybettirmez; bir öğrencinin numarasını vermek ise onu riske atabilir."
+        },
+        "hint": {
+          "en": "Whose number is it, and who should decide?",
+          "tr": "Numara kimin ve buna kim karar vermeli?"
+        },
+        "start": "dm",
+        "nodes": [
+          {
+            "id": "dm",
+            "text": {
+              "en": "How do you answer?",
+              "tr": "Nasıl cevap verirsin?"
+            },
+            "choices": [
+              {
+                "id": "give-number",
+                "text": {
+                  "en": "Send the programmer's number; an internship is a great opportunity",
+                  "tr": "Programcının numarasını gönder; staj harika bir fırsat"
+                },
+                "next": "exposed"
+              },
+              {
+                "id": "team-channel",
+                "text": {
+                  "en": "Don't share any details; reply that the team handles enquiries through its official address, and tell your mentor",
+                  "tr": "Hiçbir bilgi paylaşma; takımın soruları resmî adresi üzerinden yanıtladığını yaz ve mentoruna haber ver"
+                },
+                "next": "pushback"
+              }
+            ]
+          },
+          {
+            "id": "exposed",
+            "text": {
+              "en": "The \"recruiter\" starts messaging the student late at night, asking for photos and to meet alone. A student's personal contact details went to someone nobody had checked, through exactly the kind of private channel FIRST's YPP warns against.",
+              "tr": "\"İşe alım uzmanı\" öğrenciye gece geç saatlerde mesaj atmaya, fotoğraf istemeye ve yalnız buluşmak istemeye başlıyor. Bir öğrencinin kişisel iletişim bilgileri kimsenin kontrol etmediği birine, FIRST'ün YPP'sinin tam da uyardığı türden özel bir kanal üzerinden gitti."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "pushback",
+            "text": {
+              "en": "The stranger replies: \"This is time-sensitive and confidential. Don't involve adults, just give me the number.\" Now what?",
+              "tr": "Yabancı cevap veriyor: \"Bu acil ve gizli. Yetişkinleri karıştırmayın, sadece numarayı verin.\" Şimdi ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "keep-secret",
+                "text": {
+                  "en": "Keep it between you and the stranger and stop replying; no need to bother anyone",
+                  "tr": "Bunu yabancıyla aranda tut ve cevap vermeyi bırak; kimseyi rahatsız etmeye gerek yok"
+                },
+                "next": "unreported"
+              },
+              {
+                "id": "report",
+                "text": {
+                  "en": "Show the messages to your mentor or lead coach, and use the platform's report tool together",
+                  "tr": "Mesajları mentoruna veya baş koçuna göster ve platformun bildirme aracını birlikte kullanın"
+                },
+                "next": "reported"
+              }
+            ]
+          },
+          {
+            "id": "unreported",
+            "text": {
+              "en": "The account keeps trying other team members, who don't know what happened. Asking for secrecy and excluding adults is a warning sign; FIRST's YPP asks you to report concerns to a trusted adult, a lead coach or FIRST Youth Protection rather than handle them alone.",
+              "tr": "Hesap, ne olduğundan habersiz diğer takım üyelerini denemeye devam ediyor. Gizlilik istemek ve yetişkinleri dışarıda bırakmak bir uyarı işaretidir; FIRST'ün YPP'si endişeleri tek başına çözmeye çalışmak yerine güvenilir bir yetişkine, baş koça veya FIRST Youth Protection'a bildirmeni ister."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "reported",
+            "text": {
+              "en": "Your mentor reports and blocks the account, warns the rest of the team in the team channel, and notes that any real company is welcome to write to the team address. The student's details never left the team.",
+              "tr": "Mentorun hesabı bildirip engelliyor, takım kanalında diğer üyeleri uyarıyor ve gerçek bir şirketin takım adresine yazabileceğini not ediyor. Öğrencinin bilgileri takımın dışına hiç çıkmadı."
+            },
+            "outcome": "success"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Keeping team accounts secure**\n\nYour website, email and social accounts carry the team's name. FIRST's guidance gives two starting points:\n\n- FIRST's Social Media and Website Guidelines suggest one clearly named team email address for your online presence, and making sure more than one person has access.\n- YPP Appendix D asks teams to assign at least one youth-protection-trained and screened adult to oversee team communication channels, and to decide who has access to team platforms and **remove access after a person's affiliation with the team ends**.\n\nGeneral security practice (not a FIRST rule) fills in the rest:\n\n- Turn on **multi-factor authentication** (two-factor). CISA, the US cybersecurity agency, says users who enable MFA are significantly less likely to get hacked, because a stolen password alone is no longer enough, and that any MFA is better than none.\n- Where a platform allows several administrators, give each person their own login instead of passing one password around.\n- Keep an access list (who has which account, and which adult can recover it) and check it when members graduate.",
+        "tr": "**Takım hesaplarını güvende tutmak**\n\nWeb siten, e-postan ve sosyal medya hesapların takımın adını taşır. FIRST'ün yönlendirmeleri iki başlangıç noktası verir:\n\n- FIRST'ün Social Media and Website Guidelines belgesi, çevrimiçi varlığın için adı açıkça takımı belirten tek bir e-posta adresi kullanmayı ve birden fazla kişinin erişimi olmasını önerir.\n- YPP Ek D, takımlardan iletişim kanallarını denetlemek için gençlerin korunması eğitimi almış ve taramadan geçmiş en az bir yetişkin görevlendirmelerini, takım platformlarına kimin erişeceğine karar vermelerini ve **bir kişinin takımla bağı bittiğinde erişimini kaldırmalarını** ister.\n\nGerisini genel güvenlik pratiği (FIRST kuralı değil) tamamlar:\n\n- **Çok faktörlü kimlik doğrulamayı** (iki adımlı doğrulama) aç. ABD siber güvenlik ajansı CISA, MFA'yı açan kullanıcıların hacklenme olasılığının belirgin şekilde daha düşük olduğunu söyler; çünkü çalınan bir parola artık tek başına yetmez. CISA'ya göre her türlü MFA, hiç olmamasından iyidir.\n- Platform birden fazla yönetici eklemeye izin veriyorsa tek bir parolayı elden ele dolaştırmak yerine herkese kendi girişini ver.\n- Bir erişim listesi tut (kimin hangi hesaba erişimi var, hangi yetişkin hesabı kurtarabilir) ve üyeler mezun olurken kontrol et."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "mfa-myth",
+        "type": "true-false",
+        "prompt": {
+          "en": "If the team account has a long, strong password, turning on two-factor authentication adds nothing.",
+          "tr": "Takım hesabının uzun ve güçlü bir parolası varsa, iki adımlı doğrulamayı açmak hiçbir şey katmaz."
+        },
+        "explanation": {
+          "en": "False. A strong password can still be stolen, for example through a fake login page or a leaked password from another site. CISA explains that with MFA the attacker still cannot meet the second requirement, and that any MFA is better than none.",
+          "tr": "Yanlış. Güçlü bir parola da çalınabilir; örneğin sahte bir giriş sayfasıyla ya da başka bir siteden sızan bir parolayla. CISA, MFA varken saldırganın ikinci şartı yine de karşılayamayacağını ve her türlü MFA'nın hiç olmamasından iyi olduğunu açıklar."
+        },
+        "hint": {
+          "en": "What happens if the password itself is stolen?",
+          "tr": "Parolanın kendisi çalınırsa ne olur?"
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "risk-practice",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each risk to the practice that addresses it.",
+          "tr": "Her riski onu ele alan uygulamayla eşleştir."
+        },
+        "explanation": {
+          "en": "Removing access when someone leaves and having an adult oversee team channels come from FIRST's YPP Appendix D; not sharing live locations comes from the YPP event guidance; MFA and individual logins are general security practice (CISA).",
+          "tr": "Biri ayrıldığında erişimi kaldırmak ve takım kanallarını bir yetişkinin denetlemesi FIRST'ün YPP Ek D'sinden gelir; anlık konum paylaşmamak YPP'nin etkinlik yönlendirmesinden gelir; MFA ve kişisel girişler ise genel güvenlik pratiğidir (CISA)."
+        },
+        "hint": {
+          "en": "Think about what each practice prevents.",
+          "tr": "Her uygulamanın neyi önlediğini düşün."
+        },
+        "pairs": [
+          {
+            "id": "graduate",
+            "left": {
+              "en": "A graduate still has the password of the team's account",
+              "tr": "Mezun olan bir üyede hâlâ takım hesabının parolası var"
+            },
+            "right": {
+              "en": "Remove access when someone's affiliation with the team ends",
+              "tr": "Birinin takımla bağı bittiğinde erişimini kaldır"
+            }
+          },
+          {
+            "id": "phished",
+            "left": {
+              "en": "Someone types the team password into a fake login page",
+              "tr": "Biri takım parolasını sahte bir giriş sayfasına yazıyor"
+            },
+            "right": {
+              "en": "Multi-factor authentication on the account",
+              "tr": "Hesapta çok faktörlü kimlik doğrulama"
+            }
+          },
+          {
+            "id": "shared-pass",
+            "left": {
+              "en": "Five people share one password, so nobody knows who changed the site",
+              "tr": "Beş kişi tek parolayı paylaşıyor, siteyi kimin değiştirdiğini kimse bilmiyor"
+            },
+            "right": {
+              "en": "Give each editor their own login",
+              "tr": "Her düzenleyiciye kendi girişini ver"
+            }
+          },
+          {
+            "id": "unseen",
+            "left": {
+              "en": "Messages to the team account are only seen by one student",
+              "tr": "Takım hesabına gelen mesajları yalnızca bir öğrenci görüyor"
+            },
+            "right": {
+              "en": "A trained adult oversees the team's communication channels",
+              "tr": "Eğitimli bir yetişkin takımın iletişim kanallarını denetliyor"
+            }
+          },
+          {
+            "id": "live-post",
+            "left": {
+              "en": "A post at a competition says exactly where the team is right now",
+              "tr": "Yarışmada atılan bir gönderi takımın şu anda tam olarak nerede olduğunu söylüyor"
+            },
+            "right": {
+              "en": "Don't share location or personal details publicly in real time",
+              "tr": "Konumu veya kişisel bilgileri anlık olarak herkese açık paylaşma"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "handover",
+        "type": "scenario",
+        "prompt": {
+          "en": "It is May. Selin, a graduating senior, set up the team's website and social accounts three years ago. All of them use her personal email and her phone for two-factor codes, and nobody else knows the passwords.",
+          "tr": "Mayıs ayındasınız. Mezun olacak son sınıf öğrencisi Selin, takımın web sitesini ve sosyal medya hesaplarını üç yıl önce kurdu. Hepsi onun kişisel e-postasını ve iki adımlı doğrulama kodları için onun telefonunu kullanıyor; parolaları başka kimse bilmiyor."
+        },
+        "explanation": {
+          "en": "FIRST's YPP asks teams to decide who has access to team platforms and to remove access when someone leaves; FIRST's guidelines suggest a team email address that more than one person can access. Moving the accounts to a team address with an adult as recovery contact, giving people their own logins and keeping MFA on, before the person leaves, is what makes that possible.",
+          "tr": "FIRST'ün YPP'si takımlardan platformlara kimin erişeceğine karar vermelerini ve biri ayrıldığında erişimini kaldırmalarını ister; FIRST'ün belgesi de birden fazla kişinin erişebildiği bir takım e-posta adresi önerir. Hesapları kişi ayrılmadan önce, kurtarma kişisi bir yetişkin olan bir takım adresine taşımak, herkese kendi girişini vermek ve MFA'yı açık tutmak bunu mümkün kılar."
+        },
+        "hint": {
+          "en": "What happens to the accounts on the day Selin's phone number changes?",
+          "tr": "Selin'in telefon numarasının değiştiği gün hesaplara ne olur?"
+        },
+        "start": "plan",
+        "nodes": [
+          {
+            "id": "plan",
+            "text": {
+              "en": "What do you do before Selin graduates?",
+              "tr": "Selin mezun olmadan önce ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "later",
+                "text": {
+                  "en": "Nothing yet; Selin promised to help whenever the team needs her",
+                  "tr": "Şimdilik hiçbir şey; Selin takımın ihtiyacı olduğunda yardım edeceğine söz verdi"
+                },
+                "next": "locked-out"
+              },
+              {
+                "id": "group-chat",
+                "text": {
+                  "en": "Ask Selin to post all the passwords in the team group chat so everyone has them",
+                  "tr": "Selin'den bütün parolaları herkes erişebilsin diye takım grup sohbetine yazmasını iste"
+                },
+                "next": "leaked"
+              },
+              {
+                "id": "migrate",
+                "text": {
+                  "en": "Sit down with Selin and a mentor and move every account to the team email, with a mentor as recovery contact",
+                  "tr": "Selin ve bir mentorla oturup her hesabı, kurtarma kişisi bir mentor olan takım e-postasına taşıyın"
+                },
+                "next": "access"
+              }
+            ]
+          },
+          {
+            "id": "locked-out",
+            "text": {
+              "en": "In October Selin is at university abroad with a new phone number. The site's domain is about to expire and nobody can receive the two-factor codes. The team loses the account and has to start a new one, losing its followers and links.",
+              "tr": "Ekimde Selin yurt dışında üniversitede ve telefon numarası değişmiş. Sitenin alan adının süresi dolmak üzere ve kimse iki adımlı doğrulama kodlarını alamıyor. Takım hesabı kaybediyor ve takipçilerini ve bağlantılarını kaybederek yeni bir hesap açmak zorunda kalıyor."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "leaked",
+            "text": {
+              "en": "Forty people, including former members, now have the passwords in a chat history. When someone posts something offensive from the team account, there is no way to tell who it was, and FIRST's YPP advice to remove access when people leave has become impossible.",
+              "tr": "Eski üyeler de dahil kırk kişinin sohbet geçmişinde artık parolalar var. Biri takım hesabından saldırgan bir şey paylaştığında bunun kim olduğunu anlamanın yolu yok; FIRST'ün YPP'sinin ayrılanların erişimini kaldırma önerisi de artık uygulanamaz hâle geldi."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "access",
+            "text": {
+              "en": "The accounts now belong to the team address. How do the new PR members get in?",
+              "tr": "Hesaplar artık takım adresine ait. Yeni PR üyeleri nasıl giriş yapacak?"
+            },
+            "choices": [
+              {
+                "id": "own-logins",
+                "text": {
+                  "en": "Each gets their own editor or admin role where the platform allows it, with two-factor on, and the mentor keeps an access list",
+                  "tr": "Platformun izin verdiği yerde her birine iki adımlı doğrulama açık olarak kendi düzenleyici veya yönetici rolü verilir; mentor da bir erişim listesi tutar"
+                },
+                "next": "handed-over"
+              },
+              {
+                "id": "disable-mfa",
+                "text": {
+                  "en": "Turn two-factor off so that sharing one login is easier",
+                  "tr": "Tek bir girişi paylaşmak kolay olsun diye iki adımlı doğrulamayı kapat"
+                },
+                "next": "hijacked"
+              }
+            ]
+          },
+          {
+            "id": "hijacked",
+            "text": {
+              "en": "Two months later a member types the shared password into a fake \"verify your account\" page. With no second factor, the attacker takes over the account and posts scams under the team's name. CISA's point is exactly that a stolen password alone should not be enough.",
+              "tr": "İki ay sonra bir üye ortak parolayı sahte bir \"hesabınızı doğrulayın\" sayfasına yazıyor. İkinci bir faktör olmadığı için saldırgan hesabı ele geçiriyor ve takımın adıyla dolandırıcılık gönderileri paylaşıyor. CISA'nın vurguladığı nokta tam da çalınan bir parolanın tek başına yetmemesi gerektiğidir."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "handed-over",
+            "text": {
+              "en": "Selin graduates and her access is removed on the same day without anything breaking. Next year the mentor's access list shows exactly who to remove and who to add.",
+              "tr": "Selin mezun oluyor ve erişimi hiçbir şey bozulmadan aynı gün kaldırılıyor. Ertesi yıl mentorun erişim listesi kimin çıkarılıp kimin ekleneceğini tam olarak gösteriyor."
+            },
+            "outcome": "success"
+          }
+        ]
+      }
+    }
+  ]
+}

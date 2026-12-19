@@ -1,0 +1,54 @@
+{
+  "slug": "team-newsletter",
+  "track": "pr",
+  "title": {
+    "en": "Team newsletter",
+    "tr": "Takım bülteni"
+  },
+  "summary": {
+    "en": "A regular email update sent directly to the team's supporters: sponsors, families, mentors, alumni and school staff.",
+    "tr": "Takımın destekçilerine, yani sponsorlara, ailelere, mentorlara, mezunlara ve okul personeline doğrudan gönderilen düzenli e-posta güncellemesi."
+  },
+  "detail": {
+    "en": "FIRST's Fundraising Guide (Rev. July 2026) recommends consistent, positive communication with sponsors: short email updates throughout the year, updates before and/or after competitions, invitations to events and thank-you notes, and says the format matters less than keeping it going. A newsletter is one way to do that.\n\nGeneral practice: a sustainable rhythm (for example monthly in season plus after each event), one lead story, a specific thank-you, upcoming dates, one call to action and an easy way to stop receiving it. Open counts are unreliable because automated activity such as Apple Mail Privacy Protection can inflate them (Mailchimp); clicks, replies and attendance are stronger signals. Addresses go in a newsletter tool or BCC, never in visible fields.",
+    "tr": "FIRST'ün Fundraising Guide belgesi (Rev. Temmuz 2026), sponsorlarla tutarlı ve olumlu iletişim önerir: yıl boyunca kısa e-posta güncellemeleri, yarışmalardan önce ve/veya sonra güncellemeler, etkinlik davetleri ve teşekkür notları; belgeye göre biçim, iletişimi sürdürmek kadar önemli değildir. Bülten bunu yapmanın bir yoludur.\n\nGenel pratik: sürdürülebilir bir ritim (örneğin sezonda ayda bir ve her etkinlikten sonra), tek bir ana haber, somut bir teşekkür, yaklaşan tarihler, tek bir eylem çağrısı ve almayı bırakmanın kolay bir yolu. Açılma sayıları güvenilir değildir, çünkü Apple Mail Privacy Protection gibi otomatik etkinlikler onları şişirebilir (Mailchimp); tıklamalar, cevaplar ve katılım daha güçlü işaretlerdir. Adresler bir bülten aracına veya BCC'ye konur, asla görünür alanlara yazılmaz."
+  },
+  "usage": {
+    "en": "The PR subteam collects one update per subteam, drafts the issue, checks dates and photo consent, has a mentor review it, sends a test to itself, then sends to the list and records clicks and replies for the sponsor report.",
+    "tr": "PR alt ekibi her alt ekipten bir güncelleme toplar, sayıyı taslak olarak yazar, tarihleri ve fotoğraf onayını kontrol eder, bir mentora inceletir, kendine bir deneme gönderir, sonra listeye gönderir ve sponsor raporu için tıklamaları ve cevapları kaydeder."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A wrong open-house date goes out to the whole list. The team sends a short email titled \"Correction: open house is 19 April\" the same day, fixes the date on the website and in posts, and adds a second reader for dates to its checklist.",
+        "tr": "Yanlış bir açık gün tarihi bütün listeye gidiyor. Takım aynı gün \"Düzeltme: açık gün 19 Nisan\" başlıklı kısa bir e-posta gönderiyor, web sitesindeki ve gönderilerdeki tarihi düzeltiyor ve kontrol listesine tarihler için ikinci bir okuyucu ekliyor."
+      }
+    }
+  ],
+  "related": [
+    "content-calendar",
+    "engagement-metrics",
+    "call-to-action",
+    "youth-protection"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide (Online Presence, Sponsor packet, Sponsor relationships)",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://mailchimp.com/help/about-apple-mpp/",
+      "title": "About Bot Activity and Bot Filtering (Mailchimp Help)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/resource/ypp/ypp-guice_best-practices-for-online-communication-platforms-and-digital-interaction.pdf",
+      "title": "FIRST Youth Protection Program – Appendix D: Best Practices for Online Communication Platforms and Digital Interaction",
+      "version": "YPP Guide, August 2026",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

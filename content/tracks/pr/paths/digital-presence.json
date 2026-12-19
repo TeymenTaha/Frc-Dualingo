@@ -1,0 +1,89 @@
+{
+  "slug": "digital-presence",
+  "title": {
+    "en": "Website and Digital Presence",
+    "tr": "Web Sitesi ve Dijital Varlık"
+  },
+  "description": {
+    "en": "Build a clear, accessible team website, keep the team safe online and keep supporters informed.",
+    "tr": "Açık ve erişilebilir bir takım web sitesi kur, takımı internette güvende tut ve destekçileri bilgilendir."
+  },
+  "requires": [
+    "media-and-documentation"
+  ],
+  "stages": [
+    {
+      "slug": "team-website",
+      "title": {
+        "en": "Team Website",
+        "tr": "Takım Web Sitesi"
+      },
+      "lessons": [
+        {
+          "slug": "website-structure",
+          "title": {
+            "en": "Website Structure",
+            "tr": "Web Sitesi Yapısı"
+          },
+          "description": {
+            "en": "The pages a team site needs, clear navigation and keeping it current.",
+            "tr": "Bir takım sitesinin ihtiyaç duyduğu sayfalar, net gezinme ve siteyi güncel tutmak."
+          }
+        },
+        {
+          "slug": "web-accessibility",
+          "title": {
+            "en": "Web Accessibility",
+            "tr": "Web Erişilebilirliği"
+          },
+          "description": {
+            "en": "Alt text for links, colour contrast, headings, link text and captions.",
+            "tr": "Bağlantılar için alt text, renk kontrastı, başlıklar, bağlantı metni ve altyazılar."
+          }
+        },
+        {
+          "slug": "writing-for-the-web",
+          "title": {
+            "en": "Writing for the Web",
+            "tr": "Web İçin Yazmak"
+          },
+          "description": {
+            "en": "Scannable pages, clear titles and links, and two languages kept in sync.",
+            "tr": "Taranabilir sayfalar, net başlıklar ve bağlantılar, birbiriyle uyumlu iki dil."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "digital-care",
+      "title": {
+        "en": "Digital Care",
+        "tr": "Dijital Özen"
+      },
+      "lessons": [
+        {
+          "slug": "online-safety-and-privacy",
+          "title": {
+            "en": "Online Safety and Privacy",
+            "tr": "Çevrimiçi Güvenlik ve Gizlilik"
+          },
+          "description": {
+            "en": "Protecting students' personal information and securing team accounts.",
+            "tr": "Öğrencilerin kişisel bilgilerini korumak ve takım hesaplarını güvene almak."
+          }
+        },
+        {
+          "slug": "newsletters-and-updates",
+          "title": {
+            "en": "Newsletters and Updates",
+            "tr": "Bültenler ve Güncellemeler"
+          },
+          "description": {
+            "en": "Regular updates for sponsors and families, honest numbers and fixing mistakes.",
+            "tr": "Sponsorlar ve aileler için düzenli güncellemeler, dürüst sayılar ve hataları düzeltmek."
+          }
+        }
+      ]
+    }
+  ]
+}

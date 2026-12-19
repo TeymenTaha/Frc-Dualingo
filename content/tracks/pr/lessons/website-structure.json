@@ -1,0 +1,445 @@
+{
+  "slug": "website-structure",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide (Online Presence, Sponsor packet, Sponsor relationships)",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://info.firstinspires.org/hubfs/web/program/ftc/guide-team-social-media-and-website.pdf",
+      "title": "Social Media and Website Guidelines (FIRST Tech Challenge; principles also used here for FRC)",
+      "version": "Last updated June 25, 2024",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/about/policy/first-brand-guidelines.pdf",
+      "title": "FIRST Branding & Design Guidelines",
+      "version": "As of May 8, 2020",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/about/policy/FIRST-YPP-ProgramGuide.pdf",
+      "title": "FIRST Youth Protection Program Guide (Team Requirements, Event guidance, Appendix D)",
+      "version": "Last updated August 2026",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Why a team website?**\n\nFIRST's Fundraising Guide (Rev. July 2026) says that even a basic online presence gives your team legitimacy when you approach donors: it is proof that the team exists and does what you say it does. It can be a simple site built with free tools, with the key points of your story and how to donate.\n\nFIRST's Social Media and Website Guidelines (written for FIRST Tech Challenge, but the advice fits any FIRST team) compare the channels:\n\n- A **website** is the best place for information that stays fairly stable. Once it exists, it mainly needs maintenance.\n- **Social media** suits frequent updates and only works with a regular posting rhythm.\n- Cross-post without overdoing it: mention the website in posts when it has new information, and link your social accounts from the website.\n\nSo a **[[concept:team-website|team website]]** is your team's permanent address online: the page a sponsor, a family or a judge opens when they want the full picture. It is part of your **[[concept:team-brand|team brand]]**, so it should use the same name, colours and voice as everything else.",
+        "tr": "**Takımın neden bir web sitesi olmalı?**\n\nFIRST'ün Fundraising Guide belgesi (Rev. Temmuz 2026), basit bir çevrimiçi varlığın bile bağışçılara giderken takıma güvenilirlik kazandırdığını söyler: takımın gerçekten var olduğunun ve söylediği işleri yaptığının kanıtıdır. Bu, ücretsiz araçlarla yapılmış basit bir site olabilir; içinde hikâyenin ana noktaları ve nasıl bağış yapılacağı yer alır.\n\nFIRST'ün Social Media and Website Guidelines belgesi (FIRST Tech Challenge için yazılmış ama tavsiyeleri her FIRST takımına uyar) kanalları şöyle karşılaştırır:\n\n- **Web sitesi**, pek değişmeyen bilgiler için en iyi yerdir. Bir kez kurulduktan sonra çoğunlukla bakım ister.\n- **Sosyal medya** sık güncellemeler içindir ve ancak düzenli paylaşımla işe yarar.\n- Abartmadan çapraz paylaş: sitede yeni bilgi olduğunda gönderilerde siteden bahset, siteden de sosyal medya hesaplarına bağlantı ver.\n\nYani **[[concept:team-website|takım web sitesi]]**, takımının internetteki kalıcı adresidir: bir sponsor, bir aile ya da bir hakem tüm resmi görmek istediğinde açtığı sayfa. Site, **[[concept:team-brand|takım markasının]]** bir parçası olduğu için diğer her şeyle aynı adı, renkleri ve üslubu kullanmalıdır."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "site-or-social",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "According to FIRST's Social Media and Website Guidelines, which information belongs mainly on the team website rather than in a stream of social posts?",
+          "tr": "FIRST'ün Social Media and Website Guidelines belgesine göre hangi bilgi, sosyal medya gönderileri yerine öncelikle takım web sitesinde yer almalı?"
+        },
+        "explanation": {
+          "en": "The guidelines describe a website as the tool for information that stays fairly stable, while social media needs regular, frequent posts. Who the team is, what it does and how to contact or support it changes rarely, so it belongs on the site; daily build progress and live event moments belong on social media (and can link back to the site).",
+          "tr": "Belge, web sitesini pek değişmeyen bilgiler için uygun araç olarak tanımlar; sosyal medya ise düzenli ve sık paylaşım ister. Takımın kim olduğu, ne yaptığı ve onunla nasıl iletişim kurulacağı ya da nasıl destek olunacağı nadiren değişir, bu yüzden sitede durmalıdır. Günlük yapım ilerlemesi ve etkinlik anları sosyal medyaya aittir (ve siteye bağlantı verebilir)."
+        },
+        "hint": {
+          "en": "Which of these will still be true next month?",
+          "tr": "Bunlardan hangisi gelecek ay da geçerli olacak?"
+        },
+        "options": [
+          {
+            "id": "about",
+            "text": {
+              "en": "Who the team is, what it does and how to contact or support it",
+              "tr": "Takımın kim olduğu, ne yaptığı ve onunla nasıl iletişim kurulacağı ya da nasıl destek olunacağı"
+            }
+          },
+          {
+            "id": "daily",
+            "text": {
+              "en": "Daily photos of today's build session",
+              "tr": "Bugünkü çalışmadan günlük fotoğraflar"
+            },
+            "feedback": {
+              "en": "Daily progress changes too often for a website; the guidelines point frequent updates to social media.",
+              "tr": "Günlük ilerleme bir web sitesi için çok sık değişir; belge sık güncellemeleri sosyal medyaya yönlendirir."
+            }
+          },
+          {
+            "id": "poll",
+            "text": {
+              "en": "A quick poll asking followers to vote on the robot's name",
+              "tr": "Takipçilerden robotun adını oylamalarını isteyen kısa bir anket"
+            },
+            "feedback": {
+              "en": "Polls and questions are engagement tools the guidelines suggest for social media, not stable website content.",
+              "tr": "Anketler ve sorular, belgenin sosyal medya için önerdiği etkileşim araçlarıdır; kalıcı site içeriği değildir."
+            }
+          },
+          {
+            "id": "live",
+            "text": {
+              "en": "A live update of the current match score",
+              "tr": "Mevcut maçın skoruna dair anlık güncelleme"
+            },
+            "feedback": {
+              "en": "A live score is out of date within minutes; it belongs on a fast channel, not on a page people visit months later.",
+              "tr": "Anlık skor dakikalar içinde eskir; aylar sonra ziyaret edilen bir sayfaya değil, hızlı bir kanala aittir."
+            }
+          }
+        ],
+        "correct": [
+          "about"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**The pages most team sites need**\n\nThere is no FIRST rule for team websites; the structure below is general web practice, built from what FIRST's Fundraising Guide says a sponsor or donor needs to find (team name and number, the towns or schools you serve, your mission and goals, why you ask for support, sponsor recognition and how to donate):\n\n1. **About**: team number and name, school or town, mission, a short history.\n2. **Robot**: this season's robot and how it was built.\n3. **Outreach**: what you do in your community and what changed because of it.\n4. **Sponsors**: thanks to each sponsor, with their logo and a link to their site (the Fundraising Guide lists logos and website links as common sponsor benefits), plus how to become a sponsor.\n5. **Contact**: a team email address that adults on the team can see, not students' personal phone numbers.\n\nFIRST's guidelines add that the site must be easy to navigate: people should be able to tell what each part of a page is and how to get around. Keep the same short menu on every page, and link to FIRST's site so visitors can learn more. If you use FIRST logos, follow FIRST's Branding & Design Guidelines: current-season use, with your team name or number shown.",
+        "tr": "**Çoğu takım sitesinin ihtiyaç duyduğu sayfalar**\n\nTakım web siteleri için bir FIRST kuralı yoktur; aşağıdaki yapı genel web pratiğidir ve FIRST'ün Fundraising Guide belgesinin bir sponsorun veya bağışçının bulması gerektiğini söylediği bilgilerden (takım adı ve numarası, hizmet ettiğiniz şehirler veya okullar, misyon ve hedefler, neden destek istediğiniz, sponsorların nasıl tanıtıldığı ve nasıl bağış yapılacağı) türetilmiştir:\n\n1. **Hakkımızda**: takım numarası ve adı, okul veya şehir, misyon, kısa bir geçmiş.\n2. **Robot**: bu sezonun robotu ve nasıl yapıldığı.\n3. **Outreach**: toplumda ne yaptığınız ve bunun sonucunda neyin değiştiği.\n4. **Sponsorlar**: her sponsora teşekkür, logosu ve sitesine bağlantıyla (Fundraising Guide, logoları ve web sitesi bağlantılarını yaygın sponsor faydaları arasında sayar), ayrıca nasıl sponsor olunacağı.\n5. **İletişim**: öğrencilerin kişisel telefon numaraları değil, takımdaki yetişkinlerin de görebildiği bir takım e-posta adresi.\n\nFIRST'ün belgesi, sitenin kolay gezilebilir olması gerektiğini de ekler: ziyaretçi sayfanın her parçasının ne olduğunu ve nasıl dolaşacağını anlayabilmeli. Her sayfada aynı kısa menüyü kullan ve ziyaretçiler daha fazlasını öğrenebilsin diye FIRST'ün sitesine bağlantı ver. FIRST logolarını kullanıyorsan FIRST'ün Branding & Design Guidelines kurallarına uy: mevcut sezonla ilgili kullanım ve yanında takım adı veya numarası."
+      },
+      "image": {
+        "file": "website-structure-site-map.svg",
+        "alt": {
+          "en": "A site map. At the top is a navigation bar with six numbered items: H for the home page and 1 to 5. Below it, the home page box (a house icon) branches into five page boxes: 1 an information sign, 2 a robot, 3 a group of people, 4 a star on a ribbon, 5 an envelope. The same six items appear in the bar on every page, so a visitor can reach any main page in one click.",
+          "tr": "Bir site haritası. Üstte altı numaralı öğeli bir gezinme çubuğu var: ana sayfa için H ve 1'den 5'e kadar sayfalar. Altında ev simgeli ana sayfa kutusu beş sayfa kutusuna ayrılıyor: 1 bilgi işareti, 2 robot, 3 bir grup insan, 4 kurdeleli yıldız, 5 zarf. Aynı altı öğe her sayfadaki çubukta yer aldığı için ziyaretçi her ana sayfaya tek tıkla ulaşabiliyor."
+        },
+        "caption": {
+          "en": "A flat site map: H = Home, 1 = About, 2 = Robot, 3 = Outreach, 4 = Sponsors, 5 = Contact. The menu bar is identical on every page.",
+          "tr": "Düz bir site haritası: H = Ana sayfa, 1 = Hakkımızda, 2 = Robot, 3 = Outreach, 4 = Sponsorlar, 5 = İletişim. Menü çubuğu her sayfada aynıdır."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "page-content",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each piece of content to the page where a visitor would look for it.",
+          "tr": "Her içeriği, bir ziyaretçinin onu arayacağı sayfayla eşleştir."
+        },
+        "explanation": {
+          "en": "Visitors look for things where the menu label promises them. The mission and history describe the team (About); the drivetrain and season robot belong on Robot; workshops and their results are Outreach; logos and the sponsorship offer go on Sponsors; and the team email goes on Contact.",
+          "tr": "Ziyaretçiler bir şeyi menü etiketinin vaat ettiği yerde arar. Misyon ve geçmiş takımı anlatır (Hakkımızda); sürüş sistemi ve sezon robotu Robot sayfasına aittir; atölyeler ve sonuçları Outreach'tir; logolar ve sponsorluk teklifi Sponsorlar sayfasına, takım e-postası da İletişim sayfasına gider."
+        },
+        "hint": {
+          "en": "Read each menu label as a promise to the visitor.",
+          "tr": "Her menü etiketini ziyaretçiye verilmiş bir söz gibi oku."
+        },
+        "pairs": [
+          {
+            "id": "mission",
+            "left": {
+              "en": "Mission statement and the year the team was founded",
+              "tr": "Misyon cümlesi ve takımın kuruluş yılı"
+            },
+            "right": {
+              "en": "About",
+              "tr": "Hakkımızda"
+            }
+          },
+          {
+            "id": "drivetrain",
+            "left": {
+              "en": "Photos and a short explanation of this season's drivetrain",
+              "tr": "Bu sezonun sürüş sisteminin fotoğrafları ve kısa açıklaması"
+            },
+            "right": {
+              "en": "Robot",
+              "tr": "Robot"
+            }
+          },
+          {
+            "id": "workshops",
+            "left": {
+              "en": "Results of the coding workshops you ran at three schools",
+              "tr": "Üç okulda düzenlediğiniz kodlama atölyelerinin sonuçları"
+            },
+            "right": {
+              "en": "Outreach",
+              "tr": "Outreach"
+            }
+          },
+          {
+            "id": "tiers",
+            "left": {
+              "en": "Sponsor logos and how a company can support the team",
+              "tr": "Sponsor logoları ve bir şirketin takımı nasıl destekleyebileceği"
+            },
+            "right": {
+              "en": "Sponsors",
+              "tr": "Sponsorlar"
+            }
+          },
+          {
+            "id": "email",
+            "left": {
+              "en": "The team email address",
+              "tr": "Takımın e-posta adresi"
+            },
+            "right": {
+              "en": "Contact",
+              "tr": "İletişim"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Keeping it alive**\n\nA website that still shows last season's robot tells visitors the team is inactive. FIRST's guidelines recommend updating the site at least 3–4 times a year: new photos, new dates, the new season's logos. Tie those updates to moments you already have: kickoff, the end of build, after each event, and the end of the season. Put them in your **[[concept:content-calendar|content calendar]]** with an owner, just like posts.\n\nEach page should also lead somewhere: a Sponsors page ends with how to become a sponsor, an Outreach page with how a school can invite you. That is the page's **[[concept:call-to-action|call to action]]**.",
+        "tr": "**Siteyi canlı tutmak**\n\nHâlâ geçen sezonun robotunu gösteren bir site, ziyaretçilere takımın faal olmadığını söyler. FIRST'ün belgesi siteyi yılda en az 3–4 kez güncellemeyi önerir: yeni fotoğraflar, yeni tarihler, yeni sezonun logoları. Bu güncellemeleri zaten var olan anlara bağla: sezon açılışı (kickoff), yapım döneminin sonu, her etkinlikten sonrası ve sezon sonu. Bunları gönderiler gibi bir sorumluyla birlikte **[[concept:content-calendar|içerik takvimine]]** yaz.\n\nHer sayfa ziyaretçiyi bir yere de götürmeli: Sponsorlar sayfası nasıl sponsor olunacağıyla, Outreach sayfası bir okulun sizi nasıl davet edebileceğiyle biter. Bu, sayfanın **[[concept:call-to-action|eylem çağrısıdır]]**."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "update-rhythm",
+        "type": "true-false",
+        "prompt": {
+          "en": "A team website is finished once it is published; FIRST's guidelines say it does not need regular updates the way social media does.",
+          "tr": "Bir takım web sitesi yayımlandığında bitmiştir; FIRST'ün belgesi, sitenin sosyal medya gibi düzenli güncelleme gerektirmediğini söyler."
+        },
+        "explanation": {
+          "en": "False. The guidelines say a website needs less frequent updates than social media, but still recommend updating it at least 3–4 times a year (new photos, dates, season logos) so it stays fresh and accurate.",
+          "tr": "Yanlış. Belge, web sitesinin sosyal medyadan daha seyrek güncelleme gerektirdiğini söyler ama sitenin taze ve doğru kalması için yine de yılda en az 3–4 kez güncellenmesini önerir (yeni fotoğraflar, tarihler, sezon logoları)."
+        },
+        "hint": {
+          "en": "Less often is not the same as never.",
+          "tr": "Daha seyrek, hiç demek değildir."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "refresh-order",
+        "type": "sequence",
+        "prompt": {
+          "en": "Your team's site still shows last season. Put the steps of the refresh in a sensible order.",
+          "tr": "Takımının sitesi hâlâ geçen sezonu gösteriyor. Siteyi yenileme adımlarını mantıklı bir sıraya koy."
+        },
+        "explanation": {
+          "en": "Start from purpose and audience (as FIRST's guidelines advise for any online presence), then decide what each page must contain and who owns it. Only then gather text and consented photos, update the pages, and check links and the phone view before publishing. Finally, announce it and plan the next update so the site does not go stale again. (General web practice.)",
+          "tr": "Her çevrimiçi varlık için FIRST'ün belgesinin önerdiği gibi amaç ve kitleyle başla, sonra her sayfanın ne içereceğine ve sorumlusunun kim olduğuna karar ver. Ancak ondan sonra metinleri ve onaylı fotoğrafları topla, sayfaları güncelle, yayımlamadan önce bağlantıları ve telefon görünümünü kontrol et. En sonda duyur ve sitenin yeniden eskimemesi için bir sonraki güncellemeyi planla. (Genel web pratiği.)"
+        },
+        "hint": {
+          "en": "You cannot check links on pages that are not written yet.",
+          "tr": "Henüz yazılmamış sayfalardaki bağlantıları kontrol edemezsin."
+        },
+        "items": [
+          {
+            "en": "Agree who the site is for this season (sponsors, families, new members)",
+            "tr": "Sitenin bu sezon kimin için olduğunda anlaş (sponsorlar, aileler, yeni üyeler)"
+          },
+          {
+            "en": "List what each page must say and give every page an owner",
+            "tr": "Her sayfanın ne söylemesi gerektiğini listele ve her sayfaya bir sorumlu ver"
+          },
+          {
+            "en": "Collect new text and photos, checking photo consent",
+            "tr": "Fotoğraf onayını kontrol ederek yeni metin ve fotoğrafları topla"
+          },
+          {
+            "en": "Update the pages and the menu",
+            "tr": "Sayfaları ve menüyü güncelle"
+          },
+          {
+            "en": "Check every link and view the site on a phone",
+            "tr": "Her bağlantıyı kontrol et ve siteye telefondan bak"
+          },
+          {
+            "en": "Publish, link it from social media and set the date of the next update",
+            "tr": "Yayımla, sosyal medyadan bağlantı ver ve bir sonraki güncellemenin tarihini belirle"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "contact-option",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "What should the Contact page show?",
+          "tr": "İletişim sayfasında ne yer almalı?"
+        },
+        "explanation": {
+          "en": "A team address that several people, including adults, can see keeps messages transparent and does not expose any student's personal details. FIRST's Youth Protection Program asks participants to avoid sharing unnecessary personal information and to keep communication with youth observable, and FIRST's guidelines suggest a clearly named team email address that more than one person can access.",
+          "tr": "Yetişkinler dahil birkaç kişinin görebildiği bir takım adresi, mesajları şeffaf tutar ve hiçbir öğrencinin kişisel bilgilerini açığa çıkarmaz. FIRST'ün Youth Protection Program'ı katılımcılardan gereksiz kişisel bilgi paylaşmamalarını ve gençlerle iletişimin gözlemlenebilir kalmasını ister; FIRST'ün belgesi de birden fazla kişinin erişebildiği, adı açıkça takımı belirten bir e-posta adresi önerir."
+        },
+        "hint": {
+          "en": "Who would see a message sent through each option?",
+          "tr": "Her seçenekte gönderilen bir mesajı kim görür?"
+        },
+        "options": [
+          {
+            "id": "team-email",
+            "text": {
+              "en": "A team email address (for example team9999@...) that the mentors can also read",
+              "tr": "Mentorların da okuyabildiği bir takım e-posta adresi (örneğin team9999@...)"
+            }
+          },
+          {
+            "id": "captain-phone",
+            "text": {
+              "en": "The team captain's mobile number, because the captain answers fastest",
+              "tr": "Takım kaptanının cep telefonu numarası, çünkü en hızlı kaptan cevap verir"
+            },
+            "feedback": {
+              "en": "A student's personal number is unnecessary personal information on a public page, and it moves contact with strangers into a private channel no adult can see.",
+              "tr": "Bir öğrencinin kişisel numarası herkese açık bir sayfada gereksiz kişisel bilgidir ve yabancılarla iletişimi hiçbir yetişkinin göremediği özel bir kanala taşır."
+            }
+          },
+          {
+            "id": "all-students",
+            "text": {
+              "en": "A table with every student's name and personal email so visitors can reach the right person",
+              "tr": "Ziyaretçiler doğru kişiye ulaşsın diye her öğrencinin adını ve kişisel e-postasını gösteren bir tablo"
+            },
+            "feedback": {
+              "en": "This publishes many students' personal details at once. Route messages through one team address and let the team forward them.",
+              "tr": "Bu, birçok öğrencinin kişisel bilgilerini aynı anda yayımlar. Mesajları tek bir takım adresinden al, takım bunları ilgili kişiye iletsin."
+            }
+          },
+          {
+            "id": "form-only",
+            "text": {
+              "en": "No contact details at all, so nobody can misuse them",
+              "tr": "Hiç iletişim bilgisi yok, böylece kimse kötüye kullanamaz"
+            },
+            "feedback": {
+              "en": "Then sponsors and schools cannot reach you. FIRST's Fundraising Guide expects your online presence to tell donors how to support the team.",
+              "tr": "O zaman sponsorlar ve okullar sana ulaşamaz. FIRST'ün Fundraising Guide belgesi, çevrimiçi varlığının bağışçılara takımı nasıl destekleyeceklerini anlatmasını bekler."
+            }
+          }
+        ],
+        "correct": [
+          "team-email"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "sponsor-visit",
+        "type": "scenario",
+        "prompt": {
+          "en": "On Monday a local company's manager tells you: \"I'll look at your website before our meeting on Friday.\" Your site still shows last season's robot, and the Donate link leads to an error page.",
+          "tr": "Pazartesi günü yerel bir şirketin müdürü sana şöyle diyor: \"Cuma günkü görüşmemizden önce web sitenize bakacağım.\" Siten hâlâ geçen sezonun robotunu gösteriyor ve Bağış bağlantısı bir hata sayfasına gidiyor."
+        },
+        "explanation": {
+          "en": "FIRST's Fundraising Guide says your online presence is the proof that the team exists and does what it claims, and that it should show how to donate. Fixing what the sponsor will see first (current season, working support link, accurate sponsor list) supports the meeting; a full redesign in four days or promising things that are not ready does not.",
+          "tr": "FIRST'ün Fundraising Guide belgesi, çevrimiçi varlığının takımın var olduğunun ve söylediklerini yaptığının kanıtı olduğunu ve nasıl bağış yapılacağını göstermesi gerektiğini söyler. Sponsorun ilk göreceği şeyleri düzeltmek (güncel sezon, çalışan destek bağlantısı, doğru sponsor listesi) görüşmeyi destekler; dört günde baştan tasarım yapmak ya da hazır olmayan şeyler vaat etmek desteklemez."
+        },
+        "hint": {
+          "en": "What will the manager look at first, and what can you really finish by Friday?",
+          "tr": "Müdür ilk neye bakacak ve Cuma'ya kadar gerçekten neyi bitirebilirsin?"
+        },
+        "start": "plan",
+        "nodes": [
+          {
+            "id": "plan",
+            "text": {
+              "en": "You have four days. What do you do?",
+              "tr": "Dört günün var. Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "redesign",
+                "text": {
+                  "en": "Start a complete redesign with a new layout and colours",
+                  "tr": "Yeni düzen ve renklerle siteyi baştan tasarlamaya başla"
+                },
+                "next": "half-done"
+              },
+              {
+                "id": "essentials",
+                "text": {
+                  "en": "Fix the essentials: current robot and season, a working Donate/Sponsor link, this season's sponsor list",
+                  "tr": "Temel şeyleri düzelt: güncel robot ve sezon, çalışan bir Bağış/Sponsor bağlantısı, bu sezonun sponsor listesi"
+                },
+                "next": "sponsors-page"
+              },
+              {
+                "id": "ignore",
+                "text": {
+                  "en": "Leave the site; you will explain everything in person",
+                  "tr": "Siteye dokunma; her şeyi yüz yüze anlatırsın"
+                },
+                "next": "first-look"
+              }
+            ]
+          },
+          {
+            "id": "half-done",
+            "text": {
+              "en": "On Thursday night the new design is half finished and you publish it anyway. The manager finds empty placeholder pages and the same broken link. The redesign was worth doing, but after the meeting, not instead of the essentials.",
+              "tr": "Perşembe gecesi yeni tasarım yarım kalmış ve yine de yayımlıyorsunuz. Müdür boş taslak sayfalar ve aynı bozuk bağlantıyla karşılaşıyor. Yeniden tasarım yapmaya değerdi ama görüşmeden sonra; temel düzeltmelerin yerine değil."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "first-look",
+            "text": {
+              "en": "The manager sees an inactive-looking team and an error page. In the meeting you spend the first ten minutes explaining that the team is still active, instead of talking about what a sponsorship would make possible.",
+              "tr": "Müdür faal görünmeyen bir takım ve bir hata sayfası görüyor. Görüşmede ilk on dakikayı, sponsorluğun neleri mümkün kılacağını anlatmak yerine takımın hâlâ faal olduğunu açıklamakla geçiriyorsun."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "sponsors-page",
+            "text": {
+              "en": "While updating the Sponsors page you notice two of last season's sponsors did not renew. What do you do with their logos?",
+              "tr": "Sponsorlar sayfasını güncellerken geçen sezonun iki sponsorunun desteğini yenilemediğini fark ediyorsun. Logolarıyla ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "keep-all",
+                "text": {
+                  "en": "Keep them: a longer sponsor list looks more impressive",
+                  "tr": "Bırak: daha uzun bir sponsor listesi daha etkileyici görünür"
+                },
+                "next": "inflated"
+              },
+              {
+                "id": "past",
+                "text": {
+                  "en": "Show this season's sponsors as current and move the others to a clearly labelled \"Past sponsors – thank you\" section",
+                  "tr": "Bu sezonun sponsorlarını güncel olarak göster, diğerlerini açıkça etiketlenmiş \"Geçmiş sponsorlarımız – teşekkürler\" bölümüne taşı"
+                },
+                "next": "ready"
+              }
+            ]
+          },
+          {
+            "id": "inflated",
+            "text": {
+              "en": "The manager recognises one of the logos and knows that company stopped sponsoring robotics this year. The list now looks exaggerated, which hurts trust right when you are asking for it.",
+              "tr": "Müdür logolardan birini tanıyor ve o şirketin bu yıl robotik sponsorluğunu bıraktığını biliyor. Liste artık abartılı görünüyor; bu da güveni tam da onu istediğin anda zedeliyor."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "ready",
+            "text": {
+              "en": "On Friday the manager says she liked seeing the new robot and that the site clearly showed what sponsors receive. The meeting starts from your plan for the season, and the honest past-sponsor section shows you keep your word about recognition.",
+              "tr": "Cuma günü müdür yeni robotu görmekten hoşlandığını ve sitenin sponsorların ne aldığını açıkça gösterdiğini söylüyor. Görüşme sezon planınızla başlıyor; dürüst geçmiş sponsorlar bölümü de tanıtım konusunda sözünüzü tuttuğunuzu gösteriyor."
+            },
+            "outcome": "success"
+          }
+        ]
+      }
+    }
+  ]
+}

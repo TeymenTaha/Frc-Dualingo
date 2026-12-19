@@ -1,0 +1,48 @@
+{
+  "slug": "youth-protection",
+  "track": "pr",
+  "title": {
+    "en": "FIRST Youth Protection Program (YPP)",
+    "tr": "FIRST Youth Protection Program (YPP)"
+  },
+  "summary": {
+    "en": "FIRST's program and guidance for keeping youth participants safe, including online: privacy, consent, transparent communication and reporting.",
+    "tr": "FIRST'ün genç katılımcıları internette de dahil güvende tutmaya yönelik programı ve yönlendirmeleri: gizlilik, onay, şeffaf iletişim ve bildirme."
+  },
+  "detail": {
+    "en": "The FIRST Youth Protection Program Guide (last updated August 2026) and its Appendix D on online communication ask participants to avoid sharing unnecessary personal information, keep personal information private, obtain appropriate consent before posting photos or videos of youth, and not share location or personal details publicly in real time at events. Adults should avoid private one-on-one electronic communication with youth, at least one trained and screened adult should oversee team communication channels, and teams should decide who has access to team platforms and remove access when someone leaves.\n\nConcerns can be reported to a trusted adult, a lead coach or mentor, the hosting organisation or FIRST Youth Protection. The Guide supplements, but does not replace, local laws and the hosting organisation's rules.",
+    "tr": "FIRST Youth Protection Program rehberi (son güncelleme Ağustos 2026) ve onun çevrimiçi iletişimle ilgili Ek D'si katılımcılardan gereksiz kişisel bilgi paylaşmamalarını, kişisel bilgileri gizli tutmalarını, gençlerin fotoğraf veya videolarını paylaşmadan önce uygun onay almalarını ve etkinliklerde konumu veya kişisel bilgileri anlık olarak herkese açık paylaşmamalarını ister. Yetişkinler gençlerle özel, birebir elektronik iletişimden kaçınmalı; eğitim almış ve taramadan geçmiş en az bir yetişkin takımın iletişim kanallarını denetlemeli; takımlar da platformlara kimin erişeceğine karar vermeli ve biri ayrıldığında erişimini kaldırmalıdır.\n\nEndişeler güvenilen bir yetişkine, baş koça veya mentora, ev sahibi kuruma ya da FIRST Youth Protection'a bildirilebilir. Rehber yerel yasaları ve ev sahibi kurumun kurallarını tamamlar ama onların yerini almaz."
+  },
+  "usage": {
+    "en": "PR members apply it every time they publish: no students' personal contact details or home addresses on the website, consent checked before photos go up, no live locations from events, team accounts overseen by an adult, and anything worrying shown to a mentor instead of handled alone. The exact rules come from the team's lead coach and school.",
+    "tr": "PR üyeleri bunu her yayında uygular: web sitesinde öğrencilerin kişisel iletişim bilgileri veya ev adresleri yok, fotoğraflar yüklenmeden önce onay kontrol edilir, etkinliklerden anlık konum paylaşılmaz, takım hesaplarını bir yetişkin denetler ve endişe verici her şey tek başına çözülmeye çalışılmak yerine bir mentora gösterilir. Kesin kurallar takımın baş koçundan ve okulundan gelir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A stranger messages the team account asking for a student's personal number \"for an internship\" and asks you not to involve adults. You share nothing, show the messages to your mentor and report the account on the platform.",
+        "tr": "Bir yabancı takım hesabına \"staj için\" bir öğrencinin kişisel numarasını isteyen bir mesaj atıyor ve yetişkinleri karıştırmamanı istiyor. Hiçbir şey paylaşmıyorsun, mesajları mentoruna gösteriyorsun ve hesabı platformda bildiriyorsun."
+      }
+    }
+  ],
+  "related": [
+    "photo-consent",
+    "team-website",
+    "team-newsletter",
+    "gracious-professionalism"
+  ],
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/about/policy/FIRST-YPP-ProgramGuide.pdf",
+      "title": "FIRST Youth Protection Program Guide (Team Requirements, Event guidance, Appendix D)",
+      "version": "Last updated August 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/resource/ypp/ypp-guice_best-practices-for-online-communication-platforms-and-digital-interaction.pdf",
+      "title": "FIRST Youth Protection Program – Appendix D: Best Practices for Online Communication Platforms and Digital Interaction",
+      "version": "YPP Guide, August 2026",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

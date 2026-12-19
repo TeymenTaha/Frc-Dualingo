@@ -1,0 +1,467 @@
+{
+  "slug": "newsletters-and-updates",
+  "sources": [
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/program/frc/resources/fundraising-guide.pdf",
+      "title": "FIRST Robotics Competition Fundraising Guide (Online Presence, Sponsor packet, Sponsor relationships)",
+      "version": "Rev. July 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://mailchimp.com/help/about-apple-mpp/",
+      "title": "About Bot Activity and Bot Filtering (Mailchimp Help)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/resource/ypp/ypp-guice_best-practices-for-online-communication-platforms-and-digital-interaction.pdf",
+      "title": "FIRST Youth Protection Program – Appendix D: Best Practices for Online Communication Platforms and Digital Interaction",
+      "version": "YPP Guide, August 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://www.firstinspires.org/hubfs/web/about/policy/FIRST-YPP-ProgramGuide.pdf",
+      "title": "FIRST Youth Protection Program Guide (Team Requirements, Event guidance, Appendix D)",
+      "version": "Last updated August 2026",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Why a newsletter?**\n\nSocial media reaches whoever the platform decides to show your post to. A **[[concept:team-newsletter|team newsletter]]** goes directly to the people who already support you: sponsors, families, mentors, alumni and school staff.\n\nFIRST's Fundraising Guide (Rev. July 2026) recommends nurturing sponsor relationships with consistent, positive communication: short email updates throughout the year, updates before and/or after competitions, invitations to outreach events and thank-you notes from students. It adds that the specific format matters less than keeping the communication going. A newsletter is one simple way to do that.\n\nA practical rhythm (general practice, not a FIRST rule) is one issue a month during the season plus one after each competition, and fewer in the off-season. Put the issues in your **[[concept:content-calendar|content calendar]]** next to your posts and site updates, so a newsletter never has to be written from nothing the night before.",
+        "tr": "**Neden bülten?**\n\nSosyal medya, platform gönderini kime göstermeye karar verirse ona ulaşır. **[[concept:team-newsletter|Takım bülteni]]** ise doğrudan seni zaten destekleyen kişilere gider: sponsorlar, aileler, mentorlar, mezunlar ve okul personeli.\n\nFIRST'ün Fundraising Guide belgesi (Rev. Temmuz 2026), sponsor ilişkilerini tutarlı ve olumlu iletişimle beslemeyi önerir: yıl boyunca kısa e-posta güncellemeleri, yarışmalardan önce ve/veya sonra güncellemeler, outreach etkinliklerine davetler ve öğrencilerden teşekkür notları. Belge, biçimin iletişimi sürdürmek kadar önemli olmadığını da ekler. Bülten bunu yapmanın basit bir yoludur.\n\nUygulanabilir bir ritim (FIRST kuralı değil, genel pratik) sezon boyunca ayda bir sayı ve her yarışmadan sonra bir sayı, sezon dışında ise daha az sayıdır. Sayıları gönderilerin ve site güncellemelerinin yanına, **[[concept:content-calendar|içerik takvimine]]** koy; böylece bir bülten hiçbir zaman bir gece önceden sıfırdan yazılmak zorunda kalmaz."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "sponsor-rhythm",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which plan best follows the advice in FIRST's Fundraising Guide for keeping sponsors informed?",
+          "tr": "Sponsorları bilgilendirmek için FIRST'ün Fundraising Guide belgesindeki tavsiyeye en iyi hangi plan uyar?"
+        },
+        "explanation": {
+          "en": "The Guide recommends consistent communication through the year, including short email updates and updates before and/or after competitions. A monthly update plus a short note after each event does exactly that without flooding inboxes.",
+          "tr": "Belge, yıl boyunca tutarlı iletişimi önerir; buna kısa e-posta güncellemeleri ve yarışmalardan önce ve/veya sonra güncellemeler dahildir. Aylık bir güncelleme ve her etkinlikten sonra kısa bir not, gelen kutularını doldurmadan tam olarak bunu yapar."
+        },
+        "hint": {
+          "en": "The Guide's key word is \"consistent\".",
+          "tr": "Belgedeki anahtar kelime \"tutarlı\"."
+        },
+        "options": [
+          {
+            "id": "monthly",
+            "text": {
+              "en": "A short monthly email during the season, plus a brief update after each competition",
+              "tr": "Sezon boyunca kısa bir aylık e-posta, ayrıca her yarışmadan sonra kısa bir güncelleme"
+            }
+          },
+          {
+            "id": "end-only",
+            "text": {
+              "en": "One long report at the end of the season with everything in it",
+              "tr": "Sezon sonunda her şeyi içeren uzun tek bir rapor"
+            },
+            "feedback": {
+              "en": "One report a year leaves sponsors hearing nothing for months; the Guide asks for updates throughout the year.",
+              "tr": "Yılda tek rapor, sponsorların aylarca hiçbir şey duymaması demektir; belge yıl boyunca güncelleme ister."
+            }
+          },
+          {
+            "id": "daily",
+            "text": {
+              "en": "A daily email during build season so sponsors see every step",
+              "tr": "Yapım döneminde sponsorlar her adımı görsün diye günlük e-posta"
+            },
+            "feedback": {
+              "en": "Daily emails are more than most sponsors want to read and quickly get ignored; that level of detail fits social media better.",
+              "tr": "Günlük e-postalar çoğu sponsorun okumak isteyeceğinden fazlasıdır ve çabucak görmezden gelinir; bu ayrıntı düzeyi sosyal medyaya daha uygundur."
+            }
+          },
+          {
+            "id": "when-asking",
+            "text": {
+              "en": "An email only when the team needs money",
+              "tr": "Yalnızca takımın paraya ihtiyacı olduğunda e-posta"
+            },
+            "feedback": {
+              "en": "If sponsors only hear from you when you ask for something, the relationship the Guide describes never forms.",
+              "tr": "Sponsorlar senden yalnızca bir şey istediğinde haber alırsa, belgenin anlattığı ilişki hiç oluşmaz."
+            }
+          }
+        ],
+        "correct": [
+          "monthly"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "issue-parts",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each section of a newsletter issue to its job.",
+          "tr": "Bülten sayısının her bölümünü göreviyle eşleştir."
+        },
+        "explanation": {
+          "en": "A good issue leads with one story, thanks supporters specifically, gives the dates people need, asks for one clear action and makes it easy to reply or stop receiving it. (General newsletter practice; the specific thank-you follows FIRST's Fundraising Guide advice to tell sponsors what their support made possible.)",
+          "tr": "İyi bir sayı tek bir hikâyeyle açılır, destekçilere somut olarak teşekkür eder, insanların ihtiyaç duyduğu tarihleri verir, tek ve net bir eylem ister ve cevap vermeyi ya da almayı bırakmayı kolaylaştırır. (Genel bülten pratiği; somut teşekkür, FIRST'ün Fundraising Guide belgesinin sponsorlara desteklerinin neyi mümkün kıldığını anlatma önerisine dayanır.)"
+        },
+        "hint": {
+          "en": "Each section answers a different reader question.",
+          "tr": "Her bölüm okuyucunun farklı bir sorusunu yanıtlar."
+        },
+        "pairs": [
+          {
+            "id": "lead",
+            "left": {
+              "en": "Lead story with one photo",
+              "tr": "Tek fotoğraflı ana haber"
+            },
+            "right": {
+              "en": "Shows the most important thing that happened this month",
+              "tr": "Bu ay olan en önemli şeyi gösterir"
+            }
+          },
+          {
+            "id": "thanks",
+            "left": {
+              "en": "\"Thanks to our sponsors\" section",
+              "tr": "\"Sponsorlarımıza teşekkürler\" bölümü"
+            },
+            "right": {
+              "en": "Says what a specific sponsor's support made possible",
+              "tr": "Belirli bir sponsorun desteğinin neyi mümkün kıldığını söyler"
+            }
+          },
+          {
+            "id": "dates",
+            "left": {
+              "en": "Upcoming dates",
+              "tr": "Yaklaşan tarihler"
+            },
+            "right": {
+              "en": "Tells families and sponsors when and where they can see the team",
+              "tr": "Ailelere ve sponsorlara takımı ne zaman ve nerede görebileceklerini söyler"
+            }
+          },
+          {
+            "id": "cta",
+            "left": {
+              "en": "One call to action",
+              "tr": "Tek eylem çağrısı"
+            },
+            "right": {
+              "en": "Asks readers to do one specific thing, such as come to the open house",
+              "tr": "Okurlardan belirli tek bir şey ister; örneğin açık güne gelmek"
+            }
+          },
+          {
+            "id": "footer",
+            "left": {
+              "en": "Footer",
+              "tr": "Alt bilgi"
+            },
+            "right": {
+              "en": "Gives the team contact address and a way to stop receiving the newsletter",
+              "tr": "Takımın iletişim adresini ve bülteni almayı bırakmanın yolunu verir"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "issue-workflow",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the steps of producing one newsletter issue in order.",
+          "tr": "Bir bülten sayısını hazırlamanın adımlarını sıraya koy."
+        },
+        "explanation": {
+          "en": "Content comes first, then the draft. Facts and photo consent are checked before a mentor reviews it, so the mentor sees the final version. A test send to yourself catches broken links and layout problems before the whole list sees them, and recording the results feeds the next issue. (General practice.)",
+          "tr": "Önce içerik, sonra taslak gelir. Gerçekler ve fotoğraf onayı mentor incelemeden önce kontrol edilir, böylece mentor son hâli görür. Kendine yapılan deneme gönderimi, bozuk bağlantıları ve düzen sorunlarını tüm liste görmeden yakalar; sonuçları kaydetmek de bir sonraki sayıyı besler. (Genel pratik.)"
+        },
+        "hint": {
+          "en": "What must be true before the whole list receives it?",
+          "tr": "Tüm liste bülteni almadan önce neyin doğru olması gerekir?"
+        },
+        "items": [
+          {
+            "en": "Collect one update and photo from each subteam",
+            "tr": "Her alt ekipten bir güncelleme ve bir fotoğraf topla"
+          },
+          {
+            "en": "Write the draft around one lead story",
+            "tr": "Taslağı tek bir ana haber etrafında yaz"
+          },
+          {
+            "en": "Check dates, names and photo consent",
+            "tr": "Tarihleri, isimleri ve fotoğraf onayını kontrol et"
+          },
+          {
+            "en": "Have a mentor review the issue",
+            "tr": "Sayıyı bir mentora inceletin"
+          },
+          {
+            "en": "Send a test to yourself and click every link",
+            "tr": "Kendine bir deneme gönder ve her bağlantıya tıkla"
+          },
+          {
+            "en": "Send to the list and note the clicks and replies a week later",
+            "tr": "Listeye gönder ve bir hafta sonra tıklamaları ve cevapları not et"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Measuring and protecting your list**\n\nNewsletter tools report **opens** and **clicks**. Treat opens with care: Mailchimp's help pages explain that automated activity, including Apple's Mail Privacy Protection, can open emails before people do and inflate open and click rates. Clicks on a specific link, replies and the people who actually turn up are stronger signals. As with social media **[[concept:engagement-metrics|engagement metrics]]**, report numbers honestly and say what they measure.\n\nThe list itself is personal data about families and sponsors. FIRST's YPP asks everyone to avoid sharing unnecessary personal information, so (general practice):\n\n- send through a newsletter tool or with addresses in BCC, never in the visible To or CC fields;\n- add people only when they asked or agreed, and make leaving the list easy;\n- follow your school's and mentors' rules about who may hold the list.",
+        "tr": "**Ölçmek ve listeni korumak**\n\nBülten araçları **açılma** ve **tıklama** sayılarını raporlar. Açılmalara dikkatle yaklaş: Mailchimp'in yardım sayfaları, Apple'ın Mail Privacy Protection özelliği dahil otomatik etkinliklerin e-postaları insanlardan önce açabildiğini ve açılma ile tıklama oranlarını şişirebildiğini açıklar. Belirli bir bağlantıya gelen tıklamalar, cevaplar ve gerçekten gelen insanlar daha güçlü işaretlerdir. Sosyal medyadaki **[[concept:engagement-metrics|etkileşim ölçütlerinde]]** olduğu gibi sayıları dürüstçe raporla ve neyi ölçtüklerini söyle.\n\nListenin kendisi aileler ve sponsorlar hakkında kişisel veridir. FIRST'ün YPP'si herkesten gereksiz kişisel bilgi paylaşmamasını ister; bu yüzden (genel pratik):\n\n- bir bülten aracıyla ya da adresleri BCC'ye (gizli alıcı) koyarak gönder, asla görünür Kime veya CC alanlarına yazma;\n- kişileri yalnızca istediklerinde veya kabul ettiklerinde listeye ekle ve listeden çıkmayı kolaylaştır;\n- listeyi kimin tutabileceği konusunda okulunun ve mentorlarının kurallarına uy."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "click-rate",
+        "type": "numeric",
+        "prompt": {
+          "en": "Your March issue was delivered to 240 addresses. The tool reports 150 opens, and 36 people clicked the link to the open-house sign-up form. What percentage of delivered recipients clicked that link?",
+          "tr": "Mart sayın 240 adrese ulaştı. Araç 150 açılma raporluyor ve 36 kişi açık gün kayıt formunun bağlantısına tıkladı. Ulaşılan alıcıların yüzde kaçı o bağlantıya tıkladı?"
+        },
+        "explanation": {
+          "en": "36 / 240 = 0.15, so 15% of delivered recipients clicked. Dividing by opens (36 / 150 = 24%) gives a different measure that depends on the open count, which privacy features and automated activity can inflate, so state clearly which one you report.",
+          "tr": "36 / 240 = 0,15; yani ulaşılan alıcıların %15'i tıkladı. Açılmalara bölmek (36 / 150 = %24) açılma sayısına bağlı farklı bir ölçüt verir; gizlilik özellikleri ve otomatik etkinlikler bu sayıyı şişirebildiği için hangisini raporladığını açıkça belirt."
+        },
+        "hint": {
+          "en": "The question asks about delivered recipients, not opens.",
+          "tr": "Soru açılmaları değil, ulaşılan alıcıları soruyor."
+        },
+        "answer": 15,
+        "tolerance": 0.5,
+        "unit": {
+          "en": "%",
+          "tr": "%"
+        },
+        "commonMistakes": [
+          {
+            "value": 24,
+            "feedback": {
+              "en": "That is clicks divided by opens (36 / 150). The question asks for clicks out of all 240 delivered recipients.",
+              "tr": "Bu, tıklamaların açılmalara bölümü (36 / 150). Soru, ulaşılan 240 alıcının tamamı içindeki tıklamaları soruyor."
+            }
+          },
+          {
+            "value": 62.5,
+            "feedback": {
+              "en": "That is the open rate (150 / 240). The question is about the clicks on the sign-up link.",
+              "tr": "Bu açılma oranı (150 / 240). Soru, kayıt bağlantısına gelen tıklamalarla ilgili."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "open-rate-proof",
+        "type": "true-false",
+        "prompt": {
+          "en": "A 70% open rate proves that 70% of families read the newsletter.",
+          "tr": "%70 açılma oranı, ailelerin %70'inin bülteni okuduğunu kanıtlar."
+        },
+        "explanation": {
+          "en": "False. An \"open\" only means the tool detected the email being loaded. Mailchimp notes that automated activity such as Apple's Mail Privacy Protection can open emails before people do and inflate open rates; and even a real open does not mean the email was read. Clicks, replies and attendance tell you more.",
+          "tr": "Yanlış. \"Açılma\" yalnızca aracın e-postanın yüklendiğini algıladığı anlamına gelir. Mailchimp, Apple'ın Mail Privacy Protection özelliği gibi otomatik etkinliklerin e-postaları insanlardan önce açabildiğini ve açılma oranlarını şişirebildiğini belirtir; gerçek bir açılma bile e-postanın okunduğu anlamına gelmez. Tıklamalar, cevaplar ve katılım daha fazlasını söyler."
+        },
+        "hint": {
+          "en": "What exactly does the tool detect?",
+          "tr": "Araç tam olarak neyi algılıyor?"
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "to-field",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A teammate wants to send this month's update from the team email account by pasting all 240 family and sponsor addresses into the To field. What is the main problem?",
+          "tr": "Bir takım arkadaşın bu ayın güncellemesini, 240 aile ve sponsor adresinin hepsini Kime alanına yapıştırarak takım e-posta hesabından göndermek istiyor. Asıl sorun ne?"
+        },
+        "explanation": {
+          "en": "Every recipient would see every other recipient's address, which shares families' personal information with everyone on the list; FIRST's YPP asks all participants to avoid sharing unnecessary personal information. A newsletter tool or BCC keeps the addresses private and makes \"reply all\" chains impossible. (Email handling is general practice; follow your school's rules too.)",
+          "tr": "Her alıcı diğer bütün alıcıların adresini görür; bu da ailelerin kişisel bilgilerini listedeki herkesle paylaşmak demektir. FIRST'ün YPP'si tüm katılımcılardan gereksiz kişisel bilgi paylaşmamalarını ister. Bir bülten aracı ya da BCC adresleri gizli tutar ve \"tümünü yanıtla\" zincirlerini imkânsız kılar. (E-posta kullanımı genel pratiktir; okulunun kurallarına da uy.)"
+        },
+        "hint": {
+          "en": "What can each recipient see in the To field?",
+          "tr": "Her alıcı Kime alanında neyi görebilir?"
+        },
+        "options": [
+          {
+            "id": "exposes",
+            "text": {
+              "en": "Every recipient can see all 240 addresses, exposing families' personal information",
+              "tr": "Her alıcı 240 adresin hepsini görebilir; bu ailelerin kişisel bilgilerini açığa çıkarır"
+            }
+          },
+          {
+            "id": "too-long",
+            "text": {
+              "en": "Email programs do not allow more than 50 addresses in the To field",
+              "tr": "E-posta programları Kime alanında 50'den fazla adrese izin vermez"
+            },
+            "feedback": {
+              "en": "Limits vary by provider and this is not the main problem; even ten visible family addresses would be an unnecessary disclosure.",
+              "tr": "Sınırlar sağlayıcıya göre değişir ve asıl sorun bu değil; görünen on aile adresi bile gereksiz bir ifşa olurdu."
+            }
+          },
+          {
+            "id": "looks-informal",
+            "text": {
+              "en": "It looks less professional than a designed newsletter",
+              "tr": "Tasarlanmış bir bülten kadar profesyonel görünmez"
+            },
+            "feedback": {
+              "en": "Appearance matters less than privacy here. A plain-text email in BCC is fine; visible addresses are not.",
+              "tr": "Burada görünüş gizlilikten daha az önemli. BCC ile gönderilen düz metin bir e-posta sorun değil; görünen adresler ise sorun."
+            }
+          },
+          {
+            "id": "no-problem",
+            "text": {
+              "en": "Nothing; families already know each other from team events",
+              "tr": "Hiçbir sorun yok; aileler takım etkinliklerinden zaten birbirini tanıyor"
+            },
+            "feedback": {
+              "en": "The list also includes sponsors and people who have never met, and nobody agreed to share their address with the whole list.",
+              "tr": "Listede sponsorlar ve birbirini hiç tanımayan kişiler de var; kimse adresinin bütün listeyle paylaşılmasına onay vermedi."
+            }
+          }
+        ],
+        "correct": [
+          "exposes"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "wrong-date-sent",
+        "type": "scenario",
+        "prompt": {
+          "en": "You send the April newsletter to all 240 families and sponsors. Ten minutes later a mentor notices that it gives the sponsor open house as 12 April; the real date is 19 April.",
+          "tr": "Nisan bültenini 240 ailenin ve sponsorun hepsine gönderiyorsun. On dakika sonra bir mentor, bültende sponsor açık gününün 12 Nisan olarak yazdığını fark ediyor; gerçek tarih 19 Nisan."
+        },
+        "explanation": {
+          "en": "A wrong date in a sent email cannot be unsent, so the fix is a fast, short, clearly labelled correction to the same list, plus updating every other place the date appears. Then change the process (a second reader for dates and a test send), not just blame the writer. (General practice.)",
+          "tr": "Gönderilmiş bir e-postadaki yanlış tarih geri alınamaz; bu yüzden çözüm aynı listeye hızlı, kısa ve açıkça etiketlenmiş bir düzeltme göndermek ve tarihin geçtiği diğer bütün yerleri güncellemektir. Ardından yalnızca yazanı suçlamak yerine süreci değiştir (tarihler için ikinci bir okuyucu ve deneme gönderimi). (Genel pratik.)"
+        },
+        "hint": {
+          "en": "Which readers will act on the wrong date if you do nothing?",
+          "tr": "Hiçbir şey yapmazsan hangi okurlar yanlış tarihe göre hareket eder?"
+        },
+        "start": "react",
+        "nodes": [
+          {
+            "id": "react",
+            "text": {
+              "en": "What do you do now?",
+              "tr": "Şimdi ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "wait",
+                "text": {
+                  "en": "Wait and fix it in the May issue, so you don't send too many emails",
+                  "tr": "Çok fazla e-posta göndermemek için bekle ve Mayıs sayısında düzelt"
+                },
+                "next": "wrong-day"
+              },
+              {
+                "id": "resend",
+                "text": {
+                  "en": "Quietly resend the whole newsletter with the date changed and the same subject line",
+                  "tr": "Tarihi değiştirilmiş bülteni aynı konu satırıyla sessizce yeniden gönder"
+                },
+                "next": "confused"
+              },
+              {
+                "id": "correction",
+                "text": {
+                  "en": "Send a short correction today with a clear subject: \"Correction: open house is 19 April\"",
+                  "tr": "Bugün net bir konu satırıyla kısa bir düzeltme gönder: \"Düzeltme: açık gün 19 Nisan\""
+                },
+                "next": "elsewhere"
+              }
+            ]
+          },
+          {
+            "id": "wrong-day",
+            "text": {
+              "en": "The May issue arrives after the open house. Two sponsor representatives drive to the school on 12 April and find it closed. One of them mentions it when you ask for next year's renewal.",
+              "tr": "Mayıs sayısı açık günden sonra geliyor. İki sponsor temsilcisi 12 Nisan'da okula geliyor ve kapalı buluyor. Bunlardan biri, gelecek yılın yenilemesini istediğinde bu olayı hatırlatıyor."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "confused",
+            "text": {
+              "en": "Many readers see two identical-looking emails, open only the first one and never notice the changed date. Others now have two versions and are not sure which is right.",
+              "tr": "Birçok okur birbirinin aynısı görünen iki e-posta görüyor, yalnızca ilkini açıyor ve değişen tarihi hiç fark etmiyor. Diğerlerinin elinde artık iki sürüm var ve hangisinin doğru olduğundan emin değiller."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "elsewhere",
+            "text": {
+              "en": "The correction goes out within the hour. The date also appears on the website's events page and in a post you shared this morning. What next?",
+              "tr": "Düzeltme bir saat içinde gidiyor. Tarih web sitesinin etkinlikler sayfasında ve bu sabah paylaştığın bir gönderide de geçiyor. Sonra ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "update-all",
+                "text": {
+                  "en": "Check every place the date appears, fix it, and add a second reader for dates and a test send to your issue checklist",
+                  "tr": "Tarihin geçtiği her yeri kontrol edip düzelt; bülten kontrol listene tarihler için ikinci bir okuyucu ve deneme gönderimi ekle"
+                },
+                "next": "fixed"
+              },
+              {
+                "id": "email-only",
+                "text": {
+                  "en": "Leave the site and post; the email correction is enough",
+                  "tr": "Siteye ve gönderiye dokunma; e-postadaki düzeltme yeterli"
+                },
+                "next": "mixed"
+              }
+            ]
+          },
+          {
+            "id": "mixed",
+            "text": {
+              "en": "A family checks the website to confirm, sees 12 April there and trusts it over the email. The correction only works if every channel says the same thing.",
+              "tr": "Bir aile teyit etmek için web sitesine bakıyor, orada 12 Nisan'ı görüyor ve e-postaya değil siteye güveniyor. Düzeltme ancak her kanal aynı şeyi söylerse işe yarar."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "fixed",
+            "text": {
+              "en": "On 19 April the open house is full, including both sponsor representatives. Since the next issue, a second person checks every date before sending and nobody has had to send a correction again.",
+              "tr": "19 Nisan'daki açık gün iki sponsor temsilcisi de dahil dolu geçiyor. Bir sonraki sayıdan itibaren gönderimden önce her tarihi ikinci bir kişi kontrol ediyor ve bir daha düzeltme göndermek gerekmiyor."
+            },
+            "outcome": "success"
+          }
+        ]
+      }
+    }
+  ]
+}
