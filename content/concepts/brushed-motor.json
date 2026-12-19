@@ -1,0 +1,59 @@
+{
+  "slug": "brushed-motor",
+  "track": "electronics",
+  "title": {
+    "en": "Brushed motor",
+    "tr": "Fırçalı motor"
+  },
+  "summary": {
+    "en": "A DC motor with two wires whose brushes and commutator switch the current inside the motor mechanically, so a controller only has to set voltage and polarity.",
+    "tr": "Akımı motorun içinde fırçalar ve kolektörle mekanik olarak yönlendiren, iki kablolu DC motor; bu yüzden sürücünün yalnızca gerilimi ve kutbu ayarlaması yeter."
+  },
+  "detail": {
+    "en": "General engineering: in a brushed DC motor, carbon brushes press on a rotating **commutator** that reverses the current in the rotor windings at the right moment. Because the switching is mechanical, the motor has only two power wires: more voltage means more speed, and reversed polarity reverses the direction.\n\nIn FRC, CIM, Mini-CIM, BAG, WCP RS775 Pro and REV HD Hex are brushed motors (2026 manual, Table 8-1). On a SPARK MAX, REV wires a brushed motor's M+ (red) to output A and M− (black) to output B, leaves output C unused and insulated, and sets the motor type to Brushed.",
+    "tr": "Genel mühendislik bilgisi: fırçalı DC motorda karbon fırçalar dönen bir **kolektöre** (commutator) bastırır; kolektör rotor sargılarındaki akımı doğru anda ters çevirir. Anahtarlama mekanik olduğu için motorun yalnızca iki güç kablosu vardır: gerilim arttıkça hız artar, kutuplar ters çevrilince yön değişir.\n\nFRC'de CIM, Mini-CIM, BAG, WCP RS775 Pro ve REV HD Hex fırçalı motorlardır (2026 kılavuzu, Tablo 8-1). REV, SPARK MAX'ta fırçalı motorun M+ (kırmızı) kablosunu A çıkışına, M− (siyah) kablosunu B çıkışına bağlar, C çıkışını kullanmadan yalıtır ve motor tipini Brushed yapar."
+  },
+  "usage": {
+    "en": "Brushed motors still appear on simple mechanisms. Check Table 8-2: some small brushed motors (BAG, AndyMark 9015) may share a controller, up to 2 per controller, and other brushed motors must sit behind a breaker of 20 A or less.",
+    "tr": "Fırçalı motorlar hâlâ basit mekanizmalarda görülür. Tablo 8-2'ye bak: bazı küçük fırçalı motorlar (BAG, AndyMark 9015) bir sürücüyü paylaşabilir (sürücü başına en fazla 2), diğer fırçalı motorlar ise 20 A veya daha küçük sigortanın arkasında olmalıdır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A REV HD Hex motor on a SPARK MAX: red to A, black to B, white C lead taped and secured (not cut), motor type set to Brushed. The LED then blinks yellow (coast) or blue (brake).",
+        "tr": "SPARK MAX'a bağlı bir REV HD Hex motor: kırmızı A'ya, siyah B'ye; beyaz C kablosu bantlanıp sabitlenir (kesilmez), motor tipi Brushed yapılır. LED sonra sarı (coast) veya mavi (brake) yanıp söner."
+      }
+    }
+  ],
+  "related": [
+    "brushless-motor",
+    "motor-controller",
+    "stall-current"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/controls-overviews/control-system-hardware.html",
+      "title": "Hardware Component Overview – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/gs/wiring",
+      "title": "SPARK MAX Getting Started: Wiring – REV Robotics documentation",
+      "version": "SPARK MAX (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/status-led",
+      "title": "SPARK MAX Status LED Patterns – REV Robotics documentation",
+      "version": "SPARK MAX (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8 (R501–R505, R621, R710, R714, R717)",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

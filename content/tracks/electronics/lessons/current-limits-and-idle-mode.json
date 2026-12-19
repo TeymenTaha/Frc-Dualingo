@@ -1,0 +1,443 @@
+{
+  "slug": "current-limits-and-idle-mode",
+  "sources": [
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/hardware-reference/talonfx/improving-performance-with-current-limits.html",
+      "title": "Improving Performance with Current Limits – CTR Electronics Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/configs/CurrentLimitsConfigs.html",
+      "title": "CurrentLimitsConfigs (CTRE Phoenix 6 Java 26.3.1)",
+      "version": "Phoenix 6 26.3.1",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/signals/NeutralModeValue.html",
+      "title": "NeutralModeValue (CTRE Phoenix 6 Java 26.3.1)",
+      "version": "Phoenix 6 26.3.1",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/operating-modes",
+      "title": "SPARK MAX Operating Modes – REV Robotics documentation",
+      "version": "SPARK MAX (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/parameters",
+      "title": "SPARK MAX Configuration Parameters – REV Robotics documentation",
+      "version": "SPARK MAX (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/gs/make-it-spin",
+      "title": "SPARK MAX Getting Started: Make it Spin – REV Robotics documentation",
+      "version": "SPARK MAX, REV Hardware Client 1.7 (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8 (R501–R505, R621, R710, R714, R717)",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A [[concept:current-limit|current limit]] is a controller setting that caps current. CTRE's Phoenix 6 documentation separates two currents that are easy to mix up:\n\n- **Stator current** flows in the motor itself and is directly proportional to **torque**.\n- **Supply current** is what the controller draws from the **battery**, through the PDH channel and its breaker.\n\nIgnoring losses, CTRE gives: **supply current = stator current × duty cycle**. At 100 % output with 80 A of stator current, the supply current is 80 A; at 50 % output it is only 40 A. So at low output and high torque, for example a mechanism pushing against a hard stop, the motor current can be far higher than the current through the breaker. A stalled motor draws its largest current, its [[concept:stall-current|stall current]].",
+        "tr": "[[concept:current-limit|Akım sınırı]], akımı kısan bir sürücü ayarıdır. CTRE'nin Phoenix 6 belgeleri kolayca karıştırılan iki akımı ayırır:\n\n- **Stator akımı** motorun kendisinde akar ve **torkla** doğru orantılıdır.\n- **Supply akımı**, sürücünün PDH kanalı ve sigortası üzerinden **aküden** çektiği akımdır.\n\nKayıplar ihmal edilirse CTRE şunu verir: **supply akımı = stator akımı × duty cycle**. %100 çıkışta 80 A stator akımı varsa supply akımı 80 A'dir; %50 çıkışta ise yalnızca 40 A'dir. Yani düşük çıkış ve yüksek torkta, örneğin mekanik sona dayanan bir mekanizmada, motor akımı sigortadan geçen akımdan çok daha yüksek olabilir. Kilitlenmiş (dönemeyen) bir motor en büyük akımını, yani [[concept:stall-current|durma akımını]] çeker."
+      },
+      "image": {
+        "file": "current-limits-and-idle-mode-stator-vs-supply.svg",
+        "alt": {
+          "en": "Bar chart of CTRE's example: at 100 % duty cycle, 80 A stator current and 80 A supply current; at 50 % duty cycle, 80 A stator current but only 40 A supply current, showing supply = stator × duty cycle.",
+          "tr": "CTRE örneğinin çubuk grafiği: %100 duty cycle'da 80 A stator ve 80 A supply akımı; %50 duty cycle'da 80 A stator ama yalnızca 40 A supply akımı. Supply = stator × duty cycle ilişkisini gösterir."
+        },
+        "caption": {
+          "en": "Same torque, half the battery current at 50 % output (losses ignored).",
+          "tr": "Aynı tork, %50 çıkışta aküden yarı akım (kayıplar ihmal)."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "breaker-current",
+        "type": "numeric",
+        "prompt": {
+          "en": "An elevator Kraken presses against its hard stop at 50 % duty cycle, and its stator current reads 60 A. Ignoring losses, how much current flows through its 40 A PDH breaker?",
+          "tr": "Bir asansör Kraken'i %50 duty cycle ile mekanik sona bastırıyor ve stator akımı 60 A gösteriyor. Kayıplar ihmal edilirse 40 A'lik PDH sigortasından ne kadar akım geçer?"
+        },
+        "explanation": {
+          "en": "Supply current = stator current × duty cycle = 60 A × 0.5 = 30 A. The breaker sees the supply current, so it carries 30 A even though the motor windings carry 60 A.",
+          "tr": "Supply akımı = stator akımı × duty cycle = 60 A × 0,5 = 30 A. Sigorta supply akımını görür; motor sargılarından 60 A geçse de sigortadan 30 A geçer."
+        },
+        "hint": {
+          "en": "The breaker is on the battery side. Use supply = stator × duty cycle.",
+          "tr": "Sigorta akü tarafındadır. Supply = stator × duty cycle kullan."
+        },
+        "answer": 30,
+        "tolerance": 1,
+        "unit": {
+          "en": "A",
+          "tr": "A"
+        },
+        "commonMistakes": [
+          {
+            "value": 60,
+            "feedback": {
+              "en": "60 A is the stator (motor) current. The breaker carries the supply current, which is lower at 50 % output.",
+              "tr": "60 A stator (motor) akımıdır. Sigortadan supply akımı geçer ve %50 çıkışta bu daha düşüktür."
+            }
+          },
+          {
+            "value": 120,
+            "feedback": {
+              "en": "Multiply by the duty cycle, do not divide: supply current is never larger than stator current here.",
+              "tr": "Duty cycle ile çarp, bölme: burada supply akımı stator akımından asla büyük olmaz."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Which limit does what** (CTRE, Phoenix 6, 2026):\n\n- A [[concept:stator-current-limit|stator current limit]] caps torque. It prevents wheel slip, reduces motor heat and limits damage at hard stops, and it also caps supply current. It costs acceleration, so too low a limit hurts performance.\n- A [[concept:supply-current-limit|supply current limit]] caps battery draw. It helps prevent [[concept:brownout|brownouts]] (CTRE gives the roboRIO 2's default brownout threshold as 6.75 V, roboRIO 1: 6.3 V), keeps [[concept:branch-circuit-breaker|breakers]] from tripping and extends battery life.\n\nCTRE recommends choosing stator limits first, then supply limits if needed. Phoenix 6 26.x defaults: a 120 A stator limit and a 70 A supply limit that drops to 40 A after 1 s of limiting, both enabled. CTRE's example values: swerve drive 120 A stator / 70 A supply, swerve steering 60 A stator, elevator 80 A stator / 30 A supply, intake 20 A stator.\n\nREV's SPARK controllers use a **Smart Current Limit**; REV's guide gives an 80 A default and suggests starting at 40–60 A for a NEO and 20–40 A for a NEO 550, together with an appropriately rated breaker.",
+        "tr": "**Hangi sınır ne yapar** (CTRE, Phoenix 6, 2026):\n\n- [[concept:stator-current-limit|Stator akım sınırı]] torku sınırlar. Tekerlek kaymasını önler, motorun ısınmasını azaltır ve mekanik sonlarda hasarı sınırlar; supply akımını da sınırlar. Bedeli ivmedir; çok düşük bir sınır performansı düşürür.\n- [[concept:supply-current-limit|Supply akım sınırı]] aküden çekilen akımı sınırlar. [[concept:brownout|Brownout]]'ları önlemeye yardım eder (CTRE, roboRIO 2'nin varsayılan brownout eşiğini 6,75 V, roboRIO 1'inkini 6,3 V olarak verir), [[concept:branch-circuit-breaker|sigortaların]] atmasını engeller ve akü ömrünü uzatır.\n\nCTRE önce stator sınırlarını, gerekirse sonra supply sınırlarını seçmeyi önerir. Phoenix 6 26.x varsayılanları: 120 A stator sınırı ve 1 s sınırlama sonrası 40 A'e düşen 70 A supply sınırı; ikisi de açık. CTRE'nin örnek değerleri: swerve sürüş 120 A stator / 70 A supply, swerve yön 60 A stator, asansör 80 A stator / 30 A supply, intake 20 A stator.\n\nREV'in SPARK sürücüleri **Smart Current Limit** kullanır; REV rehberi varsayılanı 80 A olarak verir ve NEO için 40–60 A, NEO 550 için 20–40 A ile başlamayı, uygun değerde bir sigortayla birlikte kullanmayı önerir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "limit-jobs",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each setting with the problem it addresses (CTRE, Phoenix 6).",
+          "tr": "Her ayarı çözdüğü sorunla eşleştir (CTRE, Phoenix 6)."
+        },
+        "explanation": {
+          "en": "Stator limits cap torque, so they stop wheel slip and hard-stop damage. Supply limits cap battery current, so they help against brownouts and breaker trips. The lower supply limit steps the limit down after sustained limiting. Brake and coast decide what the motor does at zero output.",
+          "tr": "Stator sınırları torku sınırlar; bu yüzden tekerlek kaymasını ve mekanik sondaki hasarı önler. Supply sınırları akü akımını sınırlar; bu yüzden brownout ve sigorta atmasına karşı yardımcı olur. Alt supply sınırı, uzun süren sınırlamadan sonra sınırı düşürür. Brake ve coast, motorun sıfır çıkışta ne yapacağını belirler."
+        },
+        "hint": {
+          "en": "Torque problems → stator. Battery problems → supply.",
+          "tr": "Tork sorunları → stator. Akü sorunları → supply."
+        },
+        "pairs": [
+          {
+            "id": "stator",
+            "left": {
+              "en": "Stator current limit",
+              "tr": "Stator akım sınırı"
+            },
+            "right": {
+              "en": "Drive wheels slip on the carpet when accelerating",
+              "tr": "Sürüş tekerlekleri hızlanırken halıda kayıyor"
+            }
+          },
+          {
+            "id": "supply",
+            "left": {
+              "en": "Supply current limit",
+              "tr": "Supply akım sınırı"
+            },
+            "right": {
+              "en": "Battery voltage sags and the robot browns out",
+              "tr": "Akü gerilimi düşüyor ve robot brownout yaşıyor"
+            }
+          },
+          {
+            "id": "lower",
+            "left": {
+              "en": "Supply lower limit and lower time",
+              "tr": "Supply alt sınırı ve süresi"
+            },
+            "right": {
+              "en": "Allow short bursts but less current when the draw lasts",
+              "tr": "Kısa patlamalara izin ver ama akım uzun sürerse daha az ver"
+            }
+          },
+          {
+            "id": "brake",
+            "left": {
+              "en": "Brake idle mode",
+              "tr": "Brake boşta modu"
+            },
+            "right": {
+              "en": "Stop quickly when the output goes to zero",
+              "tr": "Çıkış sıfıra inince hızla dur"
+            }
+          },
+          {
+            "id": "coast",
+            "left": {
+              "en": "Coast idle mode",
+              "tr": "Coast boşta modu"
+            },
+            "right": {
+              "en": "Spin down freely when the output goes to zero",
+              "tr": "Çıkış sıfıra inince serbestçe yavaşla"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "supply-not-stator",
+        "type": "true-false",
+        "prompt": {
+          "en": "A 30 A supply current limit also guarantees that the motor's stator current never goes above 30 A.",
+          "tr": "30 A'lik bir supply akım sınırı, motorun stator akımının da hiçbir zaman 30 A'i geçmeyeceğini garanti eder."
+        },
+        "explanation": {
+          "en": "False. Supply current = stator current × duty cycle, so at low duty cycle the stator current can be much higher than the supply current. A supply limit caps battery draw; to cap torque and motor current you need a stator limit. That is why CTRE says a stator limit also caps supply current, but not the other way round.",
+          "tr": "Yanlış. Supply akımı = stator akımı × duty cycle; bu yüzden düşük duty cycle'da stator akımı supply akımından çok daha yüksek olabilir. Supply sınırı aküden çekilen akımı sınırlar; torku ve motor akımını sınırlamak için stator sınırı gerekir. CTRE'nin, stator sınırının supply akımını da sınırladığını ama tersinin geçerli olmadığını söylemesinin nedeni budur."
+        },
+        "hint": {
+          "en": "Try 25 % duty cycle with 30 A supply current.",
+          "tr": "%25 duty cycle ve 30 A supply akımıyla dene."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Idle mode.** When the output is zero or the robot is disabled, the controller's [[concept:idle-mode|idle mode]] decides what happens. REV: in **Brake** the SPARK MAX effectively shorts all motor wires together and the motor stops quickly; in **Coast** it effectively disconnects them and the motor spins down on its own. A new SPARK MAX is in Coast. CTRE calls the same setting **neutral mode** (`Coast` or `Brake`).\n\nTeam practice, not a rule: brake suits drivetrains and mechanisms that should stop where the driver lets go; coast suits things like flywheels. Brake resists motion but is not a lock: an arm under gravity can still slowly drop.",
+        "tr": "**Boşta modu.** Çıkış sıfır olduğunda veya robot devre dışıyken ne olacağını sürücünün [[concept:idle-mode|boşta modu]] belirler. REV: **Brake** modunda SPARK MAX bütün motor kablolarını fiilen kısa devre eder ve motor hızla durur; **Coast** modunda onları fiilen ayırır ve motor kendi kendine yavaşlar. Yeni bir SPARK MAX Coast modundadır. CTRE aynı ayara **neutral mode** der (`Coast` veya `Brake`).\n\nKural değil, takım uygulaması: brake, sürücü bıraktığı yerde durması gereken sürüş sistemlerine ve mekanizmalara uyar; coast ise flywheel gibi şeylere uyar. Brake harekete direnç gösterir ama kilit değildir: yer çekimi altındaki bir kol yine yavaşça düşebilir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "robot-keeps-rolling",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "On a new robot with SPARK MAX drive controllers at factory settings, the robot keeps rolling about a metre after the driver releases the stick. What is the most likely cause?",
+          "tr": "Sürüş SPARK MAX'ları fabrika ayarında olan yeni bir robot, sürücü kolu bıraktıktan sonra yaklaşık bir metre yuvarlanmaya devam ediyor. En olası neden nedir?"
+        },
+        "explanation": {
+          "en": "REV's default idle mode is Coast, which disconnects the motor wires at zero output so the robot rolls on. Setting the drive controllers to Brake shorts the motor wires and stops the robot much sooner.",
+          "tr": "REV'in varsayılan boşta modu Coast'tur; sıfır çıkışta motor kablolarını ayırır ve robot yuvarlanmaya devam eder. Sürüş sürücülerini Brake'e almak motor kablolarını kısa devre eder ve robotu çok daha erken durdurur."
+        },
+        "hint": {
+          "en": "What does a factory-fresh SPARK MAX do at zero output?",
+          "tr": "Fabrikadan yeni çıkmış bir SPARK MAX sıfır çıkışta ne yapar?"
+        },
+        "options": [
+          {
+            "id": "coast",
+            "text": {
+              "en": "The controllers are in Coast idle mode",
+              "tr": "Sürücüler Coast boşta modunda"
+            }
+          },
+          {
+            "id": "limit",
+            "text": {
+              "en": "The stator current limit is too high",
+              "tr": "Stator akım sınırı çok yüksek"
+            },
+            "feedback": {
+              "en": "A current limit acts while the motor is driven. At zero output, idle mode decides whether the motor brakes.",
+              "tr": "Akım sınırı motor sürülürken etkilidir. Sıfır çıkışta motorun frenleyip frenlemeyeceğine boşta modu karar verir."
+            }
+          },
+          {
+            "id": "breaker",
+            "text": {
+              "en": "The 40 A breakers are too large",
+              "tr": "40 A sigortalar fazla büyük"
+            },
+            "feedback": {
+              "en": "Breakers protect the wiring; they do not affect what the motor does when the command is zero.",
+              "tr": "Sigortalar kablolamayı korur; komut sıfırken motorun ne yaptığını etkilemez."
+            }
+          },
+          {
+            "id": "pwm",
+            "text": {
+              "en": "The controllers are on CAN instead of PWM",
+              "tr": "Sürücüler PWM yerine CAN'de"
+            },
+            "feedback": {
+              "en": "Both PWM and CAN control use the same configured idle mode.",
+              "tr": "PWM ve CAN kontrolünün ikisi de aynı ayarlı boşta modunu kullanır."
+            }
+          }
+        ],
+        "correct": [
+          "coast"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "drivetrain-browns-out",
+        "type": "scenario",
+        "prompt": {
+          "en": "During pushing matches your swerve robot browns out and the drive motors cut out for a moment. The PDH log shows very high total current from the four drive motors.",
+          "tr": "İtişmeli maçlarda swerve robotun brownout yaşıyor ve sürüş motorları bir anlığına kesiliyor. PDH logu, dört sürüş motorundan çok yüksek toplam akım gösteriyor."
+        },
+        "explanation": {
+          "en": "CTRE's advice: first rule out battery health, crimps and PDH connections, then tune limits from data, stator limits first. Larger breakers are illegal above 40 A for a motor controller (R621, Table 8-3) and would not stop the voltage sag anyway; switching limits off makes the draw worse.",
+          "tr": "CTRE'nin önerisi: önce akü sağlığını, crimp'leri ve PDH bağlantılarını ele, sonra sınırları verilere göre ayarla; önce stator sınırları. Daha büyük sigortalar motor sürücü için 40 A'in üzerinde kurala aykırıdır (R621, Tablo 8-3) ve zaten gerilim düşüşünü durdurmaz; sınırları kapatmak çekilen akımı daha da artırır."
+        },
+        "hint": {
+          "en": "A brownout is low battery voltage. What pulls it down, and what else could make it worse?",
+          "tr": "Brownout düşük akü gerilimidir. Onu ne düşürür ve başka ne daha da kötüleştirebilir?"
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "What do you try first?",
+              "tr": "İlk olarak neyi denersin?"
+            },
+            "choices": [
+              {
+                "id": "check",
+                "text": {
+                  "en": "Check battery health, battery lead crimps and the PDH connections",
+                  "tr": "Akü sağlığını, akü kablolarındaki crimp'leri ve PDH bağlantılarını kontrol et"
+                },
+                "next": "checked"
+              },
+              {
+                "id": "bigger",
+                "text": {
+                  "en": "Replace the 40 A drive breakers with 50 A ones",
+                  "tr": "40 A sürüş sigortalarını 50 A'lik olanlarla değiştir"
+                },
+                "next": "bigger-end"
+              },
+              {
+                "id": "off",
+                "text": {
+                  "en": "Disable all current limits so the motors get full power",
+                  "tr": "Motorlar tam güç alsın diye tüm akım sınırlarını kapat"
+                },
+                "next": "off-end"
+              }
+            ]
+          },
+          {
+            "id": "checked",
+            "text": {
+              "en": "The battery and connections are fine. Now what?",
+              "tr": "Akü ve bağlantılar sağlam. Şimdi ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "stator-first",
+                "text": {
+                  "en": "Measure where the wheels slip, set the stator limit just below it, then add a supply limit if brownouts continue",
+                  "tr": "Tekerleklerin kaydığı akımı ölç, stator sınırını onun hemen altına ayarla, brownout sürerse bir supply sınırı ekle"
+                },
+                "next": "success"
+              },
+              {
+                "id": "tiny",
+                "text": {
+                  "en": "Set every drive motor to a 10 A supply limit to be safe",
+                  "tr": "Güvende olmak için her sürüş motoruna 10 A supply sınırı koy"
+                },
+                "next": "tiny-end"
+              }
+            ]
+          },
+          {
+            "id": "success",
+            "text": {
+              "en": "Wheel slip and current spikes drop, the battery voltage stays above the brownout threshold, and the robot still pushes hard. This follows CTRE's order: check the hardware, then stator limits, then supply limits if needed.",
+              "tr": "Tekerlek kayması ve akım sıçramaları azalıyor, akü gerilimi brownout eşiğinin üstünde kalıyor ve robot hâlâ güçlü itiyor. Bu, CTRE'nin sırasıdır: önce donanımı kontrol et, sonra stator sınırları, gerekirse supply sınırları."
+            },
+            "outcome": "success"
+          },
+          {
+            "id": "bigger-end",
+            "text": {
+              "en": "Illegal: Table 8-3 (2026) allows at most 40 A for a motor controller circuit, and R619 only allows breakers of 40 A or lower in the PD. A larger breaker would not raise the battery voltage either.",
+              "tr": "Kurala aykırı: Tablo 8-3 (2026) bir motor sürücü devresi için en fazla 40 A'e izin verir ve R619, güç dağıtım cihazında yalnızca 40 A veya daha küçük sigortalara izin verir. Daha büyük bir sigorta akü gerilimini de yükseltmez."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "off-end",
+            "text": {
+              "en": "The motors now draw even more current, the voltage sags further and the brownouts get worse.",
+              "tr": "Motorlar artık daha da fazla akım çekiyor, gerilim daha çok düşüyor ve brownout'lar kötüleşiyor."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "tiny-end",
+            "text": {
+              "en": "The brownouts stop, but the robot can barely accelerate or push. CTRE warns that limits set too low hurt performance; limits should come from measured data.",
+              "tr": "Brownout'lar duruyor ama robot neredeyse hızlanamıyor ve itemiyor. CTRE, çok düşük ayarlanan sınırların performansı düşürdüğü uyarısını yapar; sınırlar ölçülmüş verilerden gelmelidir."
+            },
+            "outcome": "failure"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "swerve-peak-supply",
+        "type": "numeric",
+        "prompt": {
+          "en": "In CTRE's example, each of the 4 swerve drive Krakens has a 120 A stator limit and a 70 A supply limit. If all four accelerate hard at the same moment, what is the highest total supply current they can draw from the battery?",
+          "tr": "CTRE'nin örneğinde 4 swerve sürüş Kraken'inin her birinde 120 A stator ve 70 A supply sınırı var. Dördü aynı anda sert hızlanırsa aküden çekebilecekleri en yüksek toplam supply akımı nedir?"
+        },
+        "explanation": {
+          "en": "Battery current is capped by the supply limit: 4 × 70 A = 280 A. CTRE names about 280 A from four swerve drive motors accelerating together as a common peak. The 120 A stator limit caps motor current and torque, not battery draw.",
+          "tr": "Akü akımını supply sınırı kısar: 4 × 70 A = 280 A. CTRE, dört swerve sürüş motorunun birlikte hızlanmasından gelen yaklaşık 280 A'i yaygın bir tepe değer olarak verir. 120 A stator sınırı akü akımını değil, motor akımını ve torku sınırlar."
+        },
+        "hint": {
+          "en": "Which limit is about the battery?",
+          "tr": "Hangi sınır aküyle ilgilidir?"
+        },
+        "answer": 280,
+        "tolerance": 1,
+        "unit": {
+          "en": "A",
+          "tr": "A"
+        },
+        "commonMistakes": [
+          {
+            "value": 480,
+            "feedback": {
+              "en": "4 × 120 A uses the stator limit. Battery current is capped by the supply limit.",
+              "tr": "4 × 120 A stator sınırını kullanır. Akü akımını supply sınırı kısar."
+            }
+          },
+          {
+            "value": 70,
+            "feedback": {
+              "en": "That is one motor. Add up all four drive motors.",
+              "tr": "Bu tek bir motor. Dört sürüş motorunun hepsini topla."
+            }
+          },
+          {
+            "value": 160,
+            "feedback": {
+              "en": "4 × 40 A uses the lower supply limit, which only applies after 1 s of continuous limiting. For a hard acceleration peak, use the main supply limit.",
+              "tr": "4 × 40 A alt supply sınırını kullanır; bu yalnızca 1 s sürekli sınırlamadan sonra devreye girer. Sert hızlanma tepesi için ana supply sınırını kullan."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

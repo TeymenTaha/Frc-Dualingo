@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="760" height="360" fill="#ffffff"/>
+  <!-- battery -->
+  <rect x="20" y="60" width="90" height="90" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="65" y="100" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">12 V</text>
+  <text x="45" y="128" text-anchor="middle" font-size="16" fill="#b91c1c">+</text>
+  <text x="85" y="128" text-anchor="middle" font-size="16" fill="#0f172a">−</text>
+  <!-- main breaker -->
+  <rect x="150" y="70" width="70" height="40" rx="4" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+  <text x="185" y="96" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">120 A</text>
+  <!-- PDH -->
+  <rect x="260" y="50" width="130" height="150" rx="4" fill="#e0f2fe" stroke="#334155" stroke-width="2"/>
+  <text x="325" y="74" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">PDH</text>
+  <rect x="300" y="88" width="50" height="26" rx="3" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+  <text x="325" y="106" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">40 A</text>
+  <!-- power wires battery -> breaker -> PDH -->
+  <line x1="110" y1="90" x2="150" y2="90" stroke="#dc2626" stroke-width="6"/>
+  <line x1="220" y1="90" x2="260" y2="90" stroke="#dc2626" stroke-width="6"/>
+  <path d="M110,135 L240,135 L240,170 L260,170" fill="none" stroke="#111827" stroke-width="6"/>
+  <!-- controller -->
+  <rect x="460" y="60" width="130" height="130" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <text x="525" y="132" text-anchor="middle" font-size="26" fill="#334155">⇄</text>
+  <text x="470" y="92" font-size="13" font-weight="bold" fill="#0f172a">V+</text>
+  <text x="470" y="152" font-size="13" font-weight="bold" fill="#0f172a">V−</text>
+  <text x="580" y="92" text-anchor="end" font-size="13" font-weight="bold" fill="#0f172a">M+</text>
+  <text x="580" y="152" text-anchor="end" font-size="13" font-weight="bold" fill="#0f172a">M−</text>
+  <!-- PDH -> controller power -->
+  <line x1="350" y1="101" x2="460" y2="88" stroke="#dc2626" stroke-width="6"/>
+  <line x1="390" y1="160" x2="460" y2="148" stroke="#111827" stroke-width="6"/>
+  <!-- motor -->
+  <circle cx="690" cy="118" r="45" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+  <text x="690" y="127" text-anchor="middle" font-size="26" font-weight="bold" fill="#0f172a">M</text>
+  <line x1="590" y1="88" x2="648" y2="102" stroke="#dc2626" stroke-width="6"/>
+  <line x1="590" y1="148" x2="648" y2="134" stroke="#111827" stroke-width="6"/>
+  <!-- roboRIO -->
+  <rect x="610" y="260" width="130" height="70" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="675" y="300" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">roboRIO</text>
+  <!-- CAN: roboRIO -> controller -> PDH (end of chain) -->
+  <path d="M610,285 L572,285 L572,190" fill="none" stroke="#ca8a04" stroke-width="2.5"/>
+  <path d="M610,300 L560,300 L560,190" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <path d="M492,190 L492,235 L372,235 L372,200" fill="none" stroke="#ca8a04" stroke-width="2.5"/>
+  <path d="M480,190 L480,247 L360,247 L360,200" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="426" y="275" text-anchor="middle" font-size="13" fill="#334155">CAN H / CAN L</text>
+  <!-- legend -->
+  <line x1="40" y1="230" x2="80" y2="230" stroke="#334155" stroke-width="6"/>
+  <text x="90" y="235" font-size="13" fill="#334155">12 V</text>
+  <line x1="40" y1="260" x2="80" y2="260" stroke="#334155" stroke-width="2.5"/>
+  <text x="90" y="265" font-size="13" fill="#334155">CAN</text>
+</svg>

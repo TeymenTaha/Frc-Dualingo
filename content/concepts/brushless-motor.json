@@ -1,0 +1,66 @@
+{
+  "slug": "brushless-motor",
+  "track": "electronics",
+  "title": {
+    "en": "Brushless motor",
+    "tr": "Fırçasız motor"
+  },
+  "summary": {
+    "en": "A motor without brushes: its controller must switch current between three phase wires in step with the rotor position. NEO, NEO 550, NEO Vortex, Kraken and Falcon are brushless.",
+    "tr": "Fırçası olmayan motor: sürücüsü, akımı üç faz kablosu arasında rotorun konumuna göre sırayla anahtarlamalıdır. NEO, NEO 550, NEO Vortex, Kraken ve Falcon fırçasızdır."
+  },
+  "detail": {
+    "en": "General engineering: a brushless DC motor has no commutator. The **controller** does the commutation electronically, energising the three phases in the right order, so it needs to know where the rotor is. WPILib puts it this way: for a brushed motor the controller varies the voltage, for a brushless motor it sets the power going to **each phase**.\n\nFRC brushless motors come in two styles:\n\n- **Separate controller**: a NEO or NEO 550 has three phase wires (red, black, white to SPARK MAX outputs A, B, C) and a sensor cable that goes to the SPARK MAX ENCODER port. REV says the motor will not spin without it.\n- **Integrated controller**: Falcon 500, Kraken X60 and Kraken X44 contain a Talon FX, so you only wire 12 V power and CAN.",
+    "tr": "Genel mühendislik bilgisi: fırçasız DC motorda kolektör yoktur. Anahtarlamayı (komütasyon) **sürücü** elektronik olarak yapar; üç fazı doğru sırayla besler, bu yüzden rotorun nerede olduğunu bilmesi gerekir. WPILib bunu şöyle anlatır: fırçalı motorda sürücü gerilimi değiştirir, fırçasız motorda ise **her faza** giden gücü ayarlar.\n\nFRC'deki fırçasız motorlar iki türlüdür:\n\n- **Ayrı sürücülü**: NEO veya NEO 550'nin üç faz kablosu (kırmızı, siyah, beyaz; SPARK MAX'ın A, B, C çıkışlarına) ve SPARK MAX'ın ENCODER portuna giden bir sensör kablosu vardır. REV, bu kablo olmadan motorun dönmeyeceğini söyler.\n- **Entegre sürücülü**: Falcon 500, Kraken X60 ve Kraken X44'ün içinde bir Talon FX vardır; yalnızca 12 V güç ve CAN bağlanır."
+  },
+  "usage": {
+    "en": "Never wire a brushless motor's phases straight to a PDH channel: without a controller doing the commutation it cannot run, and R504 requires a power regulating device anyway. Set the controller's motor type correctly before connecting the motor; REV warns a wrong motor type can damage the controller, the motor or both.",
+    "tr": "Fırçasız bir motorun fazlarını asla doğrudan PDH kanalına bağlama: komütasyonu yapan bir sürücü olmadan çalışamaz, ayrıca R504 zaten bir güç düzenleme cihazı ister. Motoru bağlamadan önce sürücünün motor tipini doğru ayarla; REV, yanlış motor tipinin sürücüye, motora ya da ikisine birden zarar verebileceği uyarısını yapar."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A NEO on a SPARK MAX: red → A, black → B, white → C, sensor cable fully seated in ENCODER. If the cable is loose, the LED shows the Sensor Fault pattern (orange/magenta slow blink).",
+        "tr": "SPARK MAX'a bağlı bir NEO: kırmızı → A, siyah → B, beyaz → C, sensör kablosu ENCODER portuna tam oturmuş. Kablo gevşekse LED Sensor Fault desenini (turuncu/mor yavaş yanıp sönme) gösterir."
+      }
+    }
+  ],
+  "related": [
+    "brushed-motor",
+    "motor-controller",
+    "free-speed",
+    "stall-current"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/controls-overviews/control-system-hardware.html",
+      "title": "Hardware Component Overview – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/gs/wiring",
+      "title": "SPARK MAX Getting Started: Wiring – REV Robotics documentation",
+      "version": "SPARK MAX (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/operating-modes",
+      "title": "SPARK MAX Operating Modes – REV Robotics documentation",
+      "version": "SPARK MAX (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/status-led",
+      "title": "SPARK MAX Status LED Patterns – REV Robotics documentation",
+      "version": "SPARK MAX (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/hardware-reference/talonfx/index.html",
+      "title": "Talon FX – CTR Electronics Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

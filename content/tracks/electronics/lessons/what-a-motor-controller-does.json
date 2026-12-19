@@ -1,0 +1,677 @@
+{
+  "slug": "what-a-motor-controller-does",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/controls-overviews/control-system-hardware.html",
+      "title": "Hardware Component Overview – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-1/basic-robot-wiring.html",
+      "title": "Introduction to FRC Robot Wiring – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/gs/wiring",
+      "title": "SPARK MAX Getting Started: Wiring – REV Robotics documentation",
+      "version": "SPARK MAX (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/hardware-reference/talonfx/index.html",
+      "title": "Talon FX – CTR Electronics Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8 (R501–R505, R621, R710, R714, R717)",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A motor never connects straight to the power distribution device. Between them sits a [[concept:motor-controller|motor controller]]: it takes 12 V from one PDH channel and decides **how much** of it reaches the motor and **in which direction**, following the command it gets from the roboRIO. WPILib describes these devices as providing variable voltage control of the motors used in FRC.\n\nThe 2026 rules make this mandatory. R504: apart from servos, small fans and motors inside COTS sensors or computers, **each actuator must be controlled by a power regulating device**, and only listed controllers count: for example the SPARK MAX, SPARK Flex, Talon FX (only for the Falcon 500, Kraken X60 or Kraken X44 it is built into), Talon FXS, Talon SRX, Victor SPX and Thrifty Nova. R505: each controller drives **1 and only 1** load unless Table 8-2 says otherwise; small brushed motors such as the BAG or AndyMark 9015 may go up to 2 per controller.",
+        "tr": "Bir motor hiçbir zaman doğrudan güç dağıtım cihazına bağlanmaz. Aralarında bir [[concept:motor-controller|motor sürücü]] bulunur: bir PDH kanalından 12 V alır ve roboRIO'dan gelen komuta göre bunun **ne kadarının** motora ulaşacağına ve motorun **hangi yöne** döneceğine karar verir. WPILib bu cihazları, FRC'de kullanılan motorlara değişken gerilim kontrolü sağlayan cihazlar olarak tanımlar.\n\n2026 kuralları bunu zorunlu kılar. R504: servolar, küçük fanlar ve hazır sensör ya da bilgisayarların içindeki motorlar dışında **her aktüatör bir güç düzenleme cihazıyla kontrol edilmelidir** ve yalnızca listedeki sürücüler sayılır: örneğin SPARK MAX, SPARK Flex, Talon FX (yalnızca içine yerleştirildiği Falcon 500, Kraken X60 veya Kraken X44 için), Talon FXS, Talon SRX, Victor SPX ve Thrifty Nova. R505: Tablo 8-2 aksini söylemedikçe her sürücü **1 ve yalnızca 1** yük sürer; BAG veya AndyMark 9015 gibi küçük fırçalı motorlarda sürücü başına 2'ye kadar izin vardır."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "why-a-controller",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Why does every drive motor need its own motor controller instead of a wire straight from the PDH?",
+          "tr": "Her sürüş motoru neden PDH'den doğrudan gelen bir kablo yerine kendi motor sürücüsüne ihtiyaç duyar?"
+        },
+        "explanation": {
+          "en": "A PDH channel only supplies protected 12 V. The controller turns the roboRIO's command into a variable amount of power and a direction for the motor, and the 2026 rules (R504) require every motor to be controlled by a listed power regulating device.",
+          "tr": "Bir PDH kanalı yalnızca korumalı 12 V sağlar. Sürücü, roboRIO'nun komutunu motor için değişken bir güç miktarına ve yöne çevirir; 2026 kuralları (R504) da her motorun listedeki bir güç düzenleme cihazıyla kontrol edilmesini ister."
+        },
+        "hint": {
+          "en": "Think about what the driver's joystick needs to change about the motor.",
+          "tr": "Sürücünün joystick'inin motorda neyi değiştirmesi gerektiğini düşün."
+        },
+        "options": [
+          {
+            "id": "vary",
+            "text": {
+              "en": "It varies how much power the motor gets and its direction, following the roboRIO's command; R504 also requires it",
+              "tr": "roboRIO'nun komutuna göre motora giden gücü ve yönü değiştirir; R504 de bunu zorunlu kılar"
+            }
+          },
+          {
+            "id": "breaker",
+            "text": {
+              "en": "It replaces the PDH breaker as the circuit's protection",
+              "tr": "Devrenin koruması olarak PDH sigortasının yerini alır"
+            },
+            "feedback": {
+              "en": "The breaker in the PDH still protects the branch circuit (R621). A controller is not a breaker.",
+              "tr": "Dal devresini yine PDH'deki sigorta korur (R621). Sürücü bir sigorta değildir."
+            }
+          },
+          {
+            "id": "voltage",
+            "text": {
+              "en": "It raises the battery's 12 V to a higher motor voltage",
+              "tr": "Akünün 12 V'unu daha yüksek bir motor gerilimine yükseltir"
+            },
+            "feedback": {
+              "en": "FRC motor controllers vary the power between zero and what the battery supplies; they do not boost 12 V.",
+              "tr": "FRC motor sürücüleri gücü sıfır ile akünün verdiği değer arasında ayarlar; 12 V'u yükseltmez."
+            }
+          },
+          {
+            "id": "can",
+            "text": {
+              "en": "It is only needed so the motor appears on the CAN bus",
+              "tr": "Yalnızca motorun CAN bus'ta görünmesi için gereklidir"
+            },
+            "feedback": {
+              "en": "PWM-controlled controllers are not on the CAN bus at all, yet they are still required. The core job is controlling power.",
+              "tr": "PWM ile kontrol edilen sürücüler CAN bus'ta hiç yoktur ama yine de gereklidir. Asıl görev gücü kontrol etmektir."
+            }
+          }
+        ],
+        "correct": [
+          "vary"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Brushed or brushless?** The motor type decides what the controller has to do.\n\n- A [[concept:brushed-motor|brushed motor]] (CIM, BAG, RS775 Pro, HD Hex) has brushes and a commutator that switch the current inside the motor mechanically (general engineering). It has **two** wires; the controller only sets voltage and polarity.\n- A [[concept:brushless-motor|brushless motor]] (NEO, NEO 550, NEO Vortex, Falcon 500, Kraken) has no brushes. The **controller** switches current between **three phases** in step with the rotor position. WPILib: for a brushless motor the controller sets the power going to each phase. That is why a NEO has three phase wires **and** a sensor cable to its SPARK MAX.\n\nSome brushless motors carry their controller inside: the Falcon 500, Kraken X60 and Kraken X44 contain a Talon FX, so you wire only 12 V power and CAN.",
+        "tr": "**Fırçalı mı, fırçasız mı?** Motor tipi, sürücünün ne yapması gerektiğini belirler.\n\n- [[concept:brushed-motor|Fırçalı motorda]] (CIM, BAG, RS775 Pro, HD Hex) akımı motorun içinde mekanik olarak yönlendiren fırçalar ve bir kolektör vardır (genel mühendislik bilgisi). **İki** kablosu vardır; sürücü yalnızca gerilimi ve kutbu ayarlar.\n- [[concept:brushless-motor|Fırçasız motorda]] (NEO, NEO 550, NEO Vortex, Falcon 500, Kraken) fırça yoktur. Akımı rotorun konumuna göre **üç faz** arasında anahtarlayan **sürücüdür**. WPILib'e göre fırçasız motorda sürücü her faza giden gücü ayarlar. Bu yüzden NEO'nun üç faz kablosu **ve** SPARK MAX'a giden bir sensör kablosu vardır.\n\nBazı fırçasız motorlar sürücüyü içlerinde taşır: Falcon 500, Kraken X60 ve Kraken X44'ün içinde bir Talon FX vardır; yalnızca 12 V güç ve CAN bağlarsın."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "match-the-parts",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each part of a motor circuit with its job.",
+          "tr": "Motor devresinin her parçasını göreviyle eşleştir."
+        },
+        "explanation": {
+          "en": "The breaker protects the branch circuit's wire, the controller turns a command into motor power, CAN carries commands and status, the motor turns electrical power into motion, and in a brushless motor the rotor position sensor lets the controller switch the phases at the right time.",
+          "tr": "Sigorta dal devresinin kablosunu korur, sürücü komutu motor gücüne çevirir, CAN komutları ve durum bilgisini taşır, motor elektrik gücünü harekete çevirir; fırçasız motorda rotor konum sensörü de sürücünün fazları doğru anda anahtarlamasını sağlar."
+        },
+        "hint": {
+          "en": "Follow the energy from the PDH to the shaft, then think about the information.",
+          "tr": "Enerjiyi PDH'den mile kadar takip et, sonra bilgiyi düşün."
+        },
+        "pairs": [
+          {
+            "id": "breaker",
+            "left": {
+              "en": "40 A breaker in the PDH",
+              "tr": "PDH'deki 40 A sigorta"
+            },
+            "right": {
+              "en": "Protects the branch circuit and its wire",
+              "tr": "Dal devresini ve kablosunu korur"
+            }
+          },
+          {
+            "id": "controller",
+            "left": {
+              "en": "Motor controller",
+              "tr": "Motor sürücü"
+            },
+            "right": {
+              "en": "Sets how much power the motor gets and its direction",
+              "tr": "Motora ne kadar güç gideceğini ve yönü ayarlar"
+            }
+          },
+          {
+            "id": "can",
+            "left": {
+              "en": "CAN bus",
+              "tr": "CAN bus"
+            },
+            "right": {
+              "en": "Carries commands from the roboRIO and status back to it",
+              "tr": "roboRIO'dan komutları, roboRIO'ya durum bilgisini taşır"
+            }
+          },
+          {
+            "id": "motor",
+            "left": {
+              "en": "Motor",
+              "tr": "Motor"
+            },
+            "right": {
+              "en": "Turns electrical power into rotation",
+              "tr": "Elektrik gücünü dönme hareketine çevirir"
+            }
+          },
+          {
+            "id": "sensor",
+            "left": {
+              "en": "Sensor cable of a NEO",
+              "tr": "NEO'nun sensör kablosu"
+            },
+            "right": {
+              "en": "Tells the controller where the rotor is so it can switch the phases",
+              "tr": "Fazları anahtarlayabilmesi için sürücüye rotorun nerede olduğunu söyler"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "neo-straight-to-pdh",
+        "type": "true-false",
+        "prompt": {
+          "en": "A NEO's three phase wires can be connected straight to a PDH channel to run it at full speed, the same way you might test a brushed motor on a bench supply.",
+          "tr": "Bir NEO'nun üç faz kablosu, fırçalı bir motoru masa üstü güç kaynağında denediğin gibi, tam hızda çalıştırmak için doğrudan bir PDH kanalına bağlanabilir."
+        },
+        "explanation": {
+          "en": "False. A brushless motor has no commutator: only its controller can switch current between the phases in step with the rotor, so wired straight to 12 V it cannot run. The 2026 rules also require every motor to be controlled by a listed power regulating device (R504).",
+          "tr": "Yanlış. Fırçasız motorda kolektör yoktur: akımı rotorla uyumlu şekilde fazlar arasında yalnızca sürücüsü anahtarlayabilir; doğrudan 12 V'a bağlanırsa çalışamaz. 2026 kuralları da her motorun listedeki bir güç düzenleme cihazıyla kontrol edilmesini ister (R504)."
+        },
+        "hint": {
+          "en": "Who does the commutation in a brushless motor?",
+          "tr": "Fırçasız motorda komütasyonu kim yapar?"
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Wiring one controller.** Power and signal take different routes:\n\n1. **Power in**: from one PDH channel protected by a [[concept:branch-circuit-breaker|branch circuit breaker]] of at most 40 A, one controller per breaker (2026 rules, R621 and Table 8-3). WPILib's wiring guide says red goes to the controller's **V+** input and black to **V−**, and warns to check that red reaches V+, not M+. REV warns that a SPARK MAX can be permanently damaged if the power connection is reversed.\n2. **Power out**: the controller's output (M+/M−, or A/B/C on a SPARK) goes to the motor.\n3. **Signal**: over the [[concept:can-bus|CAN bus]], daisy-chained from the roboRIO through each device to the terminated end, or as a [[concept:pwm-signal|PWM signal]] from a roboRIO PWM port. R714 forbids wiring both on the same controller at the same time.",
+        "tr": "**Bir sürücüyü kablolamak.** Güç ve sinyal farklı yollardan gider:\n\n1. **Güç girişi**: en fazla 40 A'lik bir [[concept:branch-circuit-breaker|dal devresi sigortasıyla]] korunan bir PDH kanalından, her sigortaya bir sürücü (2026 kuralları, R621 ve Tablo 8-3). WPILib'in kablolama rehberi kırmızının sürücünün **V+** girişine, siyahın **V−** girişine gittiğini söyler ve kırmızının M+'ya değil V+'ya ulaştığını kontrol etmeni ister. REV, güç bağlantısı ters yapılırsa SPARK MAX'ın kalıcı olarak hasar görebileceği uyarısını yapar.\n2. **Güç çıkışı**: sürücünün çıkışı (M+/M− ya da SPARK'ta A/B/C) motora gider.\n3. **Sinyal**: roboRIO'dan her cihazdan geçerek sonlandırılmış uca kadar zincirlenen [[concept:can-bus|CAN bus]] üzerinden ya da roboRIO'nun bir PWM portundan gelen [[concept:pwm-signal|PWM sinyaliyle]]. R714 aynı sürücüye ikisinin birden bağlanmasını yasaklar."
+      },
+      "image": {
+        "file": "what-a-motor-controller-does-power-and-signal.svg",
+        "alt": {
+          "en": "Power and signal paths of one motor: battery, 120 A main breaker, PDH with a 40 A breaker on one channel, red and black wires to the controller's V+ and V− inputs, controller outputs M+ and M− to the motor, and a separate yellow and green CAN line from the roboRIO through the controller to the PDH.",
+          "tr": "Bir motorun güç ve sinyal yolları: akü, 120 A ana sigorta, bir kanalında 40 A sigorta olan PDH, sürücünün V+ ve V− girişlerine giden kırmızı ve siyah kablolar, sürücünün M+ ve M− çıkışlarından motora giden kablolar ve roboRIO'dan sürücü üzerinden PDH'ye giden ayrı bir sarı-yeşil CAN hattı."
+        },
+        "caption": {
+          "en": "Thick lines carry power, thin lines carry CAN data.",
+          "tr": "Kalın çizgiler güç, ince çizgiler CAN verisi taşır."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "wire-one-controller",
+        "type": "wiring",
+        "prompt": {
+          "en": "Wire this brushed motor's circuit: power from the PDH channel (40 A breaker) through the controller to the motor, and a CAN chain from the roboRIO through the controller to the PDH, which terminates the bus.",
+          "tr": "Bu fırçalı motorun devresini kablola: güç PDH kanalından (40 A sigorta) sürücü üzerinden motora, CAN zinciri de roboRIO'dan sürücü üzerinden hattı sonlandıran PDH'ye gitsin."
+        },
+        "explanation": {
+          "en": "Power: PDH + to V+ and PDH − to V− (inputs), then M+ and M− (outputs) to the motor. Signal: roboRIO CAN H/L into the controller, out of the controller to the PDH at the end of the chain, yellow to yellow and green to green. The motor never touches the PDH directly, and power never goes into the output side.",
+          "tr": "Güç: PDH + ucu V+'ya, PDH − ucu V−'ye (girişler), sonra M+ ve M− (çıkışlar) motora. Sinyal: roboRIO'nun CAN H/L uçları sürücüye girer, sürücüden çıkıp zincirin sonundaki PDH'ye gider; sarı sarıya, yeşil yeşile. Motor hiçbir zaman doğrudan PDH'ye dokunmaz ve güç hiçbir zaman çıkış tarafına verilmez."
+        },
+        "hint": {
+          "en": "V marks the input side (from the PDH), M marks the motor side.",
+          "tr": "V giriş tarafını (PDH'den), M motor tarafını gösterir."
+        },
+        "board": {
+          "width": 720,
+          "height": 340,
+          "description": {
+            "en": "Four components not yet wired: a PDH channel with a 40 A breaker (plus, minus, CAN H, CAN L), a roboRIO (CAN H, CAN L), a motor controller (V+, V−, two CAN H/L pairs, M+, M−) and a brushed motor (+, −).",
+            "tr": "Henüz bağlanmamış dört bileşen: 40 A sigortalı bir PDH kanalı (artı, eksi, CAN H, CAN L), bir roboRIO (CAN H, CAN L), bir motor sürücü (V+, V−, iki CAN H/L çifti, M+, M−) ve fırçalı bir motor (+, −)."
+          },
+          "elements": [
+            {
+              "kind": "text",
+              "x": 360,
+              "y": 325,
+              "text": {
+                "en": "red = +, black = −, yellow = CAN H, green = CAN L",
+                "tr": "kırmızı = +, siyah = −, sarı = CAN H, yeşil = CAN L"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "muted"
+            }
+          ]
+        },
+        "components": [
+          {
+            "id": "pdh",
+            "label": {
+              "en": "PDH ch. 4 (40 A)",
+              "tr": "PDH kanal 4 (40 A)"
+            },
+            "x": 20,
+            "y": 30,
+            "width": 160,
+            "height": 150,
+            "ports": [
+              {
+                "id": "plus",
+                "label": {
+                  "en": "+",
+                  "tr": "+"
+                },
+                "side": "right",
+                "offset": 0.2,
+                "tone": "red"
+              },
+              {
+                "id": "minus",
+                "label": {
+                  "en": "−",
+                  "tr": "−"
+                },
+                "side": "right",
+                "offset": 0.4,
+                "tone": "black"
+              },
+              {
+                "id": "can-h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "right",
+                "offset": 0.65,
+                "tone": "yellow"
+              },
+              {
+                "id": "can-l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "right",
+                "offset": 0.85,
+                "tone": "green"
+              }
+            ]
+          },
+          {
+            "id": "rio",
+            "label": {
+              "en": "roboRIO",
+              "tr": "roboRIO"
+            },
+            "x": 20,
+            "y": 210,
+            "width": 160,
+            "height": 90,
+            "ports": [
+              {
+                "id": "can-h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "right",
+                "offset": 0.35,
+                "tone": "yellow"
+              },
+              {
+                "id": "can-l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "right",
+                "offset": 0.65,
+                "tone": "green"
+              }
+            ]
+          },
+          {
+            "id": "ctrl",
+            "label": {
+              "en": "Motor controller",
+              "tr": "Motor sürücü"
+            },
+            "x": 300,
+            "y": 40,
+            "width": 170,
+            "height": 250,
+            "ports": [
+              {
+                "id": "vp",
+                "label": {
+                  "en": "V+",
+                  "tr": "V+"
+                },
+                "side": "left",
+                "offset": 0.12,
+                "tone": "red"
+              },
+              {
+                "id": "vn",
+                "label": {
+                  "en": "V−",
+                  "tr": "V−"
+                },
+                "side": "left",
+                "offset": 0.26,
+                "tone": "black"
+              },
+              {
+                "id": "out-h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "left",
+                "offset": 0.44,
+                "tone": "yellow"
+              },
+              {
+                "id": "out-l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "left",
+                "offset": 0.56,
+                "tone": "green"
+              },
+              {
+                "id": "in-h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "left",
+                "offset": 0.76,
+                "tone": "yellow"
+              },
+              {
+                "id": "in-l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "left",
+                "offset": 0.88,
+                "tone": "green"
+              },
+              {
+                "id": "mp",
+                "label": {
+                  "en": "M+",
+                  "tr": "M+"
+                },
+                "side": "right",
+                "offset": 0.4,
+                "tone": "red"
+              },
+              {
+                "id": "mn",
+                "label": {
+                  "en": "M−",
+                  "tr": "M−"
+                },
+                "side": "right",
+                "offset": 0.6,
+                "tone": "black"
+              }
+            ]
+          },
+          {
+            "id": "motor",
+            "label": {
+              "en": "Brushed motor",
+              "tr": "Fırçalı motor"
+            },
+            "x": 570,
+            "y": 110,
+            "width": 130,
+            "height": 100,
+            "tone": "metal",
+            "ports": [
+              {
+                "id": "p",
+                "label": {
+                  "en": "+",
+                  "tr": "+"
+                },
+                "side": "left",
+                "offset": 0.35,
+                "tone": "red"
+              },
+              {
+                "id": "n",
+                "label": {
+                  "en": "−",
+                  "tr": "−"
+                },
+                "side": "left",
+                "offset": 0.65,
+                "tone": "black"
+              }
+            ]
+          }
+        ],
+        "connections": [
+          [
+            "pdh.plus",
+            "ctrl.vp"
+          ],
+          [
+            "pdh.minus",
+            "ctrl.vn"
+          ],
+          [
+            "ctrl.mp",
+            "motor.p"
+          ],
+          [
+            "ctrl.mn",
+            "motor.n"
+          ],
+          [
+            "rio.can-h",
+            "ctrl.in-h"
+          ],
+          [
+            "rio.can-l",
+            "ctrl.in-l"
+          ],
+          [
+            "ctrl.out-h",
+            "pdh.can-h"
+          ],
+          [
+            "ctrl.out-l",
+            "pdh.can-l"
+          ]
+        ],
+        "wrongConnections": [
+          {
+            "between": [
+              "pdh.plus",
+              "motor.p"
+            ],
+            "feedback": {
+              "en": "This bypasses the controller: the motor would get full battery voltage with no control. R504 requires a power regulating device for every motor.",
+              "tr": "Bu, sürücüyü devre dışı bırakır: motor hiçbir kontrol olmadan akünün tam gerilimini alır. R504 her motor için bir güç düzenleme cihazı ister."
+            }
+          },
+          {
+            "between": [
+              "pdh.plus",
+              "ctrl.mp"
+            ],
+            "feedback": {
+              "en": "M+ is the output to the motor. WPILib warns to check that the red PDH wire goes to V+, not M+.",
+              "tr": "M+ motora giden çıkıştır. WPILib, PDH'den gelen kırmızı kablonun M+'ya değil V+'ya gittiğini kontrol etmeni ister."
+            }
+          },
+          {
+            "between": [
+              "pdh.plus",
+              "ctrl.vn"
+            ],
+            "feedback": {
+              "en": "That reverses the input polarity. REV warns a SPARK MAX can be permanently damaged by reversed power.",
+              "tr": "Bu, giriş kutuplarını ters çevirir. REV, ters güç bağlantısının bir SPARK MAX'a kalıcı hasar verebileceği uyarısını yapar."
+            }
+          },
+          {
+            "between": [
+              "rio.can-h",
+              "pdh.can-h"
+            ],
+            "feedback": {
+              "en": "Going straight from the roboRIO to the PDH leaves the controller off the bus. The chain must pass through every CAN device.",
+              "tr": "roboRIO'dan doğrudan PDH'ye gitmek sürücüyü hattın dışında bırakır. Zincir her CAN cihazından geçmelidir."
+            }
+          },
+          {
+            "between": [
+              "ctrl.out-h",
+              "pdh.can-l"
+            ],
+            "feedback": {
+              "en": "Yellow goes to yellow and green to green: CAN H to H, CAN L to L.",
+              "tr": "Sarı sarıya, yeşil yeşile: CAN H'den H'ye, CAN L'den L'ye."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "how-many-neos",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A team wants one SPARK MAX to drive two NEO motors on the same shaft, to save a PDH channel. What do the 2026 rules say?",
+          "tr": "Bir takım, bir PDH kanalı kazanmak için tek bir SPARK MAX ile aynı mildeki iki NEO motoru sürmek istiyor. 2026 kuralları ne der?"
+        },
+        "explanation": {
+          "en": "R505 says each power regulating device controls 1 and only 1 load unless Table 8-2 allows more. Table 8-2 allows a NEO on a motor controller with no \"up to 2\" note, so each NEO needs its own controller (and its own breaker, R621).",
+          "tr": "R505, Tablo 8-2 daha fazlasına izin vermedikçe her güç düzenleme cihazının 1 ve yalnızca 1 yük kontrol ettiğini söyler. Tablo 8-2, NEO'nun bir motor sürücüyle kullanılmasına \"2'ye kadar\" notu olmadan izin verir; yani her NEO'nun kendi sürücüsü (ve R621 gereği kendi sigortası) olmalıdır."
+        },
+        "hint": {
+          "en": "Look for the \"up to 2 per controller\" exceptions in Table 8-2. Is the NEO one of them?",
+          "tr": "Tablo 8-2'deki \"sürücü başına 2'ye kadar\" istisnalarına bak. NEO bunlardan biri mi?"
+        },
+        "options": [
+          {
+            "id": "one-each",
+            "text": {
+              "en": "Not allowed: each NEO needs its own controller",
+              "tr": "İzin verilmez: her NEO'nun kendi sürücüsü olmalı"
+            }
+          },
+          {
+            "id": "two-ok",
+            "text": {
+              "en": "Allowed: up to 2 motors per controller",
+              "tr": "İzin verilir: sürücü başına 2 motora kadar"
+            },
+            "feedback": {
+              "en": "The \"up to 2\" exception in Table 8-2 is for small brushed motors such as the BAG and AndyMark 9015, not for the NEO.",
+              "tr": "Tablo 8-2'deki \"2'ye kadar\" istisnası BAG ve AndyMark 9015 gibi küçük fırçalı motorlar içindir, NEO için değil."
+            }
+          },
+          {
+            "id": "same-shaft",
+            "text": {
+              "en": "Allowed, because both motors are mechanically coupled",
+              "tr": "İzin verilir, çünkü iki motor mekanik olarak birbirine bağlı"
+            },
+            "feedback": {
+              "en": "Mechanical coupling does not change the electrical rule: R505 counts loads per controller.",
+              "tr": "Mekanik bağlantı elektrik kuralını değiştirmez: R505 sürücü başına yükleri sayar."
+            }
+          },
+          {
+            "id": "breaker",
+            "text": {
+              "en": "Allowed if the breaker is reduced to 20 A",
+              "tr": "Sigorta 20 A'e düşürülürse izin verilir"
+            },
+            "feedback": {
+              "en": "A smaller breaker is always allowed, but it does not let one controller drive two NEOs.",
+              "tr": "Daha küçük sigorta her zaman serbesttir ama tek bir sürücünün iki NEO sürmesine izin vermez."
+            }
+          }
+        ],
+        "correct": [
+          "one-each"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "count-branch-circuits",
+        "type": "numeric",
+        "prompt": {
+          "en": "A robot has 4 Kraken X60 swerve drive motors, 4 NEO swerve steering motors, 1 NEO 550 intake and 2 BAG motors that share a single Talon SRX. Under R505 and R621 (2026), how many motor-controller branch circuits (PDH breakers) does it need?",
+          "tr": "Bir robotta 4 Kraken X60 swerve sürüş motoru, 4 NEO swerve yön motoru, 1 NEO 550 intake motoru ve tek bir Talon SRX'i paylaşan 2 BAG motoru var. R505 ve R621'e (2026) göre kaç motor sürücü dal devresine (PDH sigortası) ihtiyaç vardır?"
+        },
+        "explanation": {
+          "en": "Count controllers, not motors. Each Kraken has its own integrated Talon FX (4), each NEO and the NEO 550 has its own controller (4 + 1), and the two BAGs legally share one Talon SRX (1). That is 10 controllers, and Table 8-3 allows 1 controller per breaker: 10 branch circuits.",
+          "tr": "Motorları değil, sürücüleri say. Her Kraken'in kendi entegre Talon FX'i var (4), her NEO ve NEO 550'nin kendi sürücüsü var (4 + 1), iki BAG ise kurala uygun olarak tek bir Talon SRX'i paylaşıyor (1). Toplam 10 sürücü eder; Tablo 8-3 sigorta başına 1 sürücüye izin verir: 10 dal devresi."
+        },
+        "hint": {
+          "en": "One breaker per controller. How many controllers are there?",
+          "tr": "Her sürücüye bir sigorta. Kaç sürücü var?"
+        },
+        "answer": 10,
+        "tolerance": 0,
+        "unit": {
+          "en": "circuits",
+          "tr": "devre"
+        },
+        "commonMistakes": [
+          {
+            "value": 11,
+            "feedback": {
+              "en": "You counted motors. The two BAG motors share one Talon SRX, which Table 8-2 allows, so they need one breaker.",
+              "tr": "Motorları saydın. İki BAG motoru tek bir Talon SRX'i paylaşıyor (Tablo 8-2 buna izin verir); bu yüzden tek sigorta yeter."
+            }
+          },
+          {
+            "value": 6,
+            "feedback": {
+              "en": "The Krakens' controllers are inside the motors, but each Talon FX still needs its own PDH channel and breaker.",
+              "tr": "Kraken'lerin sürücüleri motorun içinde ama her Talon FX'in yine kendi PDH kanalı ve sigortası olmalıdır."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

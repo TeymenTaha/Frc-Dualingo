@@ -1,0 +1,97 @@
+{
+  "slug": "motor-controllers",
+  "title": {
+    "en": "Motor Controllers",
+    "tr": "Motor Sürücüler"
+  },
+  "description": {
+    "en": "Wire, set up and protect the REV and CTRE controllers that drive every motor.",
+    "tr": "Her motoru süren REV ve CTRE sürücülerini kablola, kur ve koru."
+  },
+  "requires": [
+    "frc-control-system"
+  ],
+  "stages": [
+    {
+      "slug": "controller-basics",
+      "title": {
+        "en": "Controller Basics",
+        "tr": "Sürücü Temelleri"
+      },
+      "description": {
+        "en": "What a motor controller does and how REV's SPARK controllers are wired.",
+        "tr": "Motor sürücünün ne yaptığı ve REV'in SPARK sürücülerinin nasıl bağlandığı."
+      },
+      "lessons": [
+        {
+          "slug": "what-a-motor-controller-does",
+          "title": {
+            "en": "What a Motor Controller Does",
+            "tr": "Motor Sürücü Ne Yapar?"
+          },
+          "description": {
+            "en": "Brushed vs brushless motors and the power and signal path.",
+            "tr": "Fırçalı ve fırçasız motorlar, güç ve sinyal yolu."
+          }
+        },
+        {
+          "slug": "rev-controllers",
+          "title": {
+            "en": "REV SPARK Controllers",
+            "tr": "REV SPARK Sürücüleri"
+          },
+          "description": {
+            "en": "SPARK MAX and SPARK Flex: ports, wiring, Mode button and status LED.",
+            "tr": "SPARK MAX ve SPARK Flex: portlar, kablolama, Mode düğmesi ve durum LED'i."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "setup-and-tuning",
+      "title": {
+        "en": "Setup and Tuning",
+        "tr": "Kurulum ve Ayar"
+      },
+      "description": {
+        "en": "CTRE controllers, configuration tools and protective settings.",
+        "tr": "CTRE sürücüleri, yapılandırma araçları ve koruyucu ayarlar."
+      },
+      "lessons": [
+        {
+          "slug": "ctre-controllers",
+          "title": {
+            "en": "CTRE Talon Controllers",
+            "tr": "CTRE Talon Sürücüleri"
+          },
+          "description": {
+            "en": "Talon FX inside Kraken and Falcon motors, Talon FXS and the CANivore.",
+            "tr": "Kraken ve Falcon motorlarının içindeki Talon FX, Talon FXS ve CANivore."
+          }
+        },
+        {
+          "slug": "configuring-controllers",
+          "title": {
+            "en": "Configuring Controllers",
+            "tr": "Sürücüleri Yapılandırmak"
+          },
+          "description": {
+            "en": "Firmware, unique CAN IDs, saving settings and factory defaults.",
+            "tr": "Firmware, benzersiz CAN ID'ler, ayarları kaydetmek ve fabrika ayarları."
+          }
+        },
+        {
+          "slug": "current-limits-and-idle-mode",
+          "title": {
+            "en": "Current Limits and Idle Mode",
+            "tr": "Akım Sınırları ve Boşta Modu"
+          },
+          "description": {
+            "en": "Stator vs supply limits, breakers, brownouts, brake and coast.",
+            "tr": "Stator ve supply sınırları, sigortalar, brownout, brake ve coast."
+          }
+        }
+      ]
+    }
+  ]
+}

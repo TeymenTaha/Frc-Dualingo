@@ -1,0 +1,59 @@
+{
+  "slug": "controller-firmware",
+  "track": "electronics",
+  "title": {
+    "en": "Controller firmware",
+    "tr": "Sürücü firmware'i"
+  },
+  "summary": {
+    "en": "The manufacturer's software that runs inside a motor controller. It is updated with the vendor's tool (REV Hardware Client, Phoenix Tuner X) and is separate from your robot code.",
+    "tr": "Motor sürücünün içinde çalışan üretici yazılımı. Üreticinin aracıyla (REV Hardware Client, Phoenix Tuner X) güncellenir ve robot kodundan ayrıdır."
+  },
+  "detail": {
+    "en": "Firmware is what makes the controller a controller: it reads commands, runs commutation and limits, drives the LED and stores settings. The 2026 rules forbid modifying motor controllers, with listed exceptions; one of them (R710-K) is that device firmware may be updated with **manufacturer supplied firmware**.\n\n- **REV**: the REV Hardware Client detects devices over USB and updates them. The original client reached end of life; REV Hardware Client 2 replaces it, and REV notes that REV ION devices need 26.x.x firmware or newer, with older ones updated through Recovery Mode first. SPARK MAX parameters are stored in a separate memory region and persist through a normal firmware update.\n- **CTRE**: Phoenix Tuner X's Device Details page shows each device's firmware version and field-upgrades it from a dropdown or a file chosen with **Browse**.",
+    "tr": "Firmware, sürücüyü sürücü yapan şeydir: komutları okur, komütasyonu ve sınırları çalıştırır, LED'i yönetir ve ayarları saklar. 2026 kuralları motor sürücülerinde değişiklik yapmayı listelenen istisnalar dışında yasaklar; bunlardan biri (R710-K), cihaz firmware'inin **üreticinin sağladığı firmware** ile güncellenebilmesidir.\n\n- **REV**: REV Hardware Client cihazları USB üzerinden algılar ve günceller. Eski istemcinin desteği bitti; yerini REV Hardware Client 2 aldı. REV, REV ION cihazlarının 26.x.x veya daha yeni firmware gerektirdiğini, eski olanların önce Recovery Mode ile güncellenmesi gerektiğini belirtir. SPARK MAX parametreleri ayrı bir bellek bölgesinde saklanır ve normal bir firmware güncellemesinden sonra da korunur.\n- **CTRE**: Phoenix Tuner X'in Device Details sayfası her cihazın firmware sürümünü gösterir ve onu bir açılır listeden ya da **Browse** ile seçilen bir dosyadan günceller (field-upgrade)."
+  },
+  "usage": {
+    "en": "Update every controller during bring-up, before the season's first event, and after replacing a controller with a spare from the shelf, so all devices run the firmware the season's vendor libraries expect.",
+    "tr": "Her sürücünün firmware'ini ilk kurulumda, sezonun ilk etkinliğinden önce ve raftaki yedek bir sürücüyü taktıktan sonra güncelle; böylece bütün cihazlar sezonun vendor kütüphanelerinin beklediği firmware'le çalışır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A spare SPARK MAX from last season does not respond as expected. The team connects it over USB, updates its firmware with the REV Hardware Client, then sets its CAN ID and settings.",
+        "tr": "Geçen sezondan kalan yedek bir SPARK MAX beklendiği gibi yanıt vermiyor. Takım onu USB ile bağlıyor, firmware'ini REV Hardware Client ile güncelliyor, sonra CAN ID'sini ve ayarlarını yapıyor."
+      }
+    }
+  ],
+  "related": [
+    "motor-controller",
+    "can-id",
+    "vendor-library"
+  ],
+  "sources": [
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8 (R501–R505, R621, R710, R714, R717)",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/rev-hardware-client-2",
+      "title": "REV Hardware Client 2 – REV Robotics documentation",
+      "version": "REV Hardware Client 2 (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/parameters",
+      "title": "SPARK MAX Configuration Parameters – REV Robotics documentation",
+      "version": "SPARK MAX (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/tuner/device-details-page.html",
+      "title": "Phoenix Tuner X: Device Details – CTR Electronics documentation",
+      "version": "Phoenix Tuner X (2026)",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

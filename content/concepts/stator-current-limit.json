@@ -1,0 +1,48 @@
+{
+  "slug": "stator-current-limit",
+  "track": "electronics",
+  "title": {
+    "en": "Stator current limit",
+    "tr": "Stator akım sınırı"
+  },
+  "summary": {
+    "en": "A cap on the current flowing in the motor itself. Because that current is proportional to torque, it limits torque, heat and wheel slip.",
+    "tr": "Motorun kendisinde akan akıma konan üst sınır. Bu akım torkla orantılı olduğu için torku, ısınmayı ve tekerlek kaymasını sınırlar."
+  },
+  "detail": {
+    "en": "CTRE (Phoenix 6) defines **stator current** as the motor's output current, directly proportional to torque. A stator limit therefore limits torque: it can prevent wheel slip, reduce motor heat and limit damage when a mechanism hits a hard stop. It also reduces acceleration, so a limit set too low hurts performance.\n\nSince supply current ≈ stator current × duty cycle (ignoring losses), a stator limit also caps supply current. CTRE recommends choosing stator limits first and adding supply limits only if needed. In Phoenix 6 26.x the default is a 120 A stator limit, enabled.",
+    "tr": "CTRE (Phoenix 6) **stator akımını** motorun çıkış akımı olarak tanımlar; torkla doğru orantılıdır. Bu yüzden stator sınırı torku sınırlar: tekerlek kaymasını önleyebilir, motorun ısınmasını azaltabilir ve bir mekanizma mekanik sona çarptığında hasarı sınırlayabilir. İvmeyi de azaltır; bu yüzden çok düşük bir sınır performansı düşürür.\n\nSupply akımı ≈ stator akımı × duty cycle olduğundan (kayıplar ihmal edilirse) stator sınırı supply akımını da sınırlar. CTRE önce stator sınırlarını seçmeyi, supply sınırlarını yalnızca gerekirse eklemeyi önerir. Phoenix 6 26.x'te varsayılan, açık durumda 120 A stator sınırıdır."
+  },
+  "usage": {
+    "en": "CTRE's method for a drivetrain: push the robot against a wall on carpet, slowly raise the output while plotting velocity and stator current, and set the stator limit below the current where the wheels start to slip. Its example values: 120 A for swerve drive, 60 A for swerve steering, 80 A for an elevator, 20 A for an intake.",
+    "tr": "CTRE'nin sürüş sistemi yöntemi: robotu halı üzerinde duvara dayayıp çıkışı yavaşça artır, bu sırada hızı ve stator akımını grafiğe dök; stator sınırını tekerleklerin kaymaya başladığı akımın altına ayarla. CTRE'nin örnek değerleri: swerve sürüş için 120 A, swerve yön için 60 A, asansör için 80 A, intake için 20 A."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "An intake roller jams on a game piece. With a 20 A stator limit, the motor pushes with limited torque and heats up less instead of stalling at full current.",
+        "tr": "Bir intake silindiri oyun parçasına takılıyor. 20 A stator sınırıyla motor, tam akımla kilitlenmek yerine sınırlı torkla iter ve daha az ısınır."
+      }
+    }
+  ],
+  "related": [
+    "supply-current-limit",
+    "current-limit",
+    "stall-current",
+    "torque"
+  ],
+  "sources": [
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/hardware-reference/talonfx/improving-performance-with-current-limits.html",
+      "title": "Improving Performance with Current Limits – CTR Electronics Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/configs/CurrentLimitsConfigs.html",
+      "title": "CurrentLimitsConfigs (CTRE Phoenix 6 Java 26.3.1)",
+      "version": "Phoenix 6 26.3.1",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

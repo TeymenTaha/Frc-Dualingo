@@ -1,0 +1,48 @@
+{
+  "slug": "supply-current-limit",
+  "track": "electronics",
+  "title": {
+    "en": "Supply current limit",
+    "tr": "Supply akım sınırı"
+  },
+  "summary": {
+    "en": "A cap on the current a motor controller draws from the battery. It protects against brownouts and breaker trips.",
+    "tr": "Motor sürücünün aküden çektiği akıma konan üst sınır. Brownout'lara ve sigorta atmalarına karşı korur."
+  },
+  "detail": {
+    "en": "CTRE (Phoenix 6) defines **supply current** as the current drawn from the battery. Limiting it helps prevent brownouts, keeps breakers from tripping and extends battery life. Ignoring losses, supply current = stator current × duty cycle, so supply current is often well below stator current at low output.\n\nIn Phoenix 6 the limiter keeps supply current at or below `SupplyCurrentLimit`; if it has been limiting for `SupplyCurrentLowerTime`, the limit drops to `SupplyCurrentLowerLimit` until the current falls below that. Defaults in 26.x: 70 A, lowering to 40 A after 1.0 s, enabled.",
+    "tr": "CTRE (Phoenix 6) **supply akımını** aküden çekilen akım olarak tanımlar. Onu sınırlamak brownout'ları önlemeye yardım eder, sigortaların atmasını engeller ve akü ömrünü uzatır. Kayıplar ihmal edilirse supply akımı = stator akımı × duty cycle; bu yüzden düşük çıkışta supply akımı çoğu zaman stator akımından çok daha küçüktür.\n\nPhoenix 6'da sınırlayıcı supply akımını `SupplyCurrentLimit` değerinde ya da altında tutar; `SupplyCurrentLowerTime` boyunca sınırlama yaptıysa sınır, akım bu değerin altına inene kadar `SupplyCurrentLowerLimit`'e düşer. 26.x varsayılanları: 70 A, 1,0 s sonra 40 A'e düşer, açık."
+  },
+  "usage": {
+    "en": "Before adding a restrictive supply limit, CTRE says to check battery health, crimps on the battery leads and connectors, and the PDP/PDH connections. Then log each mechanism's supply current, lower limits on low-draw mechanisms first, and check that peak current and its duration stay inside the breaker's trip curve from the manufacturer's datasheet.",
+    "tr": "Kısıtlayıcı bir supply sınırı eklemeden önce CTRE, akünün sağlığını, akü kabloları ile konnektörlerdeki crimp'leri ve PDP/PDH bağlantılarını kontrol etmeyi söyler. Sonra her mekanizmanın supply akımını logla, önce az akım çeken mekanizmalarda sınırları düşür ve tepe akım ile süresinin, üreticinin veri sayfasındaki sigorta açma eğrisinin içinde kaldığını kontrol et."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "CTRE's example elevator Kraken uses an 80 A stator limit and a 30 A supply limit: strong enough to lift, while its battery draw stays well under its 40 A branch breaker.",
+        "tr": "CTRE'nin örnek asansör Kraken'i 80 A stator ve 30 A supply sınırı kullanır: kaldıracak kadar güçlüdür, aküden çektiği akım ise 40 A'lik dal sigortasının çok altında kalır."
+      }
+    }
+  ],
+  "related": [
+    "stator-current-limit",
+    "current-limit",
+    "brownout",
+    "branch-circuit-breaker"
+  ],
+  "sources": [
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/hardware-reference/talonfx/improving-performance-with-current-limits.html",
+      "title": "Improving Performance with Current Limits – CTR Electronics Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/configs/CurrentLimitsConfigs.html",
+      "title": "CurrentLimitsConfigs (CTRE Phoenix 6 Java 26.3.1)",
+      "version": "Phoenix 6 26.3.1",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

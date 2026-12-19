@@ -1,0 +1,59 @@
+{
+  "slug": "idle-mode",
+  "track": "electronics",
+  "title": {
+    "en": "Idle mode (brake / coast)",
+    "tr": "Boşta modu (brake / coast)"
+  },
+  "summary": {
+    "en": "What a motor controller does with the motor when the output is zero or disabled: brake stops the motor quickly, coast lets it spin down on its own.",
+    "tr": "Çıkış sıfır olduğunda veya robot devre dışıyken motor sürücünün motora ne yaptığı: brake motoru hızla durdurur, coast kendi kendine yavaşlamasına izin verir."
+  },
+  "detail": {
+    "en": "REV (SPARK MAX): in **Brake** the controller effectively shorts all motor wires together, which quickly dissipates the motor's energy and brings it to a quick stop. In **Coast** it effectively disconnects the motor wires and the motor spins down at its own rate. The SPARK MAX ships in Coast (parameter `kIdleMode`, default Coast); the Mode button toggles it with a short press, and the LED colour shows it (brushless: cyan = brake, magenta = coast; brushed: blue = brake, yellow = coast).\n\nCTRE (Phoenix 6) calls the same setting **neutral mode**: `NeutralModeValue` is `Coast` or `Brake`, the state of the bridge when output is neutral or disabled.",
+    "tr": "REV (SPARK MAX): **Brake** modunda sürücü bütün motor kablolarını fiilen birbirine kısa devre eder; bu, motorun enerjisini hızla harcar ve onu çabucak durdurur. **Coast** modunda motor kablolarını fiilen ayırır ve motor kendi hızında yavaşlar. SPARK MAX fabrikadan Coast ile gelir (`kIdleMode` parametresi, varsayılan Coast); Mode düğmesine kısa basmak modu değiştirir, LED rengi de modu gösterir (fırçasız: camgöbeği = brake, mor = coast; fırçalı: mavi = brake, sarı = coast).\n\nCTRE (Phoenix 6) aynı ayara **neutral mode** der: `NeutralModeValue`, `Coast` veya `Brake` olur; çıkış nötr ya da devre dışıyken köprünün durumudur."
+  },
+  "usage": {
+    "en": "Common team practice (not a rule): brake on drivetrains and mechanisms that should stop where the driver lets go; coast where a sudden stop is not useful, such as a flywheel. Brake mode resists motion but is not a mechanical lock: an arm under gravity can still slowly drop.",
+    "tr": "Yaygın takım uygulaması (kural değil): sürücü bıraktığında durması gereken sürüş sistemleri ve mekanizmalarda brake; ani durmanın işe yaramadığı yerlerde, örneğin flywheel'de coast. Brake modu harekete direnç gösterir ama mekanik bir kilit değildir: yer çekimi altındaki bir kol yine yavaşça düşebilir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A new robot keeps rolling after the driver releases the stick. The drive SPARK MAX controllers are at factory defaults, so they are in Coast; switching them to Brake makes the robot stop sooner.",
+        "tr": "Yeni bir robot, sürücü kolu bıraktıktan sonra yuvarlanmaya devam ediyor. Sürüş SPARK MAX'ları fabrika ayarında, yani Coast modunda; Brake'e almak robotun daha erken durmasını sağlar."
+      }
+    }
+  ],
+  "related": [
+    "motor-controller",
+    "brushless-motor",
+    "current-limit"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/operating-modes",
+      "title": "SPARK MAX Operating Modes – REV Robotics documentation",
+      "version": "SPARK MAX (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/parameters",
+      "title": "SPARK MAX Configuration Parameters – REV Robotics documentation",
+      "version": "SPARK MAX (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/status-led",
+      "title": "SPARK MAX Status LED Patterns – REV Robotics documentation",
+      "version": "SPARK MAX (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/signals/NeutralModeValue.html",
+      "title": "NeutralModeValue (CTRE Phoenix 6 Java 26.3.1)",
+      "version": "Phoenix 6 26.3.1",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

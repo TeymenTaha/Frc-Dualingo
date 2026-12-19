@@ -1,0 +1,858 @@
+{
+  "slug": "rev-controllers",
+  "sources": [
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/overview",
+      "title": "SPARK MAX Overview – REV Robotics documentation",
+      "version": "SPARK MAX (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/specs",
+      "title": "SPARK MAX Specifications – REV Robotics documentation",
+      "version": "SPARK MAX (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/gs/wiring",
+      "title": "SPARK MAX Getting Started: Wiring – REV Robotics documentation",
+      "version": "SPARK MAX (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/operating-modes",
+      "title": "SPARK MAX Operating Modes – REV Robotics documentation",
+      "version": "SPARK MAX (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/status-led",
+      "title": "SPARK MAX Status LED Patterns – REV Robotics documentation",
+      "version": "SPARK MAX (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/parameters",
+      "title": "SPARK MAX Configuration Parameters – REV Robotics documentation",
+      "version": "SPARK MAX (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/gs/make-it-spin",
+      "title": "SPARK MAX Getting Started: Make it Spin – REV Robotics documentation",
+      "version": "SPARK MAX, REV Hardware Client 1.7 (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-flex/overview",
+      "title": "SPARK Flex Overview – REV Robotics documentation",
+      "version": "SPARK Flex (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-1/basic-robot-wiring.html",
+      "title": "Introduction to FRC Robot Wiring – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8 (R501–R505, R621, R710, R714, R717)",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "REV makes two smart [[concept:motor-controller|motor controllers]] for FRC (2026):\n\n- **SPARK MAX** drives both [[concept:brushed-motor|brushed]] and [[concept:brushless-motor|brushless]] 12 V motors. REV's specifications: nominal 12 V (5.5–24 V operating range), **60 A continuous** and **100 A for a 2-second surge**. Power and motor wires are integrated 12 AWG silicone leads.\n- **SPARK Flex** docks directly onto a **NEO Vortex**, which simplifies wiring. With an adapter dock it can also drive other NEO-compatible brushless or brushed motors.\n\nBoth have a **USB-C** port for configuration, a **CAN/PWM** port (on the SPARK MAX a locking 4-pin JST-PH) and a **data port** for sensors such as limit switches and encoders. The SPARK MAX also has an **ENCODER** port (6-pin JST-PH) for the NEO's hall sensor and temperature sensor, and a **Mode** button.",
+        "tr": "REV, FRC için iki akıllı [[concept:motor-controller|motor sürücü]] üretir (2026):\n\n- **SPARK MAX** hem [[concept:brushed-motor|fırçalı]] hem [[concept:brushless-motor|fırçasız]] 12 V motorları sürer. REV'in özellikleri: nominal 12 V (5,5–24 V çalışma aralığı), **60 A sürekli** ve **2 saniyelik ani yük için 100 A**. Güç ve motor kabloları, sürücüye bağlı 12 AWG silikon kablolardır.\n- **SPARK Flex** doğrudan bir **NEO Vortex**'in üzerine takılır (dock), bu da kablolamayı kolaylaştırır. Bir adaptörle NEO uyumlu diğer fırçasız veya fırçalı motorları da sürebilir.\n\nİkisinde de yapılandırma için bir **USB-C** portu, bir **CAN/PWM** portu (SPARK MAX'ta kilitli 4 pinli JST-PH) ve limit switch, encoder gibi sensörler için bir **data port** vardır. SPARK MAX'ta ayrıca NEO'nun hall sensörü ve sıcaklık sensörü için bir **ENCODER** portu (6 pinli JST-PH) ve bir **Mode** düğmesi bulunur."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "flex-facts",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which statement about the SPARK Flex is correct (REV, 2026)?",
+          "tr": "SPARK Flex hakkında hangi ifade doğrudur (REV, 2026)?"
+        },
+        "explanation": {
+          "en": "REV designed the SPARK Flex to dock directly onto a NEO Vortex; with an adapter dock it can control other NEO-compatible brushless or brushed motors. The controller built into Kraken motors is CTRE's Talon FX.",
+          "tr": "REV, SPARK Flex'i doğrudan bir NEO Vortex'in üzerine takılacak şekilde tasarladı; bir adaptörle NEO uyumlu diğer fırçasız veya fırçalı motorları da kontrol edebilir. Kraken motorların içindeki sürücü ise CTRE'nin Talon FX'idir."
+        },
+        "hint": {
+          "en": "Its name hints at the motor it was made for: the NEO V...",
+          "tr": "Adı, yapıldığı motoru ima eder: NEO V..."
+        },
+        "options": [
+          {
+            "id": "dock",
+            "text": {
+              "en": "It docks onto a NEO Vortex, and with an adapter it can drive other NEO-compatible motors",
+              "tr": "NEO Vortex'in üzerine takılır; bir adaptörle NEO uyumlu diğer motorları da sürebilir"
+            }
+          },
+          {
+            "id": "kraken",
+            "text": {
+              "en": "It is the controller built into the Kraken X60",
+              "tr": "Kraken X60'ın içindeki sürücüdür"
+            },
+            "feedback": {
+              "en": "Kraken X60 and X44 contain a CTRE Talon FX, not a REV controller.",
+              "tr": "Kraken X60 ve X44'ün içinde REV sürücüsü değil, CTRE Talon FX vardır."
+            }
+          },
+          {
+            "id": "pwm-only",
+            "text": {
+              "en": "It can only be controlled by PWM",
+              "tr": "Yalnızca PWM ile kontrol edilebilir"
+            },
+            "feedback": {
+              "en": "REV lists both PWM and CAN, plus USB-C for configuration.",
+              "tr": "REV hem PWM hem CAN'i, yapılandırma için de USB-C'yi listeler."
+            }
+          },
+          {
+            "id": "brushed-only",
+            "text": {
+              "en": "It only drives brushed motors",
+              "tr": "Yalnızca fırçalı motorları sürer"
+            },
+            "feedback": {
+              "en": "It was made for the brushless NEO Vortex; brushed motors need the adapter.",
+              "tr": "Fırçasız NEO Vortex için yapıldı; fırçalı motorlar için adaptör gerekir."
+            }
+          }
+        ],
+        "correct": [
+          "dock"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Wiring a SPARK MAX** (REV getting-started guide):\n\n- **Power**: red V+ and black V− to a PDH channel. Reversed power can permanently damage the controller.\n- **NEO (brushless)**: red to **A**, black to **B**, white to **C**, and the NEO's sensor cable to the port labelled **ENCODER**, just above the output wires. REV: the motor will not spin without it.\n- **Brushed motor**: M+ (red) to A, M− (black) to B. Leave C (white) unused but insulated and secured; REV says not to cut it, in case you use a brushless motor later.\n\nThe **Mode** button sets the motor type and [[concept:idle-mode|idle mode]] without a computer. With the controller on main power (not just USB) and the motor disconnected, **press and hold about 3 seconds** until the LED changes to switch brushed/brushless; a **short press** toggles brake/coast. REV warns that a wrong motor type can damage the SPARK MAX, the motor or both. Factory defaults (REV parameter list): motor type brushless, idle mode coast, [[concept:can-id|CAN ID]] 0.",
+        "tr": "**SPARK MAX'ı kablolamak** (REV başlangıç rehberi):\n\n- **Güç**: kırmızı V+ ve siyah V− bir PDH kanalına. Ters güç bağlantısı sürücüye kalıcı hasar verebilir.\n- **NEO (fırçasız)**: kırmızı **A**'ya, siyah **B**'ye, beyaz **C**'ye; NEO'nun sensör kablosu da çıkış kablolarının hemen üstündeki **ENCODER** etiketli porta. REV: bu kablo olmadan motor dönmez.\n- **Fırçalı motor**: M+ (kırmızı) A'ya, M− (siyah) B'ye. C (beyaz) kullanılmaz ama yalıtılıp sabitlenir; REV, ileride fırçasız motor kullanabilmen için kesmemeni söyler.\n\n**Mode** düğmesi motor tipini ve [[concept:idle-mode|boşta modunu]] bilgisayarsız ayarlar. Sürücü ana güçteyken (yalnızca USB'de değil) ve motor bağlı değilken, fırçalı/fırçasız arasında geçmek için LED değişene kadar **yaklaşık 3 saniye basılı tut**; **kısa basmak** brake/coast arasında geçiş yapar. REV, yanlış motor tipinin SPARK MAX'a, motora ya da ikisine birden zarar verebileceği uyarısını yapar. Fabrika ayarları (REV parametre listesi): motor tipi fırçasız, boşta modu coast, [[concept:can-id|CAN ID]] 0."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "default-idle-mode",
+        "type": "true-false",
+        "prompt": {
+          "en": "A brand-new SPARK MAX ships with its idle mode set to Brake.",
+          "tr": "Yepyeni bir SPARK MAX, boşta modu Brake olarak ayarlanmış şekilde gelir."
+        },
+        "explanation": {
+          "en": "False. REV's parameter list gives Coast as the default idle mode (and brushless as the default motor type). That is why a new SPARK MAX blinks magenta: brushless, coast, no signal.",
+          "tr": "Yanlış. REV'in parametre listesine göre varsayılan boşta modu Coast'tur (varsayılan motor tipi de fırçasızdır). Yeni bir SPARK MAX'ın mor yanıp sönmesinin nedeni budur: fırçasız, coast, sinyal yok."
+        },
+        "hint": {
+          "en": "What colour does a new SPARK MAX blink?",
+          "tr": "Yeni bir SPARK MAX hangi renkte yanıp söner?"
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "brushed-white-wire",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "You connect a brushed REV HD Hex motor to a SPARK MAX: red to A, black to B. What does REV say to do with the white C lead?",
+          "tr": "Fırçalı bir REV HD Hex motoru SPARK MAX'a bağlıyorsun: kırmızı A'ya, siyah B'ye. REV, beyaz C kablosu için ne yapmanı söyler?"
+        },
+        "explanation": {
+          "en": "A brushed motor needs only two wires, so C is unused. REV says to insulate and secure it, and not to cut it, so the controller can still run a brushless motor later. Also switch the motor type to Brushed before connecting the motor.",
+          "tr": "Fırçalı motor yalnızca iki kablo ister; bu yüzden C kullanılmaz. REV onu yalıtıp sabitlemeni ve kesmemeni söyler; böylece sürücü ileride yine fırçasız motor çalıştırabilir. Motoru bağlamadan önce motor tipini de Brushed yap."
+        },
+        "hint": {
+          "en": "Think about reusing this controller next season.",
+          "tr": "Bu sürücüyü gelecek sezon yeniden kullanmayı düşün."
+        },
+        "options": [
+          {
+            "id": "insulate",
+            "text": {
+              "en": "Insulate and secure it, but do not cut it",
+              "tr": "Yalıt ve sabitle ama kesme"
+            }
+          },
+          {
+            "id": "cut",
+            "text": {
+              "en": "Cut it off flush to save weight",
+              "tr": "Ağırlık kazanmak için dibinden kes"
+            },
+            "feedback": {
+              "en": "REV specifically says not to cut it, in case you want a brushless motor on this controller later.",
+              "tr": "REV, bu sürücüde ileride fırçasız motor kullanmak isteyebileceğin için onu kesmemeni özellikle söyler."
+            }
+          },
+          {
+            "id": "ground",
+            "text": {
+              "en": "Connect it to the robot frame as a ground",
+              "tr": "Toprak olarak robot şasisine bağla"
+            },
+            "feedback": {
+              "en": "Never connect wiring to the frame: R611 requires all wiring to be electrically isolated from the frame.",
+              "tr": "Kabloları asla şasiye bağlama: R611 tüm kabloların şasiden elektriksel olarak yalıtılmasını ister."
+            }
+          },
+          {
+            "id": "double",
+            "text": {
+              "en": "Connect it to the motor's red wire together with A",
+              "tr": "A ile birlikte motorun kırmızı kablosuna bağla"
+            },
+            "feedback": {
+              "en": "That ties two outputs together and is not how REV wires a brushed motor. Only A and B are used.",
+              "tr": "Bu, iki çıkışı birbirine bağlar ve REV'in fırçalı motor bağlama şekli değildir. Yalnızca A ve B kullanılır."
+            }
+          }
+        ],
+        "correct": [
+          "insulate"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "find-encoder-port",
+        "type": "hotspot",
+        "prompt": {
+          "en": "A NEO is wired to this SPARK MAX (A, B, C connected) but it will not spin, and the LED shows the Sensor Fault pattern. Click where the NEO's sensor cable belongs.",
+          "tr": "Bu SPARK MAX'a bir NEO bağlı (A, B, C takılı) ama dönmüyor ve LED Sensor Fault desenini gösteriyor. NEO'nun sensör kablosunun takılacağı yere tıkla."
+        },
+        "explanation": {
+          "en": "The NEO's hall-sensor cable goes into the ENCODER port, which REV places just above the motor output wires (here port 4). Without it the controller does not know the rotor position, so it cannot commutate and the motor will not spin; REV lists an unplugged or damaged sensor cable as a cause of the Sensor Fault code.",
+          "tr": "NEO'nun hall sensör kablosu ENCODER portuna takılır; REV bu portu motor çıkış kablolarının hemen üstüne yerleştirmiştir (burada 4 numaralı port). Bu kablo olmadan sürücü rotorun konumunu bilemez, komütasyon yapamaz ve motor dönmez; REV, takılı olmayan veya hasarlı sensör kablosunu Sensor Fault kodunun nedenleri arasında sayar."
+        },
+        "hint": {
+          "en": "The sensor cable comes out of the motor, so its port sits at the motor end of the controller.",
+          "tr": "Sensör kablosu motordan çıkar; bu yüzden portu sürücünün motor tarafındadır."
+        },
+        "diagram": {
+          "width": 640,
+          "height": 320,
+          "description": {
+            "en": "Simplified SPARK MAX: power leads V+ and V− on the left, phase leads A, B, C on the right, three numbered ports (1 small 4-pin, 2 USB-C sized, 3 wide) on the top face, numbered port 4 at the right end just above the phase leads, a button 5 and an LED 6 on the body.",
+            "tr": "Basitleştirilmiş SPARK MAX: solda V+ ve V− güç kabloları, sağda A, B, C faz kabloları, üst yüzde numaralı üç port (1 küçük 4 pinli, 2 USB-C boyutunda, 3 geniş), sağ uçta faz kablolarının hemen üstünde numaralı 4. port, gövdede 5 numaralı düğme ve 6 numaralı LED."
+          },
+          "elements": [
+            {
+              "kind": "text",
+              "x": 320,
+              "y": 24,
+              "text": {
+                "en": "Simplified controller (not to scale)",
+                "tr": "Basitleştirilmiş sürücü (ölçekli değil)"
+              },
+              "size": "md",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 200,
+              "y": 110,
+              "width": 240,
+              "height": 140,
+              "tone": "default",
+              "fill": "soft"
+            },
+            {
+              "kind": "line",
+              "x1": 200,
+              "y1": 160,
+              "x2": 80,
+              "y2": 160,
+              "tone": "red",
+              "width": 6
+            },
+            {
+              "kind": "line",
+              "x1": 200,
+              "y1": 200,
+              "x2": 80,
+              "y2": 200,
+              "tone": "black",
+              "width": 6
+            },
+            {
+              "kind": "text",
+              "x": 70,
+              "y": 165,
+              "text": {
+                "en": "V+",
+                "tr": "V+"
+              },
+              "size": "sm",
+              "anchor": "end"
+            },
+            {
+              "kind": "text",
+              "x": 70,
+              "y": 205,
+              "text": {
+                "en": "V−",
+                "tr": "V−"
+              },
+              "size": "sm",
+              "anchor": "end"
+            },
+            {
+              "kind": "line",
+              "x1": 440,
+              "y1": 185,
+              "x2": 560,
+              "y2": 185,
+              "tone": "red",
+              "width": 6
+            },
+            {
+              "kind": "line",
+              "x1": 440,
+              "y1": 210,
+              "x2": 560,
+              "y2": 210,
+              "tone": "black",
+              "width": 6
+            },
+            {
+              "kind": "line",
+              "x1": 440,
+              "y1": 235,
+              "x2": 560,
+              "y2": 235,
+              "tone": "muted",
+              "width": 6
+            },
+            {
+              "kind": "text",
+              "x": 570,
+              "y": 190,
+              "text": {
+                "en": "A",
+                "tr": "A"
+              },
+              "size": "sm"
+            },
+            {
+              "kind": "text",
+              "x": 570,
+              "y": 215,
+              "text": {
+                "en": "B",
+                "tr": "B"
+              },
+              "size": "sm"
+            },
+            {
+              "kind": "text",
+              "x": 570,
+              "y": 240,
+              "text": {
+                "en": "C",
+                "tr": "C"
+              },
+              "size": "sm"
+            },
+            {
+              "kind": "rect",
+              "x": 225,
+              "y": 90,
+              "width": 50,
+              "height": 20,
+              "tone": "metal",
+              "fill": "solid"
+            },
+            {
+              "kind": "text",
+              "x": 250,
+              "y": 82,
+              "text": {
+                "en": "1",
+                "tr": "1"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 300,
+              "y": 94,
+              "width": 26,
+              "height": 16,
+              "tone": "metal",
+              "fill": "solid"
+            },
+            {
+              "kind": "text",
+              "x": 313,
+              "y": 82,
+              "text": {
+                "en": "2",
+                "tr": "2"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 350,
+              "y": 88,
+              "width": 70,
+              "height": 22,
+              "tone": "metal",
+              "fill": "solid"
+            },
+            {
+              "kind": "text",
+              "x": 385,
+              "y": 82,
+              "text": {
+                "en": "3",
+                "tr": "3"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "rect",
+              "x": 440,
+              "y": 135,
+              "width": 20,
+              "height": 34,
+              "tone": "metal",
+              "fill": "solid"
+            },
+            {
+              "kind": "text",
+              "x": 470,
+              "y": 150,
+              "text": {
+                "en": "4",
+                "tr": "4"
+              },
+              "size": "sm",
+              "bold": true
+            },
+            {
+              "kind": "circle",
+              "cx": 250,
+              "cy": 215,
+              "r": 11,
+              "tone": "accent",
+              "fill": "solid"
+            },
+            {
+              "kind": "text",
+              "x": 250,
+              "y": 245,
+              "text": {
+                "en": "5",
+                "tr": "5"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "circle",
+              "cx": 320,
+              "cy": 160,
+              "r": 9,
+              "tone": "success",
+              "fill": "soft"
+            },
+            {
+              "kind": "text",
+              "x": 320,
+              "y": 190,
+              "text": {
+                "en": "6",
+                "tr": "6"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 320,
+              "y": 300,
+              "text": {
+                "en": "Numbers are labels only; port shapes and positions are simplified.",
+                "tr": "Numaralar yalnızca etikettir; port şekilleri ve konumları basitleştirilmiştir."
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "muted"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "power",
+            "area": {
+              "kind": "rect",
+              "x": 40,
+              "y": 145,
+              "width": 150,
+              "height": 70
+            },
+            "feedback": {
+              "en": "These are the V+/V− power inputs from the PDH. The sensor cable comes from the motor, not the PDH.",
+              "tr": "Bunlar PDH'den gelen V+/V− güç girişleri. Sensör kablosu PDH'den değil, motordan gelir."
+            }
+          },
+          {
+            "id": "phases",
+            "area": {
+              "kind": "rect",
+              "x": 465,
+              "y": 175,
+              "width": 125,
+              "height": 75
+            },
+            "feedback": {
+              "en": "A, B and C carry motor power and are already connected. The sensor cable is a separate small connector.",
+              "tr": "A, B ve C motor gücünü taşır ve zaten bağlı. Sensör kablosu ayrı, küçük bir konnektördür."
+            }
+          },
+          {
+            "id": "can",
+            "area": {
+              "kind": "rect",
+              "x": 220,
+              "y": 72,
+              "width": 60,
+              "height": 40
+            },
+            "feedback": {
+              "en": "Port 1 stands for the CAN/PWM port: it carries the command, not the rotor position.",
+              "tr": "1 numaralı port CAN/PWM portunu temsil eder: komutu taşır, rotor konumunu değil."
+            }
+          },
+          {
+            "id": "usb",
+            "area": {
+              "kind": "rect",
+              "x": 295,
+              "y": 72,
+              "width": 36,
+              "height": 40
+            },
+            "feedback": {
+              "en": "Port 2 stands for USB-C, used for configuration with the REV Hardware Client.",
+              "tr": "2 numaralı port USB-C'yi temsil eder; REV Hardware Client ile yapılandırma için kullanılır."
+            }
+          },
+          {
+            "id": "data",
+            "area": {
+              "kind": "rect",
+              "x": 345,
+              "y": 72,
+              "width": 80,
+              "height": 40
+            },
+            "feedback": {
+              "en": "Port 3 stands for the data port, for extra sensors such as limit switches or an external encoder. The NEO's built-in sensor uses its own ENCODER port.",
+              "tr": "3 numaralı port data port'u temsil eder; limit switch veya harici encoder gibi ek sensörler içindir. NEO'nun dahili sensörü kendi ENCODER portunu kullanır."
+            }
+          },
+          {
+            "id": "encoder",
+            "area": {
+              "kind": "rect",
+              "x": 435,
+              "y": 128,
+              "width": 50,
+              "height": 46
+            }
+          },
+          {
+            "id": "mode",
+            "area": {
+              "kind": "circle",
+              "cx": 250,
+              "cy": 220,
+              "r": 22
+            },
+            "feedback": {
+              "en": "That is the Mode button. Changing the motor type will not fix a missing sensor cable.",
+              "tr": "Bu Mode düğmesi. Motor tipini değiştirmek eksik sensör kablosunu düzeltmez."
+            }
+          },
+          {
+            "id": "led",
+            "area": {
+              "kind": "circle",
+              "cx": 320,
+              "cy": 170,
+              "r": 24
+            },
+            "feedback": {
+              "en": "The status LED reports the fault; it does not fix it.",
+              "tr": "Durum LED'i arızayı bildirir; onu düzeltmez."
+            }
+          }
+        ],
+        "correct": [
+          "encoder"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "switch-to-brushed",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the steps in order to switch a new SPARK MAX to brushed mode with the Mode button and connect a brushed motor (REV operating modes guide).",
+          "tr": "Yeni bir SPARK MAX'ı Mode düğmesiyle fırçalı moda alıp fırçalı bir motor bağlama adımlarını sıraya koy (REV çalışma modları rehberi)."
+        },
+        "explanation": {
+          "en": "REV says to change the motor type with main power connected (USB alone is not enough) and with the motor disconnected until the right mode is selected. You check the LED first, hold the button about 3 s, release when the LED changes, confirm brushed colours, and only then connect the motor.",
+          "tr": "REV, motor tipinin ana güç bağlıyken (yalnızca USB yetmez) ve doğru mod seçilene kadar motor bağlı değilken değiştirilmesini söyler. Önce LED'i kontrol eder, düğmeyi yaklaşık 3 s basılı tutar, LED değişince bırakır, fırçalı renkleri doğrular ve motoru ancak ondan sonra bağlarsın."
+        },
+        "hint": {
+          "en": "The motor is connected last, after the mode is confirmed.",
+          "tr": "Motor en son, mod doğrulandıktan sonra bağlanır."
+        },
+        "items": [
+          {
+            "en": "Power the SPARK MAX from the PDH with the motor disconnected",
+            "tr": "Motor bağlı değilken SPARK MAX'ı PDH'den besle"
+          },
+          {
+            "en": "Check the LED: magenta or cyan means brushless",
+            "tr": "LED'i kontrol et: mor veya camgöbeği fırçasız demektir"
+          },
+          {
+            "en": "Press and hold the Mode button for about 3 seconds",
+            "tr": "Mode düğmesini yaklaşık 3 saniye basılı tut"
+          },
+          {
+            "en": "Release when the LED changes to yellow or blue",
+            "tr": "LED sarı veya maviye dönünce bırak"
+          },
+          {
+            "en": "Power off and connect the motor to A and B",
+            "tr": "Gücü kes ve motoru A ile B'ye bağla"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Reading the status LED** (REV SPARK MAX status LED table). The colour shows the setup, and **blinking means no valid signal, solid means a valid signal**:\n\n- brushless: **magenta** = coast, **cyan** = brake\n- brushed: **yellow** = coast, **blue** = brake\n- driving: **green** = forward, **red** = reverse (blinking = partial, solid = full output)\n\nSome fault codes: **orange/magenta slow blink** = Sensor Fault (wrong sensor type, or an unplugged or damaged sensor cable); **orange/blue slow blink** = 12 V missing (the motor will not drive when the controller is powered only by USB); **orange/yellow slow blink** = CAN Fault, check the CAN wiring.",
+        "tr": "**Durum LED'ini okumak** (REV SPARK MAX durum LED tablosu). Renk kurulumu gösterir; **yanıp sönmek geçerli sinyal yok, sabit yanmak geçerli sinyal var** demektir:\n\n- fırçasız: **mor (magenta)** = coast, **camgöbeği (cyan)** = brake\n- fırçalı: **sarı** = coast, **mavi** = brake\n- sürerken: **yeşil** = ileri, **kırmızı** = geri (yanıp sönme = kısmi, sabit = tam çıkış)\n\nBazı arıza kodları: **turuncu/mor yavaş yanıp sönme** = Sensor Fault (yanlış sensör tipi ya da takılı olmayan veya hasarlı sensör kablosu); **turuncu/mavi yavaş yanıp sönme** = 12 V yok (sürücü yalnızca USB'den beslenirken motor sürmez); **turuncu/sarı yavaş yanıp sönme** = CAN Fault, CAN kablolamasını kontrol et."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "led-patterns",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each SPARK MAX LED pattern with its meaning (REV status LED table).",
+          "tr": "Her SPARK MAX LED desenini anlamıyla eşleştir (REV durum LED tablosu)."
+        },
+        "explanation": {
+          "en": "Magenta and cyan mean brushless (coast and brake), yellow and blue mean brushed (coast and brake); blinking means no valid signal, solid means a valid signal. Orange combined with another colour in a slow blink is a fault: with magenta a sensor fault, with blue missing 12 V.",
+          "tr": "Mor ve camgöbeği fırçasız (coast ve brake), sarı ve mavi fırçalı (coast ve brake) demektir; yanıp sönme geçerli sinyal yok, sabit yanma geçerli sinyal var demektir. Başka bir renkle birlikte yavaş yanıp sönen turuncu bir arızadır: morla sensör arızası, maviyle 12 V yokluğu."
+        },
+        "hint": {
+          "en": "First decide brushed or brushless from the colour, then signal or no signal from blinking.",
+          "tr": "Önce renkten fırçalı mı fırçasız mı olduğunu, sonra yanıp sönmeden sinyal olup olmadığını çıkar."
+        },
+        "pairs": [
+          {
+            "id": "magenta-blink",
+            "left": {
+              "en": "Magenta, blinking",
+              "tr": "Mor, yanıp sönüyor"
+            },
+            "right": {
+              "en": "Brushless, coast, no valid signal",
+              "tr": "Fırçasız, coast, geçerli sinyal yok"
+            }
+          },
+          {
+            "id": "cyan-solid",
+            "left": {
+              "en": "Cyan, solid",
+              "tr": "Camgöbeği, sabit"
+            },
+            "right": {
+              "en": "Brushless, brake, valid signal",
+              "tr": "Fırçasız, brake, geçerli sinyal var"
+            }
+          },
+          {
+            "id": "yellow-blink",
+            "left": {
+              "en": "Yellow, blinking",
+              "tr": "Sarı, yanıp sönüyor"
+            },
+            "right": {
+              "en": "Brushed, coast, no valid signal",
+              "tr": "Fırçalı, coast, geçerli sinyal yok"
+            }
+          },
+          {
+            "id": "orange-magenta",
+            "left": {
+              "en": "Orange/magenta, slow blink",
+              "tr": "Turuncu/mor, yavaş yanıp sönme"
+            },
+            "right": {
+              "en": "Sensor fault",
+              "tr": "Sensör arızası"
+            }
+          },
+          {
+            "id": "orange-blue",
+            "left": {
+              "en": "Orange/blue, slow blink",
+              "tr": "Turuncu/mavi, yavaş yanıp sönme"
+            },
+            "right": {
+              "en": "12 V missing (USB power only)",
+              "tr": "12 V yok (yalnızca USB gücü)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "usb-only-bench",
+        "type": "scenario",
+        "prompt": {
+          "en": "On the bench, a student plugs a new SPARK MAX with a NEO into a laptop by USB, opens the REV Hardware Client and presses Run Motor. Nothing turns. The LED blinks orange/blue slowly.",
+          "tr": "Masada bir öğrenci, NEO bağlı yeni bir SPARK MAX'ı USB ile dizüstü bilgisayara takıyor, REV Hardware Client'ı açıyor ve Run Motor'a basıyor. Hiçbir şey dönmüyor. LED yavaşça turuncu/mavi yanıp sönüyor."
+        },
+        "explanation": {
+          "en": "Orange/blue slow blink is REV's 12 V Missing code: USB powers the controller's logic so it can be configured, but the motor can only be driven from 12 V main power.",
+          "tr": "Turuncu/mavi yavaş yanıp sönme, REV'in 12 V Missing (12 V yok) kodudur: USB, sürücünün yapılandırılabilmesi için mantık devresini besler ama motor yalnızca 12 V ana güçle sürülebilir."
+        },
+        "hint": {
+          "en": "Look up the orange/blue pattern in the fault codes.",
+          "tr": "Turuncu/mavi deseni arıza kodlarında bul."
+        },
+        "start": "led",
+        "nodes": [
+          {
+            "id": "led",
+            "text": {
+              "en": "What do you do first?",
+              "tr": "İlk olarak ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "power",
+                "text": {
+                  "en": "Connect the SPARK MAX to 12 V through a PDH channel and breaker",
+                  "tr": "SPARK MAX'ı bir PDH kanalı ve sigorta üzerinden 12 V'a bağla"
+                },
+                "next": "powered"
+              },
+              {
+                "id": "firmware",
+                "text": {
+                  "en": "Reinstall the firmware, it must be corrupt",
+                  "tr": "Firmware'i yeniden yükle, bozuk olmalı"
+                },
+                "next": "fw-end"
+              },
+              {
+                "id": "brushed",
+                "text": {
+                  "en": "Switch the motor type to Brushed",
+                  "tr": "Motor tipini Brushed yap"
+                },
+                "next": "brushed-end"
+              }
+            ]
+          },
+          {
+            "id": "powered",
+            "text": {
+              "en": "With 12 V connected the LED now blinks magenta. Before running the motor, what do you check?",
+              "tr": "12 V bağlanınca LED artık mor yanıp sönüyor. Motoru çalıştırmadan önce neyi kontrol edersin?"
+            },
+            "choices": [
+              {
+                "id": "id-and-type",
+                "text": {
+                  "en": "That it has a unique CAN ID and the motor type is REV NEO Brushless with a Hall sensor",
+                  "tr": "Benzersiz bir CAN ID'si olduğunu ve motor tipinin Hall sensörlü REV NEO Brushless olduğunu"
+                },
+                "next": "success"
+              },
+              {
+                "id": "skip",
+                "text": {
+                  "en": "Nothing: hold the setpoint slider at full speed straight away",
+                  "tr": "Hiçbir şey: setpoint kaydırıcısını hemen tam hızda tut"
+                },
+                "next": "fast-end"
+              }
+            ]
+          },
+          {
+            "id": "success",
+            "text": {
+              "en": "The NEO spins when you slowly move the setpoint slider. The fault was simply missing 12 V: USB can power the controller for configuration, but not the motor.",
+              "tr": "Setpoint kaydırıcısını yavaşça hareket ettirince NEO dönüyor. Arıza yalnızca 12 V'un olmamasıydı: USB sürücüyü yapılandırma için besleyebilir ama motoru besleyemez."
+            },
+            "outcome": "success"
+          },
+          {
+            "id": "fw-end",
+            "text": {
+              "en": "After a long firmware update the LED still blinks orange/blue. Corrupt firmware shows as a dark LED, not this pattern; the controller still has no 12 V.",
+              "tr": "Uzun bir firmware güncellemesinden sonra LED hâlâ turuncu/mavi yanıp sönüyor. Bozuk firmware karanlık bir LED olarak görünür, bu desen olarak değil; sürücüde hâlâ 12 V yok."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "brushed-end",
+            "text": {
+              "en": "Now a brushless NEO is configured as a brushed motor, which REV warns can damage the controller or motor, and it still has no 12 V to drive with.",
+              "tr": "Artık fırçasız bir NEO fırçalı motor olarak ayarlandı; REV bunun sürücüye veya motora zarar verebileceği uyarısını yapar. Üstelik sürmek için hâlâ 12 V yok."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "fast-end",
+            "text": {
+              "en": "A new SPARK MAX still has CAN ID 0 and REV's guide asks you to set the ID and motor type first and to move the slider slowly. Jumping to full speed on an unchecked setup risks the mechanism.",
+              "tr": "Yeni bir SPARK MAX'ın CAN ID'si hâlâ 0'dır; REV rehberi önce ID'yi ve motor tipini ayarlamanı, kaydırıcıyı da yavaşça hareket ettirmeni ister. Kontrol edilmemiş bir kurulumda doğrudan tam hıza çıkmak mekanizmayı riske atar."
+            },
+            "outcome": "failure"
+          }
+        ]
+      }
+    }
+  ]
+}

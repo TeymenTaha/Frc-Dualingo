@@ -1,0 +1,741 @@
+{
+  "slug": "ctre-controllers",
+  "sources": [
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/hardware-reference/talonfx/index.html",
+      "title": "Talon FX – CTR Electronics Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/hardware-reference/talonfxs/index.html",
+      "title": "Talon FXS – CTR Electronics Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/canivore/canivore-intro.html",
+      "title": "CANivore Introduction – CTR Electronics Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/troubleshooting/canbus-troubleshooting.html",
+      "title": "CAN Bus Troubleshooting – CTR Electronics Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/controls-overviews/control-system-hardware.html",
+      "title": "Hardware Component Overview – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8 (R501–R505, R621, R710, R714, R717)",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "CTR Electronics (CTRE) controllers are configured with Phoenix Tuner X and programmed with the Phoenix 6 [[concept:vendor-library|vendor library]] (2026).\n\n**Talon FX** is a [[concept:brushless-motor|brushless]] [[concept:motor-controller|motor controller]] built **into** the motor: the Kraken X60 and Kraken X44 (developed by WestCoast Products) and the Falcon 500 (CTRE and VEX Robotics). Because the controller is inside, there are no phase wires or sensor cable to connect. You wire two pairs of leads:\n\n- **red/black**: 12 V power from a PDH channel and breaker\n- **yellow/green**: CAN H and CAN L, in and out of the CAN daisy chain\n\nThe 2026 rules (R504) allow the Talon FX only for controlling its integral Falcon 500, Kraken X60 or Kraken X44.",
+        "tr": "CTR Electronics (CTRE) sürücüleri Phoenix Tuner X ile yapılandırılır ve Phoenix 6 [[concept:vendor-library|vendor kütüphanesiyle]] programlanır (2026).\n\n**Talon FX**, motorun **içine** yerleştirilmiş [[concept:brushless-motor|fırçasız]] bir [[concept:motor-controller|motor sürücüdür]]: Kraken X60 ve Kraken X44 (WestCoast Products tarafından geliştirildi) ile Falcon 500 (CTRE ve VEX Robotics). Sürücü içeride olduğu için bağlanacak faz kablosu veya sensör kablosu yoktur. İki kablo çifti bağlarsın:\n\n- **kırmızı/siyah**: bir PDH kanalı ve sigortadan 12 V güç\n- **sarı/yeşil**: CAN H ve CAN L, CAN zincirine giriş ve çıkış\n\n2026 kuralları (R504), Talon FX'i yalnızca kendi içindeki Falcon 500, Kraken X60 veya Kraken X44'ü kontrol etmek için kabul eder."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "kraken-wires",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "You mount a new Kraken X60 on a shooter. What do you wire?",
+          "tr": "Bir shooter'a yeni bir Kraken X60 takıyorsun. Neleri bağlarsın?"
+        },
+        "explanation": {
+          "en": "The Kraken X60 contains a Talon FX, so you connect its red/black leads to a PDH channel with a breaker and its yellow/green leads into the CAN chain. There are no phase or sensor wires to connect, and R504 allows the Talon FX only for its integral motor.",
+          "tr": "Kraken X60'ın içinde bir Talon FX var; bu yüzden kırmızı/siyah kablolarını sigortalı bir PDH kanalına, sarı/yeşil kablolarını da CAN zincirine bağlarsın. Bağlanacak faz veya sensör kablosu yoktur; R504 de Talon FX'i yalnızca kendi içindeki motor için kabul eder."
+        },
+        "hint": {
+          "en": "Where is the Kraken's controller?",
+          "tr": "Kraken'in sürücüsü nerede?"
+        },
+        "options": [
+          {
+            "id": "power-can",
+            "text": {
+              "en": "Red/black to a PDH channel with a breaker, yellow/green into the CAN chain",
+              "tr": "Kırmızı/siyah sigortalı bir PDH kanalına, sarı/yeşil CAN zincirine"
+            }
+          },
+          {
+            "id": "spark",
+            "text": {
+              "en": "Its three phase wires to a SPARK MAX and its sensor cable to the ENCODER port",
+              "tr": "Üç faz kablosunu bir SPARK MAX'a, sensör kablosunu ENCODER portuna"
+            },
+            "feedback": {
+              "en": "That is how a NEO is wired. The Kraken X60's controller (Talon FX) is built in.",
+              "tr": "Bu, NEO'nun bağlanma şeklidir. Kraken X60'ın sürücüsü (Talon FX) içinde yerleşiktir."
+            }
+          },
+          {
+            "id": "pdh-only",
+            "text": {
+              "en": "Only red/black to the PDH: it needs no signal",
+              "tr": "Yalnızca kırmızı/siyahı PDH'ye: sinyale ihtiyacı yok"
+            },
+            "feedback": {
+              "en": "Without CAN (or PWM) the Talon FX has no command. CTRE's LED table shows alternating red blinks for \"no valid CAN/PWM signal\".",
+              "tr": "CAN (veya PWM) olmadan Talon FX'in komutu olmaz. CTRE'nin LED tablosu \"geçerli CAN/PWM sinyali yok\" için dönüşümlü kırmızı yanıp sönme gösterir."
+            }
+          },
+          {
+            "id": "rio",
+            "text": {
+              "en": "Red/black to the roboRIO's power input, yellow/green into the CAN chain",
+              "tr": "Kırmızı/siyahı roboRIO'nun güç girişine, sarı/yeşili CAN zincirine"
+            },
+            "feedback": {
+              "en": "The roboRIO is not a power source for motors. A motor controller gets 12 V from its own breaker-protected PDH channel (R621), and the roboRIO input is only for powering the roboRIO.",
+              "tr": "roboRIO motorlar için bir güç kaynağı değildir. Motor sürücü 12 V'u kendi sigortalı PDH kanalından alır (R621); roboRIO'nun girişi yalnızca roboRIO'yu beslemek içindir."
+            }
+          }
+        ],
+        "correct": [
+          "power-can"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Talon FXS** is a standalone CTRE controller for both brushless and [[concept:brushed-motor|brushed]] motors. CTRE lists the CTRE Minion, the NEO, NEO 550, NEO Vortex (with a Solo Adapter) and most brushed motors. Power and CAN use the same red/black and yellow/green leads; a brushless motor also connects through the motor JST port.\n\nOne setting is critical: the **motor arrangement**. CTRE says you must select the attached motor in the configs (with Tuner X) before driving. If no motor is selected, the LEDs alternate orange/green. A wrong arrangement can cause a thermal fault.\n\n**Talon FX/FXS LEDs** (CTRE tables):\n\n- off: no power\n- blinking alternating **red**: no valid CAN/PWM signal\n- blinking alternating **orange**: CAN is seen, but Phoenix is not running on the robot controller\n- blinking simultaneous **orange**: valid CAN, robot disabled\n- both **solid orange**: enabled, neutral output\n- simultaneous **red** or **green** blinking: driving reverse or forward\n- offset **orange/off**: thermal cutoff; let it cool and consider a stator current limit",
+        "tr": "**Talon FXS**, hem fırçasız hem [[concept:brushed-motor|fırçalı]] motorlar için ayrı (motora takılı olmayan) bir CTRE sürücüsüdür. CTRE; CTRE Minion, NEO, NEO 550, NEO Vortex (Solo Adapter ile) ve çoğu fırçalı motoru listeler. Güç ve CAN için aynı kırmızı/siyah ve sarı/yeşil kablolar kullanılır; fırçasız motor ayrıca motor JST portu üzerinden bağlanır.\n\nBir ayar kritik: **motor arrangement** (motor düzeni). CTRE, sürmeden önce bağlı motorun yapılandırmada (Tuner X ile) seçilmesi gerektiğini söyler. Motor seçilmemişse LED'ler dönüşümlü turuncu/yeşil yanar. Yanlış bir seçim termal arızaya yol açabilir.\n\n**Talon FX/FXS LED'leri** (CTRE tabloları):\n\n- kapalı: güç yok\n- dönüşümlü **kırmızı** yanıp sönme: geçerli CAN/PWM sinyali yok\n- dönüşümlü **turuncu** yanıp sönme: CAN görülüyor ama robot kontrolcüsünde Phoenix çalışmıyor\n- eş zamanlı **turuncu** yanıp sönme: geçerli CAN, robot devre dışı\n- ikisi de **sabit turuncu**: etkin, nötr çıkış\n- eş zamanlı **kırmızı** veya **yeşil** yanıp sönme: geri veya ileri sürüyor\n- kaydırmalı **turuncu/kapalı**: termal kesme; soğumasını bekle ve bir stator akım sınırı düşün"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "fxs-drives-neo",
+        "type": "true-false",
+        "prompt": {
+          "en": "Under the 2026 rules, a team may drive a NEO with a Talon FXS.",
+          "tr": "2026 kurallarına göre bir takım bir NEO'yu Talon FXS ile sürebilir."
+        },
+        "explanation": {
+          "en": "True. R504 lists the Talon FXS as a legal motor controller, Table 8-2 allows a NEO on a motor controller, and CTRE lists the NEO as a supported motor. Remember to select the right motor arrangement first.",
+          "tr": "Doğru. R504, Talon FXS'i yasal bir motor sürücü olarak listeler; Tablo 8-2 NEO'nun bir motor sürücüyle kullanılmasına izin verir ve CTRE de NEO'yu desteklenen motorlar arasında sayar. Önce doğru motor arrangement'ı seçmeyi unutma."
+        },
+        "hint": {
+          "en": "Unlike the Talon FX, the FXS is not limited to an integral motor.",
+          "tr": "Talon FX'in aksine FXS, içindeki bir motorla sınırlı değildir."
+        },
+        "answer": true
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "talon-leds",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each Talon FX LED pattern with what it means (CTRE, Phoenix 6 docs).",
+          "tr": "Her Talon FX LED desenini anlamıyla eşleştir (CTRE, Phoenix 6 belgeleri)."
+        },
+        "explanation": {
+          "en": "Red alternating means no valid signal at all; orange alternating means CAN is fine but Phoenix is not running on the robot controller; solid orange means enabled with zero output; offset orange/off means the motor got too hot; no LED means no power.",
+          "tr": "Dönüşümlü kırmızı hiç geçerli sinyal yok demektir; dönüşümlü turuncu CAN sağlam ama robot kontrolcüsünde Phoenix çalışmıyor demektir; sabit turuncu sıfır çıkışla etkin demektir; kaydırmalı turuncu/kapalı motorun fazla ısındığını gösterir; LED yoksa güç yoktur."
+        },
+        "hint": {
+          "en": "Red is about the signal, orange about the robot program's state.",
+          "tr": "Kırmızı sinyalle, turuncu robot programının durumuyla ilgilidir."
+        },
+        "pairs": [
+          {
+            "id": "off",
+            "left": {
+              "en": "LEDs off",
+              "tr": "LED'ler kapalı"
+            },
+            "right": {
+              "en": "No power",
+              "tr": "Güç yok"
+            }
+          },
+          {
+            "id": "red-alt",
+            "left": {
+              "en": "Blinking alternating red",
+              "tr": "Dönüşümlü kırmızı yanıp sönme"
+            },
+            "right": {
+              "en": "No valid CAN/PWM signal",
+              "tr": "Geçerli CAN/PWM sinyali yok"
+            }
+          },
+          {
+            "id": "orange-alt",
+            "left": {
+              "en": "Blinking alternating orange",
+              "tr": "Dönüşümlü turuncu yanıp sönme"
+            },
+            "right": {
+              "en": "CAN seen, but Phoenix not running on the robot controller",
+              "tr": "CAN görülüyor ama robot kontrolcüsünde Phoenix çalışmıyor"
+            }
+          },
+          {
+            "id": "orange-solid",
+            "left": {
+              "en": "Both solid orange",
+              "tr": "İkisi de sabit turuncu"
+            },
+            "right": {
+              "en": "Enabled, neutral output",
+              "tr": "Etkin, nötr çıkış"
+            }
+          },
+          {
+            "id": "thermal",
+            "left": {
+              "en": "Offset orange/off",
+              "tr": "Kaydırmalı turuncu/kapalı"
+            },
+            "right": {
+              "en": "Thermal cutoff",
+              "tr": "Termal kesme"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "fxs-arrangement",
+        "type": "scenario",
+        "prompt": {
+          "en": "A new Talon FXS is wired to a CTRE Minion on an indexer. Power and CAN are connected, but its LEDs alternate orange/green.",
+          "tr": "Yeni bir Talon FXS, indexer'daki bir CTRE Minion'a bağlandı. Güç ve CAN bağlı ama LED'leri dönüşümlü turuncu/yeşil yanıyor."
+        },
+        "explanation": {
+          "en": "CTRE: alternating orange/green on a Talon FXS means no motor arrangement is selected, and the device should be configured before driving. Choosing the arrangement that matches the actual motor fixes it; a wrong one can cause a thermal fault.",
+          "tr": "CTRE: Talon FXS'te dönüşümlü turuncu/yeşil, motor arrangement seçilmediği anlamına gelir ve cihaz sürülmeden önce yapılandırılmalıdır. Gerçek motora uyan düzeni seçmek sorunu çözer; yanlış seçim termal arızaya yol açabilir."
+        },
+        "hint": {
+          "en": "The FXS can drive many motors. How does it know which one is attached?",
+          "tr": "FXS birçok motoru sürebilir. Hangisinin bağlı olduğunu nereden bilir?"
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "What do you do?",
+              "tr": "Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "config",
+                "text": {
+                  "en": "Open the device's configs in Tuner X and set the motor arrangement",
+                  "tr": "Tuner X'te cihazın config'lerini aç ve motor arrangement'ı ayarla"
+                },
+                "next": "which"
+              },
+              {
+                "id": "drive",
+                "text": {
+                  "en": "Ignore it and command the motor from code",
+                  "tr": "Görmezden gel ve motoru koddan sür"
+                },
+                "next": "drive-end"
+              },
+              {
+                "id": "swap",
+                "text": {
+                  "en": "Swap the yellow and green CAN wires",
+                  "tr": "Sarı ve yeşil CAN kablolarını yer değiştir"
+                },
+                "next": "swap-end"
+              }
+            ]
+          },
+          {
+            "id": "which",
+            "text": {
+              "en": "Which arrangement do you pick?",
+              "tr": "Hangi düzeni seçersin?"
+            },
+            "choices": [
+              {
+                "id": "minion",
+                "text": {
+                  "en": "The Minion option, because a Minion is attached",
+                  "tr": "Minion seçeneğini, çünkü bağlı motor Minion"
+                },
+                "next": "success"
+              },
+              {
+                "id": "neo",
+                "text": {
+                  "en": "A NEO option, since any brushless setting will do",
+                  "tr": "Bir NEO seçeneğini, nasılsa her fırçasız ayar olur"
+                },
+                "next": "neo-end"
+              }
+            ]
+          },
+          {
+            "id": "success",
+            "text": {
+              "en": "The orange/green code clears and the Minion runs. The FXS can only commutate correctly when it knows exactly which motor it drives.",
+              "tr": "Turuncu/yeşil kod kayboluyor ve Minion çalışıyor. FXS, tam olarak hangi motoru sürdüğünü bildiğinde doğru komütasyon yapabilir."
+            },
+            "outcome": "success"
+          },
+          {
+            "id": "drive-end",
+            "text": {
+              "en": "The motor does not drive. CTRE says the device should be configured before driving when no motor is selected.",
+              "tr": "Motor sürülmüyor. CTRE, motor seçilmemişse cihazın sürülmeden önce yapılandırılması gerektiğini söyler."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "swap-end",
+            "text": {
+              "en": "Now the CAN wires are flipped and the device drops off the bus. The CAN wiring was fine; the code was about the motor arrangement.",
+              "tr": "Artık CAN kabloları ters ve cihaz hattan düşüyor. CAN kablolaması zaten doğruydu; kod motor arrangement ile ilgiliydi."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "neo-end",
+            "text": {
+              "en": "The arrangement does not match the attached motor. CTRE warns that a wrong motor arrangement can cause a thermal fault.",
+              "tr": "Seçilen düzen bağlı motora uymuyor. CTRE, yanlış motor arrangement'ın termal arızaya yol açabileceği uyarısını yapar."
+            },
+            "outcome": "failure"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**CANivore.** The roboRIO has one built-in [[concept:can-bus|CAN bus]]. CTRE's **CANivore** is a USB-to-CAN FD adapter: it plugs into a roboRIO USB port and adds a **second CAN bus**. CAN FD offers more bandwidth than standard CAN. CTRE notes that every device on a CANivore bus must support CAN FD, and the bus still needs 120 Ω termination at both ends; the CANivore has one built in, so the far end needs a terminator.\n\nThe 2026 rules allow it: R717 permits additional CAN buses through a CANivore, and motor controllers may be connected to that bus.",
+        "tr": "**CANivore.** roboRIO'nun dahili tek bir [[concept:can-bus|CAN bus]] hattı vardır. CTRE'nin **CANivore**'u bir USB-CAN FD adaptörüdür: roboRIO'nun bir USB portuna takılır ve **ikinci bir CAN bus** ekler. CAN FD, standart CAN'den daha fazla bant genişliği sunar. CTRE, CANivore hattındaki her cihazın CAN FD desteklemesi gerektiğini belirtir; hattın iki ucunda da yine 120 Ω sonlandırma gerekir. CANivore'da bir tane dahili olduğundan uzak uca bir sonlandırıcı gerekir.\n\n2026 kuralları buna izin verir: R717 bir CANivore üzerinden ek CAN bus hatlarına izin verir ve bu hatta motor sürücüler bağlanabilir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "canivore-chain",
+        "type": "wiring",
+        "prompt": {
+          "en": "Put two Kraken X60 drive motors on a CANivore bus: roboRIO USB to the CANivore, then CANivore → Kraken A → Kraken B → a 120 Ω terminator. Leave the roboRIO's own CAN port unused here.",
+          "tr": "İki Kraken X60 sürüş motorunu bir CANivore hattına koy: roboRIO USB'den CANivore'a, sonra CANivore → Kraken A → Kraken B → 120 Ω sonlandırıcı. roboRIO'nun kendi CAN portunu burada kullanma."
+        },
+        "explanation": {
+          "en": "The CANivore connects to the roboRIO by USB and starts a new bus. Its built-in termination covers one end; the chain runs through both Talon FX (H to H, L to L) and ends at a 120 Ω terminator. The roboRIO's own CAN pins are a separate bus.",
+          "tr": "CANivore roboRIO'ya USB ile bağlanır ve yeni bir hat başlatır. Dahili sonlandırması bir ucu karşılar; zincir iki Talon FX'ten geçer (H'den H'ye, L'den L'ye) ve 120 Ω sonlandırıcıda biter. roboRIO'nun kendi CAN pinleri ayrı bir hattır."
+        },
+        "hint": {
+          "en": "Only one wire from the roboRIO is used, and it is not a CAN wire.",
+          "tr": "roboRIO'dan yalnızca bir kablo kullanılır ve o bir CAN kablosu değildir."
+        },
+        "board": {
+          "width": 720,
+          "height": 300,
+          "description": {
+            "en": "Not yet wired: a roboRIO (USB, CAN H, CAN L), a CANivore (USB, CAN H, CAN L), Kraken A and Kraken B (CAN H/L in and out) and a 120 ohm terminator (H, L).",
+            "tr": "Henüz bağlanmamış: bir roboRIO (USB, CAN H, CAN L), bir CANivore (USB, CAN H, CAN L), Kraken A ve Kraken B (CAN H/L giriş ve çıkış) ve 120 ohm sonlandırıcı (H, L)."
+          },
+          "elements": [
+            {
+              "kind": "text",
+              "x": 360,
+              "y": 285,
+              "text": {
+                "en": "yellow = CAN H, green = CAN L",
+                "tr": "sarı = CAN H, yeşil = CAN L"
+              },
+              "size": "sm",
+              "anchor": "middle",
+              "tone": "muted"
+            }
+          ]
+        },
+        "components": [
+          {
+            "id": "rio",
+            "label": {
+              "en": "roboRIO",
+              "tr": "roboRIO"
+            },
+            "x": 20,
+            "y": 170,
+            "width": 130,
+            "height": 90,
+            "ports": [
+              {
+                "id": "usb",
+                "label": {
+                  "en": "USB",
+                  "tr": "USB"
+                },
+                "side": "top",
+                "offset": 0.5
+              },
+              {
+                "id": "can-h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "right",
+                "offset": 0.4,
+                "tone": "yellow"
+              },
+              {
+                "id": "can-l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "right",
+                "offset": 0.7,
+                "tone": "green"
+              }
+            ]
+          },
+          {
+            "id": "cv",
+            "label": {
+              "en": "CANivore",
+              "tr": "CANivore"
+            },
+            "x": 20,
+            "y": 20,
+            "width": 130,
+            "height": 90,
+            "tone": "accent",
+            "ports": [
+              {
+                "id": "usb",
+                "label": {
+                  "en": "USB",
+                  "tr": "USB"
+                },
+                "side": "bottom",
+                "offset": 0.5
+              },
+              {
+                "id": "h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "right",
+                "offset": 0.4,
+                "tone": "yellow"
+              },
+              {
+                "id": "l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "right",
+                "offset": 0.7,
+                "tone": "green"
+              }
+            ]
+          },
+          {
+            "id": "ka",
+            "label": {
+              "en": "Kraken A",
+              "tr": "Kraken A"
+            },
+            "x": 220,
+            "y": 20,
+            "width": 130,
+            "height": 100,
+            "tone": "metal",
+            "ports": [
+              {
+                "id": "in-h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "left",
+                "offset": 0.4,
+                "tone": "yellow"
+              },
+              {
+                "id": "in-l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "left",
+                "offset": 0.7,
+                "tone": "green"
+              },
+              {
+                "id": "out-h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "right",
+                "offset": 0.4,
+                "tone": "yellow"
+              },
+              {
+                "id": "out-l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "right",
+                "offset": 0.7,
+                "tone": "green"
+              }
+            ]
+          },
+          {
+            "id": "kb",
+            "label": {
+              "en": "Kraken B",
+              "tr": "Kraken B"
+            },
+            "x": 410,
+            "y": 20,
+            "width": 130,
+            "height": 100,
+            "tone": "metal",
+            "ports": [
+              {
+                "id": "in-h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "left",
+                "offset": 0.4,
+                "tone": "yellow"
+              },
+              {
+                "id": "in-l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "left",
+                "offset": 0.7,
+                "tone": "green"
+              },
+              {
+                "id": "out-h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "right",
+                "offset": 0.4,
+                "tone": "yellow"
+              },
+              {
+                "id": "out-l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "right",
+                "offset": 0.7,
+                "tone": "green"
+              }
+            ]
+          },
+          {
+            "id": "term",
+            "label": {
+              "en": "120 Ω",
+              "tr": "120 Ω"
+            },
+            "x": 600,
+            "y": 20,
+            "width": 100,
+            "height": 100,
+            "ports": [
+              {
+                "id": "h",
+                "label": {
+                  "en": "H",
+                  "tr": "H"
+                },
+                "side": "left",
+                "offset": 0.4,
+                "tone": "yellow"
+              },
+              {
+                "id": "l",
+                "label": {
+                  "en": "L",
+                  "tr": "L"
+                },
+                "side": "left",
+                "offset": 0.7,
+                "tone": "green"
+              }
+            ]
+          }
+        ],
+        "connections": [
+          [
+            "rio.usb",
+            "cv.usb"
+          ],
+          [
+            "cv.h",
+            "ka.in-h"
+          ],
+          [
+            "cv.l",
+            "ka.in-l"
+          ],
+          [
+            "ka.out-h",
+            "kb.in-h"
+          ],
+          [
+            "ka.out-l",
+            "kb.in-l"
+          ],
+          [
+            "kb.out-h",
+            "term.h"
+          ],
+          [
+            "kb.out-l",
+            "term.l"
+          ]
+        ],
+        "wrongConnections": [
+          {
+            "between": [
+              "rio.can-h",
+              "ka.in-h"
+            ],
+            "feedback": {
+              "en": "That puts Kraken A on the roboRIO's built-in bus. The task is to put both Krakens on the CANivore's bus.",
+              "tr": "Bu, Kraken A'yı roboRIO'nun dahili hattına koyar. Görev, iki Kraken'i de CANivore'un hattına koymak."
+            }
+          },
+          {
+            "between": [
+              "rio.can-h",
+              "cv.h"
+            ],
+            "feedback": {
+              "en": "The CANivore talks to the roboRIO over USB. Its CAN pins start a separate bus.",
+              "tr": "CANivore roboRIO ile USB üzerinden konuşur. CAN pinleri ayrı bir hat başlatır."
+            }
+          },
+          {
+            "between": [
+              "cv.h",
+              "term.h"
+            ],
+            "feedback": {
+              "en": "The CANivore already terminates its end. The resistor belongs at the far end, after Kraken B.",
+              "tr": "CANivore kendi ucunu zaten sonlandırır. Direnç uzak uca, Kraken B'den sonraya gelir."
+            }
+          },
+          {
+            "between": [
+              "ka.out-h",
+              "kb.in-l"
+            ],
+            "feedback": {
+              "en": "Yellow to yellow and green to green. CTRE calls mixed-up CAN wires a common failure point.",
+              "tr": "Sarı sarıya, yeşil yeşile. CTRE, karışmış CAN kablolarını sık görülen bir arıza noktası olarak belirtir."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "canivore-requirement",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A student wants to move every CAN device of the robot onto the CANivore bus. Which requirement from CTRE's CANivore documentation must each device meet?",
+          "tr": "Bir öğrenci robotun bütün CAN cihazlarını CANivore hattına taşımak istiyor. CTRE'nin CANivore belgelerine göre her cihazın hangi şartı karşılaması gerekir?"
+        },
+        "explanation": {
+          "en": "A CANivore bus runs CAN FD, and CTRE says all devices on it must support CAN FD. Devices that only speak standard CAN stay on the roboRIO's built-in bus. Each device still needs its own unique ID, and power still comes from the PDH.",
+          "tr": "CANivore hattı CAN FD ile çalışır ve CTRE, üzerindeki tüm cihazların CAN FD desteklemesi gerektiğini söyler. Yalnızca standart CAN konuşan cihazlar roboRIO'nun dahili hattında kalır. Her cihazın yine kendine ait benzersiz bir ID'si olmalıdır; güç de yine PDH'den gelir."
+        },
+        "hint": {
+          "en": "What does the \"FD\" in USB-to-CAN FD mean for the devices?",
+          "tr": "USB-CAN FD'deki \"FD\" cihazlar için ne anlama gelir?"
+        },
+        "options": [
+          {
+            "id": "fd",
+            "text": {
+              "en": "It must support CAN FD",
+              "tr": "CAN FD desteklemelidir"
+            }
+          },
+          {
+            "id": "id0",
+            "text": {
+              "en": "It must keep CAN ID 0",
+              "tr": "CAN ID'si 0 kalmalıdır"
+            },
+            "feedback": {
+              "en": "Leaving devices at ID 0 causes duplicate IDs. Every device still needs its own unique ID.",
+              "tr": "Cihazları ID 0'da bırakmak çakışan ID'lere yol açar. Her cihazın yine kendine ait benzersiz bir ID'si olmalıdır."
+            }
+          },
+          {
+            "id": "pwm",
+            "text": {
+              "en": "It must also have a PWM cable to the roboRIO",
+              "tr": "Ayrıca roboRIO'ya bir PWM kablosu olmalıdır"
+            },
+            "feedback": {
+              "en": "R714 forbids wiring both PWM and CAN to the same controller, and R717 says controllers on the CANivore bus satisfy R714.",
+              "tr": "R714 aynı sürücüye hem PWM hem CAN bağlanmasını yasaklar; R717 de CANivore hattındaki sürücülerin R714'ü karşıladığını söyler."
+            }
+          },
+          {
+            "id": "power",
+            "text": {
+              "en": "It must be powered from the CANivore instead of the PDH",
+              "tr": "PDH yerine CANivore'dan beslenmelidir"
+            },
+            "feedback": {
+              "en": "The CANivore carries data. Motor controllers still get power from a breaker-protected PDH channel.",
+              "tr": "CANivore veri taşır. Motor sürücüler gücü yine sigortalı bir PDH kanalından alır."
+            }
+          }
+        ],
+        "correct": [
+          "fd"
+        ]
+      }
+    }
+  ]
+}

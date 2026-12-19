@@ -1,0 +1,56 @@
+{
+  "slug": "motor-controller",
+  "track": "electronics",
+  "title": {
+    "en": "Motor controller",
+    "tr": "Motor sürücü"
+  },
+  "summary": {
+    "en": "The device between a power distribution channel and a motor that decides how much power the motor gets and in which direction, based on a command from the roboRIO.",
+    "tr": "Bir güç dağıtım kanalı ile motor arasında duran ve roboRIO'dan gelen komuta göre motora ne kadar güç gideceğine ve hangi yöne döneceğine karar veren cihaz."
+  },
+  "detail": {
+    "en": "WPILib describes motor controllers as devices that provide **variable voltage control** of the brushed and brushless DC motors used in FRC. Power comes in on the controller's input (V+ and V−) from one breaker-protected channel of the power distribution device, and the controller's output drives the motor.\n\nThe command arrives over the CAN bus or as a PWM signal. Smart controllers such as the SPARK MAX, SPARK Flex, Talon FX and Talon FXS also store settings (CAN ID, idle mode, current limits) and report status back over CAN.\n\nIn the 2026 rules, R504 lists the only motor controllers allowed (for example SPARK MAX, SPARK Flex, Talon FX for its integral motor only, Talon FXS, Talon SRX, Victor SPX, Thrifty Nova) and R505 says each controller drives 1 load unless Table 8-2 allows more.",
+    "tr": "WPILib motor sürücüleri, FRC'de kullanılan fırçalı ve fırçasız DC motorlara **değişken gerilim kontrolü** sağlayan cihazlar olarak tanımlar. Güç, güç dağıtım cihazının sigortayla korunan bir kanalından sürücünün girişine (V+ ve V−) gelir; sürücünün çıkışı da motoru sürer.\n\nKomut CAN bus üzerinden ya da PWM sinyali olarak gelir. SPARK MAX, SPARK Flex, Talon FX ve Talon FXS gibi akıllı sürücüler ayrıca ayarları (CAN ID, boşta modu, akım sınırları) saklar ve CAN üzerinden durum bilgisi geri gönderir.\n\n2026 kurallarında R504 izin verilen tek motor sürücüleri listeler (örneğin SPARK MAX, SPARK Flex, yalnızca kendi içindeki motor için Talon FX, Talon FXS, Talon SRX, Victor SPX, Thrifty Nova); R505 ise Tablo 8-2 daha fazlasına izin vermedikçe her sürücünün 1 yükü sürdüğünü söyler."
+  },
+  "usage": {
+    "en": "Every motor on an FRC robot (except servos and a few listed exceptions) goes through its own motor controller on its own PDH channel with a breaker of at most 40 A. Teams pick the controller by motor: a NEO needs a SPARK MAX, SPARK Flex (with adapter) or Talon FXS, while a Kraken X60 already contains its Talon FX.",
+    "tr": "FRC robotundaki her motor (servolar ve listelenen birkaç istisna dışında) kendi PDH kanalında, en fazla 40 A'lik sigortayla korunan kendi motor sürücüsünden geçer. Takımlar sürücüyü motora göre seçer: bir NEO için SPARK MAX, (adaptörle) SPARK Flex veya Talon FXS gerekir; Kraken X60'ın içinde ise Talon FX zaten vardır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Power path for one intake motor: PDH channel with a 40 A breaker → SPARK MAX V+/V− → SPARK MAX outputs → NEO 550. The command comes from the roboRIO over CAN.",
+        "tr": "Bir intake motorunun güç yolu: 40 A sigortalı PDH kanalı → SPARK MAX V+/V− → SPARK MAX çıkışları → NEO 550. Komut roboRIO'dan CAN üzerinden gelir."
+      }
+    }
+  ],
+  "related": [
+    "brushed-motor",
+    "brushless-motor",
+    "branch-circuit-breaker",
+    "can-bus",
+    "pwm-signal",
+    "idle-mode"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/controls-overviews/control-system-hardware.html",
+      "title": "Hardware Component Overview – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-1/basic-robot-wiring.html",
+      "title": "Introduction to FRC Robot Wiring – WPILib documentation",
+      "version": "WPILib docs, stable (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8 (R501–R505, R621, R710, R714, R717)",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

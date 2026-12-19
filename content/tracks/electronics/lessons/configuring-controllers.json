@@ -1,0 +1,476 @@
+{
+  "slug": "configuring-controllers",
+  "sources": [
+    {
+      "url": "https://docs.revrobotics.com/rev-hardware-client-2",
+      "title": "REV Hardware Client 2 – REV Robotics documentation",
+      "version": "REV Hardware Client 2 (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/rev-hardware-client/getting-started",
+      "title": "REV Hardware Client: Getting Started – REV Robotics documentation",
+      "version": "REV Hardware Client 1.7.7 (end of life)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/gs/make-it-spin",
+      "title": "SPARK MAX Getting Started: Make it Spin – REV Robotics documentation",
+      "version": "SPARK MAX, REV Hardware Client 1.7 (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/parameters",
+      "title": "SPARK MAX Configuration Parameters – REV Robotics documentation",
+      "version": "SPARK MAX (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/control-interfaces",
+      "title": "SPARK MAX Control Interfaces – REV Robotics documentation",
+      "version": "SPARK MAX (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/status-led",
+      "title": "SPARK MAX Status LED Patterns – REV Robotics documentation",
+      "version": "SPARK MAX (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/tuner/device-details-page.html",
+      "title": "Phoenix Tuner X: Device Details – CTR Electronics documentation",
+      "version": "Phoenix Tuner X (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/tuner/configs.html",
+      "title": "Phoenix Tuner X: Configs – CTR Electronics documentation",
+      "version": "Phoenix Tuner X (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/api-reference/api-usage/configuration.html",
+      "title": "Configuration – CTR Electronics Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/troubleshooting/canbus-troubleshooting.html",
+      "title": "CAN Bus Troubleshooting – CTR Electronics Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FIRST Robotics Competition Game Manual, section 8 (R501–R505, R621, R710, R714, R717)",
+      "version": "2026 season (REBUILT), manual version TU22",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A smart controller stores its own settings: [[concept:can-id|CAN ID]], motor type, [[concept:idle-mode|idle mode]], current limits and more. Each vendor has a desktop tool to set them and to update the controller's [[concept:controller-firmware|firmware]]:\n\n- **REV Hardware Client** for SPARK MAX / SPARK Flex, connected by **USB**. REV has ended support for the original client; **REV Hardware Client 2** replaces it, detects devices over USB and updates them. REV notes that REV ION devices need firmware 26.x.x or newer, and older ones must first be updated through Recovery Mode.\n- **Phoenix Tuner X** for CTRE devices. Its Device Details page shows each device's name, ID, firmware version and serial number, upgrades firmware from a dropdown (or a file chosen with **Browse**), and opens **Configs** and **Self Tests**.\n\nThe 2026 rules forbid modifying motor controllers, but R710 lists exceptions, including **B**: calibrating them as described in the owner's manual, and **K**: updating device firmware with **manufacturer supplied firmware**.",
+        "tr": "Akıllı bir sürücü kendi ayarlarını saklar: [[concept:can-id|CAN ID]], motor tipi, [[concept:idle-mode|boşta modu]], akım sınırları ve daha fazlası. Her üreticinin bunları ayarlamak ve sürücünün [[concept:controller-firmware|firmware]]'ini güncellemek için bir masaüstü aracı vardır:\n\n- SPARK MAX / SPARK Flex için **USB** ile bağlanan **REV Hardware Client**. REV eski istemcinin desteğini bitirdi; yerini alan **REV Hardware Client 2**, cihazları USB üzerinden algılar ve günceller. REV, REV ION cihazlarının 26.x.x veya daha yeni firmware gerektirdiğini, eski olanların önce Recovery Mode ile güncellenmesi gerektiğini belirtir.\n- CTRE cihazları için **Phoenix Tuner X**. Device Details sayfası her cihazın adını, ID'sini, firmware sürümünü ve seri numarasını gösterir, firmware'i bir açılır listeden (veya **Browse** ile seçilen bir dosyadan) günceller, **Configs** ve **Self Tests** bölümlerini açar.\n\n2026 kuralları motor sürücülerde değişiklik yapmayı yasaklar ama R710 istisnaları listeler; bunlar arasında **B**: sürücüleri kullanım kılavuzunda anlatıldığı gibi kalibre etmek ve **K**: cihaz firmware'ini **üreticinin sağladığı firmware** ile güncellemek vardır."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "firmware-legal",
+        "type": "true-false",
+        "prompt": {
+          "en": "Under the 2026 rules (R710), you may update a motor controller's firmware with firmware supplied by its manufacturer.",
+          "tr": "2026 kurallarına (R710) göre bir motor sürücünün firmware'ini üreticisinin sağladığı firmware ile güncelleyebilirsin."
+        },
+        "explanation": {
+          "en": "True. R710 forbids tampering with motor controllers but lists exceptions; exception K allows updating device firmware with manufacturer supplied firmware. Custom or modified firmware is not covered.",
+          "tr": "Doğru. R710 motor sürücülerle oynamayı yasaklar ama istisnaları listeler; K istisnası cihaz firmware'inin üreticinin sağladığı firmware ile güncellenmesine izin verir. Özel veya değiştirilmiş firmware bu istisnaya girmez."
+        },
+        "hint": {
+          "en": "Note who supplies the firmware.",
+          "tr": "Firmware'i kimin sağladığına dikkat et."
+        },
+        "answer": true
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**CAN IDs.** Every new device arrives with ID 0, so the first job is always to give it a unique ID.\n\n- **REV**: in the REV Hardware Client, select the SPARK under Connected Hardware and set a unique CAN ID. REV's guide says other parameters cannot be changed until the ID is set, and recommends an unused ID from 1 to 62.\n- **CTRE**: on Tuner X's Device Details page, type the new ID (0–62) and name and press **Set**. The **blink** action flashes the device's LEDs so you can find which physical device you are editing, which helps when IDs are duplicated.\n\nLabel each device with its ID. If two devices of the same model share an ID, Tuner X shows them on a **red** device card. CTRE's fix: connect devices one at a time (or power them one at a time), change the ID, label the device, and repeat.",
+        "tr": "**CAN ID'ler.** Her yeni cihaz ID 0 ile gelir; bu yüzden ilk iş her zaman ona benzersiz bir ID vermektir.\n\n- **REV**: REV Hardware Client'ta Connected Hardware altından SPARK'ı seç ve benzersiz bir CAN ID ver. REV rehberi, ID ayarlanana kadar diğer parametrelerin değiştirilemeyeceğini söyler ve 1 ile 62 arasında kullanılmayan bir ID önerir.\n- **CTRE**: Tuner X'in Device Details sayfasında yeni ID'yi (0–62) ve adı yaz, **Set**'e bas. **Blink** işlemi cihazın LED'lerini yakıp söndürür; böylece hangi fiziksel cihazı düzenlediğini bulursun. Bu, ID'ler çakıştığında işe yarar.\n\nHer cihazı ID'siyle etiketle. Aynı modelden iki cihaz aynı ID'yi paylaşırsa Tuner X onları **kırmızı** bir cihaz kartında gösterir. CTRE'nin çözümü: cihazları teker teker bağla (ya da teker teker güç ver), ID'yi değiştir, cihazı etiketle ve tekrarla."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "first-step-rev",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "You open a new SPARK MAX in the REV Hardware Client and want to set its motor type and current limit. What must you do first?",
+          "tr": "Yeni bir SPARK MAX'ı REV Hardware Client'ta açtın; motor tipini ve akım sınırını ayarlamak istiyorsun. Önce ne yapmalısın?"
+        },
+        "explanation": {
+          "en": "REV's getting-started guide says to assign a unique CAN ID first; other parameters cannot be changed until it is set.",
+          "tr": "REV'in başlangıç rehberi önce benzersiz bir CAN ID verilmesini söyler; ID ayarlanana kadar diğer parametreler değiştirilemez."
+        },
+        "hint": {
+          "en": "The device arrived with ID 0.",
+          "tr": "Cihaz ID 0 ile geldi."
+        },
+        "options": [
+          {
+            "id": "id",
+            "text": {
+              "en": "Set a unique CAN ID",
+              "tr": "Benzersiz bir CAN ID ver"
+            }
+          },
+          {
+            "id": "persist",
+            "text": {
+              "en": "Press Burn Flash",
+              "tr": "Burn Flash'a bas"
+            },
+            "feedback": {
+              "en": "Saving comes last, after you have changed the settings you want to keep.",
+              "tr": "Kaydetme en son gelir, saklamak istediğin ayarları değiştirdikten sonra."
+            }
+          },
+          {
+            "id": "can",
+            "text": {
+              "en": "Connect it to the roboRIO's CAN bus",
+              "tr": "roboRIO'nun CAN bus'ına bağla"
+            },
+            "feedback": {
+              "en": "Configuration works over USB, and a new device on the bus would still have ID 0 and could clash with others.",
+              "tr": "Yapılandırma USB üzerinden yapılır; hatta bağlanan yeni cihazın ID'si yine 0 olur ve başkalarıyla çakışabilir."
+            }
+          },
+          {
+            "id": "run",
+            "text": {
+              "en": "Run the motor to check it spins",
+              "tr": "Döndüğünü görmek için motoru çalıştır"
+            },
+            "feedback": {
+              "en": "REV's guide runs the motor only after the ID, motor type and current limit are set.",
+              "tr": "REV rehberi motoru ancak ID, motor tipi ve akım sınırı ayarlandıktan sonra çalıştırır."
+            }
+          }
+        ],
+        "correct": [
+          "id"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Saving and resetting settings.**\n\n- **REV**: settings changed in the Hardware Client are kept through a power cycle only after you save them with **Burn Flash** (renamed **Persist Parameters** in Hardware Client 1.7.0). REV stores parameters in a separate memory region, so they survive a normal firmware update. Factory defaults can be restored at any time.\n- **CTRE**: Phoenix 6 devices keep persistent settings as **configs**. In Tuner X's Configs tab you can view, change, back up, restore and factory-default them, and apply a change with the apply button.\n\nRobot code can apply the same settings at start-up (taught in the software track's motor controller lesson). CTRE recommends applying a full configuration at initialization so any config the code does not set is factory defaulted. That way a spare controller swapped in at an event gets the same settings as soon as the robot boots, apart from its CAN ID, which you still set with the tool.",
+        "tr": "**Ayarları kaydetmek ve sıfırlamak.**\n\n- **REV**: Hardware Client'ta değiştirilen ayarlar, ancak **Burn Flash** ile kaydedersen (Hardware Client 1.7.0'da adı **Persist Parameters** oldu) güç kesilip geldikten sonra da kalır. REV parametreleri ayrı bir bellek bölgesinde sakladığı için normal bir firmware güncellemesinden sonra da korunurlar. Fabrika ayarlarına istediğin zaman dönebilirsin.\n- **CTRE**: Phoenix 6 cihazları kalıcı ayarları **config** olarak saklar. Tuner X'in Configs sekmesinde onları görüntüleyebilir, değiştirebilir, yedekleyebilir, geri yükleyebilir ve fabrika ayarına döndürebilirsin; bir değişikliği apply düğmesiyle uygularsın.\n\nRobot kodu aynı ayarları açılışta uygulayabilir (yazılım parkurundaki motor sürücü dersinde anlatılır). CTRE, açılışta tam bir yapılandırma uygulanmasını önerir; böylece kodun ayarlamadığı her config fabrika ayarına döner. Bu sayede etkinlikte takılan yedek bir sürücü, robot açılır açılmaz aynı ayarları alır; yalnızca CAN ID'sini yine araçla ayarlarsın."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "tools-and-actions",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each tool action with what it is for.",
+          "tr": "Her araç işlemini ne işe yaradığıyla eşleştir."
+        },
+        "explanation": {
+          "en": "Burn Flash / Persist Parameters saves REV settings across power cycles; Tuner X's blink identifies a physical device; a factory default returns settings to their defaults; a firmware upgrade replaces the device's software; REV's Recovery Mode restores a device whose firmware is corrupt (dark LED).",
+          "tr": "Burn Flash / Persist Parameters, REV ayarlarını güç kesintilerine karşı kaydeder; Tuner X'in blink işlemi fiziksel bir cihazı bulmanı sağlar; fabrika ayarı ayarları varsayılana döndürür; firmware güncellemesi cihazın yazılımını değiştirir; REV'in Recovery Mode'u firmware'i bozuk (LED'i karanlık) bir cihazı kurtarır."
+        },
+        "hint": {
+          "en": "Two actions are about finding or saving, three are about restoring or replacing.",
+          "tr": "İki işlem bulmak veya kaydetmekle, üçü geri yüklemek veya değiştirmekle ilgili."
+        },
+        "pairs": [
+          {
+            "id": "persist",
+            "left": {
+              "en": "REV Burn Flash / Persist Parameters",
+              "tr": "REV Burn Flash / Persist Parameters"
+            },
+            "right": {
+              "en": "Keep settings after the power is cycled",
+              "tr": "Güç kesilip gelince ayarları korumak"
+            }
+          },
+          {
+            "id": "blink",
+            "left": {
+              "en": "Tuner X blink",
+              "tr": "Tuner X blink"
+            },
+            "right": {
+              "en": "Find which physical device you are editing",
+              "tr": "Hangi fiziksel cihazı düzenlediğini bulmak"
+            }
+          },
+          {
+            "id": "default",
+            "left": {
+              "en": "Factory default (Tuner X Configs tab)",
+              "tr": "Fabrika ayarı (Tuner X Configs sekmesi)"
+            },
+            "right": {
+              "en": "Return every config to its default value",
+              "tr": "Her config'i varsayılan değerine döndürmek"
+            }
+          },
+          {
+            "id": "firmware",
+            "left": {
+              "en": "Firmware field upgrade",
+              "tr": "Firmware güncellemesi (field upgrade)"
+            },
+            "right": {
+              "en": "Replace the software running inside the device",
+              "tr": "Cihazın içinde çalışan yazılımı değiştirmek"
+            }
+          },
+          {
+            "id": "recovery",
+            "left": {
+              "en": "REV Recovery Mode",
+              "tr": "REV Recovery Mode"
+            },
+            "right": {
+              "en": "Bring back a device with corrupt firmware",
+              "tr": "Firmware'i bozulmuş bir cihazı geri getirmek"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "bring-up-order",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the bring-up of a new SPARK MAX in order (REV getting-started guide).",
+          "tr": "Yeni bir SPARK MAX'ın ilk kurulum adımlarını sıraya koy (REV başlangıç rehberi)."
+        },
+        "explanation": {
+          "en": "Connect and select the device, give it a unique ID (nothing else can be changed before that), set the remaining parameters, save them with Burn Flash / Persist Parameters, and label the device with its ID so the robot wiring and the code stay in sync.",
+          "tr": "Cihazı bağla ve seç, ona benzersiz bir ID ver (ondan önce başka hiçbir şey değiştirilemez), kalan parametreleri ayarla, Burn Flash / Persist Parameters ile kaydet ve robot kablolaması ile kod uyumlu kalsın diye cihazı ID'siyle etiketle."
+        },
+        "hint": {
+          "en": "The ID unlocks everything else; saving comes after the changes.",
+          "tr": "ID diğer her şeyin kilidini açar; kaydetme değişikliklerden sonra gelir."
+        },
+        "items": [
+          {
+            "en": "Plug in USB and select the SPARK MAX under Connected Hardware",
+            "tr": "USB'yi tak ve Connected Hardware altından SPARK MAX'ı seç"
+          },
+          {
+            "en": "Set a unique CAN ID",
+            "tr": "Benzersiz bir CAN ID ver"
+          },
+          {
+            "en": "Set the motor type and the smart current limit",
+            "tr": "Motor tipini ve smart current limit'i ayarla"
+          },
+          {
+            "en": "Press Burn Flash (Persist Parameters)",
+            "tr": "Burn Flash'a (Persist Parameters) bas"
+          },
+          {
+            "en": "Label the controller with its CAN ID",
+            "tr": "Sürücüyü CAN ID'siyle etiketle"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "duplicate-id",
+        "type": "scenario",
+        "prompt": {
+          "en": "You add a second Kraken X60 to the elevator. In Tuner X, two Talon FX devices now appear on a red card with the same ID 0, and neither elevator motor responds reliably.",
+          "tr": "Asansöre ikinci bir Kraken X60 ekliyorsun. Tuner X'te şimdi iki Talon FX aynı ID 0 ile kırmızı bir kartta görünüyor ve iki asansör motoru da güvenilir şekilde yanıt vermiyor."
+        },
+        "explanation": {
+          "en": "Two same-model devices with one ID cannot be addressed separately. CTRE's fix is to configure the IDs one device at a time on the Device Details page, using blink to know which physical motor you are changing, then label it and use the new ID in code.",
+          "tr": "Aynı ID'ye sahip aynı modelden iki cihaz ayrı ayrı adreslenemez. CTRE'nin çözümü, Device Details sayfasında ID'leri cihaz cihaz ayarlamak, hangi fiziksel motoru değiştirdiğini bilmek için blink kullanmak, sonra motoru etiketleyip yeni ID'yi kodda kullanmaktır."
+        },
+        "hint": {
+          "en": "The bus is wired correctly; the problem is the address.",
+          "tr": "Hat doğru kablolanmış; sorun adreste."
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "What do you do?",
+              "tr": "Ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "change-id",
+                "text": {
+                  "en": "Give one Talon FX a new unused ID",
+                  "tr": "Talon FX'lerden birine kullanılmayan yeni bir ID ver"
+                },
+                "next": "which"
+              },
+              {
+                "id": "code",
+                "text": {
+                  "en": "Change the ID in the robot code to 1",
+                  "tr": "Robot kodundaki ID'yi 1 yap"
+                },
+                "next": "code-end"
+              },
+              {
+                "id": "rewire",
+                "text": {
+                  "en": "Re-crimp the CAN wires of the new motor",
+                  "tr": "Yeni motorun CAN kablolarını yeniden crimp'le"
+                },
+                "next": "rewire-end"
+              }
+            ]
+          },
+          {
+            "id": "which",
+            "text": {
+              "en": "Both devices show the same ID. How do you make sure you change the right one?",
+              "tr": "İki cihaz da aynı ID'yi gösteriyor. Doğru olanı değiştirdiğinden nasıl emin olursun?"
+            },
+            "choices": [
+              {
+                "id": "blink",
+                "text": {
+                  "en": "Blink one, see which motor's LEDs flash, set its new ID with Set, then label it",
+                  "tr": "Birini blink'le, hangi motorun LED'lerinin yandığına bak, yeni ID'yi Set ile ver ve etiketle"
+                },
+                "next": "success"
+              },
+              {
+                "id": "guess",
+                "text": {
+                  "en": "Pick either card and change it; you can work it out later",
+                  "tr": "Rastgele bir kartı seç ve değiştir; sonra anlarsın"
+                },
+                "next": "guess-end"
+              }
+            ]
+          },
+          {
+            "id": "success",
+            "text": {
+              "en": "The red card clears, each Talon FX has its own labelled ID, and after updating the ID in code both motors respond. Unique IDs are what let the roboRIO address each device.",
+              "tr": "Kırmızı kart kayboluyor, her Talon FX'in etiketli kendi ID'si var ve koddaki ID güncellenince iki motor da yanıt veriyor. roboRIO'nun her cihazı adresleyebilmesini sağlayan benzersiz ID'lerdir."
+            },
+            "outcome": "success"
+          },
+          {
+            "id": "code-end",
+            "text": {
+              "en": "No device has ID 1, so the code now talks to nothing, and the two devices still share ID 0. The ID stored in the device must change, and the code must match it.",
+              "tr": "Hiçbir cihazın ID'si 1 değil; kod artık hiçbir şeyle konuşmuyor ve iki cihaz hâlâ ID 0'ı paylaşıyor. Cihazda saklanan ID değişmeli ve kod ona uymalı."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "rewire-end",
+            "text": {
+              "en": "Tuner X still shows the red card: both devices are seen on the bus, so the wiring works. The conflict is the shared ID.",
+              "tr": "Tuner X hâlâ kırmızı kartı gösteriyor: iki cihaz da hatta görülüyor, yani kablolama çalışıyor. Çakışma, paylaşılan ID'de."
+            },
+            "outcome": "failure"
+          },
+          {
+            "id": "guess-end",
+            "text": {
+              "en": "You changed one, but you do not know if it is the upper or lower motor, so the code may drive the wrong one. Without labels, the next person will face the same puzzle.",
+              "tr": "Birini değiştirdin ama üstteki mi alttaki mi olduğunu bilmiyorsun; kod yanlış motoru sürebilir. Etiket olmadan bir sonraki kişi de aynı bilmeceyle karşılaşacak."
+            },
+            "outcome": "failure"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "not-on-bus",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A Talon FX does not appear in Tuner X at all, while the other devices do. Which are possible causes, according to CTRE's CAN troubleshooting guide? Select all that apply.",
+          "tr": "Bir Talon FX, Tuner X'te hiç görünmüyor; diğer cihazlar görünüyor. CTRE'nin CAN sorun giderme rehberine göre olası nedenler hangileridir? Uygun olanların hepsini seç."
+        },
+        "explanation": {
+          "en": "CTRE lists device power or CAN connection problems, wiring faults such as bad crimps or swapped yellow/green wires, missing termination and duplicate IDs. Idle mode and current limits are settings stored in a device that is already communicating; they do not hide it from the bus.",
+          "tr": "CTRE; cihazın güç veya CAN bağlantısı sorunlarını, kötü crimp'ler ya da yer değiştirmiş sarı/yeşil kablolar gibi kablolama hatalarını, eksik sonlandırmayı ve çakışan ID'leri sayar. Boşta modu ve akım sınırları, zaten iletişim kuran bir cihazda saklanan ayarlardır; cihazı hattan gizlemezler."
+        },
+        "hint": {
+          "en": "Think about what stops a device from talking, not how it drives a motor.",
+          "tr": "Bir cihazın motoru nasıl sürdüğünü değil, konuşmasını neyin engellediğini düşün."
+        },
+        "options": [
+          {
+            "id": "power",
+            "text": {
+              "en": "No power at the device, for example a missing breaker",
+              "tr": "Cihazda güç yok, örneğin eksik bir sigorta"
+            }
+          },
+          {
+            "id": "crimp",
+            "text": {
+              "en": "A bad crimp or swapped yellow/green wires at that device",
+              "tr": "O cihazda kötü bir crimp veya yer değiştirmiş sarı/yeşil kablolar"
+            }
+          },
+          {
+            "id": "dup",
+            "text": {
+              "en": "Another Talon FX already uses its ID",
+              "tr": "Başka bir Talon FX zaten onun ID'sini kullanıyor"
+            }
+          },
+          {
+            "id": "idle",
+            "text": {
+              "en": "Its idle mode is set to Coast",
+              "tr": "Boşta modu Coast'a ayarlı"
+            },
+            "feedback": {
+              "en": "Idle mode only decides what the motor does at zero output; it has nothing to do with CAN communication.",
+              "tr": "Boşta modu yalnızca sıfır çıkışta motorun ne yapacağını belirler; CAN iletişimiyle ilgisi yoktur."
+            }
+          },
+          {
+            "id": "limit",
+            "text": {
+              "en": "Its stator current limit is too low",
+              "tr": "Stator akım sınırı çok düşük"
+            },
+            "feedback": {
+              "en": "A low current limit weakens the motor but does not take the device off the bus.",
+              "tr": "Düşük akım sınırı motoru zayıflatır ama cihazı hattan düşürmez."
+            }
+          }
+        ],
+        "correct": [
+          "power",
+          "crimp",
+          "dup"
+        ]
+      }
+    }
+  ]
+}

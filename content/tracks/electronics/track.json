@@ -11,6 +11,7 @@
   },
   "paths": [
     "frc-control-system",
-    "sensors-and-wiring"
+    "sensors-and-wiring",
+    "motor-controllers"
   ]
 }
