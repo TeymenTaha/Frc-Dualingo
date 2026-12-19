@@ -1,0 +1,391 @@
+{
+  "slug": "choosing-motors",
+  "sources": [
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/neo-v1.1",
+      "title": "NEO V1.1 – REV Robotics documentation",
+      "version": "NEO V1.1",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/vortex",
+      "title": "NEO Vortex – REV Robotics documentation",
+      "version": "NEO Vortex",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/neo-550",
+      "title": "NEO 550 – REV Robotics documentation",
+      "version": "NEO 550",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "title": "Brushless Motors (Kraken X60 and X44 performance) – WCP documentation",
+      "version": "Kraken X60 / X44, trapezoidal and FOC commutation",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FRC Game Manual, section 8.5 Motors & Actuators (R501–R503)",
+      "version": "2026 season, manual version TU22",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/locked-rotor-testing",
+      "title": "Locked Rotor Testing – REV Robotics documentation",
+      "version": "NEO V1/V1.1 and NEO 550 with SPARK MAX",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Most FRC mechanisms today use brushless motors. Published specs at 12 V, from each vendor's documentation:\n\n- **NEO V1.1** (REV): 5676 rpm, 2.6 N·m [[concept:stall-torque|stall torque]], 105 A [[concept:stall-current|stall current]], 406 W peak power, 0.425 kg.\n- **NEO Vortex** (REV): 6784 rpm, 3.6 N·m, 211 A, 640 W, 0.447 kg.\n- **NEO 550** (REV): 11000 rpm, 0.97 N·m, 100 A, 279 W, 0.142 kg.\n- **Kraken X60** (WCP): trapezoidal 6000 rpm, 7.09 N·m, 366 A, 1108 W; FOC 5800 rpm, 9.37 N·m, 483 A, 1405 W.\n- **Kraken X44** (WCP): trapezoidal 7758 rpm, 4.11 N·m, 279 A, 835 W; FOC 7368 rpm, 5.01 N·m, 329 A, 966 W.\n\nThe Krakens have two sets of numbers because the integrated Talon FX can drive them with two commutation methods; FOC gives more torque and power at a slightly lower free speed. Compare motors by [[concept:mechanical-power|power]] first: a [[concept:gear-ratio|gear ratio]] can turn speed into torque, but it cannot create power.",
+        "tr": "Bugün FRC mekanizmalarının çoğu fırçasız motor kullanır. Her üreticinin dokümantasyonundan, 12 V'taki değerler:\n\n- **NEO V1.1** (REV): 5676 dev/dk, 2,6 N·m [[concept:stall-torque|durma torku]], 105 A [[concept:stall-current|durma akımı]], 406 W en yüksek güç, 0,425 kg.\n- **NEO Vortex** (REV): 6784 dev/dk, 3,6 N·m, 211 A, 640 W, 0,447 kg.\n- **NEO 550** (REV): 11000 dev/dk, 0,97 N·m, 100 A, 279 W, 0,142 kg.\n- **Kraken X60** (WCP): trapezoidal 6000 dev/dk, 7,09 N·m, 366 A, 1108 W; FOC 5800 dev/dk, 9,37 N·m, 483 A, 1405 W.\n- **Kraken X44** (WCP): trapezoidal 7758 dev/dk, 4,11 N·m, 279 A, 835 W; FOC 7368 dev/dk, 5,01 N·m, 329 A, 966 W.\n\nKraken'lerin iki değer takımı vardır, çünkü içindeki Talon FX onları iki komütasyon yöntemiyle sürebilir; FOC biraz daha düşük serbest hızda daha fazla tork ve güç verir. Motorları önce [[concept:mechanical-power|güçlerine]] göre karşılaştır: bir [[concept:gear-ratio|dişli oranı]] hızı torka çevirebilir ama güç yaratamaz."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "highest-stall-torque",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "Which of these motors has the highest published stall torque?",
+          "tr": "Bu motorlardan hangisinin yayınlanan durma torku en yüksektir?"
+        },
+        "explanation": {
+          "en": "The Kraken X60 lists 7.09 N·m (trapezoidal) and 9.37 N·m (FOC), well above the NEO Vortex (3.6 N·m), the NEO V1.1 (2.6 N·m) and the NEO 550 (0.97 N·m).",
+          "tr": "Kraken X60 7,09 N·m (trapezoidal) ve 9,37 N·m (FOC) değerleriyle NEO Vortex'in (3,6 N·m), NEO V1.1'in (2,6 N·m) ve NEO 550'nin (0,97 N·m) çok üstündedir."
+        },
+        "options": [
+          {
+            "id": "kraken",
+            "text": {
+              "en": "Kraken X60",
+              "tr": "Kraken X60"
+            }
+          },
+          {
+            "id": "vortex",
+            "text": {
+              "en": "NEO Vortex",
+              "tr": "NEO Vortex"
+            },
+            "feedback": {
+              "en": "The Vortex lists 3.6 N·m, less than the Kraken X60.",
+              "tr": "Vortex 3,6 N·m verir; Kraken X60'tan azdır."
+            }
+          },
+          {
+            "id": "neo",
+            "text": {
+              "en": "NEO V1.1",
+              "tr": "NEO V1.1"
+            },
+            "feedback": {
+              "en": "The NEO lists 2.6 N·m.",
+              "tr": "NEO 2,6 N·m verir."
+            }
+          },
+          {
+            "id": "neo550",
+            "text": {
+              "en": "NEO 550",
+              "tr": "NEO 550"
+            },
+            "feedback": {
+              "en": "The NEO 550 is the fastest of the four (11000 rpm) but has the lowest stall torque, 0.97 N·m.",
+              "tr": "NEO 550 dördünün en hızlısıdır (11000 dev/dk) ama durma torku en düşük olandır: 0,97 N·m."
+            }
+          }
+        ],
+        "correct": [
+          "kraken"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "free-speed-match",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each motor to its published free speed at 12 V.",
+          "tr": "Her motoru 12 V'taki yayınlanan serbest hızıyla eşleştir."
+        },
+        "explanation": {
+          "en": "NEO V1.1 5676 rpm, NEO Vortex 6784 rpm, NEO 550 11000 rpm (REV), Kraken X60 6000 rpm with trapezoidal commutation (WCP).",
+          "tr": "NEO V1.1 5676 dev/dk, NEO Vortex 6784 dev/dk, NEO 550 11000 dev/dk (REV), Kraken X60 trapezoidal komütasyonla 6000 dev/dk (WCP)."
+        },
+        "pairs": [
+          {
+            "id": "neo",
+            "left": {
+              "en": "NEO V1.1",
+              "tr": "NEO V1.1"
+            },
+            "right": {
+              "en": "5676 rpm",
+              "tr": "5676 dev/dk"
+            }
+          },
+          {
+            "id": "vortex",
+            "left": {
+              "en": "NEO Vortex",
+              "tr": "NEO Vortex"
+            },
+            "right": {
+              "en": "6784 rpm",
+              "tr": "6784 dev/dk"
+            }
+          },
+          {
+            "id": "neo550",
+            "left": {
+              "en": "NEO 550",
+              "tr": "NEO 550"
+            },
+            "right": {
+              "en": "11000 rpm",
+              "tr": "11000 dev/dk"
+            }
+          },
+          {
+            "id": "kraken",
+            "left": {
+              "en": "Kraken X60 (trapezoidal)",
+              "tr": "Kraken X60 (trapezoidal)"
+            },
+            "right": {
+              "en": "6000 rpm",
+              "tr": "6000 dev/dk"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "foc-vs-trap",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "WCP publishes two sets of Kraken X60 numbers. Compared with trapezoidal commutation, what does FOC give?",
+          "tr": "WCP, Kraken X60 için iki değer takımı yayınlar. Trapezoidal komütasyona göre FOC ne sağlar?"
+        },
+        "explanation": {
+          "en": "FOC: 9.37 N·m stall torque and 1405 W peak power, against 7.09 N·m and 1108 W for trapezoidal, but a slightly lower free speed (5800 rpm vs 6000 rpm) and a higher stall current (483 A vs 366 A).",
+          "tr": "FOC: 9,37 N·m durma torku ve 1405 W en yüksek güç; trapezoidal ise 7,09 N·m ve 1108 W. Ama serbest hız biraz daha düşüktür (5800'e karşı 6000 dev/dk) ve durma akımı daha yüksektir (483'e karşı 366 A)."
+        },
+        "options": [
+          {
+            "id": "more-torque",
+            "text": {
+              "en": "More stall torque and peak power, slightly lower free speed",
+              "tr": "Daha fazla durma torku ve en yüksek güç, biraz daha düşük serbest hız"
+            }
+          },
+          {
+            "id": "more-speed",
+            "text": {
+              "en": "Higher free speed and less torque",
+              "tr": "Daha yüksek serbest hız ve daha az tork"
+            },
+            "feedback": {
+              "en": "Free speed drops slightly with FOC: 5800 rpm vs 6000 rpm.",
+              "tr": "FOC ile serbest hız biraz düşer: 6000 yerine 5800 dev/dk."
+            }
+          },
+          {
+            "id": "same",
+            "text": {
+              "en": "The same motor curve, only quieter",
+              "tr": "Aynı motor eğrisi, yalnızca daha sessiz"
+            },
+            "feedback": {
+              "en": "The published torque, current and power numbers are different.",
+              "tr": "Yayınlanan tork, akım ve güç değerleri farklıdır."
+            }
+          },
+          {
+            "id": "less-current",
+            "text": {
+              "en": "More torque at a lower stall current",
+              "tr": "Daha düşük durma akımında daha fazla tork"
+            },
+            "feedback": {
+              "en": "Stall current is higher with FOC: 483 A vs 366 A.",
+              "tr": "FOC ile durma akımı daha yüksektir: 366 yerine 483 A."
+            }
+          }
+        ],
+        "correct": [
+          "more-torque"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Is it legal?** Motor legality is set by the season's rules, not by the vendor. In the 2026 FRC Game Manual, rule **R501** lists the allowed motors in Table 8-1 \"in any quantity\"; it includes the NEO (v1.0 or v1.1), NEO 550, NEO Vortex, Kraken X44 and Kraken X60. Two rules limit how you use them:\n\n- **R502**: a robot may have no more than **4 propulsion motors** (motors that move the robot across the carpet). A swerve steering motor does not count.\n- **R503**: motors must not be modified, except for listed changes such as trimming leads or modifying the mounting or output shaft.\n\nCheck the current season's manual every year; the list changes.\n\n**When is a small motor right?** The NEO 550 is very light and fast but has low torque and low thermal mass. REV notes it may not be ideal for some drivetrain uses, and in REV's locked-rotor tests a NEO 550 held at a 40 A limit failed after about 27 s. It fits light, low-load jobs such as an intake roller or a turret, usually through a planetary gearbox, with a low current limit. Heavy loads (drivetrain, elevator, arm, climber) call for a NEO, Vortex or Kraken.",
+        "tr": "**Kurallara uygun mu?** Motorların kullanılabilirliğini üretici değil, o sezonun kuralları belirler. 2026 FRC Oyun Kılavuzu'nda **R501** kuralı, izin verilen motorları Tablo 8-1'de \"herhangi bir sayıda\" diye listeler; NEO (v1.0 veya v1.1), NEO 550, NEO Vortex, Kraken X44 ve Kraken X60 bunların arasındadır. İki kural da kullanımı sınırlar:\n\n- **R502**: bir robotta en fazla **4 tahrik (propulsion) motoru** olabilir (robotu halı üzerinde hareket ettiren motorlar). Swerve yön motoru bunlara dahil değildir.\n- **R503**: motorlar değiştirilemez; kabloların kısaltılması ya da montaj yerinin veya çıkış milinin değiştirilmesi gibi listelenen istisnalar dışında.\n\nKılavuzu her sezon yeniden kontrol et; liste değişir.\n\n**Küçük motor ne zaman doğru seçimdir?** NEO 550 çok hafif ve hızlıdır ama torku ve ısıl kütlesi düşüktür. REV, bazı yürüyüş sistemi kullanımları için ideal olmayabileceğini belirtir; REV'in kilitli rotor testlerinde 40 A sınırda tutulan bir NEO 550 yaklaşık 27 s sonra bozulmuştur. Intake makarası ya da taret gibi hafif, düşük yüklü işlere uyar; genellikle bir planet redüktörle ve düşük bir akım sınırıyla kullanılır. Ağır yükler (yürüyüş, asansör, kol, tırmanıcı) için NEO, Vortex ya da Kraken gerekir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "propulsion-limit",
+        "type": "true-false",
+        "prompt": {
+          "en": "Under the 2026 rules, R501 allows NEO Vortex motors \"in any quantity\", so a robot can use six Vortex motors to drive its wheels.",
+          "tr": "2026 kurallarına göre R501, NEO Vortex motorlara \"herhangi bir sayıda\" izin verir; bu yüzden bir robot tekerleklerini sürmek için altı Vortex kullanabilir."
+        },
+        "hint": {
+          "en": "Read R502 as well.",
+          "tr": "R502'yi de oku."
+        },
+        "explanation": {
+          "en": "False. R501 allows any number of Vortex motors on the robot, but R502 limits a robot to 4 propulsion motors. Extra Vortexes could run mechanisms or swerve steering, not drive the robot.",
+          "tr": "Yanlış. R501 robotta istenen sayıda Vortex'e izin verir ama R502 robotu en fazla 4 tahrik motoruyla sınırlar. Fazladan Vortex'ler mekanizmaları ya da swerve yönlendirmesini sürebilir, robotu sürüş için değil."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "neo550-match-torque",
+        "type": "numeric",
+        "prompt": {
+          "en": "What reduction would a NEO 550 (0.97 N·m stall torque) need so that its output stall torque equals a NEO V1.1's stall torque (2.6 N·m)? Ignore friction. (Enter X for X:1.)",
+          "tr": "Bir NEO 550'nin (0,97 N·m durma torku) çıkıştaki durma torkunun bir NEO V1.1'in durma torkuna (2,6 N·m) eşit olması için hangi redüksiyon gerekir? Sürtünmeyi yok say. (X:1 için X gir.)"
+        },
+        "hint": {
+          "en": "A reduction multiplies torque by the ratio.",
+          "tr": "Redüksiyon torku oranla çarpar."
+        },
+        "explanation": {
+          "en": "2.6 / 0.97 ≈ 2.68:1. But the same reduction divides the free speed: 11000 / 2.68 ≈ 4100 rpm, below the NEO's 5676 rpm. Matching the torque costs speed, because the NEO 550 has less power (279 W vs 406 W).",
+          "tr": "2,6 / 0,97 ≈ 2,68:1. Ama aynı redüksiyon serbest hızı böler: 11000 / 2,68 ≈ 4100 dev/dk; bu NEO'nun 5676 dev/dk'sının altındadır. Torku eşitlemek hızdan götürür, çünkü NEO 550'nin gücü daha düşüktür (406 W'a karşı 279 W)."
+        },
+        "answer": 2.68,
+        "tolerance": 0.03,
+        "unit": {
+          "en": ":1",
+          "tr": ":1"
+        },
+        "commonMistakes": [
+          {
+            "value": 0.37,
+            "feedback": {
+              "en": "You divided the wrong way. The small motor needs a reduction greater than 1 to make more torque.",
+              "tr": "Ters böldün. Küçük motorun daha fazla tork üretmesi için 1'den büyük bir redüksiyon gerekir."
+            }
+          },
+          {
+            "value": 1.63,
+            "feedback": {
+              "en": "You subtracted. A reduction multiplies torque, so divide the torques.",
+              "tr": "Çıkardın. Redüksiyon torku çarpar; torkları birbirine böl."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "pick-motor",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your robot is close to its weight limit. You need motors for a heavy arm that holds a game piece out in front of the robot, and for a light intake roller.",
+          "tr": "Robotun ağırlık sınırına yakın. Robotun önünde oyun parçası tutan ağır bir kol ve hafif bir intake makarası için motor seçmen gerekiyor."
+        },
+        "explanation": {
+          "en": "Heavy, sustained loads need a motor with enough torque and thermal mass, like a NEO or Kraken. The NEO 550 saves weight on light jobs, but REV's locked-rotor tests show it fails quickly under high current (about 27 s at a 40 A limit), while it survived 220 s at 20 A. A low current limit protects it.",
+          "tr": "Ağır ve sürekli yükler yeterli torku ve ısıl kütlesi olan bir motor ister: NEO ya da Kraken gibi. NEO 550 hafif işlerde ağırlık kazandırır ama REV'in kilitli rotor testleri yüksek akımda hızla bozulduğunu gösterir (40 A sınırda yaklaşık 27 s); 20 A'de ise 220 s dayanmıştır. Düşük bir akım sınırı onu korur."
+        },
+        "start": "arm",
+        "nodes": [
+          {
+            "id": "arm",
+            "text": {
+              "en": "Which motor do you put on the heavy arm?",
+              "tr": "Ağır kola hangi motoru koyarsın?"
+            },
+            "choices": [
+              {
+                "id": "arm-550",
+                "text": {
+                  "en": "A NEO 550 with a very large reduction, to save weight",
+                  "tr": "Ağırlıktan kazanmak için çok büyük redüksiyonlu bir NEO 550"
+                },
+                "next": "arm-550-end"
+              },
+              {
+                "id": "arm-neo",
+                "text": {
+                  "en": "A NEO or Kraken X60 through a planetary gearbox",
+                  "tr": "Planet redüktörlü bir NEO ya da Kraken X60"
+                },
+                "next": "intake"
+              }
+            ]
+          },
+          {
+            "id": "intake",
+            "text": {
+              "en": "The arm works. Now the intake roller: it spins fast and pushes only light game pieces. What do you use?",
+              "tr": "Kol çalışıyor. Şimdi intake makarası: hızlı dönüyor ve yalnızca hafif oyun parçalarını itiyor. Ne kullanırsın?"
+            },
+            "choices": [
+              {
+                "id": "intake-550-limit",
+                "text": {
+                  "en": "A NEO 550 through a small reduction, with a low current limit such as 20 A",
+                  "tr": "Küçük bir redüksiyonlu, 20 A gibi düşük akım sınırlı bir NEO 550"
+                },
+                "next": "success-end"
+              },
+              {
+                "id": "intake-550-80",
+                "text": {
+                  "en": "A NEO 550 with an 80 A current limit, so it never runs short of torque",
+                  "tr": "Hiç tork sıkıntısı çekmesin diye 80 A akım sınırlı bir NEO 550"
+                },
+                "next": "limit-end"
+              }
+            ]
+          },
+          {
+            "id": "arm-550-end",
+            "outcome": "failure",
+            "text": {
+              "en": "The arm holds its load for long periods, so the small motor runs near stall at high current. In REV's tests a NEO 550 at a 40 A limit failed after about 27 s: the motor overheats during the first match.",
+              "tr": "Kol yükünü uzun süre tutuyor, bu yüzden küçük motor yüksek akımla durmaya yakın çalışıyor. REV'in testlerinde 40 A sınırdaki bir NEO 550 yaklaşık 27 s sonra bozuldu: motor ilk maçta aşırı ısınır."
+            }
+          },
+          {
+            "id": "limit-end",
+            "outcome": "failure",
+            "text": {
+              "en": "When a game piece jams the roller, the motor stalls at up to 80 A. In REV's locked-rotor tests a NEO 550 at an 80 A limit failed after about 2 s.",
+              "tr": "Bir oyun parçası makarayı sıkıştırdığında motor 80 A'e kadar akımla duruyor. REV'in kilitli rotor testlerinde 80 A sınırdaki bir NEO 550 yaklaşık 2 s sonra bozuldu."
+            }
+          },
+          {
+            "id": "success-end",
+            "outcome": "success",
+            "text": {
+              "en": "Both mechanisms work. The light NEO 550 suits the low-load roller, and at a 20 A limit REV's test motor survived a 220 s stall, so a jam does not destroy it.",
+              "tr": "İki mekanizma da çalışıyor. Hafif NEO 550 düşük yüklü makaraya uygun ve REV'in test motoru 20 A sınırda 220 s'lik bir durmaya dayandı; bu yüzden bir sıkışma onu bozmaz."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

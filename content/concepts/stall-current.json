@@ -1,0 +1,72 @@
+{
+  "slug": "stall-current",
+  "track": "mechanical",
+  "title": {
+    "en": "Stall current",
+    "tr": "Durma akımı"
+  },
+  "summary": {
+    "en": "The current a motor draws when its shaft cannot turn: its largest current, and the main cause of overheating.",
+    "tr": "Mili dönemeyen bir motorun çektiği akım; en büyük akımıdır ve aşırı ısınmanın ana nedenidir."
+  },
+  "detail": {
+    "en": "Motor torque is proportional to current (τ = Kt · I, general DC motor model). Current therefore rises in a straight line from the small free current at free speed to the stall current at zero speed.\n\nPublished values (12 V): NEO V1.1 105 A, NEO Vortex 211 A, NEO 550 100 A (REV); Kraken X60 366 A trapezoidal / 483 A FOC (WCP). These are far above the 40 A largest breaker a motor controller may use under the 2026 rules.\n\nREV warns that the heat from a stall can permanently damage a motor in a fraction of a second if it is not managed.",
+    "tr": "Motor torku akımla orantılıdır (τ = Kt · I, genel DC motor modeli). Bu yüzden akım, serbest hızdaki küçük boşta akımdan sıfır hızdaki durma akımına kadar düz bir çizgiyle artar.\n\nYayınlanan değerler (12 V): NEO V1.1 105 A, NEO Vortex 211 A, NEO 550 100 A (REV); Kraken X60 trapezoidal 366 A / FOC 483 A (WCP). Bunlar 2026 kurallarında bir motor sürücünün kullanabileceği en büyük 40 A sigortanın çok üstündedir.\n\nREV, durmadan kaynaklanan ısının yönetilmezse motoru saniyenin bir kesrinde kalıcı olarak bozabileceği konusunda uyarır."
+  },
+  "usage": {
+    "en": "A mechanism that pushes against a hard stop, or an arm geared too fast to lift its load, sits near stall and draws near stall current. Set a current limit in the motor controller and gear the mechanism so it normally runs far from stall.",
+    "tr": "Mekanik bir sona dayanan mekanizma ya da yükünü kaldıramayacak kadar hızlı dişlilenmiş bir kol, durmaya yakın çalışır ve durma akımına yakın akım çeker. Motor sürücüde akım sınırı ayarla ve mekanizmayı normalde durmadan uzak çalışacak şekilde dişlile."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A stalled NEO at 12 V takes 12 V × 105 A = 1260 W from the battery and gives no motion: all of it becomes heat.",
+        "tr": "12 V'ta duran bir NEO aküden 12 V × 105 A = 1260 W çeker ve hiç hareket üretmez; hepsi ısıya dönüşür."
+      }
+    }
+  ],
+  "related": [
+    "stall-torque",
+    "motor-curve",
+    "current-limit",
+    "branch-circuit-breaker"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/neo-v1.1",
+      "title": "NEO V1.1 – REV Robotics documentation",
+      "version": "NEO V1.1",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/vortex",
+      "title": "NEO Vortex – REV Robotics documentation",
+      "version": "NEO Vortex",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/neo-550",
+      "title": "NEO 550 – REV Robotics documentation",
+      "version": "NEO 550",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "title": "Brushless Motors (Kraken X60 and X44 performance) – WCP documentation",
+      "version": "Kraken X60 / X44, trapezoidal and FOC commutation",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/locked-rotor-testing",
+      "title": "Locked Rotor Testing – REV Robotics documentation",
+      "version": "NEO V1/V1.1 and NEO 550 with SPARK MAX",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://engineering.purdue.edu/ME588/LectureNotes/Unit8--DCMotors.pdf",
+      "title": "ME 588 Unit 8: DC Motors – J. Shelton, Purdue University lecture notes (general engineering reference)",
+      "version": "2015",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

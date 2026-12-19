@@ -1,0 +1,60 @@
+{
+  "slug": "mechanical-power",
+  "track": "mechanical",
+  "title": {
+    "en": "Mechanical power",
+    "tr": "Mekanik güç"
+  },
+  "summary": {
+    "en": "How fast a motor does work: torque × angular speed, in watts. A motor makes the most power at half its free speed.",
+    "tr": "Motorun ne kadar hızlı iş yaptığı: tork × açısal hız, watt cinsinden. Motor en çok gücü serbest hızının yarısında üretir."
+  },
+  "detail": {
+    "en": "P = τ · ω, with τ in N·m and ω in rad/s (rad/s = rpm × 2π / 60).\n\nOn a straight-line motor curve the peak is at half free speed and half stall torque, so Pmax = τstall × ωfree / 4 (general engineering). The 2026 FRC Game Manual uses the same formula for servos: 0.25 × stall torque × no-load speed.\n\nA gear ratio trades torque for speed but does not change power (it only loses some to friction).",
+    "tr": "P = τ · ω; τ N·m, ω rad/s cinsinden (rad/s = dev/dk × 2π / 60).\n\nDüz bir motor eğrisinde tepe noktası serbest hızın yarısında ve durma torkunun yarısındadır; bu yüzden Pmax = τdurma × ωserbest / 4 olur (genel mühendislik). 2026 FRC Oyun Kılavuzu servolar için aynı formülü kullanır: 0,25 × durma torku × yüksüz hız.\n\nDişli oranı torku hıza çevirir ama gücü değiştirmez (yalnızca bir kısmını sürtünmeye kaybeder)."
+  },
+  "usage": {
+    "en": "Power tells you how fast a mechanism can lift or accelerate a load. To make a mechanism faster at the same load you need more power (a stronger motor or more motors), not just a different ratio.",
+    "tr": "Güç, bir mekanizmanın yükü ne kadar hızlı kaldırabileceğini ya da hızlandırabileceğini söyler. Aynı yükte daha hızlı bir mekanizma için yalnızca farklı bir oran değil, daha fazla güç (daha güçlü ya da daha çok motor) gerekir."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Kraken X60, trapezoidal (WCP): 7.09 N·m × (6000 × 2π / 60) / 4 ≈ 1114 W. WCP publishes 1108 W from measured data, close to the straight-line estimate.",
+        "tr": "Kraken X60, trapezoidal (WCP): 7,09 N·m × (6000 × 2π / 60) / 4 ≈ 1114 W. WCP ölçülmüş verilerden 1108 W yayınlar; düz çizgi tahminine yakındır."
+      }
+    }
+  ],
+  "related": [
+    "torque",
+    "motor-curve",
+    "stall-torque",
+    "free-speed"
+  ],
+  "sources": [
+    {
+      "url": "https://engineering.purdue.edu/ME588/LectureNotes/Unit8--DCMotors.pdf",
+      "title": "ME 588 Unit 8: DC Motors – J. Shelton, Purdue University lecture notes (general engineering reference)",
+      "version": "2015",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FRC Game Manual, section 8.5 Motors & Actuators (R501–R503)",
+      "version": "2026 season, manual version TU22",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "title": "Brushless Motors (Kraken X60 and X44 performance) – WCP documentation",
+      "version": "Kraken X60 / X44, trapezoidal and FOC commutation",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/vortex",
+      "title": "NEO Vortex – REV Robotics documentation",
+      "version": "NEO Vortex",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

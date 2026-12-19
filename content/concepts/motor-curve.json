@@ -1,0 +1,59 @@
+{
+  "slug": "motor-curve",
+  "track": "mechanical",
+  "title": {
+    "en": "Motor curve",
+    "tr": "Motor eğrisi"
+  },
+  "summary": {
+    "en": "A graph of a motor's torque, current and power against speed at a fixed voltage; torque and current are close to straight lines.",
+    "tr": "Bir motorun sabit gerilimde tork, akım ve gücünü hıza göre gösteren grafik; tork ve akım düz çizgiye yakındır."
+  },
+  "detail": {
+    "en": "For DC motors (and brushless motors driven like them) the torque falls in a straight line from stall torque at zero speed to zero at free speed (general engineering model):\n\nτ = τstall × (1 − ω / ωfree)\n\nCurrent follows the same shape, from stall current down to free current. Power P = τ · ω is a hump that peaks at half free speed and half stall torque.\n\nThe curve is drawn for a fixed voltage (vendors use 12 V). A sagging battery shifts the whole curve down. Real curves are only approximately straight, and curves change as the motor heats up (REV).",
+    "tr": "DC motorlarda (ve onlar gibi sürülen fırçasız motorlarda) tork, sıfır hızdaki durma torkundan serbest hızda sıfıra düz bir çizgiyle düşer (genel mühendislik modeli):\n\nτ = τdurma × (1 − ω / ωserbest)\n\nAkım da aynı şekli izler: durma akımından boşta akıma iner. Güç P = τ · ω bir tümsektir ve serbest hızın yarısında, durma torkunun yarısında en yüksek değerine ulaşır.\n\nEğri sabit bir gerilim için çizilir (üreticiler 12 V kullanır). Gerilimi düşen akü bütün eğriyi aşağı kaydırır. Gerçek eğriler yalnızca yaklaşık olarak düzdür ve motor ısındıkça değişir (REV)."
+  },
+  "usage": {
+    "en": "Use the curve to predict the speed and current of a mechanism under a known load, and to choose a gear ratio that keeps the motor in a sensible part of the curve instead of near stall.",
+    "tr": "Bilinen bir yük altında mekanizmanın hızını ve akımını tahmin etmek, motoru durmaya yakın değil eğrinin makul bir bölgesinde tutacak dişli oranını seçmek için eğriyi kullan."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A NEO (5676 rpm, 2.6 N·m) loaded with 1.3 N·m (half its stall torque) runs at about 5676 / 2 = 2838 rpm.",
+        "tr": "1,3 N·m (durma torkunun yarısı) ile yüklenen bir NEO (5676 dev/dk, 2,6 N·m) yaklaşık 5676 / 2 = 2838 dev/dk ile döner."
+      }
+    }
+  ],
+  "related": [
+    "stall-torque",
+    "stall-current",
+    "free-speed",
+    "mechanical-power"
+  ],
+  "sources": [
+    {
+      "url": "https://engineering.purdue.edu/ME588/LectureNotes/Unit8--DCMotors.pdf",
+      "title": "ME 588 Unit 8: DC Motors – J. Shelton, Purdue University lecture notes (general engineering reference)",
+      "version": "2015",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://web.mae.ufl.edu/designlab/Lab%20Assignments/EML2322L-Electric%20Motors%20and%20Drives.pdf",
+      "title": "EML 2322L Electric Motors and Drives – University of Florida design lab notes (general engineering reference)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/neo-v1.1",
+      "title": "NEO V1.1 – REV Robotics documentation",
+      "version": "NEO V1.1",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/locked-rotor-testing",
+      "title": "Locked Rotor Testing – REV Robotics documentation",
+      "version": "NEO V1/V1.1 and NEO 550 with SPARK MAX",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "slug": "planetary-gearbox",
+  "track": "mechanical",
+  "title": {
+    "en": "Planetary gearbox",
+    "tr": "Planet redüktör"
+  },
+  "summary": {
+    "en": "A compact, inline gearbox where a center sun gear drives planet gears inside a fixed ring gear; stages stack to multiply ratios.",
+    "tr": "Merkezdeki güneş dişlinin sabit bir çember dişli içindeki planet dişlileri döndürdüğü kompakt, eksenel redüktör; kademeler üst üste eklenerek oranlar çarpılır."
+  },
+  "detail": {
+    "en": "Parts of one stage (general engineering):\n\n- **Sun**: the center gear, driven by the motor.\n- **Planets**: usually three gears that mesh with both the sun and the ring.\n- **Ring**: an outer gear with teeth on the inside, held still by the housing.\n- **Carrier**: holds the planets; it is the output.\n\nWith the ring fixed, sun in and carrier out, the reduction is 1 + R / S (R = ring teeth, S = sun teeth). Stacked stages multiply: 5:1 then 4:1 gives 20:1.\n\nFRC examples: REV MAXPlanetary (cartridges 2:1, 3:1, 4:1, 5:1, 9:1) and REV UltraPlanetary (nominal 3:1, 4:1, 5:1; actual 2.89:1, 3.61:1, 5.23:1).",
+    "tr": "Bir kademenin parçaları (genel mühendislik):\n\n- **Güneş (sun)**: motorun döndürdüğü merkez dişli.\n- **Planetler**: hem güneşle hem çemberle kavrayan, genellikle üç dişli.\n- **Çember (ring)**: dişleri içte olan, gövde tarafından sabit tutulan dış dişli.\n- **Taşıyıcı (carrier)**: planetleri taşır; çıkıştır.\n\nÇember sabit, giriş güneşten, çıkış taşıyıcıdan alınınca redüksiyon 1 + R / S olur (R = çember diş sayısı, S = güneş diş sayısı). Üst üste eklenen kademeler çarpılır: 5:1 ardından 4:1, 20:1 verir.\n\nFRC örnekleri: REV MAXPlanetary (kartuşlar 2:1, 3:1, 4:1, 5:1, 9:1) ve REV UltraPlanetary (nominal 3:1, 4:1, 5:1; gerçek 2,89:1, 3,61:1, 5,23:1)."
+  },
+  "usage": {
+    "en": "Planetaries mount directly on the motor face, so they suit arms, intakes, turrets and shooters where space is tight. Check the vendor's load ratings: each cartridge fails above a certain output torque, and shock loads fail parts sooner (REV).",
+    "tr": "Planet redüktörler doğrudan motorun önüne takılır; bu yüzden yerin dar olduğu kol, intake, taret ve atıcılara uygundur. Üreticinin yük değerlerini kontrol et: her kartuş belli bir çıkış torkunun üstünde kırılır ve darbe yükleri parçaları daha erken kırar (REV)."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "Sun 12T, ring 48T: 1 + 48 / 12 = 5:1. A MAXPlanetary built from 5:1, 4:1 and 3:1 cartridges gives 5 × 4 × 3 = 60:1.",
+        "tr": "Güneş 12T, çember 48T: 1 + 48 / 12 = 5:1. 5:1, 4:1 ve 3:1 kartuşlarla kurulan bir MAXPlanetary 5 × 4 × 3 = 60:1 verir."
+      }
+    }
+  ],
+  "related": [
+    "gear-ratio",
+    "torque",
+    "hex-shaft",
+    "bearing"
+  ],
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Epicyclic_gearing",
+      "title": "Epicyclic gearing – Wikipedia (general engineering reference)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/motion/maxplanetary-system",
+      "title": "MAXPlanetary System – REV ION Build System documentation",
+      "version": "MAXPlanetary (V2 input stage)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/motion/maxplanetary-system/load-ratings",
+      "title": "MAXPlanetary Load Ratings – REV Robotics documentation",
+      "version": "MAXPlanetary cartridges",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/rev-crossover-products/ultraplanetary/cartridge-details",
+      "title": "UltraPlanetary Cartridge Details – REV Robotics documentation",
+      "version": "UltraPlanetary REV-41-1601/1602/1603",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/rev-crossover-products/ultraplanetary/load-ratings",
+      "title": "UltraPlanetary Load Ratings – REV Robotics documentation",
+      "version": "UltraPlanetary",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

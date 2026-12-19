@@ -1,0 +1,531 @@
+{
+  "slug": "motor-curves",
+  "sources": [
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/neo-v1.1",
+      "title": "NEO V1.1 – REV Robotics documentation",
+      "version": "NEO V1.1",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/vortex",
+      "title": "NEO Vortex – REV Robotics documentation",
+      "version": "NEO Vortex",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "title": "Brushless Motors (Kraken X60 and X44 performance) – WCP documentation",
+      "version": "Kraken X60 / X44, trapezoidal and FOC commutation",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://engineering.purdue.edu/ME588/LectureNotes/Unit8--DCMotors.pdf",
+      "title": "ME 588 Unit 8: DC Motors – J. Shelton, Purdue University lecture notes (general engineering reference)",
+      "version": "2015",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://web.mae.ufl.edu/designlab/Lab%20Assignments/EML2322L-Electric%20Motors%20and%20Drives.pdf",
+      "title": "EML 2322L Electric Motors and Drives – University of Florida design lab notes (general engineering reference)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FRC Game Manual, section 8.5 Motors & Actuators (R501–R503)",
+      "version": "2026 season, manual version TU22",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/locked-rotor-testing",
+      "title": "Locked Rotor Testing – REV Robotics documentation",
+      "version": "NEO V1/V1.1 and NEO 550 with SPARK MAX",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "You already know a motor's [[concept:free-speed|free speed]]: how fast it spins with no load. Vendors publish three more numbers that matter just as much, all at the nominal 12 V:\n\n- **[[concept:stall-torque|Stall torque]]**: the [[concept:torque|torque]] when the shaft is held still. This is the most torque the motor can make.\n- **[[concept:stall-current|Stall current]]**: the current it draws while stalled. This is its largest current.\n- **Free current**: the small current it draws while spinning freely.\n\nFor the NEO V1.1, REV lists 5676 rpm free speed, 1.8 A free current, 2.6 N·m stall torque and 105 A stall current.",
+        "tr": "Bir motorun [[concept:free-speed|serbest hızını]] zaten biliyorsun: yük yokken ne kadar hızlı döndüğü. Üreticiler, en az onun kadar önemli üç değer daha yayınlar; hepsi nominal 12 V içindir:\n\n- **[[concept:stall-torque|Durma torku]]**: mil durdurulmuşken üretilen [[concept:torque|tork]]. Motorun üretebileceği en büyük torktur.\n- **[[concept:stall-current|Durma akımı]]**: motor dururken çektiği akım. En büyük akımıdır.\n- **Boşta akım**: motor serbestçe dönerken çektiği küçük akım.\n\nREV, NEO V1.1 için 5676 dev/dk serbest hız, 1,8 A boşta akım, 2,6 N·m durma torku ve 105 A durma akımı verir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "spec-terms",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each motor specification to what it describes.",
+          "tr": "Her motor özelliğini neyi anlattığıyla eşleştir."
+        },
+        "explanation": {
+          "en": "Free speed and free current describe the motor with no load; stall torque and stall current describe it with the shaft held still. Torque and current are largest at stall.",
+          "tr": "Serbest hız ve boşta akım motoru yüksüzken anlatır; durma torku ve durma akımı ise mil durdurulmuşken. Tork ve akım en büyük değerlerine durmada ulaşır."
+        },
+        "pairs": [
+          {
+            "id": "free-speed",
+            "left": {
+              "en": "Free speed",
+              "tr": "Serbest hız"
+            },
+            "right": {
+              "en": "Speed with no load on the shaft",
+              "tr": "Milde yük yokken hız"
+            }
+          },
+          {
+            "id": "free-current",
+            "left": {
+              "en": "Free current",
+              "tr": "Boşta akım"
+            },
+            "right": {
+              "en": "Small current drawn while spinning with no load",
+              "tr": "Yüksüz dönerken çekilen küçük akım"
+            }
+          },
+          {
+            "id": "stall-torque",
+            "left": {
+              "en": "Stall torque",
+              "tr": "Durma torku"
+            },
+            "right": {
+              "en": "Torque with the shaft held still",
+              "tr": "Mil durdurulmuşken tork"
+            }
+          },
+          {
+            "id": "stall-current",
+            "left": {
+              "en": "Stall current",
+              "tr": "Durma akımı"
+            },
+            "right": {
+              "en": "Largest current, drawn when the shaft cannot turn",
+              "tr": "Mil dönemezken çekilen en büyük akım"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Between those two end points, a [[concept:motor-curve|motor curve]] shows what the motor does under any load. For DC motors, and brushless motors driven like them, torque falls in a **straight line** from stall torque at zero speed to zero at free speed:\n\nτ = τstall × (1 − ω / ωfree)\n\nCurrent is proportional to torque, so it follows the same straight line, from stall current down to free current. A heavier load slows the motor and makes it draw more current.\n\nVendors draw these curves at 12 V. A sagging battery moves the whole curve down, and real curves are only close to straight, so treat calculations as estimates.",
+        "tr": "Bu iki uç nokta arasında, bir [[concept:motor-curve|motor eğrisi]] motorun her yükte ne yaptığını gösterir. DC motorlarda ve onlar gibi sürülen fırçasız motorlarda tork, sıfır hızdaki durma torkundan serbest hızda sıfıra **düz bir çizgiyle** düşer:\n\nτ = τdurma × (1 − ω / ωserbest)\n\nAkım torkla orantılıdır, bu yüzden aynı düz çizgiyi izler: durma akımından boşta akıma iner. Daha ağır bir yük motoru yavaşlatır ve daha fazla akım çekmesine yol açar.\n\nÜreticiler bu eğrileri 12 V için çizer. Gerilimi düşen akü bütün eğriyi aşağı kaydırır ve gerçek eğriler yalnızca düze yakındır; bu yüzden hesapları tahmin olarak gör."
+      },
+      "image": {
+        "file": "motor-curves-torque-speed.svg",
+        "alt": {
+          "en": "Motor curve with speed ω on the horizontal axis. The torque line τ falls straight from τ stall at zero speed to zero at ω free. The dashed current line I falls from I stall to a small free current. The power curve P = τ · ω is a hump that peaks at ω free / 2, where torque is τ stall / 2.",
+          "tr": "Yatay eksende ω hızı olan motor eğrisi. τ tork çizgisi sıfır hızdaki τ durma değerinden ω serbest hızda sıfıra düz iner. Kesikli I akım çizgisi I durma değerinden küçük boşta akıma iner. P = τ · ω güç eğrisi bir tümsektir ve torkun τ durma / 2 olduğu ω serbest / 2 noktasında en yüksektir."
+        },
+        "caption": {
+          "en": "Torque and current fall in straight lines; power peaks at half free speed.",
+          "tr": "Tork ve akım düz çizgiyle düşer; güç serbest hızın yarısında en yüksektir."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "torque-at-speed",
+        "type": "numeric",
+        "prompt": {
+          "en": "A NEO V1.1 (5676 rpm free speed, 2.6 N·m stall torque, REV) runs at 4257 rpm under load. Using the straight-line motor curve, how much torque is it making?",
+          "tr": "Bir NEO V1.1 (5676 dev/dk serbest hız, 2,6 N·m durma torku, REV) yük altında 4257 dev/dk ile dönüyor. Düz motor eğrisini kullanarak ne kadar tork ürettiğini bul."
+        },
+        "hint": {
+          "en": "What fraction of free speed is 4257 rpm? The torque is what is left of the stall torque.",
+          "tr": "4257 dev/dk serbest hızın ne kadarı? Tork, durma torkundan geriye kalandır."
+        },
+        "explanation": {
+          "en": "4257 / 5676 = 0.75, so the motor runs at 75 % of free speed. τ = 2.6 × (1 − 0.75) = 0.65 N·m. The faster a motor spins, the less torque it has left.",
+          "tr": "4257 / 5676 = 0,75; motor serbest hızın %75'inde dönüyor. τ = 2,6 × (1 − 0,75) = 0,65 N·m. Motor ne kadar hızlı dönerse elinde o kadar az tork kalır."
+        },
+        "answer": 0.65,
+        "tolerance": 0.02,
+        "unit": {
+          "en": "N·m",
+          "tr": "N·m"
+        },
+        "commonMistakes": [
+          {
+            "value": 1.95,
+            "feedback": {
+              "en": "That is 75 % of the stall torque. Torque falls as speed rises: at 75 % of free speed only 25 % of the stall torque is left.",
+              "tr": "Bu, durma torkunun %75'i. Hız arttıkça tork düşer: serbest hızın %75'inde durma torkunun yalnızca %25'i kalır."
+            }
+          },
+          {
+            "value": 2.6,
+            "feedback": {
+              "en": "That is the stall torque, which the motor makes only at zero speed.",
+              "tr": "Bu durma torkudur; motor bunu yalnızca sıfır hızda üretir."
+            }
+          },
+          {
+            "value": 1.3,
+            "feedback": {
+              "en": "That is the torque at half free speed. This motor runs faster, at 75 % of free speed.",
+              "tr": "Bu, serbest hızın yarısındaki torktur. Bu motor daha hızlı, serbest hızın %75'inde dönüyor."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "current-at-speed",
+        "type": "numeric",
+        "prompt": {
+          "en": "The same NEO V1.1 still runs at 4257 rpm. Its current falls in a straight line from 105 A at stall to 1.8 A at free speed (REV). How much current does it draw?",
+          "tr": "Aynı NEO V1.1 hâlâ 4257 dev/dk ile dönüyor. Akımı, durmadaki 105 A'den serbest hızdaki 1,8 A'e düz bir çizgiyle iner (REV). Ne kadar akım çeker?"
+        },
+        "hint": {
+          "en": "The motor is at 75 % of free speed, so it is 25 % of the way from free current up to stall current.",
+          "tr": "Motor serbest hızın %75'inde; yani boşta akımdan durma akımına giden yolun %25'inde."
+        },
+        "explanation": {
+          "en": "The line spans 105 − 1.8 = 103.2 A. At 75 % of free speed the motor is 25 % of the way up from free current: 1.8 + 0.25 × 103.2 = 27.6 A. Current tracks torque, so a light load means a low current.",
+          "tr": "Çizgi 105 − 1,8 = 103,2 A'lik bir aralığı kapsar. Serbest hızın %75'inde motor boşta akımdan yukarı doğru yolun %25'indedir: 1,8 + 0,25 × 103,2 = 27,6 A. Akım torku izler; hafif yük düşük akım demektir."
+        },
+        "answer": 27.6,
+        "tolerance": 0.3,
+        "unit": {
+          "en": "A",
+          "tr": "A"
+        },
+        "commonMistakes": [
+          {
+            "value": 26.25,
+            "feedback": {
+              "en": "Close, but the line does not start at 0 A: it starts at the free current, 1.8 A.",
+              "tr": "Yakın, ama çizgi 0 A'den değil boşta akım olan 1,8 A'den başlar."
+            }
+          },
+          {
+            "value": 79.2,
+            "feedback": {
+              "en": "You went 75 % of the way toward stall. At 75 % of free speed the motor is only 25 % of the way toward stall current.",
+              "tr": "Durmaya doğru yolun %75'ini gittin. Serbest hızın %75'inde motor durma akımına giden yolun yalnızca %25'indedir."
+            }
+          },
+          {
+            "value": 78.75,
+            "feedback": {
+              "en": "That is 75 % of the stall current. Current falls as speed rises, like torque.",
+              "tr": "Bu, durma akımının %75'i. Akım da tork gibi hız arttıkça düşer."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "[[concept:mechanical-power|Mechanical power]] is torque × angular speed: P = τ · ω, with ω in rad/s (rpm × 2π / 60). At stall the speed is zero, and at free speed the torque is zero, so power is zero at both ends of the curve.\n\nOn a straight-line curve, power peaks exactly at **half free speed**, where torque is half the stall torque:\n\nPmax = τstall × ωfree / 4\n\nThe 2026 FRC Game Manual uses this same formula (0.25 × stall torque × no-load speed) to rate servo power. Check it on a vendor number: the Kraken X60 with trapezoidal commutation (WCP) gives 7.09 × (6000 × 2π / 60) / 4 ≈ 1114 W, close to the 1108 W WCP publishes from measured data.\n\nA gearbox changes torque and speed but not power: a bigger reduction gives more torque and less speed, and loses a little power to friction.",
+        "tr": "[[concept:mechanical-power|Mekanik güç]] tork × açısal hızdır: P = τ · ω; ω rad/s cinsindendir (dev/dk × 2π / 60). Durmada hız sıfır, serbest hızda tork sıfırdır; bu yüzden güç eğrinin iki ucunda da sıfırdır.\n\nDüz bir eğride güç tam olarak **serbest hızın yarısında**, torkun durma torkunun yarısı olduğu yerde en yüksektir:\n\nPmax = τdurma × ωserbest / 4\n\n2026 FRC Oyun Kılavuzu, servo gücünü değerlendirmek için aynı formülü kullanır (0,25 × durma torku × yüksüz hız). Bir üretici değeriyle dene: trapezoidal komütasyonlu Kraken X60 (WCP) için 7,09 × (6000 × 2π / 60) / 4 ≈ 1114 W çıkar; bu, WCP'nin ölçülmüş verilerden yayınladığı 1108 W'a yakındır.\n\nRedüktör torku ve hızı değiştirir ama gücü değiştirmez: daha büyük redüksiyon daha çok tork ve daha az hız verir, sürtünmeye de biraz güç kaybeder."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "peak-power-point",
+        "type": "hotspot",
+        "prompt": {
+          "en": "On this motor curve, tap the speed where the motor makes the most mechanical power.",
+          "tr": "Bu motor eğrisinde motorun en çok mekanik gücü ürettiği hıza dokun."
+        },
+        "hint": {
+          "en": "Power is torque × speed. Which point has a fair amount of both?",
+          "tr": "Güç tork × hızdır. Hangi noktada ikisinden de makul miktarda var?"
+        },
+        "explanation": {
+          "en": "Power peaks at half free speed, where torque is half the stall torque. At zero speed (stall) and at free speed one of the two factors is zero, so the power is zero.",
+          "tr": "Güç serbest hızın yarısında, torkun durma torkunun yarısı olduğu yerde en yüksektir. Sıfır hızda (durma) ve serbest hızda iki çarpandan biri sıfırdır; bu yüzden güç de sıfırdır."
+        },
+        "diagram": {
+          "width": 600,
+          "height": 360,
+          "description": {
+            "en": "A motor curve: speed on the horizontal axis from 0 to free speed. A straight torque line falls from stall torque at zero speed to zero at free speed. A power hump starts at zero, rises and returns to zero at free speed. Four points are marked along the speed axis.",
+            "tr": "Bir motor eğrisi: yatay eksende 0'dan serbest hıza kadar hız. Düz bir tork çizgisi sıfır hızdaki durma torkundan serbest hızda sıfıra iner. Bir güç tümseği sıfırdan başlar, yükselir ve serbest hızda sıfıra döner. Hız ekseni boyunca dört nokta işaretli."
+          },
+          "elements": [
+            {
+              "kind": "line",
+              "x1": 60,
+              "y1": 310,
+              "x2": 570,
+              "y2": 310,
+              "tone": "default",
+              "width": 2,
+              "arrow": true
+            },
+            {
+              "kind": "line",
+              "x1": 60,
+              "y1": 310,
+              "x2": 60,
+              "y2": 30,
+              "tone": "default",
+              "width": 2,
+              "arrow": true
+            },
+            {
+              "kind": "text",
+              "x": 580,
+              "y": 316,
+              "text": {
+                "en": "ω",
+                "tr": "ω"
+              },
+              "size": "md"
+            },
+            {
+              "kind": "line",
+              "x1": 60,
+              "y1": 60,
+              "x2": 540,
+              "y2": 310,
+              "tone": "accent",
+              "width": 3
+            },
+            {
+              "kind": "path",
+              "d": "M60 310 Q300 30 540 310",
+              "tone": "warning",
+              "fill": "outline"
+            },
+            {
+              "kind": "text",
+              "x": 70,
+              "y": 52,
+              "text": {
+                "en": "τ",
+                "tr": "τ"
+              },
+              "tone": "accent",
+              "bold": true
+            },
+            {
+              "kind": "text",
+              "x": 400,
+              "y": 120,
+              "text": {
+                "en": "P",
+                "tr": "P"
+              },
+              "tone": "warning",
+              "bold": true
+            },
+            {
+              "kind": "circle",
+              "cx": 60,
+              "cy": 310,
+              "r": 6,
+              "tone": "default",
+              "fill": "solid"
+            },
+            {
+              "kind": "circle",
+              "cx": 180,
+              "cy": 310,
+              "r": 6,
+              "tone": "default",
+              "fill": "solid"
+            },
+            {
+              "kind": "circle",
+              "cx": 300,
+              "cy": 310,
+              "r": 6,
+              "tone": "default",
+              "fill": "solid"
+            },
+            {
+              "kind": "circle",
+              "cx": 540,
+              "cy": 310,
+              "r": 6,
+              "tone": "default",
+              "fill": "solid"
+            },
+            {
+              "kind": "text",
+              "x": 60,
+              "y": 340,
+              "text": {
+                "en": "0",
+                "tr": "0"
+              },
+              "anchor": "middle",
+              "size": "sm"
+            },
+            {
+              "kind": "text",
+              "x": 180,
+              "y": 340,
+              "text": {
+                "en": "¼",
+                "tr": "¼"
+              },
+              "anchor": "middle",
+              "size": "sm"
+            },
+            {
+              "kind": "text",
+              "x": 300,
+              "y": 340,
+              "text": {
+                "en": "½",
+                "tr": "½"
+              },
+              "anchor": "middle",
+              "size": "sm"
+            },
+            {
+              "kind": "text",
+              "x": 540,
+              "y": 340,
+              "text": {
+                "en": "ω free",
+                "tr": "ω serbest"
+              },
+              "anchor": "middle",
+              "size": "sm"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "stall",
+            "area": {
+              "kind": "circle",
+              "cx": 60,
+              "cy": 310,
+              "r": 22
+            },
+            "feedback": {
+              "en": "At stall the torque is highest but the speed is zero, so the power is zero.",
+              "tr": "Durmada tork en yüksektir ama hız sıfırdır; bu yüzden güç sıfırdır."
+            }
+          },
+          {
+            "id": "quarter",
+            "area": {
+              "kind": "circle",
+              "cx": 180,
+              "cy": 310,
+              "r": 22
+            },
+            "feedback": {
+              "en": "Power is still rising here: speeding up adds more than the torque you lose.",
+              "tr": "Burada güç hâlâ artıyor: hızlanmanın kazandırdığı, kaybedilen torktan fazla."
+            }
+          },
+          {
+            "id": "half",
+            "area": {
+              "kind": "circle",
+              "cx": 300,
+              "cy": 310,
+              "r": 22
+            }
+          },
+          {
+            "id": "free",
+            "area": {
+              "kind": "circle",
+              "cx": 540,
+              "cy": 310,
+              "r": 22
+            },
+            "feedback": {
+              "en": "At free speed the torque is zero, so the motor does no useful work.",
+              "tr": "Serbest hızda tork sıfırdır; motor yararlı iş yapmaz."
+            }
+          }
+        ],
+        "correct": [
+          "half"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "vortex-peak-power",
+        "type": "numeric",
+        "prompt": {
+          "en": "REV lists the NEO Vortex at 6784 rpm free speed and 3.6 N·m stall torque. Estimate its peak mechanical power with the straight-line model.",
+          "tr": "REV, NEO Vortex için 6784 dev/dk serbest hız ve 3,6 N·m durma torku verir. Düz çizgi modeliyle en yüksek mekanik gücünü tahmin et."
+        },
+        "hint": {
+          "en": "Convert free speed to rad/s first, then use Pmax = τstall × ωfree / 4.",
+          "tr": "Önce serbest hızı rad/s'ye çevir, sonra Pmax = τdurma × ωserbest / 4 kullan."
+        },
+        "explanation": {
+          "en": "ωfree = 6784 × 2π / 60 ≈ 710.4 rad/s. Pmax = 3.6 × 710.4 / 4 ≈ 639 W. REV publishes 640 W peak output power for the Vortex, so the model matches well.",
+          "tr": "ωserbest = 6784 × 2π / 60 ≈ 710,4 rad/s. Pmax = 3,6 × 710,4 / 4 ≈ 639 W. REV, Vortex için 640 W en yüksek çıkış gücü yayınlar; model iyi uyuşuyor."
+        },
+        "answer": 639.4,
+        "tolerance": 5,
+        "unit": {
+          "en": "W",
+          "tr": "W"
+        },
+        "commonMistakes": [
+          {
+            "value": 2557.5,
+            "feedback": {
+              "en": "You multiplied stall torque by free speed but forgot to divide by 4. Torque and speed are never both at their maximum.",
+              "tr": "Durma torkunu serbest hızla çarptın ama 4'e bölmeyi unuttun. Tork ve hız hiçbir zaman aynı anda en yüksek değerde olmaz."
+            }
+          },
+          {
+            "value": 6105.6,
+            "feedback": {
+              "en": "You used rpm instead of rad/s. Convert: rad/s = rpm × 2π / 60.",
+              "tr": "rad/s yerine dev/dk kullandın. Çevir: rad/s = dev/dk × 2π / 60."
+            }
+          },
+          {
+            "value": 1278.8,
+            "feedback": {
+              "en": "You divided by 2. At the peak, both torque and speed are half their maximum, so divide by 2 × 2 = 4.",
+              "tr": "2'ye böldün. Tepe noktasında hem tork hem hız en yüksek değerlerinin yarısıdır; yani 2 × 2 = 4'e böl."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "ratio-and-power",
+        "type": "true-false",
+        "prompt": {
+          "en": "Changing a mechanism's gearbox from 10:1 to 20:1 doubles the peak mechanical power available at its output.",
+          "tr": "Bir mekanizmanın redüktörünü 10:1'den 20:1'e değiştirmek, çıkışta kullanılabilen en yüksek mekanik gücü iki katına çıkarır."
+        },
+        "hint": {
+          "en": "What happens to torque and to speed at the output?",
+          "tr": "Çıkışta torka ve hıza ne olur?"
+        },
+        "explanation": {
+          "en": "False. The bigger reduction doubles the output torque but halves the output speed, so their product, the power, stays the same (and a little is lost to friction). Only a stronger motor, or more motors, adds power.",
+          "tr": "Yanlış. Daha büyük redüksiyon çıkış torkunu iki katına çıkarır ama çıkış hızını yarıya indirir; çarpımları olan güç aynı kalır (ve biraz sürtünmeye gider). Gücü yalnızca daha güçlü bir motor ya da daha fazla motor artırır."
+        },
+        "answer": false
+      }
+    }
+  ]
+}

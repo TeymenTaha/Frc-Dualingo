@@ -1,0 +1,89 @@
+{
+  "slug": "motors-and-gearboxes",
+  "title": {
+    "en": "Motors and Gearboxes",
+    "tr": "Motorlar ve Redüktörler"
+  },
+  "description": {
+    "en": "Read motor curves, choose a motor, design planetary gearboxes and keep motors from overheating.",
+    "tr": "Motor eğrilerini oku, motor seç, planet redüktör tasarla ve motorların aşırı ısınmasını önle."
+  },
+  "requires": [
+    "mechanical-fundamentals"
+  ],
+  "stages": [
+    {
+      "slug": "motor-basics",
+      "title": {
+        "en": "Motor Basics",
+        "tr": "Motor Temelleri"
+      },
+      "lessons": [
+        {
+          "slug": "motor-curves",
+          "title": {
+            "en": "Motor Curves",
+            "tr": "Motor Eğrileri"
+          },
+          "description": {
+            "en": "Stall torque, stall current and where a motor makes the most power.",
+            "tr": "Durma torku, durma akımı ve motorun en çok gücü nerede ürettiği."
+          }
+        },
+        {
+          "slug": "choosing-motors",
+          "title": {
+            "en": "Choosing Motors",
+            "tr": "Motor Seçimi"
+          },
+          "description": {
+            "en": "Compare common FRC brushless motors and pick the right one.",
+            "tr": "Yaygın FRC fırçasız motorlarını karşılaştır ve doğru olanı seç."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "gearbox-design",
+      "title": {
+        "en": "Gearbox Design",
+        "tr": "Redüktör Tasarımı"
+      },
+      "lessons": [
+        {
+          "slug": "planetary-gearboxes",
+          "title": {
+            "en": "Planetary Gearboxes",
+            "tr": "Planet Redüktörler"
+          },
+          "description": {
+            "en": "How a planetary stage works and how stages stack.",
+            "tr": "Bir planet kademesi nasıl çalışır ve kademeler nasıl üst üste eklenir."
+          }
+        },
+        {
+          "slug": "mechanism-loads",
+          "title": {
+            "en": "Mechanism Loads",
+            "tr": "Mekanizma Yükleri"
+          },
+          "description": {
+            "en": "Torque for an arm, and a ratio with a safety factor.",
+            "tr": "Bir kol için gereken tork ve güvenlik katsayılı oran seçimi."
+          }
+        },
+        {
+          "slug": "stalls-and-heat",
+          "title": {
+            "en": "Stalls and Heat",
+            "tr": "Durma ve Isınma"
+          },
+          "description": {
+            "en": "Stalled motors, current limits, brake mode and back-driving.",
+            "tr": "Duran motorlar, akım sınırları, fren modu ve geri sürülme."
+          }
+        }
+      ]
+    }
+  ]
+}

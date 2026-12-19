@@ -1,0 +1,418 @@
+{
+  "slug": "stalls-and-heat",
+  "sources": [
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/locked-rotor-testing",
+      "title": "Locked Rotor Testing – REV Robotics documentation",
+      "version": "NEO V1/V1.1 and NEO 550 with SPARK MAX",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/neo-v1.1",
+      "title": "NEO V1.1 – REV Robotics documentation",
+      "version": "NEO V1.1",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/neo-550",
+      "title": "NEO 550 – REV Robotics documentation",
+      "version": "NEO 550",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/operating-modes",
+      "title": "Idle Mode – Brake/Coast Mode – REV SPARK MAX documentation",
+      "version": "SPARK MAX",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/motion/maxplanetary-system",
+      "title": "MAXPlanetary System – REV ION Build System documentation",
+      "version": "MAXPlanetary (V2 input stage)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/hardware-reference/talonfx/improving-performance-with-current-limits.html",
+      "title": "Improving Performance with Current Limits – CTRE Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf",
+      "title": "2026 FRC Game Manual, section 8 (R501–R503 motors; R619 breakers)",
+      "version": "2026 season, manual version TU22",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://engineering.purdue.edu/ME588/LectureNotes/Unit8--DCMotors.pdf",
+      "title": "ME 588 Unit 8: DC Motors – J. Shelton, Purdue University lecture notes (general engineering reference)",
+      "version": "2015",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "A motor is **stalled** when it is powered but its shaft cannot turn: an arm pushing against a hard stop, a jammed intake, an elevator geared too fast for its load. A stalled motor draws its [[concept:stall-current|stall current]] (NEO V1.1: 105 A) and produces no motion, so all of the electrical power becomes heat in its windings.\n\nREV warns that this heat can permanently damage a motor in a fraction of a second if it is not managed. In REV's locked-rotor tests, a NEO 550 held still by a SPARK MAX current limit:\n\n- at 20 A survived the whole 220 s test,\n- at 40 A failed after about 27 s,\n- at 60 A failed after about 5.5 s,\n- at 80 A failed after about 2 s.\n\nREV adds that these times are not guaranteed, that you should design with a considerable margin, and that the motor's internal temperature sensor lags behind the real coil temperature.",
+        "tr": "Bir motor güç aldığı hâlde mili dönemiyorsa **durmuş (stall)** demektir: mekanik sona dayanan bir kol, sıkışmış bir intake, yüküne göre fazla hızlı dişlilenmiş bir asansör. Duran motor [[concept:stall-current|durma akımını]] çeker (NEO V1.1: 105 A) ve hiç hareket üretmez; bu yüzden elektrik gücünün tamamı sargılarında ısıya dönüşür.\n\nREV, bu ısının yönetilmezse motoru saniyenin bir kesrinde kalıcı olarak bozabileceği konusunda uyarır. REV'in kilitli rotor testlerinde, SPARK MAX akım sınırıyla durdurulan bir NEO 550:\n\n- 20 A'de 220 s'lik testin tamamına dayandı,\n- 40 A'de yaklaşık 27 s sonra bozuldu,\n- 60 A'de yaklaşık 5,5 s sonra bozuldu,\n- 80 A'de yaklaşık 2 s sonra bozuldu.\n\nREV ayrıca bu sürelerin garanti olmadığını, kayda değer bir payla tasarlamak gerektiğini ve motorun iç sıcaklık sensörünün gerçek sargı sıcaklığının gerisinde kaldığını belirtir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "stall-heat-power",
+        "type": "numeric",
+        "prompt": {
+          "en": "A NEO V1.1 is stalled at 12 V and draws its full stall current of 105 A (REV). How much power is turned into heat?",
+          "tr": "Bir NEO V1.1 12 V'ta durmuş ve 105 A'lik tam durma akımını çekiyor (REV). Ne kadar güç ısıya dönüşür?"
+        },
+        "hint": {
+          "en": "Electrical power = voltage × current. How much of it becomes motion?",
+          "tr": "Elektrik gücü = gerilim × akım. Bunun ne kadarı harekete dönüşür?"
+        },
+        "explanation": {
+          "en": "P = 12 V × 105 A = 1260 W. The shaft is not moving, so mechanical power τ · ω is zero and all 1260 W heats the motor. Compare the NEO's 406 W peak output power: a stall heats the motor far more than normal work does.",
+          "tr": "P = 12 V × 105 A = 1260 W. Mil dönmüyor; mekanik güç τ · ω sıfırdır ve 1260 W'ın hepsi motoru ısıtır. NEO'nun 406 W'lık en yüksek çıkış gücüyle karşılaştır: durma, motoru normal çalışmadan çok daha fazla ısıtır."
+        },
+        "answer": 1260,
+        "tolerance": 10,
+        "unit": {
+          "en": "W",
+          "tr": "W"
+        },
+        "commonMistakes": [
+          {
+            "value": 406,
+            "feedback": {
+              "en": "That is the NEO's peak mechanical output, reached at half free speed. At stall nothing moves, and the input power is V × I.",
+              "tr": "Bu, NEO'nun serbest hızın yarısında ulaşılan en yüksek mekanik çıkışıdır. Durmada hiçbir şey dönmez ve giriş gücü V × I'dır."
+            }
+          },
+          {
+            "value": 0,
+            "feedback": {
+              "en": "No motion means no mechanical power, but the electrical power still flows in and becomes heat.",
+              "tr": "Hareket yoksa mekanik güç yoktur ama elektrik gücü yine girer ve ısıya dönüşür."
+            }
+          },
+          {
+            "value": 8.75,
+            "feedback": {
+              "en": "You divided. Power is voltage multiplied by current.",
+              "tr": "Böldün. Güç, gerilim ile akımın çarpımıdır."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "geared-too-fast",
+        "type": "numeric",
+        "prompt": {
+          "en": "An arm needs 11.77 N·m to hold horizontal. A team drives it with a NEO V1.1 (2.6 N·m stall torque, REV) through only 4:1. What is the output stall torque, ignoring friction?",
+          "tr": "Bir kolu yatay tutmak için 11,77 N·m gerekiyor. Bir takım onu yalnızca 4:1 üzerinden bir NEO V1.1 (2,6 N·m durma torku, REV) ile sürüyor. Sürtünmeyi yok sayarak çıkıştaki durma torku nedir?"
+        },
+        "hint": {
+          "en": "Stall torque × ratio. Then compare it with the load.",
+          "tr": "Durma torku × oran. Sonra bunu yükle karşılaştır."
+        },
+        "explanation": {
+          "en": "2.6 × 4 = 10.4 N·m, less than the 11.77 N·m load. The motor cannot hold the arm horizontal even at stall: it sits stalled at about 105 A, the branch breaker heats up, and the motor overheats. A bigger reduction fixes the cause.",
+          "tr": "2,6 × 4 = 10,4 N·m; 11,77 N·m'lik yükten az. Motor kolu durma noktasında bile yatay tutamaz: yaklaşık 105 A ile durmuş hâlde kalır, dal sigortası ısınır ve motor aşırı ısınır. Daha büyük bir redüksiyon nedeni ortadan kaldırır."
+        },
+        "answer": 10.4,
+        "tolerance": 0.1,
+        "unit": {
+          "en": "N·m",
+          "tr": "N·m"
+        },
+        "commonMistakes": [
+          {
+            "value": 0.65,
+            "feedback": {
+              "en": "You divided by the ratio. A reduction multiplies torque.",
+              "tr": "Orana böldün. Redüksiyon torku çarpar."
+            }
+          },
+          {
+            "value": 2.6,
+            "feedback": {
+              "en": "That is the motor's own stall torque. The 4:1 reduction multiplies it at the output.",
+              "tr": "Bu, motorun kendi durma torkudur. 4:1 redüksiyon bunu çıkışta çarpar."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "neo550-stall-time",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "In REV's locked-rotor test, about how long did a stalled NEO 550 last with a 40 A current limit?",
+          "tr": "REV'in kilitli rotor testinde, 40 A akım sınırlı duran bir NEO 550 yaklaşık ne kadar dayandı?"
+        },
+        "explanation": {
+          "en": "About 27 s at 40 A. It survived the full 220 s at 20 A, and failed after about 5.5 s at 60 A and about 2 s at 80 A. Doubling the current cut the survival time far more than in half, because heating grows faster than the current (general: resistive heating is proportional to I²).",
+          "tr": "40 A'de yaklaşık 27 s. 20 A'de 220 s'nin tamamına dayandı; 60 A'de yaklaşık 5,5 s, 80 A'de yaklaşık 2 s sonra bozuldu. Akımı iki katına çıkarmak dayanma süresini yarıdan çok daha fazla kısalttı, çünkü ısınma akımdan hızlı artar (genel: dirençsel ısınma I² ile orantılıdır)."
+        },
+        "options": [
+          {
+            "id": "220",
+            "text": {
+              "en": "The whole 220 s test",
+              "tr": "220 s'lik testin tamamı"
+            },
+            "feedback": {
+              "en": "That was at 20 A.",
+              "tr": "Bu 20 A'deydi."
+            }
+          },
+          {
+            "id": "27",
+            "text": {
+              "en": "About 27 s",
+              "tr": "Yaklaşık 27 s"
+            }
+          },
+          {
+            "id": "5",
+            "text": {
+              "en": "About 5.5 s",
+              "tr": "Yaklaşık 5,5 s"
+            },
+            "feedback": {
+              "en": "That was at 60 A.",
+              "tr": "Bu 60 A'deydi."
+            }
+          },
+          {
+            "id": "2",
+            "text": {
+              "en": "About 2 s",
+              "tr": "Yaklaşık 2 s"
+            },
+            "feedback": {
+              "en": "That was at 80 A.",
+              "tr": "Bu 80 A'deydi."
+            }
+          }
+        ],
+        "correct": [
+          "27"
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Electrical protection cannot fix a stall, it can only limit the damage:\n\n- A [[concept:branch-circuit-breaker|branch circuit breaker]] protects the wire. Under the 2026 rules a motor controller gets at most a 40 A breaker (R619 allows nothing above 40 A). Stall currents of 100 A or more trip it, and the motor stops in the middle of a match. Many motors stalling together can pull the battery down into a [[concept:brownout|brownout]].\n- A [[concept:current-limit|current limit]] in the motor controller caps current, and therefore torque and heat. CTRE recommends a **stator** limit first (caps torque, protects against hard stops), then a **supply** limit if needed (protects the battery and breakers).\n\nThe mechanical fix is better: gear with margin, avoid holding against hard stops at full output, and do not let a mechanism hang on its motor all match.\n\n**[[concept:back-driving|Back-driving]] and idle modes.** When the output stops, gravity can turn the gearbox backwards. REV describes two idle modes: **brake** effectively shorts the motor wires and brings the motor to a quick stop; **coast** disconnects them and lets it spin down. Brake mode turns the spinning motor into a generator, so its braking grows with speed (general motor physics): it slows a falling arm but cannot hold it still. To lock a mechanism, use a locking part, such as REV's MAXPlanetary 1:1 Brake Cartridge, which REV says locks the output whenever the input is stationary.",
+        "tr": "Elektriksel koruma durmayı çözemez, yalnızca hasarı sınırlayabilir:\n\n- [[concept:branch-circuit-breaker|Dal devresi sigortası]] kabloyu korur. 2026 kurallarına göre bir motor sürücüye en fazla 40 A sigorta takılır (R619 40 A'in üstüne izin vermez). 100 A ve üzeri durma akımları onu attırır ve motor maçın ortasında durur. Birlikte duran çok sayıda motor aküyü [[concept:brownout|brownout]]'a kadar düşürebilir.\n- Motor sürücüdeki [[concept:current-limit|akım sınırı]] akımı, dolayısıyla torku ve ısıyı sınırlar. CTRE önce bir **stator** sınırı (torku sınırlar, mekanik sonlara karşı korur), gerekirse sonra bir **supply** sınırı (aküyü ve sigortaları korur) önerir.\n\nMekanik çözüm daha iyidir: paylı dişlile, mekanik sona tam çıkışla dayanmaktan kaçın ve bir mekanizmanın bütün maç boyunca motoruna asılı kalmasına izin verme.\n\n**[[concept:back-driving|Geri sürülme]] ve boşta modları.** Çıkış durduğunda yerçekimi redüktörü geriye döndürebilir. REV iki boşta modu tanımlar: **brake** motor kablolarını fiilen kısa devre eder ve motoru hızla durdurur; **coast** kabloları ayırır ve motorun kendi kendine yavaşlamasına izin verir. Brake modu dönen motoru jeneratöre çevirir, bu yüzden frenlemesi hızla artar (genel motor fiziği): düşen bir kolu yavaşlatır ama sabit tutamaz. Bir mekanizmayı kilitlemek için kilitlenen bir parça kullan; örneğin REV'in MAXPlanetary 1:1 Brake Cartridge'ı, REV'e göre giriş durduğunda çıkışı kilitler."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "protection-match",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each setting or part to what it does.",
+          "tr": "Her ayarı ya da parçayı yaptığı işle eşleştir."
+        },
+        "explanation": {
+          "en": "REV: brake mode shorts the motor wires for a quick stop, coast mode disconnects them. CTRE: stator limits cap motor torque, supply limits cap battery current. The branch breaker protects the wire and trips on sustained overcurrent.",
+          "tr": "REV: brake modu hızlı durmak için motor kablolarını kısa devre eder, coast modu onları ayırır. CTRE: stator sınırı motor torkunu, supply sınırı akü akımını sınırlar. Dal sigortası kabloyu korur ve uzun süren aşırı akımda atar."
+        },
+        "pairs": [
+          {
+            "id": "brake",
+            "left": {
+              "en": "Brake mode",
+              "tr": "Brake modu"
+            },
+            "right": {
+              "en": "Shorts the motor wires for a quick stop",
+              "tr": "Hızlı durmak için motor kablolarını kısa devre eder"
+            }
+          },
+          {
+            "id": "coast",
+            "left": {
+              "en": "Coast mode",
+              "tr": "Coast modu"
+            },
+            "right": {
+              "en": "Disconnects the motor wires so it spins down",
+              "tr": "Motor kablolarını ayırır, motor kendi kendine yavaşlar"
+            }
+          },
+          {
+            "id": "stator",
+            "left": {
+              "en": "Stator current limit",
+              "tr": "Stator akım sınırı"
+            },
+            "right": {
+              "en": "Caps motor torque, e.g. against a hard stop",
+              "tr": "Motor torkunu sınırlar; örneğin mekanik sona karşı"
+            }
+          },
+          {
+            "id": "supply",
+            "left": {
+              "en": "Supply current limit",
+              "tr": "Supply akım sınırı"
+            },
+            "right": {
+              "en": "Caps battery current to avoid brownouts",
+              "tr": "Brownout'u önlemek için akü akımını sınırlar"
+            }
+          },
+          {
+            "id": "breaker",
+            "left": {
+              "en": "Branch circuit breaker",
+              "tr": "Dal devresi sigortası"
+            },
+            "right": {
+              "en": "Protects the wire; at most 40 A for a motor controller (2026)",
+              "tr": "Kabloyu korur; motor sürücü için en fazla 40 A (2026)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "brake-holds",
+        "type": "true-false",
+        "prompt": {
+          "en": "Setting an arm motor to brake mode keeps the arm exactly where it is when the robot is disabled, however heavy it is.",
+          "tr": "Kol motorunu brake moduna almak, ne kadar ağır olursa olsun robot devre dışı kalınca kolu tam olduğu yerde tutar."
+        },
+        "hint": {
+          "en": "Brake mode resists motion. What happens when there is almost no motion?",
+          "tr": "Brake modu harekete direnir. Neredeyse hiç hareket yokken ne olur?"
+        },
+        "explanation": {
+          "en": "False. Brake mode shorts the motor wires (REV), so the motor resists being turned with a torque that grows with speed. A heavy arm still back-drives slowly down. To hold a position with power off you need a locking part, such as REV's MAXPlanetary Brake Cartridge, or a counterbalance.",
+          "tr": "Yanlış. Brake modu motor kablolarını kısa devre eder (REV); motor, döndürülmeye hızla artan bir torkla direnir. Ağır bir kol yine de yavaşça aşağı geri sürülür. Güç kesikken konum tutmak için REV'in MAXPlanetary Brake Cartridge'ı gibi kilitlenen bir parça ya da karşı denge gerekir."
+        },
+        "answer": false
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "smoking-motor",
+        "type": "scenario",
+        "prompt": {
+          "en": "After a match, your intake arm's motor smells hot. Between cycles the arm rests against its hard stop, and the code keeps commanding it toward the stop at full output.",
+          "tr": "Bir maçtan sonra intake kolunun motoru yanık kokuyor. Döngüler arasında kol mekanik sonuna dayanıyor ve kod onu tam çıkışla sona doğru sürmeye devam ediyor."
+        },
+        "explanation": {
+          "en": "A motor pushing into a hard stop is stalled: it draws high current and turns it all into heat (REV). The fix is to stop pushing (lower the output once the arm reaches the stop) and to cap current with a stator limit (CTRE) or smart current limit. A bigger breaker is illegal above 40 A (R619) and would only allow more heat; coast mode only matters at zero output.",
+          "tr": "Mekanik sona dayanan motor durmuş demektir: yüksek akım çeker ve hepsini ısıya çevirir (REV). Çözüm itmeyi bırakmak (kol sona ulaşınca çıkışı düşürmek) ve akımı bir stator sınırıyla (CTRE) ya da smart current limit ile sınırlamaktır. 40 A'den büyük sigorta kurallara aykırıdır (R619) ve yalnızca daha fazla ısıya izin verir; coast modu yalnızca çıkış sıfırken önemlidir."
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "What do you do first?",
+              "tr": "İlk ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "logs",
+                "text": {
+                  "en": "Check the logged motor current while the arm sits on the stop",
+                  "tr": "Kol sondayken loglanan motor akımına bakarım"
+                },
+                "next": "logs"
+              },
+              {
+                "id": "swap",
+                "text": {
+                  "en": "Swap in a new motor and keep going",
+                  "tr": "Yeni bir motor takıp devam ederim"
+                },
+                "next": "swap-end"
+              },
+              {
+                "id": "breaker",
+                "text": {
+                  "en": "Fit a 50 A breaker so it never trips",
+                  "tr": "Hiç atmasın diye 50 A sigorta takarım"
+                },
+                "next": "breaker-end"
+              }
+            ]
+          },
+          {
+            "id": "logs",
+            "text": {
+              "en": "The motor draws a high current for the whole time the arm sits on the stop. What do you change?",
+              "tr": "Kol sonda durduğu sürece motor yüksek akım çekiyor. Neyi değiştirirsin?"
+            },
+            "choices": [
+              {
+                "id": "fix",
+                "text": {
+                  "en": "Lower the output once the arm reaches the stop, and add a stator current limit",
+                  "tr": "Kol sona ulaşınca çıkışı düşürürüm ve bir stator akım sınırı eklerim"
+                },
+                "next": "success-end"
+              },
+              {
+                "id": "coast",
+                "text": {
+                  "en": "Switch the motor to coast mode",
+                  "tr": "Motoru coast moduna alırım"
+                },
+                "next": "coast-end"
+              }
+            ]
+          },
+          {
+            "id": "swap-end",
+            "outcome": "failure",
+            "text": {
+              "en": "The new motor runs hot in the next match too: the code still stalls it against the stop. A replacement does not remove the cause.",
+              "tr": "Yeni motor da bir sonraki maçta ısınır: kod onu hâlâ sona dayayarak durduruyor. Yedek parça nedeni ortadan kaldırmaz."
+            }
+          },
+          {
+            "id": "breaker-end",
+            "outcome": "failure",
+            "text": {
+              "en": "Inspection fails it: R619 allows breakers of 40 A or lower. And a breaker that never trips would only let more current, and more heat, into the stalled motor.",
+              "tr": "Teknik kontrolde reddedilir: R619 yalnızca 40 A veya daha düşük sigortalara izin verir. Ayrıca hiç atmayan bir sigorta duran motora yalnızca daha fazla akım ve ısı gönderir."
+            }
+          },
+          {
+            "id": "coast-end",
+            "outcome": "failure",
+            "text": {
+              "en": "Nothing changes. Idle mode only applies when the output is zero (REV), and the code is still commanding full output into the stop.",
+              "tr": "Hiçbir şey değişmez. Boşta modu yalnızca çıkış sıfırken geçerlidir (REV) ve kod hâlâ sona doğru tam çıkış veriyor."
+            }
+          },
+          {
+            "id": "success-end",
+            "outcome": "success",
+            "text": {
+              "en": "The arm still rests on its stop, but the motor no longer pushes at full current. It stays cool, and the limit protects it if something jams.",
+              "tr": "Kol hâlâ sonunda duruyor ama motor artık tam akımla itmiyor. Serin kalıyor ve bir şey sıkışırsa sınır onu koruyor."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

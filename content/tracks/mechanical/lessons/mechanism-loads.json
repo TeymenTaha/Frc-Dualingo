@@ -1,0 +1,390 @@
+{
+  "slug": "mechanism-loads",
+  "sources": [
+    {
+      "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-feedforward.html",
+      "title": "Introduction to DC Motor Feedforward – WPILib documentation",
+      "version": "WPILib 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/neo-v1.1",
+      "title": "NEO V1.1 – REV Robotics documentation",
+      "version": "NEO V1.1",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://engineering.purdue.edu/ME588/LectureNotes/Unit8--DCMotors.pdf",
+      "title": "ME 588 Unit 8: DC Motors – J. Shelton, Purdue University lecture notes (general engineering reference)",
+      "version": "2015",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/motion/maxplanetary-system/load-ratings",
+      "title": "MAXPlanetary Load Ratings – REV Robotics documentation",
+      "version": "MAXPlanetary cartridges",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://frcdesign.org/learning-course/stage1/1b/gears/",
+      "title": "Gear Basics – FRCDesign.org Learning Course (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://v6.docs.ctr-electronics.com/en/stable/docs/hardware-reference/talonfx/improving-performance-with-current-limits.html",
+      "title": "Improving Performance with Current Limits – CTRE Phoenix 6 documentation",
+      "version": "Phoenix 6 (2026)",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Before you choose a gear ratio for an arm or a lift, work out the [[concept:torque|torque]] its load needs. Gravity pulls the arm's mass down with a force F = m × g (g = 9.81 m/s²). That force acts at the arm's [[concept:center-of-gravity|center of mass]], so the torque at the pivot is:\n\nτ = m × g × r\n\nwhere r is the **horizontal** distance from the pivot to the center of mass. When the arm tilts by an angle θ from horizontal, that distance shrinks to r × cos θ. This is why WPILib's arm [[concept:feedforward|feedforward]] multiplies its gravity term by the cosine of the arm angle. The worst case, the one to design for, is the arm held **horizontal**.\n\nExample: a 4 kg arm with its center of mass 0.5 m from the pivot needs 4 × 9.81 × 0.5 ≈ 19.6 N·m to hold it horizontal.",
+        "tr": "Bir kol ya da asansör için dişli oranı seçmeden önce yükün ne kadar [[concept:torque|tork]] istediğini hesapla. Yerçekimi kolun kütlesini F = m × g kuvvetiyle aşağı çeker (g = 9,81 m/s²). Bu kuvvet kolun [[concept:center-of-gravity|kütle merkezine]] etki eder; bu yüzden pivottaki tork:\n\nτ = m × g × r\n\nBurada r, pivottan kütle merkezine olan **yatay** uzaklıktır. Kol yataydan θ açısı kadar kalktığında bu uzaklık r × cos θ'ya kısalır. WPILib'in kol [[concept:feedforward|feedforward]]'u yerçekimi terimini bu yüzden kol açısının kosinüsüyle çarpar. Tasarımda esas alınması gereken en kötü durum, kolun **yatay** tutulmasıdır.\n\nÖrnek: kütle merkezi pivottan 0,5 m uzakta olan 4 kg'lık bir kolu yatay tutmak için 4 × 9,81 × 0,5 ≈ 19,6 N·m gerekir."
+      },
+      "image": {
+        "file": "mechanism-loads-arm-lever.svg",
+        "alt": {
+          "en": "An arm pivots on a tower. When the arm is horizontal, its weight m · g hangs from the center of mass at distance r from the pivot, so the torque is τ = m · g · r. A grey copy of the arm raised by angle θ shows the horizontal distance shrinking to r · cos θ.",
+          "tr": "Bir kol bir kule üzerinde döner. Kol yatayken ağırlığı m · g, pivottan r uzaklıktaki kütle merkezinden aşağı asılıdır; bu yüzden tork τ = m · g · r olur. θ açısı kadar kaldırılmış gri bir kol kopyası, yatay uzaklığın r · cos θ'ya kısaldığını gösterir."
+        },
+        "caption": {
+          "en": "Holding torque is largest when the arm is horizontal.",
+          "tr": "Tutma torku kol yatayken en büyüktür."
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "arm-torque",
+        "type": "numeric",
+        "prompt": {
+          "en": "An arm has a mass of 3 kg, and its center of mass is 0.4 m from the pivot. How much torque does it take to hold it horizontal? (g = 9.81 m/s²)",
+          "tr": "Bir kolun kütlesi 3 kg ve kütle merkezi pivottan 0,4 m uzakta. Kolu yatay tutmak için ne kadar tork gerekir? (g = 9,81 m/s²)"
+        },
+        "hint": {
+          "en": "Turn the mass into a force first, then multiply by the lever arm.",
+          "tr": "Önce kütleyi kuvvete çevir, sonra moment koluyla çarp."
+        },
+        "explanation": {
+          "en": "F = 3 kg × 9.81 m/s² = 29.43 N. τ = 29.43 N × 0.4 m ≈ 11.77 N·m.",
+          "tr": "F = 3 kg × 9,81 m/s² = 29,43 N. τ = 29,43 N × 0,4 m ≈ 11,77 N·m."
+        },
+        "answer": 11.77,
+        "tolerance": 0.1,
+        "unit": {
+          "en": "N·m",
+          "tr": "N·m"
+        },
+        "commonMistakes": [
+          {
+            "value": 1.2,
+            "feedback": {
+              "en": "You multiplied the mass (kg) by the distance. Torque needs a force: multiply the mass by g = 9.81 m/s² first.",
+              "tr": "Kütleyi (kg) uzaklıkla çarptın. Tork bir kuvvet ister: önce kütleyi g = 9,81 m/s² ile çarp."
+            }
+          },
+          {
+            "value": 29.43,
+            "feedback": {
+              "en": "That is the weight in newtons. Multiply it by the 0.4 m lever arm to get torque.",
+              "tr": "Bu, newton cinsinden ağırlıktır. Torku bulmak için 0,4 m'lik moment koluyla çarp."
+            }
+          },
+          {
+            "value": 73.58,
+            "feedback": {
+              "en": "You divided by the distance. Torque is force × distance.",
+              "tr": "Uzaklığa böldün. Tork kuvvet × uzaklıktır."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "worst-angle",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "A motor holds an arm still at different angles. Where does it need the most torque?",
+          "tr": "Bir motor bir kolu farklı açılarda sabit tutuyor. En çok torku nerede ister?"
+        },
+        "explanation": {
+          "en": "The gravity torque is m × g × r × cos θ, measured from horizontal. cos θ is largest (1) at θ = 0°, with the arm horizontal. Straight up or straight down the weight passes through the pivot and the holding torque is zero.",
+          "tr": "Yerçekimi torku, açı yataydan ölçülerek m × g × r × cos θ'dır. cos θ en büyük değerine (1) θ = 0°'de, kol yatayken ulaşır. Kol tam yukarı ya da tam aşağı baktığında ağırlık pivottan geçer ve tutma torku sıfır olur."
+        },
+        "options": [
+          {
+            "id": "horizontal",
+            "text": {
+              "en": "With the arm horizontal",
+              "tr": "Kol yatayken"
+            }
+          },
+          {
+            "id": "up",
+            "text": {
+              "en": "With the arm pointing straight up",
+              "tr": "Kol tam yukarı bakarken"
+            },
+            "feedback": {
+              "en": "Straight up, the weight acts through the pivot, so the torque is zero (though the arm can tip either way).",
+              "tr": "Tam yukarıda ağırlık pivottan geçer, tork sıfırdır (ama kol iki yöne de devrilebilir)."
+            }
+          },
+          {
+            "id": "down",
+            "text": {
+              "en": "With the arm hanging straight down",
+              "tr": "Kol tam aşağı sarkarken"
+            },
+            "feedback": {
+              "en": "Hanging straight down, the arm needs no torque to stay still.",
+              "tr": "Tam aşağı sarkan kolu sabit tutmak için tork gerekmez."
+            }
+          },
+          {
+            "id": "forty-five",
+            "text": {
+              "en": "At 45° above horizontal",
+              "tr": "Yatayın 45° üstünde"
+            },
+            "feedback": {
+              "en": "At 45° the lever arm is r × cos 45° ≈ 0.71 r, less than horizontal.",
+              "tr": "45°'de moment kolu r × cos 45° ≈ 0,71 r'dir; yataydakinden azdır."
+            }
+          }
+        ],
+        "correct": [
+          "horizontal"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "longer-arm",
+        "type": "true-false",
+        "prompt": {
+          "en": "If you add a part to the end of an arm, moving its center of mass twice as far from the pivot while the mass stays the same, the holding torque doubles.",
+          "tr": "Kolun ucuna bir parça ekleyip kütleyi değiştirmeden kütle merkezini pivottan iki kat uzağa taşırsan, tutma torku iki katına çıkar."
+        },
+        "explanation": {
+          "en": "True. τ = m × g × r grows in proportion to r. This is why heavy parts such as motors are mounted as close to the pivot as possible.",
+          "tr": "Doğru. τ = m × g × r, r ile orantılı olarak büyür. Motor gibi ağır parçaların pivota olabildiğince yakın takılmasının nedeni budur."
+        },
+        "answer": true
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "Now pick the [[concept:gear-ratio|gear ratio]]. With no losses, the output can make the motor's [[concept:stall-torque|stall torque]] × ratio. But a mechanism that needs nearly all of that sits close to stall: it moves slowly, draws a huge current and overheats. Real mechanisms also lose torque to friction, a sagging battery and acceleration.\n\nSo design with a **[[concept:safety-factor|safety factor]]** (SF):\n\nratio ≥ SF × τload / τstall\n\nA common general rule of thumb is to keep continuous motor torque at no more than 1/3 to 1/2 of stall torque; a lower load runs cooler. Then round up to a ratio you can actually build, and check the gearbox can take the torque: REV rates each MAXPlanetary cartridge only up to a certain output torque.\n\nThe [[concept:current-limit|current limit]] in the motor controller also caps torque, because torque is roughly proportional to current. A NEO limited to 40 A can make only about 2.6 × 40 / 105 ≈ 0.99 N·m, much less than its 2.6 N·m stall torque.",
+        "tr": "Şimdi [[concept:gear-ratio|dişli oranını]] seç. Kayıp olmasaydı çıkış, motorun [[concept:stall-torque|durma torku]] × oran kadar tork üretebilirdi. Ama bunun neredeyse tamamına ihtiyaç duyan bir mekanizma durmaya yakın çalışır: yavaş hareket eder, çok büyük akım çeker ve aşırı ısınır. Gerçek mekanizmalar ayrıca sürtünmeye, gerilimi düşen aküye ve ivmelenmeye tork kaybeder.\n\nBu yüzden bir **[[concept:safety-factor|güvenlik katsayısıyla]]** (GK) tasarla:\n\noran ≥ GK × τyük / τdurma\n\nYaygın bir genel kural, sürekli motor torkunu durma torkunun en fazla 1/3 ile 1/2'si arasında tutmaktır; daha düşük yük daha serin çalışır. Sonra gerçekten kurabileceğin bir orana yukarı yuvarla ve redüktörün bu torka dayandığını kontrol et: REV her MAXPlanetary kartuşunu yalnızca belli bir çıkış torkuna kadar derecelendirir.\n\nMotor sürücüdeki [[concept:current-limit|akım sınırı]] da torku sınırlar, çünkü tork yaklaşık olarak akımla orantılıdır. 40 A ile sınırlanmış bir NEO yalnızca yaklaşık 2,6 × 40 / 105 ≈ 0,99 N·m üretebilir; bu, 2,6 N·m durma torkundan çok azdır."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "ratio-with-sf",
+        "type": "numeric",
+        "prompt": {
+          "en": "The arm from before needs 11.77 N·m. It is driven by a NEO V1.1 (2.6 N·m stall torque, REV). You want a safety factor of 4, so the load is at most a quarter of the output stall torque. What is the smallest reduction? (Enter X for X:1.)",
+          "tr": "Önceki kol 11,77 N·m istiyor. Bir NEO V1.1 (2,6 N·m durma torku, REV) ile sürülüyor. Yük çıkıştaki durma torkunun en fazla dörtte biri olsun diye 4 güvenlik katsayısı istiyorsun. En küçük redüksiyon nedir? (X:1 için X gir.)"
+        },
+        "hint": {
+          "en": "ratio ≥ SF × τload / τstall",
+          "tr": "oran ≥ GK × τyük / τdurma"
+        },
+        "explanation": {
+          "en": "4 × 11.77 / 2.6 = 47.08 / 2.6 ≈ 18.1:1. Round up to a ratio you can build, for example a 20:1 MAXPlanetary (5:1 × 4:1). FRCDesign notes arms often use 30:1 to 200:1; a bigger ratio than the minimum gives more control and less heat, at the cost of speed.",
+          "tr": "4 × 11,77 / 2,6 = 47,08 / 2,6 ≈ 18,1:1. Kurabileceğin bir orana yukarı yuvarla; örneğin 20:1 bir MAXPlanetary (5:1 × 4:1). FRCDesign kolların çoğu zaman 30:1 ile 200:1 arası kullandığını belirtir; en küçük orandan büyük bir oran hız pahasına daha iyi kontrol ve daha az ısı verir."
+        },
+        "answer": 18.1,
+        "tolerance": 0.2,
+        "unit": {
+          "en": ":1",
+          "tr": ":1"
+        },
+        "commonMistakes": [
+          {
+            "value": 4.53,
+            "feedback": {
+              "en": "That ratio would only just hold the arm at stall, with no margin. Multiply the load by the safety factor first.",
+              "tr": "Bu oran kolu ancak durma noktasında, hiç pay olmadan tutar. Önce yükü güvenlik katsayısıyla çarp."
+            }
+          },
+          {
+            "value": 1.13,
+            "feedback": {
+              "en": "You divided by the safety factor. The margin must make the ratio bigger, not smaller.",
+              "tr": "Güvenlik katsayısına böldün. Pay oranı küçültmemeli, büyütmelidir."
+            }
+          },
+          {
+            "value": 0.06,
+            "feedback": {
+              "en": "You divided the wrong way: the ratio is the torque you need divided by the torque the motor has.",
+              "tr": "Ters böldün: oran, gereken torkun motordaki torka bölümüdür."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "current-limited-torque",
+        "type": "numeric",
+        "prompt": {
+          "en": "That NEO V1.1 (2.6 N·m stall torque, 105 A stall current, REV) has a 40 A current limit and drives the arm through 25:1. Assume torque is proportional to current and ignore friction. About how much torque can the output make?",
+          "tr": "O NEO V1.1 (2,6 N·m durma torku, 105 A durma akımı, REV) 40 A akım sınırına sahip ve kolu 25:1 üzerinden sürüyor. Torkun akımla orantılı olduğunu varsay ve sürtünmeyi yok say. Çıkış yaklaşık ne kadar tork üretebilir?"
+        },
+        "hint": {
+          "en": "First find the motor torque at 40 A, then multiply by the ratio.",
+          "tr": "Önce 40 A'deki motor torkunu bul, sonra oranla çarp."
+        },
+        "explanation": {
+          "en": "Motor torque ≈ 2.6 × 40 / 105 ≈ 0.99 N·m. Output ≈ 0.99 × 25 ≈ 24.8 N·m. That is about twice the 11.77 N·m the arm needs, so it can hold and lift the arm. (Subtracting the 1.8 A free current gives about 24.1 N·m: the same conclusion.)",
+          "tr": "Motor torku ≈ 2,6 × 40 / 105 ≈ 0,99 N·m. Çıkış ≈ 0,99 × 25 ≈ 24,8 N·m. Bu, kolun istediği 11,77 N·m'nin yaklaşık iki katıdır; kol tutulabilir ve kaldırılabilir. (1,8 A boşta akımı çıkarırsan yaklaşık 24,1 N·m bulursun: sonuç aynı.)"
+        },
+        "answer": 24.76,
+        "tolerance": 0.8,
+        "unit": {
+          "en": "N·m",
+          "tr": "N·m"
+        },
+        "commonMistakes": [
+          {
+            "value": 65,
+            "feedback": {
+              "en": "That is the full stall torque × 25. The 40 A limit stops the motor from reaching its 105 A stall current, so it cannot make its full stall torque.",
+              "tr": "Bu, tam durma torku × 25. 40 A sınırı motorun 105 A durma akımına ulaşmasını engeller; bu yüzden tam durma torkunu üretemez."
+            }
+          },
+          {
+            "value": 0.99,
+            "feedback": {
+              "en": "That is the torque at the motor. Multiply by the 25:1 ratio for the output.",
+              "tr": "Bu, motordaki torktur. Çıkış için 25:1 oranıyla çarp."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "slow-arm",
+        "type": "scenario",
+        "prompt": {
+          "en": "Your arm (3 kg, center of mass 0.4 m, needs 11.77 N·m) uses a NEO V1.1 through 300:1. It holds well, but drivers say it is too slow. Logs show the motor near its free speed for most of the move.",
+          "tr": "Kolun (3 kg, kütle merkezi 0,4 m, 11,77 N·m istiyor) 300:1 üzerinden bir NEO V1.1 kullanıyor. İyi tutuyor ama sürücüler çok yavaş olduğunu söylüyor. Loglar, hareketin büyük kısmında motorun serbest hızına yakın döndüğünü gösteriyor."
+        },
+        "explanation": {
+          "en": "If the motor is near free speed, the ratio is what limits the arm's speed. At 300:1 the output stall torque is 2.6 × 300 = 780 N·m, about 66 times the load: far more margin than needed. 100:1 still gives 260 N·m (a safety factor of about 22) and three times the speed. Raising the current limit does not raise the free speed.",
+          "tr": "Motor serbest hıza yakınsa kolun hızını sınırlayan şey orandır. 300:1'de çıkıştaki durma torku 2,6 × 300 = 780 N·m, yükün yaklaşık 66 katıdır: gerekenden çok daha fazla pay. 100:1 hâlâ 260 N·m verir (yaklaşık 22 güvenlik katsayısı) ve üç kat hız sağlar. Akım sınırını artırmak serbest hızı artırmaz."
+        },
+        "start": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "text": {
+              "en": "What do you do first?",
+              "tr": "İlk ne yaparsın?"
+            },
+            "choices": [
+              {
+                "id": "check-margin",
+                "text": {
+                  "en": "Compare the output stall torque with the 11.77 N·m load",
+                  "tr": "Çıkıştaki durma torkunu 11,77 N·m'lik yükle karşılaştırırım"
+                },
+                "next": "margin"
+              },
+              {
+                "id": "raise-limit",
+                "text": {
+                  "en": "Raise the current limit so the motor has more torque",
+                  "tr": "Motorun daha çok torku olsun diye akım sınırını yükseltirim"
+                },
+                "next": "limit-end"
+              },
+              {
+                "id": "more-ratio",
+                "text": {
+                  "en": "Switch to 400:1 so the arm has more torque to accelerate",
+                  "tr": "Kolun hızlanmak için daha çok torku olsun diye 400:1'e geçerim"
+                },
+                "next": "ratio-end"
+              }
+            ]
+          },
+          {
+            "id": "margin",
+            "text": {
+              "en": "The output stall torque is 2.6 × 300 = 780 N·m, about 66 times the load. Which ratio do you try?",
+              "tr": "Çıkıştaki durma torku 2,6 × 300 = 780 N·m, yükün yaklaşık 66 katı. Hangi oranı denersin?"
+            },
+            "choices": [
+              {
+                "id": "r100",
+                "text": {
+                  "en": "100:1, which still gives 260 N·m (safety factor about 22)",
+                  "tr": "100:1; hâlâ 260 N·m verir (güvenlik katsayısı yaklaşık 22)"
+                },
+                "next": "success-end"
+              },
+              {
+                "id": "r5",
+                "text": {
+                  "en": "5:1, as fast as possible",
+                  "tr": "5:1; olabildiğince hızlı"
+                },
+                "next": "stall-end"
+              }
+            ]
+          },
+          {
+            "id": "limit-end",
+            "outcome": "failure",
+            "text": {
+              "en": "Nothing changes. The motor already runs near free speed, where it draws little current, so the limit was not holding it back. Only the ratio sets the top speed.",
+              "tr": "Hiçbir şey değişmez. Motor zaten az akım çektiği serbest hıza yakın dönüyor; yani sınır onu yavaşlatmıyordu. En yüksek hızı yalnızca oran belirler."
+            }
+          },
+          {
+            "id": "ratio-end",
+            "outcome": "failure",
+            "text": {
+              "en": "The arm gets even slower: a 400:1 output turns 4/3 slower at the same motor speed. It already had far more torque than it needed.",
+              "tr": "Kol daha da yavaşlar: aynı motor hızında 400:1 çıkış 4/3 kat daha yavaş döner. Zaten gerekenden çok daha fazla torku vardı."
+            }
+          },
+          {
+            "id": "stall-end",
+            "outcome": "failure",
+            "text": {
+              "en": "At 5:1 the output stall torque is only 13 N·m, barely above the 11.77 N·m load. The arm hardly lifts, the motor sits near stall at high current and overheats.",
+              "tr": "5:1'de çıkıştaki durma torku yalnızca 13 N·m; 11,77 N·m'lik yükün ancak biraz üstünde. Kol zor kalkar, motor yüksek akımla durmaya yakın çalışır ve aşırı ısınır."
+            }
+          },
+          {
+            "id": "success-end",
+            "outcome": "success",
+            "text": {
+              "en": "The arm moves about three times faster and still has a large safety factor, so it holds its position without running hot.",
+              "tr": "Kol yaklaşık üç kat hızlı hareket eder ve hâlâ büyük bir güvenlik payı vardır; konumunu ısınmadan tutar."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

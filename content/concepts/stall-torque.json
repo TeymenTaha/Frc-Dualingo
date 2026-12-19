@@ -1,0 +1,66 @@
+{
+  "slug": "stall-torque",
+  "track": "mechanical",
+  "title": {
+    "en": "Stall torque",
+    "tr": "Durma torku"
+  },
+  "summary": {
+    "en": "The torque a motor makes when its shaft is held still at full voltage: the largest torque on its curve.",
+    "tr": "Motor mili tam gerilimde durdurulduğunda motorun ürettiği tork; eğrisindeki en büyük tork."
+  },
+  "detail": {
+    "en": "Vendors publish stall torque at the nominal 12 V. On the motor curve it is where the torque line meets the torque axis (speed = 0). Torque then falls in a nearly straight line to zero at free speed.\n\nStall torque is a test value, not a torque you can hold. A stalled motor draws its stall current and turns all of that power into heat (REV, Locked Rotor Testing).\n\nPublished values (12 V): NEO V1.1 2.6 N·m, NEO Vortex 3.6 N·m, NEO 550 0.97 N·m (REV); Kraken X60 7.09 N·m trapezoidal / 9.37 N·m FOC (WCP).",
+    "tr": "Üreticiler durma torkunu nominal 12 V için yayınlar. Motor eğrisinde tork doğrusunun tork eksenini kestiği noktadır (hız = 0). Tork buradan serbest hızda sıfıra kadar neredeyse düz bir çizgiyle düşer.\n\nDurma torku bir test değeridir, sürekli tutabileceğin bir tork değildir. Duran motor durma akımını çeker ve bu gücün tamamını ısıya çevirir (REV, Locked Rotor Testing).\n\nYayınlanan değerler (12 V): NEO V1.1 2,6 N·m, NEO Vortex 3,6 N·m, NEO 550 0,97 N·m (REV); Kraken X60 trapezoidal 7,09 N·m / FOC 9,37 N·m (WCP)."
+  },
+  "usage": {
+    "en": "Multiply stall torque by the gear ratio to get the most torque a mechanism could ever see at its output (ignoring losses). Compare it with the load: if the load is close to the output stall torque, the motor will barely move and will overheat.",
+    "tr": "Bir mekanizmanın çıkışında görebileceği en büyük torku bulmak için durma torkunu dişli oranıyla çarp (kayıplar hariç). Bunu yükle karşılaştır: yük çıkıştaki durma torkuna yakınsa motor zor döner ve aşırı ısınır."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "A NEO (2.6 N·m) through a 20:1 gearbox: up to 2.6 × 20 = 52 N·m at the output, minus friction losses.",
+        "tr": "Bir NEO (2,6 N·m) 20:1 redüktörden geçince: çıkışta en fazla 2,6 × 20 = 52 N·m, eksi sürtünme kayıpları."
+      }
+    }
+  ],
+  "related": [
+    "torque",
+    "stall-current",
+    "motor-curve",
+    "free-speed"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/neo-v1.1",
+      "title": "NEO V1.1 – REV Robotics documentation",
+      "version": "NEO V1.1",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/vortex",
+      "title": "NEO Vortex – REV Robotics documentation",
+      "version": "NEO Vortex",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/neo-550",
+      "title": "NEO 550 – REV Robotics documentation",
+      "version": "NEO 550",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.wcproducts.com/welcome/frc-build-system/electronics-and-pneumatics/brushless-motors",
+      "title": "Brushless Motors (Kraken X60 and X44 performance) – WCP documentation",
+      "version": "Kraken X60 / X44, trapezoidal and FOC commutation",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://engineering.purdue.edu/ME588/LectureNotes/Unit8--DCMotors.pdf",
+      "title": "ME 588 Unit 8: DC Motors – J. Shelton, Purdue University lecture notes (general engineering reference)",
+      "version": "2015",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

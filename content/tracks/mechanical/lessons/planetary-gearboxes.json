@@ -1,0 +1,524 @@
+{
+  "slug": "planetary-gearboxes",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Epicyclic_gearing",
+      "title": "Epicyclic gearing – Wikipedia (general engineering reference)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/motion/maxplanetary-system",
+      "title": "MAXPlanetary System – REV ION Build System documentation",
+      "version": "MAXPlanetary (V2 input stage)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/motion/maxplanetary-system/load-ratings",
+      "title": "MAXPlanetary Load Ratings – REV Robotics documentation",
+      "version": "MAXPlanetary cartridges",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/rev-crossover-products/ultraplanetary/cartridge-details",
+      "title": "UltraPlanetary Cartridge Details – REV Robotics documentation",
+      "version": "UltraPlanetary REV-41-1601/1602/1603",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/rev-crossover-products/ultraplanetary/load-ratings",
+      "title": "UltraPlanetary Load Ratings – REV Robotics documentation",
+      "version": "UltraPlanetary",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/rev-crossover-products/ultraplanetary/up-gearbox",
+      "title": "UltraPlanetary Gearbox – REV Robotics documentation",
+      "version": "UltraPlanetary",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/neo-v1.1",
+      "title": "NEO V1.1 – REV Robotics documentation",
+      "version": "NEO V1.1",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://frcdesign.org/learning-course/stage1/1b/gears/",
+      "title": "Gear Basics – FRCDesign.org Learning Course (community reference)",
+      "version": "Accessed 2026",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "text",
+      "body": {
+        "en": "Arms, intakes and shooters often need a big [[concept:gear-ratio|reduction]] in a small space. A **[[concept:planetary-gearbox|planetary gearbox]]** bolts straight onto the motor face and keeps the output in line with the motor shaft. One stage has four parts (general engineering):\n\n- **Sun (S)**: the center gear, turned by the motor.\n- **Planets (P)**: usually three gears that mesh with both the sun and the ring.\n- **Ring (R)**: an outer gear with its teeth on the inside, held still by the gearbox housing.\n- **Carrier (C)**: the frame that holds the planets. As the planets roll around the ring, the carrier turns slowly: it is the output.\n\nWith the ring fixed, the sun as input and the carrier as output, one stage reduces by:\n\nratio = 1 + R / S\n\nwhere R and S are the ring and sun tooth counts. The load is shared by all the planets, which is why such a small stage can carry a lot of [[concept:torque|torque]].",
+        "tr": "Kollar, intake'ler ve atıcılar çoğu zaman küçük bir alanda büyük bir [[concept:gear-ratio|redüksiyona]] ihtiyaç duyar. Bir **[[concept:planetary-gearbox|planet redüktör]]** doğrudan motorun önüne cıvatalanır ve çıkışı motor miliyle aynı eksende tutar. Bir kademenin dört parçası vardır (genel mühendislik):\n\n- **Güneş (S)**: motorun döndürdüğü merkez dişli.\n- **Planetler (P)**: hem güneşle hem çemberle kavrayan, genellikle üç dişli.\n- **Çember (R)**: dişleri içte olan, redüktör gövdesinin sabit tuttuğu dış dişli.\n- **Taşıyıcı (C)**: planetleri tutan çerçeve. Planetler çemberin içinde yuvarlandıkça taşıyıcı yavaşça döner: çıkış odur.\n\nÇember sabit, giriş güneşten ve çıkış taşıyıcıdan alındığında bir kademe şu kadar redüksiyon yapar:\n\noran = 1 + R / S\n\nBurada R ve S çemberin ve güneşin diş sayılarıdır. Yük bütün planetlere paylaştırılır; bu yüzden bu kadar küçük bir kademe çok [[concept:torque|tork]] taşıyabilir."
+      },
+      "image": {
+        "file": "planetary-gearboxes-stage.svg",
+        "alt": {
+          "en": "Front view of one planetary stage. A 12-tooth sun gear S in the center is driven by the motor M. Three 18-tooth planet gears P mesh between the sun and a 48-tooth ring gear R, which is fixed to the housing. A green triangular carrier C joins the planet centers and is the output. The ratio is 1 + 48/12 = 5:1.",
+          "tr": "Tek bir planet kademesinin önden görünüşü. Merkezdeki 12 dişli güneş dişli S, M motoru tarafından döndürülür. 18 dişli üç planet dişli P, güneş ile gövdeye sabitlenmiş 48 dişli çember R arasında kavrar. Planet merkezlerini birleştiren yeşil üçgen taşıyıcı C çıkıştır. Oran 1 + 48/12 = 5:1'dir."
+        },
+        "caption": {
+          "en": "S sun (input), P planets, R ring (fixed), C carrier (output)",
+          "tr": "S güneş (giriş), P planetler, R çember (sabit), C taşıyıcı (çıkış)"
+        },
+        "credit": "Drawn for FRC Learn"
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "fixed-part",
+        "type": "hotspot",
+        "prompt": {
+          "en": "In a typical FRC planetary stage the motor turns the center gear and the output comes from the carrier. Tap the part that is held still by the housing.",
+          "tr": "Tipik bir FRC planet kademesinde motor merkez dişliyi döndürür ve çıkış taşıyıcıdan alınır. Gövde tarafından sabit tutulan parçaya dokun."
+        },
+        "hint": {
+          "en": "The fixed part has its teeth facing inward.",
+          "tr": "Sabit parçanın dişleri içe bakar."
+        },
+        "explanation": {
+          "en": "The ring gear is fixed. The planets roll around inside it, and that rolling makes the carrier turn slowly. If the ring could spin, the stage would not reduce speed.",
+          "tr": "Çember dişli sabittir. Planetler onun içinde yuvarlanır ve bu yuvarlanma taşıyıcıyı yavaşça döndürür. Çember dönebilseydi kademe hızı düşürmezdi."
+        },
+        "diagram": {
+          "width": 400,
+          "height": 400,
+          "description": {
+            "en": "One planetary stage seen from the front, with no labels: a large outer ring with teeth on the inside, a small gear in the center, three medium gears between them, and a triangular frame joining the centers of the three medium gears.",
+            "tr": "Önden görülen tek bir planet kademesi, etiketsiz: dişleri içte olan büyük bir dış çember, merkezde küçük bir dişli, aralarında üç orta boy dişli ve üç orta dişlinin merkezlerini birleştiren üçgen bir çerçeve."
+          },
+          "elements": [
+            {
+              "kind": "circle",
+              "cx": 200,
+              "cy": 200,
+              "r": 185,
+              "tone": "metal",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 200,
+              "cy": 200,
+              "r": 165,
+              "tone": "default",
+              "fill": "outline",
+              "dashed": true
+            },
+            {
+              "kind": "circle",
+              "cx": 200,
+              "cy": 97,
+              "r": 60,
+              "tone": "warning",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 289.2,
+              "cy": 251.5,
+              "r": 60,
+              "tone": "warning",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 110.8,
+              "cy": 251.5,
+              "r": 60,
+              "tone": "warning",
+              "fill": "soft"
+            },
+            {
+              "kind": "circle",
+              "cx": 200,
+              "cy": 200,
+              "r": 40,
+              "tone": "accent",
+              "fill": "soft"
+            },
+            {
+              "kind": "path",
+              "d": "M200 97 L289.2 251.5 L110.8 251.5 Z",
+              "tone": "success",
+              "fill": "outline"
+            },
+            {
+              "kind": "circle",
+              "cx": 200,
+              "cy": 97,
+              "r": 6,
+              "tone": "success",
+              "fill": "solid"
+            },
+            {
+              "kind": "circle",
+              "cx": 289.2,
+              "cy": 251.5,
+              "r": 6,
+              "tone": "success",
+              "fill": "solid"
+            },
+            {
+              "kind": "circle",
+              "cx": 110.8,
+              "cy": 251.5,
+              "r": 6,
+              "tone": "success",
+              "fill": "solid"
+            }
+          ]
+        },
+        "regions": [
+          {
+            "id": "ring",
+            "area": {
+              "kind": "rect",
+              "x": 352,
+              "y": 160,
+              "width": 38,
+              "height": 80
+            }
+          },
+          {
+            "id": "sun",
+            "area": {
+              "kind": "circle",
+              "cx": 200,
+              "cy": 200,
+              "r": 30
+            },
+            "feedback": {
+              "en": "The center gear is the input: the motor turns it.",
+              "tr": "Merkez dişli giriştir: motor onu döndürür."
+            }
+          },
+          {
+            "id": "planet",
+            "area": {
+              "kind": "circle",
+              "cx": 200,
+              "cy": 75,
+              "r": 28
+            },
+            "feedback": {
+              "en": "The planets spin on their own pins and orbit the center; they are not fixed.",
+              "tr": "Planetler kendi pimleri üzerinde döner ve merkezin etrafında dolaşır; sabit değildir."
+            }
+          },
+          {
+            "id": "carrier",
+            "area": {
+              "kind": "rect",
+              "x": 175,
+              "y": 238,
+              "width": 50,
+              "height": 30
+            },
+            "feedback": {
+              "en": "The carrier is the output: it turns slowly as the planets roll around.",
+              "tr": "Taşıyıcı çıkıştır: planetler yuvarlandıkça yavaşça döner."
+            }
+          }
+        ],
+        "correct": [
+          "ring"
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "part-roles",
+        "type": "matching",
+        "prompt": {
+          "en": "Match each part of a planetary stage to its job.",
+          "tr": "Bir planet kademesinin her parçasını göreviyle eşleştir."
+        },
+        "explanation": {
+          "en": "Motor → sun → planets → carrier (output), with the ring held still. The carrier of one stage drives the sun of the next stage when stages are stacked.",
+          "tr": "Motor → güneş → planetler → taşıyıcı (çıkış); çember sabit tutulur. Kademeler üst üste eklendiğinde bir kademenin taşıyıcısı sonraki kademenin güneşini döndürür."
+        },
+        "pairs": [
+          {
+            "id": "sun",
+            "left": {
+              "en": "Sun",
+              "tr": "Güneş"
+            },
+            "right": {
+              "en": "Center gear, turned by the motor",
+              "tr": "Motorun döndürdüğü merkez dişli"
+            }
+          },
+          {
+            "id": "planets",
+            "left": {
+              "en": "Planets",
+              "tr": "Planetler"
+            },
+            "right": {
+              "en": "Mesh with both the sun and the ring",
+              "tr": "Hem güneşle hem çemberle kavrar"
+            }
+          },
+          {
+            "id": "ring",
+            "left": {
+              "en": "Ring",
+              "tr": "Çember"
+            },
+            "right": {
+              "en": "Teeth on the inside, held still",
+              "tr": "Dişleri içte, sabit tutulur"
+            }
+          },
+          {
+            "id": "carrier",
+            "left": {
+              "en": "Carrier",
+              "tr": "Taşıyıcı"
+            },
+            "right": {
+              "en": "Holds the planets and is the output",
+              "tr": "Planetleri taşır ve çıkıştır"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "stage-ratio",
+        "type": "numeric",
+        "prompt": {
+          "en": "A planetary stage has a 12-tooth sun and a 48-tooth ring. The ring is fixed, the sun is the input and the carrier is the output. What is the reduction? (Enter X for X:1.)",
+          "tr": "Bir planet kademesinde 12 dişli güneş ve 48 dişli çember var. Çember sabit, güneş giriş, taşıyıcı çıkış. Redüksiyon nedir? (X:1 için X gir.)"
+        },
+        "hint": {
+          "en": "ratio = 1 + R / S",
+          "tr": "oran = 1 + R / S"
+        },
+        "explanation": {
+          "en": "1 + 48 / 12 = 1 + 4 = 5:1. The \"+1\" is there because the carrier itself turns in the same direction as the sun while the planets roll. The planets here have (48 − 12) / 2 = 18 teeth; their size does not change the ratio.",
+          "tr": "1 + 48 / 12 = 1 + 4 = 5:1. \"+1\", planetler yuvarlanırken taşıyıcının da güneşle aynı yönde dönmesinden gelir. Buradaki planetlerin (48 − 12) / 2 = 18 dişi vardır; boyutları oranı değiştirmez."
+        },
+        "answer": 5,
+        "tolerance": 0.01,
+        "unit": {
+          "en": ":1",
+          "tr": ":1"
+        },
+        "commonMistakes": [
+          {
+            "value": 4,
+            "feedback": {
+              "en": "R / S alone is the ratio for two ordinary gears. In a planetary stage with the carrier as output, add 1.",
+              "tr": "Yalnızca R / S iki sıradan dişlinin oranıdır. Çıkışı taşıyıcı olan bir planet kademesinde 1 ekle."
+            }
+          },
+          {
+            "value": 0.2,
+            "feedback": {
+              "en": "You inverted the ratio. A planetary stage with the sun as input is a reduction, so the number is greater than 1.",
+              "tr": "Oranı ters çevirdin. Girişi güneş olan bir planet kademesi redüksiyondur; sayı 1'den büyüktür."
+            }
+          },
+          {
+            "value": 0.25,
+            "feedback": {
+              "en": "That is S / R. The reduction is 1 + R / S.",
+              "tr": "Bu S / R. Redüksiyon 1 + R / S'dir."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "text",
+      "body": {
+        "en": "**Stacking stages.** The carrier of one stage drives the sun of the next, so stage ratios **multiply**, just like a compound gear train. FRC systems sell each stage as a cartridge:\n\n- **REV MAXPlanetary**: cartridges of 2:1, 3:1, 4:1, 5:1 and 9:1. A 5:1 + 4:1 + 3:1 stack is 5 × 4 × 3 = 60:1.\n- **REV UltraPlanetary** (for the HD Hex motor and, with an adapter, the NEO 550): cartridges sold as 3:1, 4:1 and 5:1, but the **actual** ratios are 84:29 (2.89:1), 76:21 (3.61:1) and 68:13 (5.23:1). Use the actual ratios when you convert encoder rotations into mechanism position.\n\n**Order and strength.** Torque grows at every stage, so the stage nearest the output carries the most. REV says to put the highest UltraPlanetary reduction closest to the motor, and to put the weaker MAXPlanetary 2:1 cartridge closest to the motor. REV's MAXPlanetary static ratings range from about 180 N·m (9:1, fails) to 290 N·m (3:1, tested without failure); every UltraPlanetary cartridge fails at 40 N·m. Shock loads and side loads on the output shaft fail parts below these ratings. One more surprise: REV notes the MAXPlanetary 2:1 cartridge **reverses** the output direction.",
+        "tr": "**Kademeleri üst üste eklemek.** Bir kademenin taşıyıcısı sonrakinin güneşini döndürür; bu yüzden kademe oranları, bileşik dişli dizisindeki gibi **çarpılır**. FRC sistemleri her kademeyi bir kartuş olarak satar:\n\n- **REV MAXPlanetary**: 2:1, 3:1, 4:1, 5:1 ve 9:1 kartuşlar. 5:1 + 4:1 + 3:1 dizisi 5 × 4 × 3 = 60:1 eder.\n- **REV UltraPlanetary** (HD Hex motor için, adaptörle NEO 550 için de): kartuşlar 3:1, 4:1 ve 5:1 diye satılır ama **gerçek** oranlar 84:29 (2,89:1), 76:21 (3,61:1) ve 68:13 (5,23:1)'tür. Enkoder turlarını mekanizma konumuna çevirirken gerçek oranları kullan.\n\n**Sıra ve dayanım.** Tork her kademede artar; bu yüzden çıkışa en yakın kademe en çok yükü taşır. REV, en yüksek UltraPlanetary redüksiyonunun motora en yakın olmasını ve daha zayıf olan MAXPlanetary 2:1 kartuşunun motora en yakın konmasını söyler. REV'in MAXPlanetary statik değerleri yaklaşık 180 N·m'den (9:1, kırılır) 290 N·m'ye (3:1, kırılmadan test edildi) kadardır; UltraPlanetary kartuşlarının hepsi 40 N·m'de kırılır. Darbe yükleri ve çıkış miline gelen yan yükler parçaları bu değerlerin altında da kırar. Bir sürpriz daha: REV, MAXPlanetary 2:1 kartuşunun çıkış yönünü **tersine çevirdiğini** belirtir."
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "torque-path",
+        "type": "sequence",
+        "prompt": {
+          "en": "Put the path that torque takes through a two-stage planetary gearbox in order, from the motor to the output shaft.",
+          "tr": "Torkun iki kademeli bir planet redüktörde motordan çıkış miline kadar izlediği yolu sıraya koy."
+        },
+        "hint": {
+          "en": "Each stage goes sun → planets → carrier.",
+          "tr": "Her kademe güneş → planetler → taşıyıcı şeklinde ilerler."
+        },
+        "explanation": {
+          "en": "The motor turns the first sun; its planets roll inside the fixed ring and turn the first carrier. That carrier is joined to the second sun, which drives the second set of planets and the second carrier, the output. Both stage ratios multiply.",
+          "tr": "Motor ilk güneşi döndürür; onun planetleri sabit çemberin içinde yuvarlanır ve ilk taşıyıcıyı döndürür. Bu taşıyıcı ikinci güneşe bağlıdır; ikinci güneş ikinci planet takımını ve çıkış olan ikinci taşıyıcıyı döndürür. İki kademenin oranı çarpılır."
+        },
+        "items": [
+          {
+            "en": "Motor shaft turns the first sun gear",
+            "tr": "Motor mili ilk güneş dişliyi döndürür"
+          },
+          {
+            "en": "First-stage planets roll inside the fixed ring",
+            "tr": "İlk kademe planetleri sabit çemberin içinde yuvarlanır"
+          },
+          {
+            "en": "First carrier turns the second sun gear",
+            "tr": "İlk taşıyıcı ikinci güneş dişliyi döndürür"
+          },
+          {
+            "en": "Second-stage planets roll inside the fixed ring",
+            "tr": "İkinci kademe planetleri sabit çemberin içinde yuvarlanır"
+          },
+          {
+            "en": "Second carrier turns the output shaft",
+            "tr": "İkinci taşıyıcı çıkış milini döndürür"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "maxplanetary-speed",
+        "type": "numeric",
+        "prompt": {
+          "en": "A NEO V1.1 (5676 rpm free speed, REV) drives a MAXPlanetary built from 5:1, 4:1 and 3:1 cartridges. What is the output free speed?",
+          "tr": "Bir NEO V1.1 (5676 dev/dk serbest hız, REV), 5:1, 4:1 ve 3:1 kartuşlardan kurulmuş bir MAXPlanetary'yi sürüyor. Çıkışın serbest hızı nedir?"
+        },
+        "hint": {
+          "en": "Find the total ratio first. Do stage ratios add or multiply?",
+          "tr": "Önce toplam oranı bul. Kademe oranları toplanır mı, çarpılır mı?"
+        },
+        "explanation": {
+          "en": "Total ratio = 5 × 4 × 3 = 60:1. Output free speed = 5676 / 60 ≈ 94.6 rpm. The output stall torque grows by the same factor: 2.6 × 60 = 156 N·m before losses, which is within REV's cartridge ratings but leaves little room for shock loads.",
+          "tr": "Toplam oran = 5 × 4 × 3 = 60:1. Çıkış serbest hızı = 5676 / 60 ≈ 94,6 dev/dk. Çıkıştaki durma torku da aynı katsayıyla büyür: kayıplardan önce 2,6 × 60 = 156 N·m; bu REV'in kartuş değerlerinin içinde ama darbe yüklerine az pay bırakır."
+        },
+        "answer": 94.6,
+        "tolerance": 0.5,
+        "unit": {
+          "en": "rpm",
+          "tr": "dev/dk"
+        },
+        "commonMistakes": [
+          {
+            "value": 473,
+            "feedback": {
+              "en": "You added the stage ratios (5 + 4 + 3 = 12). Stacked stages multiply.",
+              "tr": "Kademe oranlarını topladın (5 + 4 + 3 = 12). Üst üste eklenen kademeler çarpılır."
+            }
+          },
+          {
+            "value": 1135.2,
+            "feedback": {
+              "en": "You used only the 5:1 stage. Every stage in the stack divides the speed again.",
+              "tr": "Yalnızca 5:1 kademesini kullandın. Dizideki her kademe hızı yeniden böler."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "ultraplanetary-actual",
+        "type": "numeric",
+        "prompt": {
+          "en": "A team stacks an UltraPlanetary \"5:1\" and \"4:1\" cartridge and calls it 20:1. Using REV's actual ratios (68:13 and 76:21), what is the real total reduction? (Enter X for X:1.)",
+          "tr": "Bir takım UltraPlanetary \"5:1\" ve \"4:1\" kartuşlarını üst üste ekleyip buna 20:1 diyor. REV'in gerçek oranlarını (68:13 ve 76:21) kullanarak gerçek toplam redüksiyon nedir? (X:1 için X gir.)"
+        },
+        "hint": {
+          "en": "Multiply 68/13 by 76/21.",
+          "tr": "68/13 ile 76/21'i çarp."
+        },
+        "explanation": {
+          "en": "(68 / 13) × (76 / 21) ≈ 5.231 × 3.619 ≈ 18.93:1, about 5 % less than 20:1. If the code assumes 20:1, every position the encoder reports will be off by that much.",
+          "tr": "(68 / 13) × (76 / 21) ≈ 5,231 × 3,619 ≈ 18,93:1; 20:1'den yaklaşık %5 az. Kod 20:1 varsayarsa enkoderin bildirdiği her konum bu kadar hatalı olur."
+        },
+        "answer": 18.93,
+        "tolerance": 0.05,
+        "unit": {
+          "en": ":1",
+          "tr": ":1"
+        },
+        "commonMistakes": [
+          {
+            "value": 20,
+            "feedback": {
+              "en": "That is the nominal (marketing) ratio. The actual UltraPlanetary cartridge ratios are 5.23:1 and 3.61:1.",
+              "tr": "Bu nominal (satış) oranıdır. UltraPlanetary kartuşlarının gerçek oranları 5,23:1 ve 3,61:1'dir."
+            }
+          },
+          {
+            "value": 8.85,
+            "feedback": {
+              "en": "You added the ratios. Stacked stages multiply.",
+              "tr": "Oranları topladın. Üst üste eklenen kademeler çarpılır."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "exercise",
+      "exercise": {
+        "key": "stack-order",
+        "type": "multiple-choice",
+        "prompt": {
+          "en": "You build an UltraPlanetary from a 5:1 and a 3:1 cartridge. Following REV's guidance, how do you stack them?",
+          "tr": "Bir 5:1 ve bir 3:1 kartuştan UltraPlanetary kuruyorsun. REV'in önerisine göre onları nasıl dizersin?"
+        },
+        "explanation": {
+          "en": "REV: \"make sure the highest gear reduction is closest to the motor.\" The total ratio is the same either way, but REV's two-stage chart leaves out every configuration with a lower reduction closer to the motor.",
+          "tr": "REV: \"en yüksek dişli redüksiyonunun motora en yakın olduğundan emin olun.\" Toplam oran iki durumda da aynıdır, ama REV'in iki kademeli tablosu, motora daha yakın daha düşük redüksiyonlu bütün dizilimleri dışarıda bırakır."
+        },
+        "options": [
+          {
+            "id": "high-first",
+            "text": {
+              "en": "5:1 next to the motor, then 3:1",
+              "tr": "Motorun yanına 5:1, sonra 3:1"
+            }
+          },
+          {
+            "id": "low-first",
+            "text": {
+              "en": "3:1 next to the motor, then 5:1",
+              "tr": "Motorun yanına 3:1, sonra 5:1"
+            },
+            "feedback": {
+              "en": "REV says the highest reduction goes closest to the motor.",
+              "tr": "REV en yüksek redüksiyonun motora en yakın olmasını söyler."
+            }
+          },
+          {
+            "id": "any",
+            "text": {
+              "en": "Either order; only the total ratio matters",
+              "tr": "Fark etmez; yalnızca toplam oran önemli"
+            },
+            "feedback": {
+              "en": "The total ratio is the same, but REV gives a stacking order for the gearbox's strength.",
+              "tr": "Toplam oran aynıdır, ama REV redüktörün dayanımı için bir dizilim sırası verir."
+            }
+          }
+        ],
+        "correct": [
+          "high-first"
+        ]
+      }
+    }
+  ]
+}

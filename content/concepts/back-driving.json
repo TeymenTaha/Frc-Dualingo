@@ -1,0 +1,54 @@
+{
+  "slug": "back-driving",
+  "track": "mechanical",
+  "title": {
+    "en": "Back-driving",
+    "tr": "Geri sürülme"
+  },
+  "summary": {
+    "en": "When the load turns the gearbox output and spins the motor backwards, for example an arm falling when power is cut.",
+    "tr": "Yükün redüktör çıkışını döndürüp motoru geriye çevirmesi; örneğin güç kesilince kolun düşmesi."
+  },
+  "detail": {
+    "en": "Most spur and planetary gearboxes can be back-driven: gravity or a spring can turn them from the output side. Higher ratios need more torque at the output to back-drive because of friction, but that is not a lock.\n\nMotor controllers have two idle modes (REV SPARK MAX): **brake** effectively shorts the motor wires and brings the motor to a quick stop; **coast** disconnects them and lets it spin down. In brake mode the spinning motor acts as a generator, so the braking torque grows with speed (general motor physics). It slows a falling arm but cannot hold it at zero speed, so a heavy arm still creeps down.\n\nTo stop back-driving completely, use a mechanism that locks: for example REV's MAXPlanetary 1:1 Brake Cartridge, which REV says prevents back-driving in either direction by locking the output whenever the input is stationary.",
+    "tr": "Çoğu düz dişli ve planet redüktör geri sürülebilir: yerçekimi ya da bir yay onları çıkış tarafından döndürebilir. Yüksek oranlarda sürtünme yüzünden geri sürmek için çıkışta daha fazla tork gerekir, ama bu bir kilit değildir.\n\nMotor sürücülerin iki boşta modu vardır (REV SPARK MAX): **brake** motor kablolarını fiilen kısa devre eder ve motoru hızla durdurur; **coast** kabloları ayırır ve motorun kendi kendine yavaşlamasına izin verir. Brake modunda dönen motor jeneratör gibi davranır, bu yüzden frenleme torku hızla artar (genel motor fiziği). Düşen bir kolu yavaşlatır ama sıfır hızda tutamaz; ağır bir kol yine yavaşça aşağı kayar.\n\nGeri sürülmeyi tamamen durdurmak için kilitlenen bir mekanizma kullan: örneğin REV'in MAXPlanetary 1:1 Brake Cartridge'ı; REV'e göre giriş durduğunda çıkışı kilitleyerek iki yönde de geri sürülmeyi engeller."
+  },
+  "usage": {
+    "en": "Decide early whether a mechanism must hold its position with the robot disabled (a climber at the end of a match, an arm resting on its load). If it must, plan a locking element or a counterbalance instead of relying on brake mode.",
+    "tr": "Bir mekanizmanın robot devre dışıyken konumunu tutması gerekip gerekmediğine erkenden karar ver (maç sonunda bir tırmanıcı, yükünün üstünde duran bir kol). Gerekiyorsa brake moduna güvenmek yerine kilitlenen bir eleman ya da karşı denge planla."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "An arm in brake mode drops slowly when the robot is disabled; in coast mode it falls quickly. Neither holds it still.",
+        "tr": "Robot devre dışı kalınca brake modundaki bir kol yavaşça, coast modundaki ise hızla düşer. İkisi de onu sabit tutmaz."
+      }
+    }
+  ],
+  "related": [
+    "torque",
+    "planetary-gearbox",
+    "current-limit",
+    "stall-torque"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.revrobotics.com/brushless/spark-max/operating-modes",
+      "title": "Idle Mode – Brake/Coast Mode – REV SPARK MAX documentation",
+      "version": "SPARK MAX",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/ion-build/motion/maxplanetary-system",
+      "title": "MAXPlanetary System – REV ION Build System documentation",
+      "version": "MAXPlanetary (V2 input stage)",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://engineering.purdue.edu/ME588/LectureNotes/Unit8--DCMotors.pdf",
+      "title": "ME 588 Unit 8: DC Motors – J. Shelton, Purdue University lecture notes (general engineering reference)",
+      "version": "2015",
+      "accessed": "2026-12-19"
+    }
+  ]
+}

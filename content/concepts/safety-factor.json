@@ -1,0 +1,54 @@
+{
+  "slug": "safety-factor",
+  "track": "mechanical",
+  "title": {
+    "en": "Safety factor",
+    "tr": "Güvenlik katsayısı"
+  },
+  "summary": {
+    "en": "How many times more a part or motor can handle than the load you expect; it covers what your calculation missed.",
+    "tr": "Bir parçanın ya da motorun beklediğin yükün kaç katını kaldırabildiği; hesabının gözden kaçırdıklarını karşılar."
+  },
+  "detail": {
+    "en": "Safety factor = capacity ÷ expected load (general engineering). A safety factor of 2 means the design can take twice the calculated load.\n\nReal mechanisms see things a simple calculation ignores: friction, gearbox losses, a sagging battery, acceleration, impacts and a motor that weakens as it heats. A margin absorbs them.\n\nFor motors, a common general rule of thumb is to keep continuous torque at no more than 1/3 to 1/2 of stall torque, and lower is cooler (Purdue ME 588 notes). Vendors also apply margins: REV's UltraPlanetary ratings include a 1.2 factor for manufacturing tolerances.",
+    "tr": "Güvenlik katsayısı = kapasite ÷ beklenen yük (genel mühendislik). Güvenlik katsayısı 2, tasarımın hesaplanan yükün iki katını taşıyabileceği anlamına gelir.\n\nGerçek mekanizmalar basit bir hesabın yok saydığı şeylerle karşılaşır: sürtünme, redüktör kayıpları, gerilimi düşen akü, ivmelenme, darbeler ve ısındıkça zayıflayan motor. Pay bunları karşılar.\n\nMotorlar için yaygın bir genel kural, sürekli torku durma torkunun en fazla 1/3 ile 1/2'si arasında tutmaktır; daha düşük olan daha serin çalışır (Purdue ME 588 notları). Üreticiler de pay kullanır: REV'in UltraPlanetary değerleri üretim toleransları için 1,2 katsayısı içerir."
+  },
+  "usage": {
+    "en": "When you pick a gear ratio for an arm or lift, multiply the load torque by your safety factor before dividing by the motor's stall torque. Then check that the chosen gearbox is rated for that torque too.",
+    "tr": "Bir kol ya da asansör için dişli oranı seçerken, motorun durma torkuna bölmeden önce yük torkunu güvenlik katsayısıyla çarp. Sonra seçtiğin redüktörün de bu torka dayanıklı olduğunu kontrol et."
+  },
+  "examples": [
+    {
+      "text": {
+        "en": "An arm needs 12 N·m. With a safety factor of 4 and a NEO (2.6 N·m stall): ratio ≥ 4 × 12 / 2.6 ≈ 18.5:1, so a 20:1 gearbox fits.",
+        "tr": "Bir kol 12 N·m istiyor. Güvenlik katsayısı 4 ve bir NEO ile (2,6 N·m durma): oran ≥ 4 × 12 / 2,6 ≈ 18,5:1; yani 20:1 bir redüktör uygun olur."
+      }
+    }
+  ],
+  "related": [
+    "torque",
+    "stall-torque",
+    "gear-ratio",
+    "planetary-gearbox"
+  ],
+  "sources": [
+    {
+      "url": "https://engineering.purdue.edu/ME588/LectureNotes/Unit8--DCMotors.pdf",
+      "title": "ME 588 Unit 8: DC Motors – J. Shelton, Purdue University lecture notes (general engineering reference)",
+      "version": "2015",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/rev-crossover-products/ultraplanetary/load-ratings",
+      "title": "UltraPlanetary Load Ratings – REV Robotics documentation",
+      "version": "UltraPlanetary",
+      "accessed": "2026-12-19"
+    },
+    {
+      "url": "https://docs.revrobotics.com/brushless/neo/neo-v1.1",
+      "title": "NEO V1.1 – REV Robotics documentation",
+      "version": "NEO V1.1",
+      "accessed": "2026-12-19"
+    }
+  ]
+}
