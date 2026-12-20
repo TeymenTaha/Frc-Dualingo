@@ -48,6 +48,14 @@ describe('computePathProgress', () => {
     expect(statuses(progress)).toEqual({ a: 'completed', new: 'available', b: 'completed', c: 'locked' });
   });
 
+  it('opens every lesson with unlockAll and still counts completions', () => {
+    const progress = computePathProgress(path, new Set(['b']), new Set(), true);
+    expect(progress.status).toBe('available');
+    expect(statuses(progress)).toEqual({ a: 'available', b: 'completed', c: 'available' });
+    expect(progress.stageStatuses).toEqual(['available', 'available']);
+    expect(progress.completedLessons).toBe(1);
+  });
+
   it('treats a path without prerequisites as open', () => {
     const progress = computePathProgress({ ...path, prerequisitePathIds: [] }, new Set(), new Set());
     expect(progress.status).toBe('available');

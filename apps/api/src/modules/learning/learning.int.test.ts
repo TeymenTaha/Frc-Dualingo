@@ -93,6 +93,18 @@ describe('GET /api/learn/paths/:pathSlug', () => {
     expect(learn.currentPathSlug).toBe('advanced');
   });
 
+  it('unlocks every path and lesson for admins only', async () => {
+    const cookie = await onboardedUser();
+    await ctx.prisma.user.updateMany({ data: { role: 'ADMIN' } });
+    const advanced = await getPath(cookie, 'advanced');
+    expect(advanced.status).toBe('available');
+    expect(lessonStatuses(advanced)).toEqual({ 'a-1': 'available', 'a-2': 'available' });
+    expect(lessonStatuses(await getPath(cookie, 'basics'))).toEqual({ 'b-1': 'available', 'b-2': 'available', 'b-3': 'available' });
+
+    await ctx.prisma.user.updateMany({ data: { role: 'USER' } });
+    expect(lessonStatuses(await getPath(cookie, 'advanced'))).toEqual({ 'a-1': 'locked', 'a-2': 'locked' });
+  });
+
   it('ignores archived lessons', async () => {
     const cookie = await onboardedUser();
     await ctx.prisma.lesson.update({ where: { slug: 'b-3' }, data: { archivedAt: new Date() } });

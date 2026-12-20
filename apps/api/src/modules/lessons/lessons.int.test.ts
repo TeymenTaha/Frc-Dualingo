@@ -80,6 +80,14 @@ describe('POST /api/lessons/:lessonSlug/attempts', () => {
     expect((await start(cookie, 'w-1')).statusCode).toBe(403);
     expect((await ctx.app.inject({ method: 'POST', url: '/api/lessons/b-1/attempts' })).statusCode).toBe(401);
   });
+
+  it('lets an admin start a lesson that is locked for learners', async () => {
+    const cookie = await onboardedUser();
+    expect((await start(cookie, 'b-2')).json().error.code).toBe('LESSON_LOCKED');
+    await ctx.prisma.user.updateMany({ data: { role: 'ADMIN' } });
+    // b-2 opens, so the next check is about its (empty) content rather than its lock.
+    expect((await start(cookie, 'b-2')).json().error.code).toBe('LESSON_NOT_READY');
+  });
 });
 
 describe('POST /api/attempts/:attemptId/answers', () => {

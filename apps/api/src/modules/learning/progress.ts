@@ -30,23 +30,25 @@ export function isPathComplete(path: PathStructure, completedLessonIds: Readonly
  *   completed a lesson in it (content changes never re-lock started work).
  * - Inside an open path, a lesson is open when every lesson before it (across stages) is complete.
  * - Completed lessons always stay open for review.
+ * - With `unlockAll` (admins reviewing content) every path and lesson is open; completions still count.
  */
 export function computePathProgress(
   path: PathStructure,
   completedLessonIds: ReadonlySet<string>,
   completedPathIds: ReadonlySet<string>,
+  unlockAll = false,
 ): PathProgress {
   const lessonIds = lessonIdsOf(path);
   const completedLessons = lessonIds.filter((id) => completedLessonIds.has(id)).length;
   const started = completedLessons > 0;
   const prerequisitesMet = path.prerequisitePathIds.every((id) => completedPathIds.has(id));
-  const open = prerequisitesMet || started;
+  const open = unlockAll || prerequisitesMet || started;
 
   const lessonStatuses = new Map<string, ProgressStatus>();
   let previousAllComplete = true;
   for (const id of lessonIds) {
     if (completedLessonIds.has(id)) lessonStatuses.set(id, 'completed');
-    else lessonStatuses.set(id, open && previousAllComplete ? 'available' : 'locked');
+    else lessonStatuses.set(id, open && (unlockAll || previousAllComplete) ? 'available' : 'locked');
     previousAllComplete &&= completedLessonIds.has(id);
   }
 

@@ -55,12 +55,17 @@ function toStructure(path: LoadedPath): PathStructure {
   };
 }
 
-/** Loads content and the user's completions, and computes progress for every path. */
+/**
+ * Loads content and the user's completions, and computes progress for every path.
+ * Admins see everything unlocked so they can review any lesson; the role is read here, never from the client.
+ */
 export async function loadLearningState(db: Db, userId: string) {
-  const [paths, completions] = await Promise.all([
+  const [paths, completions, user] = await Promise.all([
     loadActivePaths(db),
     db.lessonCompletion.findMany({ where: { userId }, select: { lessonId: true } }),
+    db.user.findUnique({ where: { id: userId }, select: { role: true } }),
   ]);
+  const unlockAll = user?.role === 'ADMIN';
   const completedLessonIds = new Set(completions.map((completion) => completion.lessonId));
   const structures = new Map(paths.map((path) => [path.id, toStructure(path)]));
   const completedPathIds = new Set(
@@ -68,7 +73,7 @@ export async function loadLearningState(db: Db, userId: string) {
   );
   const progress = new Map<string, PathProgress>();
   for (const [id, structure] of structures) {
-    progress.set(id, computePathProgress(structure, completedLessonIds, completedPathIds));
+    progress.set(id, computePathProgress(structure, completedLessonIds, completedPathIds, unlockAll));
   }
   return { paths, progress, completedPathIds, pathsById: new Map(paths.map((path) => [path.id, path])) };
 }
