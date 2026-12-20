@@ -74,5 +74,6 @@
 
 .meta {
   color: var(--color-text-muted);
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
 }

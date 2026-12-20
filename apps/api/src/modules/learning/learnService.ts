@@ -7,6 +7,7 @@ import {
   type PathDetailDto,
   type PathSummaryDto,
   type StageDto,
+  type TrackProgressDto,
 } from '@frc/shared';
 import type { Db } from '../../lib/db.ts';
 import { AppError } from '../../lib/errors.ts';
@@ -166,21 +167,51 @@ export async function getLessonStatus(db: Db, userId: string, lessonId: string):
 }
 
 /** The first unlocked, playable lesson of a track in curriculum order (null if none). */
-export async function findNextLesson(db: Db, userId: string, trackSlug: string): Promise<NextLessonDto | null> {
-  const state = await loadLearningState(db, userId);
+function findNextLesson(state: LearningState, trackSlug: string): NextLessonDto | null {
   for (const path of state.paths.filter((entry) => entry.track.slug === trackSlug)) {
     const progress = progressOf(state, path.id);
-    for (const lesson of path.stages.flatMap((stage) => stage.lessons)) {
-      if (progress.lessonStatuses.get(lesson.id) === 'available' && lesson._count.exercises > 0) {
-        return {
-          slug: lesson.slug,
-          title: localized(lesson.title),
-          trackSlug,
-          pathSlug: path.slug,
-          pathTitle: localized(path.title),
-        };
-      }
+    for (const [stageIndex, stage] of path.stages.entries()) {
+      const lessonIndex = stage.lessons.findIndex(
+        (lesson) => progress.lessonStatuses.get(lesson.id) === 'available' && lesson._count.exercises > 0,
+      );
+      const lesson = stage.lessons[lessonIndex];
+      if (!lesson) continue;
+      return {
+        slug: lesson.slug,
+        title: localized(lesson.title),
+        description: localized(lesson.description),
+        trackSlug,
+        pathSlug: path.slug,
+        pathTitle: localized(path.title),
+        stageNumber: stageIndex + 1,
+        stageLessons: stage.lessons.map((entry) => progress.lessonStatuses.get(entry.id) ?? 'locked'),
+        lessonIndex,
+        pathCompletedLessons: progress.completedLessons,
+        pathTotalLessons: progress.totalLessons,
+      };
     }
   }
   return null;
+}
+
+/** The dashboard's view of learning: the next lesson in the active track and progress per selected track. */
+export async function getLearningOverview(
+  db: Db,
+  userId: string,
+  activeTrackSlug: string | null,
+): Promise<{ next: NextLessonDto | null; tracks: TrackProgressDto[] }> {
+  const [state, selected] = await Promise.all([
+    loadLearningState(db, userId),
+    db.userTrack.findMany({ where: { userId }, include: { track: true }, orderBy: { track: { sortOrder: 'asc' } } }),
+  ]);
+  const tracks = selected.map(({ track }): TrackProgressDto => {
+    const totals = { completedLessons: 0, totalLessons: 0 };
+    for (const path of state.paths.filter((entry) => entry.trackId === track.id)) {
+      const progress = progressOf(state, path.id);
+      totals.completedLessons += progress.completedLessons;
+      totals.totalLessons += progress.totalLessons;
+    }
+    return { slug: track.slug, name: localized(track.name), ...totals };
+  });
+  return { next: activeTrackSlug ? findNextLesson(state, activeTrackSlug) : null, tracks };
 }

@@ -66,8 +66,8 @@
 }
 
 .selectable[aria-pressed='true'] {
-  border-left-color: var(--color-primary);
-  background: color-mix(in srgb, var(--color-primary) 14%, transparent);
+  border-left-color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-ink) 12%, transparent);
 }
 
 .selectable:disabled {

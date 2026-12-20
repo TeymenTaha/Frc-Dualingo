@@ -9,9 +9,10 @@
   border-radius: var(--radius-md);
 }
 
+/* Current user: 2px ink border (border weight, not only color). */
 .highlighted {
-  border-color: var(--color-primary);
-  background: var(--color-primary-subtle);
+  border-color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-ink);
 }
 
 /* Keeps room for the name; actions wrap below it on narrow screens instead of truncating it. */

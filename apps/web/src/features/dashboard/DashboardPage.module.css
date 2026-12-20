@@ -1,55 +1,227 @@
-.grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
-  max-width: 960px;
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 1040px;
 }
 
-@media (min-width: 900px) {
-  .grid {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    align-items: start;
-  }
-
-  .full {
-    grid-column: 1 / -1;
-  }
-}
-
-.continue {
+/* Header: greeting on the left, telemetry boxes on the right. */
+.header {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-4);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.eyebrow {
+  color: var(--color-primary-on-subtle);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.greeting {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 600px) {
+  .greeting {
+    font-size: var(--text-3xl);
+  }
+}
+
+.note {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+}
+
+@media (min-width: 600px) {
+  .stats {
+    grid-template-columns: repeat(3, minmax(120px, auto));
+  }
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.stat dd {
+  margin: 0;
+}
+
+.statLabel {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.statValue {
+  color: var(--color-heading);
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  white-space: nowrap;
+}
+
+@media (min-width: 600px) {
+  .statValue {
+    font-size: var(--text-xl);
+  }
+}
+
+.statMuted {
+  color: var(--color-text-muted);
+}
+
+.stat .goalBar {
+  height: 3px;
+  margin-top: var(--space-1);
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--color-surface-muted);
+}
+
+.goalFill {
+  display: block;
+  height: 100%;
+  background: var(--color-primary);
+}
+
+.goalFill[data-reached] {
+  background: var(--color-success);
+}
+
+/* Cards */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
   padding: var(--space-5);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface);
 }
 
-.kicker {
-  color: var(--color-primary-on-subtle);
+.cardHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.cardTitle {
+  font-size: var(--text-lg);
+}
+
+.meta {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+}
+
+/* Continue card: text on the left, the stage's mini route on the right. */
+.continue {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0;
+  padding: 0;
+}
+
+.continueBody {
+  display: flex;
+  flex: 1 1 340px;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-6);
+}
+
+.context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  color: var(--color-text-muted);
   font-size: var(--text-sm);
+}
+
+.trackChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 2px var(--space-2);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-heading);
+  font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
 }
 
 .trackSwatch {
-  display: inline-block;
   width: 8px;
   height: 8px;
-  margin-right: var(--space-2);
-  border-radius: 2px;
+  border-radius: 1px;
+  background: var(--track-color);
 }
 
 .continueTitle {
-  margin-top: var(--space-1);
   font-size: var(--text-xl);
+}
+
+@media (min-width: 600px) {
+  .continueTitle {
+    font-size: var(--text-2xl);
+  }
+}
+
+.description {
+  max-width: 48ch;
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-1);
 }
 
 .cta {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-2);
   min-height: 44px;
   padding: 0 var(--space-5);
   border-radius: var(--radius-md);
@@ -63,61 +235,100 @@
   background: var(--color-accent-hover);
 }
 
-.cta:focus-visible,
-.link:focus-visible {
-  outline: 2px solid var(--color-focus-ring);
-  outline-offset: 2px;
+.continueMap {
+  display: flex;
+  flex: 1 1 260px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border-top: var(--border-width) solid var(--color-border);
 }
 
-.stats {
+@media (min-width: 720px) {
+  .continueMap {
+    border-top: 0;
+    border-left: var(--border-width) solid var(--color-border);
+  }
+}
+
+/* Week chart and tracks side by side on wide screens. */
+.columns {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: var(--space-3);
-  margin: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
 }
 
-.stat {
+@media (min-width: 900px) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.tracks {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-3) var(--space-4);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-}
-
-.stat dd {
-  margin: 0;
-}
-
-.statLabel {
-  display: flex;
-  align-items: center;
   gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trackRow {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.trackName {
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.trackName:hover {
+  text-decoration: underline;
+}
+
+.trackBar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--color-surface-muted);
+}
+
+.trackFill {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+}
+
+.trackPercent {
   color: var(--color-text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  text-align: right;
 }
 
-.statValue {
-  color: var(--color-heading);
-  font-family: var(--font-mono);
-  font-size: var(--text-2xl);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-tight);
+/* The practice prompt sits inside the tracks card as a quiet inset. */
+.card .practice {
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  background: var(--color-surface-muted);
 }
 
-.goalBar {
-  margin: var(--space-1) 0;
-}
-
-.statNote,
 .muted {
   color: var(--color-text-muted);
   font-size: var(--text-sm);
+}
+
+.achievements {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-4);
 }
 
 .block {
@@ -141,6 +352,13 @@
 }
 
 .link {
-  color: var(--color-primary);
+  color: var(--color-primary-on-subtle);
   font-weight: var(--weight-semibold);
+}
+
+.cta:focus-visible,
+.link:focus-visible,
+.trackName:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
 }

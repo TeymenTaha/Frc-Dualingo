@@ -60,7 +60,9 @@ export function WeekChart({ week, goal }: { week: DayActivityDto[]; goal: number
                 {day.xp > 0 && (
                   <path
                     d={barPath(cx - BAR_WIDTH / 2, top, BAR_WIDTH, PLOT_BOTTOM - top)}
-                    className={hovered === index ? `${styles.bar} ${styles.barActive}` : styles.bar}
+                    className={[styles.bar, index === week.length - 1 && styles.today, hovered === index && styles.barActive]
+                      .filter(Boolean)
+                      .join(' ')}
                   />
                 )}
                 {day.goalReached && (

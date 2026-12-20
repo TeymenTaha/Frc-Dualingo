@@ -14,8 +14,10 @@
   background: var(--color-surface-muted);
 }
 
+/* Unread: 2px ink border plus bold title and a dot (not color alone). */
 .unread {
-  border-left: 4px solid var(--color-primary);
+  border-color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-ink);
 }
 
 .icon {
@@ -48,15 +50,17 @@
 }
 
 .time {
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
 }
 
-/* Unread is also shown by the left bar, bold title and a hidden "New" label, not this dot alone. */
+/* Unread is also shown by the ink border, bold title and a hidden "New" label, not this dot alone. */
 .dot {
   flex: none;
   width: 10px;
   height: 10px;
   margin-top: var(--space-2);
-  border-radius: 50%;
-  background: var(--color-primary);
+  border-radius: 2px;
+  background: var(--color-accent);
+  box-shadow: inset 0 0 0 1px var(--color-on-accent);
 }

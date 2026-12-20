@@ -3,9 +3,9 @@
 export const TRAIL_WIDTH = 320;
 export const NODE_SIZE = 64;
 export const ROW_HEIGHT = 104;
-const AMPLITUDE = 64;
-/** Horizontal swing of consecutive nodes, as a fraction of the amplitude. */
-const SWING = [0, 0.7, 1, 0.7, 0, -0.7, -1, -0.7] as const;
+const AMPLITUDE = 60;
+/** Even zigzag: center, right, center, left, repeated. Every stage starts at the center. */
+const SWING = [0, 1, 0, -1] as const;
 
 export interface NodePoint {
   /** Center x, relative to the trail's horizontal center. */
@@ -14,10 +14,9 @@ export interface NodePoint {
   y: number;
 }
 
-/** `firstIndex` continues the zigzag across stages instead of restarting it. */
-export function nodePoints(count: number, firstIndex = 0): NodePoint[] {
+export function nodePoints(count: number): NodePoint[] {
   return Array.from({ length: count }, (_, index) => ({
-    x: Math.round((SWING[(firstIndex + index) % SWING.length] ?? 0) * AMPLITUDE),
+    x: Math.round((SWING[index % SWING.length] ?? 0) * AMPLITUDE),
     y: index * ROW_HEIGHT + ROW_HEIGHT / 2,
   }));
 }

@@ -21,6 +21,7 @@
 
 .axisLabel {
   fill: var(--color-text-muted);
+  font-family: var(--font-mono);
   font-size: 11px;
 }
 
@@ -46,6 +47,7 @@
   background: var(--color-surface);
   box-shadow: var(--shadow-floating);
   color: var(--color-text);
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
   white-space: nowrap;
   pointer-events: none;

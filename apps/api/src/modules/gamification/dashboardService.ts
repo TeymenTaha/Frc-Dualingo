@@ -1,6 +1,6 @@
 import { dailyGoalSchema, localDayKey, type DashboardDto } from '@frc/shared';
 import type { Db } from '../../lib/db.ts';
-import { findNextLesson } from '../learning/learnService.ts';
+import { getLearningOverview } from '../learning/learnService.ts';
 import { getStreak, getWeek, listAchievements } from './gamificationService.ts';
 
 /** Everything the dashboard shows, computed for the user's local day. */
@@ -10,11 +10,11 @@ export async function getDashboard(db: Db, userId: string, now = new Date()): Pr
     select: { timezone: true, dailyGoalXp: true, activeTrack: { select: { slug: true } }, stats: { select: { totalXp: true } } },
   });
   const today = localDayKey(now, user.timezone);
-  const [streak, week, achievements, next] = await Promise.all([
+  const [streak, week, achievements, learning] = await Promise.all([
     getStreak(db, userId, today),
     getWeek(db, userId, today),
     listAchievements(db, userId),
-    user.activeTrack ? findNextLesson(db, userId, user.activeTrack.slug) : Promise.resolve(null),
+    getLearningOverview(db, userId, user.activeTrack?.slug ?? null),
   ]);
   const todayActivity = week.at(-1);
   const goal = dailyGoalSchema.parse(user.dailyGoalXp);
@@ -31,7 +31,8 @@ export async function getDashboard(db: Db, userId: string, now = new Date()): Pr
     streak,
     totalXp: user.stats?.totalXp ?? 0,
     week,
-    next,
+    next: learning.next,
+    tracks: learning.tracks,
     achievements: { recent, next: closest, unlocked: unlocked.length, total: achievements.length },
   };
 }

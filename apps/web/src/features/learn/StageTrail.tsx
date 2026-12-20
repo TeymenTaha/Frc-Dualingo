@@ -9,7 +9,7 @@ import styles from './StageTrail.module.css';
 interface StageTrailProps {
   stage: StageDto;
   stageNumber: number;
-  /** Index of this stage's first lesson within the path (continues the zigzag). */
+  /** Index of this stage's first lesson within the path (staggers the entrance animation). */
   firstIndex: number;
   currentLessonSlug: string | null;
   openLessonSlug: string | null;
@@ -30,7 +30,7 @@ export function StageTrail({
 }: StageTrailProps) {
   const { t } = useTranslation();
   const localized = useLocalized();
-  const points = nodePoints(stage.lessons.length, firstIndex);
+  const points = nodePoints(stage.lessons.length);
   const height = trailHeight(stage.lessons.length);
   const openIndex = stage.lessons.findIndex((lesson) => lesson.slug === openLessonSlug);
   const openLesson = stage.lessons[openIndex];
@@ -58,7 +58,7 @@ export function StageTrail({
           {points.slice(1).map((point, index) => {
             const from = points[index];
             const done =
-              stage.lessons[index]?.status === 'completed' && stage.lessons[index + 1]?.status === 'completed';
+              stage.lessons[index]?.status === 'completed' && stage.lessons[index + 1]?.status !== 'locked';
             return from ? (
               <path key={index} d={connectorPath(from, point)} className={done ? styles.lineDone : styles.line} />
             ) : null;

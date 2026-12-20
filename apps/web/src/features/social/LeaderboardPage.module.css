@@ -18,7 +18,7 @@
   gap: var(--space-3);
   padding: var(--space-4);
   border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   background: var(--color-surface);
 }
 
@@ -48,18 +48,19 @@
   height: 32px;
   border-radius: var(--radius-sm);
   color: var(--color-text-muted);
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-weight: var(--weight-bold);
 }
 
-/* Top three: filled badge (shape and weight, not only color). */
+/* Top three: filled accent block (shape and fill, not only color). */
 .podium {
-  border: var(--border-width) solid var(--color-reward);
-  background: var(--color-reward-subtle);
-  color: var(--color-text);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .xp {
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-weight: var(--weight-semibold);
 }

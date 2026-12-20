@@ -12,7 +12,7 @@
 }
 
 .tab {
-  min-height: 40px;
+  min-height: 44px;
   padding: var(--space-2) var(--space-4);
   border: var(--border-width) solid var(--color-border-strong);
   border-radius: var(--radius-md);
@@ -23,12 +23,15 @@
   cursor: pointer;
 }
 
-/* Selected: filled plus a heavier border, so it does not rely on color alone. */
+.tab:hover {
+  border-color: var(--color-text-muted);
+}
+
+/* Selected: solid ink block (fill and contrast change, plus aria-pressed). */
 .tab[aria-pressed='true'] {
-  border-width: var(--border-width-strong);
-  border-color: var(--color-primary);
-  background: var(--color-primary-subtle);
-  color: var(--color-primary-on-subtle);
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
 }
 
 .filters {
@@ -73,7 +76,10 @@
 
 .count {
   color: var(--color-text-muted);
-  font-size: var(--text-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .empty {
@@ -101,7 +107,6 @@
   width: 100%;
   padding: var(--space-3) var(--space-4);
   border: var(--border-width) solid var(--color-border);
-  border-left: 4px solid var(--track-color);
   border-radius: var(--radius-md);
   background: var(--color-surface);
   color: var(--color-text);
@@ -112,11 +117,22 @@
 
 .row:hover {
   border-color: var(--color-border-strong);
-  border-left-color: var(--track-color);
 }
 
 .title {
   font-weight: var(--weight-semibold);
+}
+
+/* Track color as a small swatch before the title instead of a colored left border. */
+.title::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: var(--space-2);
+  border-radius: 2px;
+  background: var(--track-color);
+  vertical-align: 0.1em;
 }
 
 .summary {

@@ -28,7 +28,7 @@
     max-height: 88dvh;
     border-top: var(--border-width) solid var(--color-border);
     border-left: none;
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
   }
 }
 

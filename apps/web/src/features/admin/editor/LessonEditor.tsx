@@ -1,12 +1,11 @@
 import { lessonDraftProblems, type AdminEditorContextDto, type ExerciseType } from '@frc/shared';
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useMemo, useState } from 'react';
 import { Button } from '../../../components/ui/Button.tsx';
 import { Section } from '../../../components/ui/Section.tsx';
 import { SelectField } from '../../../components/ui/SelectField.tsx';
 import { TextField } from '../../../components/ui/TextField.tsx';
 import { useLocalized } from '../../../i18n/useLocalized.ts';
 import { useTranslation } from '../../../i18n/useTranslation.ts';
-import { trackAccent } from '../../tracks/trackAccent.ts';
 import { BlockEditor } from './BlockEditor.tsx';
 import { BlockPreview } from './BlockPreview.tsx';
 import { EXERCISE_TYPES } from './exerciseTemplates.ts';
@@ -69,7 +68,7 @@ export function LessonEditor({ context, initialDraft, initialTrack, isNew }: Les
   }
 
   return (
-    <div className={styles.editor} style={{ '--track-color': trackAccent(track) } as CSSProperties}>
+    <div className={styles.editor}>
       <Section title={t('admin.editor.lesson')}>
         <div className={styles.pair}>
           <TextField

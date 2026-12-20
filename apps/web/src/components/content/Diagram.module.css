@@ -3,7 +3,7 @@
   width: 100%;
   margin: 0 auto;
   border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   background: var(--color-surface);
 }
 

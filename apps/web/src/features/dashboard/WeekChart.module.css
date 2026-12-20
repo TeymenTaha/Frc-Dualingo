@@ -19,7 +19,7 @@
 }
 
 .goalLine {
-  stroke: var(--color-text-muted);
+  stroke: var(--color-heading);
   stroke-width: 1;
   stroke-dasharray: 4 4;
 }
@@ -27,7 +27,8 @@
 .goalLabel,
 .dayLabel {
   fill: var(--color-text-muted);
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 10px;
 }
 
 .check {
@@ -40,8 +41,18 @@
   fill: var(--color-primary);
 }
 
+.today {
+  fill: var(--color-accent);
+  stroke: var(--color-on-accent);
+  stroke-width: 1;
+}
+
 .barActive {
   fill: var(--color-primary-hover);
+}
+
+.today.barActive {
+  fill: var(--color-accent-hover);
 }
 
 .hit {

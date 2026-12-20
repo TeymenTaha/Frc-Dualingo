@@ -33,7 +33,8 @@ test('a new user registers, sets up learning and reaches the dashboard', async (
   await expectAccessible(page);
   await page.getByRole('button', { name: 'Start learning' }).click();
 
-  await expect(page.getByRole('heading', { name: 'Dashboard', level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /^Good (morning|afternoon|evening), /, level: 1 })).toBeVisible();
+  await expect(page.getByText('FIRST Robotics Competition / Team 6232')).toBeVisible();
   await expectAccessible(page);
 
   await page.goto('/learn');

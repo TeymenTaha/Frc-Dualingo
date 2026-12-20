@@ -77,15 +77,17 @@
   border-color: var(--color-text-muted);
 }
 
+/* Current block: 2px ink border (border weight, plus aria-current). */
 .blockButton[aria-current='true'] {
-  border-width: var(--border-width-strong);
-  border-color: var(--track-color);
+  border-color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-ink);
 }
 
 .blockIndex {
   flex: none;
   min-width: 1.5em;
   color: var(--color-text-muted);
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 

@@ -16,7 +16,7 @@
 .label input {
   width: 20px;
   height: 20px;
-  accent-color: var(--color-primary);
+  accent-color: var(--color-ink);
 }
 
 .hint {

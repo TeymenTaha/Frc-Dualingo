@@ -71,9 +71,13 @@ describe('GET /api/me/dashboard', () => {
       today: { xp: 0, goal: 20, reached: false },
       streak: { current: 0, longest: 0, activeToday: false },
       totalXp: 0,
-      next: { slug: 'b-1', trackSlug: 'software', pathSlug: 'basics' },
+      next: { slug: 'b-1', trackSlug: 'software', pathSlug: 'basics', stageNumber: 1, lessonIndex: 0, pathCompletedLessons: 0 },
       achievements: { recent: [], unlocked: 0 },
     });
+    expect(empty.next?.stageLessons[0]).toBe('available');
+    const softwareBefore = empty.tracks.find((track) => track.slug === 'software');
+    expect(softwareBefore).toMatchObject({ completedLessons: 0 });
+    expect(softwareBefore?.totalLessons).toBeGreaterThan(0);
     expect(empty.week).toHaveLength(7);
     expect(empty.week.at(-1)?.dayKey).toBe(localDayKey(new Date(), TIME_ZONE));
 
@@ -82,6 +86,7 @@ describe('GET /api/me/dashboard', () => {
     expect(after.today.xp).toBe(15);
     expect(after.week.at(-1)).toMatchObject({ xp: 15, goalReached: false });
     expect(after.totalXp).toBe(15);
+    expect(after.tracks.find((track) => track.slug === 'software')?.completedLessons).toBe(1);
     // b-2 has no content yet, so no playable lesson is next.
     expect(after.next).toBeNull();
     expect(after.achievements.recent.map((a) => a.key)).toEqual(expect.arrayContaining(['first-lesson', 'first-perfect']));

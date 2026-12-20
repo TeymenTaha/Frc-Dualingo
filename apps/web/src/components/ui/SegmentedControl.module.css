@@ -24,9 +24,8 @@
   color: var(--color-text);
 }
 
-/* Pressed: raised surface and border, readable without color. */
+/* Pressed: solid ink block (fill and contrast change, not hue alone). */
 .option[aria-pressed='true'] {
-  box-shadow: inset 0 0 0 var(--border-width) var(--color-border-strong);
-  background: var(--color-surface);
-  color: var(--color-text);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
 }

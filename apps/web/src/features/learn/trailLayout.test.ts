@@ -2,16 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { connectorPath, labelLayout, nodePoints, ROW_HEIGHT, TRAIL_WIDTH, trailHeight } from './trailLayout.ts';
 
 describe('trail layout', () => {
-  it('places nodes one row apart, swinging left and right', () => {
-    const points = nodePoints(5);
-    expect(points.map((point) => point.y)).toEqual([0, 1, 2, 3, 4].map((row) => row * ROW_HEIGHT + ROW_HEIGHT / 2));
-    expect(points[0]?.x).toBe(0);
-    expect(points[2]?.x).toBeGreaterThan(0);
-    expect(nodePoints(3, 6)[0]?.x).toBeLessThan(0);
-  });
-
-  it('continues the swing from a given index', () => {
-    expect(nodePoints(2, 2).map((point) => point.x)).toEqual(nodePoints(4).slice(2).map((point) => point.x));
+  it('places nodes one row apart in an even zigzag: center, right, center, left', () => {
+    const points = nodePoints(6);
+    expect(points.map((point) => point.y)).toEqual([0, 1, 2, 3, 4, 5].map((row) => row * ROW_HEIGHT + ROW_HEIGHT / 2));
+    const [a, b, c, d, e, f] = points.map((point) => point.x);
+    expect([a, c, e]).toEqual([0, 0, 0]);
+    expect(b).toBeGreaterThan(0);
+    expect(d).toBe(-(b ?? 0));
+    expect(f).toBe(b);
   });
 
   it('puts each label on the roomier side, inside the trail', () => {

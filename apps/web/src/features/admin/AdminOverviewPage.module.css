@@ -19,20 +19,30 @@
   gap: var(--space-1);
   padding: var(--space-4);
   border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   background: var(--color-surface);
 }
 
-.tileLabel,
 .tileNote,
 .note {
   color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
 
+.tileLabel {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .tileValue {
+  color: var(--color-heading);
+  font-family: var(--font-mono);
   font-size: var(--text-2xl);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-semibold);
   line-height: 1.2;
 }
 
@@ -43,6 +53,7 @@
 .table {
   width: 100%;
   border-collapse: collapse;
+  font-family: var(--font-mono);
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
 }
@@ -56,11 +67,16 @@
 }
 
 .table th:first-child {
+  font-family: var(--font-sans);
   text-align: left;
   font-weight: var(--weight-regular);
 }
 
 .table thead th {
   color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }

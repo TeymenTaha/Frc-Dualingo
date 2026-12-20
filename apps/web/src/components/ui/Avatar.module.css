@@ -3,8 +3,9 @@
   place-items: center;
   flex-shrink: 0;
   border-radius: 50%;
-  background: var(--color-primary-subtle);
-  color: var(--color-primary-on-subtle);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  font-family: var(--font-display);
   font-weight: var(--weight-bold);
   object-fit: cover;
 }

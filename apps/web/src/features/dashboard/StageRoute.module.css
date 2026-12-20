@@ -1,0 +1,43 @@
+.route {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  overflow: visible;
+}
+
+.line,
+.lineDone {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.line {
+  stroke: var(--color-border-strong);
+  stroke-dasharray: 5 6;
+}
+
+.lineDone {
+  stroke: var(--track-color);
+}
+
+.node {
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.node[data-status='completed'] {
+  fill: var(--track-color);
+  stroke: var(--track-color);
+}
+
+.node[data-status='current'] {
+  fill: var(--color-accent);
+  stroke: var(--color-on-accent);
+}
+
+.node[data-status='available'],
+.node[data-status='locked'] {
+  fill: var(--color-surface);
+  stroke: var(--color-border-strong);
+}

@@ -22,6 +22,6 @@
 }
 
 .option[aria-pressed='true'] {
-  background: var(--color-primary);
-  color: var(--color-text-inverse);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
 }

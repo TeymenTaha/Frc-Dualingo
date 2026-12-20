@@ -1,4 +1,6 @@
 .list {
+  /* Contains the cards' visually hidden text, which is absolutely positioned and would otherwise widen the page. */
+  position: relative;
   display: flex;
   gap: var(--space-3);
   margin: 0;

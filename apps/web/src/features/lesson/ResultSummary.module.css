@@ -22,10 +22,9 @@
   place-items: center;
   width: 80px;
   height: 80px;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   background: var(--track-color);
   color: var(--color-text-inverse);
-  box-shadow: 0 5px 0 color-mix(in srgb, var(--track-color) 60%, black);
 }
 
 .title {
@@ -42,21 +41,26 @@
 
 .stat {
   padding: var(--space-3);
-  border: var(--border-width-strong) solid var(--track-color);
+  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-md);
+  background: var(--color-surface);
 }
 
 .stat dt {
   color: var(--color-text-muted);
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .stat dd {
   margin: 0;
+  color: var(--color-heading);
+  font-family: var(--font-mono);
   font-size: var(--text-2xl);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-semibold);
 }
 
 .awards {
@@ -73,9 +77,15 @@
   display: flex;
   justify-content: space-between;
   padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface);
   font-size: var(--text-sm);
+}
+
+.awards li > :last-child {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-semibold);
 }
 
 .note,

@@ -369,9 +369,25 @@ export interface ConceptListDto {
 export interface NextLessonDto {
   slug: string;
   title: LocalizedText;
+  description: LocalizedText;
   trackSlug: string;
   pathSlug: string;
   pathTitle: LocalizedText;
+  /** 1-based position of the lesson's stage in the path. */
+  stageNumber: number;
+  /** Status of every lesson in that stage, in order; the next lesson is at `lessonIndex`. */
+  stageLessons: ProgressStatus[];
+  lessonIndex: number;
+  pathCompletedLessons: number;
+  pathTotalLessons: number;
+}
+
+/** Lesson progress across one selected track. */
+export interface TrackProgressDto {
+  slug: string;
+  name: LocalizedText;
+  completedLessons: number;
+  totalLessons: number;
 }
 
 export interface DayActivityDto {
@@ -388,6 +404,8 @@ export interface DashboardDto {
   week: DayActivityDto[];
   /** Next playable lesson in the active track; null when there is none (or no active track). */
   next: NextLessonDto | null;
+  /** The user's selected tracks in curriculum order. */
+  tracks: TrackProgressDto[];
   achievements: {
     /** Most recently unlocked first. */
     recent: AchievementDto[];

@@ -17,7 +17,7 @@ export function SideNav() {
       </div>
       <nav aria-label={t('nav.mainLabel')}>
         <ul className={styles.list}>
-          {items.map(({ to, labelKey, Icon, showsUnreadCount }) => (
+          {items.map(({ to, labelKey, Icon, showsUnreadCount }, index) => (
             <li key={to}>
               <NavLink
                 to={to}
@@ -26,6 +26,9 @@ export function SideNav() {
                 title={t(labelKey)}
               >
                 <Icon className={styles.icon} />
+                <span className={styles.number} aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
                 <span className={styles.label}>{t(labelKey)}</span>
                 {showsUnreadCount && <UnreadBadge />}
               </NavLink>
