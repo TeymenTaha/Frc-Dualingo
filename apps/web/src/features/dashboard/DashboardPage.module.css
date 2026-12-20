@@ -263,8 +263,13 @@
 @media (min-width: 900px) {
   .columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
+    align-items: stretch;
   }
+}
+
+/* Equal-height cards: the chart and the practice inset sit on the same bottom line. */
+.columns > .card > :last-child {
+  margin-top: auto;
 }
 
 .tracks {
@@ -313,11 +318,20 @@
   text-align: right;
 }
 
-/* The practice prompt sits inside the tracks card as a quiet inset. */
+/* The practice prompt sits inside the tracks card as a quiet inset, its button on the right. */
 .card .practice {
+  flex-wrap: nowrap;
   padding: var(--space-3) var(--space-4);
   border: 0;
   background: var(--color-surface-muted);
+}
+
+.card .practice > :first-child {
+  min-width: 0;
+}
+
+.card .practice > a {
+  flex-shrink: 0;
 }
 
 .muted {

@@ -93,7 +93,7 @@ export function WeekChart({ week, goal }: { week: DayActivityDto[]; goal: number
             style={{
               left: `${(((hovered + 0.5) * slot) / WIDTH) * 100}%`,
               // Keep the edge tooltips inside the card.
-              transform: `translate(${hovered === 0 ? '-20%' : hovered === week.length - 1 ? '-80%' : '-50%'}, -100%)`,
+              transform: `translate(${hovered === 0 ? '-20%' : hovered === week.length - 1 ? '-80%' : '-50%'}, 0)`,
             }}
             aria-hidden="true"
           >
