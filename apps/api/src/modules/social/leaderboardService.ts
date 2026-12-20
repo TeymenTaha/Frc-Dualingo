@@ -18,7 +18,7 @@ interface RankedRow {
   avatarUrl: string | null;
   teamNumber: number | null;
   xp: number;
-  rank: number;
+  /** 1-based place; unique even on equal XP. */
   position: number;
   total: number;
 }
@@ -91,13 +91,15 @@ export async function getLeaderboard(
 
   const rows = await db.$queryRaw<RankedRow[]>`
     WITH totals AS (
-      SELECT x."userId", SUM(x.amount)::int AS xp
+      -- reachedAt: when the user's weekly total reached its current value (their last XP this week).
+      SELECT x."userId", SUM(x.amount)::int AS xp, MAX(x."createdAt") AS "reachedAt"
       FROM xp_transactions x
       WHERE x."createdAt" >= ${start} AND x."createdAt" < ${end}
       GROUP BY x."userId"
     ),
     board AS (
-      SELECT u.id, u.username, u."avatarUrl", t."frcNumber" AS "teamNumber", COALESCE(totals.xp, 0)::int AS xp
+      SELECT u.id, u.username, u."avatarUrl", t."frcNumber" AS "teamNumber", COALESCE(totals.xp, 0)::int AS xp,
+        totals."reachedAt"
       FROM users u
       LEFT JOIN totals ON totals."userId" = u.id
       LEFT JOIN teams t ON t.id = u."teamId"
@@ -105,8 +107,8 @@ export async function getLeaderboard(
     ),
     ranked AS (
       SELECT board.*,
-        RANK() OVER (ORDER BY xp DESC)::int AS rank,
-        ROW_NUMBER() OVER (ORDER BY xp DESC, username ASC)::int AS position,
+        -- Every row gets its own place: on equal XP, whoever reached it first ranks higher.
+        ROW_NUMBER() OVER (ORDER BY xp DESC, "reachedAt" ASC NULLS LAST, username ASC)::int AS position,
         COUNT(*) OVER ()::int AS total
       FROM board
     )
@@ -115,7 +117,7 @@ export async function getLeaderboard(
     ORDER BY position`;
 
   const toEntry = (row: RankedRow): LeaderboardEntryDto => ({
-    rank: row.rank,
+    rank: row.position,
     username: row.username,
     avatarUrl: row.avatarUrl,
     teamNumber: row.teamNumber,

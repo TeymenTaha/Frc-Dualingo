@@ -100,37 +100,6 @@
   flex-shrink: 0;
 }
 
-/* Desktop shows numbered plates; the tablet rail keeps the icons. */
-.number {
-  display: none;
-  flex-shrink: 0;
-  min-width: 24px;
-  padding: 1px 4px;
-  border: var(--border-width) solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: var(--weight-semibold);
-  text-align: center;
-}
-
-@media (min-width: 1024px) {
-  .icon {
-    display: none;
-  }
-
-  .number {
-    display: inline-block;
-  }
-}
-
-.active .number {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-}
-
 .label {
   white-space: nowrap;
 }

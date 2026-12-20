@@ -20,7 +20,9 @@ export function SettingsPage() {
       <div className={styles.stack}>
         <LanguageSettings />
         <TimezoneSettings />
-        <LearningSettings />
+        <div className={styles.wide}>
+          <LearningSettings />
+        </div>
         <DailyGoalSettings />
         <TeamSettings />
         <PrivacySettings />

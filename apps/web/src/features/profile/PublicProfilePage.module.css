@@ -57,6 +57,15 @@
   list-style: none;
 }
 
+/* Cards in a row share one height. */
+.badges > li {
+  display: flex;
+}
+
+.badges > li > * {
+  flex: 1;
+}
+
 .muted {
   color: var(--color-text-muted);
   font-size: var(--text-sm);

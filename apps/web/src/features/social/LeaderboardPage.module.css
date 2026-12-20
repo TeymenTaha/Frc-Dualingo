@@ -41,6 +41,8 @@
 }
 
 .rank {
+  /* Holds the visually hidden "Rank" text, so it cannot shift the plate. */
+  position: relative;
   display: grid;
   flex: none;
   place-items: center;

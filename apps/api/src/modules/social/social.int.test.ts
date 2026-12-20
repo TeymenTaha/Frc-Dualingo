@@ -136,7 +136,7 @@ describe('GET /api/users (search)', () => {
 });
 
 describe('GET /api/leaderboards', () => {
-  it('ranks the global board by weekly XP with shared ranks for ties', async () => {
+  it('ranks the global board by weekly XP, breaking ties by who reached the XP first', async () => {
     const ada = await user('ada');
     await user('grace');
     await user('linus');
@@ -150,15 +150,16 @@ describe('GET /api/leaderboards', () => {
       payload: { showOnLeaderboards: false },
     });
     await giveXp('grace', 30);
-    await giveXp('linus', 30);
+    // Same XP as grace, but reached earlier this week, so linus ranks above her.
+    await giveXp('linus', 30, new Date(leaderboardWeek(new Date()).start.getTime() + 60_000));
     await giveXp('ada', 10);
     await giveXp('hidden', 99);
     await giveXp('ada', 500, leaderboardWeek(new Date(), -1).start);
 
     const current = await board(ada, 'scope=global');
     expect(current.entries.map((e) => [e.rank, e.username, e.xp, e.isMe])).toEqual([
-      [1, 'grace', 30, false],
       [1, 'linus', 30, false],
+      [2, 'grace', 30, false],
       [3, 'ada', 10, true],
     ]);
     expect(current).toMatchObject({ total: 3, me: null, unavailable: null, region: null, week: 'current' });
@@ -226,7 +227,7 @@ describe('GET /api/leaderboards', () => {
     const result = await board(ada, 'scope=friends');
     expect(result.entries.map((e) => [e.rank, e.username, e.teamNumber])).toEqual([
       [1, 'ada', null],
-      [1, 'grace', null],
+      [2, 'grace', null],
     ]);
   });
 
