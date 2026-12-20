@@ -2,7 +2,7 @@ import type { LessonNodeDto } from '@frc/shared';
 import { CheckIcon, LockIcon, PlayIcon } from '../../components/icons/StatusIcons.tsx';
 import { useLocalized } from '../../i18n/useLocalized.ts';
 import { useTranslation } from '../../i18n/useTranslation.ts';
-import { NODE_SIZE, type NodePoint } from './trailLayout.ts';
+import { labelLayout, NODE_SIZE, type NodePoint } from './trailLayout.ts';
 import styles from './LessonNode.module.css';
 
 interface LessonNodeProps {
@@ -17,10 +17,15 @@ interface LessonNodeProps {
   onToggle: () => void;
 }
 
+/** Pointy-top hexagon (a nut) filling the node's square. */
+const HEXAGON = 'M32 3 58 17.5v29L32 61 6 46.5v-29Z';
+
 export function LessonNode({ lesson, point, isCurrent, isOpen, popoverId, order, onToggle }: LessonNodeProps) {
   const { t } = useTranslation();
   const localized = useLocalized();
-  const label = t('learn.lessonNode', { title: localized(lesson.title), status: t(`learn.status.${lesson.status}`) });
+  const title = localized(lesson.title);
+  const label = t('learn.lessonNode', { title, status: t(`learn.status.${lesson.status}`) });
+  const { side, maxWidth } = labelLayout(point.x);
 
   return (
     <div
@@ -31,11 +36,6 @@ export function LessonNode({ lesson, point, isCurrent, isOpen, popoverId, order,
         animationDelay: `${Math.min(order, 12) * 40}ms`,
       }}
     >
-      {isCurrent && (
-        <span className={styles.startLabel} aria-hidden="true">
-          {t('learn.startHere')}
-        </span>
-      )}
       <button
         type="button"
         className={styles.node}
@@ -47,10 +47,20 @@ export function LessonNode({ lesson, point, isCurrent, isOpen, popoverId, order,
         aria-controls={isOpen ? popoverId : undefined}
         onClick={onToggle}
       >
-        {lesson.status === 'completed' && <CheckIcon width={28} height={28} />}
-        {lesson.status === 'available' && <PlayIcon width={26} height={26} />}
-        {lesson.status === 'locked' && <LockIcon width={24} height={24} />}
+        <svg className={styles.hexagon} viewBox="0 0 64 64" aria-hidden="true">
+          <path d={HEXAGON} />
+        </svg>
+        {lesson.status === 'completed' && <CheckIcon className={styles.icon} width={26} height={26} />}
+        {lesson.status === 'available' && <PlayIcon className={styles.icon} width={24} height={24} />}
+        {lesson.status === 'locked' && <LockIcon className={styles.icon} width={22} height={22} />}
       </button>
+      {/* The button's aria-label already names the lesson; this is the visible copy. */}
+      <span className={styles.label} data-side={side} style={{ maxWidth }} aria-hidden="true">
+        {isCurrent && <span className={styles.startLabel}>{t('learn.startHere')}</span>}
+        <span className={styles.title} data-status={lesson.status}>
+          {title}
+        </span>
+      </span>
     </div>
   );
 }

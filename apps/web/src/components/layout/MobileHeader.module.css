@@ -36,7 +36,6 @@
 }
 
 .active {
-  background: var(--color-primary-subtle);
-  color: var(--color-primary-on-subtle);
-  box-shadow: inset 0 -2px 0 var(--color-primary);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
 }

@@ -2,7 +2,6 @@
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
-  background: var(--color-bg);
 }
 
 .header {
@@ -17,11 +16,11 @@
 .close {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 0;
+  width: 44px;
+  height: 44px;
+  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-md);
-  background: none;
+  background: var(--color-surface);
   color: var(--color-text-muted);
   font-size: var(--text-lg);
   cursor: pointer;
@@ -38,6 +37,8 @@
 
 .progress > div {
   height: 12px;
+  border: var(--border-width) solid var(--color-border-strong);
+  background: var(--color-surface);
 }
 
 .reviewBadge {
@@ -70,14 +71,13 @@
   background: var(--color-surface);
 }
 
+/* The verdict is a thick solid rule on a plain surface, plus the panel's icon and text. */
 .footer[data-state='correct'] {
-  border-top-color: var(--color-success);
-  background: var(--color-success-subtle);
+  border-top: 4px solid var(--color-success);
 }
 
 .footer[data-state='wrong'] {
-  border-top-color: var(--color-danger);
-  background: var(--color-danger-subtle);
+  border-top: 4px solid var(--color-danger);
 }
 
 .footerInner {

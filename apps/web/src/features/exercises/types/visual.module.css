@@ -181,12 +181,14 @@
 
 .wireItem[data-verdict='wrong'] {
   border-color: var(--color-danger);
-  background: var(--color-danger-subtle);
+  background: var(--color-danger);
+  color: var(--color-text-inverse);
 }
 
 .wireItem[data-verdict='correct'] {
   border-color: var(--color-success);
-  background: var(--color-success-subtle);
+  background: var(--color-success);
+  color: var(--color-text-inverse);
 }
 
 .wireRemove {

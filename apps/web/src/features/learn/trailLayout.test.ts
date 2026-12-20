@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { connectorPath, nodePoints, ROW_HEIGHT, trailHeight } from './trailLayout.ts';
+import { connectorPath, labelLayout, nodePoints, ROW_HEIGHT, TRAIL_WIDTH, trailHeight } from './trailLayout.ts';
 
 describe('trail layout', () => {
   it('places nodes one row apart, swinging left and right', () => {
@@ -12,6 +12,17 @@ describe('trail layout', () => {
 
   it('continues the swing from a given index', () => {
     expect(nodePoints(2, 2).map((point) => point.x)).toEqual(nodePoints(4).slice(2).map((point) => point.x));
+  });
+
+  it('puts each label on the roomier side, inside the trail', () => {
+    expect(labelLayout(0).side).toBe('right');
+    expect(labelLayout(-64).side).toBe('right');
+    expect(labelLayout(64).side).toBe('left');
+    expect(labelLayout(64).maxWidth).toBe(labelLayout(-64).maxWidth);
+    for (const { x } of nodePoints(8)) {
+      expect(labelLayout(x).maxWidth).toBeGreaterThan(100);
+      expect(labelLayout(x).maxWidth).toBeLessThan(TRAIL_WIDTH);
+    }
   });
 
   it('sizes the trail and draws curves between points', () => {

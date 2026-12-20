@@ -143,11 +143,11 @@ function ContinueCard({ next }: { next: DashboardDto['next'] }) {
   return (
     <section
       className={styles.continue}
-      style={{ borderLeftColor: trackAccent(next.trackSlug) }}
       aria-labelledby="continue-title"
     >
       <div>
         <p className={styles.kicker}>
+          <span className={styles.trackSwatch} style={{ background: trackAccent(next.trackSlug) }} aria-hidden="true" />
           {t('gamification.continueKicker')} · {localized(next.pathTitle)}
         </p>
         <h2 id="continue-title" className={styles.continueTitle}>

@@ -13,7 +13,17 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
-  background: var(--color-bg);
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(var(--grid-line-fine) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line-fine) 1px, transparent 1px);
+  background-size:
+    40px 40px,
+    40px 40px,
+    8px 8px,
+    8px 8px;
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: var(--text-md);
@@ -33,6 +43,8 @@ h1,
 h2,
 h3,
 h4 {
+  color: var(--color-heading);
+  font-family: var(--font-display);
   line-height: var(--leading-tight);
 }
 

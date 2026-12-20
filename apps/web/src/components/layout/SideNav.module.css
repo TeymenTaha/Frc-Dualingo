@@ -88,29 +88,12 @@
   color: var(--color-text);
 }
 
-/* Active state uses an indicator bar and weight, not color alone. */
+/* Active state is a solid ink block plus weight, not a hue change alone. */
 .active,
 .active:hover {
-  background: var(--color-primary-subtle);
-  color: var(--color-primary-on-subtle);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
   font-weight: var(--weight-semibold);
-}
-
-.active::before {
-  content: '';
-  position: absolute;
-  left: calc(-1 * var(--space-3));
-  top: var(--space-2);
-  bottom: var(--space-2);
-  width: 3px;
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  background: var(--color-primary);
-}
-
-@media (min-width: 1024px) {
-  .active::before {
-    left: calc(-1 * var(--space-4));
-  }
 }
 
 .icon {

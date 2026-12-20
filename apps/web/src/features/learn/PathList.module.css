@@ -32,7 +32,7 @@
   height: 100%;
   padding: var(--space-4);
   border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   background: var(--color-surface);
   text-align: left;
   cursor: pointer;
@@ -43,10 +43,15 @@
   border-color: var(--color-border-strong);
 }
 
-/* Selected: colored border plus a left bar, not color alone. */
+/* Selected: a double-weight ink border, not color alone. */
 .card[aria-current='true'] {
-  border-color: var(--track-color);
-  box-shadow: inset 4px 0 0 var(--track-color);
+  border-color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-ink);
+}
+
+.card[data-status='locked'] {
+  border-color: var(--color-border);
+  background: var(--color-surface-muted);
 }
 
 .header {

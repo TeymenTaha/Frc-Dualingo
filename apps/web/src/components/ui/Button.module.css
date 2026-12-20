@@ -25,32 +25,31 @@
 }
 
 .primary {
-  background: var(--color-primary);
-  color: var(--color-text-inverse);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: var(--weight-bold);
 }
 
 .primary:hover:not(:disabled) {
-  background: var(--color-primary-hover);
+  background: var(--color-accent-hover);
 }
 
 .secondary {
-  border-color: var(--color-border-strong);
-  background: var(--color-surface);
-  color: var(--color-text);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
 }
 
 .secondary:hover:not(:disabled) {
-  border-color: var(--color-text-muted);
+  background: var(--color-ink-hover);
 }
 
 .ghost {
-  background: transparent;
-  color: var(--color-text-muted);
+  background: var(--color-surface-muted);
+  color: var(--color-heading);
 }
 
 .ghost:hover:not(:disabled) {
-  background: var(--color-surface-muted);
-  color: var(--color-text);
+  background: var(--color-border);
 }
 
 .danger {
